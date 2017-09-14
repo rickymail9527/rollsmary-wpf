@@ -1,0 +1,70 @@
+﻿<local:BaseCore  x:Class="CRM.Master.View.ServiceCounterLogBookLstView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore" >
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <convert:CRMStatusConverter x:Key="StatusConverterKey" />
+                    <convert:CRMDateConverter x:Key="DateConverterKey" />
+                    <convert:CRMStatusIsDisable  x:Key="CRMStatusIsDisableKey"/>
+                </DockPanel.Resources>
+                <TextBlock  DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeSERVICE_COUNTER_LOGBOOK_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+                <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />
+                <StackPanel DockPanel.Dock="Bottom">
+                    <uc:UcPagerView x:Name="pvShiftPeriod" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+                </StackPanel>
+                <b:ListViewEx x:Name="lvServiceCounterLog"  
+                     ItemsSource="{Binding ServiceCounterLogData}"
+                     SelectionMode="Single" Tag="ServiceCounterData"                           
+                     ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                     b:GridViewSort.DataSort="True"
+                     b:GridViewSort.PagerObj="{Binding ElementName=lvRouteTicket}"
+                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                     b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                     VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Command="{Binding Path=DataContext.editServiceCounterLog, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_List}" ToolTip="{x:Static lang:Lang.wLookLog}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.typeROOMALLOTMENTSERVICECOUNTERDTL_Core}" DisplayMemberBinding="{Binding wCompName}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtRecordCount}" DisplayMemberBinding="{Binding wCount}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCRMTeamStatus}"  DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}"/>
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="CRM" EntityNamespace="RollsMary.Data.DataContext.CRMWebApiContext" ContextNamespace="RollsMary.Data.DataContext.CRMWebApiContext" Class="CRMWebApiDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="CRMConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="spa.SC_SetGrpAdviceAndReq" Method="SC_SetGrpAdviceAndReq">
+    <Parameter Name="pAdviceAndReqXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pTaskSheetXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <ElementType Name="SC_SetGrpAdviceAndReqResult">
+      <Column Name="wDataSetName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wResponseType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SC_SetComplaintAndFollow" Method="SC_SetComplaintAndFollow">
+    <Parameter Name="pComplaintXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pFollowXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <ElementType Name="SC_SetComplaintAndFollowResult">
+      <Column Name="wDataSetName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wResponseType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.SC_GetDepartment" Method="SC_GetDepartment">
+    <Parameter Name="pDeptCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SC_GetDepartmentResult">
+      <Column Name="wCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeqNo" Type="System.Int16" DbType="SmallInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.SC_GetServiceCounter" Method="SC_GetServiceCounter">
+    <Parameter Name="pName" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SC_GetServiceCounterResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.SC_GetUserList" Method="SC_GetUserList">
+    <Parameter Name="pADAccount" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SC_GetUserListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wDept" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.SC_GetLookUpByTypeList" Method="SC_GetLookUpByTypeList">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SC_GetLookUpByTypeListResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wParentCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.SC_GetTaskSheetTypeList" Method="SC_GetTaskSheetTypeList">
+    <Parameter Name="pDepartmentCode" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SC_GetTaskSheetTypeListResult">
+      <Column Name="wDepartmentCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wDepartmentName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wParentCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.SC_GetCompanyList" Method="SC_GetCompanyList">
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SC_GetCompanyListResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wSortSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+</Database>

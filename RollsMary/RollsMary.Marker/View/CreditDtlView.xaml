@@ -1,0 +1,424 @@
+﻿<local:BaseCore x:Class="RollsMary.Marker.View.CreditDtlView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             xmlns:vm="clr-namespace:RollsMary.Marker.ViewModel"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1200">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="5,10,0,0">
+                <TextBlock Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+                <Button Content="{x:Static lang:Lang.global_btnNewMthInterest}" Margin="10,0,0,0" Command="{Binding AddCapitalTranCommand}" />
+                <Button Content="{x:Static lang:Lang.btnAddTmpCredit}" Margin="5,0,0,0" Command="{Binding AddTmpCapitalTranCommand}" Visibility="{Binding IsPresetVisibility}" />
+            </StackPanel>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,10,0,10">
+                        <Border BorderBrush="LightBlue" BorderThickness="1" Width="auto">
+                            <StackPanel DockPanel.Dock="left" DataContext="{Binding CreditTranData}" Width="Auto">
+                                <uc:UcCompanyView DataContext="{Binding DataContext.UcCompanyVM,RelativeSource={RelativeSource AncestorType=local:BaseCore}}" Margin="0,0,0,5" Visibility="Collapsed" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtCurrency}" Style="{StaticResource LabelStyle}" />
+                                    <ComboBox x:Name="cbCurrCode" MinWidth="100" SelectedValue="{Binding DataContext.wCurrCode, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" DisplayMemberPath="Title" SelectedValuePath="Key"
+                                      ItemsSource="{Binding DataContext.CurrCodeResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
+                                </StackPanel>
+                                <uc:UcAgentView DataContext="{Binding DataContext.UcAgentCodeVM,RelativeSource={RelativeSource AncestorType=local:BaseCore}}" x:Name="ucAgent"  Margin="0,0,0,5" />
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBlock Text="{x:Static lang:Lang.txtIOUContractNo}" Style="{StaticResource LabelStyle}" />
+                                    <TextBox x:Name="tbIOUContractNo" Text="{Binding wIOUContractNo}" IsReadOnly="True" Style="{StaticResource TextBoxStyle}" />
+                                </StackPanel>
+
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="40" />
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="40" />
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="40" />
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="30" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition x:Name="CurrCol" Width="Auto"/>
+                                        <ColumnDefinition x:Name="AddSignCol" Width="AUTO"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition x:Name="AddSignCol2" Width="AUTO"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition x:Name="EqualSignCol" Width="20"/>
+                                        <ColumnDefinition x:Name="SumCol" Width="100"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Static lang:Lang.txtCurrAmt}" VerticalAlignment="Center" TextAlignment="Center" />
+                                    <TextBlock Grid.Row="0" Grid.Column="3" Text="{x:Static lang:Lang.txtAddAmt}" VerticalAlignment="Center" TextAlignment="Center" />
+                                    <TextBlock Grid.Row="0" Grid.Column="5" Text="{x:Static lang:Lang.txtTemp}" VerticalAlignment="Center" TextAlignment="Center" />
+                                    <!-- 批額 -->
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{x:Static lang:Lang.wCreditAmt}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Name="wCreditAmtOrg" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wCreditAmtOrg,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBox Grid.Row="1" Grid.Column="3" x:Name="numCreditAmt" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="TextChanged">
+                                                <vm:AddValueToPropertyAction Value1="{Binding Text,ElementName=wCreditAmtOrg}" 
+                                                                   Value2="{Binding Text,ElementName=numCreditAmt}" 
+                                                                   TargetValue="{Binding Text,Mode=TwoWay,ElementName=wCreditAmtSum}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.Text>
+                                            <Binding Mode="TwoWay" Path="wCreditAmtDiff" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBlock Grid.Row="1" Grid.Column="7" Name="wCreditAmtSum" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding wCreditAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <!-- U 可簽額 -->
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{x:Static lang:Lang.wCreditCapitalAmt}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Name="wCreditCapitalAmtOrg" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wCreditCapitalAmtOrg,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBox Grid.Row="2" Grid.Column="3" x:Name="numCreditCapitalAmt" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="TextChanged">
+                                                <vm:AddValueToPropertyAction Value1="{Binding Text,ElementName=wCreditCapitalAmtOrg}" 
+                                                                   Value2="{Binding Text,ElementName=numCreditCapitalAmt}" 
+                                                                   Value3="{Binding Text,ElementName=numCreditCapitalPresetTmp}" 
+                                                                   TargetValue="{Binding Text,Mode=TwoWay,ElementName=wCreditCapitalAmtSum}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.Text>
+                                            <Binding Mode="TwoWay" Path="wCreditCapitalAmtDiff" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBlock Grid.Row="2" Grid.Column="5" Name="numCreditCapitalPresetTmp" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wCreditCapitalPresetAmt,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBlock Grid.Row="2" Grid.Column="7" Name="wCreditCapitalAmtSum" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding wCreditCapitalAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Name="wCreditCapitalOptOrg"  
+                                           Text="{Binding wURemark,Mode=OneWay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranURemarkOpt.Options}}" VerticalAlignment="Center" TextAlignment="Right" />
+                                    <b:ListBoxEx Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="3" SelectedValuePath="Key" SelectionMode="Extended"
+                                         ItemsSource="{Binding DataContext.CreditTranURemarkOptList, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" Margin="0,2,20,2">
+                                        <b:ListBoxEx.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Width="315" ItemWidth="auto" HorizontalAlignment="Center" />
+                                            </ItemsPanelTemplate>
+                                        </b:ListBoxEx.ItemsPanel>
+                                        <b:ListBoxEx.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel>
+                                                    <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" DataContext="{Binding}" Content="{Binding Title}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </b:ListBoxEx.ItemTemplate>
+                                    </b:ListBoxEx>
+                                    <!-- 股本 -->
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="{x:Static lang:Lang.wCapitalAmt}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Name="wCapitalAmtOrg" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wCapitalAmtOrg,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBlock Grid.Row="4" Grid.Column="7" Name="wCapitalAmtSum" 
+                                           Text="{Binding wCapitalAmt,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" VerticalAlignment="Center" TextAlignment="Right"/>
+
+                                    <!-- 海外股本 -->
+                                    <TextBlock Grid.Row="5" Grid.Column="0" Text="{x:Static lang:Lang.wForeignCapitalAmt}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Name="wForeignCapitalAmtOrg" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wForeignCapitalAmtOrg,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBlock Grid.Row="5" Grid.Column="7" Name="wForeignCapitalAmtSum" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wForeignCapitalAmt,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBlock Grid.Row="6" Grid.Column="0" Text="{x:Static lang:Lang.wShareJoinDate}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+
+                                    <DatePicker Grid.Row="6" Grid.Column="1"  IsEnabled="{Binding IsEnabledRealDate}" Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding wShareDate,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"/>
+
+                                    <!-- 月息 -->
+                                    <TextBlock Grid.Row="7" Grid.Column="0" Text="{x:Static lang:Lang.wMthInterestAmt}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+                                    <TextBlock Grid.Row="7" Grid.Column="1" Name="wMthInterestAmtOrg" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wMthInterestAmtOrg,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+
+                                    <TextBlock Grid.Row="7" Grid.Column="7" Name="wMthInterestAmtSum" 
+                                           Text="{Binding Path=wMthInterestAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" VerticalAlignment="Center" TextAlignment="Right"/>
+                                    <!-- 營運借貸 -->
+                                    <TextBlock Grid.Row="8" Grid.Column="0" Text="{x:Static lang:Lang.txtShowYellowCredit}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+                                    <TextBlock Grid.Row="8" Grid.Column="1" Name="wCreditAmtYellowOrg"  VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wCreditAmtYellowOrg,Mode=OneWay,TargetNullValue=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
+                                    <TextBox Grid.Row="8" Grid.Column="3" x:Name="numYellowCreditAmt" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="TextChanged">
+                                                <vm:AddValueToPropertyAction Value1="{Binding Text,ElementName=wCreditAmtYellowOrg}" 
+                                                                   Value2="{Binding Text,ElementName=numYellowCreditAmt}" 
+                                                                   TargetValue="{Binding Text,Mode=TwoWay,ElementName=wCreditAmtYellowSum}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.Text>
+                                            <Binding Mode="TwoWay" Path="wCreditAmtYellowDiff" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBlock Grid.Row="8" Grid.Column="7" Name="wCreditAmtYellowSum"  VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wCreditAmtYellow,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
+                                    <TextBlock Grid.Row="9" Grid.Column="1" Name="wCreditYellowOptOrg" 
+                                           Text="{Binding wCreditYellow_TypeOrg,Mode=OneWay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditYellowTypeLst.Options}}"  VerticalAlignment="Center" TextAlignment="Right"/>
+                                    <b:ListBoxEx Grid.Row="9" Grid.Column="3" Grid.ColumnSpan="3" x:Name="lbYellowCreditType" Visibility="{Binding wCreditYellow_Type,Converter={StaticResource HideMatchedStrConverter},ConverterParameter=0}"
+                                         ItemsSource="{x:Static opt:CreditYellowTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectionMode="Extended" Margin="0,2,50,2"
+                                         SelectedValue="{Binding wCreditYellow_Type,Mode=TwoWay}" IsEnabled="False">
+                                        <b:ListBoxEx.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Width="140" ItemWidth="60" VerticalAlignment="Center"/>
+                                            </ItemsPanelTemplate>
+                                        </b:ListBoxEx.ItemsPanel>
+                                    </b:ListBoxEx>
+                                    <!-- 海外借貸 -->
+                                    <TextBlock Grid.Row="10" Grid.Column="0" Text="{x:Static lang:Lang.txtShowForeignCredit}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+                                    <TextBlock Grid.Row="10" Grid.Column="1" Name="wCreditAmtForeignOrg" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wCreditAmtForeignOrg,Mode=OneWay,TargetNullValue=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBox Grid.Row="10" Grid.Column="3" x:Name="numForeignCreditAmt" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="TextChanged">
+                                                <vm:AddValueToPropertyAction Value1="{Binding Text,ElementName=wCreditAmtForeignOrg}" 
+                                                                   Value2="{Binding Text,ElementName=numForeignCreditAmt}" 
+                                                                   TargetValue="{Binding Text,Mode=TwoWay,ElementName=wCreditAmtForeignSum}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.Text>
+                                            <Binding Mode="TwoWay" Path="wCreditAmtForeignDiff" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBlock Grid.Row="10" Grid.Column="7" Name="wCreditAmtForeignSum"  VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wCreditAmtForeign,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
+                                    <TextBlock Grid.Row="11" Name="wCreditForeignOptOrg" 
+                                           Text="{Binding wCreditForeign_TypeOrg,Mode=OneWay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditForeignTypeLst.Options}}" VerticalAlignment="Center" TextAlignment="Right" Grid.ColumnSpan="2" Margin="95,10,5,4" />
+                                    <b:ListBoxEx Grid.Row="11" Grid.Column="3" Grid.ColumnSpan="2" x:Name="lbForeignCreditType" Visibility="{Binding wCreditForeign_Type,Converter={StaticResource HideMatchedStrConverter},ConverterParameter=0}"
+                                         ItemsSource="{x:Static opt:CreditForeignTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectionMode="Extended" Margin="0,2,60,2"
+                                         SelectedValue="{Binding wCreditForeign_Type, Mode=TwoWay}">
+                                        <b:ListBoxEx.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Width="50" ItemWidth="55"  VerticalAlignment="Center"/>
+                                            </ItemsPanelTemplate>
+                                        </b:ListBoxEx.ItemsPanel>
+                                    </b:ListBoxEx>
+                                    <!-- 個人信貸額 -->
+                                    <TextBlock Grid.Row="12" Grid.Column="0" Text="{x:Static lang:Lang.wCashLoanAmt}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+                                    <TextBlock Grid.Row="12" Grid.Column="1" Name="wCashLoanAmtOrg" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wCashLoanAmtOrg,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBox Grid.Row="12" Grid.Column="3" x:Name="numCashLoanAmt" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}" >
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="TextChanged">
+                                                <vm:AddValueToPropertyAction Value1="{Binding Text,ElementName=wCashLoanAmtOrg}" 
+                                                                   Value2="{Binding Text,ElementName=numCashLoanAmt}" 
+                                                                   TargetValue="{Binding Text,Mode=TwoWay,ElementName=wCashLoanAmtSum}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.Text>
+                                            <Binding Mode="TwoWay" Path="wCashLoanAmtDiff" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBlock Grid.Row="12" Grid.Column="7" Name="wCashLoanAmtSum" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wCashLoanAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <!-- 娛樂場額 -->
+                                    <TextBlock Grid.Row="13" Grid.Column="0" Text="{x:Static lang:Lang.wMasterCasinoCreditAmt}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+                                    <TextBlock Grid.Row="13" Grid.Column="1" Name="wMasterCasinoCreditAmtOrg" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wMasterCasinoCreditAmtOrg,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBox Grid.Row="13" Grid.Column="3" x:Name="numMasterCasinoCreditAmt" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="TextChanged">
+                                                <vm:AddValueToPropertyAction Value1="{Binding Text,ElementName=wMasterCasinoCreditAmtOrg}" 
+                                                                   Value2="{Binding Text,ElementName=numMasterCasinoCreditAmt}" 
+                                                                   TargetValue="{Binding Text,Mode=TwoWay,ElementName=wMasterCasinoCreditAmtSum}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.Text>
+                                            <Binding Mode="TwoWay" Path="wMasterCasinoCreditAmtDiff" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBlock Grid.Row="13" Grid.Column="7" Name="wMasterCasinoCreditAmtSum" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wMasterCasinoCreditAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+
+                                    <!--團M額-->
+                                    <TextBlock Grid.Row="14" Grid.Column="0" Text="{x:Static lang:Lang.wExtGrpCreditAmt}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}"/>
+                                    <TextBlock Grid.Row="14" Grid.Column="1" Name="wExtGrpCreditAmtOrg" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wExtGrpCreditAmtOrg,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+                                    <TextBox Grid.Row="14" Grid.Column="3" x:Name="numExtGrpCreditAmt" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="TextChanged">
+                                                <vm:AddValueToPropertyAction Value1="{Binding Text,ElementName=wExtGrpCreditAmtOrg}" 
+                                                                   Value2="{Binding Text,ElementName=numExtGrpCreditAmt}" 
+                                                                   TargetValue="{Binding Text,Mode=TwoWay,ElementName=wExtGrpCreditAmtSum}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <TextBox.Text>
+                                            <Binding Mode="TwoWay" Path="wExtGrpCreditAmtDiff" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBlock Grid.Row="14" Grid.Column="7" Name="wExtGrpCreditAmtSum" VerticalAlignment="Center" TextAlignment="Right"
+                                           Text="{Binding Path=wExtGrpCreditAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
+
+
+                                    <!--符號-->
+                                    <TextBlock Grid.Row="1" Grid.Column="2" Text="+" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="2" Text="+" VerticalAlignment="Center" TextAlignment="Center"  Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="2" Text="→" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <!--<TextBlock Grid.Row="4" Grid.Column="2" Text="+" VerticalAlignment="Center" TextAlignment="Center" />-->
+                                    <!--<TextBlock Grid.Row="5" Grid.Column="2" Text="+" VerticalAlignment="Center" TextAlignment="Center" />-->
+                                    <TextBlock Grid.Row="8" Grid.Column="2" Text="+" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="9" Grid.Column="2" Text="→" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="10" Grid.Column="2" Text="+" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="11" Grid.Column="2" Text="→" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="12" Grid.Column="2" Text="+" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="13" Grid.Column="2" Text="+" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="14" Grid.Column="2" Text="+" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="4" Text="+" VerticalAlignment="Center" TextAlignment="Center"  Style="{x:Null}"/>
+
+
+                                    <TextBlock Grid.Row="1" Grid.Column="6" Text="=" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="6" Text="=" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="6" Text="=" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <!--<TextBlock Grid.Row="4" Grid.Column="4" Text="=" VerticalAlignment="Center" TextAlignment="Center" />-->
+                                    <!--<TextBlock Grid.Row="5" Grid.Column="4" Text="=" VerticalAlignment="Center" TextAlignment="Center" />-->
+                                    <TextBlock Grid.Row="8" Grid.Column="6" Text="=" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="10" Grid.Column="6" Text="=" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="12" Grid.Column="6" Text="=" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="13" Grid.Column="6" Text="=" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <TextBlock Grid.Row="14" Grid.Column="6" Text="=" VerticalAlignment="Center" TextAlignment="Center" Style="{x:Null}"/>
+                                    <!-- 批額到期日 -->
+
+                                    <TextBlock Grid.Row="15" Grid.Column="0" Text="{x:Static lang:Lang.wCreditExpiryDate}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}" Visibility="{Binding wIsDirectCreditAcc, Converter={StaticResource YesNoToVisibilityConverter}}" />
+                                    <DatePicker Grid.Row="15" Grid.Column="1" Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding wCreditExpiryDate,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" Visibility="{Binding wIsDirectCreditAcc, Converter={StaticResource YesNoToVisibilityConverter}}"/>
+                                    <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding wIsDirectCreditAcc, Converter={StaticResource YesNoToVisibilityConverter}}" >
+                                -->
+                                    <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5"  Visibility="{Binding IsEnableCreditExpireDay, Converter={StaticResource BoolToVisibilityConverter}}" >-->
+                                    <!--
+
+                                <TextBlock Text="{x:Static lang:Lang.wCreditExpiryDate}" Style="{StaticResource LabelStyle}"/>
+                                <DatePicker Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding wCreditExpiryDate,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" Height="25" VerticalAlignment="Bottom"/>
+                            </StackPanel>-->
+                                </Grid>
+
+                                <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="Collapsed">
+                            <TextBlock Text="{x:Static lang:Lang.wPercent}" VerticalAlignment="Center" TextAlignment="Right" Width="100" />
+                            <TextBox x:Name="numPercent"  Width="100" PreviewTextInput="NumberValidationTextBox">
+                                <TextBox.Text>
+                                    <Binding Mode="TwoWay" Path="wPercent" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                </TextBox.Text>
+                            </TextBox>
+                            <TextBlock Text="{x:Static lang:Lang.wCreditDay}" TextAlignment="Right" Width="100" VerticalAlignment="Center" />
+                            <TextBox x:Name="numCreditDay"  Width="50" PreviewTextInput="NumberValidationTextBox">
+                                <TextBox.Text>
+                                    <Binding Mode="TwoWay" Path="wCreditDay" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                </TextBox.Text>
+                            </TextBox>
+                        </StackPanel>-->
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"/>
+                                    <TextBox x:Name="tbRemark" MaxLength="500" MinWidth="120" AcceptsReturn="True" Height="70" Width="280" VerticalContentAlignment="Top">
+                                        <TextBox.Text>
+                                            <Binding Mode="TwoWay" Path="wRemark" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>
+
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="LightBlue" BorderThickness="1" Width="auto" Margin="10,0,0,0" DockPanel.Dock="Right" Visibility="{Binding IsPresetVisibility}">
+                            <StackPanel>
+                                <DockPanel DockPanel.Dock="Top" LastChildFill="False">
+                                    <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.typeCREDITDTLPRESET_Core}" Style="{StaticResource LabelStyle}"/>
+                                    <Button DockPanel.Dock="Right" MinWidth="24" Command="{Binding RefreshCreditTranCommand}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="30" Height="30">
+                                        <Image Source="/RollsMary.Share;Component/Resources/images/icoRefresh_small.png"/>
+                                    </Button>
+                                </DockPanel>
+
+                                <AdornerDecorator>
+                                    <b:ListViewEx ItemsSource="{Binding CreditTranPresetList}" b:AdornerBehaviour.ShowAdorner="{Binding IsCreditTranPresetGridBusy}" Margin="5,0,0,0"
+                			            b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}" VerticalAlignment="Stretch">
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridViewColumn Header="">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button x:Name="btnEdit" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnEdit}" Width="20" Height="20" Style="{StaticResource ButtonStyle_ListView_Edit}"
+                                                                    Visibility="{Binding wStatus, ConverterParameter='P,A', Converter={StaticResource ShowMatchedStrConverter}}"
+                									        Command="{Binding DataContext.EditCreditTranPresetCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" >
+                                                            </Button>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn DisplayMemberBinding="{Binding wCreditStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtStartDate}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding wCreditEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtEndDate}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCreditCapitalAmt}" />
+                                                <GridViewColumn Header="" DisplayMemberBinding="{Binding wURemark,Mode=OneWay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranURemarkOpt.Options}}"/>
+                                                <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranPresetStatusLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
+                                                <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
+                                                <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+                                </AdornerDecorator>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+
+
+                    <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+
+                    <b:ListViewEx ItemsSource="{Binding CapitalTranList}" MaxHeight="300">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource GridEditButton}"
+                                                    Command="{Binding DataContext.EditGrid,RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" CommandParameter="{Binding}">
+                                            </Button>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.global_btnWithdraw}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button x:Name="btnWithdraw" Content="{x:Static lang:Lang.global_btnWithdraw}"
+                                                    Command="{Binding DataContext.WithDrawCommand,RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                                                Header="{x:Static lang:Lang.wCurDateTime}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wRefNo}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wCompNo}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wDepositor}" Header="{x:Static lang:Lang.wDepositor}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCashChip_Tenk}"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wUserName}" Header="{x:Static lang:Lang.wUpdBy}"/>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </DockPanel>
+            </ScrollViewer>
+
+        </DockPanel>
+    </AdornerDecorator>
+
+</local:BaseCore>

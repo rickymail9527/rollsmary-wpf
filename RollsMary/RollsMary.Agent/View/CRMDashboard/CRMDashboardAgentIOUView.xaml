@@ -1,0 +1,90 @@
+﻿
+<base:BaseCore x:Class="RollsMary.Agent.View.CRMDashboard.CRMDashboardAgentIOUView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:ignore="http://www.ignore.com"
+        mc:Ignorable="d ignore"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+
+        d:DesignWidth="1500" d:DesignHeight="2000">
+    <base:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="BusyCtrl1" />
+
+        <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Width" Value="60" />
+        </Style>
+
+        <Style x:Key="ListBoxItemStyle_CC" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Width" Value="200" />
+        </Style>
+
+    </base:BaseCore.Resources>
+
+    <DockPanel>
+
+
+        <AdornerDecorator Visibility="{Binding IsShowCreditControl, Converter={StaticResource BoolToVisibilityConverter}}">
+            <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsCreditControlBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}" Margin="0,0,0,10">
+                <uc:UcAgentLabelMDView DataContext="{Binding UcAgentLabelMDViewModel}"/>
+                <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+                    <StackPanel Orientation="Horizontal">
+                    <!--<Button Style="{StaticResource ButtonStyle_ShowDetail}" Command="{Binding ShowDtl_Command}" CommandParameter="CREDITCONTROL" />-->
+                        <TextBlock Text="{x:Static lang:Lang.global_txtShowAgentSummaryIOUTrace}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+                </StackPanel>
+            </Border>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <b:ListBoxEx SelectedValue="{Binding CreditControlPeriodType}"
+                                    ItemsSource="{x:Static opt:WinLossPeriodLst.Options}"
+                                    DisplayMemberPath="Title" SelectedValuePath="Key"
+                                    ItemContainerStyle="{StaticResource ListBoxItemStyle}" Margin="0,0,10,0" />
+                    <b:ListBoxEx
+                                    ItemsSource="{x:Static opt:AgentCreditControlTypeLst.Options}"
+                                    DisplayMemberPath="Title" SelectedValuePath="Key"
+                                    ItemContainerStyle="{StaticResource ListBoxItemStyle_CC}"
+                                    Style="{StaticResource ListBoxStyle}"
+                                    SelectedValue="{Binding CreditControlStatusItem}" Margin="10,0,0,0" />
+                </StackPanel>
+                <b:ListViewEx x:Name="lvAgentSummary_ALLIOUTrace" ItemsSource="{Binding AgentSummary_ALLIOUTraceDataList}" Tag="GetAgentSummary_AllIOUTraceResult" MaxHeight="500"
+                                          b:GridViewSort.DataSort="True"
+                                          b:GridViewSort.DataDetails="AGENTCRMDASHBOARD|GetAgentSummary_AllIOUTrace"
+                                          b:GridViewSort.PagerObj="{Binding ElementName=pvAllIOUTrace}">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtComp}" DisplayMemberBinding="{Binding wCompCName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtRefNo}" CellTemplate="{StaticResource Template_IOURefNo}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wIOUTypeDesc}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAgent}" DisplayMemberBinding="{Binding wAgentCName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtBorrower}" DisplayMemberBinding="{Binding wCustCName}" />
+                            <GridViewColumn Header="" DisplayMemberBinding="{Binding wTypeDesc}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtHKAmount10k}" DisplayMemberBinding="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtIOUAmount_10K}" DisplayMemberBinding="{Binding wGroupAllTotal_Real, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}" CellTemplate="{StaticResource Template_Remark}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtUpdBy}" DisplayMemberBinding="{Binding wUserCName}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+                <uc:UcPagerView x:Name="pvAllIOUTrace" DataContext="{Binding ALLIOUTrace_UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+            </StackPanel>
+            </StackPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</base:BaseCore>

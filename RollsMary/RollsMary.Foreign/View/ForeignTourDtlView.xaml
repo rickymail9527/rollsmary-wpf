@@ -1,0 +1,90 @@
+﻿<local:BaseCore x:Class="RollsMary.Foreign.View.ForeignTourDtlView"
+       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"        
+        mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" >
+            <TextBlock x:Name="tbHeader" Text="{x:Static lang:Lang.txtForeignTourDtl}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        </StackPanel>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <AdornerDecorator>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"
+                            sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                            sc:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                    <Border x:Name="spForeignTourDtl" BorderThickness="1" CornerRadius="5" BorderBrush="LightGray" Margin="0,0,5,5" Padding="10">
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <uc:UcAgentView x:Name="ucAgent" DataContext="{Binding UcAgentVM}"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wCustName}" Style="{StaticResource LabelStyle}" />
+                                <StackPanel Visibility="{Binding VisCustCName}" Orientation="Horizontal">
+                                    <uc:UcCustomerView DataContext="{Binding UcCustomerVM}"/>
+                                </StackPanel>
+                                <StackPanel Visibility="{Binding VisCustExtName}" Orientation="Horizontal">
+                                    <!--<uc:UcCustomerView DataContext="{Binding UcCustomerExtVM}"/>-->
+                                    <TextBox Text="{Binding ForeignTourDtl.wCustExtName,Mode=TwoWay}" MinWidth="120" Height="31" VerticalAlignment="Top"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding VisForeignCustExtID}">
+                                <TextBlock x:Name="tbCustExtIDTitle" Text="{x:Static lang:Lang.txtForeignCustExtID}" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="tbCustExtID" MaxLength="50" MinWidth="120">
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="ForeignTourDtl.wCustExtID" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5" >
+                                <TextBlock Text="{x:Static lang:Lang.txtCapitalType}" Style="{StaticResource LabelStyle}" />
+                                <ComboBox x:Name="cbRollingIOUTranType" ItemsSource="{x:Static opt:RollTypeCodeLst.Options }" DisplayMemberPath="Title" SelectedValuePath="Key"  MinWidth="120" >
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="ForeignTourDtl.wCapitalType" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock x:Name="tbTitleCapitalAmt" Text="{x:Static lang:Lang.global_txtCapital}" Style="{StaticResource LabelStyle}" Visibility="Visible"/>
+                                <b:TextBoxEx x:Name="numCapital" Width="120" Visibility="Visible">
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="ForeignTourDtl.wCapitalAmt" TargetNullValue="" Converter="{StaticResource Amount10kConvertorNoShowZero}" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </b:TextBoxEx>
+                                <TextBlock Text="{x:Static lang:Lang.global_txt10k}" VerticalAlignment="Center" Margin="3,0" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="tbRemark" Style="{StaticResource TextContentStyle}" MinWidth="460" 
+                                         AcceptsReturn="True" MinHeight="100" MaxLength="200" MaxWidth="200">
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="ForeignTourDtl.wRemark" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </AdornerDecorator>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

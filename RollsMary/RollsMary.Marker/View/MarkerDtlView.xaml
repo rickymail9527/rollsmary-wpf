@@ -1,0 +1,607 @@
+﻿<local:BaseCore x:Class="RollsMary.Marker.View.MarkerDtlView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:ctrl="clr-namespace:RollsMary.Marker.View.UserControls"
+        xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        mc:Ignorable="d ignore">
+    <DockPanel x:Name="LayoutRoot">
+        <DockPanel.Resources>
+
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <Style x:Key="RightAlignStyle" TargetType="TextBlock">
+                <Setter Property="TextAlignment" Value="Right" />
+            </Style>
+            <Style x:Key="GridStyle" TargetType="Grid">
+                <Setter Property="TextBlock.FontSize" Value="14" />
+                <Setter Property="TextBlock.Foreground" Value="#000000" />
+                <Setter Property="TextBlock.VerticalAlignment" Value="Center" />
+                <Setter Property="TextBlock.HorizontalAlignment" Value="Left" />
+            </Style>
+            <Style x:Key="BorderStyle_CreditLeftTop" TargetType="Border">
+                <Setter Property="BorderBrush" Value="#FFFFFF" />
+                <Setter Property="BorderThickness" Value="1,1,0,0" />
+                <Setter Property="Height" Value="Auto" />
+            </Style>
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}" />
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+            <!--還款-->
+            <Button Content="{x:Static lang:Lang.typeChipAction_REPAYMENT}" MinWidth="100" Margin="5,0,0,0"
+                    Command="{Binding ReturnCommand}" IsEnabled="{Binding IsEnableBtnReturn}" Visibility="{Binding IsVisBtnReturn}" />
+            <!--<Button x:Name="btnSms" Content="SMS" Command="{Binding SMSCommand}"  MinWidth="100" Margin="5,0,0,0" Visibility="Visible" />-->
+
+            <!--月結M凍結-->
+            <Border x:Name="brdFreeze" Visibility="{Binding IsVisFreeze}" BorderThickness="1" BorderBrush="SkyBlue" Background="AliceBlue" Padding="2" Margin="10,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="tbIOUFreezeOrReturn" Text="{Binding TxtIOUFreezeOrReturn}" FontSize="14" FontWeight="Bold" TextAlignment="Center"  Style="{StaticResource LabelStyle}" />
+                    <TextBlock Text="{Binding IOUBonusResult.wHoldAgentCode}" Margin="3,0" FontSize="14" FontWeight="Bold" TextAlignment="Center"  Style="{StaticResource LabelStyle}" />
+                    <TextBlock Text="{Binding IOUBonusResult.wHoldAgentCName}" Margin="3,0" FontSize="14" FontWeight="Bold" TextAlignment="Center"  Style="{StaticResource LabelStyle}" />
+                </StackPanel>
+            </Border>
+            <!--凍M-->
+            <Border x:Name="brdFreezeIOUAmount" Visibility="{Binding IsVisFreezeIOUAmount}" BorderThickness="1" BorderBrush="LightGreen"  Background="LightGreen" Padding="2" Margin="10,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="tbFreezeIOUAmount" Text="{x:Static lang:Lang.txtCapitalTranF}" FontSize="14" FontWeight="Bold" TextAlignment="Center"  Style="{StaticResource LabelStyle}" />
+                    <TextBlock x:Name="tbFreezeAmount" Text="{Binding FreezeDtlAmountResult.wRemainFreezeAmount,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Margin="3,0" FontSize="14" FontWeight="Bold" TextAlignment="Center"  Style="{StaticResource LabelStyle}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        <ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                    <Border x:Name="spMarker" BorderThickness="1" CornerRadius="5" BorderBrush="LightGray" Margin="0,0,5,5" Padding="10">
+                        <StackPanel>
+                            <DockPanel LastChildFill="False">
+                                <!--公司 ReadOnly-->
+                                <uc:UcCompanyView DockPanel.Dock="Left" DataContext="{Binding UcCompanyVM}" IsEnabled="False" />
+                                <!--M息-->
+                                <StackPanel DockPanel.Dock="Right" x:Name="spIOUPenalty" Visibility="{Binding IsVisIOUPenalty}" Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBox Text="{x:Static lang:Lang.global_txtPenaltyAmt}"
+                                        HorizontalAlignment="Right" Background="Brown" IsReadOnly="True" />
+                                    <TextBox x:Name="tbIOUPenaltyAmt" TextAlignment="Center" IsReadOnly="True" MinWidth="80">
+                                        <TextBox.Text>
+                                            <Binding Path="IOUPenaltyResult.wOutstandAmt" Converter="{StaticResource Amount10kConvertor}" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT10k}" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBox Text="{x:Static lang:Lang.txtPenaltyAmtHKD}" HorizontalAlignment="Right" Background="Brown" IsReadOnly="True" />
+                                    <TextBox x:Name="tbIOUPenaltyAmtHKD" TextAlignment="Center" IsReadOnly="True" MinWidth="80" Margin="2,0,0,0">
+                                        <TextBox.Text>
+                                            <Binding Path="IOUPenaltyResult.wOutstandAmtHKD" Converter="{StaticResource Amount10kConvertor}" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT10k}" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <!--借貸戶口-->
+                            <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" />
+                            <!--轉碼戶口-->
+                            <StackPanel  Visibility="{Binding IsVisAgentRoll}">
+                                <uc:UcAgentView DataContext="{Binding UcAgentRollCdVM}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel>
+                                    <!--B數編號-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtBPlayRefNo2}" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="tbBPlayRefNo" MaxLength="100" Margin="0,0,3,0" Style="{StaticResource TextBoxStyle}">
+                                            <TextBox.Text>
+                                                <Binding Mode="TwoWay" Path="IOUTranResult.wBPlayRefNo" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                            </TextBox.Text>
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding BPlayRefNo_LostFocusCommmand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--海外佔成編號-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="Collapsed">
+                                        <TextBlock Text="{x:Static lang:Lang.txtFBPlayRefNo}" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="tbFBPlayRefNo" MaxLength="100" Margin="0,0,3,0" Style="{StaticResource TextBoxStyle}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding tbFBPlayRefNo_LostFocusCommmand}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                            <TextBox.Text>
+                                                <Binding Mode="TwoWay" Path="IOUTranResult.wFBPlayRefNo" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                            </TextBox.Text>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--結算日期-->
+                                    <StackPanel Name="spSettleDate" Orientation="Horizontal" Visibility="{Binding IsVisSettleDate}" Margin="0,0,0,5">
+                                        <TextBlock Name="txtRealDate" Text="{x:Static lang:Lang.txtFromDate}"  Style="{StaticResource LabelStyle}" />
+                                        <DatePicker IsEnabled="{Binding IsEnabledRealDate}" Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding IOUTranResult.wCheckOutDateTime,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.wBorrower}"  Style="{StaticResource LabelStyle}" />
+                                        <!--<TextBox x:Name="tbBorrower" MaxLength="100" MinWidth="100" MaxHeight="24" Margin="0,0,3,0">
+                                <TextBox.Text>
+                                    <Binding Mode="TwoWay" Path="wBorrower" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                </TextBox.Text>
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="LostFocus">
+                                        <i:InvokeCommandAction Command="{Binding tbBorrower_LostFocusCommmand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </TextBox>-->
+                                        <!--借款人，Edit時不可修改，舊版=tbBorrower-->
+                                        <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
+                                        <StackPanel Orientation="Horizontal" x:Name="spElite" Visibility="Collapsed">
+                                            <Button x:Name="btnElite" ToolTipService.ToolTip="{x:Static lang:Lang.global_txtElite}" Margin="5,0,0,0" Width="43" Height="24" Command="{Binding Path=DataContext.EliteCommand}">
+                                                <Button.ContentTemplate>
+                                                    <DataTemplate>
+                                                        <!--<Image Source="/Rollex;component/Web/Images/icoElite.png" Stretch="Fill" />-->
+                                                    </DataTemplate>
+                                                </Button.ContentTemplate>
+                                            </Button>
+                                            <StackPanel Orientation="Vertical">
+                                                <TextBlock x:Name="txtEliteCardInfo" VerticalAlignment="Center" Margin="5,0,0,0" Foreground="Blue"  Style="{StaticResource LabelStyle}" />
+                                                <TextBlock x:Name="txtEliteCardData" VerticalAlignment="Center" Margin="5,0,0,0" Foreground="Blue"  Style="{StaticResource LabelStyle}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <TextBlock Text="{x:Static lang:Lang.wAgentStaff}"  Visibility="Collapsed"  Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="tbAgentStaff" MaxLength="100" MinWidth="100" Margin="0,0,3,0" Visibility="Collapsed">
+                                            <TextBox.Text>
+                                                <Binding Mode="TwoWay" Path="IOUTranResult.wAgentStaff" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                            </TextBox.Text>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.wIDNo}" Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="tbIdNo" Text="{Binding IOUTranResult.wIDNo}" MaxLength="30" Style="{StaticResource TextBoxStyle}" />
+                                    </StackPanel>
+
+                                    <!--<StackPanel Orientation="Horizontal" Margin="110,0,0,5">
+                            <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
+                        </StackPanel>-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtRefNo}"  Style="{StaticResource LabelStyle}" />
+                                        <TextBox x:Name="tbRefNo" IsReadOnly="{Binding IsReadOnlyRefNo}" IsEnabled="{Binding IsEnableRefNo}" Text="{Binding IOUTranResult.wRefNo,NotifyOnValidationError=True,ValidatesOnExceptions=True}" MaxLength="40" Style="{StaticResource TextBoxStyle}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding RefNo_LostFocusCommmand}"
+                                                                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                    <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" />
+                                </Border>
+                            </StackPanel>
+                            <!--借貸時間  還款時間-->
+                            <StackPanel Orientation="Horizontal" Name="SPDate" Margin="0,0,0,5">
+                                <StackPanel x:Name="spMarkerDate" Visibility="{Binding IsVisMarkerDate}" Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.txtIOUTime}"  Style="{StaticResource LabelStyle}" />
+                                    <TextBlock Text="{Binding IOUTranResult.wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"  Style="{StaticResource LabelStyle}" />
+                                </StackPanel>
+                                <StackPanel x:Name="spReturnAndOrgDate" Visibility="{Binding IsVisReturnAndOrgDate}" Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.txtReturnDateTime}" Style="{StaticResource LabelStyle}" />
+                                    <TextBlock Text="{Binding IOUTranResult.wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"  Style="{StaticResource LabelStyle}" />
+                                    <TextBlock Text="{x:Static lang:Lang.wOrgDate}" Style="{StaticResource LabelStyle}" />
+                                    <TextBlock Text="{Binding IOUTranResult.wOrgDate,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"  Style="{StaticResource LabelStyle}" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="Collapsed">
+                                <TextBlock Text="{x:Static lang:Lang.wDate}"   Style="{StaticResource LabelStyle}" />
+                                <DatePicker MinWidth="100" SelectedDate="{Binding IOUTranResult.wDate,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" />
+                            </StackPanel>
+                            <!--匯率-->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.txtRate}"   Style="{StaticResource LabelStyle}" />
+                                <ComboBox x:Name="cbRate" ItemsSource="{x:Static opt:RateTypeOptLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="120" IsEnabled="{Binding IsRateTypeEnable}">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="RateType" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                            </StackPanel>
+                            <!--借款(萬)-->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <uc:UcAmountView DataContext="{Binding UcAmountVM}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <StackPanel x:Name="spRtnIOUPenalty" Visibility="{Binding IsVisRtnIOUPenalty}" Orientation="Horizontal" Margin="10,0,0,0">
+                                    <TextBlock Text="{x:Static lang:Lang.txtPenaltyRtnAmount10k}"  Style="{StaticResource LabelStyle}" />
+                                    <b:TextBoxEx MinTextValue="0" Text="{Binding MarkerDtlResult.wPenaltyRtnAmount,Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue=''}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}">
+                                    </b:TextBoxEx>
+                                    <!--MinTextValue="{Binding MaxPenaltyRtnAmount}"-->
+                                </StackPanel>
+                                <StackPanel x:Name="spPendingAmount" Visibility="{Binding IsVisPendingAmount}" Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.wPendingAmount}"  Style="{StaticResource LabelStyle}" />
+                                    <TextBlock Text="{Binding Path=IOUTranResult.wPendingAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" VerticalAlignment="Center" TextAlignment="Right" Style="{StaticResource LabelStyle}" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wCreditDay}"  Style="{StaticResource LabelStyle}" />
+                                <b:TextBoxEx Text="{Binding IOUTranResult.wCreditDay, TargetNullValue=''}" IsEnabled="{Binding IsEnableCreditDayRate}" PreviewTextInput="NumberValidationTextBox" Width="50" Style="{StaticResource TextBoxStyle}" />
+
+                                <TextBlock Text="{x:Static lang:Lang.wPenaltyRate}"  Style="{StaticResource LabelStyle}" />
+                                <b:TextBoxEx Text="{Binding IOUTranResult.wPenaltyRate, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="{Binding IsEnableCreditDayRate}" PreviewTextInput="NumberValidationTextBox" Width="50" Style="{StaticResource TextBoxStyle}" />
+                                <Button Command="{Binding EditCreditDayRateCommand}" Style="{StaticResource GridEditButton}" />
+
+                                <CheckBox x:Name="chkBadDebt" VerticalAlignment="Center" HorizontalAlignment="Left" VerticalContentAlignment="Center"
+                                      Content="{x:Static lang:Lang.txtBadDebt}" Margin="35,0,0,0">
+                                    <CheckBox.IsChecked>
+                                        <Binding Mode="TwoWay" Path="IOUTranResult.wBadDebt" Converter="{StaticResource CheckBoxValConverter}"  NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
+                            </StackPanel>
+                            <!--合同編號-->
+                            <StackPanel x:Name="spIOUContractNo"  Visibility="{Binding IsVisIOUContractNo}" Orientation="Horizontal" Margin="0,5,0,10">
+                                <TextBlock Text="{x:Static lang:Lang.txtContractNo}"  Style="{StaticResource LabelStyle}" />
+                                <b:ListBoxEx ItemsSource="{Binding AgentConTractNoLstResult}" Style="{Binding ListBoxStyle_Vertical}" x:Name="lbAgentIOUContactNo" SelectedItem="{Binding SelectedAgentIOUContractNoItem}" SelectedValuePath="wAgentIOUContractNo" SelectionMode="Single" MinWidth="400" MaxWidth="500"  MaxHeight="100"
+                                     HorizontalAlignment="Stretch">
+                                    <b:ListBoxEx.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding wAgentIOUContractNo}" Width="250" Margin="0,5,0,5"  VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding wAgentCode_Display}" Width="150" Margin="0,5,0,5"  VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding wLvlAgentCodeIn}" Width="auto" Margin="0,5,0,5" Visibility="Collapsed"  VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </b:ListBoxEx.ItemTemplate>
+                                    <b:ListBoxEx.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="SelectedAgentIOUContractNo" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </b:ListBoxEx.SelectedValue>
+                                </b:ListBoxEx>
+                            </StackPanel>
+                            <!--Cash合同編號-->
+                            <StackPanel x:Name="spCashIOUContractNo" Visibility="{Binding IsVisCashIOUContractNo}"  Orientation="Horizontal" Margin="0,5,0,10">
+                                <TextBlock Text="{x:Static lang:Lang.txtContractNo}"  Style="{StaticResource LabelStyle}" />
+                                <!--<b:ListBoxEx x:Name="lbAgentCashIOUContactNo" SelectedValuePath="wAgentCashIOUContractNo" SelectionMode="Single" MinWidth="400" MaxHeight="100" HorizontalAlignment="Stretch">
+                                <b:ListBoxEx.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding wAgentCode_Display}" Width="auto" Margin="0,5,0,5" />
+                                            <TextBlock Text="{Binding wAgentIOUContractNo}" Width="auto" Margin="0,5,0,5" />
+                                            <TextBlock Text="{Binding wAgentCodeIn}" Width="auto" Margin="0,5,0,5" Visibility="Collapsed" />
+                                            <TextBlock Text="{Binding wCurDateTim, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Width="135" Foreground="DarkGray" />
+                                            <TextBlock Text="{Binding wCreditBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                            <TextBlock Text="{Binding Path=Str.tenk, Source={StaticResource Lang}}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </b:ListBoxEx.ItemTemplate>
+                                <b:ListBoxEx.SelectedValue>
+                                    <Binding Mode="TwoWay" Path="wAgentIOUContractNo" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                </b:ListBoxEx.SelectedValue>
+                            </b:ListBoxEx>-->
+                                <TextBox x:Name="tbCashIOUContractNo" Width="463" AcceptsReturn="True" MinHeight="25" IsEnabled="False">
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="IOUTranResult.wCashIOUContractNo" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="{x:Static lang:Lang.wRemark}"   Style="{StaticResource LabelStyle}" />
+                                <TextBox x:Name="tbRemark" Style="{StaticResource TextAreaStyle}" Width="463" AcceptsReturn="True" MinHeight="80">
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="IOUTranResult.wRemark" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <!--借貸來源-->
+                                <TextBlock Text="{x:Static lang:Lang.wRollSource}" Style="{StaticResource LabelStyle}" Visibility="{Binding IsVisHiddenIOUSource}" />
+                                <ComboBox x:Name="cbIOUSource" IsEnabled="{Binding IsEnableTranType}" ItemsSource="{Binding IOUSourceOptList}" SelectedItem="{Binding SelectIOUSourceItem}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100" Visibility="{Binding IsVisHiddenIOUSource}">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="IOUTranResult.wRollSource" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+
+                                <!--類型-->
+                                <TextBlock Text="{x:Static lang:Lang.wTranType}"   Style="{StaticResource LabelStyle}"/>
+                                <ComboBox x:Name="cbTranType" IsEnabled="False" ItemsSource="{Binding TranTypeOptList}" SelectedItem="{Binding SelectTranTypeItem}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="IOUTranResult.wTranType" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                            </StackPanel>
+                            <!--歸還類-->
+                            <StackPanel x:Name="spReturnType" Orientation="Horizontal" Margin="0,0,0,5">
+                                <!--借貸類, IsEnabled="False"任何情況下不可修改-->
+                                <TextBlock x:Name="spIOUType" Text="{x:Static lang:Lang.wIOUType}"   Style="{StaticResource LabelStyle}" />
+                                <ComboBox x:Name="cbIOUType" IsEnabled="{Binding IsEnableIOUType}" ItemsSource="{x:Static opt:CashTypeOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="IOUTranResult.wIOUType" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                                <!--ItemsSource="{StaticResource CashTypeLst}"-->
+                                <!--條件類型，Ch個人借貸時不顯示-->
+                                <TextBlock x:Name="spConditionType" Visibility="{Binding IsVisHiddenIsCHType}" Text="{x:Static lang:Lang.wConditionType}"   Style="{StaticResource LabelStyle}" />
+                                <ComboBox x:Name="cbConditionType" Visibility="{Binding IsVisHiddenIsCHType}" IsEnabled="{Binding IsEnabledConditionType}" ItemsSource="{x:Static opt:IOUTranConditionTypeOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="IOUTranResult.wConditionType" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </ComboBox.SelectedValue>
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="SelectionChanged">
+                                            <i:InvokeCommandAction Command="{Binding ConditionType_SelectionChangedCommmand}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </ComboBox>
+                                <!--ItemsSource="{x:Static opt:IOUTranConditionTypeOpt.Options }"-->
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisReturnType}">
+                                    <TextBlock Text="{x:Static lang:Lang.wReturnType}" Style="{StaticResource LabelStyle}" />
+                                    <ComboBox x:Name="cbReturnType" ItemsSource="{x:Static opt:IOUReturnTypeOptLst.Options }" IsEnabled="{Binding IsEnabledReturnType}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100" Margin="0,0,3,0">
+                                        <ComboBox.SelectedValue>
+                                            <Binding Mode="TwoWay" Path="IOUTranResult.wReturnType" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        </ComboBox.SelectedValue>
+                                    </ComboBox>
+                                </StackPanel>
+                            </StackPanel>
+                            <!--ItemsSource="{StaticResource IOUReturnTypeOptLst}"-->
+
+                            <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <uc:UcActionCode x:Name="ucActionCode" Margin="0,0,0,5" KeyDown="tbUpdByActionCode_KeyDown" />
+                        </StackPanel>-->
+                        </StackPanel>
+                    </Border>
+                    <Border BorderThickness="1" CornerRadius="5" BorderBrush="LightGray" Margin="0,0,5,5" Padding="10" Width="135" VerticalAlignment="Stretch" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="{x:Static lang:Lang.txtAllBorrower}" VerticalAlignment="Center" TextAlignment="Center" Width="100"  Style="{StaticResource LabelStyle}" />
+                            <b:ListBoxEx x:Name="lbPreviousBorrowers" Height="341" DisplayMemberPath="wCustCName" SelectedValuePath="IOUTranResult.wCustCName" MinWidth="100" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel>
+                        <StackPanel Visibility="{Binding IsVisReturnRecords}">
+                            <TextBlock Text="{x:Static lang:Lang.txtLimit}" VerticalAlignment="Center" FontWeight="Bold" DockPanel.Dock="Top" />
+                            <!--dgAgentCredit-->
+                            <b:ListViewEx x:Name="lvAgentCredit" ItemsSource="{Binding AgentCreditLstResult}"
+                              SelectionMode="Single" Tag="AgentCreditModel"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              VerticalAlignment="Stretch" HorizontalAlignment="Left">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvMarker}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wDesc}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wTotalCredit_10K}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Margin="2" VerticalAlignment="Center" Style="{StaticResource FlatButtonStyle}" IsEnabled="{Binding IsEnable}"
+                                                        Command="{Binding Path=DataContext.AgentCreditPopupCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}">
+                                                        <TextBlock Text="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"></TextBlock>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="" Width="100">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wURemark,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:CreditTranURemarkLst.Options }}" Foreground="Red"></TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+                                        <!--跟舊版不一致<GridViewColumn Header="">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wRefNo,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" FontSize="16"></TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>-->
+
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wOsIOUAmt,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.wOutstandingGroup}" />
+
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCreditRemain,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.wTotalCreditLeftGroup}" />-->
+                                        <GridViewColumn Header="{x:Static lang:Lang.wOutstandingGroup}" Width="150">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wOsIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="{x:Static lang:Lang.wTotalCreditLeftGroup}" Width="150">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wCreditRemain, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding IsVisShowCompAllStatusDtl}">
+                            <StackPanel Margin="-10,0,0,0">
+                                <uc:UcCompanyView DataContext="{Binding UcCompAllStatusVM}" />
+                            </StackPanel>
+                            <b:ListViewEx x:Name="lvAgentSummaryComp" Tag="GetAgentChipSummary_AmountByCurrCodeResult" ItemsSource="{Binding AgentChipSummary_AmountByCurrCodeResult}">
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <!--wCurrCName-->
+                                        <GridViewColumn Width="150" Header="{x:Static lang:Lang.wCurrCName_AgentSummary}" DisplayMemberBinding="{Binding wCurrCName}" />
+                                        <!--wBAmount  存卡-->
+                                        <GridViewColumn Width="150" Header="{x:Static lang:Lang.wBAmount_10k}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_ChipTranB" />
+                                                                        <Binding Source="B" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <!--wHoldChipAmt 凍結存卡-->
+                                        <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtHoldChipAmt10K}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_HoldChipAmt" />
+                                                                        <Binding  Path="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <!--wIAmount 存單 -->
+                                        <GridViewColumn Width="150" Header="{x:Static lang:Lang.wIAmount_10k}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wIAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_ChipTranI" />
+                                                                        <Binding Source="I" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                            <Grid Margin="0,0,0,3" Style="{StaticResource GridStyle}">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch" Visibility="Collapsed">
+                                    <Border Height="30" Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wPenalty}" Style="{StaticResource TextStyle_AgentSummary_Label}">
+                                        </TextBlock>
+                                    </Border>
+                                </Border>
+                                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}" Visibility="Collapsed">
+                                    <Border Width="900" Style="{StaticResource BorderStyle_OddRow}">
+
+                                        <b:ListBoxEx ItemsSource="{Binding AgentSummaryCompAll_Penalty}" SelectionMode="Single"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"  Width="1260"  Height="30" BorderThickness="0" Margin="0,0,10,0">
+                                            <b:ListBoxEx.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel Orientation="Horizontal" IsItemsHost="True" />
+                                                </ItemsPanelTemplate>
+                                            </b:ListBoxEx.ItemsPanel>
+                                            <b:ListBoxEx.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" Margin="1,0,0,0" Background="Transparent">
+                                                        <TextBlock Text="{Binding wCurrCode}"  Style="{StaticResource TextStyle_Data}" />
+                                                        <TextBlock Text="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Margin="3,0,0,0" Style="{StaticResource TextStyle_Data}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </b:ListBoxEx.ItemTemplate>
+                                            <b:ListBoxEx.ItemContainerStyle>
+                                                <Style TargetType="ListBoxItem">
+                                                    <Setter Property="Padding" Value="0"></Setter>
+                                                    <Setter Property="Margin" Value="3"></Setter>
+                                                </Style>
+                                            </b:ListBoxEx.ItemContainerStyle>
+                                        </b:ListBoxEx>
+                                    </Border>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- 還款記錄 -->
+                        <AdornerDecorator>
+                            <DockPanel Margin="5,10,0,0" Visibility="{Binding IsVisReturnRecords}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                                <Grid DockPanel.Dock="Top">
+                                    <TextBlock Text="{x:Static lang:Lang.txtReturnRecords}" VerticalAlignment="Center" FontWeight="Bold" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding TotalItemCount, Converter={StaticResource SmallerThanHiddenConverter}, ConverterParameter=0}">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtNumberOfRecord}" />
+                                        <TextBlock Text="{Binding ReturnLstRecordCount}" VerticalAlignment="Center" Margin="5, 0" />
+                                    </StackPanel>
+                                </Grid>
+                                <b:ListViewEx x:Name="lvIOUTranReturn" ItemsSource="{Binding IOUTranReturnLstResult}"
+                              SelectionMode="Single" Tag="GetIOUTran_Return_MarkerDtlResult"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              VerticalAlignment="Stretch">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="SelectionChanged">
+                                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvIOUTranReturn}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Command="{Binding Path=DataContext.DeleteReturnCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+    CommandParameter="{Binding}" Style="{StaticResource GridDelButton}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+
+                                            <GridViewColumn DisplayMemberBinding="{Binding wAmount,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.txtIOUReturn_10K}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wPenaltyRtnAmount,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.txtPenaltyRtnAmount10k}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wReturnType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUReturnTypeOptLst.Options}}"
+                                                    Header="{x:Static lang:Lang.wReturnType}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding  wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                                                    Header="{x:Static lang:Lang.global_txtCurDateTime}" />
+                                            <GridViewColumn   DisplayMemberBinding="{Binding wBorrower}"
+                                                          sc:GridViewColumnVisibilityManager.IsVisible="{Binding IsVisibleMarkerBorrower}"
+                                                    Header="{x:Static lang:Lang.wSettleMan}" />
+                                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}" />
+                                            <!-- <GridViewColumn DisplayMemberBinding="{Binding  wCompCName}" -->
+                                            <GridViewColumn DisplayMemberBinding="{Binding  wCageCName}"
+                                                    Header="{x:Static lang:Lang.wComp}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding  wUserName}"
+                                                    Header="{x:Static lang:Lang.wUpdBy}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </DockPanel>
+                        </AdornerDecorator>
+
+                        <!-- 相關借貸 -->
+                        <ctrl:UcCfRelatedIOUView Visibility="{Binding IsVisUcRelatedIOU}" DataContext="{Binding UcCfRelatedIOUVM}" Margin="0,3,0,0" HorizontalAlignment="Left" />
+                        <StackPanel HorizontalAlignment="Left">
+                            <Button  Command="{Binding CentroidPersonCheckCommand}" Content="{x:Static lang:Lang.global_txtCentroidPersonCheck}" 
+                                        Width="140" Height="40" Style="{StaticResource ButtonStyle_Global}" HorizontalAlignment="Center" Visibility="{Binding Vis_Centroid,Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

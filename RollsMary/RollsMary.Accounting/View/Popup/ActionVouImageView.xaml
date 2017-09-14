@@ -1,0 +1,53 @@
+﻿<local:BaseCore x:Class="RollsMary.Accounting.View.Popup.ActionVouImageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base" 
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <AdornerDecorator>
+            <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                          ItemsSource="{Binding VouImageLst,Mode=OneWay}"
+                          SelectionMode="Single">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource ButtonStyle_ListView_Del}" Command="{Binding DataContext.DeleteCommand,RelativeSource={RelativeSource FindAncestor,AncestorType=b:ListViewEx}}" CommandParameter="{Binding}"
+                                    Visibility="{Binding DataContext.IsManage,RelativeSource={RelativeSource FindAncestor,AncestorType=b:ListViewEx},Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Tag="{Binding Path=wTitle}" Command="{Binding DataContext.ViewImageCommand,
+                                    RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}" 
+                                        CommandParameter="{Binding}" Margin="2,0,3,0" BorderThickness="0"   MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Image Source="{Binding wImageByteArray,Mode=OneWay,Converter={StaticResource ByteToBitmapImageConverter}}" MaxHeight="200" MaxWidth="300" HorizontalAlignment="Left">
+                                            <!--<Image.InputBindings>
+                                            <MouseBinding  Command="{Binding ViewImageCommand,RelativeSource={RelativeSource FindAncestor,AncestorType=b:ListViewEx}}" CommandParameter="{Binding}"
+                                                   MouseAction="LeftClick"/>
+                                        </Image.InputBindings>-->
+                                        </Image>
+                                    </Button>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

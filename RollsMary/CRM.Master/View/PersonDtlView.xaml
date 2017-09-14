@@ -1,0 +1,528 @@
+﻿<local:BaseCore
+    x:Class="CRM.Master.View.PersonDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:providers="clr-namespace:CRM.Master.Provider"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <providers:NationalitySuggestionProvider x:Key="NationalitySuggestionProvider" />
+        <DataTemplate x:Key="AutoTemplate">
+            <Grid>
+                <TextBlock Text="{Binding Path=Title}" />
+            </Grid>
+        </DataTemplate>
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <Style
+                    x:Key="TextBoxDerivedStyle"
+                    BasedOn="{StaticResource TextBoxStyle}"
+                    TargetType="TextBox">
+                    <Setter Property="Width" Value="220" />
+                </Style>
+                <Style x:Key="LabelStyle" TargetType="TextBlock">
+                    <Setter Property="FontSize" Value="16" />
+                    <Setter Property="VerticalAlignment" Value="Top" />
+                    <Setter Property="Padding" Value="5" />
+                    <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                    <Setter Property="Margin" Value="10,0,0,0" />
+                    <Setter Property="Width" Value="170" />
+                </Style>
+
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <DockPanel Margin="10,0,0,0" DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typePERSONDTL_Core}" />
+        </DockPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <ResourceDictionary>
+                        <ResourceDictionary.MergedDictionaries>
+                            <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                        </ResourceDictionary.MergedDictionaries>
+                        <convert:CRMDateConverter x:Key="DateConverterKey" />
+                        <convert:CRMStatusConverter x:Key="StatusConverterKey" />
+                        <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
+                        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+                    </ResourceDictionary>
+                </DockPanel.Resources>
+                <StackPanel>
+                    <StackPanel
+                        Margin="60,10,0,0"
+                        IsEnabled="{Binding IsActive}"
+                        Orientation="Vertical">
+                        <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
+                    </StackPanel>
+                    <DockPanel>
+                        <StackPanel Margin="10,0,0,10" Orientation="Vertical">
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Width="170" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wCName}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding PersonResultData.wCName,StringFormat='#,#'.}" />
+                                <TextBlock
+                                    Width="170"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.txtwEname}" />
+                                </TextBlock>
+                                <TextBox
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource TextBoxDerivedStyle}"
+                                    Text="{Binding PersonResultData.wEName,StringFormat='#,#'.}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Width="170" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wNickName}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding PersonResultData.wNickname,StringFormat='#,#'.}" />
+                                <TextBlock
+                                    Width="170"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wRole}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    IsEnabled="False"
+                                    ItemsSource="{Binding PersonRoleLst}"
+                                    SelectedValue="{Binding PersonResultData.wRole, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Width="170" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wSpeakLangCd}" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding PersonSpeakLangLst}"
+                                    SelectedValue="{Binding PersonResultData.wSpeakLangCd, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                                <TextBlock
+                                    Width="170"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wWritenLangCd}" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding PersonTextLangLst}"
+                                    SelectedValue="{Binding PersonResultData.wWritenLangCd, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Width="170" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wGender}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding PersonGenderList}"
+                                    SelectedValue="{Binding PersonResultData.wGender, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                                <TextBlock
+                                    Width="170"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wBirthDate}" />
+                                </TextBlock>
+                                <TextBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding PersonResultData.wBirthdate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                    <i:Interaction.Behaviors>
+                                        <basebehav:ClickSelectAllBehavior />
+                                    </i:Interaction.Behaviors>
+                                </TextBox>
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Width="170" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wNationality}" />
+                                </TextBlock>
+                                <editors:AutoCompleteTextBox
+                                    Width="220"
+                                    Height="26"
+                                    HorizontalAlignment="Left"
+                                    CharacterCasing="Upper"
+                                    DisplayMember="Title"
+                                    IsEnabled="{Binding IsDebitServiceCounterEnable}"
+                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                    MaxLength="50"
+                                    Provider="{StaticResource ResourceKey=NationalitySuggestionProvider}"
+                                    Text=""
+                                    Watermark="">
+                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            Path="SelectedNationality"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True" />
+                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                </editors:AutoCompleteTextBox>
+                                <TextBlock
+                                    Width="170"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wProvince}" />
+                                </TextBlock>
+                                <TextBox
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource TextBoxDerivedStyle}"
+                                    Text="{Binding PersonResultData.wProvince,StringFormat='#,#'.}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Width="170" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wAddress}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding PersonResultData.wAddress,StringFormat='#,#'.}" />
+                                <TextBlock
+                                    Width="170"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wTelBusiness}" />
+                                </TextBlock>
+                                <b:TextBoxEx
+                                    Margin="5,0,0,0"
+                                    RegularText="[0-9.\+\-]+"
+                                    Style="{StaticResource TextBoxDerivedStyle}"
+                                    Text="{Binding wtxtTelBusiness,StringFormat='#,#'.}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Width="170" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wTelHome}" />
+                                </TextBlock>
+                                <b:TextBoxEx
+                                    RegularText="[0-9.\+\-]+"
+                                    Style="{StaticResource TextBoxDerivedStyle}"
+                                    Text="{Binding wtxtTelHome,StringFormat='#,#'.}" />
+                                <TextBlock
+                                    Width="170"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wTelOther}" />
+                                </TextBlock>
+                                <b:TextBoxEx
+                                    Margin="5,0,0,0"
+                                    RegularText="[0-9.\+\-]+"
+                                    Style="{StaticResource TextBoxDerivedStyle}"
+                                    Text="{Binding wtxtTelOther,StringFormat='#,#'.}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Width="170" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wStatus}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding PersonStatusLst}"
+                                    SelectedValue="{Binding PersonResultData.wStatus, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                        </StackPanel>
+                        <!--  Updated By User Control  -->
+                        <DockPanel Margin="10,2,10,0" DockPanel.Dock="Top">
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                DockPanel.Dock="Top"
+                                FontWeight="Bold"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wCreateDate}" />
+                            <Border
+                                Width="auto"
+                                Margin="10,5,0,0"
+                                BorderBrush="Black"
+                                BorderThickness="1"
+                                DockPanel.Dock="Top" />
+                            <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" DockPanel.Dock="Top" />
+                        </DockPanel>
+                    </DockPanel>
+                    <DockPanel Margin="10,10,10,5" Visibility="{Binding IsClientSettingInfo, Converter={StaticResource VisiblityConverter}}">
+                        <StackPanel IsEnabled="{Binding IsActive}">
+                            <Grid Margin="0,0,0,5">
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    FontWeight="Bold"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.wPersonTravelDoclist}" />
+                                <Button
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding AddPersonTravelDoc}"
+                                    Style="{StaticResource GridAddButton}" />
+                            </Grid>
+                            <Border BorderBrush="Black" BorderThickness="0,2,0,0">
+                                <b:ListViewEx
+                                    x:Name="lvPersonTravelDoc"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                    b:GridViewSort.DataSort="True"
+                                    ItemsSource="{Binding PersonTravelDocLstData}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                    SelectionMode="Single"
+                                    Tag="PersonTravelDocData">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn Header="">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Button
+                                                                Command="{Binding Path=DataContext.editPersonTravelDoc, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                            <Button
+                                                                Command="{Binding Path=DataContext.removePersonTravelDoc, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                                CommandParameter="{Binding}"
+                                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCName}">
+                                                <GridViewColumn.HeaderTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock>
+                                                            <Run Text="{x:Static lang:Lang.wClient}" />
+                                                            <Run Text="/" />
+                                                            <Run Text="{x:Static lang:Lang.wAuthoize}" />
+                                                        </TextBlock>
+                                                    </DataTemplate>
+                                                </GridViewColumn.HeaderTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wEnglishPinyin}" Header="{x:Static lang:Lang.wEnglishNamePinyin}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wDocumentName}" Header="{x:Static lang:Lang.wTravDocType}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.wTravelDocNo}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wIssueName}" Header="{x:Static lang:Lang.wPlaceOfIssue}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}" Header="{x:Static lang:Lang.wStatus}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel Margin="10,10,10,5" Visibility="{Binding IsClientSettingInfo, Converter={StaticResource VisiblityConverter}}">
+                        <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsActive}">
+                            <Grid Margin="0,0,0,5">
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    FontWeight="Bold"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.wPersonMemberCasinoCard}" />
+                                <Button
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding AddPersonMemberCard}"
+                                    Style="{StaticResource GridAddButton}" />
+                            </Grid>
+                            <Border BorderBrush="Black" BorderThickness="0,2,0,0">
+                                <b:ListViewEx
+                                    x:Name="lvCasinoCard"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                    b:GridViewSort.DataSort="True"
+                                    ItemsSource="{Binding CasinoCardLstData}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                    SelectionMode="Single"
+                                    Tag="CasinoCardResultData">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn Header="">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Button
+                                                                Command="{Binding Path=DataContext.editCasinoCard, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                CommandParameter="{Binding}"
+                                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                            <Button
+                                                                Command="{Binding Path=DataContext.removeCasinoCard, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                                CommandParameter="{Binding}"
+                                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCName}">
+                                                <GridViewColumn.HeaderTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock />
+                                                    </DataTemplate>
+                                                </GridViewColumn.HeaderTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wPersonCName}" Header="{x:Static lang:Lang.wClientName}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCardType}" Header="{x:Static lang:Lang.wCardName}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCardNo}" Header="{x:Static lang:Lang.wCardNo}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wStatusName}" Header="{x:Static lang:Lang.wStatus}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel Margin="10,10,10,5" Visibility="{Binding IsClientSettingInfo, Converter={StaticResource VisiblityConverter}}">
+                        <StackPanel IsEnabled="{Binding IsActive}" Orientation="Vertical">
+                            <Grid Margin="0,0,0,5">
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    FontWeight="Bold"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.wPersonRelationshiplist}" />
+                                <Button
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding AddPersonRelationship}"
+                                    Style="{StaticResource GridAddButton}" />
+                            </Grid>
+                            <Border BorderBrush="Black" BorderThickness="0,2,0,0">
+                                <b:ListViewEx
+                                    x:Name="lvPersonRelationshipLstData"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                    b:GridViewSort.DataSort="True"
+                                    ItemsSource="{Binding PersonRelationshipLstData}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                    SelectionMode="Single"
+                                    Tag="PersonRelationshipLstData">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn Header="">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Button
+                                                                Command="{Binding Path=DataContext.editPersonRelationship, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                CommandParameter="{Binding}"
+                                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                            <Button
+                                                                Command="{Binding Path=DataContext.removePersonRelationship, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                                CommandParameter="{Binding}"
+                                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCName}">
+                                                <GridViewColumn.HeaderTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock />
+                                                    </DataTemplate>
+                                                </GridViewColumn.HeaderTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wPersonCName}" Header="{x:Static lang:Lang.wClientName}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wRelatedPersonCName}" Header="{x:Static lang:Lang.wRelatedClientName}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wRelationTypeName}" Header="{x:Static lang:Lang.wRelationship}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}" Header="{x:Static lang:Lang.wStatus}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
+                    <!--<DockPanel Margin="10,10,10,5" Visibility="{Binding IsClientSettingInfo, Converter={StaticResource VisiblityConverter}}">
+                        <StackPanel IsEnabled="{Binding IsActive}" Orientation="Vertical">
+                            <Grid Margin="0,0,0,5">
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    FontWeight="Bold"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.wPersonPreferencelist}" />
+                                <Button
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding AddPersonPreference}"
+                                    Style="{StaticResource GridAddButton}" />
+                            </Grid>
+                            <Border BorderBrush="Black" BorderThickness="0,2,0,0">
+                                <b:ListViewEx
+                                    x:Name="lvPersonPersonPreferenceLstData"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                    b:GridViewSort.DataSort="True"
+                                    ItemsSource="{Binding PersonPersonPreferenceLstData}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                    SelectionMode="Single"
+                                    Tag="PersonPersonPreferenceLstData">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn Header="">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Button
+                                                                Command="{Binding Path=DataContext.editPersonPreference, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                CommandParameter="{Binding}"
+                                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                            <Button
+                                                                Command="{Binding Path=DataContext.removePersonPreference, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                                CommandParameter="{Binding}"
+                                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCName}">
+                                                <GridViewColumn.HeaderTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock />
+                                                    </DataTemplate>
+                                                </GridViewColumn.HeaderTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wPersonCName}" Header="{x:Static lang:Lang.wClientName}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wPerferenceTypeName}" Header="{x:Static lang:Lang.wPreferenceType}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wPerferenceSubTypeName}" Header="{x:Static lang:Lang.wPreferenceSubtype}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>-->
+                </StackPanel>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

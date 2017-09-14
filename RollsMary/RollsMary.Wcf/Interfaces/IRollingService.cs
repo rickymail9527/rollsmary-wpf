@@ -1,0 +1,330 @@
+﻿using RollsMary.Data.RequestModels.Rolling;
+using RollsMary.Wcf.Behaviors;
+using RollsMary.Wcf.ResponseModels.Rolling;
+using System.ServiceModel;
+using System.ServiceModel.Web;
+
+namespace RollsMary.Wcf.Interfaces {
+
+    [ServiceContract]
+    public interface IRollingService {
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranForUpdateByCage")]
+        GetRollTranForUpdateByCageRp GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlForUpdate")]
+        GetRollTranDtlForUpdateRp GetRollTranDtlForUpdate(GetRollTranDtlForUpdateRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlRatio")]
+        GetRollTranDtlRatioRp GetRollTranDtlRatio(GetRollTranDtlRatioRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUTranForRollingRef")]
+        GetIOUTranForRollingRefRp GetIOUTranForRollingRef(GetIOUTranForRollingRefRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUTranForRollingUpdate")]
+        GetIOUTranForRollingUpdateRp GetIOUTranForRollingUpdate(GetIOUTranForRollingUpdateRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentInfoForRolling")]
+        GetAgentInfoForRollingRp GetAgentInfoForRolling(GetAgentInfoForRollingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterRollingRollTran")]
+        GetCounterRollingRollTranRp GetCounterRollingRollTran(GetCounterRollingRollTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetForeignTranDtl_RollingRt")]
+        GetForeignTranDtl_RollingRp GetForeignTranDtl_Rolling(GetForeignTranDtl_RollingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingTranDtl")]
+        string SetRollingTranDtl(SetRollingTranDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingTranDtlUpd")]
+        string SetRollingTranDtlUpd(SetRollingTranDtlUpdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOperationCounterBalAudit")]
+        GetOperationCounterBalAuditRp GetOperationCounterBalAudit(GetOperationCounterBalAuditRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUTranForCounter")]
+        GetIOUTranForCounterRp GetIOUTranForCounter(GetIOUTranForCounterRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSpecialIOUTranForCounter")]
+        GetSpecialIOUTranForCounterRp GetSpecialIOUTranForCounter(GetSpecialIOUTranForCounterRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCapitalTranForCounter")]
+        GetCapitalTranForCounterRp GetCapitalTranForCounter(GetCapitalTranForCounterRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlForCounter")]
+        GetRollTranDtlForCounterRp GetRollTranDtlForCounter(GetRollTranDtlForCounterRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOperateRollingForCounter")]
+        GetOperateRollingForCounterRp GetOperateRollingForCounter(GetOperateRollingForCounterRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetChipTranForCounter")]
+        GetChipTranForCounterRp GetChipTranForCounter(GetChipTranForCounterRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterBal")]
+        GetCounterBalRp GetCounterBal(GetCounterBalRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterChipTranLst")]
+        GetCounterChipTranLstRp GetCounterChipTranLst(GetCounterChipTranLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterBalAudit")]
+        GetCounterBalAuditRp GetCounterBalAudit(GetCounterBalAuditRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterChipTran")]
+        GetCounterChipTranRp GetCounterChipTran(GetCounterChipTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterRollInfo")]
+        GetCounterRollInfoRp GetCounterRollInfo(GetCounterRollInfoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterBalDtl")]
+        GetCounterBalDtlRp GetCounterBalDtl(GetCounterBalDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetOperationCounterBal")]
+        string SetOperationCounterBal(SetOperationCounterBalRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterBalDetails")]
+        GetCounterBalDetailsRp GetCounterBalDetails(GetCounterBalDetailsRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCounterBalDtl")]
+        SetCountbalDtlRp SetCounterBalDtl(SetCounterBalDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingTran")]
+        GetRollingTranRp GetRollingTran(GetRollingTranRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlByTranNo")]
+        GetRollingTranDtlByTranNoRp GetRollTranDtlByTranNo(GetRollingTranDtlByTranNoRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterRollingPrincipalDtl")]
+        GetCounterRollingPrincipalDtlRp GetCounterRollingPrincipalDtl(GetCounterRollingPrincipalDtlRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/UpdateRollTranDtlOperate")]
+        string UpdateRollTranDtlOperate(UpdateRollTranDtlOperateRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ERollTranRecordInsertXML")]
+        ERollTranRecordInsertXMLRp ERollTranRecordInsertXML(ERollTranRecordInsertXMLRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CounterRollOutSide")]
+        string CounterRollOutSide(CounterRollOutSideRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GenAccessToken")]
+        ResponseModels.GenAccessTokenRp GenAccessToken(RollsMary.Data.RequestModels.GenAccessTokenRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ExcelExport")]
+        ResponseModels.Report.GetExcelExportRp ExcelExport(RollsMary.Data.RequestModels.GetExcelExportRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ActiveRpt")]
+        ResponseModels.Report.GetActiveRptRp ActiveRpt(RollsMary.Data.RequestModels.GetExcelExportRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompSummary")]
+        GetCompSummaryRp GetCompSummary(GetCompSummaryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompSummaryTotal")]
+        GetCompSummaryTotalRp GetCompSummaryTotal(GetCompSummaryTotalRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCounterBal")]
+        string SetCounterBal(SetCounterBalRt pRt);
+
+        #region "CounterBalV2"
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCounterBalV3")]
+        SetCounterBalV3Rp SetCounterBalV3(SetCounterBalV3Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterRollInfoV2")]
+        GetCounterRollInfoV2Rp GetCounterRollInfoV2(GetCounterRollInfoV2Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterBalAuditV2")]
+        GetCounterBalAuditV2Rp GetCounterBalAuditV2(GetCounterBalAuditV2Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterChipTranV2")]
+        GetCounterChipTranV2Rp GetCounterChipTranV2(GetCounterChipTranV2Rt pRt);
+
+        //GetCounterCustChipTran
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterCustChipTran")]
+        GetCounterCustChipTranRp GetCounterCustChipTran(GetCounterCustChipTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCounterBalAuditV2")]
+        ResponseModels.SetBaseRp SetCounterBalAuditV2(SetCounterBalAuditV2Rt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompSummaryTotal_AppsPay")]
+        GetCompSummaryTotal_AppsPayRp GetCompSummaryTotal_AppsPay(GetCompSummaryTotal_AppsPayRt pRt);
+
+        #endregion "CounterBalV2"
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRemoteOperation")]
+        GetRemoteOperationRp GetRemoteOperation(GetRemoteRollingLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetActionRemoteOperation")]
+        SetActionRemoteOperationRp SetActionRemoteOperation(SetActionRemoteOperationRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetActionRemoteRollingRt")]
+        GetActionRemoteRollingRp GetActionRemoteRolling(GetActionRemoteRollingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerChipTranForCounter")]
+        GetCustomerChipTranForCounterRp GetCustomerChipTranForCounter(GetCustomerChipTranForCounterRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/UpdateTelbStatus")]
+        UpdateTelbStatusRp UpdateTelbStatus(UpdateTelbStatusRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/PropsChipFundIn")]
+        PropsChipFundInRp PropsChipFundIn(PropsChipFundInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentBPlayRollInfo")]
+        GetAgentBPlayRollInfoRp GetAgentBPlayRollInfo(GetAgentBPlayRollInfoRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCash")]
+        GetRollingCashRp GetRollingCash(GetRollingCashRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMCustomerTelbLogBySessionID")]
+        GetMCustomerTelbLogBySessionIDRp GetMCustomerTelbLogBySessionID(GetMCustomerTelbLogBySessionIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerTelebetLog_Rolling")]
+        GetCustomerTelebetLog_RollingRp GetCustomerTelebetLog_Rolling(GetCustomerTelebetLog_RollingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessCustExternalRoll")]
+        SetProcessCustExternalRollRp SetProcessCustExternalRoll(SetProcessCustExternalRollRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCounterRollingCheckOut")]
+        SetCounterRollingCheckOutRp SetCounterRollingCheckOut(SetCounterRollingCheckOutRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCounterRolling")]
+        SetCounterRollingRp SetCounterRolling(SetCounterRollingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetRollingRequest")]
+        SetTelebetRollingRequestRp SetTelebetRollingRequest(SetTelebetRollingRequestRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetRollingRequest")]
+        GetTelebetRollingRequestRp GetTelebetRollingRequest(GetTelebetRollingRequestRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTbRolling")]
+        GetRollTranTBListRp GetTbRolling(GetRollTranTBListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentFollowForMDClient")]
+        SetAgentFollowForMDClientRp SetAgentFollowForMDClient(SetAgentFollowForMDClientRt pRt);
+    }
+}

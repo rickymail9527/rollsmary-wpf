@@ -1,0 +1,140 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.UcPassengerInfoLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/ListView_Template.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+        <!--  Page Title Name  -->
+        <TextBlock
+            Margin="10,0,0,0"
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{Binding TitleName}" />
+
+        <!--  To bind Status list to DropDown field  -->
+        <local:SearchPanelView
+            d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
+                                             Type=design:SearchPanelViewModel}"
+            DataContext="{Binding SearchPanelVM}"
+            DockPanel.Dock="Top" />
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView
+                x:Name="pvBookingCheckIn"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>
+
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
+                    <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                </DockPanel.Resources>
+
+                <b:ListViewEx
+                    x:Name="lvPassengerInfoLst"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    b:GridViewSort.DataSort="True"
+                    b:GridViewSort.PagerObj="{Binding ElementName=lvPassengerInfoLst}"
+                    ContextMenu="{StaticResource Template_ContextMenu_All}"
+                    ItemsSource="{Binding PassengerInfoLstResultData}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single"
+                    Tag="PassengerInfoList">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                Command="{Binding Path=DataContext.EditPassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <Button
+                                                Command="{Binding Path=DataContext.DeletePassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                IsEnabled="False"
+                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAccount}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wBookingRefNo}" Header="{x:Static lang:Lang.wPassengerRefNo}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wClient}" Header="{x:Static lang:Lang.wClients}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wGender}" Header="{x:Static lang:Lang.wSexMF}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wClientIdCode}" Header="{x:Static lang:Lang.wIdtyClient}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocType}" Header="{x:Static lang:Lang.wTravelDocType}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wTravelDocNo}" />
+                            <GridViewColumn
+                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsHeliPassenger}"
+                                DisplayMemberBinding="{Binding wRoute}"
+                                Header="{x:Static lang:Lang.wRoute}" />
+
+                            <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsHeliPassenger}" Header="{x:Static lang:Lang.wStatus}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wStatusCode, Mode=OneWay, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HELICOPTER_TICKET_STATUS'}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsPrivatePlanePassenger}" Header="{x:Static lang:Lang.wStatus}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wStatusCode, Mode=OneWay, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMMON_STATUS'}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsVisaPassenger}" Header="{x:Static lang:Lang.wStatus}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wStatusCode, Mode=OneWay, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='VISA_PASSENGER_STATUS'}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatusCode,Converter={StaticResource CRMLookupConverterKey},ConverterParameter='AIR_TICKET_STATUS'}" />-->
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wUpdByCName"
+                                DisplayMemberBinding="{Binding wUpdByCName}"
+                                Header="{x:Static lang:Lang.wUpdBy}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

@@ -1,0 +1,65 @@
+﻿CREATE TABLE [dbo].[eBooking] (
+    [RowID]                BIGINT           NOT NULL,
+    [wBookingType]         VARCHAR (30)     NOT NULL,
+    [wRefNo]               VARCHAR (30)     NOT NULL,
+    [GUID]                 UNIQUEIDENTIFIER NOT NULL,
+    [wReqCounterRid]       BIGINT           NOT NULL,
+    [wDebitCounterRid]     BIGINT           NOT NULL,
+    [wReqAgentCodeIn]      VARCHAR (14)     NOT NULL,
+    [wDebitAgentCodeIn]    VARCHAR (14)     NOT NULL,
+    [wReqCustomerRid]      BIGINT           NOT NULL,
+    [wDebitCustomerRid]    BIGINT           NOT NULL,
+    [wReqDepartment]       VARCHAR (30)     NOT NULL,
+    [wReqUserRid]          BIGINT           NOT NULL,
+    [wAsstBooker]          NVARCHAR (50)    NOT NULL,
+    [wAssBookerTel]        VARCHAR (100)    NOT NULL,
+    [wApprovalAgentCodeIn] VARCHAR (14)     NOT NULL,
+    [wDebitDt]             DATETIME2 (7)    NOT NULL,
+    [wExpDt]               DATETIME2 (7)    NOT NULL,
+    [wCancelDebitDt]       DATETIME2 (7)    NULL,
+    [wCancelReasonCd]      VARCHAR (30)     NULL,
+    [wCancelBy]            BIGINT           NULL,
+    [wCancelDt]            DATETIME2 (7)    NULL,
+    [wCrtDt]               DATETIME2 (7)    NOT NULL,
+    [wCrtBy]               BIGINT           NOT NULL,
+    [wUpdDt]               DATETIME2 (7)    NOT NULL,
+    [wUpdBy]               BIGINT           NOT NULL,
+    [wTravePkgRid]         BIGINT           DEFAULT ((0)) NOT NULL,
+    [wEventCodeRid]        BIGINT           NOT NULL,
+    [wAsstBookerEmail]     NVARCHAR (50)    CONSTRAINT [DF_eBooking_wAsstBookerEmail] DEFAULT ('') NOT NULL,
+    [wDeptFollwedCd]       VARCHAR (30)     CONSTRAINT [DF_eBooking_wDeptFollwedCd] DEFAULT ('') NOT NULL,
+    [wStaffFollwedRid]     BIGINT           CONSTRAINT [DF_eBooking_wStaffFollwedRid] DEFAULT ((-1)) NOT NULL,
+    [wStaffTelephone]      VARCHAR (100)    CONSTRAINT [DF_eBooking_wStaffTelephone] DEFAULT ('') NOT NULL,
+    [wOwnerAuthTelephone]  VARCHAR (100)    CONSTRAINT [DF_eBooking_wOwnerAuthTelephone] DEFAULT ('') NOT NULL,
+    [wOtherReason]         NVARCHAR (200)   CONSTRAINT [DF_eBooking_wOtherReason] DEFAULT ('') NOT NULL,
+    [wDepositAmt]          NUMERIC (18, 4)  CONSTRAINT [DF_eBooking_wDepositAmt] DEFAULT ((0)) NOT NULL,
+    CONSTRAINT [PK_eBooking] PRIMARY KEY CLUSTERED ([RowID] ASC)
+);
+
+
+
+
+
+
+
+
+
+
+GO
+
+
+
+GO
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBooking_01]
+    ON [dbo].[eBooking]([wDebitDt] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBooking_02]
+    ON [dbo].[eBooking]([wDebitDt] ASC)
+    INCLUDE([RowID], [wDebitAgentCodeIn], [wDebitCounterRid]);
+

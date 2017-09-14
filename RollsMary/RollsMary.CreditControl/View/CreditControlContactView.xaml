@@ -1,0 +1,283 @@
+﻿<local:BaseCore x:Class="RollsMary.CreditControl.View.CreditControlContactView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"  
+        mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        
+        <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Width" Value="100" />
+            <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=IsSelected}"/>
+        </Style>
+
+    </local:BaseCore.Resources>
+    <StackPanel Margin="0,0,0,30">
+        <StackPanel>
+            <TextBlock Text="{x:Static lang:Lang.txtCreditControlContact}" Style="{StaticResource TextStyle_ModuleHeader}" />
+        </StackPanel>
+        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+            <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
+        </StackPanel>
+
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Left" DataContext="{Binding ContactResult}">
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.txtContactPerson}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox ItemsSource="{Binding Path=DataContext.ContactPersonData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}" 
+                              SelectedValue="{Binding wContactPersonRID}" SelectedValuePath="RowID" DisplayMemberPath="wCName" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wContactMethod}" Style="{StaticResource LabelStyle}" />
+                    <b:ListBoxEx SelectedValue="{Binding wType}" ItemsSource="{x:Static opt:CreidtControlContactsTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" />
+                </StackPanel>                
+               
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wContactDate}" Style="{StaticResource LabelStyle}" />
+                    <DatePicker SelectedDate="{Binding wContactDate}" Style="{StaticResource DatePickerStyle}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wResponse}" Style="{StaticResource LabelStyle}" />
+                    <TextBox Text="{Binding wResponse}" Style="{StaticResource TextAreaStyle}" Width="410"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wSolution}" Style="{StaticResource LabelStyle}" />
+                    <TextBox Text="{Binding wSolution}" Style="{StaticResource TextAreaStyle}" Width="410"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}" />
+                    <TextBox Text="{Binding wRemark}" Style="{StaticResource TextAreaStyle}" Width="410"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wFollowDateTime}" Style="{StaticResource LabelStyle}" />
+                    <DatePicker SelectedDate="{Binding wFollowDateTime}" Style="{StaticResource DatePickerStyle}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wAppointmentStatus}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox ItemsSource="{x:Static opt:CreditControlAppointmentStatusLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding wAppointmentStatus}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wAppointmentDate}" Style="{StaticResource LabelStyle}" />
+                    <DatePicker SelectedDate="{Binding wAppointmentDate}" Style="{StaticResource DatePickerStyle}" />
+                    <!--<inputTookkit:TimePicker Width="100" Value="{Binding wAppointmentDateTime}"/>-->
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wSolutionExpDate}" Style="{StaticResource LabelStyle}" />
+                    <DatePicker SelectedDate="{Binding wSolutionExpDate}" Style="{StaticResource DatePickerStyle}" IsEnabled="{Binding DataContext.IsEnabled_wSolutionExpDate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"/>
+                    <inputTookkit:DecimalUpDown Text="{Binding wSolutionExtDay}" Minimum="0" IsEnabled="{Binding DataContext.IsEnabled_wSolutionExtDay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"/>
+                </StackPanel>
+
+
+
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.txtPaymentProgress}" Style="{StaticResource LabelStyle}" />
+                    <b:ListBoxEx SelectionMode="Multiple" 
+                     ItemsSource="{Binding Path=DataContext.LabelItemSource, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}" 
+                     ItemContainerStyle="{StaticResource ListBoxItemStyle}"
+                     Style="{StaticResource ListBoxStyle_Vertical}"
+                     DisplayMemberPath="Title" >
+                        <b:ListBoxEx.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" IsItemsHost="True" Width="410"/>
+                            </ItemsPanelTemplate>
+                        </b:ListBoxEx.ItemsPanel>
+                    </b:ListBoxEx>
+                </StackPanel>
+
+
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Right">
+                <TabControl SelectedItem="{Binding CreditTabItem}">
+                    
+                    <!--聯絡人-->
+                    <TabItem>
+                        <TabItem.Header>
+                            <TextBlock Text="{x:Static lang:Lang.txtContactPerson}" Style="{StaticResource TextStyle_Data}"/>
+                        </TabItem.Header>
+                        <b:ListViewEx ItemsSource="{Binding ContactPersonData}">
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wCName}" DisplayMemberBinding="{Binding wCName}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wIdentity}" DisplayMemberBinding="{Binding wAuthIdentity, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtPreferLang}" DisplayMemberBinding="{Binding wLang1}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wTel}" DisplayMemberBinding="{Binding wTel}" />
+                                    <!--<GridViewColumn Header="{x:Static lang:Lang.wPhoto}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding wHasPhoto , Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>-->
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </TabItem>
+                    
+                    <!--貸款-->
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtCreditRecord}" Style="{StaticResource TextStyle_Data}" Margin="0,0,5,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.global_txtDetails}" Style="{StaticResource TextStyle_Path}">
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}" CommandParameter="IOUOutstanding"/>
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+                            </StackPanel>
+                        </TabItem.Header>
+                        <b:ListViewEx ItemsSource="{Binding IOUOutstandingData}" >
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtBadDebt}" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding wBadDebt , Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wMType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUTypeLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wTranType}" DisplayMemberBinding="{Binding wTranType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUTranTypeLst.Options_All}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime, StringFormat='yy-MM-dd HH:mm'}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRefNo}" CellTemplate="{StaticResource Template_IOURefNo}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wBorrower}" DisplayMemberBinding="{Binding wCustCName}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.wAmount}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.wPenalty}" DisplayMemberBinding="{Binding wPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.wOutStanding}" DisplayMemberBinding="{Binding wOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wDaysPassed}" DisplayMemberBinding="{Binding wDayPassed}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wLastSettleDate}" DisplayMemberBinding="{Binding wLastSettleDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </TabItem>
+
+                    <!--還款記錄-->
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtReturnRecords}" Style="{StaticResource TextStyle_Data}" Margin="0,0,5,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.global_txtDetails}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}" CommandParameter="AgentIOUReturn"/>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </StackPanel>
+                        </TabItem.Header>
+                        <b:ListViewEx ItemsSource="{Binding AgentIOUReturnData}" >
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wMType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUTypeLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wTranType}" DisplayMemberBinding="{Binding wTranType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUTranTypeLst.Options_All}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRefNo}" CellTemplate="{StaticResource Template_IOURefNo}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtCapital}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtReturnIOU}" DisplayMemberBinding="{Binding wRtnAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtReturnPenalty}" DisplayMemberBinding="{Binding wPenaltyRtnAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.wOutStanding}" DisplayMemberBinding="{Binding wOutStanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.wReturnType}" DisplayMemberBinding="{Binding wReturnType,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUReturnTypeOptLst.Options}}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </TabItem>
+
+                    <!--聯絡記錄-->
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtContactRecord}" Style="{StaticResource TextStyle_Data}" Margin="0,0,5,0"/>
+                                <TextBlock Text="{x:Static lang:Lang.global_txtDetails}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}" CommandParameter="ContactHistory"/>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </StackPanel>
+                        </TabItem.Header>
+                        <b:ListViewEx x:Name="ContactRecordDg" ItemsSource="{Binding ContactHistoryData}" >
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wContactDate}" DisplayMemberBinding="{Binding wContactDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wContactPerson}" DisplayMemberBinding="{Binding wContactCName}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wContactMethod}" DisplayMemberBinding="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreidtControlContactsTypeLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wResponse}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wResponse}" Style="{StaticResource TextStyle_Data}" TextWrapping="Wrap" Width="150" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wSolution}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wSolution}" Style="{StaticResource TextStyle_Data}" TextWrapping="Wrap" Width="150" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wSolutionExpDate}" DisplayMemberBinding="{Binding wSolutionExpDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wFollowDateTime}" DisplayMemberBinding="{Binding wFollowDateTime, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wAppointmentDate}" DisplayMemberBinding="{Binding wAppointmentDate,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+
+                                    <GridViewColumn Width="200" Header="{x:Static lang:Lang.wLabel}" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wLabel_Display}"  TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxWidth="200"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </TabItem>
+
+                    <!--資產-->
+                    <TabItem>
+                        <TabItem.Header>
+                            <TextBlock Text="{x:Static lang:Lang.txtAssetsRecord}" Style="{StaticResource TextStyle_Data}"/>
+                        </TabItem.Header>
+                        <b:ListViewEx ItemsSource="{Binding DocumentData}" >
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <!--<GridViewColumn Header="{x:Static lang:Lang.global_txtExpired}" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding wStatus , Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_TTrue}}" IsEnabled="False" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>-->
+                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wType}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="300">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock  Text="{Binding wDesc}" TextWrapping="Wrap"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wAttachFile}" DisplayMemberBinding="{Binding wDocName}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </TabItem>
+
+                </TabControl>
+            </StackPanel>
+
+
+        </DockPanel>
+    </StackPanel>
+
+</local:BaseCore>

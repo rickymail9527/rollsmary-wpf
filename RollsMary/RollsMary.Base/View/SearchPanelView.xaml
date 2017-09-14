@@ -1,0 +1,1801 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.SearchPanelView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design"
+    xmlns:helper="clr-namespace:RollsMary.Base.Helpers"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:sc="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
+                                     Type=design:SearchPanelViewModel}"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <helper:ShortSearchPanelDataTemplateSelector x:Key="ShortSearchPanelDataTemplateSelector" />
+    </local:BaseCore.Resources>
+    <StackPanel>
+        <ScrollViewer
+            DataContext="{Binding}"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Visibility="{Binding VisSearchPanel}">
+                    <Border Margin="0,5,5,5" Style="{StaticResource BorderStyleSearchPanel}">
+                        <StackPanel>
+                            <DockPanel MinWidth="350" LastChildFill="False">
+                                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="18"
+                                        Text="{x:Static lang:Lang.global_txtFilter}" />
+                                    <Button
+                                        HorizontalContentAlignment="Left"
+                                        VerticalContentAlignment="Bottom"
+                                        BorderThickness="0"
+                                        Command="{Binding VisAdvCommand}"
+                                        Content="{x:Static lang:Lang.global_btnAdv}"
+                                        Style="{StaticResource FlatButtonStyle}"
+                                        Visibility="{Binding VisAdvBtn}" />
+                                    <ComboBox
+                                        DisplayMemberPath="wName_Display"
+                                        ItemsSource="{Binding FunctionFilterData}"
+                                        SelectedValue="{Binding ConfigStr}"
+                                        SelectedValuePath="wFilter"
+                                        Visibility="{Binding CanConfig, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    <Button
+                                        Margin="5,0"
+                                        Padding="0"
+                                        Command="{Binding ConfigCommand}"
+                                        Content="{x:Static lang:Lang.txtSearchPanelFilter}"
+                                        Style="{StaticResource FlatButtonStyle}"
+                                        Visibility="{Binding CanConfig, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    <!--<TextBlock Margin="5,0,0,0" Text="{Binding SearchPanelKeyStr}" VerticalAlignment="Bottom"/>-->
+                                    <ComboBox
+                                        Margin="50,0"
+                                        DisplayMemberPath="Title"
+                                        ItemsSource="{Binding ItemList}"
+                                        SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                        Visibility="{Binding ItemListConfig, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+                                <StackPanel DockPanel.Dock="Right">
+                                    <Button Command="{Binding VisSearchPanelCommand}" Style="{StaticResource SearchPanelHiddenButton}" />
+                                </StackPanel>
+                            </DockPanel>
+
+                            <ScrollViewer MaxHeight="500" Background="AliceBlue">
+                                <StackPanel Visibility="{Binding VisSearchPanel}">
+                                    <StackPanel x:Name="NormalPanel">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                            </Grid.RowDefinitions>
+                                            <!--  Radio 1  -->
+                                            <!--
+                            <StackPanel Orientation="Horizontal" Grid.Row="12" Visibility="{Binding NViswRadioGrp1}" Margin="0,0,0,3">
+                                <TextBlock Text="{Binding wRadioGrp1Text}" Style="{StaticResource LabelStyle}"/>
+                                <sc:ListBoxEx ItemsSource="{Binding RadioButtonLst1}" Background="Transparent">
+                                    <sc:ListBoxEx.ItemTemplate>
+                                        <DataTemplate>
+                                            <RadioButton IsChecked="{Binding wRadioChecked,Mode=TwoWay}" GroupName="{Binding wRadioGroup}"  Content="{Binding wRadioContent}"/>
+                                        </DataTemplate>
+                                    </sc:ListBoxEx.ItemTemplate>
+                                    <sc:ListBoxEx.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Width="500" Background="Transparent" ItemWidth="150" />
+                                        </ItemsPanelTemplate>
+                                    </sc:ListBoxEx.ItemsPanel>
+                                </sc:ListBoxEx>
+                            </StackPanel>-->
+                                            <!--  户口1  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwAgentCode}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswAgentCode}">
+                                                <uc:UcAgentView DataContext="{Binding UcAgentCodeVM}" />
+                                            </StackPanel>
+
+                                            <!--  户口2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwAgentCode2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswAgentCode2}">
+                                                <uc:UcAgentView DataContext="{Binding UcAgentCodeVM2}" />
+                                            </StackPanel>
+
+
+
+
+                                            <!--  Location  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwLocation}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswLocation}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wLocation}" />
+                                                <ComboBox
+                                                    Width="100"
+                                                    DisplayMemberPath="Title"
+                                                    ItemsSource="{x:Static opt:LocationLst.OptionsAll}"
+                                                    SelectedValue="{Binding wLocation}"
+                                                    SelectedValuePath="Key" />
+                                            </StackPanel>
+                                            <!--  Date  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDate}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswDate}">
+                                                <uc:UcDateView DataContext="{Binding UcDateVM}" />
+                                            </StackPanel>
+                                            <!--  Date2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDate2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswDate2}">
+                                                <uc:UcDateView DataContext="{Binding UcDate2VM}" />
+                                            </StackPanel>
+                                            <!--  Date3  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDate3}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswDate3}">
+                                                <uc:UcDateView DataContext="{Binding UcDate3VM}" />
+                                            </StackPanel>
+                                            <!--  Date4  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDate4}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswDate4}">
+                                                <uc:UcDateView DataContext="{Binding UcDate4VM}" />
+                                            </StackPanel>
+                                            <!--  DateTimePeriod  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDateTimePeriod}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswDateTimePeriod}">
+                                                <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriodVM}" />
+                                            </StackPanel>
+                                            <!--  DateTimePeriod2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDateTimePeriod2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswDateTimePeriod2}">
+                                                <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriod2VM}" />
+                                            </StackPanel>
+                                            <!--  DateTimePeriod3  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDateTimePeriod3}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswDateTimePeriod3}">
+                                                <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriod3VM}" />
+                                            </StackPanel>
+                                            <!--  DateTimePeriod4  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDateTimePeriod4}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswDateTimePeriod4}">
+                                                <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriod4VM}" />
+                                            </StackPanel>
+                                            <!--  Role  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwRole}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswRole}">
+                                                <uc:UcRoleView DataContext="{Binding UcRoleVM}" />
+                                            </StackPanel>
+                                            <!--  Company  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwCompany}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswCompany}">
+                                                <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" />
+                                            </StackPanel>
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwCompany2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswCompany2}">
+                                                <uc:UcCompanyView DataContext="{Binding UcCompanyVM2}" />
+                                            </StackPanel>
+                                            <!--  CurrCode and ToCurrCode  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwCurrCode}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswCurrCode}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
+                                                <ComboBox
+                                                    MinWidth="120"
+                                                    DisplayMemberPath="wCName"
+                                                    ItemsSource="{x:Static sysinfo:SysInfo.CurrencyList}"
+                                                    SelectedValue="{Binding wCurrCode}"
+                                                    SelectedValuePath="wCurrCode" />
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtExchangeCurrCode}" />
+                                                <ComboBox
+                                                    MinWidth="120"
+                                                    DisplayMemberPath="wCName"
+                                                    ItemsSource="{x:Static sysinfo:SysInfo.CurrencyList}"
+                                                    SelectedValue="{Binding wToCurrCode}"
+                                                    SelectedValuePath="wCurrCode" />
+                                            </StackPanel>
+
+
+                                            <!--  UC List 1  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList1}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList1}">
+                                                <uc:UcListView DataContext="{Binding UcList1VM}" />
+                                            </StackPanel>
+                                            <!--  UC List 2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList2}">
+                                                <uc:UcListView DataContext="{Binding UcList2VM}" />
+                                            </StackPanel>
+                                            <!--  UC List 3  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList3}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList3}">
+                                                <uc:UcListView DataContext="{Binding UcList3VM}" />
+                                            </StackPanel>
+                                            <!--  UC List 4  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList4}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList4}">
+                                                <uc:UcListView DataContext="{Binding UcList4VM}" />
+                                            </StackPanel>
+                                            <!--  UC List 5  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList5}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList5}">
+                                                <uc:UcListView DataContext="{Binding UcList5VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 6  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList6}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList6}">
+                                                <uc:UcListView DataContext="{Binding UcList6VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 7  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList7}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList7}">
+                                                <uc:UcListView DataContext="{Binding UcList7VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 8  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList8}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList8}">
+                                                <uc:UcListView DataContext="{Binding UcList8VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 9  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList9}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList9}">
+                                                <uc:UcListView DataContext="{Binding UcList9VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 10  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList10}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList10}">
+                                                <uc:UcListView DataContext="{Binding UcList10VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 11  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList11}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList11}">
+                                                <uc:UcListView DataContext="{Binding UcList11VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 12  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList12}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList12}">
+                                                <uc:UcListView DataContext="{Binding UcList12VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 13  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList13}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList13}">
+                                                <uc:UcListView DataContext="{Binding UcList13VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 14  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList14}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList14}">
+                                                <uc:UcListView DataContext="{Binding UcList14VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 15  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList15}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList15}">
+                                                <uc:UcListView DataContext="{Binding UcList15VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 16  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList16}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList16}">
+                                                <uc:UcListView DataContext="{Binding UcList16VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 17  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList17}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList17}">
+                                                <uc:UcListView DataContext="{Binding UcList17VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 18  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList18}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList18}">
+                                                <uc:UcListView DataContext="{Binding UcList18VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 19  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList19}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList19}">
+                                                <uc:UcListView DataContext="{Binding UcList19VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 20  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList20}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcList20}">
+                                                <uc:UcListView DataContext="{Binding UcList20VM}" />
+                                            </StackPanel>
+
+                                            <!--  wText 1  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText1}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswText1}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText1Text}" />
+                                                <TextBox
+                                                    sc:TextBoxMaskBehavior.Mask="{Binding wText1MaskType}"
+                                                    sc:TextBoxMaskBehavior.MaxLengthValue="{Binding wText1MaxLength}"
+                                                    sc:TextBoxMaskBehavior.MaximumValue="{Binding wText1MaxinmumValue}"
+                                                    CharacterCasing="{Binding wText1Casing}"
+                                                    IsEnabled="{Binding IsEnableText1}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText1}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText1TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wText 2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswText2}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText2Text}" />
+                                                <TextBox
+                                                    CharacterCasing="{Binding wText2Casing}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText2}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText2TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wText 3  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText3}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswText3}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText3Text}" />
+                                                <TextBox
+                                                    CharacterCasing="{Binding wText3Casing}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText3}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText3TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wText 4  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText4}"
+                                                Margin="0,5,0,5"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswText4}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText4Text}" />
+                                                <TextBox
+                                                    CharacterCasing="{Binding wText4Casing}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText4}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText4TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wText 5  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText5}"
+                                                Margin="0,5,0,5"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswText5}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText5Text}" />
+                                                <TextBox
+                                                    CharacterCasing="{Binding wText5Casing}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText5}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText5TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wEnableRegister  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText6}"
+                                                Margin="0,5,0,5"
+                                                HorizontalAlignment="Right"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswText6}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText6Text}" />
+                                                <TextBox
+                                                    Width="10"
+                                                    Height="15"
+                                                    Background="Transparent"
+                                                    CharacterCasing="{Binding wText6Casing}"
+                                                    Text="{Binding wText6, UpdateSourceTrigger=PropertyChanged}">
+                                                    <TextBox.InputBindings>
+                                                        <KeyBinding Key="Enter" Command="{Binding EnableRegisterCommand}" />
+                                                    </TextBox.InputBindings>
+                                                </TextBox>
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText6TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wText 7  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText7}"
+                                                Margin="0,5,0,5"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NViswText7}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText7Text}" />
+                                                <TextBox
+                                                    CharacterCasing="{Binding wText7Casing}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText7}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText7TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wCheckBox Group(1~5)  -->
+                                            <WrapPanel
+                                                Grid.Row="{Binding SeqwCheckBox1}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox1}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox1Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox1Content}"
+                                                        IsChecked="{Binding wCheckBox1, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox2}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox2Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox2Content}"
+                                                        IsChecked="{Binding wCheckBox2, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox3}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox3Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox3Content}"
+                                                        IsChecked="{Binding wCheckBox3, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox4}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox4Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox4Content}"
+                                                        IsChecked="{Binding wCheckBox4, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox5}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox5Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox5Content}"
+                                                        IsChecked="{Binding wCheckBox5, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <!--  wCheckBox Group(6~10)  -->
+                                            <WrapPanel
+                                                Grid.Row="{Binding SeqwCheckBox6}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox6}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox6Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox6Content}"
+                                                        IsChecked="{Binding wCheckBox6, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox7}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox7Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox7Content}"
+                                                        IsChecked="{Binding wCheckBox7, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox8}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox8Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox8Content}"
+                                                        IsChecked="{Binding wCheckBox8, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox9}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox9Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox9Content}"
+                                                        IsChecked="{Binding wCheckBox9, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox10}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox10Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox10Content}"
+                                                        IsChecked="{Binding wCheckBox10, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <!--  員工  -->
+                                                <StackPanel
+                                                    Grid.Row="{Binding SeqwUsrId}"
+                                                    Margin="0,0,0,3"
+                                                    Orientation="Horizontal"
+                                                    Visibility="{Binding NViswUsrId}">
+                                                    <uc:UcStaffView DataContext="{Binding UcStaffVM}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <!--  wCheckBox Group(11~15)  -->
+                                            <WrapPanel
+                                                Grid.Row="{Binding SeqwCheckBox11}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox11}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox11Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox11Content}"
+                                                        IsChecked="{Binding wCheckBox11, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox12}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox12Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox12Content}"
+                                                        IsChecked="{Binding wCheckBox12, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox13}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox13Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox13Content}"
+                                                        IsChecked="{Binding wCheckBox13, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox14}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox14Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox14Content}"
+                                                        IsChecked="{Binding wCheckBox14, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox15}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox15Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox15Content}"
+                                                        IsChecked="{Binding wCheckBox15, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <!--  wCheckBox Group (16~20)  -->
+                                            <WrapPanel
+                                                Grid.Row="{Binding SeqwCheckBox16}"
+                                                Margin="0,0,0,13"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox16}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox16Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox16Content}"
+                                                        IsChecked="{Binding wCheckBox16, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox17}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox17Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox17Content}"
+                                                        IsChecked="{Binding wCheckBox17, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox18}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox18Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox18Content}"
+                                                        IsChecked="{Binding wCheckBox18, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox19}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox19Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox19Content}"
+                                                        IsChecked="{Binding wCheckBox19, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding NViswCheckBox20}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox20Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox20Content}"
+                                                        IsChecked="{Binding wCheckBox20, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <!--  UC DateShift  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcDateShift}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcDateShift}">
+                                                <uc:UcDateShiftView DataContext="{Binding UcDateShiftVM}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange2}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM2}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range3  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange3}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange3}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM3}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range4  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange4}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange4}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM4}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range5  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange5}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange5}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM5}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range6  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange6}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange6}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM6}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range7  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange7}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange7}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM7}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range8  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange8}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange8}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM8}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range9  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange9}"
+                                                Margin="0,0,0,11"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM9}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range10  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange10}"
+                                                Margin="0,0,0,11"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange10}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM10}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range11  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange11}"
+                                                Margin="0,0,0,11"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange11}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM11}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range12  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange12}"
+                                                Margin="0,0,0,11"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange12}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM12}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range13  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange13}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisUcIntRange13}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM13}" />
+                                            </StackPanel>
+                                            <!--  UcAgentList  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcAgentList}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisAgentList}">
+                                                <uc:UcAgentListView DataContext="{Binding UcAgentListVM}" />
+                                            </StackPanel>
+                                            <!--  UcCustomerID  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcCustomerID}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisCustomerID}">
+                                                <uc:UcCustomerIDView DataContext="{Binding UcCustomerIDVM}" />
+                                            </StackPanel>
+                                            <!--  UcDepartment  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcDepartment}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisDepartment}">
+                                                <uc:UcDepartmentView DataContext="{Binding UcDepartmentVM}" />
+                                            </StackPanel>
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcPhotoUpload}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisPhotoUpload}">
+                                                <uc:UcPhotoUploadView DataContext="{Binding UcPhotoUploadVM}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel x:Name="AdvPanel" Visibility="{Binding VisAdv}">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                            </Grid.RowDefinitions>
+                                            <!--  Radio 1  -->
+                                            <!--<StackPanel Orientation="Horizontal" Grid.Row="{Binding SeqwRadioGrp1}" Visibility="{Binding AViswRadioGrp1}" Margin="0,0,0,3">
+                                <TextBlock Text="{Binding wRadioGrp1Text}" Style="{StaticResource LabelStyle}"/>
+                                <sc:ListBoxEx ItemsSource="{Binding RadioButtonLst1}" Background="Transparent">
+                                    <sc:ListBoxEx.ItemTemplate>
+                                        <DataTemplate>
+                                            <RadioButton IsChecked="{Binding wRadioChecked,Mode=TwoWay}" GroupName="{Binding wRadioGroup}" Content="{Binding wRadioContent}"/>
+                                        </DataTemplate>
+                                    </sc:ListBoxEx.ItemTemplate>
+                                    <sc:ListBoxEx.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Width="500" ItemWidth="150"/>
+                                        </ItemsPanelTemplate>
+                                    </sc:ListBoxEx.ItemsPanel>
+                                </sc:ListBoxEx>
+                            </StackPanel>-->
+                                            <!--  户口  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwAgentCode}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswAgentCode}">
+                                                <uc:UcAgentView DataContext="{Binding UcAgentCodeVM}" />
+                                            </StackPanel>
+                                            <!--  戶口2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwAgentCode2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswAgentCode2}">
+                                                <uc:UcAgentView DataContext="{Binding UcAgentCodeVM2}" />
+                                            </StackPanel>
+                                            <!--  員工  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwUsrId}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswUsrId}">
+                                                <uc:UcStaffView DataContext="{Binding UcStaffVM}" />
+                                            </StackPanel>
+                                            <!--  Location  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwLocation}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswLocation}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wLocation}" />
+                                                <ComboBox
+                                                    Width="100"
+                                                    DisplayMemberPath="Title"
+                                                    ItemsSource="{x:Static opt:LocationLst.OptionsAll}"
+                                                    SelectedValue="{Binding wLocation}"
+                                                    SelectedValuePath="Key" />
+                                            </StackPanel>
+                                            <!--  Date  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDate}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswDate}">
+                                                <uc:UcDateView DataContext="{Binding UcDateVM}" />
+                                            </StackPanel>
+                                            <!--  Date2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDate2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswDate2}">
+                                                <uc:UcDateView DataContext="{Binding UcDate2VM}" />
+                                            </StackPanel>
+                                            <!--  Date3  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDate3}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswDate3}">
+                                                <uc:UcDateView DataContext="{Binding UcDate3VM}" />
+                                            </StackPanel>
+                                            <!--  Date4  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDate4}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswDate4}">
+                                                <uc:UcDateView DataContext="{Binding UcDate4VM}" />
+                                            </StackPanel>
+                                            <!--  DateTimePeriod  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDateTimePeriod}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswDateTimePeriod}">
+                                                <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriodVM}" />
+                                            </StackPanel>
+                                            <!--  DateTimePeriod2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDateTimePeriod2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswDateTimePeriod2}">
+                                                <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriod2VM}" />
+                                            </StackPanel>
+                                            <!--  DateTimePeriod3  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDateTimePeriod3}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswDateTimePeriod3}">
+                                                <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriod3VM}" />
+                                            </StackPanel>
+                                            <!--  DateTimePeriod4  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwDateTimePeriod4}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswDateTimePeriod4}">
+                                                <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriod4VM}" />
+                                            </StackPanel>
+                                            <!--  Role  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwRole}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswRole}">
+                                                <uc:UcRoleView DataContext="{Binding UcRoleVM}" />
+                                            </StackPanel>
+                                            <!--  Company  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwCompany}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswCompany}">
+                                                <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" />
+                                            </StackPanel>
+                                            <!--  CurrCode and ToCurrCode  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwCurrCode}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswCurrCode}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
+                                                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wCurrCode}" />
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtExchangeCurrCode}" />
+                                                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wToCurrCode}" />
+                                            </StackPanel>
+                                            <!--  UC List  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList1}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList1}">
+                                                <uc:UcListView DataContext="{Binding UcList1VM}" />
+                                            </StackPanel>
+                                            <!--  UC List2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList2}">
+                                                <uc:UcListView DataContext="{Binding UcList2VM}" />
+                                            </StackPanel>
+                                            <!--  UC List 3  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList3}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList3}">
+                                                <uc:UcListView DataContext="{Binding UcList3VM}" />
+                                            </StackPanel>
+                                            <!--  UC List 4  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList4}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList4}">
+                                                <uc:UcListView DataContext="{Binding UcList4VM}" />
+                                            </StackPanel>
+                                            <!--  UC List 5  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList5}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList5}">
+                                                <uc:UcListView DataContext="{Binding UcList5VM}" />
+                                            </StackPanel>
+                                            <!--  UC List 6  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList6}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList6}">
+                                                <uc:UcListView DataContext="{Binding UcList6VM}" />
+                                            </StackPanel>
+                                            <!--  UC List 7  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList7}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList7}">
+                                                <uc:UcListView DataContext="{Binding UcList7VM}" />
+                                            </StackPanel>
+                                            <!--  UC List 8  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList8}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList8}">
+                                                <uc:UcListView DataContext="{Binding UcList8VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 9  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList9}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList9}">
+                                                <uc:UcListView DataContext="{Binding UcList9VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 10  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList10}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList10}">
+                                                <uc:UcListView DataContext="{Binding UcList10VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 11  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList11}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList11}">
+                                                <uc:UcListView DataContext="{Binding UcList11VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 12  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList12}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList12}">
+                                                <uc:UcListView DataContext="{Binding UcList12VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 13  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList13}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList13}">
+                                                <uc:UcListView DataContext="{Binding UcList13VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 14  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList14}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList14}">
+                                                <uc:UcListView DataContext="{Binding UcList14VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 15  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList15}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList15}">
+                                                <uc:UcListView DataContext="{Binding UcList15VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 16  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList16}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList16}">
+                                                <uc:UcListView DataContext="{Binding UcList16VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 17  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList17}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList17}">
+                                                <uc:UcListView DataContext="{Binding UcList17VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 18  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList18}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList18}">
+                                                <uc:UcListView DataContext="{Binding UcList18VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 19  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList19}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList19}">
+                                                <uc:UcListView DataContext="{Binding UcList19VM}" />
+                                            </StackPanel>
+
+                                            <!--  UC List 20  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcList20}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcList20}">
+                                                <uc:UcListView DataContext="{Binding UcList20VM}" />
+                                            </StackPanel>
+
+                                            <!--  wText 1  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText1}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswText1}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText1Text}" />
+                                                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wText1}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText1TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wText 2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswText2}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText2Text}" />
+                                                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wText2}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText2TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wText 3  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText3}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswText3}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText3Text}" />
+                                                <TextBox
+                                                    CharacterCasing="{Binding wText3Casing}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText3}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText3TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wText 4  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText4}"
+                                                Margin="0,5,0,5"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswText4}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText4Text}" />
+                                                <TextBox
+                                                    CharacterCasing="{Binding wText4Casing}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText4}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText4TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wText 5  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText5}"
+                                                Margin="0,5,0,5"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswText5}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText5Text}" />
+                                                <TextBox
+                                                    CharacterCasing="{Binding wText5Casing}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText5}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText5TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wEnableRegister  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText6}"
+                                                Margin="0,5,0,5"
+                                                HorizontalAlignment="Right"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswText6}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText6Text}" />
+                                                <TextBox
+                                                    Width="10"
+                                                    Height="15"
+                                                    Background="Transparent"
+                                                    CharacterCasing="{Binding wText6Casing}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText6}">
+                                                    <TextBox.InputBindings>
+                                                        <KeyBinding Key="Enter" Command="{Binding EnableRegisterCommand}" />
+                                                    </TextBox.InputBindings>
+                                                </TextBox>
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText6TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wText 7  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqwText7}"
+                                                Margin="0,5,0,5"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AViswText7}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wText7Text}" />
+                                                <TextBox
+                                                    CharacterCasing="{Binding wText7Casing}"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wText7}" />
+                                                <TextBlock
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{Binding wText7TextExt}"
+                                                    TextAlignment="Left" />
+                                            </StackPanel>
+                                            <!--  wCheckBox Group 1~5  -->
+                                            <WrapPanel
+                                                Grid.Row="{Binding SeqwCheckBox1}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox1}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox1Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox1Content}"
+                                                        IsChecked="{Binding wCheckBox1, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox2}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox2Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox2Content}"
+                                                        IsChecked="{Binding wCheckBox2, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox3}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox3Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox3Content}"
+                                                        IsChecked="{Binding wCheckBox3, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox4}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox4Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox4Content}"
+                                                        IsChecked="{Binding wCheckBox4, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox5}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox5Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox5Content}"
+                                                        IsChecked="{Binding wCheckBox5, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <!--  wCheckBox Group 6~10  -->
+                                            <WrapPanel
+                                                Grid.Row="{Binding SeqwCheckBox6}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox6}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox6Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox6Content}"
+                                                        IsChecked="{Binding wCheckBox6, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox7}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox7Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox7Content}"
+                                                        IsChecked="{Binding wCheckBox7, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox8}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox8Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox8Content}"
+                                                        IsChecked="{Binding wCheckBox8, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox9}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox9Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox9Content}"
+                                                        IsChecked="{Binding wCheckBox9, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox10}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox10Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox10Content}"
+                                                        IsChecked="{Binding wCheckBox10, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <!--  wCheckBox Group 11~15  -->
+                                            <WrapPanel
+                                                Grid.Row="{Binding SeqwCheckBox11}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox11}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox11Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox11Content}"
+                                                        IsChecked="{Binding wCheckBox11, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox12}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox12Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox12Content}"
+                                                        IsChecked="{Binding wCheckBox12, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox13}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox13Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox13Content}"
+                                                        IsChecked="{Binding wCheckBox13, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox14}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox14Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox14Content}"
+                                                        IsChecked="{Binding wCheckBox14, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox15}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox15Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox15Content}"
+                                                        IsChecked="{Binding wCheckBox15, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <!--  wCheckBox Group 16~20  -->
+                                            <WrapPanel
+                                                Grid.Row="{Binding SeqwCheckBox16}"
+                                                Margin="0,0,0,13"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox16}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox16Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox16Content}"
+                                                        IsChecked="{Binding wCheckBox16, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox17}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox17Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox17Content}"
+                                                        IsChecked="{Binding wCheckBox17, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox18}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox18Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox18Content}"
+                                                        IsChecked="{Binding wCheckBox18, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox19}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox19Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox19Content}"
+                                                        IsChecked="{Binding wCheckBox19, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding AViswCheckBox20}">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wCheckBox20Text}" />
+                                                    <CheckBox
+                                                        VerticalAlignment="Center"
+                                                        Content="{Binding wCheckBox20Content}"
+                                                        IsChecked="{Binding wCheckBox20, Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                            <!--  UC DateShift  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcDateShift}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcDateShift}">
+                                                <uc:UcDateShiftView DataContext="{Binding UcDateShiftVM}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range2  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange2}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange2}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM2}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range3  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange3}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange3}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM3}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range4  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange4}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange4}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM4}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range5  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange5}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange5}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM5}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range6  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange6}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange6}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM6}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range7  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange7}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange7}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM7}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range8  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange8}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange8}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM8}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range9  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange9}"
+                                                Margin="0,0,0,11"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange9}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM9}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range10  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange10}"
+                                                Margin="0,0,0,11"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange10}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM10}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range11  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange11}"
+                                                Margin="0,0,0,11"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange11}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM11}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range12  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange12}"
+                                                Margin="0,0,0,11"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange12}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM12}" />
+                                            </StackPanel>
+                                            <!--  UC Int Range13  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcIntRange13}"
+                                                Margin="0,0,0,11"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisUcIntRange13}">
+                                                <uc:UcIntRangeView DataContext="{Binding UcIntRangeVM13}" />
+                                            </StackPanel>
+                                            <!--  UcAgentList  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcAgentList}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisAgentList}">
+                                                <uc:UcAgentListView DataContext="{Binding UcAgentListVM}" />
+                                            </StackPanel>
+                                            <!--  UcCustomerID  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcCustomerID}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisCustomerID}">
+                                                <uc:UcCustomerIDView DataContext="{Binding UcCustomerIDVM}" />
+                                            </StackPanel>
+                                            <!--  UcDepartment  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcDepartment}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisDepartment}">
+                                                <uc:UcDepartmentView DataContext="{Binding UcDepartmentVM}" />
+                                            </StackPanel>
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcPhotoUpload}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding AVisPhotoUpload}">
+                                                <uc:UcPhotoUploadView DataContext="{Binding UcPhotoUploadVM}" />
+                                            </StackPanel>
+
+
+                                        </Grid>
+                                    </StackPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <!--  short  -->
+                <StackPanel
+                    MinWidth="500"
+                    Margin="0,5,5,5"
+                    Visibility="{Binding VisShortSearchPanel}">
+                    <Border Style="{StaticResource BorderStyle_Header}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.global_txtFilter}" />
+                            <TextBlock
+                                Style="{StaticResource TextStyle_Header}"
+                                Text="{Binding SelectedItem_Display}"
+                                Visibility="{Binding IsSelectedItem_Display, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        </StackPanel>
+                    </Border>
+                    <StackPanel
+                        Margin="0,5,5,2"
+                        ScrollViewer.CanContentScroll="False"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl ItemTemplateSelector="{StaticResource ShortSearchPanelDataTemplateSelector}" ItemsSource="{Binding ShortSearchPanelItemList}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel
+                                        Margin="0,0,0,5"
+                                        IsItemsHost="True"
+                                        Orientation="Horizontal"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </StackPanel>
+                    <Border BorderBrush="{StaticResource Brush_PathForeground}" BorderThickness="1" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </StackPanel>
+</local:BaseCore>

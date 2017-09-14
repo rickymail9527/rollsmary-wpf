@@ -1,0 +1,65 @@
+﻿CREATE TABLE [dbo].[eHotelCheckIn] (
+    [RowID]              BIGINT          NOT NULL,
+    [wRoomBookingRid]    BIGINT          NOT NULL,
+    [wHotelRid]          BIGINT          NOT NULL,
+    [wRoomRid]           BIGINT          NOT NULL,
+    [wAllotmentGroupRid] BIGINT          NOT NULL,
+    [wRoomNo]            NVARCHAR (20)   NOT NULL,
+    [wBookingDate]       DATE            NOT NULL,
+    [wCurrCode]          CHAR (3)        NOT NULL,
+    [wPrice]             NUMERIC (18, 4) CONSTRAINT [DF_eHotelCheckIn_wPrice] DEFAULT ((0)) NOT NULL,
+    [wCost]              NUMERIC (18, 4) CONSTRAINT [DF_eHotelCheckIn_wCost] DEFAULT ((0)) NOT NULL,
+    [wIncludeBreakfast]  CHAR (1)        CONSTRAINT [DF_eHotelCheckIn_wIncludeBreakfast] DEFAULT ('N') NOT NULL,
+    [wExtraRoom]         CHAR (1)        CONSTRAINT [DF_eHotelCheckIn_wExtraRoom] DEFAULT ('N') NOT NULL,
+    [wDismiss]           CHAR (1)        CONSTRAINT [DF_eHotelCheckIn_wDismiss] DEFAULT ('N') NOT NULL,
+    [wExtent]            CHAR (1)        CONSTRAINT [DF_eHotelCheckIn_wExtent] DEFAULT ('N') NOT NULL,
+    [wAgencyRoom]        CHAR (1)        CONSTRAINT [DF_eHotelCheckIn_wAgencyRoom] DEFAULT ('N') NOT NULL,
+    [wStatus]            CHAR (1)        CONSTRAINT [DF_eHotelCheckIn_wStatus] DEFAULT ('A') NOT NULL,
+    [wCrtDt]             DATETIME2 (7)   NOT NULL,
+    [wCrtBy]             BIGINT          NOT NULL,
+    [wUpdDt]             DATETIME2 (7)   NOT NULL,
+    [wUpdBy]             BIGINT          NOT NULL,
+    CONSTRAINT [PK_eHotelCheckIn] PRIMARY KEY CLUSTERED ([RowID] ASC)
+);
+
+
+
+
+
+
+
+
+
+
+GO
+
+
+
+GO
+
+
+
+GO
+
+
+
+GO
+
+
+
+GO
+
+
+
+GO
+
+
+
+GO
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eHotelCheckIn_01]
+    ON [dbo].[eHotelCheckIn]([wRoomBookingRid] ASC, [wStatus] ASC, [wDismiss] ASC);
+

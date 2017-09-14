@@ -1,0 +1,288 @@
+﻿<local:BaseCore x:Class="RollsMary.Place.View.MDContactNotesView"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+             xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+             xmlns:vm="clr-namespace:RollsMary.Place.ViewModel"
+             xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+             mc:Ignorable="d"  >
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+
+    <DockPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,0,0,30">
+        <AdornerDecorator>
+            <StackPanel Orientation="Vertical" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                      b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                <!--MD駐場接觸-->
+                <StackPanel Orientation="Horizontal"  Margin="0,20,0,0" Background="#16365C"  >
+                    <StackPanel Orientation="Horizontal" >
+                        <TextBlock Text="{Binding TitleName}"  Style="{StaticResource LabelStyle}" Foreground="White" />
+                        <TextBlock Text="{x:Static lang:Lang.txtInDateTimeMonCount}" Style="{StaticResource LabelStyle}"  Foreground="#CCFFFF" Margin="40,0,0,0"  />
+                        <TextBlock Text="{Binding  GetMDContactNote.wInDateTimeMonCount}" Style="{StaticResource LabelStyle}" MinWidth="60" TextAlignment="Left" Foreground="#CCFFFF" Margin="10,0,0,0"  />
+
+                        <TextBlock Text="{x:Static lang:Lang.txtContactRate}" Style="{StaticResource LabelStyle}" Foreground="#FFFF25" Margin="-30,0,0,0" />
+                        <TextBlock Text="{Binding GetMDContactNote.wMDContactRate,StringFormat={}{0:P0}}" Visibility="{Binding VisMDContactRate}" Style="{StaticResource LabelStyle}" TextAlignment="Left" Foreground="#FFFF25" Margin="10,0,0,0" />
+                        <TextBlock Text="{Binding GetMDContactNote.wMDFollowRate,StringFormat={}{0:P0}}" Visibility="{Binding VisMDFollowRate}" Style="{StaticResource LabelStyle}" TextAlignment="Left"  Foreground="#FFFF25" Margin="10,0,0,0" />
+
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <b:ListViewEx x:Name="lvMDContactNotesLst" ItemsSource="{Binding MDContactNotesLstResult}"
+                              SelectionMode="Single" 
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"                          
+                              VerticalAlignment="Stretch">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_DataGrid_AgentCode	}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
+                                                    Header="{x:Static lang:Lang.wAgentCName}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.PlaceOptions}}" 
+                                                    Header="{x:Static lang:Lang.txtAPIdentity}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wMDContactCount}"
+                                                    Header="{Binding DataContext.MDContactCountTitle,RelativeSource={RelativeSource FindAncestor,
+											                        AncestorType={x:Type ListView}}}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wInDateTimeCount}" 
+                                                    Header="{x:Static lang:Lang.txtInDateTimeCount}" />
+
+                                <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                    Header="{x:Static lang:Lang.txtOpenAmount_10k}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding wInDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+
+                                <GridViewColumn Header="{x:Static lang:Lang.wOutDateTime}" DisplayMemberBinding="{Binding wOutDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+
+                                <GridViewColumn Header="{x:Static lang:Lang.txtMDUpdDt}" DisplayMemberBinding="{Binding wMDUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+
+                                <GridViewColumn DisplayMemberBinding="{Binding wOnSiteContactByCName}" 
+                                                    Header="{x:Static lang:Lang.txtMDOnSiteContacter}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wMDFollowByCName}" 
+                                                    Header="{x:Static lang:Lang.txtMDFollower}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wMDFollowTel}" 
+                                                    Header="{x:Static lang:Lang.txtFollowTel}"/>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Margin="0,20,0,0">
+
+                    <!--旅程天數-->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Margin="75,10,0,0">
+                        <b:ListViewEx x:Name="dgCustRecentGameRefNo" ItemsSource="{Binding MDContactNotesLst}" Tag="GetMDContactNotesLstResult"                         
+                                ScrollViewer.VerticalScrollBarVisibility="Auto" 
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                VerticalAlignment="Stretch" Width="auto"  >
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtTravelDays}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding DataContext.TravelPeriod,RelativeSource={RelativeSource FindAncestor,
+											                        AncestorType={x:Type ListView}}}" Width="100" TextAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtStart}" Width="140">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" Margin="3">
+                                                    <DatePicker  MinWidth="120" SelectedDate="{Binding wTravelPeriodFromDt, Mode=TwoWay}" Style="{StaticResource DatePickerStyle}"/>
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="SelectedDateChanged">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.LostKeyFocusToCommand,RelativeSource={RelativeSource FindAncestor,
+											                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.action_FOLLOWEND_type}" Width="140">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" >
+                                                    <DatePicker  MinWidth="120" SelectedDate="{Binding wTravelPeriodToDt, Mode=TwoWay}" Style="{StaticResource DatePickerStyle}"/>
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="LostFocus">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.LostKeyFocusToCommand,RelativeSource={RelativeSource FindAncestor,
+											                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <!--本場身份-->
+                        <StackPanel Orientation="Horizontal"   Margin="87,10,0,0">
+                            <StackPanel  Orientation="Horizontal" >
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtGameIdentity}"  Margin="0,10,0,0"  />
+                            </StackPanel>
+                            <StackPanel  Orientation="Horizontal"  Margin="8,10,0,0">
+                                <ComboBox ItemsSource="{x:Static opt:AgentTypeOptLst.PlaceOptions}" DisplayMemberPath="Title" SelectedValuePath="Key" 
+                                              IsEnabled="{Binding IsEnableCbStatusOpearate}" Margin="10,0,0,0">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="GetMDContactNote.wAgentType" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!--本場接觸戶口身份-->
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding VisIdentityLst}" Margin="0,20,0,0" >
+                            <StackPanel Orientation="Horizontal" Margin="100,0,0,0">
+                                <TextBlock Text="{x:Static lang:Lang.txtMeetUpAgentType}"  Style="{StaticResource LabelStyle}"   />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal"  Margin="0,0,0,0">
+                                <ComboBox ItemsSource="{Binding IdentityLst}" DisplayMemberPath="wTitle" SelectedValuePath="wCode" 
+                                              IsEnabled="{Binding IsEnableCbStatusOpearate}" Margin="10,0,0,0">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="GetMDContactNote.wFieldIdentity" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+
+                            </StackPanel>
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <!--到訪因素-->
+                    <StackPanel Orientation="Horizontal"  Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.txtAccessWay}"   Style="{StaticResource LabelStyle}"/>
+                            <TextBlock Text=" *" />
+                            <TextBlock Text="{x:Static lang:Lang.txtMultiChoice}"  Style="{StaticResource LabelStyle}"  MinWidth="60" TextAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="10,0,0,0">
+                            <b:ListBoxEx  MinWidth="1000" Height="auto" HorizontalAlignment="Left" ItemsSource="{Binding FatorLst}"   ScrollViewer.HorizontalScrollBarVisibility="Auto"   BorderBrush="#FFFFFF"  Foreground="#FFFFFF"
+		                                 BorderThickness="1" VerticalAlignment="Stretch" >
+                                <b:ListBoxEx.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="3" Orientation="Horizontal" >
+
+                                            <StackPanel Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                    <CheckBox Content="{Binding wTitle}" IsChecked="{Binding wValue , Converter={StaticResource CheckBoxValConverter}}"  Visibility="{Binding wGrpSeq, Converter={StaticResource HideMismatchedStrConverter}, ConverterParameter=1}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </b:ListBoxEx.ItemTemplate>
+                            </b:ListBoxEx>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--轉介原跟進-->
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding VisTranFollowLst}"  Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="33,0,0,0">
+                            <TextBlock Text="{x:Static lang:Lang.txtTransferOrgFollower}"  Style="{StaticResource LabelStyle}" />
+                            <TextBlock Text="*"  />
+                            <TextBlock Text="{x:Static lang:Lang.txtSingleChoice}"  Style="{StaticResource LabelStyle}" MinWidth="50"   TextAlignment="Left" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
+                            <b:ListBoxEx MinWidth="1000"  Height="auto" HorizontalAlignment="Left" ItemsSource="{Binding TranFollowLst}"   ScrollViewer.HorizontalScrollBarVisibility="Auto"   BorderBrush="#FFFFFF"  Foreground="#FFFFFF"
+		                                 BorderThickness="1" VerticalAlignment="Stretch" >
+                                <b:ListBoxEx.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="3" Orientation="Horizontal" >
+
+                                            <StackPanel Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                    <RadioButton Content="{Binding wTitle}" GroupName="DateSelect" IsChecked="{Binding wValue , Converter={StaticResource CheckBoxValConverter}}"  Visibility="{Binding wGrpSeq, Converter={StaticResource HideMismatchedStrConverter}, ConverterParameter=1}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </b:ListBoxEx.ItemTemplate>
+                            </b:ListBoxEx>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--服務接觸-->
+                    <StackPanel Orientation="Horizontal"  Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="20,0,0,0">
+                            <TextBlock Text="{x:Static lang:Lang.txtMeetUpSevice}"   Style="{StaticResource LabelStyle}" />
+                            <TextBlock Text="*"  />
+                            <TextBlock Text="{x:Static lang:Lang.txtMultiChoice}" Style="{StaticResource LabelStyle}" TextAlignment="Left"  MinWidth="60" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"  Margin="8,0,0,0">
+                            <b:ListBoxEx  MinWidth="1000" Height="auto" HorizontalAlignment="Left" ItemsSource="{Binding SerCounterLst}"   ScrollViewer.HorizontalScrollBarVisibility="Auto"   BorderBrush="#FFFFFF"  Foreground="#FFFFFF"
+		                                 BorderThickness="1" VerticalAlignment="Stretch" >
+                                <b:ListBoxEx.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="3" Orientation="Horizontal" >
+
+                                            <StackPanel Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                    <CheckBox Content="{Binding wTitle}"  IsChecked="{Binding wValue , Converter={StaticResource CheckBoxValConverter}}"  Visibility="{Binding wGrpSeq, Converter={StaticResource HideMismatchedStrConverter}, ConverterParameter=1}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </b:ListBoxEx.ItemTemplate>
+                            </b:ListBoxEx>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--已交換通訊-->
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding VisSwitchedCommLst}"  Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="19,0,0,0">
+                            <TextBlock Text="{x:Static lang:Lang.txtSwitchedComm}" Style="{StaticResource LabelStyle}"/>
+                            <TextBlock Text="*"  />
+                            <TextBlock Text="{x:Static lang:Lang.txtMultiChoice}" TextAlignment="Left" MinWidth="60" Style="{StaticResource LabelStyle}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"  Margin="9,0,0,0">
+                            <b:ListBoxEx MinWidth="1000"  Height="auto" HorizontalAlignment="Left" ItemsSource="{Binding SwitchedCommLst}"   ScrollViewer.HorizontalScrollBarVisibility="Auto"   BorderBrush="#FFFFFF"  Foreground="#FFFFFF"
+		                                 BorderThickness="1" VerticalAlignment="Stretch" >
+                                <b:ListBoxEx.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="3" Orientation="Horizontal" >
+
+                                            <StackPanel Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                    <CheckBox Content="{Binding wTitle}"  IsChecked="{Binding wValue , Converter={StaticResource CheckBoxValConverter}}"  Visibility="{Binding wGrpSeq, Converter={StaticResource HideMismatchedStrConverter}, ConverterParameter=1}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </b:ListBoxEx.ItemTemplate>
+                            </b:ListBoxEx>
+
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--接觸簡報-->
+                    <StackPanel Orientation="Horizontal"  Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="64,0,0,5" VerticalAlignment="Bottom">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMeetUpSimpleRpt}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="11,0,0,5">
+                            <TextBox Text="{Binding GetMDContactNote.wContactRemark}" MinWidth="655" Height="40" MaxLength="50" Style="{StaticResource TextAreaStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                </StackPanel>
+            </StackPanel>
+
+
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

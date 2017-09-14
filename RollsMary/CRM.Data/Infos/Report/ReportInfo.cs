@@ -1,0 +1,201 @@
+﻿using CRM.Data.DataContext.ReportDataContext;
+using CRM.Data.Helpers;
+using CRM.Data.Infos.Report.ExcelReport;
+using CRM.Data.RequestModels.Report;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using System.Web;
+
+namespace CRM.Data.Infos.Report {
+    public class ReportInfo {
+        private string rollsmaryConnectionString = Properties.Settings.Default.RollsMaryConnectionString;
+        private string crmConnectionString = Properties.Settings.Default.CRMConnectionString;
+
+        public List<GetTravelAgencyList_ReportResult> GetTravelAgencyList(GetTravelAgencyList_ReportRt pRt, ref string pMsg) {
+            List<GetTravelAgencyList_ReportResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetTravelAgencyList_Report(pRt.pwCode, pRt.pName, pRt.pStatus).ToList();
+                }
+                pMsg = "OK";
+                return list;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ReportInfo.GetTravelAgencyList", e);
+            }
+
+            return list;
+        }
+
+        public List<GetExpenseType_ReportResult> GetExpenseType(GetExpenseType_ReportRt pRt, ref string pMsg) {
+            List<GetExpenseType_ReportResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetExpenseType_Report(pRt.pwExpenseCategory, pRt.pwCode, pRt.pName, pRt.pStatus, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetExpenseType", _ex);
+            }
+
+            return list;
+        }
+
+        public List<GetHotel_ReportResult> GetHotel(GetHotel_ReportRt pRt, ref string pMsg) {
+            List<GetHotel_ReportResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetHotel_Report(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return list;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetHotel", e);
+            }
+
+            return list;
+        }
+
+        public List<GetRoute_ReportResult> GetRoute(GetRoute_ReportRt pRt, ref string pMsg) {
+            List<GetRoute_ReportResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetRoute_Report(pRt.pwRouteFrom, pRt.pwRouteTo, pRt.pwVehicle, pRt.pwStatus, pRt.bPageSize, pRt.bPageNum, pRt.pwLangCd).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetRoute", e);
+            }
+
+            return list;
+        }
+
+        public List<GetCRMReportLstResult> GetCRMReportLst(GetCRMReportLstRt pRt, ref string pMsg) {
+            List<GetCRMReportLstResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetCRMReportLst(pRt.bUsrId, ref pMsg).ToList();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ReportInfo.GetCRMReportLst", e);
+            }
+
+            return list;
+        }
+
+        public List<GetParamListResult> GetFilterParamList(GetFilterParamLstRt pRt, ref string pMsg) {
+            List<GetParamListResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(rollsmaryConnectionString)) {
+                    list = dc.GetParamList(pRt.pFunctionCd, ref pMsg).ToList();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ReportInfo.GetFilterParamList", e);
+            }
+
+            return list;
+        }
+
+        public string GetAccessToken(GetAccessTokenRt pRt, ref string pMsg) {
+            string token = Guid.NewGuid().ToString();
+            try {
+                string msg = string.Empty;
+                using (var dc = new ReportDataContext(rollsmaryConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    dc.SetTokenInsert(token, DateTime.UtcNow.AddHours(8), "Y", pRt.bUsrId, pRt.pParam, pRt.bIp, ref msg);
+                }
+                pMsg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ReportInfo.GetAccessToken", e);
+
+                token = null;
+            }
+
+            return token;
+        }
+
+        private string UseAccessToken(string bToken, bool remove, out string pMsg) {
+            string param = string.Empty;
+            try {
+                string msg = string.Empty;
+                using (var dc = new ReportDataContext(rollsmaryConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    dc.GetUseAccessToken(bToken, remove ? "Y" : "N", DateTime.Now, string.Empty, string.Empty, ref param, ref msg);
+                }
+                pMsg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("ReportInfo.UseAccessToken", _ex);
+                param = null;
+            }
+
+            return param;
+        }
+
+        public byte[] GetExcelReport(string bToken, out string msg) {
+            string param = this.UseAccessToken(bToken, true, out msg);
+            if (msg == "OK" && !string.IsNullOrWhiteSpace(param)) {
+                var @params = HttpUtility.ParseQueryString(param);
+                var reportName = @params["pReport"] is string ? @params["pReport"].ToString() : null;
+                var result = this.ExportToExcel(reportName, @params);
+                msg = result.Item1;
+                return result.Item2;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// try to export to excel
+        /// </summary>
+        /// <param name="pReportName">report type</param>
+        /// <param name="params">report params</param>
+        /// <returns>item1-->report message, item2 -->excel report data</returns>
+        private Tuple<string, byte[]> ExportToExcel(string pReportName, NameValueCollection @params) {
+            IExcelReport report = null;
+            switch (pReportName?.Trim().ToUpper()) {
+                case "ADDITIONALEXPENSESRPT":
+                    report = new AdditionalExpensesReport(@params);
+                    break;
+                case "FERRYTICKETRPT":
+                    report = new BookingFerryReport(@params);
+                    break;
+                case "HELIRPT":
+                    report = new BookingHeliReport(@params);
+                    break;
+                case "SHOWTICKETRPT":
+                    report = new BookingShowTicketReport(@params);
+                    break;
+                case "AIRTICKETRPT":
+                    report = new BookingAirTicketReport(@params);
+                    break;
+                case "PRIVATEPLANERPT":
+                    report = new BookingPrivatePlaneReport(@params);
+                    break;
+                case "PICKUPSERVICERPT":
+                    report = new BookingPickupReport(@params);
+                    break;
+                case "CHECKINSERVICERPT":
+                    report = new BookingCheckInServiceReport(@params);
+                    break;
+                default:
+                    break;
+            }
+
+            return report != null ? report.Export() : new Tuple<string, byte[]>($"Invalid Report Type \'{pReportName}\'", null);
+        }
+    }
+}

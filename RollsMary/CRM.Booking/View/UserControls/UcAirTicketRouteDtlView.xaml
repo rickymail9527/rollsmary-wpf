@@ -1,0 +1,284 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.UserControls.UcAirTicketRouteDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:providers="clr-namespace:CRM.Booking.Provider"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    d:DesignHeight="300"
+    d:DesignWidth="800"
+    mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <providers:AirportSuggestionProvider x:Key="AirportSuggestionProviderKey" />
+                <providers:AirlineSuggestionProvider x:Key="AirlineSuggestionProviderKey" />
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
+                <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <Style
+                    x:Key="CrossButtonForDyn"
+                    BasedOn="{StaticResource GridCrossDeleteButton}"
+                    TargetType="Button">
+                    <Setter Property="Margin" Value="0,10,5,10" />
+                    <Setter Property="HorizontalAlignment" Value="Right" />
+                </Style>
+
+                <Style x:Key="TextBolockDerivedStyleForDyn" TargetType="TextBlock">
+                    <Setter Property="Margin" Value="0,0,5,0" />
+                    <Setter Property="FontSize" Value="16" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                    <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                    <Setter Property="TextAlignment" Value="Right" />
+                    <Setter Property="Width" Value="160" />
+                    <Setter Property="Padding" Value="5" />
+                    <Setter Property="TextWrapping" Value="Wrap" />
+                </Style>
+
+                <Style
+                    x:Key="TextBoxStyleForDyn"
+                    BasedOn="{StaticResource TextBoxStyle}"
+                    TargetType="TextBox">
+                    <Setter Property="Width" Value="220" />
+                </Style>
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <Grid DockPanel.Dock="Top">
+            <TextBlock
+                HorizontalAlignment="Left"
+                FontWeight="Bold"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{x:Static lang:Lang.wFlightDetails}" />
+            <Button
+                HorizontalAlignment="Right"
+                Command="{Binding AddFlightCmd}"
+                Style="{StaticResource GridAddButton}"
+                Visibility="{Binding IsVisibileAddFlightBtn, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}" />
+        </Grid>
+        <Border
+            Margin="0,4"
+            BorderBrush="Black"
+            BorderThickness="1"
+            DockPanel.Dock="Top" />
+        <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding AirRouteLst}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel HorizontalAlignment="Left">
+                        <Border
+                            Margin="5"
+                            Padding="3"
+                            BorderBrush="Black"
+                            BorderThickness="1">
+                            <StackPanel>
+                                <StackPanel Visibility="{Binding IsVisibleDeleteBtn, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}">
+                                    <Button
+                                        Command="{Binding Path=DataContext.DeleteFlightCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource CrossButtonForDyn}" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                        <Run Text="{x:Static lang:Lang.wDepartureAirport}" />
+                                        <Run Foreground="Red" Text="*" />
+                                    </TextBlock>
+                                    <editors:AutoCompleteTextBox
+                                        Width="220"
+                                        Height="26"
+                                        HorizontalAlignment="Left"
+                                        CharacterCasing="Upper"
+                                        DisplayMember="Title"
+                                        IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                        MaxLength="50"
+                                        Provider="{StaticResource ResourceKey=AirportSuggestionProviderKey}"
+                                        Text=""
+                                        Watermark="{x:Static lang:Lang.wDepartureAirport}">
+                                        <editors:AutoCompleteTextBox.SelectedItem>
+                                            <Binding
+                                                Mode="TwoWay"
+                                                Path="SelectedDepartureAirport"
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True" />
+                                        </editors:AutoCompleteTextBox.SelectedItem>
+                                    </editors:AutoCompleteTextBox>
+
+                                    <StackPanel IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                            <Run Text="{x:Static lang:Lang.wDepartureDateTime}" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="220"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding wTakeOffDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            <i:Interaction.Behaviors>
+                                                <basebehav:ClickSelectAllBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                    </StackPanel>
+
+                                    <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                        <Run Text="{x:Static lang:Lang.wDepartureTerminal}" />
+                                    </TextBlock>
+                                    <TextBox
+                                        IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        Style="{StaticResource TextBoxStyleForDyn}"
+                                        Text="{Binding wDepartureTerminal, Mode=TwoWay}" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                        <Run Text="{x:Static lang:Lang.wArrivalAirport}" />
+                                        <Run Foreground="Red" Text="*" />
+                                    </TextBlock>
+                                    <editors:AutoCompleteTextBox
+                                        Width="220"
+                                        Height="26"
+                                        HorizontalAlignment="Left"
+                                        CharacterCasing="Upper"
+                                        DisplayMember="Title"
+                                        IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                        MaxLength="50"
+                                        Provider="{StaticResource ResourceKey=AirportSuggestionProviderKey}"
+                                        Text=""
+                                        Watermark="{x:Static lang:Lang.wArrivalAirport}">
+                                        <editors:AutoCompleteTextBox.SelectedItem>
+                                            <Binding
+                                                Mode="TwoWay"
+                                                Path="SelectedArrivalAirport"
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True" />
+                                        </editors:AutoCompleteTextBox.SelectedItem>
+                                    </editors:AutoCompleteTextBox>
+
+                                    <StackPanel IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                            <Run Text="{x:Static lang:Lang.wArrivalDatetime}" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="220"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding wArrivalDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            <i:Interaction.Behaviors>
+                                                <basebehav:ClickSelectAllBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                    </StackPanel>
+
+                                    <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                        <Run Text="{x:Static lang:Lang.wArrivalTerminal}" />
+                                    </TextBlock>
+                                    <TextBox
+                                        IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        Style="{StaticResource TextBoxStyleForDyn}"
+                                        Text="{Binding wArrivalTerminal, Mode=TwoWay}" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}" Visibility="Collapsed">
+                                        <Run Text="{x:Static lang:Lang.wFlightType}" />
+                                    </TextBlock>
+                                    <ComboBox
+                                        Width="220"
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        IsTextSearchEnabled="True"
+                                        ItemsSource="{Binding RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}, Path=DataContext.FlightTypeList}"
+                                        SelectedValue="{Binding wFlightType, Mode=TwoWay}"
+                                        SelectedValuePath="Key"
+                                        Visibility="Collapsed" />
+
+                                    <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                        <Run Text="{x:Static lang:Lang.wTravalClass}" />
+                                    </TextBlock>
+                                    <ComboBox
+                                        Width="220"
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="{Binding Path=DataContext.IsEnableAirTravelClass, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        ItemsSource="{Binding RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}, Path=DataContext.TravelClassLst}"
+                                        SelectedValue="{Binding wClassCd, Mode=TwoWay}"
+                                        SelectedValuePath="Key" />
+
+                                    <!--<TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                        <Run Text="{x:Static lang:Lang.wPNRNo}" />
+                                    </TextBlock>
+                                    <TextBox
+                                        IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        Style="{StaticResource TextBoxStyleForDyn}"
+                                        Text="{Binding wPNRNo, Mode=TwoWay}" />-->
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                        <Run Text="{x:Static lang:Lang.wAirlines}" />
+                                    </TextBlock>
+                                    <!--<ComboBox IsEnabled="{Binding Path=DataContext.IsEnableAirRoute,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" Width="220" DisplayMemberPath="Title"
+                                                            SelectedValuePath="Key" SelectedValue="{Binding wAirline,Mode=TwoWay}"
+                                                            ItemsSource="{Binding RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}},Path=DataContext.AirlineLst}" />-->
+
+                                    <editors:AutoCompleteTextBox
+                                        Width="220"
+                                        Height="26"
+                                        CharacterCasing="Upper"
+                                        DisplayMember="Title"
+                                        IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                        MaxLength="50"
+                                        Provider="{StaticResource ResourceKey=AirlineSuggestionProviderKey}"
+                                        Text="">
+                                        <editors:AutoCompleteTextBox.SelectedItem>
+                                            <Binding
+                                                Mode="TwoWay"
+                                                Path="SelectedAirline"
+                                                UpdateSourceTrigger="PropertyChanged"
+                                                ValidatesOnDataErrors="True" />
+                                        </editors:AutoCompleteTextBox.SelectedItem>
+                                    </editors:AutoCompleteTextBox>
+
+                                    <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                        <Run Text="{x:Static lang:Lang.wFlightNo}" />
+                                    </TextBlock>
+                                    <TextBox
+                                        IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        Style="{StaticResource TextBoxStyleForDyn}"
+                                        Text="{Binding wDepartFlightNo, Mode=TwoWay}" />
+
+                                    <StackPanel IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                            <Run Text="{x:Static lang:Lang.wIsReturn}" />
+                                        </TextBlock>
+                                        <CheckBox
+                                            Width="220"
+                                            IsChecked="{Binding wIsReturn, Mode=TwoWay, Converter={StaticResource CharYOrNToBoolConverter}}"
+                                            IsEnabled="{Binding IsEnableReturnBtn, Mode=TwoWay}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </DockPanel>
+</local:BaseCore>

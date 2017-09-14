@@ -1,0 +1,222 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary_Operate" Class="SMSOperateDbDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+
+  <Function Name="spq.GetOperateCompNo" Method="GetOperateCompNo">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetOperateCompNoResult">
+      <Column Name="wTableName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wKey" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wValue" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessSMS" Method="SetProcessSMS">
+    <Parameter Name="pSmsXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pSmsMsgXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pSmsTelDtlXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pKeyValueXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pSMSDtlKeyValueXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetSMSOperateShareTelLst" Method="GetSMSOperateShareTelLst">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSectionNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pXMLDelCompRIDLst" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetSMSOperateShareTelLstResult">
+      <Column Name="rowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wOperateCompRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wShareCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wSMSLanguage" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIsSMSShowAllRatio" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsSMSShowAgent" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsManagement" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCompPortionStr" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wOperateAgent" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCustomerCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsNewOpen" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.WriteErrorLog" Method="WriteErrorLog">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLogCode" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pLogInfo" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetSMSOperateCustStatus" Method="GetSMSOperateCustStatus">
+    <Parameter Name="pTemplateType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pOperateTranDtlRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSectionNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pIsUpdateRatio" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="GetSMSOperateCustStatusResult">
+      <Column Name="wOperateCompany" Type="System.String" DbType="NVarChar(2)" CanBeNull="true" />
+      <Column Name="wOperateStatus" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
+      <Column Name="wStatusOperate" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wIntroducerCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wGameSite" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wTableName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCapitalCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCapitalFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCapitalFxRateDiv" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCustCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCustFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCustFxRateDiv" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCapitalToCompFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCapitalToCompFxRateDiv" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCustToCompFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCustToCompFxRateDiv" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wOnTableCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRecipientType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIsNeedSend" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wIsNeedSendAdmin" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wCapitalSMSStr" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wCapitalSMS_HKDStr" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wCapitalSMS_HKD_CompStr" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRollingHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLossHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOpenAmountSMSStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wOpenAmountSMS_HKDStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wOpenAmountSMS_HKD_CompStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wHaveExchangeDiff" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCapitalHKD_Comp" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="wCapital" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalHKD" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="wOnTableCapitalAmtHKD" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCompPortion" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wMutiplyPercentage" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wOpenBalance" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOpenBalanceRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wCapitalTempSMS" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGunterLogin" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wGunterPassword" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wExternalAgentCodeName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wFollowStaff" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCapitalTempRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCompCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFRollingTotal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFWinLossTotal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFWinLossTotalHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFWinLossTotalHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRealWinLossHKD_CustSettle" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wCapitalTempSMSStr" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wUpdByRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wGameSiteName" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wSectionNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotSectionNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotCapitalTempSMS" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSOperateCustStatus_Resend" Method="GetSMSOperateCustStatus_Resend">
+    <Parameter Name="pTemplateType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pOperateTranDtlRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSectionNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pIsUpdateRatio" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="GetSMSOperateCustStatus_ResendResult">
+      <Column Name="wOperateCompany" Type="System.String" DbType="NVarChar(2)" CanBeNull="true" />
+      <Column Name="wOperateStatus" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
+      <Column Name="wStatusOperate" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wIntroducerCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wGameSite" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wTableName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCapitalCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCapitalFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCapitalFxRateDiv" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCustCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCustFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCustFxRateDiv" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCapitalToCompFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCapitalToCompFxRateDiv" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCustToCompFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCustToCompFxRateDiv" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wOnTableCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRecipientType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIsNeedSend" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wIsNeedSendAdmin" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wCapitalSMSStr" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wCapitalSMS_HKDStr" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wCapitalSMS_HKD_CompStr" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRollingHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLossHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOpenAmountSMSStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wOpenAmountSMS_HKDStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wOpenAmountSMS_HKD_CompStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wHaveExchangeDiff" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCapitalHKD_Comp" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="wCapital" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalHKD" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="wOnTableCapitalAmtHKD" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCompPortion" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wMutiplyPercentage" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wOpenBalance" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOpenBalanceRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wCapitalTempSMS" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGunterLogin" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wGunterPassword" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wExternalAgentCodeName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wFollowStaff" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCapitalTempRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCompCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFRollingTotal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFWinLossTotal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFWinLossTotalHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFWinLossTotalHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRealWinLossHKD_CustSettle" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wCapitalTempSMSStr" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wUpdByRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wGameSiteName" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wSectionNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotSectionNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotCapitalTempSMS" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

@@ -1,0 +1,120 @@
+﻿CREATE PROCEDURE [spq].[GetSMSRoomBooking]
+    @pBookingRoomRowID BIGINT ,
+    @pGuid VARCHAR(50) ,
+    @pLangCd VARCHAR(30)
+AS
+    BEGIN
+        SET NOCOUNT ON;
+
+        IF @@trancount = 0
+            SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+
+        SET @pLangCd = LOWER(@pLangCd);
+
+        WITH    cteClientMin
+                  AS ( SELECT   wRoomBookingRid ,
+                                wMinSeqNo = ISNULL(MIN(wSeqNo), -1)
+                       FROM     ePassengerDetails pd
+                       WHERE    wRoomBookingRid = @pBookingRoomRowID
+                                AND wStatus = 'A'
+                       GROUP BY wRoomBookingRid
+                     ),
+                cteClient
+                  AS ( SELECT   pd.wRoomBookingRid ,
+                                CASE WHEN @pLangCd = 'en-gb' THEN p.wEName
+                                     ELSE p.wCName
+                                END AS wName
+                       FROM     ePassengerDetails pd
+                                INNER JOIN cteClientMin AS cm ON pd.wRoomBookingRid = cm.wRoomBookingRid
+                                                              AND pd.wSeqNo = cm.wMinSeqNo
+                                INNER JOIN mPerson p ON pd.wPersonRid = p.RowID
+                     )
+            SELECT  bh.RowID ,
+                    bh.wBookingRid ,
+                    bh.wRequestRid ,
+                    bh.wUseTravelAgency ,
+                    bh.wTravelAgencyRid ,
+                    bh.wRoomInProgress ,
+                    bh.wRoomCompleted ,
+                    bh.wRoomNotArrange ,
+                    bh.wRoomCancelled ,
+                    bh.wRoomUnQualified ,
+                    --bh.wQuantity ,
+					CAST(1 AS INT) as wQuantity ,
+                    bh.wRegion ,
+                    bh.wIsAgentHotel ,
+                    --bh.wStartDate ,
+                    --bh.wEndDate ,
+					br.wStartDate ,
+                    br.wEndtDate AS wEndDate ,
+                    --bh.wDayOfStay ,
+					br.wDayOfStay ,
+                    bh.wBedType ,
+                    bh.wPaymentMethod ,
+                    bh.wReceiptNo ,
+                    bh.wRemark ,
+                    br.wQuickCollectKey ,
+                    br.wGetKeyPasscode ,
+                    br.wCurrCode ,
+                    br.wTotalAmount ,
+                    hr.wName AS wRoomName ,
+                    (CASE WHEN br.wUseAgencyAllotment ='Y' then h_ag.wName else h.wName END) AS wHotelName ,
+                    b.wBookingType ,
+                    b.wRefNo ,
+                    b.GUID ,
+                    b.wReqCounterRid ,
+                    b.wDebitCounterRid ,
+                    b.wReqCustomerRid ,
+                    b.wDebitCustomerRid ,
+                    b.wReqDepartment ,
+                    b.wReqUserRid ,
+                    b.wAsstBooker ,
+                    b.wAssBookerTel ,
+                    b.wDebitDt ,
+                    b.wExpDt ,
+                    b.wCancelDebitDt ,
+                    b.wCancelReasonCd ,
+                    b.wCancelBy ,
+                    b.wCancelDt ,
+                    b.wTravePkgRid ,
+                    b.wReqAgentCodeIn ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName
+                         ELSE a_r.wCName
+                    END AS wReqAgentName ,
+                    a_r.wAgentCode_Display AS wReqAgentCode_Display ,
+                    b.wDebitAgentCodeIn ,
+                    a_d.wCName AS wDebitAgentCName ,
+                    a_d.wEName AS wDebitAgentEName ,
+                    a_d.wAgentCode_Display AS wDebitAgentCode_Display ,
+                    b.wApprovalAgentCodeIn ,
+                    a_a.wCName AS wApprovalCName ,
+                    a_a.wEName AS wApprovalEName ,
+                    a_a.wAgentCode_Display AS wApprovalAgentCode_Display ,
+                    b.wCrtDt ,
+                    b.wCrtBy ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                         ELSE u_crt.wCName
+                    END AS wCrtByName ,
+                    b.wUpdDt ,
+                    b.wUpdBy ,
+                    u.wName AS wUpdByEName ,
+                    u.wCName AS wUpdByCName ,
+                    ISNULL(c.wName, '') AS wClientName ,
+                    scc.wTel AS wServiceCounterTel ,
+                    sc.wSMSName AS wServiceCounterName
+            FROM    eBookingRoom br
+                    INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
+                    INNER JOIN eBooking b ON bh.wBookingRid = b.RowID
+                    LEFT JOIN mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
+                    LEFT JOIN mHotel h ON h.RowID = hr.wHotelRid
+					LEFT JOIN mHotel h_ag ON h_ag.RowID = br.wHotelRid
+                    LEFT JOIN cteClient c ON br.RowID = c.wRoomBookingRid
+                    LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
+                    LEFT JOIN RollsMary.dbo.mUsr u_crt ON u_crt.RowID = b.wCrtBy
+                    LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
+                    LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
+                    LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
+                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
+					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
+            WHERE   br.RowID = @pBookingRoomRowID;
+    END;

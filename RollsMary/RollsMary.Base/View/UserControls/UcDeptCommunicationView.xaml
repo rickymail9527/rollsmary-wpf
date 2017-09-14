@@ -1,0 +1,66 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcDeptCommunicationView"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:local="clr-namespace:RollsMary.Base.View"
+                xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+                xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+                xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+                xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+                xmlns:ignore="http://www.ignore.com"
+                xmlns:design="clr-namespace:RollsMary.Base.Design"
+                xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+                xmlns:basebehav="clr-namespace:RollsMary.Base"
+                xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+                mc:Ignorable="d ignore"                 
+                d:DesignWidth="600"
+                Width="600"
+                MaxHeight="300">
+    <StackPanel Orientation="Vertical">
+        <DockPanel VerticalAlignment="Top">
+            <b:ListViewEx x:Name="deptCommuLst" ItemsSource="{Binding DeptCommunicationList}" Margin="5,5,5,0" 
+                          ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="False" MaxHeight="245">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="300">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Vertical">
+                                        <!--<Rectangle HorizontalAlignment="Center" Width="5" Margin="0,0,5,0" />-->
+                                        <TextBlock Text="{Binding wData}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" Width="100">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtFmDept}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wFmDeptCName}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wCreateByCName}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+        <DockPanel Height="50" VerticalAlignment="Bottom">
+            <TextBox x:Name="textBlock" HorizontalAlignment="Left" Height="40" AcceptsReturn="True" TextWrapping="Wrap" Text="{Binding pMessage,Mode=TwoWay}" 
+                     VerticalAlignment="Top" Width="590" Margin="5" FontSize="16" />
+        </DockPanel>
+    </StackPanel>
+</local:BaseCore>

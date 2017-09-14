@@ -1,0 +1,33 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcAgentSummaryCustPhoto"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:local="clr-namespace:RollsMary.Base.View"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             Width="290" Height="215">
+             <!--Width="auto" Height="auto">-->
+    <Border BorderThickness="{Binding borderThickness}" CornerRadius="5" BorderBrush="LightGray" Padding="0">
+
+        <Canvas Width="290" Height="215">
+            <Button x:Name="btnUploadID" Panel.ZIndex="2" Canvas.Right="3" Canvas.Top="0" Style="{StaticResource ButtonStyle_Photo_Save}" 
+                    ToolTip="{x:Static lang:Lang.action_UPLOAD_type}" Content="{x:Static lang:Lang.action_UPLOAD_type}" 
+                    Opacity="0.7"
+                    HorizontalAlignment="Right" Command="{Binding UploadCommand}" Visibility="{Binding isVisReadOnly}"/>
+
+            <Image Panel.ZIndex="0" Source="{Binding wPhoto}" ToolTip="{Binding wTagDesc}"
+                           MaxWidth="290" MaxHeight="215" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Image.InputBindings>
+                    <MouseBinding Gesture="LeftClick" Command="{Binding PhotoClickCommand}" />
+                </Image.InputBindings>
+            </Image>
+
+            <TextBlock Panel.ZIndex="2" Canvas.Top="0" Canvas.Left="0" Opacity="0.8" Text="{x:Static lang:Lang.txtPhotoExpiry}" FontSize="14"
+                       Foreground="Red" HorizontalAlignment="Center" TextAlignment="Left" Visibility="{Binding wUpdDt, Converter={StaticResource PhotoExpiryVisibilityConverter}}" 
+                       Style="{StaticResource AnnotationStyle}" MinWidth="268"/>
+
+            <TextBlock Text="{Binding DocImageErrorMsg}"  Canvas.Top="100" Canvas.Left="60" FontSize="20"/>
+        </Canvas>
+    </Border>
+</local:BaseCore>

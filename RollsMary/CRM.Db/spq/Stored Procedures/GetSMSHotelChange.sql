@@ -1,0 +1,116 @@
+﻿CREATE PROCEDURE [spq].[GetSMSHotelChange]
+    @pHotelChangeRowId BIGINT ,
+    @pGuid VARCHAR(50) ,
+    @pLangCd VARCHAR(30)
+    
+-- TEST case
+-- EXEC spq.GetSMSHotelChange 16000000010000, 'zh-TW'
+--
+AS
+    BEGIN
+        SET NOCOUNT ON;
+        IF @@trancount = 0
+            SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+
+        DECLARE @vBookingRoomRowID BIGINT;
+
+        SELECT  @vBookingRoomRowID = wRoomBookingRid
+        FROM    dbo.eHotelChange
+        WHERE   RowID = @pHotelChangeRowId;
+	--SELECT CASE WHEN ISNULL(@pLangCd, '') = '' THEN 'zh-TW' ELSE @pLangCd END;
+    
+        WITH    cteClientMin
+                  AS ( SELECT   wRoomBookingRid ,
+                                wMinSeqNo = ISNULL(MIN(wSeqNo), -1)
+                       FROM     ePassengerDetails pd
+                       WHERE    wRoomBookingRid = @vBookingRoomRowID
+                                AND wStatus = 'A'
+                       GROUP BY wRoomBookingRid
+                     ),
+                cteClient
+                  AS ( SELECT   pd.wRoomBookingRid ,
+                                p.wCName ,
+                                p.wEName
+                       FROM     ePassengerDetails pd
+                                INNER JOIN cteClientMin AS cm ON pd.wRoomBookingRid = cm.wRoomBookingRid
+                                                              AND pd.wSeqNo = cm.wMinSeqNo
+                                INNER JOIN mPerson p ON pd.wPersonRid = p.RowID
+                     )
+            SELECT  hc.RowID ,
+                    wServiceCounterName = sc.wName ,
+                    b.wReqAgentCodeIn ,
+                    b.wAsstBooker ,
+                    b.wAssBookerTel ,
+                    wReqAgentName = CASE WHEN @pLangCd = 'zh-TW'
+                                         THEN a_r.wCName
+                                         ELSE a_r.wEName
+                                    END ,
+                    wReqAgentCode_Display = a_r.wAgentCode_Display ,
+                    wDebitAgentName = CASE WHEN @pLangCd = 'zh-TW'
+                                           THEN a_d.wCName
+                                           ELSE a_d.wEName
+                                      END ,
+                    wDebitAgentCode_Display = a_d.wAgentCode_Display ,
+                    wApprovalName = CASE WHEN @pLangCd = 'zh-TW'
+                                         THEN a_a.wCName
+                                         ELSE a_a.wEName
+                                    END ,
+                    wApprovalAgentCode_Display = a_a.wAgentCode_Display ,
+                    wChangeType = CASE WHEN hc.wOriStartDate > hc.wNewStartDate
+                                       THEN 'EARLY'
+                                       WHEN hc.wOriStartDate < hc.wNewStartDate
+                                       THEN 'LATE'
+                                       WHEN hc.wNewStartDate > hc.wOriEndDate
+                                       THEN 'EXTEND'
+                                       WHEN hc.wNewStartDate < hc.wOriEndDate
+                                       THEN 'LEAVE_EARLY'
+                                       ELSE ''
+                                  END ,
+                    hc.wDayOfStay ,
+                    hc.wOriStartDate ,
+                    hc.wOriEndDate ,
+                    hc.wNewStartDate ,
+                    hc.wNewEndDate ,
+                    hc.wCurrCode ,					
+                    wAmount = hc.wAmountChange * (CASE WHEN hc.wAmountChange < 0 THEN -1 ELSE 1 END),
+                    br.wGetKeyPasscode ,
+                    wRoomName = CASE @pLangCd
+                                  WHEN 'zh-TW' THEN hr.wName
+                                  WHEN 'ja-JP' THEN hr.wJname
+                                  WHEN 'ko-KR' THEN hr.wKname
+                                  WHEN 'th-TH' THEN hr.wThname
+                                  ELSE hr.wEname
+                                END ,
+                    wHotelName = CASE @pLangCd
+                                   WHEN 'zh-TW' THEN h.wName
+                                   WHEN 'ja-JP' THEN h.wJname
+                                   WHEN 'ko-KR' THEN h.wKname
+                                   WHEN 'th-TH' THEN h.wThname
+                                   ELSE h.wEname
+                                 END ,
+                    wClientName = ISNULL(CASE WHEN @pLangCd = 'zh-TW'
+                                              THEN c.wCName
+                                              ELSE c.wEName
+                                         END, '') ,
+                    hc.wUpdDt ,
+                    wUpdByName = CASE WHEN @pLangCd = 'zh-TW' THEN u.wCName
+                                      ELSE u.wName
+                                 END ,
+                    wServiceCounterTel = scc.wTel,
+					wServiceCounterName = sc.wSMSName
+            FROM    eHotelChange hc
+                    INNER JOIN eBookingRoom br ON hc.wRoomBookingRid = br.RowID
+                    INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
+                    INNER JOIN eBooking b ON bh.wBookingRid = b.RowID
+                    LEFT JOIN cteClient c ON br.RowID = c.wRoomBookingRid
+                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
+					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
+                    LEFT JOIN mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
+                    LEFT JOIN mHotel h ON h.RowID = hr.wHotelRid
+                    LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
+                    LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
+                    LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
+                    LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = hc.wUpdBy
+            WHERE   hc.RowID = @pHotelChangeRowId;
+    
+    END;

@@ -1,0 +1,224 @@
+﻿<local:BaseCore
+    x:Class="CRM.Master.View.ShiftHandoverDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Options="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:providers="clr-namespace:CRM.Master.Provider"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <Color x:Key="LowlightColor">#FF4D4D4D</Color>
+        <SolidColorBrush
+            x:Key="LowlightBrush"
+            Options:Freeze="True"
+            Color="{DynamicResource LowlightColor}" />
+        <Style x:Key="LabelStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="MinWidth" Value="100" />
+            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+            <Setter Property="Margin" Value="0,0,5,0" />
+        </Style>
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <providers:DepartureSuggestionProvider x:Key="DepartureSuggestionProvider" />
+                <providers:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <DockPanel DockPanel.Dock="Top">
+            <TextBlock
+                Margin="5,0,0,0"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.wShiftHandover}" />
+        </DockPanel>
+        <StackPanel DockPanel.Dock="Top" />
+        <AdornerDecorator>
+            <DockPanel Margin="0,10,0,10">
+                <DockPanel.Resources>
+                    <ResourceDictionary>
+                        <ResourceDictionary.MergedDictionaries>
+                            <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                        </ResourceDictionary.MergedDictionaries>
+                        <convert:CRMDateConverter x:Key="DateConverterKey" />
+                    </ResourceDictionary>
+                </DockPanel.Resources>
+                <StackPanel Orientation="Vertical">
+                    <StackPanel
+                        Margin="0"
+                        IsEnabled="{Binding IsActive}"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="170"
+                            Style="{StaticResource LabelStyle}"
+                            TextAlignment="Right">
+                            <Run Text="{x:Static lang:Lang.wShiftDate}" />
+                            <Run Foreground="Red" Text="*" />
+                        </TextBlock>
+                        <TextBox
+                            Width="220"
+                            Margin="5,0,0,0"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding ShowResultData.wShiftDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                            <i:Interaction.Behaviors>
+                                <basebehav:ClickSelectAllBehavior />
+                            </i:Interaction.Behaviors>
+                        </TextBox>
+                    </StackPanel>
+                    <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                        <TextBlock
+                            Width="170"
+                            Style="{StaticResource LabelStyle}"
+                            TextAlignment="Right">
+                            <Run Text="{x:Static lang:Lang.wDepartment}" />
+                            <Run Foreground="Red" Text="*" />
+                        </TextBlock>
+                        <!--<ComboBox Margin="5,0,0,0" Width="220" ItemsSource="{Binding DepartmentLst}" SelectedValue="{Binding Department,Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"
+                                  IsEditable="True" IsTextSearchEnabled="True"/>-->
+                        <editors:AutoCompleteTextBox
+                            Width="220"
+                            Height="26"
+                            HorizontalAlignment="Left"
+                            CharacterCasing="Upper"
+                            DisplayMember="Title"
+                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                            MaxLength="50"
+                            Provider="{StaticResource ResourceKey=DepartureSuggestionProvider}"
+                            Text=""
+                            Watermark="">
+                            <editors:AutoCompleteTextBox.SelectedItem>
+                                <Binding
+                                    Mode="TwoWay"
+                                    Path="SelectedDeparture"
+                                    UpdateSourceTrigger="PropertyChanged"
+                                    ValidatesOnDataErrors="True" />
+                            </editors:AutoCompleteTextBox.SelectedItem>
+                        </editors:AutoCompleteTextBox>
+                    </StackPanel>
+                    <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                        <TextBlock
+                            Width="170"
+                            Style="{StaticResource LabelStyle}"
+                            TextAlignment="Right">
+                            <Run Text="{x:Static lang:Lang.wShiftPeriod}" />
+                            <Run Foreground="Red" Text="*" />
+                        </TextBlock>
+                        <ComboBox
+                            Width="220"
+                            Margin="5,0,0,0"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding ShiftPeriod}"
+                            SelectedValue="{Binding ShowResultData.wShiftRid, Mode=TwoWay}"
+                            SelectedValuePath="Key" />
+                    </StackPanel>
+                    <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                        <TextBlock
+                            Width="170"
+                            Style="{StaticResource LabelStyle}"
+                            TextAlignment="Right">
+                            <Run Text="{x:Static lang:Lang.wServiceCounter}" />
+                            <Run Foreground="Red" Text="*" />
+                        </TextBlock>
+                        <!--<ComboBox Margin="5,0,0,0" Width="220" ItemsSource="{Binding ServiceCounterLst}" SelectedValue="{Binding ShowResultData.wCounterRid,Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"
+                                  IsEditable="True" IsTextSearchEnabled="True"/>-->
+                        <editors:AutoCompleteTextBox
+                            Width="220"
+                            Height="26"
+                            HorizontalAlignment="Left"
+                            CharacterCasing="Upper"
+                            DisplayMember="Title"
+                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                            MaxLength="50"
+                            Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
+                            Text=""
+                            Watermark="">
+                            <editors:AutoCompleteTextBox.SelectedItem>
+                                <Binding
+                                    Mode="TwoWay"
+                                    Path="SelectedServiceCounter"
+                                    UpdateSourceTrigger="PropertyChanged"
+                                    ValidatesOnDataErrors="True" />
+                            </editors:AutoCompleteTextBox.SelectedItem>
+                        </editors:AutoCompleteTextBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Width="170"
+                            Style="{StaticResource LabelStyle}"
+                            TextAlignment="Right">
+                            <Run Text="{x:Static lang:Lang.wRemark}" />
+                            <Run Text=" " />
+                        </TextBlock>
+                        <TextBox
+                            Width="220"
+                            Margin="5,2,0,2"
+                            IsEnabled="True"
+                            Style="{StaticResource TextBoxMultiple}"
+                            Text="{Binding ShowResultData.wRemark, Mode=TwoWay}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Width="170"
+                            Style="{StaticResource LabelStyle}"
+                            TextAlignment="Right">
+                            <Run Text="{x:Static lang:Lang.wStatus}" />
+                            <Run Foreground="Red" Text="*" />
+                        </TextBlock>
+                        <ComboBox
+                            Width="220"
+                            Margin="5,0,0,0"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding StatusLst}"
+                            SelectedIndex="1"
+                            SelectedValue="{Binding ShowResultData.wStatus, Mode=TwoWay}"
+                            SelectedValuePath="Key" />
+                    </StackPanel>
+                </StackPanel>
+                <!--  Updated By User Control  -->
+                <DockPanel Margin="10,3,0,0" DockPanel.Dock="Top">
+                    <TextBlock
+                        Margin="10,0,0,0"
+                        DockPanel.Dock="Top"
+                        FontWeight="Bold"
+                        Style="{StaticResource TextStyle_Data}"
+                        Text="{x:Static lang:Lang.wCreateDate}" />
+                    <Border
+                        Width="auto"
+                        Margin="10,5,0,0"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        DockPanel.Dock="Top" />
+                    <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" DockPanel.Dock="Top" />
+                </DockPanel>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

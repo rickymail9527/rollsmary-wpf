@@ -1,0 +1,156 @@
+﻿<local:BaseCore x:Class="RollsMary.Others.View.ShiftUserLstView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+        mc:Ignorable="d ignore">
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+
+
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{Binding wHeaderTitle}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+            <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Stretch" Orientation="Horizontal">
+                <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />
+                <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="{x:Static lang:Lang.txtAction}" FontSize="18"/>
+                        <Button Command="{Binding ImportCommand}" Content="{x:Static lang:Lang.btnImportShiftUsrLst}" Padding="5" Margin="0,0,0,0" MinWidth="80" />
+                        <!--<Button Command="{Binding ExportCommand}" Content="{x:Static lang:Lang.btnExportShiftUsrLst}" Padding="5" Margin="0,3,0,0" MinWidth="80" />-->
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+
+        <!--<uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right" />-->
+
+        <AdornerDecorator>
+            <b:ListViewEx x:Name="lvChipTran" ItemsSource="{Binding ShiftUserLstResult}"
+                              SelectionMode="Single"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              VerticalAlignment="Stretch">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvChipTran}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn DisplayMemberBinding="{Binding wRowNum}" 
+                                                    Header="" />
+                        
+                        <GridViewColumn>
+   
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnDel}" Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wDutyCageCName}" 
+                                        Header="{x:Static lang:Lang.txtCompName}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCompName}" >
+                            <GridViewColumn.CellTemplate >
+                                <DataTemplate>
+                                    <ComboBox SelectedValue="{Binding wDutyCageCodeIn}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:CageLst.Options}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" 
+                                                    Header="{x:Static lang:Lang.wDate}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.wDate}" >
+                            <GridViewColumn.CellTemplate >
+                                <DataTemplate>
+                                    <DatePicker SelectedDate="{Binding wDate}" Style="{StaticResource DatePickerStyle}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.wDate}" >
+                            <GridViewColumn.CellTemplate >
+                                <DataTemplate>
+                                    <DatePickerTextBox Text="{Binding wDate}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>-->
+
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wShift,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:ShiftLst.Options_ALL}}" 
+                                                    Header="{x:Static lang:Lang.global_txtShiftNo}" />-->
+
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtShiftNo}" >
+                            <GridViewColumn.CellTemplate >
+                                <DataTemplate>
+                                    <ComboBox SelectedValue="{Binding wShift}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:ShiftLst.Options_ALL}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wStartDt, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                                                    Header="{x:Static lang:Lang.global_txtStartTime}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wEndDt, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                                                    Header="{x:Static lang:Lang.global_txtEndTime}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" >
+                            <GridViewColumn.CellTemplate >
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <DatePicker SelectedDate="{Binding wStartDate}" Style="{StaticResource DatePickerStyle}"/>
+                                        <inputTookkit:TimePicker Width="100" Value="{Binding wStartTime}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" >
+                            <GridViewColumn.CellTemplate >
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <DatePicker SelectedDate="{Binding wEndDate}" Style="{StaticResource DatePickerStyle}" >
+
+                                        </DatePicker>
+                                        <inputTookkit:TimePicker Width="100" Value="{Binding wEndTime}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn DisplayMemberBinding="{Binding wShiftUsrId}" 
+                                                    Header="{x:Static lang:Lang.global_txtUserID}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUserCName}" 
+                                                    Header="{x:Static lang:Lang.txtStaffName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wDeptTitle}" 
+                                                    Header="{x:Static lang:Lang.global_txtDept}" />
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.global_txtDept}" >
+                            <GridViewColumn.CellTemplate >
+                                <DataTemplate>
+                                    <ComboBox SelectedValue="{Binding wDeptCode}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:DepartmentLst.Options}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>-->
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                                                    Header="{x:Static lang:Lang.txtUpdt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" 
+                                                    Header="{x:Static lang:Lang.wUpdBy}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+
+</local:BaseCore>
+

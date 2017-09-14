@@ -1,0 +1,186 @@
+﻿<local:BaseCore  x:Class="RollsMary.Operate.View.OperateTranLstView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d" 
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share" 
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="UcBusy"/>
+        </DockPanel.Resources>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static lang:Lang.typeOPERATETRANLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+                <Border BorderBrush="#676767" BorderThickness="1" Margin="5" Padding="2">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                <TextBlock Text="{x:Static lang:Lang.txtTotalGame}" Style="{StaticResource LabelStyle}"/>
+                                <TextBlock Text="{Binding TotalGameCount}" Style="{StaticResource TextStyle_Data}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                <TextBlock Text="{x:Static lang:Lang.txtCustCurrency}" Style="{StaticResource LabelStyle}"/>
+                                <TextBlock Text="{Binding CustCurrency}" Style="{StaticResource TextStyle_Data}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                <TextBlock Text="{x:Static lang:Lang.txtCustFxRate}"  Style="{StaticResource LabelStyle}"/>
+                                <TextBlock Text="{Binding CustFxRat,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                <TextBlock Text="{x:Static lang:Lang.txtCapitalCurrCode}"  Style="{StaticResource LabelStyle}"/>
+                                <TextBlock Text="{Binding CapitalCurrCode}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                <TextBlock Text="{x:Static lang:Lang.txtCapitalFxRate}"  Style="{StaticResource LabelStyle}"/>
+                                <TextBlock Text="{Binding CapitalFxRate,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                <TextBlock Text="{x:Static lang:Lang.txtGameCapital}"  Style="{StaticResource LabelStyle}"/>
+                                <TextBlock Text="{Binding TtlCapital,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                <TextBlock Text="{x:Static lang:Lang.txtGameRolling}"  Style="{StaticResource LabelStyle}"/>
+                                <TextBlock Text="{Binding TotalGameRolling, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3" >
+                                <TextBlock Text="{x:Static lang:Lang.txtGameWinLoss}"  Style="{StaticResource LabelStyle}"/>
+                                <TextBlock Text="{Binding TtlWinLoss, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                <TextBlock Text="{x:Static lang:Lang.txtAgentCommRate}"  Style="{StaticResource LabelStyle}"/>
+                                <TextBlock Text="{Binding AgentCommRate, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3" Name="spOutsideRefNo" Visibility="{Binding VisOutsideRefNo}">
+                                <TextBlock Text="{x:Static lang:Lang.txtOutsideRefNo}"  Style="{StaticResource LabelStyle}"/>
+                                <TextBlock Text="{Binding OutsideRefNo}" Style="{StaticResource TextStyle_Data}"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Rectangle Margin="1,0" Width="1" Fill="#676767" />
+                        <StackPanel>
+                            <b:ListViewEx x:Name="dgOperateTranComp" Margin="0,0,0,3" ItemsSource="{Binding OperateTranCompLst,Mode=TwoWay}"
+                                              SelectionMode="Single" VerticalAlignment="Stretch"
+                                              b:GridViewSort.DataSort="True"
+                                              b:GridViewSort.DataDetails="OPERATETRANCOMPLST|GetOperateTranCompLst"
+                                              b:GridViewSort.PagerObj="{Binding ElementName=dgOperateTranComp}">
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtOperateCompany}" DisplayMemberBinding="{Binding wCName}"  b:GridViewSort.PropertyName="wCName"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtPercentageSign}" DisplayMemberBinding="{Binding wRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  b:GridViewSort.PropertyName="wRatio"/>
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <uc:UcPagerView x:Name="pgOperateTran" DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+        <AdornerDecorator>
+            <b:ListViewEx x:Name="dgOperateTran" ItemsSource="{Binding OperateTranLst}" Tag="GetOperateTranDtlResult"                       
+                              SelectedItem="{Binding OperateTranSltItem}"                           
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:GridViewSort.DataSort="True"
+                              b:GridViewSort.DataDetails="OPERATETRANLST|GetOperateTranDtl"
+                              b:GridViewSort.PagerObj="{Binding ElementName=pgOperateTran}"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                              b:AdornerBehaviour.Control="{StaticResource UcBusy}"
+                              VerticalAlignment="Stretch">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn >
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button ToolTip ="{x:Static lang:Lang.global_btnEdit}"  Command="{Binding Path=DataContext.EditGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn  Header="{x:Static lang:Lang.global_txtContinue}" Width="80">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="{x:Static lang:Lang.global_txtContinue}" 
+                                            Command="{Binding DataContext.ContinueCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" 
+                                            CommandParameter="{Binding}"
+                                            Visibility="{Binding wShowBtnContinue, ConverterParameter='Y', Converter={StaticResource ShowMatchedStrConverter}}" HorizontalAlignment="Center" MinWidth="70"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--SMS部分暫時不需要，因為海外管理那邊也沒有-->
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtSMS}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <Button x:Name="btnGameStartSMS" Content="{x:Static lang:Lang.txtStartSMS}" Visibility="{Binding wShowBtnGameStartSMS, Converter={StaticResource ShowMatchedUnitStrConverter}, ConverterParameter='Y'}" HorizontalAlignment="Center"
+                                                Command="{Binding DataContext.GameStartSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                        <Button x:Name="btnGameAddCapitalSMS" Content="{x:Static lang:Lang.txtAddCapitalSMS}" Visibility="{Binding wStatusOperate, Converter={StaticResource ShowMatchedUnitStrConverter}, ConverterParameter='5'}" HorizontalAlignment="Center"
+                                               Command="{Binding DataContext.GameAddCapitalSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                        <Button x:Name="btnGameExitSMS" Content="{x:Static lang:Lang.txtSMS_EXIT}" Visibility="{Binding wStatusOperate, Converter={StaticResource ShowMatchedUnitStrConverter}, ConverterParameter='10'}" HorizontalAlignment="Center"
+                                                Command="{Binding DataContext.GameExitSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                        <Button x:Name="btnGameSettleSMS" Content="{x:Static lang:Lang.txtSettle}" Visibility="{Binding wStatusOperate, Converter={StaticResource ShowMatchedUnitStrConverter}, ConverterParameter='11'}" HorizontalAlignment="Center"
+                                                Command="{Binding DataContext.GameSettleSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>-->
+                        <GridViewColumn Header="{x:Static lang:DbLang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" b:GridViewSort.PropertyName="wCurDateTime"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtSite}"  DisplayMemberBinding="{Binding wGameSiteName}" b:GridViewSort.PropertyName="wGameSiteName"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtGame}"  DisplayMemberBinding="{Binding wSeqNo}" b:GridViewSort.PropertyName="wSeqNo"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCurrentGameSeq}"  DisplayMemberBinding="{Binding wSectionNo}" b:GridViewSort.PropertyName="wSectionNo"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.mAgent}"  DisplayMemberBinding="{Binding wAgentCName}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.wIntroducer}" CellTemplate="{StaticResource Template_IntroducerAgentCode}"/>
+                        <GridViewColumn Header=""  DisplayMemberBinding="{Binding wIntroducerAgentCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCustName}"  DisplayMemberBinding="{Binding wCustCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wNickName}"  DisplayMemberBinding="{Binding wCustNickName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wTranNo}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wRefNo}" Foreground="{Binding wRefNoOutside, Converter={StaticResource EmptyBlackElseRedConverter}}" Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtOutsideOperate}" b:GridViewSort.PropertyName="wRefNoOutside">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wRefNoOutside, Converter={StaticResource CheckBoxValConverter},Mode=OneWay}" IsEnabled="False" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wMutiplyPercentage}"  DisplayMemberBinding="{Binding wMutiplyPercentage, StringFormat='#,##0.'}" b:GridViewSort.PropertyName="wMutiplyPercentage"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wOccupiedPercentage}"  DisplayMemberBinding="{Binding wOccupiedPercentage, StringFormat='#,##0.'}" b:GridViewSort.PropertyName="wOccupiedPercentage"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCapital}"  DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" b:GridViewSort.PropertyName="wCapital"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wRollingAmt}"  DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" b:GridViewSort.PropertyName="wRolling"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtGrpPlace_10k}"  DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" b:GridViewSort.PropertyName="wWinLoss"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wStatusOperate}"  DisplayMemberBinding="{Binding wStatusOperate, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:OperateStatusLst.OptionsAll}}" b:GridViewSort.PropertyName="wStatusOperate"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wStatusPlace}"  DisplayMemberBinding="{Binding wStatusPlace, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.OptionsAll}}" b:GridViewSort.PropertyName="wStatusPlace"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wGameStatus}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wGameStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:OperateGameStatusLst.Options}}" Foreground="{Binding wGameStatus, Converter={StaticResource MatchedInGreenElseRedConverter}, ConverterParameter='1'}" Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wStatusSMS}"  DisplayMemberBinding="{Binding wStatusSMS, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:OperateStatusSMSLst.Options}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtSettlementDate}"  DisplayMemberBinding="{Binding wEndDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat='yyyy-MM-dd'}" b:GridViewSort.PropertyName="wEndDate"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.wFollowStaff}"  DisplayMemberBinding="{Binding wFollowerCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wPendFollowStaff}"  DisplayMemberBinding="{Binding wPendingFollowerCName}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"  DisplayMemberBinding="{Binding wUpdCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}"  DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat=yy-MM-dd HH:mm}" b:GridViewSort.PropertyName="wUpdDt"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

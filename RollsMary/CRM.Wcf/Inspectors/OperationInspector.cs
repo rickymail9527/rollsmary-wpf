@@ -1,0 +1,54 @@
+﻿using Newtonsoft.Json;
+using NLog;
+using System;
+using System.ServiceModel.Dispatcher;
+
+namespace CRM.Wcf.Inspectors {
+
+    public class OperationInspector : IParameterInspector {
+        private const int MAX_LENGTH = 2000;
+
+        public void AfterCall(string operationName, object[] outputs, object returnValue, object correlationState) {
+            Logger _log = LogManager.GetLogger("requestLogger");
+
+            LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
+            theEvent.Properties["operationName"] = operationName;
+            theEvent.Properties["type"] = "RESPONSE";
+
+            if (returnValue != null) {
+                string _str = JsonConvert.SerializeObject(returnValue);
+                theEvent.Properties["length"] = _str.Length;
+                theEvent.Properties["queryParms"] = _str.Length > MAX_LENGTH ? _str.Substring(0, MAX_LENGTH) : _str;
+            }
+
+            DateTime _endCall = DateTime.Now;
+            if (correlationState is DateTime) {
+                DateTime _startCall = (DateTime)correlationState;
+                TimeSpan _operationDuration = _endCall.Subtract(_startCall);
+
+                if (_operationDuration != null)
+                    theEvent.Properties["timeSpent"] = DateTime.Today.Add(_operationDuration).ToString("HH:mm:ss.fff");
+            }
+
+            _log.Log(theEvent);
+        }
+
+        public object BeforeCall(string operationName, object[] inputs) {
+            Logger _log = LogManager.GetLogger("requestLogger");
+
+            LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
+            theEvent.Properties["operationName"] = operationName;
+            theEvent.Properties["type"] = "REQUEST";
+
+            if (inputs != null && inputs.Length > 0) {
+                string _str = JsonConvert.SerializeObject(inputs);
+                theEvent.Properties["length"] = _str.Length;
+                theEvent.Properties["queryParms"] = _str.Length > MAX_LENGTH ? _str.Substring(0, MAX_LENGTH) : _str;
+            }
+
+            _log.Log(theEvent);
+
+            return DateTime.Now;
+        }
+    }
+}

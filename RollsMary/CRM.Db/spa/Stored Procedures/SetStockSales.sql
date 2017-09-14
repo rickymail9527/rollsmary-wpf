@@ -1,0 +1,268 @@
+﻿
+CREATE PROCEDURE [spa].[SetStockSales]
+    (
+      @pXML XML ,
+      @pMainCompNo INT ,
+      @pTestMode INT = 0 , -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+      @pNonceToken VARCHAR(64) ,
+      @pErrCode INT = 0 OUTPUT ,
+      @pErrMsg NVARCHAR(200) OUTPUT
+    )
+AS
+    BEGIN
+        SET NOCOUNT ON;
+        SET XACT_ABORT ON;
+        SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+		
+		-- dbml
+		--declare @sRtnList table (
+		--	RowID bigint not null
+		--)
+		--Select * from @sRtnList
+		--return
+
+        DECLARE @sThisTableName VARCHAR(50) = 'eStockSales' ,
+            @sBeginTranCount INT = 0 ,
+            @sDocHandle INT ,
+            @sRecCount INT = 0 ,
+            @sRuningIndex INT = 1 ,
+            @sRowID BIGINT = 0 ,
+            @sRecalInventoryXML NVARCHAR(4000) = '' ,
+            @sNow DATETIME2 = dbo.fnUTC8Now();
+        
+        SET @sBeginTranCount = @@trancount;
+        SELECT  @pErrCode = 0 ,
+                @pErrMsg = '';
+    
+        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+    
+        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY wUpdDt ) ,
+                *
+        INTO    #sDataSet_SetStockSales
+        FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
+	WITH (
+         RowID BIGINT, wOutWarehouseRid BIGINT, wRefNo VARCHAR(50), wPaymentMethod VARCHAR(30), wSalesDt DATETIME2,  wSalesDeptCd VARCHAR(39), wSalesmanRid BIGINT, wRecipientAgentCodeIn VARCHAR(14), wDebitAgentCodeIn VARCHAR(14), wSalesTotalPrice NUMERIC(18,4), wSalesStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+        BEGIN TRY	                
+			-- check next step valid or not
+            IF ( SELECT COUNT(*)
+                 FROM   #sDataSet_SetStockSales ds
+                        INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_SALES'
+                                                 AND p.wScopeType = 'STATE'
+                                                 AND p.wCurrectStepValue = ds.wSalesStatus
+                 WHERE  p.wPreviousStepValue = ''
+                        AND ds.RecordState = 'I'
+               )
+                + ( SELECT  COUNT(*)
+                    FROM    #sDataSet_SetStockSales ds
+                            INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_SALES'
+                                                     AND p.wScopeType = 'STATE'
+                                                     AND p.wCurrectStepValue = ds.wSalesStatus
+                            INNER JOIN dbo.eStockSales ss ON ss.RowID = ds.RowID
+                    WHERE   ( p.wPreviousStepValue = ss.wSalesStatus
+                              OR ss.wSalesStatus = ds.wSalesStatus
+                            )
+                            AND ds.RecordState = 'U'
+                  ) + ( SELECT  COUNT(*)
+                        FROM    #sDataSet_SetStockSales ds
+                        WHERE   ds.RecordState = 'D'
+                      ) <> ( SELECT COUNT(*)
+                             FROM   #sDataSet_SetStockSales
+                           )
+                BEGIN			                    
+                    ;
+                    THROW 70002, 'process not allowed', 1;
+                END;
+
+            IF EXISTS ( SELECT  1
+                        FROM    eStockSales ss
+                                INNER JOIN #sDataSet_SetStockSales ds ON ss.wRefNo = ds.wRefNo  and ss.wStatus=ds.wStatus
+                                                              AND ds.RecordState = 'I' )
+                BEGIN
+			 ;
+                    THROW 50001, 'Ref No already exists', 1;
+                END;
+
+            IF @sBeginTranCount = 0
+                BEGIN
+                    BEGIN TRAN;
+                END;
+        		
+            IF EXISTS ( SELECT  1
+                        FROM    #sDataSet_SetStockSales
+                        WHERE   RecordState = 'I' )
+                BEGIN
+
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeStockSalesRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeStockSalesRefNo START WITH 1 INCREMENT BY 1 MAXVALUE 9999999 CYCLE
+					END								
+
+					-- Set RowID by Sequence , wRefNo Auto Generate (yymmdd +sequence)
+                    UPDATE  #sDataSet_SetStockSales
+                    SET     RowID = 0
+                    WHERE   RecordState = 'I';
+                    SELECT  @sRecCount = COUNT(*)
+                    FROM    #sDataSet_SetStockSales;
+
+                    WHILE @sRuningIndex <= @sRecCount
+                        BEGIN
+                            IF EXISTS ( SELECT  1
+                                        FROM    #sDataSet_SetStockSales
+                                        WHERE   RecordState = 'I'
+                                                AND wRowNum = @sRuningIndex )
+                                BEGIN
+                                    EXEC spq.GetRowID @pMainCompNo,
+                                        @sThisTableName, @sRowID OUTPUT;
+                                    UPDATE  #sDataSet_SetStockSales
+                                    SET     RowID = @sRowID,
+											wRefNo = CONVERT(VARCHAR(6), SYSDATETIME(), 12) + FORMAT(NEXT VALUE FOR dbo.seqeStockSalesRefNo, '0000000')
+                                    WHERE   wRowNum = @sRuningIndex;
+                                END;
+                            SET @sRuningIndex = @sRuningIndex + 1;
+                        END;	
+
+                    INSERT  INTO [dbo].[eStockSales]
+                            ( RowID ,
+                              wOutWarehouseRid ,
+                              wRefNo ,
+                              wPaymentMethod ,
+                              wSalesDt ,
+							  wSalesDeptCd , 
+							  wSalesmanRid ,                             
+                              wDebitAgentCodeIn ,
+                              wRecipientAgentCodeIn ,
+                              wSalesTotalPrice ,
+                              wSalesStatus ,
+                              wStatus ,
+                              wCrtDt ,
+                              wCrtBy ,
+                              wUpdDt ,
+                              wUpdBy
+                            )
+                            SELECT  RowID ,
+                                    wOutWarehouseRid ,
+                                    wRefNo ,
+                                    wPaymentMethod ,
+                                    wSalesDt ,
+                                    wSalesDeptCd , 
+									wSalesmanRid , 
+                                    wDebitAgentCodeIn ,
+                                    wRecipientAgentCodeIn ,
+                                    wSalesTotalPrice ,
+                                    wSalesStatus ,
+                                    wStatus ,
+                                    @sNow ,
+                                    wCrtBy ,
+                                    @sNow ,
+                                    wUpdBy
+                            FROM    #sDataSet_SetStockSales
+                            WHERE   RecordState = 'I';
+                END;
+			
+            IF EXISTS ( SELECT  1
+                        FROM    #sDataSet_SetStockSales
+                        WHERE   RecordState = 'U' )
+                BEGIN
+                    UPDATE  ss_t
+                    SET     wOutWarehouseRid = tmp.wOutWarehouseRid ,
+                            wRefNo = tmp.wRefNo ,
+                            wPaymentMethod = tmp.wPaymentMethod ,
+                            wSalesDt = tmp.wSalesDt ,
+                            wSalesDeptCd = tmp.wSalesDeptCd , 
+							wSalesmanRid =tmp.wSalesmanRid ,                             
+                            wDebitAgentCodeIn = tmp.wDebitAgentCodeIn ,
+                            wRecipientAgentCodeIn = tmp.wRecipientAgentCodeIn ,
+                            wSalesTotalPrice = tmp.wSalesTotalPrice ,
+                            wSalesStatus = tmp.wSalesStatus ,
+                            wStatus = tmp.wStatus ,
+                            wUpdDt = @sNow ,
+                            wUpdBy = tmp.wUpdBy
+                    FROM    [dbo].[eStockSales] ss_t
+                            INNER JOIN #sDataSet_SetStockSales tmp ON ss_t.RowID = tmp.RowID
+                    WHERE   tmp.RecordState = 'U';
+                END;
+
+            IF EXISTS ( SELECT  1
+                        FROM    #sDataSet_SetStockSales
+                        WHERE   RecordState = 'D' )
+                BEGIN			
+                    UPDATE  ss_t
+                    SET     wStatus = 'T' ,
+                            wUpdDt = @sNow
+                    FROM    [dbo].[eStockSales] ss_t
+                            INNER JOIN #sDataSet_SetStockSales tmp ON ss_t.RowID = tmp.RowID
+                    WHERE   tmp.RecordState = 'D';
+                END;          
+
+			-- Recal Inventory
+            SET @sRecalInventoryXML = ( SELECT  ssd.wItemRid ,
+                                                CAST(0 AS BIGINT) AS wInWarehouseRid ,
+                                                tmp.wOutWarehouseRid ,
+                                                ssi.wPurchaseRid
+                                        FROM    #sDataSet_SetStockSales tmp
+                                                LEFT JOIN dbo.eStockSalesDtl ssd ON ssd.wStockSalesRid = tmp.RowID
+                                                LEFT JOIN dbo.eStockSalesItem ssi ON ssi.wStockSalesDtlRid = ssd.RowID
+                                      FOR
+                                        XML RAW('Record') ,
+                                            ROOT('DataSet')
+                                      );  
+
+            EXEC util.RecalInventory @pXML = @sRecalInventoryXML, -- xml
+                @pMainCompNo = @pMainCompNo, -- int
+                @pTestMode = @pTestMode, -- int
+                @pNonceToken = @pNonceToken, -- varchar(64)
+                @pErrCode = @pErrCode OUTPUT, -- int
+                @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)
+
+            IF @sBeginTranCount = 0
+                AND @@trancount > 0
+                BEGIN
+                    IF @pTestMode = 1
+                        ROLLBACK;
+                    ELSE
+                        COMMIT;
+                END;
+
+			-- Return RowID List            
+            SELECT  RowID
+            FROM    #sDataSet_SetStockSales;	
+        END TRY
+        BEGIN CATCH
+            DECLARE @sErrorNum INT ,
+                @sCatchErrorMessage NVARCHAR(4000) ,
+                @xstate INT ,
+                @sProcedureName VARCHAR(100) ,
+                @sRtnCodeLog INT ,
+                @sErrMessageLog NVARCHAR(4000);
+        
+            SET @sErrorNum = ERROR_NUMBER();
+            SET @pErrCode = ERROR_NUMBER();
+            SET @sCatchErrorMessage = ERROR_MESSAGE();
+            SET @xstate = XACT_STATE();
+            SET @sProcedureName = OBJECT_NAME(@@PROCID);
+		
+            IF ISNULL(@pErrCode, 0) = 0
+                BEGIN
+                    SET @pErrCode = 70001;
+                END;
+
+            SET @pErrMsg = CONCAT('(', @sErrorNum, ') ', @sCatchErrorMessage);
+
+            IF @sBeginTranCount = 0
+                BEGIN
+                    IF @xstate != 0
+                        ROLLBACK;
+
+                    -- Write Log
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
+                        @sErrMessageLog OUTPUT;
+                END;
+            ELSE
+                THROW;             			
+                              
+        END CATCH;
+
+        EXEC sp_xml_removedocument @sDocHandle;
+        IF OBJECT_ID('tempdb..#sDataSet_SetStockSales') IS NOT NULL
+            DROP TABLE #sDataSet_SetStockSales;
+    END;

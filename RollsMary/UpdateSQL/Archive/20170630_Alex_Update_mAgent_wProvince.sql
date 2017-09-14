@@ -1,0 +1,47 @@
+DECLARE @sContext_info VARBINARY(128);
+SET @sContext_info = CAST('skipTableLog' AS VARBINARY(128));
+SET CONTEXT_INFO @sContext_info;
+
+Select	
+--UPDATE m  
+--SET wProvince = 
+	(CASE  
+		WHEN wProvince = '3' THEN '10000000010002'
+		WHEN wProvince = '6' THEN '10000000010005'
+		WHEN wProvince = '16' THEN '10000000010015'
+		WHEN wProvince = '32' THEN '10000000010006'
+		WHEN wProvince = '2' THEN '10000000010001'
+		WHEN wProvince = '1' THEN '10000000010000'
+		WHEN wProvince = '7' THEN '10000000010031'
+		WHEN wProvince = '22' THEN '10000000010022'
+		WHEN wProvince = '21' THEN '10000000010027'
+		WHEN wProvince = '9' THEN '10000000010008'
+		WHEN wProvince = '13' THEN '10000000010012'
+		WHEN wProvince = '15' THEN '10000000010014'
+		WHEN wProvince = '11' THEN '10000000010010'
+		WHEN wProvince = '29' THEN '10000000010025'
+		WHEN wProvince = '5' THEN '10000000010004'
+		WHEN wProvince = '17' THEN '10000000010016'
+		WHEN wProvince = '26' THEN '10000000010028'
+		WHEN wProvince = '4' THEN '10000000010003'
+		WHEN wProvince = '34' THEN '10000000010032'
+		WHEN wProvince = '12' THEN '10000000010011'
+		WHEN wProvince = '24' THEN '10000000010021'
+		WHEN wProvince = '27' THEN '10000000010026'
+		WHEN wProvince = '18' THEN '10000000010017'
+		WHEN wProvince = '19' THEN '10000000010018'
+		WHEN wProvince = '23' THEN '10000000010023'
+		WHEN wProvince = '25' THEN '10000000010024'
+		WHEN wProvince = '10' THEN '10000000010009'
+		WHEN wProvince = '31' THEN '10000000010030'
+		WHEN wProvince = '30' THEN '10000000010029'
+		WHEN wProvince = '14' THEN '10000000010013'
+		WHEN wProvince = '28' THEN '10000000010020'
+		WHEN wProvince = '20' THEN '10000000010019'
+		WHEN wProvince = '33' THEN '10000000010033'
+		WHEN wProvince = '8' THEN '10000000010007'
+		ELSE  wProvince
+	END) 
+AS nwProvince, wProvince, *
+FROM mAgent m
+INNER JOIN mLookUp mlk ON mlk.wCode = m.wProvince AND mlk.wType = 'ACCT_PROVI'

@@ -1,0 +1,96 @@
+﻿<local:BaseCore x:Class="RollsMary.Store.View.Popup.PrintPreviewChipTran_JYH"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:s="clr-namespace:System;assembly=mscorlib"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        Width="auto"
+        Height="auto">
+    <StackPanel>
+        <StackPanel.Resources>
+            <s:Double x:Key="fontsizeLarge">24</s:Double>
+        </StackPanel.Resources>
+        <Grid x:Name="gPrint">
+            <StackPanel x:Name="spPrint" Visibility="Visible"
+              Width="680"
+              Height="442"
+              VerticalAlignment="Top">
+
+                <Canvas x:Name="cvPrint">
+
+                    <TextBlock x:Name="txtDepositor" 
+                        Canvas.Left="{Binding EleStyle[wDepositor].Left}"
+                        Canvas.Top="{Binding EleStyle[wDepositor].Top}"            
+                        FontSize="{Binding EleStyle[wDepositor].FontSize}"
+                        Text="{Binding Path=Msg.wDepositor}"/>
+                    <TextBlock 
+                        Canvas.Left="{Binding EleStyle[wDepositorS].Left}"
+                        Canvas.Top="{Binding EleStyle[wDepositorS].Top}"            
+                        FontSize="{Binding EleStyle[wDepositorS].FontSize}"
+                        Text="(存款人)"/>
+
+                    <TextBlock 
+                        Canvas.Left="{Binding EleStyle[wCashChip1].Left}"
+                        Canvas.Top="{Binding EleStyle[wCashChip1].Top}"            
+                        FontSize="{Binding EleStyle[wCashChip1].FontSize}"
+                        Text="{Binding Path=Msg.wCashChip, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  />
+
+                    <TextBlock Width="200"
+                         Canvas.Left="{Binding EleStyle[wCashChip2].Left}"
+                         Canvas.Top="{Binding EleStyle[wCashChip2].Top}"            
+                         FontSize="{Binding EleStyle[wCashChip2].FontSize}"
+                         Text="{Binding Path=Msg.wCashChip, Converter={StaticResource AmountWordPartialConvertor}, ConverterParameter=10000}"/>
+                    <TextBlock Width="200"
+                         Canvas.Left="{Binding EleStyle[wCashChip3].Left}"
+                         Canvas.Top="{Binding EleStyle[wCashChip3].Top}"            
+                         FontSize="{Binding EleStyle[wCashChip3].FontSize}"
+                         Text="{Binding Path=Msg.wCashChip, Converter={StaticResource AmountWordPartialConvertor}, ConverterParameter=1000}" />
+                    <TextBlock Width="200"
+                         Canvas.Left="{Binding EleStyle[wCashChip4].Left}"
+                         Canvas.Top="{Binding EleStyle[wCashChip4].Top}"            
+                         FontSize="{Binding EleStyle[wCashChip4].FontSize}"
+                         Text="{Binding Path=Msg.wCashChip, Converter={StaticResource AmountWordPartialConvertor}, ConverterParameter=100}" />
+                    <TextBlock Width="200"
+                         Canvas.Left="{Binding EleStyle[wCashChip5].Left}"
+                         Canvas.Top="{Binding EleStyle[wCashChip5].Top}"            
+                         FontSize="{Binding EleStyle[wCashChip5].FontSize}"
+                         Text="{Binding Path=Msg.wCashChip, Converter={StaticResource AmountWordPartialConvertor}, ConverterParameter=1}" />
+                    <TextBlock Width="155" 
+                         Canvas.Left="{Binding EleStyle[wCurDateTime].Left}"
+                         Canvas.Top="{Binding EleStyle[wCurDateTime].Top}"            
+                         FontSize="{Binding EleStyle[wCurDateTime].FontSize}"
+                         Text="{Binding Path=Msg.wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                </Canvas>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Margin="0,5,0,0"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+            <Button x:Name="CancelButton"
+              Width="75"
+              Height="23"
+              HorizontalAlignment="Right"
+              Command="{Binding CloseCommand}"
+              Content="{x:Static lang:Lang.global_btnClose}"
+              FontSize="15" />
+            <Button x:Name="OKButton"
+                Width="75"
+                Height="23"
+                Margin="5,0,0,0"
+                HorizontalAlignment="Right"
+                Command="{Binding PrintCommand}"
+                CommandParameter="{Binding ElementName=cvPrint}"
+                Content="{x:Static lang:Lang.global_btnPrint}"
+                FontSize="15" />
+            <Button x:Name="btnSaveButton"
+                    Width="75"
+                    Margin="5,0,0,0"
+                    HorizontalAlignment="Right"
+                    Command="{Binding UpdatePosCommand}"
+                    Content="{x:Static lang:Lang.global_btnSavePos}" />
+        </StackPanel>
+    </StackPanel>
+</local:BaseCore>

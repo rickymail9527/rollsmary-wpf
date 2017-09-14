@@ -1,0 +1,284 @@
+﻿<local:BaseCore
+    x:Class="CRM.Inventory.View.StockMovementDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:fa="http://schemas.fontawesome.io/icons/"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:providers="clr-namespace:CRM.Inventory.Provider"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:uc1="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    mc:Ignorable="d ignore">
+
+    <DockPanel LastChildFill="True">
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <providers:OutWarehouseSuggestionProvider x:Key="OutWarehouseSuggestionProvider" />
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <Style x:Key="flatButton" TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}">
+                                    <ContentPresenter />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="Blue" />
+                    <Setter Property="Cursor" Value="Hand" />
+                </Style>
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+        <StackPanel DockPanel.Dock="Top">
+            <StackPanel.Resources>
+                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
+            </StackPanel.Resources>
+
+            <StackPanel Orientation="Horizontal">
+                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeSTOCKMOVEMENTDTL_Core}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Visibility="{Binding IsVisEditMode}">
+            <uc:UcPagerView
+                x:Name="pv"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel IsEnabled="{Binding StockMovementResultData.wStatus, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='A'}">
+                <DockPanel.Resources>
+                    <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
+                </DockPanel.Resources>
+                <StackPanel>
+                    <StackPanel.Resources>
+                        <Style x:Key="BigLabelStyle" TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="16" />
+                            <Setter Property="VerticalAlignment" Value="Top" />
+                            <Setter Property="Padding" Value="5" />
+                            <Setter Property="MinWidth" Value="100" />
+                            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                            <Setter Property="Margin" Value="10,0,5,0" />
+                            <Setter Property="Width" Value="200" />
+                        </Style>
+                    </StackPanel.Resources>
+                    <StackPanel>
+                        <!--  Row 3  -->
+                        <StackPanel>
+
+                            <!--  Details  -->
+                            <StackPanel>
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutWarehouse}" />
+                                        <!--<ComboBox ItemsSource="{Binding OutWarehouseLst}" SelectedValue="{Binding SelectedOutWarehouse, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>-->
+                                        <editors:AutoCompleteTextBox
+                                            Width="220"
+                                            Height="26"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            IsEnabled="{Binding IsEnable}"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{StaticResource ResourceKey=OutWarehouseSuggestionProvider}"
+                                            Text=""
+                                            Watermark="">
+                                            <editors:AutoCompleteTextBox.SelectedItem>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedOuthouse"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                            </editors:AutoCompleteTextBox.SelectedItem>
+                                        </editors:AutoCompleteTextBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutUsr}" />
+                                        <uc:UcUserView DataContext="{Binding UcUserVM_Out}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutStockDt}" />
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding StockMovementResultData.wOutDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            <i:Interaction.Behaviors>
+                                                <basebehav:ClickSelectAllBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInWarehouse}" />
+                                        <!--<ComboBox ItemsSource="{Binding InWarehouseLst}" SelectedValue="{Binding SelectedInWarehouse, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>-->
+                                        <editors:AutoCompleteTextBox
+                                            Width="220"
+                                            Height="26"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            IsEnabled="{Binding IsEnable}"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{StaticResource ResourceKey=OutWarehouseSuggestionProvider}"
+                                            Text=""
+                                            Watermark="">
+                                            <editors:AutoCompleteTextBox.SelectedItem>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedInhouse"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                            </editors:AutoCompleteTextBox.SelectedItem>
+                                        </editors:AutoCompleteTextBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInUsr}" />
+                                        <uc:UcUserView DataContext="{Binding UcUserVM_In}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInStockDt}" />
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding StockMovementResultData.wInDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            <i:Interaction.Behaviors>
+                                                <basebehav:ClickSelectAllBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
+                                        <TextBox
+                                            HorizontalAlignment="Left"
+                                            AcceptsReturn="True"
+                                            Style="{StaticResource TextBoxMultiple}"
+                                            Text="{Binding StockMovementResultData.wRemarks, Mode=TwoWay}"
+                                            TextWrapping="Wrap"
+                                            VerticalScrollBarVisibility="Visible" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wMovementStatus}" />
+                                        <ComboBox
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding IsEnable}"
+                                            ItemsSource="{Binding MovementStatusLst}"
+                                            SelectedValue="{Binding SelectedMovementStatus, Mode=TwoWay}"
+                                            SelectedValuePath="Key" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
+                                        <ComboBox
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding IsEnable}"
+                                            ItemsSource="{Binding StatusLst}"
+                                            SelectedValue="{Binding SelectedStatus, Mode=TwoWay}"
+                                            SelectedValuePath="Key" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Vertical" Visibility="{Binding IsVisEditMode}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock
+                                                Width="500"
+                                                Height="31"
+                                                MinWidth="100"
+                                                Style="{StaticResource LabelStyle}"
+                                                TextAlignment="Left">
+                                                <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtStockMovementItem}" />
+                                            </TextBlock>
+                                            <Button
+                                                Margin="0,0,0,0"
+                                                HorizontalAlignment="Right"
+                                                Background="Transparent"
+                                                BorderBrush="Transparent"
+                                                Command="{Binding NewDtlCmd}"
+                                                ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                                <Button.Content>
+                                                    <fa:ImageAwesome
+                                                        Height="20"
+                                                        Foreground="Gray"
+                                                        Icon="PlusCircle" />
+                                                </Button.Content>
+                                            </Button>
+                                        </StackPanel>
+                                        <b:ListViewEx
+                                            x:Name="lvCompleted"
+                                            MinHeight="150"
+                                            MaxHeight="200"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top"
+                                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                                            ItemsSource="{Binding StockMovementDtlLstData}"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                            SelectedItem="{Binding StockMovementDtlLstResult, Mode=TwoWay}"
+                                            SelectionMode="Single"
+                                            Tag="ItemLstData">
+                                            <b:ListViewEx.View>
+                                                <GridView>
+                                                    <GridViewColumn Header="">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button
+                                                                        Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                                    <Button
+                                                                        Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wItemName}" Header="{x:Static lang:Lang.wItemName}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalItemCost}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wItemQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wItemQuantity}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wCrtDt}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wUpdDate}" />
+                                                </GridView>
+                                            </b:ListViewEx.View>
+                                        </b:ListViewEx>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </AdornerDecorator>
+
+    </DockPanel>
+
+</local:BaseCore>

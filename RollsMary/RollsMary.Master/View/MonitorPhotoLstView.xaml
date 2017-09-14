@@ -1,0 +1,84 @@
+﻿<local:BaseCore x:Class="RollsMary.Master.View.MonitorPhotoLstView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        mc:Ignorable="d">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="UcBusy"/>
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeMonitorPhotoLst_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}"/>
+        <uc:UcPagerView DockPanel.Dock="Bottom"  DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+        <AdornerDecorator>
+            <b:ListViewEx ItemsSource="{Binding PhotoLst}" 
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"                      
+                    b:AdornerBehaviour.Control="{StaticResource UcBusy}"
+                    VerticalAlignment="Stretch"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Style="{StaticResource ButtonStyle_ListView_Del}" Command="{Binding DataContext.DelCommand,RelativeSource={RelativeSource FindAncestor,
+                                        AncestorType=local:BaseCore}}" CommandParameter="{Binding}"/>
+                                        <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding DataContext.EditCommand,RelativeSource={RelativeSource FindAncestor,
+                                        AncestorType=local:BaseCore}}" CommandParameter="{Binding}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wComp}"
+                                        DisplayMemberBinding="{Binding wCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtPhotoName}"
+                                        DisplayMemberBinding="{Binding wDocName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtExtName}"
+                                        DisplayMemberBinding="{Binding wDocExt}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wTranType}"
+                                        DisplayMemberBinding="{Binding wType}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtDesc}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Padding="3" >
+                                        <TextBlock Text="{Binding wDesc}" Style="{StaticResource TextStyle_Data}" TextWrapping="Wrap" Width="260" />
+                                    </Border>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtStatus}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wStatus,Converter={StaticResource CheckBoxValConverter},ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" IsEnabled="False"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
+                                        DisplayMemberBinding="{Binding wUpdByCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}"
+                                        DisplayMemberBinding="{Binding wUpdDt,StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtOptionComp}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Padding="3" >
+                                        <TextBlock Text="{Binding wSysRemark,Converter={StaticResource CompStringConverter}}" Style="{StaticResource TextStyle_Data}" TextWrapping="Wrap" Width="260" />
+                                    </Border>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

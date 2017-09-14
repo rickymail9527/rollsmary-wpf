@@ -1,0 +1,65 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.Popup.PopupByOperateItemView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.galasoft.ch/ignore"
+        mc:Ignorable="d ignore" 
+        d:DesignWidth="600" d:DesignHeight="300"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share">
+    <StackPanel>
+        <b:ListViewEx x:Name="lvOperateComp" ItemsSource="{Binding OperateCompLstResult}" VerticalAlignment="Stretch">
+            <b:ListViewEx.View>
+                <GridView>
+                    <GridViewColumn Header="{x:Static lang:Lang.global_btnSelect}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding wIsSelected, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='Y'}"></CheckBox>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{x:Static lang:Lang.txtCompany}" DisplayMemberBinding="{Binding wCompCName}"></GridViewColumn>
+                    <GridViewColumn Header="{x:Static lang:Lang.wCommRate}" DisplayMemberBinding="{Binding wCommRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="0"/>
+                    <!--派貨公司目前功能Hidden了，參考的是舊版. 現將其Hidden
+                    <GridViewColumn Header="{x:Static lang:Lang.wIsOutside}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding wIsOutside, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False"></CheckBox>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>-->
+                    <GridViewColumn Header="{x:Static lang:Lang.wRemark}" DisplayMemberBinding="{Binding wRemark}"></GridViewColumn>
+                    <!-- 額度結餘也已經不用，同樣Hidden.
+                    <GridViewColumn Header="{x:Static lang:Lang.wCreditBalance}" DisplayMemberBinding="{Binding wCreditBalance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"></GridViewColumn>-->
+                </GridView>
+            </b:ListViewEx.View>
+        </b:ListViewEx>
+        <b:ListViewEx  x:Name="dgOperateRollTran" ItemsSource="{Binding OperateCompLstResult}"  MinHeight="200" Visibility="Collapsed">
+            <b:ListViewEx.View>
+                <GridView>
+                    <GridViewColumn>
+                        <DataTemplate>
+                            <Button x:Name="btnSelect" Content="{x:Static lang:Lang.global_btnSelect}"  Margin="2" Command="{Binding SelectRollingCommand}"/>
+                        </DataTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{x:Static lang:Lang.txtCompany}" DisplayMemberBinding="{Binding wCompCName}"/>
+                    <GridViewColumn Header="{x:Static lang:Lang.wRollDateTime}" DisplayMemberBinding="{Binding wRollDateTime}"/>
+                    <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" DisplayMemberBinding="{Binding wAgentCode_Display}"/>
+                    <GridViewColumn Header="{x:Static lang:Lang.mAgent}" DisplayMemberBinding="{Binding wAgentCName}"/>
+                    <GridViewColumn Header="{x:Static lang:Lang.wAgentStaffName}" DisplayMemberBinding="{Binding wAgentStaffName}"/>
+                    <GridViewColumn Header="{x:Static lang:Lang.txtIOURefNo}" DisplayMemberBinding="{Binding wIOURefNo}"/>
+                    <GridViewColumn Header="{x:Static lang:Lang.wCapital}" DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                </GridView>
+            </b:ListViewEx.View>
+        </b:ListViewEx>
+        <!--<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,5,0,0">
+            <Button x:Name="btnSave" Content="{x:Static lang:Lang.global_txtSave}" Command="{Binding SaveButtonCommand}" Width="75" Height="23" Visibility="Collapsed"/>
+            <Button x:Name="btnClose" Content="{x:Static lang:Lang.btnClose}" Command="{Binding CancelButtonCommand}" Margin="5,0,0,0" Width="75" Height="23" />
+        </StackPanel>-->
+    </StackPanel>
+</local:BaseCore>

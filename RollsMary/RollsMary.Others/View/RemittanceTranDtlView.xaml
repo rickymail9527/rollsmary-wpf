@@ -1,0 +1,192 @@
+﻿<local:BaseCore x:Class="RollsMary.Others.View.RemittanceTranDtlView"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:ignore="http://www.ignore.com"
+                xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+                xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+                xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+                xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+                xmlns:glb="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+                xmlns:helper="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"
+                xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+                xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+                xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+                xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+                xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+                xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+                xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+                xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+                mc:Ignorable="d ignore">
+    <DockPanel>
+
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{Binding TitleName}"  Style="{StaticResource Header1Style}" />
+        </StackPanel>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="spRemittance" Orientation="Vertical">
+                <StackPanel IsEnabled="{Binding Editable}">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" >
+                        <TextBlock Text="{x:Static lang:Lang.wTranNo}" Style="{StaticResource LabelStyle}" />
+                        <TextBlock Text="{Binding RemittanceTranResult.wRefNo}" Style="{StaticResource LabelStyle}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                        <!--<TextBlock Text="{x:Static lang:Lang.wCompNo}" Style="{StaticResource LabelStyle}"></TextBlock>
+                        -->
+                        <!--<TextBox MinWidth="130" IsEnabled="False"  Text="{Binding wCompCName}"></TextBox>-->
+                        <!--
+                        <ComboBox ItemsSource="{x:Static opt:CompanyLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="130" IsEnabled="{Binding CompNoEnable}" SelectedValue="{Binding RemittanceTranResult.wCompNo}">
+                        </ComboBox>-->
+
+                        <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" />
+
+                        <!--<TextBlock Margin="-30,0,0,0" Text="{x:Static lang:Lang.txtLocation}" Style="{StaticResource LabelStyle}" />
+                        <ComboBox Margin="15,0,0,0" ItemsSource="{x:Static opt:CountryLst.Countries}" DisplayMemberPath="wTitle" SelectedValuePath="wLocation" SelectedValue="{Binding wLocation,Mode=TwoWay}" />-->
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.wDate}" Style="{StaticResource LabelStyle}"></TextBlock>
+                        <!--<DatePicker MinWidth="100">
+                    <DatePicker.SelectedDate>
+                        <Binding Mode="TwoWay" Path="RemittanceTranResult.wInputDate" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                    </DatePicker.SelectedDate>
+                </DatePicker>-->
+                        <DatePicker x:Name="dpRealDate" MinWidth="100" SelectedDate="{Binding wInputDate,Mode=TwoWay}" Style="{StaticResource DatePickerStyle}" />
+                        <TextBlock Text="{x:Static lang:Lang.wStore}" Style="{StaticResource LabelStyle}" />
+                        <ComboBox ItemsSource="{x:Static opt:RemittanceStoreLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding wStore,Mode=TwoWay}" Margin="10,0,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <uc:UcAgentView DataContext="{Binding UcAgentCdVM,Mode=TwoWay}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.wTranType}" Style="{StaticResource LabelStyle}" />
+                        <sc:ListBoxEx ItemsSource="{x:Static opt:RemittanceTransTypeLst.Options}" SelectedValue="{Binding SelectedTranType}" DisplayMemberPath="Title" SelectedValuePath="Key" VerticalAlignment="Center">
+                            <sc:ListBoxEx.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="5,0,5,0" />
+                                </ItemsPanelTemplate>
+                            </sc:ListBoxEx.ItemsPanel>
+                        </sc:ListBoxEx>
+                        <!--<b:ListBoxEx ItemsSource="{x:Static opt:LocationGrpLst.OptionsAll}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding SelectedLocationGrp}" BorderBrush="Black" BorderThickness="1">
+                    <b:ListBoxEx.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" IsItemsHost="True" />
+                        </ItemsPanelTemplate>
+                    </b:ListBoxEx.ItemsPanel>
+                </b:ListBoxEx>-->
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <!--<TextBlock Text="{x:Static lang:Lang.wFromCurrCode}" />
+                <ComboBox x:Name="cbFromCurrCode" ItemsSource="{Binding Data, ElementName=ddsFromCurrency}" DisplayMemberPath="wCName" SelectedValuePath="wCurrCode">
+                    <ComboBox.SelectedValue>
+                        <Binding Mode="TwoWay" Path="wFromCurrCode" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                    </ComboBox.SelectedValue>
+                </ComboBox>-->
+                        <TextBlock Text="{x:Static lang:Lang.global_txtCurrCode}" Style="{StaticResource LabelStyle}" />
+                        <ComboBox x:Name="cbCurrCode" ItemsSource="{Binding CurrOptLst}"
+                                  DisplayMemberPath="Title" SelectedValuePath="Key" SelectedIndex="0" SelectedValue="{Binding FromCurrCode}" />
+
+                        <!--<TextBlock Text="{x:Static lang:Lang.wToCurrCode}" />
+                <ComboBox x:Name="cbToCurrCode" ItemsSource="{Binding Data, ElementName=ddsToCurrency}" DisplayMemberPath="wCName" SelectedValuePath="wCurrCode">
+                    <ComboBox.SelectedValue>
+                        <Binding Mode="TwoWay" Path="wToCurrCode" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                    </ComboBox.SelectedValue>
+                </ComboBox>-->
+                        <TextBlock Text="{x:Static lang:Lang.wToCurrCode}" Style="{StaticResource LabelStyle}" />
+                        <ComboBox x:Name="cbToCurrCode" ItemsSource="{Binding CurrOptLst}"
+                                  DisplayMemberPath="Title" SelectedValuePath="Key" SelectedIndex="0" SelectedValue="{Binding ToCurrCode}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                        <TextBlock Text="{x:Static lang:Lang.wFromFxRate}" Style="{StaticResource LabelStyle}" />
+                        <TextBox Text="{Binding RemittanceTranResult.wFromFxRate,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_ZEROFOUR},NotifyOnValidationError=True, ValidatesOnExceptions=True,Converter={StaticResource ZeroToStringEmptyConverter}}" x:Name="tbFxRate" PreviewTextInput="NumberValidationTextBox" Width="100">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding txtBoxFxRate_LostFocusCommmand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </TextBox>
+
+                        <TextBlock Text="{x:Static lang:Lang.wFromFxRateDiv}" Style="{StaticResource LabelStyle}" />
+                        <TextBox Text="{Binding RemittanceTranResult.wFromFxRateDiv,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_ZEROFOUR}, NotifyOnValidationError=True, ValidatesOnExceptions=True,Converter={StaticResource ZeroToStringEmptyConverter}}" x:Name="tbFxRateDiv" PreviewTextInput="NumberValidationTextBox" Width="100">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding txtBoxFxDivRate_LostFocusCommmand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </TextBox>
+                        <Image Source="/RollsMary.Share;Component/Resources/images/icoInfomation_small.png" Opacity="80" Margin="5,0,0,0" Height="16" Width="16" HorizontalAlignment="Right" VerticalAlignment="Center" ToolTipService.ToolTip="{x:Static lang:Lang.txtMsgCurrencyExchangeFormula}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                        <!--<uc:UcAmountView x:Name="ucAmount" HideHKDControls="False" tbAmount="{Binding Path=Str.Amount, Source={StaticResource Lang}, Converter={StaticResource valueToLabel}}" LostFocus="CalAmount"
+                                         tbAmountHKD="{Binding Path=Str.IOU10kHKD, Source={StaticResource Lang}, Converter={StaticResource valueToLabel}}"
+                                         NumAmountBinding="{Binding Path=wAmount,Mode=TwoWay,Converter={StaticResource Amount10kConvertor}}" EnableHKD="False"
+                                         NumAmountHKDBinding="{Binding Path=wAmountHKD,Mode=TwoWay,Converter={StaticResource Amount10kConvertor}}" EnableCurCode="False"
+                                         NumFxRateBinding="{Binding Path=wFxRate,Mode=TwoWay}"
+                                         CurrCodeBinding="{Binding Path=wCurrCode,Mode=TwoWay}" />-->
+                        <uc:UcAmountView DataContext="{Binding UcAmountVM,Mode=TwoWay}" />
+                        <TextBlock Text="{x:Static lang:Lang.txtCurrRateRemark}" Style="{StaticResource LabelStyle}" Foreground="Brown" Margin="0,20,0,0"></TextBlock>
+                        <!--<TextBlock Style="{StaticResource LabelStyle}" Margin="-15,0,0,0" />-->
+                        <TextBox x:Name="tbTrasferredAmtNoFee" Height="33" Text="{Binding TrasferredAmtNoFee,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT }}" PreviewTextInput="NumberValidationTextBox" Width="100" IsReadOnly="False">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding tbTrasferredAmtNoFee_LostFocusCommmand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </TextBox>
+                        <TextBlock x:Name="tbAmtNoFeeUnit" Text="{Binding AmtUnit}" VerticalAlignment="Center" Margin="3,0,0,0" FontSize="16" Foreground="{StaticResource LowlightBrush}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.wHandlingRate}" Style="{StaticResource LabelStyle}" />
+                        <TextBox Text="{Binding RemittanceTranResult.wHandlingRate,Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True,Converter={StaticResource ZeroToStringEmptyConverter}}" x:Name="tbHandlingRate" PreviewTextInput="NumberValidationTextBox" Width="100" IsEnabled="{Binding HandlingFeeEnable}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding txtBoxHandlingRate_LostFocusCommmand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </TextBox>
+                        <TextBlock Text="%" VerticalAlignment="Center" Margin="3,0,0,0" />
+                        <TextBlock Text="{x:Static lang:Lang.wHandlingAmt}" Style="{StaticResource LabelStyle}" Margin="0,0,0,0" />
+                        <b:TextBoxEx x:Name="tbHandlingAmt" Text="{Binding HandlingAmt, Mode=TwoWay, TargetNullValue='', Converter={StaticResource ZeroToStringEmptyConverter},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT }}" PreviewTextInput="NumberValidationTextBox" Width="100" IsEnabled="{Binding HandlingFeeEnable}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding txtBox_LostFocusCommmand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </b:TextBoxEx>
+                        <TextBlock x:Name="tbRateUnit" Text="{Binding AmtUnit_Fee}" Margin="3,0,0,0" VerticalAlignment="Center" FontSize="16" Foreground="{StaticResource LowlightBrush}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.wDeductedTransferredAmt}" Margin="127,0,0,0" Style="{StaticResource LabelStyle}" />
+                        <TextBox x:Name="tbTrasferredAmt" Text="{Binding RemittanceTranResult.wTrasferredAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT }}" Width="100" IsReadOnly="False">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding tbTrasferredAmt_LostFocusCommmand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </TextBox>
+                        <TextBlock x:Name="tbAmtUnit" Text="{Binding AmtUnit}" VerticalAlignment="Center" Margin="3,0,0,0" FontSize="16" Foreground="{StaticResource LowlightBrush}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,5,5">
+                    <TextBlock Text="{x:Static lang:Lang.wInternalRemark}" Style="{StaticResource LabelStyle}" />
+                    <!--<TextBox x:Name="tbInternalRemark" Width="340" Style="{Binding TextContentStyle}" AcceptsReturn="True" MinHeight="100" MaxWidth="500" MaxLength="500" TextWrapping="Wrap" VerticalScrollBarVisibility="Visible" Text="{Binding wSysRemark, Mode=TwoWay}" />-->
+                    <uc:UcDeptCommunicationView DataContext="{Binding UcDeptCommunicationVM}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,5,5" IsEnabled="{Binding Editable}">
+                    <TextBlock Text="{x:Static lang:Lang.txtAgentRemark}" Style="{StaticResource LabelStyle}" />
+                    <TextBox x:Name="tbAgentRemark" Width="340" Style="{Binding TextContentStyle}" AcceptsReturn="True" MinHeight="100" MaxWidth="500" MaxLength="500" TextWrapping="Wrap" VerticalScrollBarVisibility="Visible" Text="{Binding wRemark, Mode=TwoWay}" />
+                </StackPanel>
+                <!--<StackPanel Orientation="Horizontal" Margin="80,0,0,0">
+                <Button x:Name="btnSave" Content="{Binding Path=Str.btnSave, Source={StaticResource Lang}}" Click="btnSave_Click" Padding="5" MinWidth="100" Margin="0,0,5,0" />
+                <Button x:Name="btnDelete" Content="{Binding Path=Str.btnDelete, Source={StaticResource Lang}}" Click="btnDelete_Click" Padding="5" MinWidth="100" Margin="0,0,5,0" />
+                <Button x:Name="btnCancel" Content="{Binding Path=Str.btnCancel, Source={StaticResource Lang}}" Click="btnCancel_Click" Padding="5" MinWidth="100" Margin="0,0,5,0" />
+            </StackPanel>-->
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

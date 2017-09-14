@@ -1,0 +1,324 @@
+﻿<local:BaseCore x:Class="RollsMary.Master.View.RoleDtlView"
+     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"        
+        xmlns:vm="clr-namespace:RollsMary.Master.ViewModel"
+        xmlns:pp="clr-namespace:RollsMary.Master.View"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore" ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False" MinWidth="600">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <BitmapImage x:Key="Icon_FolderOpen"   UriSource="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoCollapse_small.png"   />
+            <BitmapImage x:Key="Icon_FolderClosed" UriSource="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoExpand_small.png" />
+            <BitmapImage x:Key="Icon_Copy" UriSource="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoCopy.png" />
+            <Style x:Key="IconImageStyleSmall" TargetType="Image">
+                <Setter Property="MaxWidth" Value="16"/>
+                <Setter Property="MaxHeight" Value="16"/>
+                <Setter Property="Margin" Value="1"/>
+            </Style>
+        </DockPanel.Resources>
+        <!--系統 > 權限管理 dtl-->
+
+        <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}" />
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <StackPanel  Visibility="{Binding IsAddNew, Converter={StaticResource InverseBoolToVisibilityConverter}}" >
+                <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+            </StackPanel>
+            <StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wCompNo}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox MinWidth="130" ItemsSource="{Binding CompanyResult}" SelectedValuePath="wCompNo" DisplayMemberPath="wCName"
+                          SelectedValue="{Binding RoleResult.wCompNo,Mode= OneWay}" IsEnabled="False"/>
+                </StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wRoleCd}" Style="{StaticResource LabelStyle}" />
+                    <TextBox x:Name="txtRoleCd" MaxLength="20" Text="{Binding RoleResult.wRoleCd,Mode=TwoWay}" IsEnabled="{Binding IsEnable}" Style="{StaticResource TextBoxStyle}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="LostFocus">
+                                <i:InvokeCommandAction Command="{Binding CheckEnCommand}" CommandParameter="{Binding ElementName=txtRoleCd}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
+                </StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wName}" Style="{StaticResource LabelStyle}" />
+                    <TextBox MaxLength="50" Text="{Binding RoleResult.wTitle,Mode=TwoWay}" Style="{StaticResource TextBoxStyle}" />
+                </StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <uc:UcListView DataContext="{Binding UcListVM}"></uc:UcListView>
+                </StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal" Visibility="{Binding IsVisClone,Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Text="{x:Static lang:Lang.txtCopyRoleFunction}" Style="{StaticResource LabelStyle}"></TextBlock>
+                    <ComboBox MinWidth="130" ItemsSource="{Binding RoleList}" SelectedValuePath="wRoleRid" DisplayMemberPath="wTitle"
+                          SelectedValue="{Binding CloneRoleRid,Mode=TwoWay}"/>
+                </StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wUpdDt}" Style="{StaticResource LabelStyle}" Visibility="Hidden"/>
+                    <TextBlock Text="{Binding RoleResult.wUpdDt, Mode=TwoWay,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Style="{StaticResource LabelStyle}"></TextBlock>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+        <Button DockPanel.Dock="Top" Background="Transparent" BorderThickness="0" Margin="-7,0,0,0" HorizontalContentAlignment="Left" Command="{Binding Path=DataContext.OpenRoleActionItemCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"  CommandParameter="{Binding}" Visibility="{Binding IsAddNew, Converter={StaticResource BoolToVisibilityConverter}}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        <AdornerDecorator>
+            <DockPanel x:Name="spHorizontalScroll">
+                <ScrollViewer x:Name="spVerticalScroll"  Width="{Binding ActualWidth, ElementName=spHorizontalScroll}" 
+                                  Height="{Binding ActualHeight, ElementName=spHorizontalScroll}"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Hidden">
+
+                    <StackPanel >
+                        <!--title-->
+                        <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding FunctionTitle}" >
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border MinHeight="33" Name="HeaderBorder" BorderThickness="0,1,0,1" Background="{StaticResource Brush_Background_ListView}" Padding="2,0,2,0">
+                                        <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
+                                            <!--權限 title-->
+                                            <Border  BorderThickness="0">
+                                                <TextBlock Width="260" TextAlignment="Center" VerticalAlignment="Center" Text="{x:Static lang:Lang.wRoleCd}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                            </Border>
+                                            <Thumb  HorizontalAlignment="Right" Margin="0,0,-5,0" Style="{StaticResource GridViewColumnHeaderGripper}"/>
+                                            <!--複製 title-->
+                                            <Border  BorderThickness="0">
+                                                <TextBlock Width="50" TextAlignment="Center" Text="   "  VerticalAlignment="Center"  Foreground="White" />
+                                            </Border>
+                                            <Thumb  HorizontalAlignment="Right" Style="{StaticResource GridViewColumnHeaderGripper}"/>
+                                            <!--全選 title-->
+                                            <Border  BorderThickness="0">
+                                                <StackPanel Width="50"  VerticalAlignment="Center">
+                                                    <CheckBox IsChecked="{Binding Path=DataContext.wIsSelectVisAll, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" Content="{x:Static lang:Lang.global_txtSelectAll}"
+                                                          VerticalAlignment="Center"  VerticalContentAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Thumb  HorizontalAlignment="Right"  Style="{StaticResource GridViewColumnHeaderGripper}"/>
+                                            <!--固定Actions(Auto Create) title-->
+                                            <ItemsControl ItemsSource="{Binding ActionTypeList}" >
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel VerticalAlignment="Center"  Margin="6,0,0,0" HorizontalAlignment="Center">
+                                                            <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,5,0,0" HorizontalAlignment="Center" >
+                                                                <TextBlock  VerticalAlignment="Center"  Foreground="{StaticResource Brush_Foreground_ListView}" Width="59"  Text="{Binding wActionTypeLang, Converter={StaticResource LangKeyToCultureStrConverter}}" TextAlignment="Left"/>
+                                                            </Border>
+                                                            <Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,-20,0,0" Style="{StaticResource GridViewColumnHeaderGripper}"/>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <!--其他Action title-->
+                                            <TextBlock MinWidth="390" TextAlignment="Left"   VerticalAlignment="Center"  Margin="5,0,0,0" Text="{x:Static lang:Lang.txtOther}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                            <ItemsControl.ContextMenu>
+                                <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                    <MenuItem
+                                    Header="{x:Static lang:Lang.global_btnExport}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Click">
+                                                <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </MenuItem>
+                                </ContextMenu>
+                            </ItemsControl.ContextMenu>
+                        </ItemsControl>
+                        <!--Data-->
+                        <ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={StaticResource NumberAdjustmentConverter},ConverterParameter='-50'}" ScrollViewer.CanContentScroll="True">
+                            <ItemsControl ItemsSource="{Binding FilterFunctionItemList}" AlternationCount="2" 
+                                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                               
+                                      >
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel  Orientation="Horizontal" MinHeight="25" x:Name="itemBorder">
+                                            <!--權限 -->
+                                            <Border x:Name="itemSubBorder1" Width="270"  BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
+                                                <StackPanel Width="270"  Orientation="Horizontal"  VerticalAlignment="Center">
+                                                    <Button Background="Transparent" BorderThickness="0" Margin="2,0,0,0" Command="{Binding Path=DataContext.OpenCloseCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"  CommandParameter="{Binding}"   HorizontalContentAlignment="Left">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Image Visibility="{Binding IsShowTree,Converter={StaticResource BoolToVisibilityConverter}}" VerticalAlignment="Center">
+                                                                <Image.Style>
+                                                                    <Style BasedOn="{StaticResource IconImageStyleSmall}" TargetType="Image">
+                                                                        <Setter Property="Source" Value="{Binding Source={StaticResource Icon_FolderClosed}, Mode=OneTime}"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding Path=IsExpandedTree}" Value="True">
+                                                                                <Setter Property="Source" Value="{Binding Source={StaticResource Icon_FolderOpen}, Mode=OneTime}"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Image.Style>
+                                                            </Image>
+                                                            <!--InverseBoolToVisibilityConverter-->
+                                                            <TextBlock Width="15" Foreground="{StaticResource Brush_Data_Text}" Visibility="{Binding IsShowExpend,Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                                                            <TextBlock Text="{Binding wFullTitle}" Foreground="{StaticResource Brush_Data_Text}" Margin="2,2,0,0" MaxWidth="240" TextWrapping="Wrap" VerticalAlignment="Center" MinWidth="20"/>
+                                                        </StackPanel>
+                                                    </Button>
+                                                </StackPanel>
+                                            </Border>
+                                            <!--複製 -->
+                                            <Border x:Name="itemSubBorder2"  BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
+                                                <StackPanel Width="70"  Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="MouseLeftButtonUp">
+                                                            <i:InvokeCommandAction  Command="{Binding Path=DataContext.OpenRoleFunctionItemCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"  CommandParameter="{Binding}"  />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                    <Button  ToolTip="{Binding wTitle}" Command="{Binding DataContext.OpenRoleFunctionItemCommand,
+                                    RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}" 
+                                        CommandParameter="{Binding}" Margin="2,0,0,0" BorderThickness="0"  MinWidth="59" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoCopy.png" Stretch="Fill"/>
+                                                            <TextBlock Text="{Binding wFunctionCdRefNum}" Foreground="White" Style="{StaticResource TextStyle_Path}" Margin="2,0,0,0"/>
+                                                        </StackPanel>
+                                                    </Button>
+
+                                                </StackPanel>
+                                            </Border>
+                                            <!--全選 -->
+                                            <Border x:Name="itemSubBorder3" BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
+                                                <StackPanel Width="70"  Orientation="Horizontal"  VerticalAlignment="Center">
+                                                    <CheckBox IsChecked="{Binding wIsSelectRowAll}" VerticalAlignment="Center"  VerticalContentAlignment="Center" Foreground="{StaticResource Brush_Data_Text}" Content="{x:Static lang:Lang.global_txtSelectAll}"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <!--Actions -->
+                                            <Border x:Name="itemSubBorder4" BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
+                                                <ItemsControl x:Name="itemAction" ItemsSource="{Binding ActionTypeList}"  >
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <StackPanel Orientation="Horizontal"   HorizontalAlignment="Center"/>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+
+                                                            <StackPanel  Width="65"  Orientation="Horizontal"  ToolTip="{Binding wToolTip}"  VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                                <CheckBox Margin="5,0,0,0" HorizontalContentAlignment="Center" IsChecked="{Binding wIsChecked,UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding wIsShow, Converter={StaticResource BoolToVisibilityConverter}}" 
+                                                               Height="25" MinWidth="20" FontSize="14" />
+                                                                <Button Background="Transparent" BorderThickness="0" Margin="-7,0,0,0" HorizontalContentAlignment="Left" Command="{Binding Path=DataContext.OpenRoleActionItemCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Grid}}}"  CommandParameter="{Binding}" Visibility="{Binding wIsShow, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                    <TextBlock Text="{Binding wActionRefNum}" HorizontalAlignment="Left" Style="{StaticResource TextStyle_Path}"  />
+                                                                </Button>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </Border>
+                                            <!--Other actions -->
+                                            <StackPanel MinWidth="390"  Orientation="Horizontal">
+                                                <Border x:Name="itemSubBorder5" MinWidth="390"  BorderBrush="{StaticResource Brush_GripperBorder_ListView}" BorderThickness="0,0,0,1">
+                                                    <ItemsControl  x:Name="itemOtherAction" ItemsSource="{Binding OtherActionTypeList}"  >
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <StackPanel Orientation="Horizontal"   HorizontalAlignment="Left"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+
+                                                                <StackPanel  Orientation="Horizontal" >
+                                                                    <CheckBox Margin="7,0,0,0" HorizontalContentAlignment="Center" IsChecked="{Binding wIsChecked,UpdateSourceTrigger=PropertyChanged}"  Height='25' MinWidth='22' FontSize='14'/>
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="MouseLeftButtonUp">
+                                                                                <i:InvokeCommandAction  Command="{Binding Path=DataContext.OpenRoleActionItemCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Grid}}}"  CommandParameter="{Binding}"  />
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                        <Button Background="Transparent" BorderThickness="0" Margin="-7,0,0,0" HorizontalContentAlignment="Left"  Command="{Binding Path=DataContext.OpenRoleActionItemCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Grid}}}"  CommandParameter="{Binding}">
+                                                                            <StackPanel Orientation="Horizontal">
+                                                                                <TextBlock   VerticalAlignment="Center" Style="{StaticResource TextStyle_Path}" HorizontalAlignment="Left" TextAlignment="Left" Text="{Binding wActionTypeLang, Converter={StaticResource LangKeyToCultureStrConverter}}" />
+                                                                                <TextBlock Text="{Binding wActionRefNumStr}" FontSize='12' Style="{StaticResource TextStyle_Path}" />
+                                                                            </StackPanel>
+                                                                        </Button>
+                                                                    </StackPanel>
+                                                                </StackPanel>
+
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </Border>
+                                            </StackPanel>
+                                            <StackPanel.ContextMenu>
+                                                <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                                    <MenuItem
+                                    Header="{x:Static lang:Lang.global_btnExport}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="Click">
+                                                                <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </MenuItem>
+                                                    <MenuItem 
+                                    Header="{x:Static lang:Lang.wRoleCd}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="Click">
+                                                                <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </MenuItem>
+                                                    <MenuItem 
+                                    Header="{x:Static lang:Lang.wRoleCd}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="Click">
+                                                                <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </MenuItem>
+                                                </ContextMenu>
+                                            </StackPanel.ContextMenu>
+                                        </StackPanel>
+                                        <DataTemplate.Triggers>
+                                            <Trigger Property="ItemsControl.IsMouseOver" Value="True">
+                                                <Setter Property="Control.BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemBorder"/>
+                                                <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemSubBorder1"/>
+                                                <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemSubBorder2"/>
+                                                <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemSubBorder2"/>
+                                                <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemSubBorder3"/>
+                                                <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemSubBorder4"/>
+                                                <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" TargetName="itemSubBorder5"/>
+                                            </Trigger>
+                                            <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                                                <Setter Property="Background" Value="{StaticResource Brush_Background_ListViewItem}"  TargetName="itemBorder" />
+                                            </Trigger>
+                                            <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                                <Setter Property="Background" Value="{StaticResource Brush_BackgroundEven_ListViewItem}" TargetName="itemBorder" />
+                                            </Trigger>
+
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                                <ItemsControl.ContextMenu>
+                                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                        <MenuItem
+                                    Header="{x:Static lang:Lang.global_btnExport}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="Click">
+                                                    <i:InvokeCommandAction Command="{Binding ExportCustWinLossCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </MenuItem>
+                                    </ContextMenu>
+                                </ItemsControl.ContextMenu>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

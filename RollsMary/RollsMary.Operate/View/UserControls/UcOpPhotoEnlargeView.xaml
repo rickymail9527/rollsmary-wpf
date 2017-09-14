@@ -1,0 +1,77 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.UserControls.UcOpPhotoEnlargeView"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base" 
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             mc:Ignorable="d"
+             Width="1250" Height="600">
+
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <StackPanel x:Name="spRoot">
+        <StackPanel Orientation="Horizontal">
+            <StackPanel>
+                <ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Height="560">
+                    <Image x:Name="PrintImage" HorizontalAlignment="Right" Source="{Binding wPhoto}" MaxWidth="980" />
+                </ScrollViewer>
+            </StackPanel>
+            <StackPanel Visibility="{Binding VisPhotoLst}">
+                <AdornerDecorator>
+                    <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" Width="250" Height="560"
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                          ScrollViewer.VerticalScrollBarVisibility="Visible"
+                          ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                          ItemsSource="{Binding ImageLst,Mode=OneWay}"
+                          SelectionMode="Single">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Tag="{Binding Path=wTitle}" Command="{Binding DataContext.SelectImageCommand,
+                                    RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}" 
+                                        CommandParameter="{Binding}" Margin="2,0,3,0" BorderThickness="0"   MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                <Image Source="{Binding wFileDataByte,Mode=OneWay,Converter={StaticResource ByteToBitmapImageConverter}}" MaxHeight="200" MaxWidth="200" HorizontalAlignment="Left"/>
+                                            </Button>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </AdornerDecorator>
+            </StackPanel>
+        </StackPanel>
+        <DockPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,5" >
+                <Button Command="{Binding ClockwiseCommand}" Margin="3,0,0,0" Visibility="{Binding IsManage,Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoClockwise.png" Width="20" />
+                </Button>
+                <Button Command="{Binding AntiClockwiseCommand}" Margin="3,0,0,0" Visibility="{Binding IsManage,Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoAntiClockwise.png" Width="20" />
+                </Button>
+                <Button Content="{x:Static lang:Lang.action_PRINT_type}" Command="{Binding PrintCommand, Mode=OneWay}" CommandParameter="{Binding ElementName=PrintImage, Mode=OneWay}" Margin="3,0,0,0" Visibility="Collapsed"/>
+                <Button Content="{x:Static lang:Lang.global_btnDownload}" Command="{Binding DownloadPhotoCommand}" Margin="3,0,0,0"  Visibility="Collapsed"/>
+                <Button Content="{x:Static lang:Lang.txtPrevPhoto}" Command="{Binding PrevPhotoCommand}" Margin="3,0,0,0"  Visibility="{Binding VisNextButton}"/>
+                <TextBlock Text="{Binding wNumOfPhoto}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="3,0" Panel.ZIndex="3" FontSize="18" Visibility="{Binding VisNextButton}"/>
+                <Button Content="{x:Static lang:Lang.txtNextPhoto}" Command="{Binding NextPhotoCommand}" Margin="3,0,0,0"  Visibility="{Binding VisNextButton}"/>
+                <!--IsEnabled="{Binding IsEnabledNextButton}"-->
+                <Button Content="{x:Static lang:Lang.global_txtAskConfirm}" Command="{Binding ConfirmCommand}" Margin="3,0,0,0" Visibility="{Binding IsManage,Converter={StaticResource BoolToVisibilityConverter}}"/>
+                <Button Content="{x:Static lang:Lang.global_btnClose}" Command="{Binding CloseCommand}" Margin="3,0,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,5" Visibility="Collapsed">
+                <!--Visibility="{Binding VisPhotoType}"-->
+                <Button Content="{x:Static lang:Lang.txtUploadPhoto}" Command="{Binding PhotoTypeCommand}" Margin="3,0,0,0"/>
+                <Button Content="{x:Static lang:Lang.txtUploadID}" Command="{Binding IDTypeCommand}" Margin="3,0,0,0"/>
+                <Button Content="{x:Static lang:Lang.txtUploadPassport}" Command="{Binding PassportTypeCommand}" Margin="3,0,0,0"/>
+                <Button Content="{x:Static lang:Lang.txtUploadAppForm}" Command="{Binding AppFormTypeCommand}" Margin="3,0,0,0"/>
+                <Button Content="{x:Static lang:Lang.txtUploadSignature}" Command="{Binding SignatureTypeCommand}" Margin="3,0,0,0"/>
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</local:BaseCore>

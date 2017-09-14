@@ -1,0 +1,69 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.SettleTranComplexPreviewView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"        
+	    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"  
+        mc:Ignorable="d">
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <AdornerDecorator>
+            <b:ListViewEx ItemsSource="{Binding SettleTranPreviewData}"
+                    SelectionMode="Single" Tag="SettleTranPreviewData"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    VerticalAlignment="Stretch" MinHeight="100"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridView.Columns>
+                            <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wTranType}"  >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wTranType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" 
+                                                   Foreground="{Binding wTranType, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+
+                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}"/>
+                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_txtHKAmount10k}" DisplayMemberBinding="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}"/>
+                            <GridViewColumn Width="400" Header="{x:Static lang:Lang.wInternalRemark}" >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="3" >
+                                            <TextBlock Text="{Binding wSysRemark}" Style="{StaticResource TextStyle_Data}" TextWrapping="Wrap" Width="400" />
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Width="400" Header="{x:Static lang:Lang.wRemark}" >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="3" >
+                                            <TextBlock Text="{Binding wRemark}" Style="{StaticResource TextStyle_Data}" TextWrapping="Wrap" Width="400" />
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView.Columns>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+
+    </DockPanel>
+</local:BaseCore>

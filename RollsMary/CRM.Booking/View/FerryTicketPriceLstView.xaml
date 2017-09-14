@@ -1,0 +1,120 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.FerryTicketPriceLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:CRMFerryTicketIsDisableStatusConverter x:Key="CRMFerryTicketIsDisableStatusConverterKey" />
+                <convert:YNToVisibilityConverter x:Key="VisiblityConverter" />
+                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{Binding wHeaderTitle}" />
+        <local:SearchPanelView
+            DataContext="{Binding SearchPanelVM}"
+            DockPanel.Dock="Top" />
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView
+                x:Name="pvTicketPricing"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <b:ListViewEx
+                    x:Name="lvTicketPricing"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    b:GridViewSort.DataSort="True"
+                    b:GridViewSort.PagerObj="{Binding ElementName=lvAllotmentofFerryRecord}"
+                    ContextMenu="{StaticResource Template_ContextMenu_All}"
+                    ItemsSource="{Binding lvData}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single"
+                    Tag="TicketPricingData">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <Button
+                                                Command="{Binding Path=DataContext.removeTicketAllotment, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMFerryTicketIsDisableStatusConverterKey}}"
+                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wStartDate}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wEndDate}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Visibility="{Binding wIsSpecialPeriod, Converter={StaticResource VisiblityConverter}}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.wRoute}" />
+                            <GridViewColumn
+                                Width="200"
+                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry}"
+                                DisplayMemberBinding="{Binding wClassCd}"
+                                Header="{x:Static lang:Lang.wFerryClass}" />
+                            <GridViewColumn
+                                Width="200"
+                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry}"
+                                DisplayMemberBinding="{Binding wTicketType}"
+                                Header="{x:Static lang:Lang.wTicketType}" />
+                            <GridViewColumn
+                                b:GridViewColumnVisibilityManager.IsVisible="False"
+                                DisplayMemberBinding="{Binding wHandlingFee, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                Header="{x:Static lang:Lang.wCost}" />
+                            <GridViewColumn
+                                Width="120"
+                                DisplayMemberBinding="{Binding wCurrCode}"
+                                Header="{x:Static lang:Lang.wCurrency}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPrice}" />
+                            <GridViewColumn
+                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry, Converter={StaticResource InverseBoolConverter}}"
+                                DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                Header="{x:Static lang:Lang.wCost}" />
+                            <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry, Converter={StaticResource InverseBoolConverter}}" DisplayMemberBinding="{Binding wCharteredAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCharteredAmount}" />
+                            <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry, Converter={StaticResource InverseBoolConverter}}" DisplayMemberBinding="{Binding wCharteredCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCharteredCost}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatusName}" Header="{x:Static lang:Lang.wStatus}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wCrtDt"
+                                DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                Header="{x:Static lang:Lang.wCrtDt}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wUpdByCName"
+                                DisplayMemberBinding="{Binding wUpdByCName}"
+                                Header="{x:Static lang:Lang.wUpdBy}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

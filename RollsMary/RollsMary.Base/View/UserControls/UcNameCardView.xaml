@@ -1,0 +1,27 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcNameCardView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    mc:Ignorable="d ignore"
+    MinWidth="100"
+    MinHeight="23">
+    <Grid>
+        <StackPanel Margin="5,0" VerticalAlignment="Center" HorizontalAlignment="Right">
+            <Button
+                Width="50"                
+                Padding="0"
+                Command="{Binding OpenNameCardCommand}"
+                Content="{x:Static lang:Lang.typePopupNameCard_Core}"
+                IsEnabled="{Binding isEnable, Mode=TwoWay}"
+                Style="{StaticResource ButtonStyle_Global}" />
+        </StackPanel>
+    </Grid>
+</local:BaseCore>

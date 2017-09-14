@@ -1,0 +1,49 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+                    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Text.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Converter.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--For Popup dynamic generation datatemplete with Command-->
+
+    <DataTemplate x:Key="Dev_Template_AgentCode" >
+        <Border Padding="3" >
+            <TextBlock Text="{Binding RowData.Row.wAgentCode_Display}" Style="{StaticResource TextStyle_Path}">
+                <TextBlock.InputBindings>
+                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.Base_PopPageCommand , RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" >
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="RowData.Row.wAgentCodeIn"/>
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Dev_Template_IOURefNo">
+        <Border Padding="3" >
+            <TextBlock Text="{Binding RowData.Row.wRefNo}" Style="{StaticResource TextStyle_Path}">
+                <TextBlock.InputBindings>
+                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.Base_PopPageCommand , RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" >
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="IOURefNo" />
+                                <Binding Path="RowData.Row.wRefNo"/>
+                                <Binding />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+
+</ResourceDictionary>

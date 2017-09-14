@@ -1,0 +1,626 @@
+﻿using CRM.Marketing.MarketingService;
+using CRM.Marketing.Service;
+using CRM.Share.ShareService;
+using CRM.Share.ViewModel.UserControls;
+using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
+
+namespace CRM.Marketing.ViewModel {
+    public class GiftDtlViewModel : ViewModelBase {
+        public override void Cleanup() {
+            if (__ucCompanyVM != null) {
+                __ucCompanyVM.Cleanup();
+                __ucCompanyVM = null;
+            }
+            if (__ucAgentVM != null) {
+                __ucAgentVM.Cleanup();
+                __ucAgentVM = null;
+            }
+            if (__ucDateVM != null) {
+                __ucDateVM.Cleanup();
+                __ucDateVM = null;
+            }
+
+            if (__ucTaskSheetLstViewModel != null) {
+                __ucTaskSheetLstViewModel.Cleanup();
+                __ucTaskSheetLstViewModel = null;
+            }
+
+            if (__giftResultData != null) {
+                __giftResultData = null;
+            }
+
+            base.Cleanup();
+            /***************** 一定要加 ************************************/
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<GiftDtlViewModel>(TypeKey);
+            /**************************************************************/
+        }
+        #region private properties
+        private IMarketingRepository __repository;
+        //#endregion private properties
+
+        private GetGiftResult __giftResultData;
+        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
+        private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
+
+        #endregion
+
+        #region "getter / setter"
+        private UcUserViewModel __ucUserVM;
+        public UcUserViewModel UcUserVM {
+            get {
+                if (__ucUserVM == null) {
+                    __ucUserVM = new UcUserViewModel();
+                    __ucUserVM.PropertyChanged += __ucUserVM_PropertyChanged;
+                }
+                return __ucUserVM;
+            }
+        }
+
+        private void __ucUserVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wUsrRid":
+                    if (GiftResultData != null) {
+                        GiftResultData.wStaffRid = __ucUserVM.wUsrRid ?? 0;
+                    }
+                    break;
+                case "UsrDataIndex":
+                    if (DepartmentLst != null) {
+                        var _q = DepartmentLst.Where(q => q.Key == __ucUserVM.wDeptCd);
+                        if (_q.Any()) {
+                            GiftResultData.wDeptCd = __ucUserVM.wDeptCd;
+                        }
+                    }
+                    break;
+                default:
+                    break;
+            }
+            if (e.PropertyName == "wUsrRid") {
+
+            } else if (e.PropertyName == "UsrDataIndex") {
+
+            }
+        }
+
+        private UcCompanyViewModel __ucCompanyVM;
+
+        public UcCompanyViewModel UcCompanyVM {
+            get {
+                if (__ucCompanyVM == null) {
+                    __ucCompanyVM = new UcCompanyViewModel();
+                    __ucCompanyVM.IsShowCurrCode = false;
+                    __ucCompanyVM.IsShowLocation = false;
+                    __ucCompanyVM.IsShowAllCompany = false;
+                    __ucCompanyVM.wLocation = LoginInfo.wLocation;
+                    __ucCompanyVM.wCompNo = LoginInfo.wCompNo;
+                }
+                return __ucCompanyVM;
+            }
+        }
+
+        private UcAgentViewModel __ucAgentVM;
+
+        public UcAgentViewModel UcAgentVM {
+            get {
+                if (__ucAgentVM == null) {
+                    __ucAgentVM = new UcAgentViewModel(this.FunctionCd) { wIsEnabled = true };
+                }
+                return __ucAgentVM;
+            }
+        }
+
+        private UcDateViewModel __ucDateVM;
+        public UcDateViewModel UcDateVM {
+            get {
+                //Load when using control
+                if (__ucDateVM == null) {
+                    __ucDateVM = new UcDateViewModel();
+                    __ucDateVM.IsShowDate = true;
+                }
+                return __ucDateVM;
+            }
+        }
+
+        private Option __selectedDeparture;
+        public Option SelectedDeparture {
+            get { return this.__selectedDeparture; }
+            set {
+                Set(() => SelectedDeparture, ref __selectedDeparture, value);
+                if (GiftResultData != null) { GiftResultData.wDeptCd = value != null ? value.Key : string.Empty; }
+            }
+        }
+
+        #endregion
+        private ObservableCollection<Option> __GiftTypeLst;
+        public ObservableCollection<Option> GiftTypeLst {
+            get { return this.__GiftTypeLst; }
+            set {
+                Set(() => GiftTypeLst, ref __GiftTypeLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __GiftSubTypeLst;
+        public ObservableCollection<Option> GiftSubTypeLst {
+            get { return __GiftSubTypeLst; }
+            set {
+                Set(() => GiftSubTypeLst, ref __GiftSubTypeLst, value);
+            }
+        }
+
+        public ObservableCollection<Option> DepartmentLst {
+            get {
+                return new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
+            }
+        }
+
+        public ObservableCollection<Option> StatusLst {
+            get {
+                var _q = from q in SysInfo.mCRMDBLookup
+                         where q.wType == "COMMON_STATUS" && q.wStatus == 'A'
+                         orderby q.wSeqNo
+                         select new Option() {
+                             Key = q.wCode,
+                             Title = q.wTitle
+                         };
+                return new ObservableCollection<Option>(_q);
+            }
+        }
+
+        public GetGiftResult GiftResultData {
+            get {
+                return __giftResultData;
+            }
+            set {
+                Set(() => GiftResultData, ref __giftResultData, value);
+                __giftResultData.PropertyChanged += __giftResultData_PropertyChanged;
+            }
+        }
+
+        private void __giftResultData_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            if (e.PropertyName == "wType") {
+                LoadGiftSubType();
+            }
+        }
+
+        private ObservableCollection<MarketingService.GetDocumentByRefTable_MarketingResult> __DocumentLstResultData;
+        public ObservableCollection<MarketingService.GetDocumentByRefTable_MarketingResult> DocumentLstResultData {
+            get { return this.__DocumentLstResultData; }
+            set {
+                Set(() => DocumentLstResultData, ref __DocumentLstResultData, value);
+            }
+        }
+
+        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+            get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
+        }
+        public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
+            get {
+                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository()));
+            }
+        }
+
+        private UcDateViewModel _UcDateVMFrom;
+        public UcDateViewModel UcDateVMFrom {
+            get {
+                //Load when using control
+                if (_UcDateVMFrom == null) {
+                    _UcDateVMFrom = new UcDateViewModel();
+                    _UcDateVMFrom.IsShowDate = true;
+                    _UcDateVMFrom.IsShowTime = true;
+                    _UcDateVMFrom.IsShowDateText = false;
+                }
+                return _UcDateVMFrom;
+            }
+        }
+
+        private UcDateViewModel _UcDateVMTo;
+        public UcDateViewModel UcDateVMTo {
+            get {
+                //Load when using control
+                if (_UcDateVMTo == null) {
+                    _UcDateVMTo = new UcDateViewModel();
+                    _UcDateVMTo.IsShowDate = true;
+                    _UcDateVMTo.IsShowTime = true;
+                    _UcDateVMTo.IsShowDateText = false;
+                }
+                return _UcDateVMTo;
+            }
+        }
+
+        private Visibility __IsVisAddMode;
+        public Visibility IsVisAddMode {
+            get { return __IsVisAddMode; }
+            set {
+                Set(() => IsVisAddMode, ref __IsVisAddMode, value);
+            }
+        }
+
+        private ICommand __newDocumentCmd;
+        public ICommand AddDocumentCmd {
+            get {
+                if (__newDocumentCmd == null) {
+                    __newDocumentCmd = new RelayCommand(() => NewDocumentDtl());
+                }
+                return __newDocumentCmd;
+            }
+        }
+
+        private void NewDocumentDtl() {
+            CreatePopup("CRM.Share.dll",
+                                  "CRM.Share.View.Popup.PopupUploadFileView",
+                                  "",
+                                  new UploadFileModel() {
+                                      wRefRID = GiftResultData.RowID.ToString(),
+                                      wRefTable = "eGift",
+                                      wType = "PHOTO",
+                                      wCategory = "Customer",
+                                      pShowType = FileType.PHOTO | FileType.PASSPORT | FileType.ID | FileType.VISA | FileType.APPLICATION | FileType.APPLICATION | FileType.SIGNATURE | FileType.DOC | FileType.ASSET | FileType.OTHER
+                                  },
+                                  true,
+                                  ActionType.INSERT);
+            LoadDocumentData();
+        }
+
+        private ICommand __editDocumentCmd;
+        public ICommand EditDocumentCmd {
+            get {
+                if (__editDocumentCmd == null) {
+                    __editDocumentCmd = new RelayCommand<object>((param) => EditDocumentData(param));
+                }
+                return __editDocumentCmd;
+            }
+        }
+
+        private ICommand __deleteDocumentCmd;
+        public ICommand DeleteDocumentCmd {
+            get {
+                if (__deleteDocumentCmd == null) {
+                    __deleteDocumentCmd = new RelayCommand<object>((param) => DeleteDocumentData(param));
+                }
+                return __deleteDocumentCmd;
+            }
+        }
+        private bool __isActive = true;
+        public bool IsActive {
+            get { return this.__isActive; }
+            set {
+                Set(() => IsActive, ref __isActive, value);
+            }
+        }
+        private void EditDocumentData(object pRecord) {
+            MarketingService.GetDocumentByRefTable_MarketingResult _rec = pRecord as MarketingService.GetDocumentByRefTable_MarketingResult;
+            //ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.CRM_GIFTUSRDTL, bRowID = (pRecord as GetDocumentByRefTable_MarketingResult).RowID };
+
+            UploadFileModel model = new UploadFileModel();
+            model.wFile = _rec.wDocName + "." + _rec.wDocExt;
+            model.wRefRID = _rec.wRefRID.ToString();
+            model.wDesc = _rec.wDesc;
+            model.wCategory = _rec.wCategory;
+            model.RowID = _rec.RowID;
+            model.wStatus = _rec.wStatus;
+            model.wType = _rec.wType;
+            model.wFileName = _rec.wDocName;
+            model.wFileExt = _rec.wDocExt;
+            model.wRefTable = _rec.wRefTable;
+            model.pShowType = FileType.PHOTO | FileType.PASSPORT | FileType.ID | FileType.VISA | FileType.APPLICATION | FileType.APPLICATION | FileType.SIGNATURE | FileType.DOC | FileType.ASSET | FileType.OTHER;
+            CreatePopup("CRM.Share.dll",
+                       "CRM.Share.View.Popup.PopupUploadFileView",
+                       "",
+                       model,
+                       true,
+                       ActionType.EDIT);
+            //CreatePopup(typeof(PopupUploadFileView), "", _param, true, _param.bActionType);
+            LoadDocumentData();
+        }
+
+        private void DeleteDocumentData(object pRecord) {
+            MarketingService.GetDocumentByRefTable_MarketingResult _rec = pRecord as MarketingService.GetDocumentByRefTable_MarketingResult;
+            Check_ActionCodeProcess("DELETE", new ModelBase { bActionType = ActionType.DELETE, bRowID = _rec.RowID, bData = _rec }, ViewModelCode.POPUPUPLOADFILE);
+        }
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            OnDeleteData(pParam.bRowID);
+        }
+
+        private async void OnDeleteData(long pRowID) {
+
+            IsBusy = true;
+            try {
+                List<GetDocumentByRowID_MarketingResult> agentDocLst = new List<GetDocumentByRowID_MarketingResult>();
+                agentDocLst.Add(new GetDocumentByRowID_MarketingResult() {
+                    RowID = pRowID,
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wCompNo = LoginInfo.wCompNo,
+                    wRefTable = "",
+                    wRefRID = 0,//Convert.ToInt64(UcAgentVM.wAgentCodeIn),
+                    wStatus = ' ',
+                    wType = "",//FileType.DOC.ToString(),
+                    wUpdDt = DateTime.UtcNow.AddHours(8),
+                    wCategory = "",
+                    wDesc = "",
+                    wDocExt = "",
+                    wDocName = "",
+                    wUpdBy = base.UpdateUserRid ?? 0,
+                    wSysRemark = LoginInfo.wCompNo.ToString()
+                });
+
+                CRM.Marketing.MarketingService.SetDocumentRp _rtn = new CRM.Marketing.MarketingService.SetDocumentRp();
+                CRM.Marketing.MarketingService.SetDocumentRt rt = new CRM.Marketing.MarketingService.SetDocumentRt() {
+                    bActionType = 'D',
+                    pDocumentModel = agentDocLst.ToArray(),
+                    bMainCompNo = LoginInfo.wCompMainNo
+                };
+                _rtn = await __repository.SetDocumentAsync(rt);
+
+                if (_rtn.ErrCode == 0) {
+                    ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
+                    LoadDocumentData();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgDelFail + "\n" + _rtn.msg);
+                }
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private async void LoadDocumentData() {
+            try {
+                if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                    if ((ParamIn.bData as GetGiftLstResult) != null) {
+                        MarketingService.GetDocumentByRefTableRt _rt = new MarketingService.GetDocumentByRefTableRt() {
+                            pRefRID = (ParamIn.bData as GetGiftLstResult).RowID,
+                            pRefTable = "eGift",
+                            pType = "",
+                            bPageSize = 99999,
+                            bPageNum = 1
+                        };
+                        MarketingService.GetDocumentByRefTableRp _u = await __repository.GetDocumentByRefTableAsync(_rt);
+                        if (_u.msg == "OK") {
+                            if (_u.wRecordCount > 0) {
+
+                                MarketingService.GetDocumentByRefTable_MarketingResult[] _lst = _u.pLst;
+                                DocumentLstResultData = new ObservableCollection<MarketingService.GetDocumentByRefTable_MarketingResult>(_lst);
+                            } else {
+                                if (DocumentLstResultData != null)
+                                    DocumentLstResultData.Clear();
+                                //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                            }
+                        } else {
+                            //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                        }
+                    }
+                }
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+
+
+        }
+        public GiftDtlViewModel(IMarketingRepository pRepository) {
+            __repository = pRepository;
+        }
+
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.CRM_GIFTDTL;
+            ModuleTitle = TitleName = Lang.typeCRM_GIFTDTL_Core;
+            base.Set_ViewModel();
+        }
+
+        public override void Preload() {
+            //Set_CommandEnable(CommandLst.ResetCommand, true);
+            Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.DelCommand, false);
+            //Set_CommandEnable(CommandLst.SaveCommand, true);
+
+            IsVisAddMode = Visibility.Collapsed;
+
+            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                IsVisAddMode = Visibility.Visible;
+
+                if (ParamIn.bRowID > 0) {
+                    TaskSheetLstRt.pRelatedRid = ParamIn.bRowID;
+                    TaskSheetLstRt.pRelatedType = "eGift";
+                    LoadData(ParamIn.bRowID);
+                    LoadDocumentData();
+                }
+
+
+            } else {
+                IsVisAddMode = Visibility.Collapsed;
+                GiftResultData = new GetGiftResult() {
+                    wAgentCodeIn = string.Empty,
+                    wDate = Utils.Now.Date,
+                    wCompNo = LoginInfo.wCompNo,
+                    wCurrCode = LoginInfo.wCurrCode,
+                    wAmount = 0,
+                    wStatus = 'A',
+                    wRemark = string.Empty,
+                    wBookingRefNo = string.Empty,
+                };
+                UcDateVM.wDate = DateTime.Now;
+            }
+            LoadGiftType();
+
+            base.Preload();
+        }
+
+        #region Command
+
+        //#region SaveCommand
+        public override bool Before_SaveCommand() {
+            if (UcAgentVM.AgentData == null) {
+                ShowMessage(DialogType.Warning, Lang.global_msgInfoAgentNotFound);
+                return false;
+            }
+            if (String.IsNullOrEmpty(GiftResultData.wType)) {
+                ShowMessage(DialogType.Warning, Lang.global_msgInfoInputMissing + ", " + Lang.wType);
+                return false;
+            }
+            if (GiftResultData.wStaffRid <= 0) {
+                ShowMessage(DialogType.Warning, Lang.global_msgInfoInputMissing + ", " + Lang.txtStaff);
+                return false;
+            }
+            return base.Before_SaveCommand();
+        }
+
+
+        public override void Run_SaveCommand() {
+            SaveData();
+            base.Run_SaveCommand();
+        }
+
+        public override bool Before_DelCommand() {
+            return base.Before_DelCommand();
+        }
+
+        public override void Run_DelCommand() {
+            DelData();
+            base.Run_DelCommand();
+        }
+
+        private async void DelData() {
+            try {
+
+                SetGiftRt pRt = new SetGiftRt();
+                pRt.pLst = new GetGiftResult[] { GiftResultData };
+                pRt.bActionType = Utils.ParseActionType(ActionType.DELETE);
+
+                SetGiftRp _rp = await __repository.SetGiftAsync(pRt);
+
+                if (!_rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Gift Details", ParamIn.bActionType.ToString(), _rp.msg));
+
+                } else {
+                    if (_rp != null && _rp.wLst.Count() > 0) {
+                        ParamIn.bActionType = ActionType.UPDATE;
+                    }
+                    ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
+                    base.Run_CloseCommand(true);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Gift Details", ParamIn.bActionType.ToString(), ex.Message));
+
+            }
+        }
+
+        private async void SaveData() {
+            try {
+                if (ParamIn.bActionType == ActionType.INSERT) {
+                    GiftResultData.wCrtBy = base.UpdateUserRid ?? 0;
+                    GiftResultData.wCrtDt = Utils.Now;
+                }
+
+                GiftResultData.wDate = UcDateVM.wDate.Value;
+                GiftResultData.wAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn;
+                GiftResultData.wCompNo = UcCompanyVM.wCompNo;
+                GiftResultData.wCageCodeIn = UcCompanyVM.wCageCodeIn;
+
+                GiftResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
+                GiftResultData.wUpdBy = base.UpdateUserRid ?? 0;
+                GiftResultData.wUpdDt = Utils.Now;
+
+
+                SetGiftRt pRt = new SetGiftRt();
+                pRt.pLst = new GetGiftResult[] { GiftResultData };
+                pRt.bActionType = Utils.ParseActionType(ParamIn.bActionType);
+
+                SetGiftRp _rp = await __repository.SetGiftAsync(pRt);
+
+                if (!_rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Gift Details", ParamIn.bActionType.ToString(), _rp.msg));
+
+                } else {
+                    if (_rp != null && _rp.wLst.Count() > 0) {
+                        ParamIn.bActionType = ActionType.UPDATE;
+                    }
+                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                    IsVisAddMode = Visibility.Visible;
+                    TaskSheetLstRt.pRelatedRid = (long)_rp.wLst[0].RowID;
+                    TaskSheetLstRt.pRelatedType = "eGift";
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Gift Details", ParamIn.bActionType.ToString(), ex.Message));
+
+            }
+
+
+        }
+        #endregion
+
+        #region private Function
+        private async void LoadData(long pRowID) {
+            GetGiftRt _rt = new GetGiftRt {
+                pRowID = pRowID,
+            };
+            GetGiftRp _u = await __repository.GetGiftAsync(_rt);
+
+            if (_u.msg == "OK") {
+                GiftResultData = _u.wLst;
+                UcUserVM.SetUsrData(__giftResultData.wStaffRid);
+                UcAgentVM.wAgentCodeIn = GiftResultData.wAgentCodeIn;
+                UcCompanyVM.wCompNo = GiftResultData.wCompNo;
+                UcCompanyVM.wCageCodeIn = GiftResultData.wCageCodeIn;
+                UcDateVM.wDate = GiftResultData.wDate;
+                if (DepartmentLst != null && DepartmentLst.Count > 0 && GiftResultData.wDeptCd != null) {
+                    SelectedDeparture = DepartmentLst.Where(obj => obj.Key == GiftResultData.wDeptCd).FirstOrDefault();
+                }
+                if (GiftResultData.wStatus == 'T') {
+                    IsActive = false;
+                }
+                LoadGiftSubType();
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + Environment.NewLine + _u.msg);
+            }
+
+        }
+        private void LoadGiftType() {
+            IsBusy = true;
+            try {
+                ObservableCollection<Option> _giftTypeLst = new ObservableCollection<Option>();
+                _giftTypeLst.Add(new Option { Title = string.Empty, Key = "" });
+                if (SysInfo.mLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "GIFT_TYPE").ToList())
+                        _giftTypeLst.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                }
+                GiftTypeLst = _giftTypeLst;
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+
+        }
+
+        private void LoadGiftSubType() {
+            string _selectedType = GiftResultData.wType ?? "";
+            var _q = (from q in SysInfo.mCRMDBLookup
+                      where q.wType == "GIFT_SUB_TYPE" && q.wStatus == 'A' && q.wParentCode == _selectedType
+                      orderby q.wSeqNo
+                      select new Option() {
+                          Key = q.wCode,
+                          Title = q.wTitle
+                      });
+
+            GiftSubTypeLst = new ObservableCollection<Option>(_q);
+        }
+        #endregion
+
+
+    }
+}

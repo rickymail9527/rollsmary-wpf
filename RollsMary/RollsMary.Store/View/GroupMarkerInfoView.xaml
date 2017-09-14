@@ -1,0 +1,167 @@
+﻿<local:BaseCore x:Class="RollsMary.Store.View.GroupMarkerInfoView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        mc:Ignorable="d ignore"
+        d:DesignWidth="1000">
+    <!--<local:BaseCore.Resources>
+        <Style TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Background" Value="Gray"/>
+        </Style>
+    </local:BaseCore.Resources>-->
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <AdornerDecorator>
+                <StackPanel Orientation="Vertical">
+
+                    <StackPanel Margin="5,5" DataContext="{Binding GroupMarkerInfo}">
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <!--<ColumnDefinition Width="*" />-->
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="50" />
+                                <RowDefinition Height="50" />
+                            </Grid.RowDefinitions>
+
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="0" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_Label}">
+                                    <TextBlock Text="{x:Static lang:Lang.txtAgentCode}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_Label}">
+                                    <TextBlock Text="{Binding wAgentCode_Old}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="0" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <TextBlock Text="{x:Static lang:Lang.txtGroupName}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="1" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <TextBlock Text="{Binding wAgentCName}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="0" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <TextBlock Text="{x:Static lang:Lang.wCreditAmt_10k}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="1" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <TextBlock Text="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="0" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <TextBlock Text="{x:Static lang:Lang.wCustWinLoss}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="1" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <TextBlock Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{Binding wWinLossForeground}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer }}}">
+
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                </Border>
+                            </Border>
+
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="0" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <TextBlock Text="{x:Static lang:Lang.txt_GroupMarkerBal}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="1" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <TextBlock Text="{Binding wGroupMarkerAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="0" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <TextBlock Text="{x:Static lang:Lang.txtReminCreditAmt_10k}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="1" Height="auto">
+                                <Border Style="{StaticResource BorderStyle_OddRow}">
+                                    <TextBlock Text="{Binding wRemainCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <DockPanel>
+                            <DockPanel DockPanel.Dock="Left" MinWidth="400" Margin="5,0">
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBlock FontWeight="Bold" Text="{x:Static lang:Lang.txtCheckInData}"  Margin="5,10,10,0"  />
+                                    <Button Content="{x:Static lang:Lang.global_btnAddRolling}" Command="{Binding AddRollingtCommand}" Margin="5,0" />
+                                    <Button Content="{x:Static lang:Lang.txt_btnEditCredit}" Command="{Binding EditCreditCommand}" Margin="5,0" />
+                                </StackPanel>
+                                <AdornerDecorator>
+                                    <b:ListViewEx ItemsSource="{Binding RollingTranData}" 
+                                          Tag="GetCounterRollingRollTranResult" SelectedItem="{Binding selectedRollTran}"
+                                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                          VerticalAlignment="Stretch"
+                                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                                          b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                                        <i:Interaction.Behaviors>
+                                            <base:ScrollIntoViewForListBox />
+                                        </i:Interaction.Behaviors>
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" CellTemplate="{StaticResource Template_AgentCardCodeDisplay}"/>
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+                                                <GridViewColumn Header="{x:Static lang:Lang.Capital}" DisplayMemberBinding="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                <GridViewColumn Header="{x:Static lang:Lang.wRolling}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+                                </AdornerDecorator>
+
+                            </DockPanel>
+
+                            <DockPanel DockPanel.Dock="Right" Margin="5,0" MaxHeight="500">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <ContentControl Content="{Binding CurrentView}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </StackPanel>
+            </AdornerDecorator>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

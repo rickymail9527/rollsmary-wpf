@@ -1,0 +1,462 @@
+﻿using CRM.Inventory.InventoryService;
+using CRM.Inventory.Service;
+using CRM.Inventory.View;
+using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows.Input;
+
+namespace CRM.Inventory.ViewModel {
+    class StockSalesLstViewModel : ViewModelBase {
+        //Cleanup Action
+        public override void Cleanup() {
+            //Clean all the vm which u use in this vm
+            if (__UcPagerVM != null) {
+                __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
+                __UcPagerVM.Cleanup();
+            }
+            __spvm.Cleanup();
+            base.Cleanup();
+
+            /***************** 一定要加 ************************************/
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<StockSalesLstViewModel>(TypeKey);
+            /**************************************************************/
+        }
+
+        #region private properties
+        private IInventoryRepository __repository;
+        private string __warehouseKey = "";
+        private string __refnoKey = "";
+        private string __agentCodeKey = "";
+        private DateTime? __fromDate;
+        private DateTime? __toDate;
+        private string __salesStatusKey = "";
+        private string __statusKey = "";
+
+        #endregion private properties
+
+        private UcPagerViewModel __UcPagerVM;
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (__UcPagerVM == null) {
+                    __UcPagerVM = new UcPagerViewModel();
+                    //__UcPagerVM.PageSize = 999;
+                    __UcPagerVM.PageNum = 1;
+                    __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                }
+                return __UcPagerVM;
+            }
+        }
+
+        public StockSalesLstViewModel(IInventoryRepository pRepository) {
+            __repository = pRepository;
+        }
+
+        public override void Set_ViewModel() {
+            FunctionCd = ViewModelCode.STOCKSALESLST;
+            ModuleTitle = "STOCKSALESLST";
+            TitleName = Lang.txtStockSalesLst;
+            base.Set_ViewModel();
+        }
+
+        public override void Preload() {
+            //Set_CommandEnable(CommandLst.SearchCommand, true);
+            //Set_CommandEnable(CommandLst.ResetCommand, true);
+            //Set_CommandEnable(CommandLst.AddCommand, true);
+            Set_CommandEnable(CommandLst.SaveCommand, false);
+            Set_CommandEnable(CommandLst.DelCommand, false);
+            __spvm.UcList3VM.SelectedValue = "A";
+            __statusKey = "A";
+
+            LoadData();
+
+            base.Preload();
+        }
+
+        #region Command
+        public override void Run_ResetCommand() {
+            if (__spvm != null) {
+                __spvm.Reset();
+            }
+            __refnoKey = "";
+            __agentCodeKey = "";
+            __warehouseKey = "";
+            __fromDate = null;
+            __toDate = null;
+            __salesStatusKey = "";
+            __spvm.UcList3VM.SelectedValue = "A";
+            __statusKey = "A";
+
+            LoadData();
+            base.Run_ResetCommand();
+        }
+
+        public override bool Before_SearchCommand() {
+            return base.Before_SearchCommand();
+        }
+
+        public override void Run_SearchCommand() {
+            SearchStr = __spvm.GetSearchStr();
+            __warehouseKey = __spvm.UcList1VM.Key;
+            __refnoKey = __spvm.wText1;
+            __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
+            __fromDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
+            __toDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null;
+            __salesStatusKey = __spvm.UcList2VM.Key;
+            __statusKey = __spvm.UcList3VM.Key;
+            LoadData();
+            base.Run_SearchCommand();
+        }
+
+
+        public override void Run_AddCommand() {
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKSALESLST };
+            CreatePopup(typeof(StockSalesDtlView), "", _param, true, ActionType.INSERT);
+            LoadData();
+            base.Run_AddCommand();
+        }
+
+        #endregion
+
+        private bool __isReturnBusy = false;
+        public bool IsReturnBusy {
+            get { return __isReturnBusy; }
+            set { Set(() => IsReturnBusy, ref __isReturnBusy, value); }
+        }
+
+
+        #region GridCommand
+
+        #region EditCommand
+        private ICommand __editGrid;
+        public ICommand editGrid {
+            get {
+                if (__editGrid == null) {
+                    __editGrid = new RelayCommand<object>((param) => EditData(param));
+                }
+                return __editGrid;
+            }
+        }
+
+        private void EditData(object pRecord) {
+            GetStockSalesLstResult result = pRecord as GetStockSalesLstResult;
+            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKSALESLST };
+            CreatePopup(typeof(StockSalesDtlView), "", _param, true, ActionType.UPDATE);
+            LoadData();
+        }
+
+        #endregion
+
+        #region DelCommand
+        private ICommand __delGrid;
+        public ICommand delGrid {
+            get {
+                if (__delGrid == null) {
+                    __delGrid = new RelayCommand<object>((param) => DelData(param));
+                }
+                return __delGrid;
+            }
+        }
+        private void DelData(object pRecord) {
+            Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
+        }
+        #endregion
+
+        #endregion
+
+        #region ProcessAction
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pActionType) {
+                case "DELETE":
+                    DelRecord(pParam.bData);
+                    LoadData();
+                    break;
+            }
+        }
+        #endregion
+
+        #region Data Binding  
+        private ObservableCollection<GetStockSalesLstResult> __StockSalesLstData;
+        public ObservableCollection<GetStockSalesLstResult> StockSalesLstData {
+            get { return __StockSalesLstData; }
+            set {
+                Set(() => StockSalesLstData, ref __StockSalesLstData, value);
+                RaisePropertyChanged("StockSalesLstData");
+            }
+        }
+
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return this.__statusLst; }
+            set {
+                Set(() => StatusLst, ref __statusLst, value);
+                RaisePropertyChanged("StatusLst");
+            }
+        }
+        private ObservableCollection<Option> __WarehouseLst;
+        public ObservableCollection<Option> WarehouseLst {
+            get { return this.__WarehouseLst; }
+            set {
+                Set(() => WarehouseLst, ref __WarehouseLst, value);
+                RaisePropertyChanged("WarehouseLst");
+            }
+        }
+
+        private ObservableCollection<Option> __SalesStatusLst;
+        public ObservableCollection<Option> SalesStatusLst {
+            get { return this.__SalesStatusLst; }
+            set {
+                Set(() => SalesStatusLst, ref __SalesStatusLst, value);
+                RaisePropertyChanged("SalesStatusLst");
+            }
+        }
+        #endregion
+
+        #region Function
+
+        private void LoadData() {
+            IsBusy = true;
+            try {
+
+                GetStockSalesLstRt _rt = new GetStockSalesLstRt() {
+                    pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
+                    pRefNo = __refnoKey,
+                    pAgentCodeIn = __agentCodeKey,
+                    pSalesFromDt = __fromDate,
+                    pSalesToDt = __toDate,
+                    pSalesStatus = string.IsNullOrEmpty(__salesStatusKey) ? "" : __salesStatusKey,
+                    pLang = LoginInfo.wUsrSysLang,
+                    pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
+                    pPageNum = UcPagerVM.PageNum,
+                    pPageSize = UcPagerVM.PageSize
+                };
+                GetStockSalesLstRp _u = __repository.GetStockSalesLst(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+
+                        // Merge with Sales Status and Warehouse List                                               
+                        _u.wLst.ToList().ForEach(fe => fe.wSalesStatusName = SalesStatusLst.Where(v => v.Key == fe.wSalesStatus).Select(s => s.Title).FirstOrDefault() ?? "");
+
+                        GetStockSalesLstResult[] _lst = _u.wLst;
+                        StockSalesLstData = new ObservableCollection<GetStockSalesLstResult>(_lst);
+                        __UcPagerVM.RecordCount = StockSalesLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                        if (__spvm != null) {
+                            __spvm.ShowShortSearchPanel();
+                        }
+                    } else {
+                        __UcPagerVM.RecordCount = 0;
+                        if (StockSalesLstData != null)
+                            StockSalesLstData.Clear();
+
+                        __UcPagerVM.RecordCount = 0;
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void LoadStatus() {
+            IsBusy = true;
+            try {
+                ObservableCollection<Option> statusList = new ObservableCollection<Option>();
+                statusList.Add(new Option { Title = Lang.txtAll, Key = "" });
+                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
+                        statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                }
+                StatusLst = statusList;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void LoadSalesStatus() {
+            IsBusy = true;
+            try {
+                string _scopeType = "STATE";
+                string _processType = "INVENTORY_SALES";
+                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+
+                _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    foreach (var result in _rp.wLst.GroupBy(x => x.wCurrectStepValue).Select(x => new { wCurrectStepValue = x.Key }).ToList()) {
+                        //_lst.Add(new Option { Title = RollsMary.Share.Utils.GetLangByKey(_processType + "_" + result.wCurrectStepValue), Key = result.wCurrectStepValue });
+                        _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals(_processType) && x.wCode.Equals(result.wCurrectStepValue)).FirstOrDefault().wTitle, Key = result.wCurrectStepValue });
+                    }
+                }
+                SalesStatusLst = _lst;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void LoadWarehouse() {
+            IsBusy = true;
+            try {
+                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+                _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
+
+                GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pName = "", pWarehouseCd = "", pStatus = ' ', pPageNum = 1, pPageSize = 9999 });
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    foreach (GetWarehouseLstResult result in _rp.wLst.ToList())
+                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                }
+                WarehouseLst = _lst;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+        #endregion
+
+        #region UC      
+        //Search Panel Binding
+        private SearchPanelViewModel __spvm;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (__spvm == null) {
+                    __spvm = new SearchPanelViewModel(this.FunctionCd);
+                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
+
+                    LoadStatus();
+                    LoadWarehouse();
+                    LoadSalesStatus();
+
+                    __spvm.SearchPanelModel.Add(
+                       new SearchPanelModel {
+                           pControl = SearchControl.UcList1,
+                           pUcList_ItemListName = Lang.txtWarehouse,
+                           pVisibility = true,
+                           pSeq = 1,
+                           pParentPanel = ParentPanel.NormalPanel,
+                           pUcList_ItemList = WarehouseLst.ToList(),
+                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                           pUcList_ShowType = UcListShowType.ComboBox
+                       });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.Text1,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.wRefNo
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                      new SearchPanelModel {
+                          pControl = SearchControl.AgentCode,
+                          _pAgentCode_Text = Lang.txtOrderAccount,
+                          pSeq = 3,
+                          pVisibility = true,
+                          pParentPanel = ParentPanel.NormalPanel
+                      });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.DateTimePeriod,
+                            pSeq = 4,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pDatePeriod_txtDatePeriod = Lang.wSalesDateTime,
+                            pDatePeriod_IsShowDateShift = false,
+                            pDatePeriod_IsShowTime = true
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                         new SearchPanelModel {
+                             pControl = SearchControl.UcList2,
+                             pUcList_ItemListName = Lang.wSalesStatus,
+                             pVisibility = true,
+                             pSeq = 5,
+                             pParentPanel = ParentPanel.NormalPanel,
+                             pUcList_ItemList = SalesStatusLst.ToList(),
+                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                             pUcList_ShowType = UcListShowType.ComboBox
+                         });
+
+                    __spvm.SearchPanelModel.Add(
+                     new SearchPanelModel {
+                         pControl = SearchControl.UcList3,
+                         pUcList_ItemListName = Lang.wStatus,
+                         pVisibility = true,
+                         pSeq = 6,
+                         pParentPanel = ParentPanel.NormalPanel,
+                         pUcList_ItemList = StatusLst.ToList(),
+                         pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                         pUcList_ShowType = UcListShowType.ComboBox
+                     });
+                }
+                return __spvm;
+            }
+        }
+
+        #endregion
+
+        #region UcPagerVM
+        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    LoadData();
+                    break;
+            }
+        }
+       
+
+        #endregion
+
+        #region Del Record
+        private void DelRecord(object pRecord) {
+            IsBusy = true;
+            try {
+                GetStockSalesLstResult _result = pRecord as GetStockSalesLstResult;
+                _result.wUpdBy = (long)base.UpdateUserRid;
+                _result.RecordState = "D";
+
+                SetStockSalesRt _setRt = new SetStockSalesRt();
+                GetStockSalesResult[] _lst = new GetStockSalesResult[1];
+                _lst[0] = Utils.CastWithPropertyNames<GetStockSalesResult>(_result);
+                _setRt.pLst = _lst;
+                _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+
+                SetStockSalesRp _setRp = __repository.SetStockSales(_setRt);
+
+                if (!_setRp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Sales - Delete", ParamIn.bActionType.ToString(), _setRp.msg));
+                } else {
+                    ShowMessage(DialogType.Information, Lang.Msg_DelSuccess);
+                }
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Stock Sales - Delete", ex.Message));
+            } finally {
+                IsBusy = false;
+            }
+        }
+        #endregion
+    }
+}

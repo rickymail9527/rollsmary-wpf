@@ -1,0 +1,300 @@
+﻿<base:BaseCore x:Class="RollsMary.Agent.View.CRMDashboard.CRMDashboardAgentCreditView"
+     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:ignore="http://www.ignore.com"
+        mc:Ignorable="d ignore"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+        xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+
+        d:DesignWidth="1500" d:DesignHeight="2000">
+    <base:BaseCore.Resources>
+
+        <buc:UcBusyCtrl x:Key="BusyCtrl1" />
+        <Style x:Key="ListBoxItemStyle_CC" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Width" Value="200" />
+        </Style>
+
+    </base:BaseCore.Resources>
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>                    
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />                    
+                </ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+
+        <AdornerDecorator Visibility="{Binding IsShowCreditStatus_V2, Converter={StaticResource BoolToVisibilityConverter}}">
+            <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsCreditStatus_V2Busy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}" Margin="0,0,0,10">
+                <uc:UcAgentLabelMDView DataContext="{Binding UcAgentLabelMDViewModel}"/>
+
+                <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.txtCreditStatus_V2}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Visibility="{Binding IsShowCreditStatus_V2Dtl, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel Orientation="Horizontal">
+                        <b:ListBoxEx
+                                    ItemsSource="{x:Static opt:AgentCreditControlTypeLst.Options}"
+                                    DisplayMemberPath="Title" SelectedValuePath="Key"
+                                    ItemContainerStyle="{StaticResource ListBoxItemStyle_CC}"
+                                    SelectedValue="{Binding CreditStatusItemV2}"
+                                    Style="{StaticResource ListBoxStyle}" />
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="{x:Static lang:Lang.global_txtPaymentMethod}" Style="{StaticResource ButtonStyle_Default}" Margin="10,0,0,0">
+                                <Button.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                        <MouseBinding.CommandParameter>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="PopPaymentMethod" />
+                                            </MultiBinding>
+                                        </MouseBinding.CommandParameter>
+                                    </MouseBinding>
+                                </Button.InputBindings>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <dxg:GridControl ItemsSource="{Binding AgentSummaryCredit_Summary_UpLv_V2}" MaxHeight="600" Height="600" Style="{StaticResource Dev_GridControlStyle}" b:IgnoreMouseWheelBehaviorGridCtr.IgnoreMouseWheel="True" Visibility="Visible" SnapsToDevicePixels="True"   ContextMenu="{StaticResource Template_GridControlContextMenu}">
+                        <dxg:GridControl.Columns>
+                            <dxg:GridColumn Width="200" Header="{x:Static lang:Lang.global_txtAgent}" FieldName="wAgentCode_Display" Binding="{Binding wAgentCode_Display}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border x:Name="grid" Background="Transparent">
+                                                <TextBlock Text="{Binding RowData.Row.wAgentCode_Display}" Style="{StaticResource TextStyle_Path}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="Dev_PopCS_RemarkForAgent" />
+                                                                    <Binding Path="RowData.Row.wAgentCodeIn" />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </Border>
+
+
+                                            <Button Visibility="{Binding RowData.Row.wShowRemarkBtn,Converter={StaticResource BoolToVisibilityConverter}}" 
+                                                            Content="{x:Static lang:Lang.txtAgentRemark}" Style="{StaticResource ButtonStyle_Default}"  
+                                                            Margin="5,0,0,0"
+                                                            >
+                                                <Button.InputBindings>
+                                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                        <MouseBinding.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="Dev_PopCS_RemarkForAgentUpLevel" />
+                                                                <Binding Path="RowData.Row.wAgentCodeIn" />
+                                                            </MultiBinding>
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
+                                                </Button.InputBindings>
+                                            </Button>
+                                        </StackPanel>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding RowData.Row.wIsDirectCreditAcc, Converter={StaticResource CharYOrNToBoolConverter}}" Value="True" >
+                                                <Setter TargetName="grid" Property="Background" Value="LightGreen" />
+
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+
+                            <!--<dxg:GridColumn Header="{x:Static lang:Lang.wCName}" FieldName="wCName" Binding="{Binding wCName}" ReadOnly="True" />-->
+                            <dxg:GridColumn Header="AAA" FieldName="wCName" Binding="{Binding wCName}" ReadOnly="True" />
+
+                            <!--總信貸額-->
+                            <!--<dxg:GridColumn Width="150" Header="{x:Static lang:Lang.wTotalCredit_10K}" DisplayMemberBinding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
+                            <dxg:GridColumn Header="{x:Static lang:Lang.wTotalCredit_10K}" FieldName="wCredit_Sum" Binding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding RowData.Row.wCredit_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           ToolTip="{x:Static lang:Lang.txtToolTip_TotalCredit}">
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+
+                            <!--已簽額-->
+                            <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wOutstandingGroup}" DisplayMemberBinding="{Binding wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
+                            <dxg:GridColumn Header="{x:Static lang:Lang.wOutstandingGroup}" FieldName="wRealOutstanding_Sum" Binding="{Binding RowData.Row.wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding RowData.Row.wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           Style="{StaticResource TextStyle_Path}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                    <MouseBinding.CommandParameter>
+                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                            <Binding Source="Dev_PopCS_wRealOutstanding_Sum" />
+                                                            <Binding Path="RowData.Row.wAgentCodeIn" />
+                                                        </MultiBinding>
+                                                    </MouseBinding.CommandParameter>
+                                                </MouseBinding>
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+
+                            <dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wOverOutstanding_10K}" FieldName="wOverOutstanding" Binding="{Binding wOverOutstanding, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />
+
+                            <!--過期-->
+                            <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wExpireOutstanding_10K}" DisplayMemberBinding="{Binding wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
+                            <dxg:GridColumn Header="{x:Static lang:Lang.wExpireOutstanding_10K}" FieldName="wRealOutstanding_OD_Sum" Binding="{Binding RowData.Row.wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding RowData.Row.wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           Style="{StaticResource TextStyle_Path}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                    <MouseBinding.CommandParameter>
+                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                            <Binding Source="Dev_PopCS_wRealOutstanding_OD_Sum" />
+                                                            <Binding Path="RowData.Row.wAgentCodeIn" />
+                                                        </MultiBinding>
+                                                    </MouseBinding.CommandParameter>
+                                                </MouseBinding>
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+
+                            <!--未結算-->
+                            <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wSettleStatusOutstanding_10K}" DisplayMemberBinding="{Binding wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
+                            <dxg:GridColumn Header="{x:Static lang:Lang.wSettleStatusOutstanding_10K}" FieldName="wOutstanding_NSettle" Binding="{Binding RowData.Row.wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding RowData.Row.wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           Style="{StaticResource TextStyle_Path}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                    <MouseBinding.CommandParameter>
+                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                            <Binding Source="Dev_PopCS_wOutstanding_NSettle" />
+                                                            <Binding Path="RowData.Row.wAgentCodeIn" />
+                                                        </MultiBinding>
+                                                    </MouseBinding.CommandParameter>
+                                                </MouseBinding>
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+
+                            <!--暫存未取-->
+                            <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wIOUStore_10K}" DisplayMemberBinding="{Binding wOutstanding_Store, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
+                            <dxg:GridColumn Header="{x:Static lang:Lang.wIOUStore_10K}" FieldName="wOutstanding_Store" Binding="{Binding RowData.Row.wOutstanding_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding RowData.Row.wOutstanding_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           Style="{StaticResource TextStyle_Path}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                    <MouseBinding.CommandParameter>
+                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                            <Binding Source="Dev_PopCS_wOutstanding_Store" />
+                                                            <Binding Path="RowData.Row.wAgentCodeIn" />
+                                                        </MultiBinding>
+                                                    </MouseBinding.CommandParameter>
+                                                </MouseBinding>
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+
+                            <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_CAP}" DisplayMemberBinding="{Binding wRealOutstanding_CAP, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
+                            <dxg:GridColumn Header="{x:Static lang:Lang.txtOutstanding_CAP}" FieldName="wRealOutstanding_CAPITAL" Binding="{Binding RowData.Row.wRealOutstanding_CAPITAL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding RowData.Row.wRealOutstanding_CAPITAL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_SO}">
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+
+                            <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_IO}" DisplayMemberBinding="{Binding wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
+                            <dxg:GridColumn Header="{x:Static lang:Lang.txtOutstanding_IO}" FieldName="wRealOutstanding_IO" Binding="{Binding RowData.Row.wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding RowData.Row.wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_IO}">
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+
+                            <dxg:GridColumn Header="{x:Static lang:Lang.txtOutstanding_CH}" FieldName="wOutstanding_CH" Binding="{Binding RowData.Row.wOutstanding_CH, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding RowData.Row.wOutstanding_CH, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+
+                            <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_Y}" DisplayMemberBinding="{Binding wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
+                            <dxg:GridColumn Header="{x:Static lang:Lang.txtOutstanding_Y}" FieldName="wRealOutstanding_Y" Binding="{Binding RowData.Row.wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding RowData.Row.wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_Y}">
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+
+                            <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_F}" DisplayMemberBinding="{Binding wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
+                            <dxg:GridColumn Header="{x:Static lang:Lang.txtOutstanding_F}" FieldName="wRealOutstanding_F" Binding="{Binding RowData.Row.wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                <dxg:GridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding RowData.Row.wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                           ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_F}">
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </dxg:GridColumn.CellTemplate>
+                            </dxg:GridColumn>
+                        </dxg:GridControl.Columns>
+
+                        <dxg:GridControl.View>
+                            <dxg:TreeListView KeyFieldName="wAgentCodeIn" ParentFieldName="wDnLvlAgentCodeIn"
+                                        AllowScrollAnimation="True" NavigationStyle="Row" DataRowTemplate="{StaticResource AgentSummaryCredit_expandableTemplate}"
+                                        AllowColumnFiltering="False" AllowDrop="False" IsColumnMenuEnabled="False" IsColumnChooserVisible="False" AllowColumnMoving="False" AllowEditing="False">
+                                <dxg:TreeListView.UseLightweightTemplates>
+                                    <dxg:UseLightweightTemplates>None</dxg:UseLightweightTemplates>
+                                </dxg:TreeListView.UseLightweightTemplates>
+                            </dxg:TreeListView>
+                        </dxg:GridControl.View>
+                    </dxg:GridControl>
+                </StackPanel>
+            </StackPanel>
+        </AdornerDecorator>
+
+    </DockPanel>
+</base:BaseCore>

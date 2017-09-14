@@ -1,0 +1,1309 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+                    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+                    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+                    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+                    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+                    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+                    >
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Brush.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Text.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Converter.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+
+    <Style x:Key="BorderStyle_CreditLeftTop" TargetType="Border">
+        <Setter Property="BorderBrush" Value="#FFFFFF" />
+        <Setter Property="BorderThickness" Value="1,1,0,0" />
+        <Setter Property="Height" Value="Auto" />
+    </Style>
+
+    <Style x:Key="RightAlignStyle" TargetType="TextBlock">
+        <Setter Property="TextAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+    </Style>
+
+
+    <DataTemplate x:Key="AgentSummaryCredit_DetailTemplate">
+        <dx:MeasurePixelSnapper>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130" />
+                        <ColumnDefinition Width="150" />
+                        <ColumnDefinition Width="280" />
+                        <ColumnDefinition Width="280" />
+                        <ColumnDefinition Width="280" />
+                        <ColumnDefinition Width="280" />
+                        <ColumnDefinition Width="200" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+
+                    <!--Row 0-->
+                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}" Height="30">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource ButtonStyle_TextBoxSearch}" Width="30" Height="25" Background="Transparent" BorderThickness="0" Cursor="Hand"  Margin="0,0,5,0" 
+                                        Command="{Binding DataContext.SearchTypeCommandV2, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" CommandParameter="{Binding Row.wAgentCodeIn}"/>
+                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtTypeCode}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wAmount}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtNotExpired}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtExpired}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="4" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCredited}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="5" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wPenalty}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="6" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtBalance}" />
+                        </Border>
+                    </Border>
+
+                    <!--Start Row 1 Column 0-->
+
+                    <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIOUTran_SO}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCapitalTranM}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCasinoCreditAmt}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtCredit}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="5" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCreditAmtU}" />
+                                <TextBlock Text="{Binding Row.wURemark, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" Margin="-12,0,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_optCashType_CH}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="7" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtIOUFreeze}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="8" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtExpCreditAmt}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtForeign}" />
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtOperate}" />
+                        </Border>
+                    </Border>
+
+                    <!--Start Row 1 Column 1 金額-->
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+
+                                <TextBlock Text="{Binding Row.wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCS_CI_SO_Amount" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCS_CI_M_Amount" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="4" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCS_CI_CREDITAMT_Amount" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="5" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wCashLoanAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wTTLFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_FREEZE_Amount" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text="( " Visibility="{Binding CI_FREEZE.wVis_Amount_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" />
+                                <TextBlock Text="{Binding Row.wFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        						Visibility="{Binding CI_FREEZE.wVis_Amount_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        						Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_FREEZE_Amount_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Visibility="{Binding CI_FREEZE.wVis_Amount_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wTTLEXPCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" ToolTip="{x:Static lang:Lang.txtToolTip_EXPCREDITAMT}"/>
+                                <TextBlock Text="( " Visibility="{Binding CI_EXPCREDITAMT.wVis_Amount_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" />
+                                <TextBlock Text="{Binding Row.wEXPCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        						Visibility="{Binding CI_EXPCREDITAMT.wVis_Amount_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        						Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_EXPCREDITAMT_Amount_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Visibility="{Binding CI_EXPCREDITAMT.wVis_Amount_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wCreditAmtForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wCreditAmtYellow, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_1_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                    <!--Start Row 1 Column 2 未過期-->
+                    <Border Grid.Row="1" Grid.Column="2" Grid.RowSpan="4" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Row.wTTLOutstanding_CAPITAL_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_SO_IOUNotExpired" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text="( " Visibility="{Binding CI_SO.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                                <TextBlock Text="{Binding Row.wOutstanding_CAPITAL_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        						Visibility="{Binding CI_SO.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        						Foreground="{StaticResource Brush_AgentSummary_2_Text}"
+                                                Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_SO_IOUNotExpired_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Visibility="{Binding CI_SO.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wTTLOutstanding_IO_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_CREDITAMTU_IOUNotExpired" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text="( " Visibility="{Binding CI_CREDITAMTU.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                                <TextBlock Text="{Binding Row.wOutstanding_IO_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        						Visibility="{Binding CI_CREDITAMTU.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        						Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_CREDITAMTU_IOUNotExpired_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Visibility="{Binding CI_CREDITAMTU.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wOutstanding_CH_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_CASHTYPECH_IOUNotExpired" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_F_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOUNotExpired" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_FOREIGN.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                                    <TextBlock Text="{Binding Row.wOutstanding_F_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOUNotExpired_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_FOREIGN.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_optCashType_IOU}" />
+                                    <TextBlock Text=" : " />
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_F_N_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOUNotExpired_Loan" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_FOREIGN.wVis_IOUNotExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                                    <TextBlock Text="{Binding Row.wOutstanding_F_N_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOUNotExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOUNotExpired_Loan_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_FOREIGN.wVis_IOUNotExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="2" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_Y_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOUNotExpired" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_OPERATE.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                                    <TextBlock Text="{Binding Row.wOutstanding_Y_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOUNotExpired_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_OPERATE.wVis_IOUNotExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_optCashType_IOU}" />
+                                    <TextBlock Text=" : " />
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_Y_N_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOUNotExpired_Loan" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_OPERATE.wVis_IOUNotExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                                    <TextBlock Text="{Binding Row.wOutstanding_Y_N_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOUNotExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_2_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOUNotExpired_Loan_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_OPERATE.wVis_IOUNotExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_2_Text}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                    <!--Start Row 1 Column 3 已過期-->
+                    <Border Grid.Row="1" Grid.Column="3" Grid.RowSpan="4" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Row.wTTLOutstanding_CAPITAL_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_SO_IOUExpired" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text="( " Visibility="{Binding CI_SO.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                                <TextBlock Text="{Binding Row.wOutstanding_CAPITAL_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        						Visibility="{Binding CI_SO.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        						Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_SO_IOUExpired_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Visibility="{Binding CI_SO.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="5" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wTTLOutstanding_IO_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_CREDITAMTU_IOUExpired" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text="( " Visibility="{Binding CI_CREDITAMTU.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                                <TextBlock Text="{Binding Row.wOutstanding_IO_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        						Visibility="{Binding CI_CREDITAMTU.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        						Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_CREDITAMTU_IOUExpired_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Visibility="{Binding CI_CREDITAMTU.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wOutstanding_CH_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_CASHTYPECH_IOUExpired" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_F_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOUExpired" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                                    <TextBlock Text="{Binding Row.wOutstanding_F_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOUExpired_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_optCashType_IOU}" />
+                                    <TextBlock Text=" : " />
+                                    <!--<TextBlock Text="{Binding Row.wTTLOutstanding_F_OD_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_F_OD_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOUExpired_Loan" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                                    <!--<TextBlock Text="{Binding Row.wOutstanding_F_OD_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wOutstanding_F_OD_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOUExpired_Loan_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_FOREIGN.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="3" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_Y_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOUExpired" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_OPERATE.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                                    <TextBlock Text="{Binding Row.wOutstanding_Y_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOUExpired_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_OPERATE.wVis_IOUExpired_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_optCashType_IOU}" />
+                                    <TextBlock Text=" : " />
+                                    <!--<TextBlock Text="{Binding Row.wTTLOutstanding_Y_OD_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_Y_OD_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOUExpired_Loan" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_OPERATE.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                                    <!--<TextBlock Text="{Binding Row.wOutstanding_Y_OD_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_3_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wOutstanding_Y_OD_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_3_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOUExpired_Loan_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_OPERATE.wVis_IOUExpired_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_3_Text}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                    <!--Start Row 1 Column 4 已簽額-->
+                    <Border Grid.Row="1" Grid.Column="4" Grid.RowSpan="4" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Row.wTTLOutstanding_CAPITAL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_SO_IOU" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text="( " Visibility="{Binding CI_SO.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                <TextBlock Text="{Binding Row.wOutstanding_CAPITAL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        						Visibility="{Binding CI_SO.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        						Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_SO_IOU_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Visibility="{Binding CI_SO.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="5" Grid.Column="4" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wTTLOutstanding_IO, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_CREDITAMTU_IOU" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text="( " Visibility="{Binding CI_CREDITAMTU.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                <TextBlock Text="{Binding Row.wOutstanding_IO, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        						Visibility="{Binding CI_CREDITAMTU.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        						Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_CREDITAMTU_IOU_p" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Visibility="{Binding CI_CREDITAMTU.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="4" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wOutstanding_CH, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_CASHTYPECH_IOU" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="4" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOU" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_FOREIGN.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                    <TextBlock Text="{Binding Row.wOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOU_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_FOREIGN.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_optCashType_IOU}" />
+                                    <TextBlock Text=" : " />
+                                    <!--<TextBlock Text="{Binding Row.wTTLOutstanding_F_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_F_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOU_Loan" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                    <!--<TextBlock Text="{Binding Row.wOutstanding_F_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wOutstanding_F_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOU_Loan_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtIOUStore}" />
+                                    <TextBlock Text=" : " />
+                                    <!--<TextBlock Text="{Binding Row.wTTLOutstanding_F_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_F_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOU_Store" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_FOREIGN.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                    <!--<TextBlock Text="{Binding Row.wOutstanding_F_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wOutstanding_F_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOU_Store_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_FOREIGN.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtSettleStatusOutstanding}" />
+                                    <TextBlock Text=" : " />
+                                    <!--<TextBlock Text="{Binding Row.wTTLOutstanding_F_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_F_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOU_NSettle" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_FOREIGN.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                    <!--<TextBlock Text="{Binding Row.wOutstanding_F_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wOutstanding_F_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_FOREIGN.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_FOREIGN_IOU_NSettle_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_FOREIGN.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="4" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOU" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_OPERATE.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                    <TextBlock Text="{Binding Row.wOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOU_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_OPERATE.wVis_IOU_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_optCashType_IOU}" />
+                                    <TextBlock Text=" : " />
+                                    <!--<TextBlock Text="{Binding Row.wTTLOutstanding_Y_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_Y_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOU_Loan" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+
+                                    <TextBlock Text="( " Visibility="{Binding CI_OPERATE.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                    <!--<TextBlock Text="{Binding Row.wOutstanding_Y_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wOutstanding_Y_loan, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOU_Loan_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_OPERATE.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtIOUStore}" />
+                                    <TextBlock Text=" : " />
+                                    <!--<TextBlock Text="{Binding Row.wTTLOutstanding_Y_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_Y_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOU_Store" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_OPERATE.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                    <!--<TextBlock Text="{Binding Row.wOutstanding_Y_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wOutstanding_Y_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOU_Store_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_OPERATE.wVis_IOU_Store_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtSettleStatusOutstanding}" />
+                                    <TextBlock Text=" : " />
+                                    <!--<TextBlock Text="{Binding Row.wTTLOutstanding_Y_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wTTLOutstanding_Y_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOU_NSettle" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text="( " Visibility="{Binding CI_OPERATE.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                    <!--<TextBlock Text="{Binding Row.wOutstanding_Y_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" />-->
+                                    <TextBlock Text="{Binding Row.wOutstanding_Y_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                        							Visibility="{Binding CI_OPERATE.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}"
+                        							Foreground="{StaticResource Brush_AgentSummary_4_Text}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_OPERATE_IOU_NSettle_p" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Text=" )" Visibility="{Binding CI_OPERATE.wVis_IOU_NSettle_p, Converter={StaticResource YesNoToVisibilityConverter}}" Foreground="{StaticResource Brush_AgentSummary_4_Text}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+
+                    <!--Start Row 1 Column 5 罰息-->
+                    <Border Grid.Row="1" Grid.Column="5" Grid.RowSpan="6" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Row.wTTLIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_6_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_wTTLIOUPenalty" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text="( " Foreground="{StaticResource Brush_AgentSummary_6_Text}" />
+                                <TextBlock Text="{Binding Row.wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+						                Foreground="{StaticResource Brush_AgentSummary_6_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_wIOUPenalty" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Foreground="{StaticResource Brush_AgentSummary_6_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="5" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Row.wTTLIOUPenalty_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_6_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_wTTLIOUPenalty_F" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text="( " Foreground="{StaticResource Brush_AgentSummary_6_Text}" />
+                                <TextBlock Text="{Binding Row.wIOUPenalty_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+						                Foreground="{StaticResource Brush_AgentSummary_6_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_wIOUPenalty_F" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Foreground="{StaticResource Brush_AgentSummary_6_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="5" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Row.wTTLIOUPenalty_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_6_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_wTTLIOUPenalty_Y" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text="( " Foreground="{StaticResource Brush_AgentSummary_6_Text}" />
+                                <TextBlock Text="{Binding Row.wIOUPenalty_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+							            Foreground="{StaticResource Brush_AgentSummary_6_Text}" Style="{StaticResource TextStyle_Path}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="Dev_PopCS_CI_wIOUPenalty_Y" />
+                                                    <Binding Path="Row.wAgentCodeIn" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                                <TextBlock Text=" )" Foreground="{StaticResource Brush_AgentSummary_6_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                    <!--Start Row 1 Column 6 結餘-->
+                    <Border Grid.Row="1" Grid.Column="6" Grid.RowSpan="4" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Row.wOutstanding_CAPITAL_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="5" Grid.Column="6" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wOutstanding_IO_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="6" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wOutstanding_CH_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="6" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wOutstanding_F_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="6" Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Row.wOutstanding_Y_Bal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{StaticResource Brush_AgentSummary_5_Text}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+
+                </Grid>
+            </Grid>
+        </dx:MeasurePixelSnapper>
+    </DataTemplate>
+
+    <ControlTemplate x:Key="detailContainerTemplate" TargetType="{x:Type ContentControl}">
+        <Border BorderThickness="0,1,0,0" BorderBrush="{TemplateBinding BorderBrush}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="12,12,12,12" Background="{TemplateBinding Background}">
+            <ContentPresenter />
+        </Border>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="AgentSummaryCredit_expandableTemplate">
+        <StackPanel Orientation="Vertical">
+            <dx:MeasurePixelSnapper>
+                <ContentPresenter x:Name="defaultRowPresenter" Content="{Binding}" ContentTemplate="{Binding View.DefaultDataRowTemplate}" />
+            </dx:MeasurePixelSnapper>
+            <dx:DXExpander IsExpanded="{Binding Path=IsSelected}" HorizontalExpand="None" VerticalExpand="FromTopToBottom">
+                <dxg:RowDetailContainerControl Template="{StaticResource detailContainerTemplate}" Content="{Binding}" ContentTemplate="{StaticResource AgentSummaryCredit_DetailTemplate}" />
+            </dx:DXExpander>
+        </StackPanel>
+    </DataTemplate>
+
+</ResourceDictionary>
+

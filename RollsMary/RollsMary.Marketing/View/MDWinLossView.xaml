@@ -1,0 +1,964 @@
+﻿<local:BaseCore x:Class="RollsMary.Marketing.View.MDWinLossView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+	    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+        xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+        xmlns:dxgt="http://schemas.devexpress.com/winfx/2008/xaml/grid/themekeys"
+        mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl3" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl4" />
+        <Style x:Key="ButtonStyle_ShowDetail" TargetType="Button">
+            <Setter Property="Width" Value="25" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" Background="Transparent">
+                            <Image Source="/RollsMary.Share;Component/Resources/images/white_down_arr_11x6.png" Width="11" Height="6" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Cursor" Value="Hand" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </local:BaseCore.Resources>
+    <DockPanel>
+        
+
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
+                
+           
+            <AdornerDecorator>
+                <StackPanel Orientation="Vertical">
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}" />
+                    </StackPanel>
+
+
+                    <!--<StackPanel Orientation="Horizontal" Margin="5,0,0,5" IsEnabled="True">
+                        <uc:UcAgentView DataContext="{Binding UcAgentVM}"></uc:UcAgentView>
+                        <CheckBox Content="{x:Static lang:Lang.txtWithDownLv}" FontSize="16" VerticalAlignment="Center" Margin="30,0,0,0" IsChecked="{Binding IsDownLv}"/>
+                    </StackPanel>-->
+
+                    <StackPanel DockPanel.Dock="Top">
+                        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Top">
+                        <DockPanel>
+
+                            <DockPanel DockPanel.Dock="Top">
+
+
+                                <StackPanel DockPanel.Dock="Left"
+                                   b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                                   b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                   Margin="0, 0, 0, 0">
+                                    <Border Style="{StaticResource BorderStyle_Header}">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtAgentInfo}" Style="{StaticResource TextStyle_Header}" Margin="10,0,0,0" />
+                                    </Border>
+                                    <Grid >
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"  />
+                                            <ColumnDefinition Width="*" MinWidth="250"/>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" MinWidth="250"/>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" MinWidth="250"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            
+                                        </Grid.RowDefinitions>
+
+                                        <!--Row 0-->
+
+                                        <Border Grid.Row="0" Grid.Column="0"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtAgentType}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wAgentType}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="0" Grid.Column="2"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtBoss}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wMDBossName}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <!--Row 1-->
+                                        <Border Grid.Row="1" Grid.Column="0"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtNationBornFrom}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wProvince}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="1" Grid.Column="2"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.global_txtBirthDay}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wBirthDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="1" Grid.Column="4"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtAge}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="1" Grid.Column="5" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wAge}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <!--Row 2-->
+                                        <Border Grid.Row="2" Grid.Column="0"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtIDIssuedCountry2}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wPlaceOfIssue}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="2" Grid.Column="2"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.wAgentCreateDate}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wCreateDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="2" Grid.Column="4"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtChipTranTypeB}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="2" Grid.Column="5" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                        <!--Row 3-->
+                                        <Border Grid.Row="3" Grid.Column="0"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtCRMTotalCredit}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wCredit_SUM, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="3" Grid.Column="2"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.global_txtIOUTran_SO}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="3" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="3" Grid.Column="4"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.wMthInterest}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="3" Grid.Column="5" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="4" Grid.Column="0"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtIOUFreeze}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="4" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="4" Grid.Column="2"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtTotalInterestM}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="4" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="4" Grid.Column="4"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtMDFollow}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="4" Grid.Column="5" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wTeamFollow}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+
+                                        <Border Grid.Row="5" Grid.Column="0"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3" VerticalAlignment="Top">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.global_txtPaymentMethod}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Grid.Row="5" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3" Height="100">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                <StackPanel Orientation="Vertical">
+                                                    <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wBackDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wSolution}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Border>
+                                    </Grid>
+
+
+                                </StackPanel>
+
+
+                                <StackPanel DockPanel.Dock="Right" Width="750">
+                                    <StackPanel Margin="5,0,0,0">
+                                        <!--  照片  -->
+                                        <Border Margin="0,0,0,5" Style="{StaticResource BorderStyle_Header}">
+                                          
+                                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtUploadPhoto}" />
+                                            
+                                        </Border>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border
+                                                Margin="0,0,5,5"
+                                                Padding="10"
+                                                BorderBrush="LightGray"
+                                                BorderThickness="1"
+                                                CornerRadius="5"
+                                                IsEnabled="{Binding IsEnabledUcPhotoVM1}">
+                                                <uc:UcPhotoView DataContext="{Binding UcPhotoVM1}" />
+                                            </Border>
+
+                                            <Border
+                                                Margin="10,0,5,5"
+                                                Padding="10"
+                                                BorderBrush="LightGray"
+                                                BorderThickness="1"
+                                                CornerRadius="5"
+                                                IsEnabled="{Binding IsEnabledUcPhotoVM2}">
+                                                <uc:UcPhotoView DataContext="{Binding UcPhotoVM2}" />
+                                            </Border>
+                                        </StackPanel>
+                                       
+                                    </StackPanel>
+                                </StackPanel>
+
+
+
+                            </DockPanel>
+
+                            
+
+                        </DockPanel>
+                        
+                    </StackPanel>
+                    
+                   
+                    <StackPanel Margin="0,5,0,0">
+                        
+                        <AdornerDecorator>
+                            <StackPanel>
+                                <StackPanel>
+                                    <Border Style="{StaticResource BorderStyle_Header}" Cursor="Hand">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                                <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="CREDITRESULT" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+
+                                        <DockPanel LastChildFill="False">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                                                <Button Style="{StaticResource ButtonStyle_ShowDetail}" Command="{Binding ShowDtl_Command}" CommandParameter="CREDITRESULT" HorizontalAlignment="Right"/>
+                                                <TextBlock Text="{x:Static lang:Lang.txtCreditHistoryNew}" Style="{StaticResource TextStyle_Header}" />
+
+                                            </StackPanel>
+                                        </DockPanel>
+
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Visibility="{Binding IsShowCreditResult, Converter={StaticResource BoolToVisibilityConverter}}"
+                                            
+                                            >
+                                <b:ListViewEx x:Name="lvChipTran" ItemsSource="{Binding MDAgentCredit_AgentCodeInResult}"
+                              SelectionMode="Single"
+                              VerticalAlignment="Stretch"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="SelectionChanged">
+                                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvChipTran}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                                <GridViewColumn DisplayMemberBinding="{Binding wSetAmtDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" 
+                                                    Header="{x:Static lang:Lang.wCreditDate}" 
+                                        b:GridViewSort.PropertyName="wSetAmtDate"/>
+                                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                                    Header="{x:Static lang:Lang.wCurrCode}" 
+                                        b:GridViewSort.PropertyName="wCurrCode"/>
+
+                                                <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.wCreditAmt_10k}" />
+
+                                                <GridViewColumn DisplayMemberBinding="{Binding wURemark, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranPresetURemarkOpt.Options}}"
+                                                     />
+                                                <GridViewColumn DisplayMemberBinding="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.txtShowUCredit_Share}" />
+
+                                                <GridViewColumn DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.wCapitalAmt}" />
+
+                                            <GridViewColumn DisplayMemberBinding="{Binding wForeignCapitalAmt , Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.wForeignCapitalAmt}" 
+                                        
+                                        />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wMthInterestAmt , Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.wMthInterestAmt}" 
+                                        
+                                        />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wMasterCasinoCreditAmt , Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.txtMasterCasinoCreditAmt}" 
+                                        
+                                        />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCashLoanAmt , Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.txtCashLoanAmt}" 
+                                        
+                                        />
+
+
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                               
+                            <uc:UcPagerView x:Name="pvChipTran" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+                        
+                        <StackPanel>
+                            <Grid Width="600" HorizontalAlignment="Left">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="200"  />
+                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="200" />
+
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                               
+                                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_OddRow}">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtTotalAmt}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_OddRow}">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtNotExpired}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+
+                               
+                                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRealOutstanding_M}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRealOutstanding_F}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRealOutstanding_Y}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRealOutstanding_SUM_Agent}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="5" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRealOutstanding_SUM_Under}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="6" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRealOutstanding_SUM_Agent_Under}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+
+
+                                <Border Grid.Row="1" Grid.Column="1"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Text="{Binding Path=GetMDWinLossInfoResult.wOutstanding_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Right"/>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="2" Grid.Column="1"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Text="{Binding Path=GetMDWinLossInfoResult.wOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Right"/>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="3" Grid.Column="1"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Text="{Binding Path=GetMDWinLossInfoResult.wOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Right"/>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="4" Grid.Column="1"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Text="{Binding Path=GetMDWinLossInfoResult.wOutstanding_SUM, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Right"/>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="5" Grid.Column="1"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Text="{Binding Path=GetMDWinLossInfoResult.wULOutstanding_SUM, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Right"/>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="6" Grid.Column="1"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Text="{Binding Path=wOutstanding_SUM_All, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Right"/>
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        
+                                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wOutstanding_M_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HorizontalAlignment="Right"/>
+                                        
+                                    </Border>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        
+                                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wOutstanding_F_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HorizontalAlignment="Right"/>
+                                        
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="3" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                    
+                                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wOutstanding_Y_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HorizontalAlignment="Right"/>
+                                    
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        
+                                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wOutstanding_SUM_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HorizontalAlignment="Right"/>
+                                        
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        
+                                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wULOutstanding_SUM_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HorizontalAlignment="Right"/>
+                                        
+                                    </Border>
+                                </Border>
+
+                                <Border Grid.Row="6" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        
+                                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path= wOutstanding_SUM_All_N, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HorizontalAlignment="Right"/>
+                                        
+                                    </Border>
+                                </Border>
+
+                            </Grid>
+
+                        </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </AdornerDecorator>
+                    </StackPanel>
+                            
+                   
+
+                    <StackPanel Margin="0,20,0,0">
+                        
+                        <AdornerDecorator>
+                            <StackPanel>
+                                <StackPanel>
+                                    <Border Style="{StaticResource BorderStyle_Header}" Cursor="Hand">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                                <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="MTHDATA" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+
+                                        <DockPanel LastChildFill="False">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                                                <Button Style="{StaticResource ButtonStyle_ShowDetail}" Command="{Binding ShowDtl_Command}" CommandParameter="MTHDATA" HorizontalAlignment="Right"/>
+                                                <TextBlock Text="{x:Static lang:Lang.txtMDWinlossData}" Style="{StaticResource TextStyle_Header}" />
+
+                                            </StackPanel>
+                                        </DockPanel>
+
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="10,0,0,0" Visibility="{Binding IsShowMthData, Converter={StaticResource BoolToVisibilityConverter}}"
+                                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy3}" 
+                                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl3}"
+                                            >
+                                    <!--INFO-->
+                                    <StackPanel Orientation="Vertical">
+                                        <TextBlock Text="Info" FontSize="20" FontWeight="Bold" VerticalAlignment="Bottom" />
+                                        <Grid Margin="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <ItemsControl ItemsSource="{Binding MthWinLossList_Info }">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <UniformGrid Columns="1" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <!--Loop Dtl-->
+                                                        <Grid Margin="5">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <ItemsControl ItemsSource="{Binding MthWinLossDtlList }">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate>
+                                                                        <UniformGrid Columns="1" />
+                                                                    </ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+
+                                                                        <Grid  HorizontalAlignment="Left" Background="{Binding wColumnColor}">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="80"  />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <Grid.RowDefinitions>
+                                                                                <RowDefinition Height="*" />
+                                                                            </Grid.RowDefinitions>
+                                                                            <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wMonth}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wInfoGridTxtColor}"  HorizontalAlignment="Left"/>
+                                                                            <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wPlaceCnt}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wInfoGridTxtColor}" Background="{Binding wColumnColor}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding wMaxCustCapital}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wInfoGridTxtColor}" Background="{Binding wColumnColor}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="3" Grid.Row="0" Text="{Binding wExpireDue}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wInfoGridTxtColor}" Background="{Binding wColumnColor}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="4" Grid.Row="0" Text="{Binding wReturnM}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wInfoGridTxtColor}" Background="{Binding wColumnColor}" HorizontalAlignment="{Binding wValueAlign}"/>
+
+
+                                                                        </Grid>
+
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+
+                                                            </ItemsControl>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+
+                                            </ItemsControl>
+                                        </Grid>
+                                    </StackPanel>
+                                    <!--A-->
+                                    <StackPanel Orientation="Vertical" Margin="10,0,0,0" >
+                                        <TextBlock Text="A" FontSize="20" FontWeight="Bold" VerticalAlignment="Bottom" Foreground="#cc00cc" Margin="5,0,0,0"/>
+                                        <Grid Margin="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <ItemsControl ItemsSource="{Binding MthWinLossList_A }">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <UniformGrid Columns="1" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <!--Loop Dtl-->
+                                                        <Grid Margin="5">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <ItemsControl ItemsSource="{Binding MthWinLossDtlList }">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate>
+                                                                        <UniformGrid Columns="1" />
+                                                                    </ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+
+                                                                        <Grid  HorizontalAlignment="Left" Background="{Binding wColumnColor}">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="80"  />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+
+
+
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <Grid.RowDefinitions>
+                                                                                <RowDefinition Height="*" />
+                                                                            </Grid.RowDefinitions>
+                                                                            <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wMonth}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wMthTextColor}"  HorizontalAlignment="Left"/>
+                                                                            <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wRolling}" FontSize="14" FontWeight="{Binding wTextWeight}"   Foreground="{Binding wTxtColorRolling}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding wWinLoss}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wTxtColorWinLoss}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="3" Grid.Row="0" Text="{Binding wWinLossPercert}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wTxtColorWinLossPercert}" HorizontalAlignment="{Binding wValueAlign}"/>
+
+
+                                                                        </Grid>
+
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+
+                                                            </ItemsControl>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+
+                                            </ItemsControl>
+                                        </Grid>
+                                    </StackPanel>
+                                    <!--B-->
+                                    <StackPanel Orientation="Vertical" Margin="10,0,0,0">
+                                        <TextBlock Text="B" FontSize="20" FontWeight="Bold" VerticalAlignment="Bottom" Foreground="#0070C0" Margin="5,0,0,0"/>
+                                        <Grid Margin="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <ItemsControl ItemsSource="{Binding MthWinLossList_B }">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <UniformGrid Columns="1" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <!--Loop Dtl-->
+                                                        <Grid Margin="5">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <ItemsControl ItemsSource="{Binding MthWinLossDtlList }">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate>
+                                                                        <UniformGrid Columns="1" />
+                                                                    </ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+
+                                                                        <Grid  HorizontalAlignment="Left" Background="{Binding wColumnColor}">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="80"  />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+
+
+
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <Grid.RowDefinitions>
+                                                                                <RowDefinition Height="*" />
+                                                                            </Grid.RowDefinitions>
+                                                                            <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wMonth}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wMthTextColor}"  HorizontalAlignment="Left"/>
+                                                                            <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wRolling}" FontSize="14" FontWeight="{Binding wTextWeight}"   Foreground="{Binding wTxtColorRolling}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding wWinLoss}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wTxtColorWinLoss}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="3" Grid.Row="0" Text="{Binding wWinLossPercert}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wTxtColorWinLossPercert}" HorizontalAlignment="{Binding wValueAlign}"/>
+
+
+                                                                        </Grid>
+
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+
+                                                            </ItemsControl>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+
+                                            </ItemsControl>
+                                        </Grid>
+                                    </StackPanel>
+                                    <!--Y-->
+                                    <StackPanel Orientation="Vertical" Margin="10,0,0,0">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtShortenOperation}" FontSize="20" FontWeight="Bold" VerticalAlignment="Bottom" Foreground="#00b050" Margin="5,0,0,0"/>
+                                        <Grid Margin="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <ItemsControl ItemsSource="{Binding MthWinLossList_Y }">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <UniformGrid Columns="1" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <!--Loop Dtl-->
+                                                        <Grid Margin="5">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <ItemsControl ItemsSource="{Binding MthWinLossDtlList }">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate>
+                                                                        <UniformGrid Columns="1" />
+                                                                    </ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+
+                                                                        <Grid  HorizontalAlignment="Left" Background="{Binding wColumnColor}">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="80"  />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+
+
+
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <Grid.RowDefinitions>
+                                                                                <RowDefinition Height="*" />
+                                                                            </Grid.RowDefinitions>
+                                                                            <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wMonth}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wMthTextColor}"  HorizontalAlignment="Left"/>
+                                                                            <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wRolling}" FontSize="14" FontWeight="{Binding wTextWeight}"   Foreground="{Binding wTxtColorRolling}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding wWinLoss}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wTxtColorWinLoss}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="3" Grid.Row="0" Text="{Binding wWinLossPercert}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wTxtColorWinLossPercert}" HorizontalAlignment="{Binding wValueAlign}"/>
+
+
+                                                                        </Grid>
+
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+
+                                                            </ItemsControl>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+
+                                            </ItemsControl>
+                                        </Grid>
+                                    </StackPanel>
+                                    <!--F-->
+                                    <StackPanel Orientation="Vertical" Margin="10,0,0,0">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtShortenForeign}" FontSize="20" FontWeight="Bold" VerticalAlignment="Bottom" Foreground="#974706" Margin="5,0,0,0"/>
+                                        <Grid Margin="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <ItemsControl ItemsSource="{Binding MthWinLossList_F }">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <UniformGrid Columns="1" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <!--Loop Dtl-->
+                                                        <Grid Margin="5">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <ItemsControl ItemsSource="{Binding MthWinLossDtlList }">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate>
+                                                                        <UniformGrid Columns="1" />
+                                                                    </ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+
+                                                                        <Grid  HorizontalAlignment="Left" Background="{Binding wColumnColor}">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="80"  />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+                                                                                <ColumnDefinition Width="80" />
+
+
+
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <Grid.RowDefinitions>
+                                                                                <RowDefinition Height="*" />
+                                                                            </Grid.RowDefinitions>
+                                                                            <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wMonth}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wMthTextColor}"  HorizontalAlignment="Left"/>
+                                                                            <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wRolling}" FontSize="14" FontWeight="{Binding wTextWeight}"   Foreground="{Binding wTxtColorRolling}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding wWinLoss}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wTxtColorWinLoss}" HorizontalAlignment="{Binding wValueAlign}"/>
+                                                                            <TextBlock Grid.Column="3" Grid.Row="0" Text="{Binding wWinLossPercert}" FontSize="14" FontWeight="{Binding wTextWeight}"  Foreground="{Binding wTxtColorWinLossPercert}" HorizontalAlignment="{Binding wValueAlign}"/>
+
+
+                                                                        </Grid>
+
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+
+                                                            </ItemsControl>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+
+                                            </ItemsControl>
+                                        </Grid>
+                                    </StackPanel>
+
+                                </StackPanel>
+                            </StackPanel>
+                        </AdornerDecorator>
+                    </StackPanel>
+
+                </StackPanel>
+            </AdornerDecorator>
+        </ScrollViewer>
+
+    </DockPanel>
+</local:BaseCore>

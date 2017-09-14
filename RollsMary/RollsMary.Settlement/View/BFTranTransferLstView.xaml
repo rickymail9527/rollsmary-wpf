@@ -1,0 +1,184 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.BFTranTransferLstView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        mc:Ignorable="d">
+    <!--月結->積分調整-->
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl1" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeBFTRANTRANSFERLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        <StackPanel DockPanel.Dock="Top" Orientation="Vertical">
+            <StackPanel Visibility="{Binding IsSearchPanelVisible}">
+                <local:SearchPanelView   DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!--<DockPanel DockPanel.Dock="Bottom">
+            <TextBlock DockPanel.Dock="Top" x:Name="tbBFDrinkInfoRtn" Text="{x:Static lang:Lang.wBFDrinkRtnAmount}" FontWeight="Bold" HorizontalAlignment="Left" FontSize="12" />
+            <AdornerDecorator>
+                <DockPanel>
+                    <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding ErrorDeductedUcPagerVM}" HorizontalAlignment="Right"/>
+                    <b:ListViewEx x:Name="lvBFDrinkRtn" ItemsSource="{Binding BFTranRtnResult}"
+                                            SelectionMode="Single" Tag="GetBFTranResult"
+                                            ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                            VerticalAlignment="Stretch" Height="150"
+                                            b:AdornerBehaviour.ShowAdorner="{Binding IsRtnBusy}" 
+                                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBFDrink}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Command="{Binding Path=DataContext.editReturn, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                <GridViewColumn DisplayMemberBinding="{Binding  wCompCName}" Header="{x:Static lang:Lang.wComp}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" Header="{x:Static lang:Lang.txtInputPeriod}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding  wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
+                                                Header="{x:Static lang:Lang.wCurDateTime}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.global_txtCName}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                                Header="{x:Static lang:Lang.wCurrCode}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.txtBFDrinkRtnAmt}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wOutAmt, Converter={StaticResource DecimalMoneyConverter}, ConverterParameter=N2}" Style="{StaticResource RightAlignStyle}"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding  wBF_IndivdualSet}" Header="{x:Static lang:Lang.txtIndivdualSettle}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </DockPanel>
+            </AdornerDecorator>
+        </DockPanel>-->
+        <DockPanel DockPanel.Dock="Right">
+            <TextBlock DockPanel.Dock="Top" x:Name="tbBFDrinkDtlInfo" Text="{x:Static lang:Lang.txtDetail}" FontWeight="Bold" HorizontalAlignment="Left" FontSize="12" />
+            <AdornerDecorator>
+                <b:ListViewEx x:Name="lvBFDrinkRtnDtl" ItemsSource="{Binding BFTranRtnDtlResult}"
+                              SelectionMode="Single" Tag="GetBFTranRtn_ByBFRIDResult"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              VerticalAlignment="Stretch"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsRtnDtlBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBFDrinkRtnDtl}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <!-- <GridViewColumn DisplayMemberBinding="{Binding  wCompCName}"  Header="{x:Static lang:Lang.wComp}" />-->
+                            <GridViewColumn DisplayMemberBinding="{Binding  wCageCName}"  Header="{x:Static lang:Lang.wComp}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wOutAmt, Converter={StaticResource DecimalMoneyConverter}, ConverterParameter=N2}" 
+                                                    Header="{x:Static lang:Lang.txtPointMove}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wYearMth_Process}" 
+                                                    Header="{x:Static lang:Lang.txtProcessPeriod}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wExpirePeriod}"
+                                                    Header="{x:Static lang:Lang.wExpirePeriod}" />
+
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </DockPanel>
+
+        <DockPanel DockPanel.Dock="Top">
+
+            <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding BFDrinkUcPagerVM}" HorizontalAlignment="Right"/>
+            <AdornerDecorator>
+                <b:ListViewEx x:Name="lvBFDrink" ItemsSource="{Binding DrinkBFTransferResult}"
+                                    SelectionMode="Single" Tag="Group"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                    VerticalAlignment="Stretch"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding LoadBFTranRtnCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvBFDrink}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding  wFrAgentCName}" 
+                                                    Header="{x:Static lang:Lang.txtAgentCodeFrom}" />
+
+                            <GridViewColumn DisplayMemberBinding="{Binding  wToAgentCName}" 
+                                                    Header="{x:Static lang:Lang.txtAgentCodeTo}" />
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" 
+                                            Header="{x:Static lang:Lang.txtInputPeriod}"/>
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wLocationCName}" 
+                                            Header="{x:Static lang:Lang.txtArea}"/>
+
+                            <GridViewColumn  Header="{x:Static lang:Lang.txtPointMove}" >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wTotalAmt, Converter={StaticResource DecimalMoneyConverter}, ConverterParameter=N2}" Style="{StaticResource RightAlignStyle}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" 
+                                            Header="{x:Static lang:Lang.txtCurrency}"/>
+                            <!--Converter={StaticResource CheckStatusToStrConverter}, ConverterParameter={x:Static opt:DrinkBFTransferShareOptLst.Options}-->
+                            <GridViewColumn DisplayMemberBinding="{Binding wIsShare , Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DrinkBFTransferShareOptLst.Options}}" 
+                                            Header="{x:Static lang:Lang.txtWhetherShareExpOnly}"/>
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wPointType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PointTypeLst.Options}}" 
+                                            Header="{x:Static lang:Lang.txtPointType}"/>
+
+                            <GridViewColumn DisplayMemberBinding="{Binding  wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" 
+                                                    Header="{x:Static lang:Lang.wCurDateTime}" />
+
+                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 
+                                                    Header="{x:Static lang:Lang.wUpdBy}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </DockPanel>
+
+
+    </DockPanel>
+</local:BaseCore>
