@@ -138,7 +138,7 @@ AS
 				 BKR.wCashReceiptNo = TMP.wCashReceiptNo,
 				 BKR.wHasStaffGetKey = @hasGetKey,
 				 BKR.wHasClientGetKey = @hasGetKey,
-				 BKR.wGetKeyPasscode=cast(rand()*1000000 as int)--更改動作: 每次都要做更改作都要生成一個新的取房密碼
+				 BKR.wGetKeyPasscode=RIGHT(CAST((rand() + 1) * 1000000 AS INT), 6)--更改動作: 每次都要做更改作都要生成一個新的取房密碼
 		  FROM   dbo.eBookingRoom BKR
 		  INNER JOIN #DataSet_SetHotelChange TMP ON BKR.RowID = TMP.wRoomBookingRid
 		  WHERE  BKR.RowID = @roomBookingRowId

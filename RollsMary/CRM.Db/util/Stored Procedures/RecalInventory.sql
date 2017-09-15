@@ -325,6 +325,9 @@ AS
                         'N' AS RecordState
                 INTO    #sDataSet_RecalInventory_Result
                 FROM    cteResult r
+                WHERE   r.wWarehouseRid > 0
+                        AND r.wPurchaseRid > 0
+                        AND r.wItemRid > 0
                 GROUP BY r.wWarehouseRid ,
                         r.wPurchaseRid ,
                         r.wItemRid;

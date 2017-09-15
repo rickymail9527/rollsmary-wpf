@@ -53,9 +53,7 @@ namespace CRM.Share.ViewModel.UserControls {
         public long wEventCodeRid {
             get { return this.__wEventCodeRid; }
             set {
-                if(Set(() => wEventCodeRid, ref __wEventCodeRid, value)){
-                    this.SelectedEventCode = this.EventCodeLst?.FirstOrDefault(item => item.Key == this.wEventCodeRid.ToString());
-                }
+                Set(() => wEventCodeRid, ref __wEventCodeRid, value);
             }
         }
 

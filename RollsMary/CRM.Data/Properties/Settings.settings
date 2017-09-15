@@ -5,46 +5,38 @@
     <Setting Name="RollsMaryConnectionString" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
-  &lt;ConnectionString&gt;Data Source=WIN7-OUTSOURCE;Initial Catalog=RollsMary;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX&lt;/ConnectionString&gt;
+  &lt;ConnectionString&gt;Data Source=v2-db01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=sa;Password=781401314&lt;/ConnectionString&gt;
   &lt;ProviderName&gt;System.Data.SqlClient&lt;/ProviderName&gt;
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
-      <Value Profile="(Default)">Data Source=WIN7-OUTSOURCE;Initial Catalog=RollsMary;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX</Value>
+      <Value Profile="(Default)">Data Source=v2-db01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=sa;Password=781401314</Value>
     </Setting>
     <Setting Name="CRMConnectionString" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
-  &lt;ConnectionString&gt;Data Source=WIN7-OUTSOURCE;Initial Catalog=CRM;Persist Security Info=True;;User ID=crmSA;Password=1qaz@WSX&lt;/ConnectionString&gt;
+  &lt;ConnectionString&gt;Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Password=781401314&lt;/ConnectionString&gt;
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
-      <Value Profile="(Default)">Data Source=WIN7-OUTSOURCE;Initial Catalog=CRM;Persist Security Info=True;;User ID=crmSA;Password=1qaz@WSX</Value>
+      <Value Profile="(Default)">Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Password=781401314</Value>
     </Setting>
     <Setting Name="CRM_DocConnectionString" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
-  &lt;ConnectionString&gt;Data Source=WIN7-OUTSOURCE;Initial Catalog=CRM_Doc;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX&lt;/ConnectionString&gt;
+  &lt;ConnectionString&gt;Data Source=v2-db01;Initial Catalog=CRM_Doc;Persist Security Info=True;User ID=sa;Password=781401314&lt;/ConnectionString&gt;
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
-      <Value Profile="(Default)">Data Source=WIN7-OUTSOURCE;Initial Catalog=CRM_Doc;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX</Value>
+      <Value Profile="(Default)">Data Source=v2-db01;Initial Catalog=CRM_Doc;Persist Security Info=True;User ID=sa;Password=781401314</Value>
     </Setting>
     <Setting Name="RollsMaryRptConnectionString" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
-  &lt;ConnectionString&gt;Data Source=WIN7-OUTSOURCE;Initial Catalog=RollsMary;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX&lt;/ConnectionString&gt;
+  &lt;ConnectionString&gt;Data Source=v2-db01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=sa;Password=781401314&lt;/ConnectionString&gt;
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
-      <Value Profile="(Default)">Data Source=WIN7-OUTSOURCE;Initial Catalog=RollsMary;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX</Value>
+      <Value Profile="(Default)">Data Source=v2-db01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=sa;Password=781401314</Value>
     </Setting>
     <Setting Name="CRMRptConnectionString" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
-  &lt;ConnectionString&gt;Data Source=WIN7-OUTSOURCE;Initial Catalog=RollsMary;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX&lt;/ConnectionString&gt;
+  &lt;ConnectionString&gt;Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Password=781401314&lt;/ConnectionString&gt;
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
-      <Value Profile="(Default)">Data Source=WIN7-OUTSOURCE;Initial Catalog=RollsMary;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX</Value>
-    </Setting>
-    <Setting Name="RollsMaryConnectionString1" Type="(Connection string)" Scope="Application">
-      <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
-&lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
-  &lt;ConnectionString&gt;Data Source=10.211.10.80;Initial Catalog=RollsMary;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX&lt;/ConnectionString&gt;
-  &lt;ProviderName&gt;System.Data.SqlClient&lt;/ProviderName&gt;
-&lt;/SerializableConnectionString&gt;</DesignTimeValue>
-      <Value Profile="(Default)">Data Source=10.211.10.80;Initial Catalog=RollsMary;Persist Security Info=True;User ID=crmSA;Password=1qaz@WSX</Value>
+      <Value Profile="(Default)">Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Password=781401314</Value>
     </Setting>
   </Settings>
 </SettingsFile>

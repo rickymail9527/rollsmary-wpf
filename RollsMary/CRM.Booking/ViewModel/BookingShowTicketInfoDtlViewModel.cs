@@ -745,8 +745,6 @@ namespace CRM.Booking.ViewModel {
 
                 //Booking Date Fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
-                //UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
 
                 //Ticket Details Fields
@@ -799,7 +797,6 @@ namespace CRM.Booking.ViewModel {
 
                 //Booking Date Fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
                 UCDebitDateVM.IsDebitDateEnable = false;
 
                 //Ticket Details Fields
@@ -848,7 +845,6 @@ namespace CRM.Booking.ViewModel {
 
                 //Booking Date Fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
                 UCDebitDateVM.IsDebitDateEnable = false;
 
                 //Ticket Details Fields
@@ -2112,13 +2108,17 @@ namespace CRM.Booking.ViewModel {
                 LoadTicketCollectionData(BookingShowTicketResultData);
                 // Send SMS                        
                 //----------------------------------------------------------                        
-                if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus != __original_Status &&
+                if ((ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus != __original_Status &&
                     ActionBookingShowTicketResultData.pTicketCollectionResult.wIsCollected != "true" &&
                     (ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus == "C" ||
-                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus == "RF")) {
+                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus == "RF") ||
+                     (IsTicketCollection && ActionBookingShowTicketResultData.pTicketCollectionResult.wIsCollected == "true")
+                     )) {
 
                     string _smsTemplateType = "";
-                    if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus == "C")
+                    if (IsTicketCollection && ActionBookingShowTicketResultData.pTicketCollectionResult.wIsCollected == "true")
+                        _smsTemplateType = SMSTemplateType.SMS_CRM_SHOWBOOKING_REMIND;
+                    else if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus == "C")
                         _smsTemplateType = SMSTemplateType.SMS_CRM_SHOWBOOKING;
                     else if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus == "RF")
                         _smsTemplateType = SMSTemplateType.SMS_CRM_SHOWBOOKING_REFUND;

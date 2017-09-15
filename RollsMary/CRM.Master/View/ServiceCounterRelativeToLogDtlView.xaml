@@ -60,7 +60,7 @@
                             <Run Text=" " />
                             <Run Text="{Binding ServiceCounter}" />
                             <Run Text=" " />
-                            <Run Text="{x:Static lang:Lang.wCounterDiary}" />
+                            <Run Text="{x:Static lang:Lang.typeSERVICE_COUNTER_LOGBOOK_Core}" />
                             <Run Text="                       " />
                             <Run Text="{x:Static lang:Lang.wStatus}" />
                             <Run Text=":" />

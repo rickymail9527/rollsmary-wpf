@@ -1874,5 +1874,16 @@ namespace CRM.Master.Service {
             return response;
         }
         #endregion
+
+        #region edit serverCounter status for ecounterLog
+        public SetServerCounterLogRp SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type) {
+            var response = new SetServerCounterLogRp();
+            using (var client = CreateClient()) {
+                response = client.SetServerCounterLog(pRt, type);
+            }
+
+            return response;
+        }
+        #endregion
     }
 }

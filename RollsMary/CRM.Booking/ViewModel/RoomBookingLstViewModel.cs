@@ -234,6 +234,10 @@ namespace CRM.Booking.ViewModel {
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList11VMItemPropertyChanged;
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetRoomBookingDetailsResult));
 
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
             if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
                 AddPropertyChangedForColumnCheckBox();
 
@@ -530,8 +534,12 @@ namespace CRM.Booking.ViewModel {
                 if (__spvm.UcDateTimePeriodVM.wFmDate != null)
                     __fromDtKey = __spvm.UcDateTimePeriodVM.wFmDate.Value.Date;
 
-                if (__spvm.UcDateTimePeriodVM.wToDate != null)
-                    __toDtKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date.AddMilliseconds(-1);
+                if (__spvm.UcDateTimePeriodVM.wToDate != null) {
+                    if (__spvm.UcDateTimePeriodVM.wFmDate.Value.Date == __spvm.UcDateTimePeriodVM.wToDate.Value.Date)
+                        __toDtKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
+                    else
+                        __toDtKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date.AddMilliseconds(-1);
+                }
 
                 if (__spvm.UcDateVM.wDate != null)
                     __checkOutDtKey = __spvm.UcDateVM.wDate.Value.Date;
@@ -995,9 +1003,6 @@ namespace CRM.Booking.ViewModel {
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
                             pUcList_ShowType = UcListShowType.CheckBox
                         });
-
-                    __spvm.PropertyChanged -= SPVM_PropertyChanged;
-                    __spvm.PropertyChanged += SPVM_PropertyChanged;
 
                     __spvm.UcAgentCodeVM.IsPopup = false;
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;

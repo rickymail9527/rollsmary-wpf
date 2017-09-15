@@ -1096,8 +1096,6 @@ namespace CRM.Booking.ViewModel {
         private void LockUnLockFields() {
             //Option status = __statusList.Where(x => x.Title.ToLower() == Status.ToLower()).FirstOrDefault();
 
-            //Alfred
-            //if (status != null && status.Key.ToLower().Equals("p")) { // In progress
             if ((Status ?? "p").ToLower().Equals("p")) { // In progress
 
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = true; //Debit Service Counter
@@ -1119,8 +1117,6 @@ namespace CRM.Booking.ViewModel {
                 UCDebitDateVM.IsDebitDateEnable = true;
                 IsCancelDateTimeVisible = false;
 
-                //Alfred
-                //} else if (status != null && status.Key.ToLower().Equals("c")) { // Completed
             } else if (Status.ToLower().Equals("c")) { // Completed
                                                        //Service Counter &Account: Lock the Debit Service Counter, Requested Account, Requested Agent, Debit Account and Debit Agent
                                                        //Request Details: Lock all items
@@ -1158,13 +1154,10 @@ namespace CRM.Booking.ViewModel {
                 UCDebitDateVM.IsCancelVisible = false;
                 UCDebitDateVM.IsCancelDebitVisible = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
-                //Alfred
                 UCDebitDateVM.IsEnable = false;
                 IsCancelDateTimeVisible = false;
                 IsProcessEnable = false;
 
-                //Alfred
-                //} else if (status != null && status.Key.ToLower().Equals("cl")) { // Cancelled
             } else if (Status.ToLower().Equals("cl")) { // Cancelled
                 //Service Counter & Account: Lock all the columns except Requested Service Counter, Requested Department, Requested User, Assistant Booker and Assistant Booker Phone
                 //Request Details: Lock all items.The Cancel Date and Cancel Reason should be displayed.
@@ -1197,8 +1190,6 @@ namespace CRM.Booking.ViewModel {
                 IsCancelDateTimeVisible = true;
                 IsProcessEnable = false;
 
-                //Alfred
-                //} else if (status != null && status.Key.ToLower().Equals("pc")) { // Partially Completed
             } else if (Status.ToLower().Equals("pc")) { // Partially Completed
                 //Service Counter &Account: Lock the Debit Service Counter, Requested Account, Requested Agent, Debit Account and Debit Agent
                 //Request Details: Lock all items
@@ -1231,8 +1222,6 @@ namespace CRM.Booking.ViewModel {
                 IsCancelDateTimeVisible = false;
                 IsProcessEnable = false;
 
-                //Alfred
-                //} else if (status != null && status.Key.ToLower().Equals("pu")) { // Partially Completed
             } else if (Status.ToLower().Equals("pu")) { // Partially Completed
                 //Service Counter &Account: Lock the Debit Service Counter, Requested Account, Requested Agent, Debit Account and Debit Agent
                 //Request Details: Lock all items

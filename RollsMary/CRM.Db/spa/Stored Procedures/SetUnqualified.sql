@@ -38,7 +38,7 @@ AS
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 				-- PRINT [dbo].[fnGetAllFieldNameInTable]('eUnqualified', '', 'Y', '', '', '')
-			RowID BIGINT, wAgentCodeIn VARCHAR(14), wDeptCd VARCHAR(30), wCompNo INT, wUnqualifiedType VARCHAR(30), wUnqualifiedStatus VARCHAR(30), wReason VARCHAR(30), wDetails NVARCHAR(500), wFollowUpDetails NVARCHAR(500), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT
+			RowID BIGINT, wAgentCodeIn VARCHAR(14), wDeptCd VARCHAR(30), wCompNo INT, wCounterRid BIGINT, wUnqualifiedType VARCHAR(30), wUnqualifiedStatus VARCHAR(30), wReason VARCHAR(30), wDetails NVARCHAR(500), wFollowUpDetails NVARCHAR(500), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT
 		);	
 	    
         BEGIN TRY
@@ -73,6 +73,7 @@ AS
                               wAgentCodeIn ,
                               wDeptCd ,
                               wCompNo ,
+							  wCounterRid ,
                               wUnqualifiedType ,
                               wUnqualifiedStatus ,
                               wReason ,
@@ -90,6 +91,7 @@ AS
                                     wAgentCodeIn = s.wAgentCodeIn ,
                                     wDeptCd = s.wDeptCd ,
                                     wCompNo = s.wCompNo ,
+									wCounterRid = s.wCounterRid ,
                                     wUnqualifiedType = s.wUnqualifiedType ,
                                     wUnqualifiedStatus = s.wUnqualifiedStatus ,
                                     wReason = s.wReason ,
@@ -110,6 +112,7 @@ AS
                                 wAgentCodeIn = tmp.wAgentCodeIn ,
                                 wDeptCd = tmp.wDeptCd ,
                                 wCompNo = tmp.wCompNo ,
+								wCounterRid = tmp.wCounterRid,
                                 wUnqualifiedType = tmp.wUnqualifiedType ,
                                 wUnqualifiedStatus = tmp.wUnqualifiedStatus ,
                                 wReason = tmp.wReason ,

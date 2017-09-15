@@ -576,8 +576,6 @@ namespace CRM.Booking.ViewModel {
 
                 // Booking Date fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
-                //UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
 
                 //Debit Date Control
@@ -609,8 +607,6 @@ namespace CRM.Booking.ViewModel {
 
                 // Booking Date fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
-                //UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
 
                 //Debit Date Control
@@ -646,8 +642,6 @@ namespace CRM.Booking.ViewModel {
 
                 // Booking Date fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
-                //UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
                 IsAdditionalEnable = true;
             }
@@ -2539,7 +2533,6 @@ namespace CRM.Booking.ViewModel {
 
         private void OnDeleteAdditionalExpenseData(AdditionalExpensesDetails pRecord) {
             AdditionalExpensesDetails result = pRecord;
-            //Alfred
             ObservableCollection<SeteVoucherResult> _voucherLstData = VoucherLstData;
             //VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             ActionBookingAdditionalExpensesRt _rt = new ActionBookingAdditionalExpensesRt();

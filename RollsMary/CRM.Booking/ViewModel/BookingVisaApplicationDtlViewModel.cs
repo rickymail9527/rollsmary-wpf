@@ -911,8 +911,6 @@ namespace CRM.Booking.ViewModel {
                         //Booking Date Fields
                         UcBookingDateVM.IsCancelVisible = true;
                         UcBookingDateVM.IsExpenseDateEnable = false;
-                        //Alfred
-                        //UcBookingDateVM.IsDebitDateEnable = false;
                         UcBookingDateVM.IsDebitDateEnable = false;
                         UcBookingDateVM.IsCancelReasonEnable = true;
 
@@ -950,8 +948,6 @@ namespace CRM.Booking.ViewModel {
                         UcBookingDateVM.IsCancelVisible = true;
                         UcBookingDateVM.IsCancelDebitVisible = true;
                         UcBookingDateVM.IsCancelReasonEnable = true;
-                        //Alfred
-                        //UcBookingDateVM.IsDebitDateEnable = false;
                         UcBookingDateVM.IsDebitDateEnable = false;
                         IsEnable = false;
                         IsReceiptShow = false;
@@ -991,8 +987,6 @@ namespace CRM.Booking.ViewModel {
                         UcBookingDateVM.IsCancelDebitVisible = false;
                         UcBookingDateVM.IsCancelReasonEnable = false;
                         UcBookingDateVM.IsExpenseDateEnable = false;
-                        //Alfred
-                        //UcBookingDateVM.IsDebitDateEnable = false;
                         UcBookingDateVM.IsDebitDateEnable = false;
                         UcBookingDateVM.IsCancelVisible = false;
 

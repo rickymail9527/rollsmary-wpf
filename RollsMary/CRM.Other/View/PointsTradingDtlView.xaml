@@ -175,7 +175,7 @@
                                                         </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.txtOwner}" DisplayMemberBinding="{Binding wCrtByName}" />
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByName}" />
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>

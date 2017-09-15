@@ -944,11 +944,17 @@ namespace RollsMary.Base.ViewModel {
             //}
 
             if (!string.IsNullOrEmpty(_Value)) {
-                if (_Name == "wFmDate") {
-                    pUcDateTimePeriodVM.wFmDate = DateTime.UtcNow.AddHours(8).AddDays(double.Parse(_Value));
+                double _tmpDoubleVal;
+                DateTime _tmpDateTimeVal;
+                if (_Name == "wFmDate" && double.TryParse(_Value, out _tmpDoubleVal)) {
+                    pUcDateTimePeriodVM.wFmDate = DateTime.UtcNow.AddHours(8).AddDays(_tmpDoubleVal);
+                } else if (_Name == "wFmDate" && DateTime.TryParse(_Value, out _tmpDateTimeVal)) {
+                    pUcDateTimePeriodVM.wFmDate = _tmpDateTimeVal.Date;
                 }
-                if (_Name == "wToDate") {
-                    pUcDateTimePeriodVM.wToDate = DateTime.UtcNow.AddHours(8).AddDays(double.Parse(_Value));
+                if (_Name == "wToDate" && double.TryParse(_Value, out _tmpDoubleVal)) {
+                    pUcDateTimePeriodVM.wToDate = DateTime.UtcNow.AddHours(8).AddDays(_tmpDoubleVal);
+                } else if (_Name == "wToDate" && DateTime.TryParse(_Value, out _tmpDateTimeVal)) {
+                    pUcDateTimePeriodVM.wToDate = _tmpDateTimeVal.Date;
                 }
             }
 

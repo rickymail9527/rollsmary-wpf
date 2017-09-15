@@ -1980,5 +1980,26 @@ namespace CRM.Wcf.Services {
             return response;
         }
         #endregion
+
+        #region edit serverCounter status for ecounterLog
+        public SetServerCounterLogRp SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type) {
+            SetServerCounterLogRp response = new SetServerCounterLogRp();
+            string msg = String.Empty;
+            int? errorCode = 0;
+            try {
+                MasterInfo info = new MasterInfo();
+                response.wLst = info.SetServerCounterLog(pRt, type, ref errorCode, ref msg).ToList();
+                response.wRecordCount = response.wLst.Count;
+                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+                response.ErrCode = errorCode;
+                response.msg = msg;
+            } catch (Exception e) {
+                response.msg = (e.Message ?? "") + (msg ?? "");
+                response.wLst = null;
+            }
+
+            return response;
+        }
+        #endregion
     }
 }

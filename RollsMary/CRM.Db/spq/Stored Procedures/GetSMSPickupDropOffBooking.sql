@@ -93,7 +93,8 @@ AS
 					bp.wDepartDt,
 					aap.wCity AS wArrivalCity,
 					CASE WHEN @pLangCd = 'en-gb' THEN aap.wEName ELSE aap.wCName END AS wArrivalAirportName,
-					bp.wArrivalDt
+					bp.wArrivalDt,
+					bp.wFlightNo
             FROM    dbo.eBookingPickUpService bp
                     LEFT JOIN CRM.dbo.eBooking b ON bp.wBookingRid = b.RowID
                     LEFT JOIN CRM.dbo.mTravelAgency ta ON ta.RowID = bp.wTravelAgencyRid

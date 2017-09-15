@@ -7633,6 +7633,199 @@ namespace CRM.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetServiceCounterLogRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Master")]
+    [System.SerializableAttribute()]
+    public partial class SetServiceCounterLogRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Master.MasterService.SetServiceCounterLogResult[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Master.MasterService.SetServiceCounterLogResult[] pLst {
+            get {
+                return this.pLstField;
+            }
+            set {
+                this.pLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetServiceCounterLogResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.MasterDataContext")]
+    [System.SerializableAttribute()]
+    public partial class SetServiceCounterLogResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wConterRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wCrtDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowId {
+            get {
+                return this.RowIdField;
+            }
+            set {
+                if ((this.RowIdField.Equals(value) != true)) {
+                    this.RowIdField = value;
+                    this.RaisePropertyChanged("RowId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCode {
+            get {
+                return this.wCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCodeField, value) != true)) {
+                    this.wCodeField = value;
+                    this.RaisePropertyChanged("wCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wConterRid {
+            get {
+                return this.wConterRidField;
+            }
+            set {
+                if ((this.wConterRidField.Equals(value) != true)) {
+                    this.wConterRidField = value;
+                    this.RaisePropertyChanged("wConterRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCrtBy {
+            get {
+                return this.wCrtByField;
+            }
+            set {
+                if ((this.wCrtByField.Equals(value) != true)) {
+                    this.wCrtByField = value;
+                    this.RaisePropertyChanged("wCrtBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wCrtDt {
+            get {
+                return this.wCrtDtField;
+            }
+            set {
+                if ((this.wCrtDtField.Equals(value) != true)) {
+                    this.wCrtDtField = value;
+                    this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wDateTime {
+            get {
+                return this.wDateTimeField;
+            }
+            set {
+                if ((this.wDateTimeField.Equals(value) != true)) {
+                    this.wDateTimeField = value;
+                    this.RaisePropertyChanged("wDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetTeamMemberListRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Master")]
     [System.SerializableAttribute()]
     public partial class GetTeamMemberListRt : CRM.Share.ShareService.BaseListRt {
@@ -9870,18 +10063,18 @@ namespace CRM.Master.MasterService {
     public partial class GetServiceCounterLogLstRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCompNameField;
+        private string pCounterNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime pDateField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCompName {
+        public string pCounterName {
             get {
-                return this.pCompNameField;
+                return this.pCounterNameField;
             }
             set {
-                this.pCompNameField = value;
+                this.pCounterNameField = value;
             }
         }
         
@@ -9906,7 +10099,7 @@ namespace CRM.Master.MasterService {
         private System.DateTime pDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCompNoField;
+        private long wCounterRidField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime pDate {
@@ -9919,12 +10112,12 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCompNo {
+        public long wCounterRid {
             get {
-                return this.wCompNoField;
+                return this.wCounterRidField;
             }
             set {
-                this.wCompNoField = value;
+                this.wCounterRidField = value;
             }
         }
     }
@@ -16834,10 +17027,10 @@ namespace CRM.Master.MasterService {
     public partial class SetCounterLogRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Master.MasterService.SetCounterLogResult[] pLstField;
+        private CRM.Master.MasterService.GetCounterLogResult[] pLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Master.MasterService.SetCounterLogResult[] pLst {
+        public CRM.Master.MasterService.GetCounterLogResult[] pLst {
             get {
                 return this.pLstField;
             }
@@ -16849,9 +17042,9 @@ namespace CRM.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetCounterLogResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.MasterDataContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCounterLogResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.MasterDataContext")]
     [System.SerializableAttribute()]
-    public partial class SetCounterLogResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetCounterLogResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -16860,10 +17053,13 @@ namespace CRM.Master.MasterService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCompNoField;
+        private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wContentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCounterRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCrtByField;
@@ -16934,12 +17130,12 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCompNo {
+        public int wCompNo {
             get {
                 return this.wCompNoField;
             }
             set {
-                if ((object.ReferenceEquals(this.wCompNoField, value) != true)) {
+                if ((this.wCompNoField.Equals(value) != true)) {
                     this.wCompNoField = value;
                     this.RaisePropertyChanged("wCompNo");
                 }
@@ -16955,6 +17151,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wContentField, value) != true)) {
                     this.wContentField = value;
                     this.RaisePropertyChanged("wContent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCounterRid {
+            get {
+                return this.wCounterRidField;
+            }
+            set {
+                if ((this.wCounterRidField.Equals(value) != true)) {
+                    this.wCounterRidField = value;
+                    this.RaisePropertyChanged("wCounterRid");
                 }
             }
         }
@@ -26399,6 +26608,26 @@ namespace CRM.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetServerCounterLogRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Master")]
+    [System.SerializableAttribute()]
+    public partial class SetServerCounterLogRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Master.MasterService.SetServiceCounterLogResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Master.MasterService.SetServiceCounterLogResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDepartmentRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Master")]
     [System.SerializableAttribute()]
     public partial class GetDepartmentRp : CRM.Share.ShareService.BaseListRp {
@@ -28616,6 +28845,9 @@ namespace CRM.Master.MasterService {
         private string wCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCollectionPointCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCreatedByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -28646,7 +28878,7 @@ namespace CRM.Master.MasterService {
         private string wRollexCompNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRollexCompNoField;
+        private int wRollexCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
@@ -28711,6 +28943,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wCodeField, value) != true)) {
                     this.wCodeField = value;
                     this.RaisePropertyChanged("wCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCollectionPointCd {
+            get {
+                return this.wCollectionPointCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCollectionPointCdField, value) != true)) {
+                    this.wCollectionPointCdField = value;
+                    this.RaisePropertyChanged("wCollectionPointCd");
                 }
             }
         }
@@ -28846,7 +29091,7 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRollexCompNo {
+        public int wRollexCompNo {
             get {
                 return this.wRollexCompNoField;
             }
@@ -28999,10 +29244,22 @@ namespace CRM.Master.MasterService {
         private string wCompNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCompNoField;
+        private int wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCompRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCounterCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCounterNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCounterRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wDateField;
@@ -29037,14 +29294,27 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCompNo {
+        public int wCompNo {
             get {
                 return this.wCompNoField;
             }
             set {
-                if ((object.ReferenceEquals(this.wCompNoField, value) != true)) {
+                if ((this.wCompNoField.Equals(value) != true)) {
                     this.wCompNoField = value;
                     this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCompRid {
+            get {
+                return this.wCompRidField;
+            }
+            set {
+                if ((this.wCompRidField.Equals(value) != true)) {
+                    this.wCompRidField = value;
+                    this.RaisePropertyChanged("wCompRid");
                 }
             }
         }
@@ -29058,6 +29328,45 @@ namespace CRM.Master.MasterService {
                 if ((this.wCountField.Equals(value) != true)) {
                     this.wCountField = value;
                     this.RaisePropertyChanged("wCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCounterCode {
+            get {
+                return this.wCounterCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCounterCodeField, value) != true)) {
+                    this.wCounterCodeField = value;
+                    this.RaisePropertyChanged("wCounterCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCounterName {
+            get {
+                return this.wCounterNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCounterNameField, value) != true)) {
+                    this.wCounterNameField = value;
+                    this.RaisePropertyChanged("wCounterName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCounterRid {
+            get {
+                return this.wCounterRidField;
+            }
+            set {
+                if ((this.wCounterRidField.Equals(value) != true)) {
+                    this.wCounterRidField = value;
+                    this.RaisePropertyChanged("wCounterRid");
                 }
             }
         }
@@ -29147,10 +29456,22 @@ namespace CRM.Master.MasterService {
         private string wCompNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCompNoField;
+        private System.Nullable<int> wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCompRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wContentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCounterCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCounterNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCounterRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCrtByNameField;
@@ -29246,14 +29567,27 @@ namespace CRM.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
             set {
-                if ((object.ReferenceEquals(this.wCompNoField, value) != true)) {
+                if ((this.wCompNoField.Equals(value) != true)) {
                     this.wCompNoField = value;
                     this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCompRid {
+            get {
+                return this.wCompRidField;
+            }
+            set {
+                if ((this.wCompRidField.Equals(value) != true)) {
+                    this.wCompRidField = value;
+                    this.RaisePropertyChanged("wCompRid");
                 }
             }
         }
@@ -29267,6 +29601,45 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wContentField, value) != true)) {
                     this.wContentField = value;
                     this.RaisePropertyChanged("wContent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCounterCode {
+            get {
+                return this.wCounterCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCounterCodeField, value) != true)) {
+                    this.wCounterCodeField = value;
+                    this.RaisePropertyChanged("wCounterCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCounterName {
+            get {
+                return this.wCounterNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCounterNameField, value) != true)) {
+                    this.wCounterNameField = value;
+                    this.RaisePropertyChanged("wCounterName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCounterRid {
+            get {
+                return this.wCounterRidField;
+            }
+            set {
+                if ((this.wCounterRidField.Equals(value) != true)) {
+                    this.wCounterRidField = value;
+                    this.RaisePropertyChanged("wCounterRid");
                 }
             }
         }
@@ -40856,6 +41229,51 @@ namespace CRM.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetCounterLogResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.MasterDataContext")]
+    [System.SerializableAttribute()]
+    public partial class SetCounterLogResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByAgentCodeInForPassengerRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Master")]
     [System.SerializableAttribute()]
     public partial class GetAgentAuthList_ByAgentCodeInForPassengerRp : CRM.Share.ShareService.BaseListRp {
@@ -45155,6 +45573,12 @@ namespace CRM.Master.MasterService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetBookingVisa", ReplyAction="http://tempuri.org/IMasterService/GetBookingVisaResponse")]
         System.Threading.Tasks.Task<CRM.Master.MasterService.GetBookingVisaRp> GetBookingVisaAsync(CRM.Master.MasterService.GetBookingVisaRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetServerCounterLog", ReplyAction="http://tempuri.org/IMasterService/SetServerCounterLogResponse")]
+        CRM.Master.MasterService.SetServerCounterLogRp SetServerCounterLog(CRM.Master.MasterService.SetServiceCounterLogRt pRt, RollsMary.Share.Global.Constants.ActionType type);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetServerCounterLog", ReplyAction="http://tempuri.org/IMasterService/SetServerCounterLogResponse")]
+        System.Threading.Tasks.Task<CRM.Master.MasterService.SetServerCounterLogRp> SetServerCounterLogAsync(CRM.Master.MasterService.SetServiceCounterLogRt pRt, RollsMary.Share.Global.Constants.ActionType type);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetDepartment", ReplyAction="http://tempuri.org/IMasterService/GetDepartmentResponse")]
         CRM.Master.MasterService.GetDepartmentRp GetDepartment();
         
@@ -45829,6 +46253,14 @@ namespace CRM.Master.MasterService {
         
         public System.Threading.Tasks.Task<CRM.Master.MasterService.GetBookingVisaRp> GetBookingVisaAsync(CRM.Master.MasterService.GetBookingVisaRt pRt) {
             return base.Channel.GetBookingVisaAsync(pRt);
+        }
+        
+        public CRM.Master.MasterService.SetServerCounterLogRp SetServerCounterLog(CRM.Master.MasterService.SetServiceCounterLogRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
+            return base.Channel.SetServerCounterLog(pRt, type);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Master.MasterService.SetServerCounterLogRp> SetServerCounterLogAsync(CRM.Master.MasterService.SetServiceCounterLogRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
+            return base.Channel.SetServerCounterLogAsync(pRt, type);
         }
         
         public CRM.Master.MasterService.GetDepartmentRp GetDepartment() {

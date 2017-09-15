@@ -35,8 +35,17 @@
     [wStaffFollwedRid]     BIGINT         CONSTRAINT [DF_eHotelRequest_wStaffFollwedRid] DEFAULT ((-1)) NOT NULL,
     [wStaffTelephone]      VARCHAR (100)  CONSTRAINT [DF_eHotelRequest_wStaffTelephone] DEFAULT ('') NOT NULL,
     [wOwnerAuthTelephone]  VARCHAR (100)  CONSTRAINT [DF_eHotelRequest_wOwnerAuthTelephone] DEFAULT ('') NOT NULL,
+    [wCancelReasonCd]      VARCHAR (30)   NULL,
+    [wOtherReason]         NVARCHAR (200) DEFAULT (NULL) NULL,
+    [wCancelDt]            DATETIME2 (7)  NULL,
+    [wCancelBy]            BIGINT         NULL,
+    [wUnqualifiedRid]      BIGINT         NULL,
     CONSTRAINT [PK_eHotelRequest] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
+
+
 
 
 

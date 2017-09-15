@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
+using System.Transactions;
 
 namespace CRM.Data.Infos.Other {
     public class OtherInfo {
@@ -16,6 +17,7 @@ namespace CRM.Data.Infos.Other {
 
         private string _CRMconnectionString = CRM.Data.Properties.Settings.Default.CRMConnectionString;
         private string _CRMRptconnectionString = CRM.Data.Properties.Settings.Default.CRMRptConnectionString;
+        private int _TransactionScopeTimeOut = 60;
 
         #region Casino      
 
@@ -455,17 +457,55 @@ namespace CRM.Data.Infos.Other {
         }
 
         public List<SetPointsTradingHistoryResult> SetPointsTradingHistory(SetPointsTradingHistoryRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetPointsTradingHistoryResult> _rtnLst = null;
+            List<SetPointsTradingHistoryResult> _rtnLst = new List<SetPointsTradingHistoryResult>();
             try {
-                using (OtherDataContext _dc = new OtherDataContext(_CRMconnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<GetPointsTradingHistoryResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetPointsTradingHistory(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
+                var option = new TransactionOptions {
+                    IsolationLevel = IsolationLevel.ReadCommitted,
+                    Timeout = TimeSpan.FromSeconds(_TransactionScopeTimeOut)
+                };
+                using (var _ts = new TransactionScope(TransactionScopeOption.Required, option)) {
+                    try {
+                        using (OtherDataContext _dc = new OtherDataContext(_CRMconnectionString)) {
+                            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                            XElement pXML = null;
+                            string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtnLst = _dc.SetPointsTradingHistory(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+
+                            // do other steps......
+                            List<GetPointsTradingHistoryLstResult> _rtnHistLst = new List<GetPointsTradingHistoryLstResult>();
+                            decimal _totalAmt = 0;
+
+                            List<GetPointsTradingResult> _PointsTradingLst = new List<GetPointsTradingResult>();
+
+
+                            _rtnHistLst = _dc.GetPointsTradingHistoryLst(pRt.pLst.FirstOrDefault().wPointsTradingRid, "zh-TW", 'A', int.MaxValue, 1).ToList();
+                            if (_rtnHistLst != null && _rtnHistLst.Count > 0) {
+                                _totalAmt = _rtnHistLst.Sum(q => q.wPoint);
+                            }
+                            _PointsTradingLst = _dc.GetPointsTrading(pRt.pLst.FirstOrDefault().wPointsTradingRid, "zh-TW", 'A').ToList();
+
+                            if (_PointsTradingLst != null && _PointsTradingLst.Count() > 0) {
+                                GetPointsTradingResult _hdrRec = _PointsTradingLst.FirstOrDefault();
+                                _hdrRec.wAmtDone = _totalAmt;
+                                _hdrRec.wUpdBy = pRt.pLst.FirstOrDefault().wUpdBy;
+                                List<GetPointsTradingResult> _changeLst = new List<GetPointsTradingResult>();
+                                _changeLst.Add(_hdrRec);
+                                _pXMLStr = Transform.ToXML(_changeLst).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                List<SetPointsTradingResult> _rtnChangeLst = _dc.SetPointsTrading(pXML, 'U', pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                            }
+                        }
+                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                            _ts.Complete();
+                            pMsg = "OK";
+                        }
+
+                    } catch (System.Exception _ex) {
+                        pMsg = _ex.Message;
+                        AcsUtils.WriteEvtLog("", _ex);
+                        throw new Exception(_ex.Message);
+                    }
                 }
                 return _rtnLst;
             } catch (System.Exception _ex) {

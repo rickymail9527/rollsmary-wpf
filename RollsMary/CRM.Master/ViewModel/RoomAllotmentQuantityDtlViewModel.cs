@@ -264,6 +264,7 @@ namespace CRM.Master.ViewModel {
                 _oldAllotmentHotelResult.wIsSpecialDate = 'N';
                 wStartDate = DateTime.Now;
                 wEndDate = DateTime.Now;
+                IsSPeriod = false;
             }
 
             RoomAllotmentQuantityResultData.wCrtDt = DateTime.Now;

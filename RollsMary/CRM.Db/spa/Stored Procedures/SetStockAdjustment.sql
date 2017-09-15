@@ -164,7 +164,8 @@ AS
                 END;  
 			
 			-- Recal Inventory
-            SET @sRecalInventoryXML = ( SELECT  sad.wItemRid ,
+            SET @sRecalInventoryXML = ( SELECT  DISTINCT
+                                                sad.wItemRid ,
                                                 tmp.wWarehouseRid AS wInWarehouseRid ,
                                                 CAST(0 AS BIGINT) AS wOutWarehouseRid ,
                                                 sai.wPurchaseRid AS wPurchaseRid
@@ -205,7 +206,7 @@ AS
                 @sErrMessageLog NVARCHAR(4000);
         
             SET @sErrorNum = ERROR_NUMBER();
-			SET @pErrCode = ERROR_NUMBER();
+            SET @pErrCode = ERROR_NUMBER();
             SET @sCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @sProcedureName = OBJECT_NAME(@@PROCID);

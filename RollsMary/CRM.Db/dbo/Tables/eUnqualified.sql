@@ -13,6 +13,10 @@
     [wCrtBy]             BIGINT         NOT NULL,
     [wUpdDt]             DATETIME2 (7)  NOT NULL,
     [wUpdBy]             BIGINT         NOT NULL,
+    [wCounterRid]        BIGINT         CONSTRAINT [DF_eUnqualified_wCounterRid_1] DEFAULT ((0)) NOT NULL,
+    [wBookingRid]        BIGINT         CONSTRAINT [DF_eUnqualified_wBookingRid] DEFAULT ((-1)) NOT NULL,
     CONSTRAINT [PK_eUnqualified] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 

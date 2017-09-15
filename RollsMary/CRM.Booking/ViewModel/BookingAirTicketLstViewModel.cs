@@ -102,6 +102,10 @@ namespace CRM.Booking.ViewModel {
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList12VMItemPropertyChanged;
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingAirTicketLstResult));
 
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
             if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
                 AddPropertyChangedForColumnCheckBox();
 
@@ -627,9 +631,13 @@ namespace CRM.Booking.ViewModel {
                 DataList<Option> _ticketCollectionCdLst = new DataList<Option>();
                 GetTicketCollectionPointRp _u = __repository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "AIRTICKET" });
 
+                //Note : Pls note that Key is Service Counter Rid but not Ticket Collection Point Rid so that conversion of default value in custom query can be performed with LoginInfo.wServiceCounterRid
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetTicketCollectionPoint_BookingResult _result in _u.wLst)
-                        _ticketCollectionCdLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.wCode.ToString() });
+                        if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0 && SysInfo.mServiceCounter.Where(obj => obj.wCollectionPointCd == _result.RowID.ToString()).FirstOrDefault() != null) {
+                            string _key = SysInfo.mServiceCounter.Where(obj => obj.wCollectionPointCd == _result.RowID.ToString()).Select(obj => obj.RowID.ToString()).FirstOrDefault();
+                            _ticketCollectionCdLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _key });
+                        }
                 }
 
                 TicketCollectionCdLst = _ticketCollectionCdLst;
@@ -710,7 +718,13 @@ namespace CRM.Booking.ViewModel {
 
                 __spvm.UcList1VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
 
-                __spvm.UcList8VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __ticketCollectionCdXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
+                foreach (Option _item in __spvm.UcList8VM.ItemList.Where(obj => obj.IsSelected == true)) {
+                    long _id = long.Parse(_item.Key);
+                    if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0 && SysInfo.mServiceCounter.Where(obj => obj.RowID == _id) != null) {
+                        string _selectionItem = SysInfo.mServiceCounter.Where(obj => obj.RowID == _id).Select(obj => obj.wCollectionPointCd).FirstOrDefault();
+                        __ticketCollectionCdXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = _selectionItem });
+                    }
+                }
 
                 __spvm.UcList11VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
 
@@ -1045,9 +1059,6 @@ namespace CRM.Booking.ViewModel {
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
                             pUcList_ShowType = UcListShowType.CheckBox
                         });
-
-                    __spvm.PropertyChanged -= SPVM_PropertyChanged;
-                    __spvm.PropertyChanged += SPVM_PropertyChanged;
 
                     __spvm.UcAgentCodeVM.IsPopup = false;
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;

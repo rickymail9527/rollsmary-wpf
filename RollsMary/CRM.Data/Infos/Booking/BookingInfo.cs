@@ -3430,7 +3430,7 @@ namespace CRM.Data.Infos.Booking {
                         _statusXML = XElement.Parse(_pXMLStr);
                     }
 
-                    _rtnList = _dc.GetHotelBookingRequest(pRt.pCrtDt, _reqCounterRidXML, pRt.pReqAgentCodeIn, pRt.pRegion, pRt.pIsRejected, pRt.pHotelRequest, pRt.pNumberOfRoom, pRt.pStartDate, pRt.pEndDate,
+                    _rtnList = _dc.GetHotelBookingRequest(pRt.pCrtDt, _reqCounterRidXML, pRt.pReqAgentCodeIn, pRt.pRegion, pRt.pIsRejected, pRt.pHotelRequest, pRt.pNumberOfRoom, pRt.pFromStartDate, pRt.pToStartDate,
                                                           pRt.pCounterRid, _statusXML, pRt.pSort, pRt.bPageSize, pRt.pTaskType, pRt.bPageNum, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";

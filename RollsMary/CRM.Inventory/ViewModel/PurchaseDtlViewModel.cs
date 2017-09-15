@@ -445,7 +445,7 @@ namespace CRM.Inventory.ViewModel {
                 IsEnable = true;
                 IsAddMode = true;
                 IsVisCustomerOrder = Visibility.Visible;
-                IsCustomerOrder = true;
+                IsCustomerOrder = false;
                 IsEnableCustomerOrder = true;
                 IsEnableLotNo = true;
             }

@@ -22,6 +22,12 @@ AS
 		--,[wRemark]
 		--,[wUpdDt]
 		--,[wUpdBy]
+		--,[wUnqualifiedRid]
+		--,[wCancelReasonCd]
+		--,[wOtherReason]
+		--,[wCancelDt]
+		--,[wCancelBy]
+		--,[wStatus]
 		--FROM [dbo].[eHotelRequest]
 
 
@@ -56,7 +62,12 @@ AS
 					,wRemark NVARCHAR(500)
 					,wUpdDt DATETIME2(7)
 					,wUpdBy BIGINT
-
+					,wUnqualifiedRid BIGINT
+					,wCancelReasonCd VARCHAR(30)
+					,wOtherReason NVARCHAR(200)
+					,wCancelDt DATETIME2(7)
+					,wCancelBy BIGINT
+					,wStatus VARCHAR(3)
 				);
 
 			 --better don't put everything within try, for example
@@ -86,7 +97,12 @@ AS
 									,met.wRemark= tmp.wRemark
 									,met.wUpdBy = tmp.wUpdBy
 									,met.wUpdDt = tmp.wUpdDt
-															
+									,met.wUnqualifiedRid = tmp.wUnqualifiedRid
+									,met.wCancelReasonCd = tmp.wCancelReasonCd
+									,met.wOtherReason = tmp.wOtherReason
+									,met.wCancelDt = tmp.wCancelDt
+									,met.wCancelBy = tmp.wCancelBy
+									,met.wStatus = tmp.wStatus					 
 								FROM    dbo.eHotelRequest AS met
 										INNER JOIN #sDataSet_SetHotelRequest tmp ON met.RowID = tmp.RowID
 								WHERE   met.RowID = tmp.RowID;

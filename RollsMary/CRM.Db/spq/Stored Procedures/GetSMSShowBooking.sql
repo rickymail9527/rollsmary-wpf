@@ -30,6 +30,7 @@ AS
                 bs.wTotalQuantity ,
                 bs.wReceiptNo ,
 				bs.wHaveTicket ,
+				bs.wOtherName ,
                 s.wName AS wShowName ,
                 s.wVenue ,
                 b.wBookingType ,

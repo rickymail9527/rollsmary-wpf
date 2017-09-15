@@ -790,8 +790,17 @@
     <Build Include="test\Stored Procedures\GetAdditionalExpenseLst.sql" />
     <Build Include="test\Stored Procedures\GetAdditionalExpense.sql" />
     <Build Include="test\Stored Procedures\ActionBookingAdditionalExpenses.sql" />
-    <Build Include="spq\Stored Procedures\GetCompByUserRid_1.sql" />
     <Build Include="dbo\Functions\fnGetFinishedBookingCountByTravelPkgRid.sql" />
+    <Build Include="spq\Stored Procedures\GetCompByUserRid.sql" />
+    <Build Include="dbo\Tables\eServiceCounterLog.sql" />
+    <Build Include="util\Stored Procedures\CheckHotelCheckIn.sql" />
+    <Build Include="test\Stored Procedures\GetHotelBookingRequest.sql" />
+    <Build Include="test\Stored Procedures\GetAdditionalExpensesByBookingId.sql" />
+    <Build Include="spq\Stored Procedures\GetSMSTravelPackageBooking.sql" />
+    <Build Include="spq\Stored Procedures\GetCounterLog.sql" />
+    <Build Include="spa\Stored Procedures\SetServiceCounterLog.sql" />
+    <Build Include="dbo\Functions\fnGetBookingRefNoByRelatedRid.sql" />
+    <Build Include="spq\Stored Procedures\GetSMSTourGuideBooking.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ACSCompare.scmp" />

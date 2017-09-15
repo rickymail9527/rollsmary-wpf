@@ -7,6 +7,6 @@ namespace CRM.Data.RequestModels.Master {
     public class SetCounterLogRt : BaseListRt {
 
         [DataMember]
-        public List<SetCounterLogResult> pLst { get; set; }
+        public List<GetCounterLogResult> pLst { get; set; }
     }
 }

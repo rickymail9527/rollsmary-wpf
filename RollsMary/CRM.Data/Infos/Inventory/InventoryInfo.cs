@@ -17,7 +17,6 @@ namespace CRM.Data.Infos.Inventory {
         private string _CRMRptconnectionString = CRM.Data.Properties.Settings.Default.CRMRptConnectionString;
         private int _TransactionScopeTimeOut = 60;
 
-        #region Item Master
         public List<GetItemLstResult> GetItemLst(GetItemLstRt pRt, ref string pMsg) {
             List<GetItemLstResult> _rtnList = new List<GetItemLstResult>();
             try {
@@ -149,9 +148,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        #endregion
 
-        #region Item Category Master
         public List<GetItemCategoryLstResult> GetItemCategoryLst(GetItemCategoryLstRt pRt, ref string pMsg) {
             List<GetItemCategoryLstResult> _rtnList = new List<GetItemCategoryLstResult>();
             try {
@@ -203,9 +200,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        #endregion
 
-        #region Vendor Master
         public List<GetVendorLstResult> GetVendorLst(GetVendorLstRt pRt, ref string pMsg) {
             List<GetVendorLstResult> _rtnList = new List<GetVendorLstResult>();
             try {
@@ -258,9 +253,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        #endregion
 
-        #region Warehouse Master
         public List<GetWarehouseLstResult> GetWarehouseLst(GetWarehouseLstRt pRt, ref string pMsg) {
             List<GetWarehouseLstResult> _rtnList = new List<GetWarehouseLstResult>();
             try {
@@ -328,9 +321,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        #endregion
 
-        #region Purchase Management
         public List<GetPurchaseLstResult> GetPurchaseLst(GetPurchaseLstRt pRt, ref string pMsg) {
             List<GetPurchaseLstResult> _rtnList = new List<GetPurchaseLstResult>();
             try {
@@ -458,6 +449,23 @@ namespace CRM.Data.Infos.Inventory {
                                 }
                             }
 
+
+                            if (pRt.pLst != null && pRt.pLst.Count() > 0 && _rtnLst != null && _rtnLst.Count() > 0) {
+                                List<RecalInvnetoryRt> _riRt = new List<RecalInvnetoryRt>();
+                                foreach (GetPurchaseDtlResult _gpdr in pRt.pDtlLst) {
+                                    _riRt.Add(new RecalInvnetoryRt() {
+                                        wInWarehouseRid = pRt.pLst[0].wInWarehouseRid,
+                                        wItemRid = _gpdr.wItemRid,
+                                        wOutWarehouseRid = 0,
+                                        wPurchaseRid = _rtnLst.Select(s => s.RowID).FirstOrDefault()
+                                    });
+
+                                    XElement pRecalXML = null;
+                                    string _pRecalXMLStr = Transform.ToXML(_riRt).InnerXml;
+                                    pRecalXML = XElement.Parse(_pRecalXMLStr);
+                                    _dc.RecalInventory(pRecalXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                                }
+                            }
                         }
 
                         if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -479,6 +487,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
+
         public List<SetPurchaseDtlResult> SetPurchaseDtl(SetPurchaseDtlRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetPurchaseDtlResult> _rtnLst = new List<SetPurchaseDtlResult>();
 
@@ -569,9 +578,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        #endregion
 
-        #region StockAdjustment Master
         public List<GetStockAdjustmentLstResult> GetStockAdjustmentLst(GetStockAdjustmentLstRt pRt, ref string pMsg) {
             List<GetStockAdjustmentLstResult> _rtnList = new List<GetStockAdjustmentLstResult>();
             try {
@@ -817,8 +824,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        #endregion
-        #region Process List
+
         public List<GetProcessLst_InventoryResult> GetProcessLst(GetProcessLstRt pRt, ref string pMsg) {
             List<GetProcessLst_InventoryResult> _rtnList = new List<GetProcessLst_InventoryResult>();
             try {
@@ -834,9 +840,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        #endregion
 
-        #region Stock Sales Management
         public List<GetStockSalesResult> GetStockSales(GetStockSalesRt pRt, ref string pMsg) {
             List<GetStockSalesResult> _rtnList = new List<GetStockSalesResult>();
             try {
@@ -1170,9 +1174,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        #endregion
 
-        #region Stock Movement Management
         public List<GetStockMovementResult> GetStockMovement(GetStockMovementRt pRt, ref string pMsg) {
             List<GetStockMovementResult> _rtnList = new List<GetStockMovementResult>();
             try {
@@ -1423,9 +1425,7 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        #endregion
 
-        #region Stock Inventory
         public List<GetStockInventoryLstResult> GetStockInventoryLst(GetStockInventoryLstRt pRt, ref string pMsg) {
             List<GetStockInventoryLstResult> _rtnList = new List<GetStockInventoryLstResult>();
             try {
@@ -1501,6 +1501,5 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
-        #endregion
     }
 }

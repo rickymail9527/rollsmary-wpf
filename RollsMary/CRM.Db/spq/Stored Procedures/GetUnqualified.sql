@@ -9,6 +9,7 @@ AS
         SELECT  uq.RowID ,
                 uq.wAgentCodeIn ,
                 uq.wDeptCd ,
+				uq.wCounterRid ,
                 uq.wCompNo ,
                 uq.wUnqualifiedType ,
                 uq.wUnqualifiedStatus ,

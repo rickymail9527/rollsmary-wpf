@@ -97,7 +97,8 @@ AS
                                       ELSE u.wName
                                  END ,
                     wServiceCounterTel = scc.wTel,
-					wServiceCounterName = sc.wSMSName
+					wServiceCounterName = sc.wSMSName,
+					br.wRoomNo
             FROM    eHotelChange hc
                     INNER JOIN eBookingRoom br ON hc.wRoomBookingRid = br.RowID
                     INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
@@ -106,7 +107,7 @@ AS
                     LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
 					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
                     LEFT JOIN mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
-                    LEFT JOIN mHotel h ON h.RowID = hr.wHotelRid
+                    LEFT JOIN mHotel h ON h.RowID = br.wHotelRid
                     LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn

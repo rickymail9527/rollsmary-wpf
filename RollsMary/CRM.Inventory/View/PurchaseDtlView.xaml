@@ -81,15 +81,15 @@
                             <!--Details-->
                             <StackPanel>
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnableLotNo}" Margin="0,0,0,5" >
+                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnableLotNo}" Margin="25,0,0,5" >
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wLotNo}"></TextBlock>
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding InputLotNo, Mode=TwoWay}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="false" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="false" Margin="25,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBatchNo}"></TextBlock>
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding PurchaseResultData.wBatchNo, Mode=TwoWay}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="25,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wVendorName}"></TextBlock>
                                         <!--<ComboBox ItemsSource="{Binding VendorLst}" SelectedValue="{Binding SelectedVendor, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" />-->
                                         <editors:AutoCompleteTextBox HorizontalAlignment="Left"                                                                         
@@ -109,9 +109,9 @@
                                         </editors:AutoCompleteTextBox>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
-                                        <Border Margin="5" Padding="2" BorderBrush="LightGray"  BorderThickness="1,1,1,1" VerticalAlignment="Top">
+                                        <Border Margin="5,0,0,5" Padding="0,5,10,5" BorderBrush="LightGray"  BorderThickness="1,1,1,1" VerticalAlignment="Top">
                                             <StackPanel Orientation="Vertical" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
-                                                <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="80,0,0,5">
+                                                <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="120,0,0,5">
                                                     <CheckBox IsChecked="{Binding IsCustomerOrder, Mode=TwoWay}" 
                                                   Visibility="{Binding IsVisCustomerOrder}"
                                                   IsEnabled="{Binding IsEnableCustomerOrder}"
@@ -120,12 +120,12 @@
                                                     </CheckBox>
                                                 </StackPanel>
                                                 <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
-                                                    <uc:UcAgentView DataContext="{Binding UcAgentVM}" IsEnabled="{Binding IsEnable_Agent}"/>
+                                                    <uc:UcAgentView DataContext="{Binding UcAgentVM}" IsEnabled="{Binding IsEnable_Agent}" />
                                                 </StackPanel>
                                             </StackPanel>
                                         </Border>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="25,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInWarehouse}"></TextBlock>
                                         <!--<ComboBox ItemsSource="{Binding WarehouseLst}" SelectedValue="{Binding SelectedWarehouse, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" />-->
                                         <editors:AutoCompleteTextBox HorizontalAlignment="Left"                                                                         
@@ -144,14 +144,14 @@
                                             </editors:AutoCompleteTextBox.SelectedItem>
                                         </editors:AutoCompleteTextBox>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisEditMode}" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisEditMode}" IsEnabled="{Binding IsEnable}" Margin="25,0,0,5">
                                         <uc:UcAmountView DataContext="{Binding UcAmountVM}"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="25,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wType}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding PurchaseTypeLst}" SelectedValue="{Binding SelectedPurchaseType, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="25,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}"></TextBlock>
                                         <TextBox 
                                             Style="{StaticResource TextBoxMultiple}" 
@@ -160,11 +160,11 @@
                                             HorizontalAlignment="Left"
                                             Text="{Binding PurchaseResultData.wRemarks, Mode=TwoWay}"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnablePurchaseStatus}" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnablePurchaseStatus}" Margin="25,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wPurchaseStatus}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding PurchaseStatusLst}" SelectedValue="{Binding SelectedPurchaseStatus, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Margin="25,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding StatusLst}" SelectedValue="{Binding SelectedStatus, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>

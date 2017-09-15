@@ -26,8 +26,8 @@ namespace CRM.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=WIN7-OUTSOURCE;Initial Catalog=RollsMary;Persist Security Info=True;U" +
-            "ser ID=crmSA;Password=1qaz@WSX")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=" +
+            "sa;Password=781401314")]
         public string RollsMaryConnectionString {
             get {
                 return ((string)(this["RollsMaryConnectionString"]));
@@ -37,8 +37,8 @@ namespace CRM.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=WIN7-OUTSOURCE;Initial Catalog=CRM;Persist Security Info=True;;User I" +
-            "D=crmSA;Password=1qaz@WSX")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Pas" +
+            "sword=781401314")]
         public string CRMConnectionString {
             get {
                 return ((string)(this["CRMConnectionString"]));
@@ -48,8 +48,8 @@ namespace CRM.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=WIN7-OUTSOURCE;Initial Catalog=CRM_Doc;Persist Security Info=True;Use" +
-            "r ID=crmSA;Password=1qaz@WSX")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=CRM_Doc;Persist Security Info=True;User ID=sa" +
+            ";Password=781401314")]
         public string CRM_DocConnectionString {
             get {
                 return ((string)(this["CRM_DocConnectionString"]));
@@ -59,8 +59,8 @@ namespace CRM.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=WIN7-OUTSOURCE;Initial Catalog=RollsMary;Persist Security Info=True;U" +
-            "ser ID=crmSA;Password=1qaz@WSX")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=" +
+            "sa;Password=781401314")]
         public string RollsMaryRptConnectionString {
             get {
                 return ((string)(this["RollsMaryRptConnectionString"]));
@@ -70,22 +70,11 @@ namespace CRM.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=WIN7-OUTSOURCE;Initial Catalog=RollsMary;Persist Security Info=True;U" +
-            "ser ID=crmSA;Password=1qaz@WSX")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Pas" +
+            "sword=781401314")]
         public string CRMRptConnectionString {
             get {
                 return ((string)(this["CRMRptConnectionString"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=10.211.10.80;Initial Catalog=RollsMary;Persist Security Info=True;Use" +
-            "r ID=crmSA;Password=1qaz@WSX")]
-        public string RollsMaryConnectionString1 {
-            get {
-                return ((string)(this["RollsMaryConnectionString1"]));
             }
         }
     }

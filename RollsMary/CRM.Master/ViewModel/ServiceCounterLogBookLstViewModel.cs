@@ -84,8 +84,8 @@ namespace CRM.Master.ViewModel {
         #region Public function
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.DIARYLST_COUNTER;
-            ModuleTitle = "DIARYLST_COUNTER";
+            FunctionCd = ViewModelCode.SERVICE_COUNTER_LOGBOOK;
+            ModuleTitle = "SERVICE_COUNTER_LOGBOOK";
             TitleName = Lang.typeSERVICE_COUNTER_LOGBOOK_Core;
             IsClientSettingInfo = true;
             base.Set_ViewModel();
@@ -158,26 +158,20 @@ namespace CRM.Master.ViewModel {
             try {
 
                 GetServiceCounterLogLstRt _rt = new GetServiceCounterLogLstRt() {
-                    pCompName = string.IsNullOrEmpty(__txt1) ? "" : __txt1,
-                    pDate = string.IsNullOrEmpty(this.SearchPanelVM.UcDateVM.wDate.ToString()) ? DateTime.Now : Convert.ToDateTime(this.SearchPanelVM.UcDateVM.wDate.ToString()),
+                    pCounterName = string.IsNullOrEmpty(__txt1) ? "" : __txt1,
+                    pDate = this.SearchPanelVM.UcDateVM.wDate.GetValueOrDefault(DateTime.Now.Date),
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize
                 };
                 GetServiceCounterLogLstRp _u = await __repository.GetServiceCounterLogLstAsync(_rt, LoginInfo.wUsrSysLang);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetCounterLogSheetResult[] _lst = _u.wLst;
-                        ServiceCounterLogData = new ObservableCollection<GetCounterLogSheetResult>(_lst);
-                        _UcPagerVM.RecordCount = _lst.FirstOrDefault()?.wRecordCount ?? 0;
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
+                    if (_u.wLst?.Any() == true) {
+                        ServiceCounterLogData = new ObservableCollection<GetCounterLogSheetResult>(_u.wLst);
+                        _UcPagerVM.RecordCount = _u.wLst.First().wRecordCount ?? 0;
+                        __spvm?.ShowShortSearchPanel();
                     } else {
-                        _UcPagerVM.RecordCount = 0;
-                        if (ServiceCounterLogData != null)
-                            ServiceCounterLogData.Clear();
-
+                        ServiceCounterLogData?.Clear();
                         _UcPagerVM.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
@@ -241,5 +235,6 @@ namespace CRM.Master.ViewModel {
         }
 
         #endregion
+
     }
 }

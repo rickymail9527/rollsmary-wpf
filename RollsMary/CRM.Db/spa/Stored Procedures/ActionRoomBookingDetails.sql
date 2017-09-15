@@ -42,7 +42,9 @@ BEGIN
 				IF(@pRoomBookingDetailRid > 0 )
 					SELECT @pResetAllotment = (CASE WHEN wBookingStatus IN ('C','CI', 'RF') THEN 'Y' ELSE 'N' END) FROM dbo.eBookingRoom WHERE RowID = @pRoomBookingDetailRid;
 				IF @pActionType = 'U' AND @pXMLHotelCheckIn IS NOT NULL AND 
-					NOT EXISTS(SELECT 1 FROM dbo.eHotelCheckIn WHERE wRoomBookingRid = @pRoomBookingDetailRid AND wStatus = 'A')
+					( NOT EXISTS(SELECT 1 FROM dbo.eHotelCheckIn WHERE wRoomBookingRid = @pRoomBookingDetailRid AND wStatus = 'A') OR
+					  NOT EXISTS(SELECT 1 FROM dbo.eHotelChange WHERE wRoomBookingRid = @pRoomBookingDetailRid AND wAction = 'C')
+					)
 					SET @sInsertCheckInFirst = 'Y';
 
 				IF @pXMLBooking IS NOT NULL						

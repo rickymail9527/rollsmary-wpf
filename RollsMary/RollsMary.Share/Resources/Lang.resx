@@ -19735,7 +19735,7 @@
     <value>服務櫃台聯絡資料</value>
   </data>
   <data name="wServiceCounterLog" xml:space="preserve">
-    <value>相關場館日誌</value>
+    <value>相關櫃台日誌</value>
   </data>
   <data name="wSetOffDepartTime" xml:space="preserve">
     <value>去程出發時間</value>
@@ -21360,6 +21360,12 @@
   <data name="typeRETELEBTRPT_REPORT" xml:space="preserve">
     <value>好E投報表</value>
   </data>
+  <data name="global_txtNextWeek" xml:space="preserve">
+    <value>下一周</value>
+  </data>
+  <data name="global_txtPreWeek" xml:space="preserve">
+    <value>上一周</value>
+  </data>
   <data name="txtShowEasyBetBOnly" xml:space="preserve">
     <value>只顯示好E投B數</value>
   </data>
@@ -21379,7 +21385,7 @@
     <value>床類</value>
   </data>
   <data name="txtQueryCompRollingHKD" xml:space="preserve">
-    <value>本日本館轉碼(萬)</value>
+    <value>本月本館轉碼(萬)</value>
   </data>
   <data name="txtQueryConfirmationNo" xml:space="preserve">
     <value>確認號</value>
@@ -21419,6 +21425,72 @@
   </data>
   <data name="typeRETELEBTMTHRPT_Core" xml:space="preserve">
     <value>好E投月結未離場報表</value>
+  </data>
+  <data name="typePOPUPSCHEDULEINFO_Core" xml:space="preserve">
+    <value>行程</value>
+  </data>
+  <data name="txtTripLst" xml:space="preserve">
+    <value>行程管理</value>
+  </data>
+  <data name="wTripTitle" xml:space="preserve">
+    <value>標題</value>
+  </data>
+  <data name="typeTRIPLST_Core" xml:space="preserve">
+    <value>行程管理</value>
+  </data>
+  <data name="txtEditTrip" xml:space="preserve">
+    <value>修改行程</value>
+  </data>
+  <data name="typePLACE_TRIPDTL_Core" xml:space="preserve">
+    <value>行程記錄</value>
+  </data>
+  <data name="typePLACE_TRIPLST_Core" xml:space="preserve">
+    <value>行程管理</value>
+  </data>
+  <data name="action_EDITTRIP_type" xml:space="preserve">
+    <value>修改行程</value>
+  </data>
+  <data name="txtTripDtl" xml:space="preserve">
+    <value>行程</value>
+  </data>
+  <data name="txtTripRelate" xml:space="preserve">
+    <value>活動來源</value>
+  </data>
+  <data name="wTableRid" xml:space="preserve">
+    <value>Table RowID</value>
+  </data>
+  <data name="msgErrorTripConflict" xml:space="preserve">
+    <value>行程有衝突</value>
+  </data>
+  <data name="txtKeyID" xml:space="preserve">
+    <value>主鍵</value>
+  </data>
+  <data name="txtTableName" xml:space="preserve">
+    <value>表名</value>
+  </data>
+  <data name="typeTRIPDTLRELATE_Core" xml:space="preserve">
+    <value>活動來源</value>
+  </data>
+  <data name="txtRollingMultiple" xml:space="preserve">
+    <value>倍數</value>
+  </data>
+  <data name="txtMthRolling" xml:space="preserve">
+    <value>本月轉碼</value>
+  </data>
+  <data name="txtMartkerRolling" xml:space="preserve">
+    <value>M</value>
+  </data>
+  <data name="txtMthData" xml:space="preserve">
+    <value>本月數據</value>
+  </data>
+  <data name="txtRollingCNY" xml:space="preserve">
+    <value>CNY</value>
+  </data>
+  <data name="txtFrmAgentCreateToNow" xml:space="preserve">
+    <value>開戶至今</value>
+  </data>
+  <data name="txtPrevMthRolling" xml:space="preserve">
+    <value>上月轉碼</value>
   </data>
   <data name="txtErrExceedMaxAgentLevel" xml:space="preserve">
     <value>戶口超過了最大層數</value>
@@ -21466,7 +21538,7 @@
     <value>電投獲取數據</value>
   </data>
   <data name="txtQueryGroupRollingHKD" xml:space="preserve">
-    <value>本月本館轉碼 (萬)</value>
+    <value>本月集團轉碼 (萬)</value>
   </data>
   <data name="txtQueryHotelRequest" xml:space="preserve">
     <value>要求酒店</value>
@@ -21714,4 +21786,68 @@
   <data name="txtQueryCheckoutRemarks" xml:space="preserve">
     <value>退房備註</value>
   </data>
+  <data name="wMemberClubName" xml:space="preserve">
+    <value>賭場貴賓會名稱</value>
+  </data>
+  <data name="wNumber" xml:space="preserve">
+    <value>號碼</value>
+  </data>
+  <data name="wCustomerMemberClubID" xml:space="preserve">
+    <value>賭場會員號碼</value>
+  </data>
+  <data name="SMS_CRM_TRAVELPACKAGEBOOKING" xml:space="preserve">
+    <value>旅遊套票-預訂</value>
+  </data>
+  <data name="SMS_CRM_TRAVELPACKAGEBOOKING_REFUND" xml:space="preserve">
+    <value>旅遊套票-退款</value>
+  </data>
+  <data name="SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER" xml:space="preserve">
+    <value>旅遊套票-溫馨提示</value>
+  </data>
+ <data name="global_txtAgent_Label" xml:space="preserve">
+    <value>戶口 :</value>
+  </data>
+  <data name="global_txtName_Label" xml:space="preserve">
+    <value>姓名 :</value>
+  </data>
+  <data name="global_txtSex_Label" xml:space="preserve">
+    <value>性別 :</value>
+  </data>
+  <data name="global_txtLanguage_Label" xml:space="preserve">
+    <value>語言 :</value>
+  </data>
+  <data name="global_txtStateCountry_Label" xml:space="preserve">
+    <value>國籍 (省/市/縣) :</value>
+  </data>
+  <data name="global_txtUpperAgent_Label" xml:space="preserve">
+    <value>上線 :</value>
+  </data>
+  <data name="global_txtShowIntroducer_Label" xml:space="preserve">
+    <value>介紹人 :</value>
+  </data>
+  <data name="global_txtBirthDay_Label" xml:space="preserve">
+    <value>出生日期 :</value>
+  </data>
+  <data name="global_txtIDNo_Label" xml:space="preserve">
+    <value>證件號碼 :</value>
+  </data>
+  <data name="global_txtIDExpireDate_Label" xml:space="preserve">
+    <value>證件到期日 :</value>
+  </data>
+  <data name="global_txtCompNo_Label" xml:space="preserve">
+    <value>公司編號 :</value>
+  </data>
+  <data name="global_txtAgentIdentity_Label" xml:space="preserve">
+    <value>身份 :</value>
+  </data>
+  <data name="global_txtAddress_Label" xml:space="preserve">
+    <value>聯絡地址 :</value>
+  </data>
+  <data name="global_txtTelNo_Label" xml:space="preserve">
+    <value>電話號碼</value>
+  </data>
+  <data name="txtCurLevel" xml:space="preserve">
+    <value>現在級別</value>
+  </data>
+
 </root>

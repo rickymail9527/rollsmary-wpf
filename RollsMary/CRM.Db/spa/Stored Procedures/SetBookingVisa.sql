@@ -63,7 +63,8 @@ BEGIN
 	 wRemark NVARCHAR(500),
 	 wUseBlackCard char(1)
         );                        
-                  
+		-- Aloha bad method, say need to update here
+		UPDATE #sDataSet_SetBookingVisa SET wBookingRid = @pBookingRid WHERE wBookingRid <= 0;
 /*
 	--- Visa Application Required Field Validation Start
 	DECLARE @errorMsg varchar(max);	

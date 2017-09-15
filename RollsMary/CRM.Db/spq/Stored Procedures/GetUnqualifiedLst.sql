@@ -25,15 +25,16 @@ AS
                                 uq.wAgentCodeIn ,
                                 uq.wDeptCd ,
                                 uq.wCompNo ,
+								uq.wCounterRid ,
                                 uq.wUnqualifiedType ,
                                 uq.wUnqualifiedStatus ,
                                 uq.wReason ,
                                 uq.wDetails ,
                                 uq.wFollowUpDetails ,
                                 ag.wAgentCode_Display ,
-                                l_uqt.wTitle AS wPointsTypeName ,
-                                l_uqr.wTitle AS wTradingTypeName ,
-                                l_uqs.wTitle AS wTradingStatusName ,
+                                --l_uqt.wTitle AS wPointsTypeName ,
+                                --l_uqr.wTitle AS wTradingTypeName ,
+                                --l_uqs.wTitle AS wTradingStatusName ,
                                 uq.wCrtDt ,
                                 uq.wCrtBy ,
                                 CASE WHEN @pLangCd = 'en-GB' THEN u_cb.wName
@@ -48,15 +49,15 @@ AS
                                 LEFT JOIN RollsMary.dbo.mAgent ag ON uq.wAgentCodeIn = ag.wAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = uq.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_cb ON u_cb.RowID = uq.wCrtBy
-                                LEFT JOIN CRM.dbo.mLookUp l_uqt ON l_uqt.wCode = uq.wUnqualifiedType
-                                                              AND l_uqt.wType = 'UNQUALIFIED_TYPE'
-                                                              AND l_uqt.wLangCd = @pLangCd
-                                LEFT JOIN CRM.dbo.mLookUp l_uqr ON l_uqr.wCode = uq.wReason
-                                                              AND l_uqr.wType = 'UNQUALIFIED_REASON'
-                                                              AND l_uqr.wLangCd = @pLangCd
-                                LEFT JOIN CRM.dbo.mLookUp l_uqs ON l_uqs.wCode = uq.wUnqualifiedStatus
-                                                              AND l_uqs.wType = 'UNQUALIFIED_STATUS'
-                                                              AND l_uqs.wLangCd = @pLangCd
+                                --LEFT JOIN CRM.dbo.mLookUp l_uqt ON l_uqt.wCode = uq.wUnqualifiedType
+                                --                              AND l_uqt.wType = 'UNQUALIFIED_TYPE'
+                                --                              AND l_uqt.wLangCd = @pLangCd
+                                --LEFT JOIN CRM.dbo.mLookUp l_uqr ON l_uqr.wCode = uq.wReason
+                                --                              AND l_uqr.wType = 'UNQUALIFIED_REASON'
+                                --                              AND l_uqr.wLangCd = @pLangCd
+                                --LEFT JOIN CRM.dbo.mLookUp l_uqs ON l_uqs.wCode = uq.wUnqualifiedStatus
+                                --                              AND l_uqs.wType = 'UNQUALIFIED_STATUS'
+                                --                              AND l_uqs.wLangCd = @pLangCd
                        WHERE    ( @pDeptCd = ''
                                   OR uq.wDeptCd = @pDeptCd
                                 )

@@ -66,6 +66,10 @@
                                                 CommandParameter="{Binding}"
                                                 IsEnabled="False"
                                                 Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                            <Button
+                                                Command="{Binding Path=DataContext.sendSMS, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_SMS}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>

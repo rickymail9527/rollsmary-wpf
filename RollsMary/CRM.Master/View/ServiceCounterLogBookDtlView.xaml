@@ -57,16 +57,44 @@
             </ResourceDictionary>
         </DockPanel.Resources>
         <StackPanel Margin="10,0,0,0" DockPanel.Dock="Top">
+            <!--<TextBlock Style="{StaticResource TextStyle_ModuleHeader}">
+                <Run Text="{Binding ServiceDate}" />
+                <Run Text=" " />
+                <Run Text="{Binding ServiceCounter}" />
+                <Run Text=" " />
+                <Run Text="{x:Static lang:Lang.typeSERVICE_COUNTER_LOGBOOK_Core}" />
+                <Run Text="                                    " />
+                <Run Text="{x:Static lang:Lang.wStatus}" />
+                <Run Text=":" />
+                <Run Text="{Binding WStatusName, Converter={StaticResource StatusConverterKey}}"/>
+                --><!--<Button
+                    Margin="5,0"
+                    Command="{Binding Path=SwitchDepositAmtCommand}"
+                    CommandParameter="{Binding}"
+                    Style="{StaticResource ButtonStyle_ListView_Edit}" ></Button>--><!--
+            </TextBlock>-->
             <TextBlock Style="{StaticResource TextStyle_ModuleHeader}">
                 <Run Text="{Binding ServiceDate}" />
                 <Run Text=" " />
                 <Run Text="{Binding ServiceCounter}" />
                 <Run Text=" " />
-                <Run Text="{x:Static lang:Lang.wCounterDiary}" />
-                <Run Text="                       " />
+                <Run Text="{x:Static lang:Lang.typeSERVICE_COUNTER_LOGBOOK_Core}" />
+                <Run Text="                                    " />
                 <Run Text="{x:Static lang:Lang.wStatus}" />
                 <Run Text=":" />
-                <Run Text="{Binding WStatusName, Converter={StaticResource StatusConverterKey}}" />
+                <ComboBox
+                            Width="60"
+                            DisplayMemberPath="Title"
+                            IsEnabled="{Binding IsEnbleAllInfo}"
+                            ItemsSource="{Binding StatusNameLst}"
+                            SelectedValue="{Binding WStatusName, Mode=TwoWay}"
+                            SelectedValuePath="Key" />
+                <Button
+                    Margin="5,0"
+                    Command="{Binding Path=SwitchCommand}"
+                    CommandParameter="{Binding}"
+                    IsEnabled="{Binding IsEnbleUse}"
+                    Style="{StaticResource ButtonStyle_ListView_Edit}" ></Button>
             </TextBlock>
         </StackPanel>
         <AdornerDecorator>

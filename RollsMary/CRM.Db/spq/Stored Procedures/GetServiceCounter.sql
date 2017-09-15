@@ -1,10 +1,10 @@
 ﻿CREATE PROCEDURE [spq].[GetServiceCounter]
     (
-      @pwDefaultHotelCode  NVARCHAR (20),
-      @pwRegion  NVARCHAR (20),
-      @pwName  NVARCHAR (20),
-      @pwStatus Char,
-	  @pwLangCd varchar(10) = 'en-gb',
+      @pDefaultHotelCode  NVARCHAR (20),
+      @pRegion  NVARCHAR (20),
+      @pName  NVARCHAR (20),
+      @pStatus Char,
+	  @pLangCd varchar(10) = 'en-gb',
 	  @pPageSize INT = 999,
 	  @pPageNum INT = 1
     )
@@ -26,6 +26,7 @@ AS
 		msv.wRegion,
 		lregion.wTitle as RegionTitle,
 		msv.wDefaultHotelCode,
+		msv.wCollectionPointCd,
 		msv.wCurrCode,
 		msv.wRemark,
 		msv.wStatus,
@@ -34,30 +35,30 @@ AS
 		msv.wCrtBy,
 		msv.wUpdDt,
 		msv.wUpdBy
-		,CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END AS wUpdByCName
-		 ,CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END AS wCreatedByCName
+		,CASE WHEN @pLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END AS wUpdByCName
+		 ,CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END AS wCreatedByCName
         FROM [CRM].[dbo].mServiceCounter msv
         LEFT join [RollsMary].[dbo].[mUsr] usr on usr.RowID=msv.wUpdBy	
 		LEFT join [RollsMary].[dbo].[mUsr] crusr on crusr.RowID=msv.wCrtBy		
-		LEFT join mLookUp lregion on lregion.wType = 'REGION' And lregion.wCode = msv.wRegion And lregion.wLangCd = @pwLangCd
+		LEFT join mLookUp lregion on lregion.wType = 'REGION' And lregion.wCode = msv.wRegion And lregion.wLangCd = @pLangCd
 	    LEFT join [RollsMary].[dbo].mCompany c on c.wCompNo = msv.wRollexCompNo 
 
        WHERE   
-		( @pwDefaultHotelCode = ''
-            OR @pwDefaultHotelCode IS NULL
-            OR @pwDefaultHotelCode = msv.wDefaultHotelCode
+		( @pDefaultHotelCode = ''
+            OR @pDefaultHotelCode IS NULL
+            OR @pDefaultHotelCode = msv.wDefaultHotelCode
         )
-		AND ( @pwRegion = ''
-            OR @pwRegion IS NULL
-            OR @pwRegion = msv.wRegion
+		AND ( @pRegion = ''
+            OR @pRegion IS NULL
+            OR @pRegion = msv.wRegion
         )
-		AND ( @pwName = ''
-            OR @pwName IS NULL
-            OR @pwName = msv.wName
+		AND ( @pName = ''
+            OR @pName IS NULL
+            OR @pName = msv.wName
         )
-		AND ( @pwStatus = ''
-            OR @pwStatus IS NULL
-            OR @pwStatus = msv.wStatus
+		AND ( @pStatus = ''
+            OR @pStatus IS NULL
+            OR @pStatus = msv.wStatus
         )
 		 ),tCount AS (
 		    SELECT wRecordCount = COUNT(*) FROM tResult

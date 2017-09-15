@@ -525,9 +525,6 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetManilaCompRollComboRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetPlaceShiftListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetRoleFunctionListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -59,8 +59,8 @@ namespace CRM.Booking.ViewModel {
 
         private char? __isRejectedKey = ' ';
         private DateTime? __crtDtKey;
-        private DateTime? __endDateKey;
-        private DateTime? __startDateKey;
+        private DateTime? __fromStartDateKey;
+        private DateTime? __toStartDateKey;
         private Int32? __numberOfRoomKey = 0;
         private List<MultipleSelection<long>> __reqCounterRidXMLKeys;
         private List<MultipleSelection<string>> __statusXMLKeys;
@@ -469,6 +469,10 @@ namespace CRM.Booking.ViewModel {
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList7VMItemPropertyChanged;
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetHotelBookingRequestResult));
 
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
             if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
                 AddPropertyChangedForColumnCheckBox();
 
@@ -609,8 +613,8 @@ namespace CRM.Booking.ViewModel {
                 pIsRejected = __isRejectedKey,
                 pHotelRequest = __hotelRequestKey,
                 pNumberOfRoom = __numberOfRoomKey,
-                pStartDate = __startDateKey,
-                pEndDate = __endDateKey,
+                pFromStartDate = __fromStartDateKey,
+                pToStartDate = __toStartDateKey,
                 pCounterRid = LoginInfo.wServiceCounterRid,
                 pStatusXML = __statusXMLKeys.ToArray(),
                 pSort = SortedCustomQueryColumn,
@@ -728,16 +732,16 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void GetFilterResult(bool pIsInit) {
-            __isRejectedKey = null;
             __crtDtKey = null;
-            __endDateKey = null;
-            __startDateKey = null;
-            __numberOfRoomKey = null;
-            __reqCounterRidXMLKeys = new List<MultipleSelection<long>>();
-            __statusXMLKeys = new List<MultipleSelection<string>>();
+            __fromStartDateKey = null;
             __hotelRequestKey = null;
+            __isRejectedKey = null;
+            __numberOfRoomKey = null;
             __regionKey = null;
             __reqAgentCodeInKey = null;
+            __reqCounterRidXMLKeys = new List<MultipleSelection<long>>();
+            __statusXMLKeys = new List<MultipleSelection<string>>();
+            __toStartDateKey = null;
 
             if (!pIsInit) {
                 int _val;
@@ -756,11 +760,16 @@ namespace CRM.Booking.ViewModel {
                 if (Int32.TryParse(__spvm.wText1, out _val))
                     __numberOfRoomKey = _val;
 
-                if (__spvm.UcDate2VM.wDate != null)
-                    __startDateKey = __spvm.UcDate2VM.wDate.Value.Date;
+                if (__spvm.UcDateTimePeriodVM.wFmDate != null)
+                    __fromStartDateKey = __spvm.UcDateTimePeriodVM.wFmDate.Value.Date;
 
-                if (__spvm.UcDate3VM.wDate != null)
-                    __endDateKey = __spvm.UcDate3VM.wDate.Value.Date;
+                if (__spvm.UcDateTimePeriodVM.wToDate != null) {
+                    if (__spvm.UcDateTimePeriodVM.wFmDate.Value.Date == __spvm.UcDateTimePeriodVM.wToDate.Value.Date)
+                        __toStartDateKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
+                    else
+                        __toStartDateKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date.AddMilliseconds(-1);
+                }
+
 
                 __spvm.UcList6VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __statusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
             }
@@ -1019,24 +1028,13 @@ namespace CRM.Booking.ViewModel {
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
-                            pName = "pStartDate",
-                            pControl = SearchControl.Date2,
+                            pName = "pFromStartDate",
+                            pControl = SearchControl.DateTimePeriod,
                             pSeq = 8,
                             pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pDate_DateText = Lang.txtQueryStartDate,
-                            pDateIsShowDate = true
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pEndDate",
-                            pControl = SearchControl.Date3,
-                            pSeq = 9,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pDate_DateText = Lang.txtQueryEndDate,
-                            pDateIsShowDate = true
+                            pDatePeriod_txtDatePeriod = Lang.txtQueryStartDate,
+                            pDatePeriod_IsShowDateShift = false,
+                            pDatePeriod_IsShowTime = false
                         });
 
                     __spvm.SearchPanelModel.Add(
@@ -1044,7 +1042,7 @@ namespace CRM.Booking.ViewModel {
                             pControl = SearchControl.UcList5,
                             pUcList_ItemListName = Lang.wTaskType,
                             pVisibility = true,
-                            pSeq = 10,
+                            pSeq = 9,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = TaskTypeLst.ToList(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -1057,7 +1055,7 @@ namespace CRM.Booking.ViewModel {
                             pControl = SearchControl.UcList6,
                             pUcList_ItemListName = Lang.wStatus,
                             pVisibility = true,
-                            pSeq = 11,
+                            pSeq = 10,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = StatusLst.ToList(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
@@ -1072,15 +1070,12 @@ namespace CRM.Booking.ViewModel {
                             pControl = SearchControl.UcList7,
                             pUcList_ItemListName = Lang.txtVisibleColumn,
                             pVisibility = true,
-                            pSeq = 12,
+                            pSeq = 11,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = new List<Option>(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
                             pUcList_ShowType = UcListShowType.CheckBox
                         });
-
-                    __spvm.PropertyChanged -= SPVM_PropertyChanged;
-                    __spvm.PropertyChanged += SPVM_PropertyChanged;
 
                     __spvm.UcAgentCodeVM.IsPopup = false;
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;

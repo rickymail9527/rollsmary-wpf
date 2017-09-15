@@ -220,7 +220,7 @@ namespace CRM.Share.Helper {
                         //Get the days between the end of current month and current date
                         _defaultValue2 = (_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString();
                     } else {
-                        _defaultValue2 = null;
+                        _defaultValue2 = CustomQueryFilterLstData.Where(obj => obj.wFilterCode == _item.pName.Replace("From", "To")).Select(obj => obj.wDefaultValue).FirstOrDefault();
                     }
 
 

@@ -13,7 +13,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-	--SELECT * FROM eCounterLog;
+	--SELECT RowID FROM eCounterLog;
 
     DECLARE @sThisTableName		VARCHAR(50) = 'eCounterLog' ,
 			@sBeginTranCount	INT = 0,
@@ -35,7 +35,7 @@ BEGIN
     FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
 			RowID BIGINT,
-			wCompNo NVARCHAR(50), 
+			wCompNo INT, 
 			wDeptCd VARCHAR(30), 
 			wUserRid BIGINT, 
 			wType NVARCHAR(50), 
@@ -51,7 +51,8 @@ BEGIN
 			wCrtDt DATETIME2(7), 
 			wCrtBy BIGINT, 
 			wUpdDt DATETIME2(7), 
-			wUpdBy BIGINT
+			wUpdBy BIGINT,
+			wCounterRid BIGINT
 		); 
 			       
 	BEGIN TRY	                
@@ -77,7 +78,7 @@ BEGIN
                 INSERT INTO [dbo].[eCounterLog]
                 ( 
 					RowID, 
-					wCompNo, --对应的是mServiceCounter表wCode
+					wCompNo,
 					wDeptCd, 
 					wUserRid, 
 					wType, 
@@ -91,7 +92,8 @@ BEGIN
 					wCrtDt, 
 					wCrtBy, 
 					wUpdDt, 
-					wUpdBy
+					wUpdBy,
+					wCounterRid
 				)
                 SELECT 
 					RowID, 
@@ -101,15 +103,16 @@ BEGIN
 					wType, 
 					wRelateAgentCodeIn, 
 					wRelatePersonRid,
-					--wIsProcessed,
 					ISNULL(wIsProcessed, 'N'), 
-					wTitle, wContent, 
+					wTitle, 
+					wContent, 
 					wDateTime, 
-					wIsImportant,
-					wCrtDt = dbo.fnUTC8Now(), 
+					ISNULL(wIsImportant, 'N'),
+					wCrtDt, 
 					wCrtBy, 
 					wCrtDt = dbo.fnUTC8Now(), 
-					wCrtBy 
+					wCrtBy,
+					wCounterRid
 				FROM #sDataSet_SetCounterLog
             END;
 			
@@ -117,7 +120,7 @@ BEGIN
             BEGIN
                 UPDATE eLog 
 				SET 
-					eLog.wCompNo = tmp.wCompNo, --对应的是mServiceCounter表wCode
+					eLog.wCompNo = tmp.wCompNo,
 					eLog.wDeptCd = tmp.wDeptCd, 
 					eLog.wUserRid = tmp.wUserRid, 
 					eLog.wType = tmp.wType, 
@@ -130,7 +133,8 @@ BEGIN
 					eLog.wIsProcessed = ISNULL(tmp.wIsProcessed, 'N'),
 					eLog.wIsClosed = ISNULL(tmp.wIsClosed, 'N'),
 					eLog.wUpdDt = dbo.fnUTC8Now(), 
-					eLog.wUpdBy = tmp.wUpdBy
+					eLog.wUpdBy = tmp.wUpdBy,
+					eLog.wCounterRid = tmp.wCounterRid
 				FROM [dbo].[eCounterLog] eLog 
 				INNER JOIN #sDataSet_SetCounterLog tmp ON eLog.RowID = tmp.RowID
             END;

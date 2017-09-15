@@ -45,6 +45,8 @@
 
 
 
+
+
 GO
 
 
@@ -62,4 +64,9 @@ GO
 CREATE NONCLUSTERED INDEX [PI_eBooking_02]
     ON [dbo].[eBooking]([wDebitDt] ASC)
     INCLUDE([RowID], [wDebitAgentCodeIn], [wDebitCounterRid]);
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBooking_03]
+    ON [dbo].[eBooking]([wReqAgentCodeIn] ASC);
 

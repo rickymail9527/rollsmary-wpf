@@ -218,6 +218,12 @@
         public const string SPECIALSMSEDIT = "SPECIALSMSEDIT";
         public const string SPECIALSMSWORKLST = "SPECIALSMSWORKLST";
         public const string GIFTLST = "GIFTLST";
+        public const string TRIPLST = "TRIPLST";
+        public const string TRIPDTL = "TRIPDTL";
+        public const string PLACE_TRIPDTL = "PLACE_TRIPDTL";
+        public const string PLACE_TRIPLST = "PLACE_TRIPLST";
+        public const string TRIPDTLRELATE = "TRIPDTLRELATE";
+        public const string SERVICE_COUNTER_LOGBOOK = "SERVICE_COUNTER_LOGBOOK";
 
         //User Control
         public const string USRDTL = "USRDTL";
@@ -262,6 +268,11 @@
         public const string UCNAMECARD = "UCNAMECARD";
         public const string UCBOOKINGRELATEDEXPTRANLST = "UCBOOKINGRELATEDEXPTRANLST";
         public const string UCMONTHSCHEDULE = "UCMONTHSCHEDULE";
+        public const string UCDAYSCHEDULE = "UCDAYSCHEDULE";
+        public const string UCDAYSUMSCHEDULE = "UCDAYSUMSCHEDULE";
+        public const string UCFULLWEEKSCHEDULE = "UCFULLWEEKSCHEDULE";
+        public const string UCWEEKSUMSCHEDULE = "UCWEEKSUMSCHEDULE";
+        public const string POPUPSCHEDULEINFO = "POPUPSCHEDULEINFO";
         public const string UCTRIPLIST = "UCTRIPLIST";
         //CreditControl
         public const string CREDITCONTROLLST = "CREDITCONTROLLST";

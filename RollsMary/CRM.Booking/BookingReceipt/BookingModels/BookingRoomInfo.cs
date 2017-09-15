@@ -14,7 +14,7 @@ namespace CRM.Booking.BookingReceipt {
             return base.ToString() +
                 $"{Lang.wBookerName}：{this.BookerName}\r\n" +
                 $"{(string.IsNullOrWhiteSpace(this.HotelName) ? null : $"{this.HotelName},")}{(string.IsNullOrWhiteSpace(this.RoomType) ? null : $"{this.RoomType}")}{(string.IsNullOrWhiteSpace(this.HotelName) && string.IsNullOrWhiteSpace(this.RoomType) ? null : "\r\n")}" +
-                $"{this.StartDateTime.ToString(Lang.wMonthDayFormat)}{Lang.txtCheckIn}，{this.EndDataTime.ToString(Lang.wMonthDayFormat)}{Lang.txtCheckOut}（{this.EndDataTime.Date.Subtract(this.StartDateTime.Date).TotalDays}{Lang.txtNigth}）";
+                $"{this.StartDateTime.ToString(Lang.wMonthDayFormat)}{Lang.txtRoomCheckIn}，{this.EndDataTime.ToString(Lang.wMonthDayFormat)}{Lang.txtCheckOut}（{this.EndDataTime.Date.Subtract(this.StartDateTime.Date).TotalDays}{Lang.txtNigth}）";
         }
     }
 }

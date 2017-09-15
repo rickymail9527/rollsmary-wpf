@@ -63,7 +63,8 @@ AS
 					wUpdDt DATETIME2(7),
 					wUpdBy BIGINT			
 		       );  
-
+		-- Aloha bad method, say need to update here
+		UPDATE #sDataSet_SetBookingLeading SET wBookingRid = @pBookingRid WHERE wBookingRid <= 0;
 /*
 			   --- Leading Field Validation Start
 			DECLARE @errorMsg VARCHAR(max);	

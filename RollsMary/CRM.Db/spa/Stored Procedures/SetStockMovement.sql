@@ -173,7 +173,8 @@ AS
                 END;       
 				
 			-- Recal Inventory
-            SET @sRecalInventoryXML = ( SELECT  smd.wItemRid ,
+            SET @sRecalInventoryXML = ( SELECT DISTINCT
+                                                smd.wItemRid ,
                                                 tmp.wInWarehouseRid ,
                                                 tmp.wOutWarehouseRid ,
                                                 smi.wPurchaseRid

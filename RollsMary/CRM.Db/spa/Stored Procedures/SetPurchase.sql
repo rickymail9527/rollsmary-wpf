@@ -98,7 +98,11 @@ AS /*
 
             IF EXISTS ( SELECT  1
                         FROM    dbo.ePurchase p
-                                INNER JOIN #sDataSet_SetPurchase ds ON RIGHT(p.wLotNo, LEN(p.wLotNo) - 7) = RIGHT(ds.wLotNo, LEN(ds.wLotNo) - 7)
+                                INNER JOIN #sDataSet_SetPurchase ds ON RIGHT(p.wLotNo,
+                                                              LEN(p.wLotNo)
+                                                              - 7) = RIGHT(ds.wLotNo,
+                                                              LEN(ds.wLotNo)
+                                                              - 7)
                                                               AND p.wBatchNo = ds.wBatchNo
                                                               AND ds.RecordState = 'I' )
                 BEGIN				 
@@ -136,9 +140,7 @@ AS /*
                                     WHERE   wRowNum = @sRuningIndex;
                                 END;
                             SET @sRuningIndex = @sRuningIndex + 1;
-                        END;	
-
-						SELECT 'temp1', * from #sDataSet_SetPurchase
+                        END;                 
 
                     INSERT  INTO [dbo].[ePurchase]
                             ( RowID ,
@@ -226,7 +228,8 @@ AS /*
                 END; 			
 
 			 -- Recal Inventory
-            SET @sRecalInventoryXML = ( SELECT  pd.wItemRid ,
+            SET @sRecalInventoryXML = ( SELECT  DISTINCT
+                                                pd.wItemRid ,
                                                 tmp.wInWarehouseRid ,
                                                 CAST(0 AS BIGINT) AS wOutWarehouseRid ,
                                                 pd.wPurchaseRid
@@ -236,10 +239,7 @@ AS /*
                                         XML RAW('Record') ,
                                             ROOT('DataSet')
                                       );         
-
-									SELECT 'temp2', * FROM #sDataSet_SetPurchase tmp
-                                                LEFT JOIN dbo.ePurchaseDtl pd ON pd.wPurchaseRid = tmp.RowID
-PRINT(@sRecalInventoryXML);
+                        
             EXEC util.RecalInventory @pXML = @sRecalInventoryXML, -- xml
                 @pMainCompNo = @pMainCompNo, -- int
                 @pTestMode = @pTestMode, -- int

@@ -658,6 +658,7 @@
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentRollingActionModel.cs" />
     <Compile Include="Models\mCageModel.cs" />
     <Compile Include="Models\mCompanyModel.cs" />
+    <Compile Include="Models\MDContactNotesModel.cs" />
     <Compile Include="Models\Operate\OpRefNoModel.cs" />
     <Compile Include="Models\PhoneMappingDataModel.cs" />
     <Compile Include="Models\EMIToBTMApiResponseModel.cs" />
@@ -1235,7 +1236,7 @@
     <Resource Include="Resources\Images\iconUp.png" />
     <Resource Include="Resources\Images\lock.png" />
     <Resource Include="Resources\Images\payment_confirmation.png" />
-    <Content Include="Resources\Images\red_s_right_arr_4x7.png" />
+    <Resource Include="Resources\Images\red_s_right_arr_4x7.png" />
     <Resource Include="Resources\Images\refund.png" />
     <Resource Include="Resources\Images\unlock.png" />
     <Resource Include="Resources\Images\Unqualified.png" />

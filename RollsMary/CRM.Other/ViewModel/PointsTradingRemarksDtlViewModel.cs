@@ -125,7 +125,7 @@ namespace CRM.Other.ViewModel {
         private bool SaveResults() {
             try {
                 PointsTradingRemarksResultData.wPointsTradingRid = PointsTradingRid;                
-                PointsTradingRemarksResultData.wUpdBy = (long)LoginInfo.wUserRid;
+                PointsTradingRemarksResultData.wUpdBy = base.UpdateUserRid ?? 0;
                 PointsTradingRemarksResultData.wUpdDt = DateTime.UtcNow.AddHours(8);
                 if (ParamIn.bActionType == ActionType.INSERT) {
                     PointsTradingRemarksResultData.RowID = 0;

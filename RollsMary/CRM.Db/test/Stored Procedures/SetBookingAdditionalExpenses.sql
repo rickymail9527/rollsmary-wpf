@@ -6,13 +6,14 @@
 	@pNonceToken VARCHAR(64),	 
 	@pReturnResultSet CHAR(1) = 'N',
 	@pBookingRid BigINT,
+	@pIsRelatedRefRid CHAR(1) ,
 	@pErrCode INT = 0 OUTPUT ,
 	@pErrMsg NVARCHAR(200) = '' OUTPUT  
 )  
 AS  
 	BEGIN  
         SET NOCOUNT ON;  
-		--select * from eAdditionalExpense
+		select * from eAdditionalExpense
 		DECLARE @sThisTableName VARCHAR(50) = 'eAdditionalExpense' , -- For RowID  
             @sRecCount INT = 0 ,  
             @sRuningIndex INT = 1 ,  
@@ -124,9 +125,9 @@ AS
 				FROM
 					#sDataSet_SetAdditionalExpense tmp
 				LEFT JOIN
-					dbo.eAdditionalExpense ae ON tmp.wBookingRefRid = ae.wBookingRefRid AND ae.wStatus = 'A'
+					dbo.eAdditionalExpense ae ON (CASE WHEN @pIsRelatedRefRid='Y'  THEN tmp.wBookingRefRid ELSE tmp.wBookingRid END) = (CASE WHEN @pIsRelatedRefRid='Y' THEN ae.wBookingRefRid ELSE ae.wBookingRid END) AND ae.wStatus = 'A'
 				INNER JOIN
-					dbo.eBooking b ON tmp.wBookingRefRid = b.RowID
+					dbo.eBooking b ON (CASE WHEN @pIsRelatedRefRid='Y'  THEN tmp.wBookingRefRid ELSE tmp.wBookingRid END) = b.RowID
 				LEFT JOIN
 					dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
 				LEFT JOIN
@@ -175,9 +176,9 @@ AS
 					FROM
 						#sDataSet_SetAdditionalExpense tmp
 					LEFT JOIN
-						dbo.eAdditionalExpense ae ON ae.wBookingRefRid = tmp.wBookingRefRid AND ae.wStatus = 'A'
+						dbo.eAdditionalExpense ae ON (CASE WHEN @pIsRelatedRefRid='Y'  THEN ae.wBookingRefRid ELSE ae.wBookingRid END) = (CASE WHEN @pIsRelatedRefRid='Y'  THEN tmp.wBookingRefRid ELSE tmp.wBookingRid END) AND ae.wStatus = 'A'
 					INNER JOIN
-						dbo.eBooking b ON tmp.wBookingRefRid = b.RowID
+						dbo.eBooking b ON (CASE WHEN @pIsRelatedRefRid='Y' THEN tmp.wBookingRefRid ELSE tmp.wBookingRid END)= b.RowID
 					INNER JOIN
 						RollsMary.dbo.mAgent a ON b.wDebitAgentCodeIn = a.wAgentCodeIn
 					LEFT JOIN
@@ -278,7 +279,8 @@ AS
 							s.RowID,  
 							s.wOrderNo,  
 							s.wBookingRefRid, 
-							CASE WHEN s.wBookingRid = 0 THEN s.wBookingRefRid ELSE s.wBookingRid END,  
+							s.wBookingRid ,
+							--CASE WHEN s.wBookingRid = 0 THEN s.wBookingRefRid ELSE s.wBookingRid END,  
 							s.wRoomBookingRid,
 							s.wExpenseType,  
 							s.wExpenseSubtype,  
@@ -327,8 +329,8 @@ AS
 							ae.wTravelAgencyRid = tmp.wTravelAgencyRid,
 							ae.wPersonRid = tmp.wPersonRid
 							FROM [dbo].[eAdditionalExpense] AS ae
-							INNER JOIN #sDataSet_SetAdditionalExpense tmp ON ae.wBookingRefRid = tmp.wBookingRefRid
-							WHERE   ae.wBookingRefRid = tmp.wBookingRefRid;
+							INNER JOIN #sDataSet_SetAdditionalExpense tmp ON (CASE WHEN @pIsRelatedRefRid='Y' AND ae.wBookingRefRid > 0 THEN ae.wBookingRefRid ELSE ae.wBookingRid END) = (CASE WHEN @pIsRelatedRefRid='Y' AND ae.wBookingRefRid > 0 THEN tmp.wBookingRefRid ELSE tmp.wBookingRid END)
+							WHERE  (CASE WHEN @pIsRelatedRefRid='Y' AND ae.wBookingRefRid > 0 THEN ae.wBookingRefRid ELSE ae.wBookingRid END) = (CASE WHEN @pIsRelatedRefRid='Y' AND ae.wBookingRefRid > 0 THEN tmp.wBookingRefRid ELSE tmp.wBookingRid END);
 						END
 					ELSE IF @pActionType = 'D'
 						BEGIN

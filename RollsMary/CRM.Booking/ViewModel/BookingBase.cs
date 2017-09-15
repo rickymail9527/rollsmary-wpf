@@ -404,26 +404,48 @@ namespace CRM.Booking.ViewModel {
             ReinitializeCommandBarState();
         }
 
-        public void UpdateActionBarHandlerForHotelRequest() {
-            switch (LockUnLock) {
-                case Share.Global.Constants.ConstantString.HOTELREQUESTLOCK:
-                    var uriSourceLK = new Uri(@"/RollsMary.Share;Component/Resources/images/lock.png", UriKind.Relative);
-                    ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceLK);
-                    LabelExt1 = Lang.Action_RequestLock;
-                    Ext1ActionType = "REQUESTLOCK";
-                    Set_CommandVisibilty(CommandLst.Ext1Command);
-                    break;
-                case Share.Global.Constants.ConstantString.HOTELREQUESTUNLOCK:
-                    var uriSourceULK = new Uri(@"/RollsMary.Share;Component/Resources/images/unlock.png", UriKind.Relative);
-                    ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceULK);
-                    LabelExt1 = Lang.Action_RequestUnlock;
-                    Ext1ActionType = "REQUESTUNLOCK";
-                    Set_CommandVisibilty(CommandLst.Ext1Command);
-                    break;
-                default:
-                    break;
+        public void UpdateActionBarHandlerForHotelRequest(string status) {
+            //取消、不達標狀態，不顯示鎖單
+            if (!new[] { "CL", "UQ" }.Contains(status?.ToUpper())) {
+                switch (LockUnLock) {
+                    case Share.Global.Constants.ConstantString.HOTELREQUESTLOCK:
+                        var uriSourceLK = new Uri(@"/RollsMary.Share;Component/Resources/images/lock.png", UriKind.Relative);
+                        ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceLK);
+                        LabelExt1 = Lang.Action_RequestLock;
+                        Ext1ActionType = "REQUESTLOCK";
+                        Set_CommandVisibilty(CommandLst.Ext1Command);
+                        break;
+                    case Share.Global.Constants.ConstantString.HOTELREQUESTUNLOCK:
+                        var uriSourceULK = new Uri(@"/RollsMary.Share;Component/Resources/images/unlock.png", UriKind.Relative);
+                        ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceULK);
+                        LabelExt1 = Lang.Action_RequestUnlock;
+                        Ext1ActionType = "REQUESTUNLOCK";
+                        Set_CommandVisibilty(CommandLst.Ext1Command);
+                        break;
+                    default:
+                        break;
+                }
             }
 
+            //取消按鈕，只在處理中狀態下顯示
+            if (status?.ToUpper() == "P") {
+                // Added dynamic cancel booking button
+                var uriSourceCL = new Uri(@"/RollsMary.Share;Component/Resources/images/cancel_booking.png", UriKind.Relative);
+                ImageSourceExt2 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCL);
+                LabelExt2 = Lang.Action_CancelBooking;
+                Ext2ActionType = "CANCELLED";
+                Set_CommandVisibilty(CommandLst.Ext2Command);
+            }
+
+            //不達標按鈕，只在處理中、部份完成狀態下顯示
+            if (new[] { "P", "PC" }.Contains(status?.ToUpper())) {
+                // Added dynamic unqulified button
+                var uriSourceUQ = new Uri(@"/RollsMary.Share;Component/Resources/images/Unqualified.png", UriKind.Relative);
+                ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSourceUQ);
+                LabelExt3 = Lang.Action_Unqualified;
+                Ext3ActionType = "UNQUALIFIED";
+                Set_CommandVisibilty(CommandLst.Ext3Command);
+            }
         }
 
         public void ResetActionBarStatusButton() {

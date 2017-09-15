@@ -157,8 +157,16 @@ namespace RollsMary.Share.Global.Constants {
         /// value = "yyyy/MM/dd"
         /// </summary>
         public const string STR_DATE_YEAR_MONTH_DAY = "yyyy/MM/dd";
-
-
+        //Date Time
+        /// <summary>
+        /// value = "dddd"
+        /// </summary>
+        public const string STR_DATE_DAYOFWEEK = "dddd";
+        //Date Time
+        /// <summary>
+        /// value = "yyyy-MM-dd dddd"
+        /// </summary>
+        public const string STR_DATE_YEAR_MONTH_DAY_DAYOFWEEK = "yyyy-MM-dd dddd";
         //Date Time
         /// <summary>
         /// value = "dd/MM/yyyy"

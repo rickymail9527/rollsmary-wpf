@@ -27,6 +27,7 @@ AS
 		msv.wRegion,
 		lregion.wTitle as RegionTitle,
 		msv.wDefaultHotelCode,
+		msv.wCollectionPointCd,
 		msv.wCurrCode,
 		msv.wRemark,
 		msv.wStatus,

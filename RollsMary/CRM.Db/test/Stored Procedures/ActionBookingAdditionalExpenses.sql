@@ -6,6 +6,7 @@ CREATE PROCEDURE [test].[ActionBookingAdditionalExpenses]
 	@pActionType CHAR(1) , 
 	@pMainCompNo INT ,
 	@pNonceToken VARCHAR(64) ,
+	@pIsRelatedRefRid CHAR(1),
 	@pBookingRid BIGINT = 0 OUTPUT,
 	@pErrCode INT = 0 OUTPUT ,
 	@pErrMsg NVARCHAR(200) = '' OUTPUT	
@@ -31,7 +32,7 @@ BEGIN
 				IF @pXMLBooking IS NOT NULL
 					EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
 				IF @pXMLBookingAdditionalExpenses IS NOT NULL
-					EXEC [test].[SetBookingAdditionalExpenses] @pXMLBookingAdditionalExpenses, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;	
+					EXEC [test].[SetBookingAdditionalExpenses] @pXMLBookingAdditionalExpenses, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pIsRelatedRefRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;	
 				IF @pXMLVoucher IS NOT NULL
 					EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 				--EXEC [spa].[SetActivityLog] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 

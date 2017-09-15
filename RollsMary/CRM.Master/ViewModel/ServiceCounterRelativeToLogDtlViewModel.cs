@@ -202,7 +202,7 @@ namespace CRM.Master.ViewModel {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.CRM_TASKSHEETDTL;
             ModuleTitle = "CRM_TASKSHEETDTL";
-            TitleName = Lang.wCounterDiary;
+            TitleName = Lang.typeSERVICE_COUNTER_LOGBOOK_Core;
             base.Set_ViewModel();
         }
 
@@ -210,42 +210,57 @@ namespace CRM.Master.ViewModel {
             if (ParamIn.bActionType == ActionType.UPDATE) {
 
                 GetCounterLogLstResult result = ParamIn.bData as GetCounterLogLstResult;
-                ServiceCounter = result.wCompName;// ParamIn.bRefNo;
+                ServiceCounter = result.wCounterName;
+                ServiceCounterNo = result.wCounterCode;
                 WStatusName = ParamIn.bFlowCd;
-                ServiceDate = DateTime.Now.ToString("yyyy-MM-dd");
+                ServiceDate = ParamIn.bGuid; //DateTime.Now.ToString("yyyy-MM-dd");
                 ServiceCounterNo = result.wCompNo.ToString();
                 wTime = result.wEventDateTime.ToString("HH:mm:ss");
-                ServiceCounterLogData = new GetCounterLogLstResult();
-                ServiceCounterLogData.wUserName = result.wUserName;
-                ServiceCounterLogData.wEventDateTime = result.wEventDateTime;
-                ServiceCounterLogData.wIsImportantEvent = result.wIsImportantEvent;
-                ServiceCounterLogData.wEventStatus = result.wEventStatus;
-                ServiceCounterLogData.wLookUpTitle = result.wLookUpCode;
-                ServiceCounterLogData.wContent = result.wContent;
-                ServiceCounterLogData.wTitle = result.wTitle;
-                ServiceCounterLogData.RowID = result.RowID;
+                ServiceCounterLogData = new GetCounterLogLstResult {
+                    wCompRid = result.wCompRid,
+                    wCompNo = result.wCompNo,
+                    wCompName = result.wCompName,
+                    wCounterRid = result.wCounterRid,
+                    wCounterCode = result.wCounterCode,
+                    wCounterName = result.wCounterName,
+                    RowID = result.RowID,
+                    wUserName = result.wUserName,
+                    wEventDateTime = result.wEventDateTime,
+                    wIsImportantEvent = result.wIsImportantEvent,
+                    wEventStatus = result.wEventStatus,
+                    wLookUpTitle = result.wLookUpCode,
+                    wTitle = result.wTitle,
+                    wContent = result.wContent,
+                    wRelateAgentCodeIn = result.wRelateAgentCodeIn,
+                    wRelatePersonRid = result.wRelatePersonRid
+                };
                 UcUserVM.SetUsrData(result.wUserRid.HasValue ? result.wUserRid.Value : 0);
                 AgentCode = result.wRelateAgentCode;
-                ServiceCounterLogData.wRelateAgentCodeIn = result.wRelateAgentCodeIn;
                 cmbRelatedClientNameText = result.wRelatePersonName;
-                ServiceCounterLogData.wRelatePersonRid = result.wRelatePersonRid;
                 IsShow = result.wIsClosed == "N" ? "true" : "false";
                 if (result.wLogStatus == 'T') {
                     IsActive = false;
                 }
 
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-
-                ServiceCounter = ParamIn.bRefNo;
+                var result = ParamIn.bData as GetCounterLogLstResult;
+                ServiceCounter = result.wCounterName;
+                ServiceCounterNo = result.wCounterCode;
                 WStatusName = ParamIn.bFlowCd;
-                ServiceDate = DateTime.Now.ToString("yyyy-MM-dd");
-                ServiceCounterNo = ParamIn.bGuid;
-                ServiceCounterLogData = new GetCounterLogLstResult();
-                ServiceCounterLogData.wUserName = LoginInfo.wUserId;
-                ServiceCounterLogData.wEventDateTime = DateTime.Now;
-                ServiceCounterLogData.wIsImportantEvent = 'N';
-                ServiceCounterLogData.wEventStatus = "N";
-                ServiceCounterLogData.wLookUpTitle = "01";
+                ServiceDate = result.wEventDateTime.ToString("yyyy-MM-dd");
+                ServiceCounterLogData = new GetCounterLogLstResult {
+                    wCompRid = result.wCompRid,
+                    wCompNo = result.wCompNo,
+                    wCompName = result.wCompName,
+                    wCounterRid = result.wCounterRid,
+                    wCounterCode = result.wCounterCode,
+                    wCounterName = result.wCounterName,
+                    wUserName = LoginInfo.wUserId,
+                    wEventDateTime = result.wEventDateTime,
+                    wIsImportantEvent = 'N',
+                    wEventStatus = "N",
+                    wLookUpTitle = "01"
+                };
                 UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
                 wTime = "00:00:00";
                 IsShow = "true";
@@ -297,21 +312,21 @@ namespace CRM.Master.ViewModel {
         private void EditServiceCounterLog() {
             try {
                 var result = __repository.SetCounterLog(new SetCounterLogRt() {
-                    pLst = new[] { new SetCounterLogResult {
-                    RowID=ServiceCounterLogData.RowID,
-                    wCompNo=ServiceCounterNo,//int.Parse(ServiceCounterNo),
-                    wDeptCd=LoginInfo.wDept,
-                    wUserRid=(long)(UcUserVM.UsrData == null ? 0 : UcUserVM.UsrData.RowID),//
-                    wType=ServiceCounterLogData.wLookUpTitle,
-                    wRelateAgentCodeIn=ServiceCounterLogData.wRelateAgentCodeIn==null?"":ServiceCounterLogData.wRelateAgentCodeIn,
-                    wRelatePersonRid=(long)(ServiceCounterLogData.wRelatePersonRid==null?0:ServiceCounterLogData.wRelatePersonRid),
-                    wTitle=ServiceCounterLogData.wTitle,
-                    wContent=ServiceCounterLogData.wContent,
-                    wDateTime=ServiceCounterLogData.wEventDateTime,
-                    //wDateTime =Convert.ToDateTime(ServiceCounterLogData.wEventDateTime.ToString("yyyy-MM-dd ")+Convert.ToDateTime(wTime).ToString("HH:mm:ss")),
-                    wIsImportant=ServiceCounterLogData.wIsImportantEvent,
+                    pLst = new[] { new GetCounterLogResult {
+                    RowID = ServiceCounterLogData.RowID,
+                    wCompNo = ServiceCounterLogData.wCompNo ?? 0,
+                    wDeptCd = LoginInfo.wDept,
+                    wUserRid = UcUserVM.UsrData?.RowID ?? 0,
+                    wType = ServiceCounterLogData.wLookUpTitle,
+                    wRelateAgentCodeIn = ServiceCounterLogData.wRelateAgentCodeIn ?? string.Empty,
+                    wRelatePersonRid = ServiceCounterLogData.wRelatePersonRid ?? 0,
+                    wTitle = ServiceCounterLogData.wTitle,
+                    wContent = ServiceCounterLogData.wContent,
+                    wDateTime = ServiceCounterLogData.wEventDateTime,
+                    wIsImportant = ServiceCounterLogData.wIsImportantEvent,
+                    wIsProcessed =ServiceCounterLogData.wEventStatus,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                wIsProcessed =ServiceCounterLogData.wEventStatus
+                    wCounterRid = ServiceCounterLogData.wCounterRid ?? 0
                 }},
                     bActionType = 'U',
                     bMainCompNo = LoginInfo.wCompMainNo
@@ -327,22 +342,22 @@ namespace CRM.Master.ViewModel {
             try {
 
                 var result = __repository.SetCounterLog(new SetCounterLogRt() {
-                    pLst = new[] { new SetCounterLogResult {
-                    wCompNo=ServiceCounterNo,//int.Parse(ServiceCounterNo),
-                    wDeptCd=LoginInfo.wDept,
-                    wUserRid=(long)(UcUserVM.UsrData == null ? 0 : UcUserVM.UsrData.RowID),
-                    wType=ServiceCounterLogData.wLookUpTitle,
-                    wRelateAgentCodeIn=ServiceCounterLogData.wRelateAgentCodeIn==null?"":ServiceCounterLogData.wRelateAgentCodeIn,
-                    wRelatePersonRid=(long)(ServiceCounterLogData.wRelatePersonRid==null?0:ServiceCounterLogData.wRelatePersonRid),
+                    pLst = new[] { new GetCounterLogResult {
+                    wCompNo = ServiceCounterLogData.wCompNo ?? 0,
+                    wDeptCd = LoginInfo.wDept,
+                    wUserRid = UcUserVM.UsrData?.RowID ?? 0,
+                    wType = ServiceCounterLogData.wLookUpTitle,
+                    wRelateAgentCodeIn = ServiceCounterLogData.wRelateAgentCodeIn ?? string.Empty,
+                    wRelatePersonRid = ServiceCounterLogData.wRelatePersonRid ?? 0,
                     wTitle=ServiceCounterLogData.wTitle,
                     wContent=ServiceCounterLogData.wContent,
                     wDateTime = ServiceCounterLogData.wEventDateTime,
-                    //wDateTime =Convert.ToDateTime(ServiceCounterLogData.wEventDateTime.ToString("yyyy-MM-dd ")+Convert.ToDateTime(wTime).ToString("HH:mm:ss")),
                     wIsImportant=ServiceCounterLogData.wIsImportantEvent,
-                    wCrtBy=(long)LoginInfo.wUserRid.Value,
+                    wIsProcessed=ServiceCounterLogData.wEventStatus,
+                    wCrtBy = base.UpdateUserRid ?? 0,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wCrtDt=DateTime.Now,
-                    wIsProcessed=ServiceCounterLogData.wEventStatus
+                    wCrtDt=Convert.ToDateTime(ServiceDate),
+                    wCounterRid = ServiceCounterLogData.wCounterRid ?? 0
                 }},
                     bActionType = 'I',
                     bMainCompNo = LoginInfo.wCompMainNo

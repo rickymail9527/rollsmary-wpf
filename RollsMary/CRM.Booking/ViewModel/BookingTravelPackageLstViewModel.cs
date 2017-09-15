@@ -86,6 +86,10 @@ namespace CRM.Booking.ViewModel {
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList10VMItemPropertyChanged;
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingTravelPackageLstResult));
 
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
             if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
                 AddPropertyChangedForColumnCheckBox();
 
@@ -151,6 +155,34 @@ namespace CRM.Booking.ViewModel {
             CreatePopup(typeof(BookingTravelPackageDtlView), "", _param, true, ActionType.INSERT);
             LoadData();
             base.Run_AddCommand();
+        }
+        #endregion
+
+        #region Send SMS
+        private ICommand __sendSMS;
+        public ICommand sendSMS {
+            get {
+                if (__sendSMS == null)
+                    __sendSMS = new RelayCommand<object>((param) => SendSMS(param));
+
+                return __sendSMS;
+            }
+        }
+        private void SendSMS(object pRecord) {
+            try {
+                GetBookingTravelPackageLstResult _rec = pRecord as GetBookingTravelPackageLstResult;
+                // Send SMS
+                CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
+                    bPageActionType = SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING,
+                    bRowID = _rec.wBookingRid,
+                    bRefNo = "SMS_CRM_TRAVELPACKAGEBOOKING"
+                }, true);
+                //-----------------------------------------------------------------
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Travel Package Booking", ex.Message));
+            } finally {
+                IsBusy = false;
+            }
         }
         #endregion
 
@@ -953,9 +985,6 @@ namespace CRM.Booking.ViewModel {
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
                             pUcList_ShowType = UcListShowType.CheckBox
                         });
-
-                    __spvm.PropertyChanged -= SPVM_PropertyChanged;
-                    __spvm.PropertyChanged += SPVM_PropertyChanged;
 
                     __spvm.UcAgentCodeVM.IsPopup = false;
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;

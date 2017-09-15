@@ -36,9 +36,9 @@ AS
 	;
         WITH    cteRollingAmt
                   AS ( SELECT   wAgentCodeIn ,
-                                wGroupRollingHKD = SUM(wRollingHKD + wRollingInstantSettledHKD) ,
+                                wGroupRollingHKD = SUM(wRollingHKD - wRollingInstantSettledHKD) ,
                                 wCompRollingHKD = SUM(CASE WHEN wCompNo = @vCompNo
-                                                           THEN wRollingHKD + wRollingInstantSettledHKD
+                                                           THEN wRollingHKD - wRollingInstantSettledHKD
                                                            ELSE 0
                                                       END)
                        FROM     RollsMary.dbo.mAgentBalRollingMth

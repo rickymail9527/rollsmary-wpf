@@ -105,12 +105,6 @@
                             </GridViewColumn>
                             <!--  要求場館  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRequestedServiceCounter}" Header="{x:Static lang:Lang.txtQueryRequestedServiceCounter}" />
-                            <!--  使用戶口  -->
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
-                            <!--  本月集團轉碼(萬)  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wGroupRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryGroupRollingHKD}" />
-                            <!--  本月本館轉碼(萬)  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wCompRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryCompRollingHKD}" />
                             <!--  拒絕派房  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsRejected}">
                                 <GridViewColumn.CellTemplate>
@@ -122,16 +116,27 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <!--  要求部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
-                            <!--  要求同事  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
-                            <!--  代訂人  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wAsstBooker}" Header="{x:Static lang:Lang.txtQueryAsstBooker}" />
-                            <!--  代訂人電話  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wAssBookerTel}" Header="{x:Static lang:Lang.txtQueryAsstBookerTel}" />
+                            <!--  使用戶口  -->
+                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
+                            <!--  本月集團轉碼(萬)  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wGroupRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryGroupRollingHKD}" />
+                            <!--  本月本館轉碼(萬)  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wCompRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryCompRollingHKD}" />
+                            <!--  是否接受外館酒店  -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsAgentHotel}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox
+                                            HorizontalAlignment="Center"
+                                            IsChecked="{Binding wIsAgentHotel, Converter={StaticResource CharYOrNToBoolConverter}}"
+                                            IsEnabled="False" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--  地區  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRegion, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='REGION'}" Header="{x:Static lang:Lang.txtQueryRegion}" />
+                            <!--  已派房  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wRoomAssigned}" Header="{x:Static lang:Lang.txtQueryRoomAssigned}" />
                             <!--  要求酒店  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryHotelRequest}">
                                 <GridViewColumn.CellTemplate>
@@ -146,18 +151,14 @@
                             </GridViewColumn>
                             <!--  床類  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wBedType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='BED_TYPE'}" Header="{x:Static lang:Lang.txtQueryBedType}" />
-                            <!--  數量  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wNumberOfRoom}" Header="{x:Static lang:Lang.txtQueryNumberOfRoom}" />
                             <!--  入住日期  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryStartDate}" />
                             <!--  退房日期  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryEndDate}" />
                             <!--  日數  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDayOfStay}" Header="{x:Static lang:Lang.txtQueryDayOfStay}" />
-                            <!--  備註  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
-                            <!--  已派房  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRoomAssigned}" Header="{x:Static lang:Lang.txtQueryRoomAssigned}" />
+                            <!--  狀態  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryStatus}" />
                             <!--  已鎖單  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsLock}">
                                 <GridViewColumn.CellTemplate>
@@ -169,25 +170,24 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <!--  狀態  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryStatus}" />
+                            <!--  備註  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
+                            <!--  要求部門  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
+                            <!--  要求同事  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
+                            <!--  代訂人  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wAsstBooker}" Header="{x:Static lang:Lang.txtQueryAsstBooker}" />
+                            <!--  代訂人電話  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wAssBookerTel}" Header="{x:Static lang:Lang.txtQueryAsstBookerTel}" />
                             <!--  建立日期  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                            <!--  數量  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wNumberOfRoom}" Header="{x:Static lang:Lang.txtQueryNumberOfRoom}" />
                             <!--  經手人  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                             <!--  經手日期  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
-                            <!--  是否接受外館酒店  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsAgentHotel}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <CheckBox
-                                            HorizontalAlignment="Center"
-                                            IsChecked="{Binding wIsAgentHotel, Converter={StaticResource CharYOrNToBoolConverter}}"
-                                            IsEnabled="False" />
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

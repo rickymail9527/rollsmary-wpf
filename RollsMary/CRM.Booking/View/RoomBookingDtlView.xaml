@@ -15,6 +15,8 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     x:Name="HRDV"
+    Width="1275"
+    MaxWidth="1275"
     Padding="10">
     <DockPanel>
         <DockPanel.Resources>
@@ -547,19 +549,19 @@
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wCheckoutRemarks}" />
+                                            <Run Text="{x:Static lang:Lang.wCheckoutRemarks}" />
                                         </TextBlock>
                                         <TextBox
-                                        Width="190"
-                                        Height="70"
-                                        Margin="5,0,0,0"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Center"
-                                        AcceptsReturn="True"
-                                        Style="{StaticResource TextBoxMultiple}"
-                                        Text="{Binding RoomBookingDetailsResultData.wCheckoutRemarks}"
-                                        TextWrapping="Wrap"
-                                        VerticalScrollBarVisibility="Auto" />
+                                            Width="190"
+                                            Height="70"
+                                            Margin="5,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            AcceptsReturn="True"
+                                            Style="{StaticResource TextBoxMultiple}"
+                                            Text="{Binding RoomBookingDetailsResultData.wCheckoutRemarks}"
+                                            TextWrapping="Wrap"
+                                            VerticalScrollBarVisibility="Auto" />
                                     </StackPanel>
                                 </StackPanel>
                             </StackPanel>

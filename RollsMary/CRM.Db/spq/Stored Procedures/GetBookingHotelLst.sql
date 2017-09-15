@@ -1,12 +1,15 @@
 ﻿
+
 CREATE PROCEDURE [spq].[GetBookingHotelLst]
 	(
 	  @pRefNo VARCHAR(30) ,
 	  @pRegion VARCHAR(3) ,
       @pDebitCounterRidXML XML ,	        
       @pDebitAgentCodeIn VARCHAR(14) ,
-	  @pStartDate DATETIME2 ,
-	  @pEndDate DATETIME2 ,
+	  @pFromStartDate DATETIME2 ,
+	  @pToStartDate DATETIME2 ,
+	  @pFromEndDate DATETIME2 ,
+	  @pToEndDate DATETIME2 ,
 	  @pBookingStatus VARCHAR(5) ,
 	  @pSort VARCHAR(200) ,
       @pPageSize INT ,
@@ -20,11 +23,7 @@ AS
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;  
 
-		DECLARE @vFromStartDate AS DATETIME2 = '0001-01-01',
-				@vToStartDate AS DATETIME2 = '9999-12-31',
-				@vFromEndDate AS DATETIME2 = '0001-01-01',
-				@vToEndDate AS DATETIME2 = '9999-12-31',
-				@vDebitCounterRidCount AS INT;
+		DECLARE @vDebitCounterRidCount AS INT;
 
 		DECLARE @vData_DebitCounterRid AS TABLE (
 			SelectionItem BIGINT
@@ -43,16 +42,10 @@ AS
 		SET @pRefNo = ISNULL(@pRefNo, '');
 		SET @pRegion = ISNULL(@pRegion, '');
         SET @pDebitAgentCodeIn = ISNULL(@pDebitAgentCodeIn, '');
-		IF @pStartDate IS NOT NULL
-		   BEGIN
-			   SET @vFromStartDate = @pStartDate;
-			   SET @vToStartDate = DATEADD(dd, 1, @pStartDate);
-		   END;
-		IF @pEndDate IS NOT NULL
-		   BEGIN
-			   SET @vFromEndDate = @pEndDate;
-			   SET @vToEndDate = DATEADD(dd, 1, @pEndDate);
-		   END;
+		SET @pFromStartDate = ISNULL(@pFromStartDate, '0001-01-01');
+		SET @pToStartDate = ISNULL(@pToStartDate, '9999-12-31');
+		SET @pFromEndDate = ISNULL(@pFromEndDate, '0001-01-01');
+		SET @pToEndDate = ISNULL(@pToEndDate, '9999-12-31');
         SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
                           ELSE @pSort
                      END;
@@ -134,11 +127,11 @@ AS
                                 AND ( @pDebitAgentCodeIn = ''
                                       OR @pDebitAgentCodeIn = eb.wDebitAgentCodeIn
                                     )
-								AND ( @vFromStartDate <= ebh.wStartDate
-									  AND @vToStartDate >= ebh.wEndDate
+								AND ( @pFromStartDate <= ebh.wStartDate
+									  AND @pToStartDate >= ebh.wEndDate
 									)
-								AND ( @vFromEndDate <= ebh.wEndDate
-									  AND @vToEndDate >= ebh.wEndDate
+								AND ( @pFromEndDate <= ebh.wEndDate
+									  AND @pToEndDate >= ebh.wEndDate
 									)
                      ),
                 tCount

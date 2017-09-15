@@ -309,8 +309,7 @@ AS
             ORDER BY 1 ,
                     2 ,
                     3;
-
-        ;
+        
         WITH    cteAgencyAllotmentHotel
                   AS ( SELECT  --b.wRefNo ,
                                 hc.RowID ,
@@ -319,12 +318,16 @@ AS
                                   FROM      dbo.eHotelCheckIn hci
                                   WHERE     wRoomBookingRid = br.RowID
                                             AND hci.wStatus = 'A'
+                                            AND hc.wNewEndDate > hci.wBookingDate
+                                            AND hc.wNewStartDate <= hci.wBookingDate
                                 ) AS wSupposedTotalAmount ,
                                 hc.wTotalCost ,
                                 ( SELECT    SUM(hci.wCost)
                                   FROM      dbo.eHotelCheckIn hci
                                   WHERE     wRoomBookingRid = br.RowID
                                             AND hci.wStatus = 'A'
+                                            AND hc.wNewEndDate > hci.wBookingDate
+                                            AND hc.wNewStartDate <= hci.wBookingDate
                                 ) AS wSupposedTotalCost
                        FROM     dbo.eHotelChange hc
                                 INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
@@ -342,7 +345,7 @@ AS
             INTO    #TempRecalAgencyAllotmentHotelChange
             FROM    cteAgencyAllotmentHotel cteAAH
             WHERE   cteAAH.wTotalAmount <> cteAAH.wSupposedTotalAmount
-                    AND cteAAH.wTotalCost <> cteAAH.wSupposedTotalCost;
+                    OR cteAAH.wTotalCost <> cteAAH.wSupposedTotalCost;
         
 
 		-----------Recal Confirm Payment by eAllotmentHotelDaily-------------			 
@@ -409,9 +412,10 @@ AS
                                 ) AS wSupposedTotalCost
                        FROM     dbo.eHotelChange hc
                                 INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
-                                INNER JOIN dbo.mAllotmentGroupDtl agd ON agd.wCounterRid = br.wCounterRid AND br.wAllotmentGroupRid = agd.wAllotmentGroupRid
-			                --INNER JOIN dbo.eBooking b ON b.RowID = br.wBookingRid
-			                --                             AND b.wBookingType = 'ROOM'
+                                INNER JOIN dbo.eBooking b ON b.RowID = br.wBookingRid
+                                INNER JOIN dbo.mAllotmentGroupDtl agd ON agd.wCounterRid = b.wDebitCounterRid
+                                                              AND br.wAllotmentGroupRid = agd.wAllotmentGroupRid
+                                                              AND agd.wStatus = 'A'
                                 INNER JOIN dbo.mHotel h ON h.RowID = br.wHotelRid
                        WHERE    wUseAgencyAllotment <> 'Y'
                                 AND hc.wAction = 'C'
@@ -446,6 +450,8 @@ AS
                 INNER JOIN #TempRecalAgencyAllotmentHotelChange temp ON hc.RowID = temp.RowID
         WHERE   ( hc.wTotalAmount <> temp.wSupposedTotalAmount
                   OR hc.wTotalCost <> temp.wSupposedTotalCost
+                  OR hc.wAmountChange <> temp.wSupposedTotalAmount
+                  OR hc.wCostChange <> temp.wSupposedTotalCost
                 )
         ORDER BY 1 ,
                 2 ,
@@ -458,6 +464,8 @@ AS
                 INNER JOIN #TempRecalConfirmPaymentByAllotmentHotelDaily temp ON hc.RowID = temp.RowID
         WHERE   ( hc.wTotalAmount <> temp.wSupposedTotalAmount
                   OR hc.wTotalCost <> temp.wSupposedTotalCost
+                  OR hc.wAmountChange <> temp.wSupposedTotalAmount
+                  OR hc.wCostChange <> temp.wSupposedTotalCost
                 )
         ORDER BY 1 ,
                 2;
@@ -479,11 +487,15 @@ AS
 				--------hc.wTotalCost = temp.wSupposedTotalCost---Recal HotelChange AgencyAllotment-------------
                 UPDATE  hc
                 SET     hc.wTotalAmount = temp.wSupposedTotalAmount ,
-                        hc.wTotalCost = temp.wSupposedTotalCost
+                        hc.wTotalCost = temp.wSupposedTotalCost ,
+                        hc.wAmountChange = temp.wSupposedTotalAmount ,
+                        hc.wCostChange = temp.wSupposedTotalCost
                 FROM    dbo.eHotelChange hc
                         INNER JOIN #TempRecalAgencyAllotmentHotelChange temp ON hc.RowID = temp.RowID
                 WHERE   ( hc.wTotalAmount <> temp.wSupposedTotalAmount
                           OR hc.wTotalCost <> temp.wSupposedTotalCost
+                          OR hc.wAmountChange <> temp.wSupposedTotalAmount
+                          OR hc.wCostChange <> temp.wSupposedTotalCost
                         )
                         AND temp.wSupposedTotalAmount IS NOT NULL
                         AND temp.wSupposedTotalCost IS NOT NULL;
@@ -574,7 +586,9 @@ AS
 			-----------Recal Confirm Payment by eAllotmentHotelDaily-------------	
                 UPDATE  hc
                 SET     hc.wTotalAmount = temp.wSupposedTotalAmount ,
-                        hc.wTotalCost = temp.wSupposedTotalCost
+                        hc.wTotalCost = temp.wSupposedTotalCost ,
+                        hc.wAmountChange = temp.wSupposedTotalAmount ,
+                        hc.wCostChange = temp.wSupposedTotalCost
                 FROM    dbo.eHotelChange hc
                         INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
                         INNER JOIN dbo.eBooking b ON b.RowID = br.wBookingRid
@@ -583,6 +597,8 @@ AS
                         AND temp.wSupposedTotalCost IS NOT NULL
                         AND ( hc.wTotalAmount <> temp.wSupposedTotalAmount
                               OR hc.wTotalCost <> temp.wSupposedTotalCost
+                              OR hc.wAmountChange <> temp.wSupposedTotalAmount
+                              OR hc.wCostChange <> temp.wSupposedTotalCost
                             );
 
             END;
@@ -592,6 +608,9 @@ AS
 
         IF OBJECT_ID('tempdb..#TempRecalAgencyAllotmentHotelChange') IS NOT NULL
             DROP TABLE #TempRecalAgencyAllotmentHotelChange;
+
+        IF OBJECT_ID('tempdb..#TempRecalConfirmPaymentByAllotmentHotelDaily') IS NOT NULL
+            DROP TABLE #TempRecalConfirmPaymentByAllotmentHotelDaily;			
 
         IF OBJECT_ID('tempdb..#TempRecalBookingRoom') IS NOT NULL
             DROP TABLE #TempRecalBookingRoom;

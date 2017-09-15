@@ -906,8 +906,6 @@ namespace CRM.Booking.ViewModel {
                 UcTravelPackageVM.IsEnable = true;
                 // Booking Date fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
-                //UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
                 //Debit Date Control
                 UCDebitDateVM.IsCancelVisible = true;
@@ -939,8 +937,6 @@ namespace CRM.Booking.ViewModel {
                 //UcExpireDateVM.wIsEnabled = false;
                 // Booking Date fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
-                //UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
                 //Debit Date Control
                 UCDebitDateVM.IsCancelVisible = false;
@@ -971,8 +967,6 @@ namespace CRM.Booking.ViewModel {
 
                 // Booking Date fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
-                //UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
                 IsAdditionalEnable = true;
                 IsPaymentInProgress = false;
@@ -1899,7 +1893,8 @@ namespace CRM.Booking.ViewModel {
                 additionalExpenseServiceCounter.wDepartmentRequested = AdditionalExpBookingResultData.wReqDepartment;
                 additionalExpenseServiceCounter.wReqStrCounter = AdditionalExpBookingResultData.wReqCounterRid.ToString();
                 additionalExpenseServiceCounter.wStaffRequested = AdditionalExpBookingResultData.wReqUserRid.ToString();
-                additionalExpenseServiceCounter.wDebitDate = DateTime.Now;
+                additionalExpenseServiceCounter.wDebitDate = AdditionalExpBookingResultData.wDebitDt;
+                additionalExpenseServiceCounter.wExpDt = AdditionalExpBookingResultData.wExpDt;
                 additionalExpenseServiceCounter.wDeptFollwedCd = AdditionalExpBookingResultData.wDeptFollwedCd;
                 additionalExpenseServiceCounter.wStaffTelephone = AdditionalExpBookingResultData.wStaffTelephone;
                 additionalExpenseServiceCounter.wStaffFollwedRid = AdditionalExpBookingResultData.wStaffFollwedRid;
@@ -1936,6 +1931,7 @@ namespace CRM.Booking.ViewModel {
                             tmpAdditionalExpenseInfo.wDebitServiceCounter = result.wDebitServiceCounter;
                             tmpAdditionalExpenseInfo.wDebitAccount = result.wDebitAccount;
                             tmpAdditionalExpenseInfo.wDebitClient = result.wDebitClient;
+                            
 
                             tmpAdditionalExpenseInfo.PaymentMethodName = result.PaymentMethodName;
                             tmpAdditionalExpenseInfo.wExpenseTypeName = result.wExpenseTypeName;

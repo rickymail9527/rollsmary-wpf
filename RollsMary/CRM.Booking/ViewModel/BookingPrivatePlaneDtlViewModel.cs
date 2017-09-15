@@ -537,8 +537,6 @@ namespace CRM.Booking.ViewModel {
 
             UCDebitDateVM.IsCancelReasonEnable = true;
             UCDebitDateVM.IsCancelVisible = true;
-            //Alfred
-            //UCDebitDateVM.IsDebitDateEnable = false;
             UCDebitDateVM.IsDebitDateEnable = false;
             UCDebitDateVM.IsExpenseDateEnable = false;
             UCDebitDateVM.IsCancelDebitVisible = false;
@@ -626,8 +624,6 @@ namespace CRM.Booking.ViewModel {
             // Booking Date fields
             UCDebitDateVM.IsEnable = false;
             UCDebitDateVM.IsExpenseDateEnable = false;
-            //Alfred
-            //UCDebitDateVM.IsDebitDateEnable = false;
             UCDebitDateVM.IsDebitDateEnable = false;
 
             IsVisible = true;

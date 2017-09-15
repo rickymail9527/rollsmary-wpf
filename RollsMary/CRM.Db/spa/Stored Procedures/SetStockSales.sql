@@ -75,7 +75,8 @@ AS
 
             IF EXISTS ( SELECT  1
                         FROM    eStockSales ss
-                                INNER JOIN #sDataSet_SetStockSales ds ON ss.wRefNo = ds.wRefNo  and ss.wStatus=ds.wStatus
+                                INNER JOIN #sDataSet_SetStockSales ds ON ss.wRefNo = ds.wRefNo
+                                                              AND ss.wStatus = ds.wStatus
                                                               AND ds.RecordState = 'I' )
                 BEGIN
 			 ;
@@ -92,9 +93,13 @@ AS
                         WHERE   RecordState = 'I' )
                 BEGIN
 
-					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeStockSalesRefNo') AND type = 'SO') BEGIN
-						CREATE SEQUENCE seqeStockSalesRefNo START WITH 1 INCREMENT BY 1 MAXVALUE 9999999 CYCLE
-					END								
+                    IF NOT EXISTS ( SELECT  1
+                                    FROM    sys.objects
+                                    WHERE   object_id = OBJECT_ID('seqeStockSalesRefNo')
+                                            AND type = 'SO' )
+                        BEGIN
+                            CREATE SEQUENCE seqeStockSalesRefNo START WITH 1 INCREMENT BY 1 MAXVALUE 9999999 CYCLE
+                        END								
 
 					-- Set RowID by Sequence , wRefNo Auto Generate (yymmdd +sequence)
                     UPDATE  #sDataSet_SetStockSales
@@ -113,8 +118,10 @@ AS
                                     EXEC spq.GetRowID @pMainCompNo,
                                         @sThisTableName, @sRowID OUTPUT;
                                     UPDATE  #sDataSet_SetStockSales
-                                    SET     RowID = @sRowID,
-											wRefNo = CONVERT(VARCHAR(6), SYSDATETIME(), 12) + FORMAT(NEXT VALUE FOR dbo.seqeStockSalesRefNo, '0000000')
+                                    SET     RowID = @sRowID ,
+                                            wRefNo = CONVERT(VARCHAR(6), SYSDATETIME(), 12)
+                                            + FORMAT(NEXT VALUE FOR dbo.seqeStockSalesRefNo,
+                                                     '0000000')
                                     WHERE   wRowNum = @sRuningIndex;
                                 END;
                             SET @sRuningIndex = @sRuningIndex + 1;
@@ -126,8 +133,8 @@ AS
                               wRefNo ,
                               wPaymentMethod ,
                               wSalesDt ,
-							  wSalesDeptCd , 
-							  wSalesmanRid ,                             
+                              wSalesDeptCd ,
+                              wSalesmanRid ,
                               wDebitAgentCodeIn ,
                               wRecipientAgentCodeIn ,
                               wSalesTotalPrice ,
@@ -143,8 +150,8 @@ AS
                                     wRefNo ,
                                     wPaymentMethod ,
                                     wSalesDt ,
-                                    wSalesDeptCd , 
-									wSalesmanRid , 
+                                    wSalesDeptCd ,
+                                    wSalesmanRid ,
                                     wDebitAgentCodeIn ,
                                     wRecipientAgentCodeIn ,
                                     wSalesTotalPrice ,
@@ -167,8 +174,8 @@ AS
                             wRefNo = tmp.wRefNo ,
                             wPaymentMethod = tmp.wPaymentMethod ,
                             wSalesDt = tmp.wSalesDt ,
-                            wSalesDeptCd = tmp.wSalesDeptCd , 
-							wSalesmanRid =tmp.wSalesmanRid ,                             
+                            wSalesDeptCd = tmp.wSalesDeptCd ,
+                            wSalesmanRid = tmp.wSalesmanRid ,
                             wDebitAgentCodeIn = tmp.wDebitAgentCodeIn ,
                             wRecipientAgentCodeIn = tmp.wRecipientAgentCodeIn ,
                             wSalesTotalPrice = tmp.wSalesTotalPrice ,
@@ -194,7 +201,8 @@ AS
                 END;          
 
 			-- Recal Inventory
-            SET @sRecalInventoryXML = ( SELECT  ssd.wItemRid ,
+            SET @sRecalInventoryXML = ( SELECT  DISTINCT
+                                                ssd.wItemRid ,
                                                 CAST(0 AS BIGINT) AS wInWarehouseRid ,
                                                 tmp.wOutWarehouseRid ,
                                                 ssi.wPurchaseRid

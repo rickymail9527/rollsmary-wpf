@@ -9,7 +9,7 @@ AS
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;     
 			
-		SET @pLangCd = LOWER(@pLangCd); 
+        SET @pLangCd = LOWER(@pLangCd); 
 
         WITH    ctePassengerData
                   AS ( SELECT   CASE WHEN @pLangCd = 'en-gb' THEN p.wEName
@@ -19,9 +19,9 @@ AS
                                 LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
                        WHERE    pd.wBookingRid = @pBookingRid
                      )
-            SELECT  cis.RowID ,
-                    cis.wBookingRid ,                    
-					cis.wDepartDt ,
+            SELECT  cis.RowId ,
+                    cis.wBookingRid ,
+                    cis.wDepartDt ,
                     cis.wExpAmt ,
                     cis.wTotalAmt ,
                     cis.wPaymentMethod ,
@@ -29,11 +29,12 @@ AS
                     cis.wCurrCode ,
                     cis.wExtraFee ,
                     cis.wRemark ,
-                    cis.wBookingStatus,
+                    cis.wBookingStatus ,
                     cis.wTicketCollectionRid ,
                     cis.wBookingDateRid ,
                     cis.wServiceCounterRid ,
-					sc_ci.wCode AS wCheckInServiceCounterCode ,
+					cis.wArrivalTimeToG15nG16 ,
+                    sc_ci.wCode AS wCheckInServiceCounterCode ,
                     sc_ci.wSMSName AS wCheckInServiceCounterName ,
                     cis.wOrderNo ,
                     b.wBookingType ,
@@ -85,7 +86,10 @@ AS
                             XML PATH('')
                           ), 1, 1, '') AS wPassengerName ,
                     scc.wTel AS wServiceCounterTel ,
-                    sc.wSMSName AS wServiceCounterName
+                    sc.wSMSName AS wServiceCounterName ,
+                    etc.wTicCollPoint ,
+                    etc.wCollDate ,
+                    mtc.wName AS wTicCollPointName
             FROM    dbo.eBookingCheckInService cis
                     LEFT JOIN CRM.dbo.eBooking b ON cis.wBookingRid = b.RowID
                     LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
@@ -93,8 +97,13 @@ AS
                     LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
-                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
-					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
-                    LEFT JOIN CRM.dbo.mServiceCounter sc_ci ON sc_ci.RowID = cis.wServiceCounterRid AND sc_ci.wStatus = 'A'
+                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
+                                                            AND sc.wStatus = 'A'
+                    LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
+                                                              AND scc.wContactType = 'CSSMS'
+                    LEFT JOIN CRM.dbo.mServiceCounter sc_ci ON sc_ci.RowID = cis.wServiceCounterRid
+                                                              AND sc_ci.wStatus = 'A'
+                    LEFT JOIN CRM.dbo.eTicketCollection etc ON etc.wBookingRid = cis.wBookingRid
+                    LEFT JOIN CRM.dbo.mTicketCollectionPoint mtc ON mtc.wCode = etc.wTicCollPoint
             WHERE   b.RowID = @pBookingRid;
     END;

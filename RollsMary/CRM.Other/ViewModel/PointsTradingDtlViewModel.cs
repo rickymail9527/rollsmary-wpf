@@ -310,6 +310,7 @@ namespace CRM.Other.ViewModel {
             _param.bPageActionType = "EditPointsTradingHistoryDetail";
             _param.bData = (GetPointsTradingHistoryLstResult)pRecord;
             CreatePopup(typeof(PointsTradingHistoryDtlView), "", _param, true, ActionType.UPDATE);
+            LoadPointsTrading(PointsTradingRid);
             LoadPointsTradingHistoryLstData(PointsTradingResultData.RowID);
         }
         public override void Preload() {
@@ -491,7 +492,7 @@ namespace CRM.Other.ViewModel {
             }
             base.Run_SaveCommand();
         }
-      
+
         private bool SaveResults() {
             try {
                 PointsTradingResultData.RowID = PointsTradingRid;
@@ -499,11 +500,13 @@ namespace CRM.Other.ViewModel {
                 PointsTradingResultData.wPointsType = SelectedPointsType;
                 PointsTradingResultData.wTradingType = SelectedTradingType;
 
-                PointsTradingResultData.wCrtBy = UcUserVM.UsrData.RowID;
+                if (ParamIn.bActionType == ActionType.INSERT) {
+                    PointsTradingResultData.wCrtBy = base.UpdateUserRid ?? 0;
+                }
 
+                PointsTradingResultData.wUpdBy = base.UpdateUserRid ?? 0;
                 PointsTradingResultData.wTradingStatus = SelectedTradingStatus;
 
-                PointsTradingResultData.wUpdBy = (long)LoginInfo.wUserRid;
 
                 SetPointsTradingRt _rt = new SetPointsTradingRt();
                 GetPointsTradingResult[] _lst = new GetPointsTradingResult[1];

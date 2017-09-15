@@ -363,6 +363,7 @@
     <Compile Include="ResponseModels\Master\GetAllotmentHotelDtlRp.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ResponseModels\Master\SetServerCounterLogRp.cs" />
     <Compile Include="ResponseModels\Master\SetVoucherRp.cs" />
     <Compile Include="ResponseModels\Other\GetAgentAuthList_ByAgentCodeRp.cs" />
     <Compile Include="ResponseModels\Other\GetCompByUserRidRp.cs" />

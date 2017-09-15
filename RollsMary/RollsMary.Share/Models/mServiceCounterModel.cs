@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace RollsMary.Share.Models {
+﻿namespace RollsMary.Share.Models {
 
     public class mServiceCounterModel {
         public long RowID { get; set; }
@@ -17,6 +15,8 @@ namespace RollsMary.Share.Models {
 
         public string wDefaultHotelCode { get; set; }
 
+        public string wCollectionPointCd { get; set; }
+
         public string wCurrCode { get; set; }
 
         public string wRemark { get; set; }
@@ -26,6 +26,6 @@ namespace RollsMary.Share.Models {
         public int wSeqNo { get; set; }
 
         //public DateTime wCreateDate { get; set; }          
-        
+
     }
 }

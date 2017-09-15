@@ -84,11 +84,11 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wAmtDone}" DisplayMemberBinding="{Binding wAmtDone, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>                                                      
                             <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCodeIn_Display}"/>                           
                             <GridViewColumn Header="{x:Static lang:Lang.wPointsType}" DisplayMemberBinding="{Binding wPointsType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TYPE'}"/>                     
-                            <GridViewColumn Header="{x:Static lang:Lang.wTradingType}" DisplayMemberBinding="{Binding wTradingType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TRADING_TYPE'}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wCollectBy}" DisplayMemberBinding="{Binding wCrtByCName}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wTradingType}" DisplayMemberBinding="{Binding wTradingType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TRADING_TYPE'}"/>                            
                             <GridViewColumn Header="{x:Static lang:Lang.wTargetDiscount}" DisplayMemberBinding="{Binding wTargetDiscountRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wFollowStaff}" DisplayMemberBinding="{Binding wCrtByCName}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wTradingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TRADING_STATUS'}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByName}"/>
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

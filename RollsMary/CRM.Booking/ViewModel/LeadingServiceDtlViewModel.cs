@@ -22,7 +22,7 @@ using System.Windows;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-    class LeadingServiceDtlViewModel : BookingBase {
+    class LeadingServiceDtlViewModel :BookingBase {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
@@ -517,7 +517,6 @@ namespace CRM.Booking.ViewModel {
 
                 // Booking Date fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
                 UCDebitDateVM.IsDebitDateEnable = false;
                 if (status.ToLower().Equals("cl")) {
                     UCDebitDateVM.IsCancelReasonEnable = true;
@@ -560,7 +559,6 @@ namespace CRM.Booking.ViewModel {
 
                 // Booking Date fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
                 UCDebitDateVM.IsDebitDateEnable = false;
 
                 //Debit Date Control
@@ -602,7 +600,6 @@ namespace CRM.Booking.ViewModel {
 
                 // Booking Date fields
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
                 UCDebitDateVM.IsDebitDateEnable = false;
 
                 //Booking Details
@@ -637,6 +634,7 @@ namespace CRM.Booking.ViewModel {
 
             List<Task> _taskList = new List<Task>();
             _taskList.Add(Task.Factory.StartNew(() => LoadData()));
+            Task.WaitAll(_taskList.ToArray());
 
             Set_CommandEnable(CommandLst.AddCommand, false);
             //Set_CommandEnable(CommandLst.SearchCommand, true);
@@ -704,8 +702,7 @@ namespace CRM.Booking.ViewModel {
                     BookingLeadingResultData.wStartDt = DateTime.Now;
 
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    //暂时隐藏
-                    //IsShowCopy = Visibility.Visible;
+                    IsShowCopy = Visibility.Visible;
                     GetBookingLeadingRp _lrp = __repository.GetBookingLeading(new GetBookingLeadingRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang });
                     if (_lrp.msg.Equals("OK") && _lrp.wRecordCount > 0) {
                         ParamIn.bData = _lrp.wLst.FirstOrDefault();
@@ -758,41 +755,24 @@ namespace CRM.Booking.ViewModel {
                         TaskSheetLstRt.pRelatedType = "eBooking";
                     }
                 } else if (ParamIn.bActionType.Equals(ActionType.COPY)) {
-                    GetBookingLeadingRp _lrp = __repository.GetBookingLeading(new GetBookingLeadingRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang });
-                    if (_lrp.msg.Equals("OK") && _lrp.wRecordCount > 0) {
-                        ParamIn.bData = _lrp.wLst.FirstOrDefault();
-                    }
+                    UcStrCounterAndAccountVM.IsEnable = true;
+                    UCDebitDateVM.IsEnable = true;
 
-                    __oldLeadingResult = (GetBookingLeadingResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
-
-                    GetBookingLeadingResult _result = (ParamIn.bData as GetBookingLeadingResult);
-                    GetDocumentByRefTableRt.pRefRID = _result.wBookingRid;
-                    GetDocumentByRefTableRt.pRefTable = "eBooking";
-                    BookingLeadingResultData.RowID = _result.RowID;
-                    IsBusy = true;
-                    try {
-                        GetBookingRp _rp = __repository.GetBooking(new GetBookingRt() { pBookingId = _result.wBookingRid });
-                        if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
-                            BookingResultData = _rp.wLst.FirstOrDefault();
-                            __oldBookingResult = (GetBookingResult)RollsMary.Share.Utils.CloneObject(BookingResultData);
-                            LoadBookingDetailData();
-                            LoadBookingLeadingData();
-                            BookingLeadingResultData.wBookingStatus = "";
-                            StatusName = "";
-                            BookingLeadingResultData.wBookingRid = -1;
-                            BookingLeadingResultData.wRefNo = "";
-                            BookingResultData.wRefNo = "";
-                            UCDebitDateVM.wDebitDate = DateTime.Now;
-                            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
-                            UCDebitDateVM.UcUpdatedbyVM.IsShow = false;
-                        } else {
-                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                        }
-                    } catch (Exception ex) {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Leading Service Detail", ParamIn.bActionType.ToString(), ex.Message));
-                    } finally {
-                        IsBusy = false;
-                    }
+                    ActionBookingLeadingRt actionBooking = ParamIn.bData as ActionBookingLeadingRt;
+                    GetBookingResult tempResult = new GetBookingResult();
+                    RollsMary.Share.Utils.CopyClassProperties(actionBooking.pBookingResult, ref tempResult);
+                    BookingResultData = tempResult;
+                    ParamIn.bData = actionBooking.pBookingLeadingResult;
+                    LoadBookingLeadingData();
+                    __oldBookingResult = (GetBookingResult)RollsMary.Share.Utils.CloneObject(BookingResultData);
+                    __oldLeadingResult = (GetBookingLeadingResult)RollsMary.Share.Utils.CloneObject(BookingLeadingResultData);
+                    
+                    LoadBookingDetailData();
+                    StatusName = StatusLst.Find(x => x.Key == "P").Title;
+                    UCDebitDateVM.wDebitDate = DateTime.Now;
+                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+                    UCDebitDateVM.UcUpdatedbyVM.IsShow = false;
+                    
                     ParamIn.bActionType = ActionType.INSERT;
                 }
             }
@@ -1445,7 +1425,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 if (BookingResultData == null)
                     return;
-                if (BookingLeadingResultData.wBookingStatus == null) {
+                if (string.IsNullOrEmpty(BookingLeadingResultData.wBookingStatus)) {
                     BookingLeadingResultData.wBookingStatus = "P";
                     //BookingLeadingResultData.wBookingLeadingStatusTitle = "In Progress";
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
@@ -2460,7 +2440,58 @@ namespace CRM.Booking.ViewModel {
             }
             Before_CloseCommand();
             base.Run_CloseCommand();
-            ModelBase _param = new ModelBase() { bData = ParamIn.bData, bActionType = ActionType.COPY, bFunctionCd = FunctionCd, bRowID = ParamIn.bRowID };
+            ActionBookingLeadingRt actionBooking = new ActionBookingLeadingRt();
+            actionBooking.pBookingResult = new CRM.Booking.BookingService.SetBookingResult() {
+                wBookingType = BookingResultData.wBookingType,
+                wRefNo = "",
+                wReqCounterRid = BookingResultData.wReqCounterRid,
+                wDebitCounterRid = BookingResultData.wDebitCounterRid,
+                wReqAgentCodeIn = BookingResultData.wReqAgentCodeIn,
+                wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn,
+                wReqCustomerRid = BookingResultData.wReqCustomerRid,
+                wDebitCustomerRid = BookingResultData.wDebitCustomerRid,
+                wReqDepartment = BookingResultData.wReqDepartment,
+                wReqUserRid = BookingResultData.wReqUserRid,
+                wAsstBooker = BookingResultData.wAsstBooker,
+                wAssBookerTel = BookingResultData.wAssBookerTel,
+                wApprovalAgentCodeIn = BookingResultData.wApprovalAgentCodeIn,
+                wDebitDt = BookingResultData.wDebitDt,
+                wExpDt = BookingResultData.wExpDt,
+                wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid),
+                wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid,
+                wDeptFollwedCd = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDeptFollwedCd) ? string.Empty : UcStrCounterAndAccountVM.wDeptFollwedCd,
+                wStaffTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wStaffTelephone) ? string.Empty : UcStrCounterAndAccountVM.wStaffTelephone,
+                wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid > 0 ? UcStrCounterAndAccountVM.wStaffFollwedRid : -1,
+                wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
+                wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
+                wDepositAmt = BookingResultData.wDepositAmt
+            };
+            actionBooking.pBookingLeadingResult = new GetBookingLeadingResult {
+                RowID = -1,
+                wBookingRid = -1,
+                wRegion = BookingLeadingResultData.wRegion,
+                wTravelAgencyRid = BookingLeadingResultData.wTravelAgencyRid.Equals(0) ? -1 : BookingLeadingResultData.wTravelAgencyRid,
+                wLang = string.IsNullOrEmpty(BookingLeadingResultData.wLang) ? string.Empty : BookingLeadingResultData.wLang,
+                wOrderNo = BookingLeadingResultData.wOrderNo,
+                wNoofPolice = BookingLeadingResultData.wNoofPolice,
+                wCurrCode = BookingLeadingResultData.wCurrCode,
+                wPaymentMethod = BookingLeadingResultData.wPaymentMethod = PaymentMethod,
+                wReceiptNo = string.IsNullOrWhiteSpace(ReceiptNo) ? string.Empty : ReceiptNo,
+                wExpenseAmt = BookingLeadingResultData.wExpenseAmt,
+                wTotalAmt = BookingLeadingResultData.wTotalAmt,
+                wTotalCost = BookingLeadingResultData.wTotalCost,
+                wRemark = BookingLeadingResultData.wRemark,
+                wAdditionalExp = BookingLeadingResultData.wAdditionalExp,
+                wUseBlackCard = BookingLeadingResultData.wUseBlackCard == 'Y' ? 'Y' : 'N',
+                wStartDt = BookingLeadingResultData.wStartDt,
+                wStatus = 'A',
+                wSeqNo = 1,
+                wBookingStatus = "",
+                wRefNo = "",
+                wUnqualifiedRid = BookingLeadingResultData.wUnqualifiedRid
+            };
+
+            ModelBase _param = new ModelBase() { bData = actionBooking, bActionType = ActionType.COPY, bFunctionCd = FunctionCd, bRowID = ParamIn.bRowID };
             CreatePopup(typeof(LeadingServiceDtlView), string.Empty, _param, true, _param.bActionType);
         }
 

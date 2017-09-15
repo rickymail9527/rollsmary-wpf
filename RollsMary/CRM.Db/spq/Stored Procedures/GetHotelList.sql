@@ -1,4 +1,4 @@
-﻿--SELECT * FROM dbo.mHotel (NOLOCK) WHERE wStatus='A' and wregion='HKG'
+﻿--SELECT * FROM dbo.mHotel WHERE wStatus='A' and wregion='HKG'
 
 CREATE PROCEDURE [spq].[GetHotelList] -- 'Y',null,10000000011828,'en-gb',99,1
     @pIsLoadBaseHotel CHAR(1) ,
@@ -11,6 +11,8 @@ AS
     BEGIN
 
         SET NOCOUNT ON;
+		IF @@TRANCOUNT = 0
+			SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
         IF @pBookingRid IS NOT NULL
             AND @pBookingRid > 0
             BEGIN
@@ -41,20 +43,20 @@ AS
                                              ELSE crusr.wCName
                                         END AS wCreatedByCName
                                FROM     ( SELECT    *
-                                          FROM      dbo.mHotel (NOLOCK)
+                                          FROM      dbo.mHotel
                                           WHERE     wStatus = 'A'
                                                     AND wIsBase = '1'
                                         ) mh
-                                        INNER JOIN dbo.mLookUp (NOLOCK) lupr ON lupr.wCode = mh.wRegion
+                                        INNER JOIN dbo.mLookUp lupr ON lupr.wCode = mh.wRegion
                                                               AND lupr.wType = 'REGION'
                                                               AND lupr.wLangCd = @pLangCd
-                                        INNER JOIN dbo.mLookUp (NOLOCK) lupc ON lupc.wCode = mh.wCurrCode
+                                        INNER JOIN dbo.mLookUp lupc ON lupc.wCode = mh.wCurrCode
                                                               AND lupc.wType = 'CURRENCY'
                                                               AND lupc.wLangCd = @pLangCd
-                                        LEFT JOIN [RollsMary].[dbo].[mUsr] (NOLOCK) usr ON usr.RowID = mh.wUpdBy
-                                        LEFT JOIN [RollsMary].[dbo].[mUsr] (NOLOCK) crusr ON crusr.RowID = mh.wCrtBy
-                                        INNER JOIN ( SELECT *
-                                                     FROM   dbo.eBookingHotel (NOLOCK)
+                                        LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mh.wUpdBy
+                                        LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mh.wCrtBy
+                                        INNER JOIN ( SELECT wRegion
+                                                     FROM   dbo.eBookingHotel
                                                      WHERE  wBookingRid = @pBookingRid
                                                             AND wStatus = 'A'
                                                    ) HRT ON HRT.wRegion = mh.wRegion
@@ -85,21 +87,21 @@ AS
                                              ELSE crusr.wCName
                                         END AS wCreatedByCName
                                FROM     ( SELECT    *
-                                          FROM      dbo.mHotel (NOLOCK)
+                                          FROM      dbo.mHotel
                                           WHERE     wStatus = 'A'
                                                     AND wIsBase <> '1'
                                                     AND ( wIsBase = @pIsLoadBaseHotel )
                                         ) mh
-                                        INNER JOIN dbo.mLookUp (NOLOCK) lupr ON lupr.wCode = mh.wRegion
+                                        INNER JOIN dbo.mLookUp lupr ON lupr.wCode = mh.wRegion
                                                               AND lupr.wType = 'REGION'
                                                               AND lupr.wLangCd = @pLangCd
-                                        INNER JOIN dbo.mLookUp (NOLOCK) lupc ON lupc.wCode = mh.wCurrCode
+                                        INNER JOIN dbo.mLookUp lupc ON lupc.wCode = mh.wCurrCode
                                                               AND lupc.wType = 'CURRENCY'
                                                               AND lupc.wLangCd = @pLangCd
-                                        LEFT JOIN [RollsMary].[dbo].[mUsr] (NOLOCK) usr ON usr.RowID = mh.wUpdBy
-                                        LEFT JOIN [RollsMary].[dbo].[mUsr] (NOLOCK) crusr ON crusr.RowID = mh.wCrtBy
-                                        INNER JOIN ( SELECT *
-                                                     FROM   dbo.eBookingHotel (NOLOCK)
+                                        LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mh.wUpdBy
+                                        LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mh.wCrtBy
+                                        INNER JOIN ( SELECT wRegion
+                                                     FROM   dbo.eBookingHotel
                                                      WHERE  wBookingRid = @pBookingRid
                                                             AND wStatus = 'A'
                                                    ) HRT ON HRT.wRegion = mh.wRegion
@@ -145,18 +147,18 @@ AS
                                              ELSE crusr.wCName
                                         END AS wCreatedByCName
                                FROM     ( SELECT    *
-                                          FROM      dbo.mHotel (NOLOCK)
+                                          FROM      dbo.mHotel
                                           WHERE     wStatus = 'A'
                                                     AND wIsBase = '1'
                                         ) mh
-                                        INNER JOIN dbo.mLookUp (NOLOCK) lupr ON lupr.wCode = mh.wRegion
+                                        INNER JOIN dbo.mLookUp lupr ON lupr.wCode = mh.wRegion
                                                               AND lupr.wType = 'REGION'
                                                               AND lupr.wLangCd = @pLangCd
-                                        INNER JOIN dbo.mLookUp (NOLOCK) lupc ON lupc.wCode = mh.wCurrCode
+                                        INNER JOIN dbo.mLookUp lupc ON lupc.wCode = mh.wCurrCode
                                                               AND lupc.wType = 'CURRENCY'
                                                               AND lupc.wLangCd = @pLangCd
-                                        LEFT JOIN [RollsMary].[dbo].[mUsr] (NOLOCK) usr ON usr.RowID = mh.wUpdBy
-                                        LEFT JOIN [RollsMary].[dbo].[mUsr] (NOLOCK) crusr ON crusr.RowID = mh.wCrtBy
+                                        LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mh.wUpdBy
+                                        LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mh.wCrtBy
                              ),
                         tCount
                           AS ( SELECT   wRecordCount = COUNT(*)

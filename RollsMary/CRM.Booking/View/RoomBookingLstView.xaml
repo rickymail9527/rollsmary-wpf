@@ -37,7 +37,6 @@
                     <convert:CRMHotelRoomRidConverter x:Key="CRMHotelRoomRidConverterKey" />
                     <convert:CRMRoomHintsConverter x:Key="CRMRoomHintsConverterKey" />
                 </DockPanel.Resources>
-                <StackPanel DockPanel.Dock="Top" />
                 <b:ListViewEx
                     x:Name="lvHotelBookingRequestInfo"
                     HorizontalAlignment="Stretch"

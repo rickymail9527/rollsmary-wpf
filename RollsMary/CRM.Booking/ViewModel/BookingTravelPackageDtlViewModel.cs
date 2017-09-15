@@ -69,6 +69,8 @@ namespace CRM.Booking.ViewModel {
         ActionClientTravelPackageResult _editPassInfo = null;
         private AdditionalExpensesResult __additionalExpenses;
         private string __nonceGuid = Guid.NewGuid().ToString();
+        private string __originalBookingStatus = string.Empty;
+
         #endregion private properties
 
         public BookingTravelPackageDtlViewModel(IBookingRepository pRepository) {
@@ -258,6 +260,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             UcStrCounterAndAccountVM.IsInitState = false;
+            __originalBookingStatus = ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus;
             base.Preload();
         }
 
@@ -1584,6 +1587,11 @@ namespace CRM.Booking.ViewModel {
                 }
                 if (VoucherLstData != null)
                     ActionBookingTravelPackageResultData.pVoucherResult = VoucherLstData.ToArray();
+
+                if (ParamIn.bActionType == ActionType.INSERT) {
+                    ActionBookingTravelPackageResultData.pBookingResult.wCrtBy = base.UpdateUserRid ?? 0;
+                    ActionBookingTravelPackageResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
+                }
                 ActionBookingTravelPackageResultData.pAdditionalExpenses = SetAdditionalExpensesList();
                 //获取扣數櫃台的貨幣
                 ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wCurrCode = this.GetDebitCounterCurrrCode(ActionBookingTravelPackageResultData.pBookingResult.wDebitCounterRid);
@@ -1642,6 +1650,34 @@ namespace CRM.Booking.ViewModel {
                     IsVisAddMode = Visibility.Visible;
                     TaskSheetLstRt.pRelatedRid = (long)_rp.wBookingRid;
                     TaskSheetLstRt.pRelatedType = "eBooking";
+
+                    // Send SMS
+                    //----------------------------------------------------------                        
+                    if (ParamIn.bActionType != ActionType.INSERT) {
+                        if (__originalBookingStatus != ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus &&
+                        (ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus == "C" || ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus == "RF")) {
+
+                            string _smsTemplateType = "";
+                            if (ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus == "C")
+                                _smsTemplateType = SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING;
+                            else if (ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus == "RF")
+                                _smsTemplateType = SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING_REFUND;
+
+                            try {
+                                CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
+                                    bPageActionType = _smsTemplateType,
+                                    bRowID = ActionBookingTravelPackageResultData.pBookingResult.RowID,
+                                    bRefNo = "SMS_CRM_TRAVELPACKAGEBOOKING",
+                                    bGuid = __nonceGuid
+                                }, true);
+
+                                __originalBookingStatus = ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus;
+                            } catch (Exception ex) {
+                                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
+                            }
+                        }
+                    }
+                    //------------------------------------
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Package Booking Details", ParamIn.bActionType.ToString(), ex.Message));

@@ -1,8 +1,8 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-
-
+using CRM.Share.ShareService;
+using CRM.Share.View;
 using CRM.Share.ViewModel;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -154,7 +154,15 @@ namespace CRM.Booking.ViewModel {
         public string Status {
             get { return this.__status; }
             set {
-                Set(() => Status, ref __status, value);
+                if (Set(() => Status, ref __status, value)) {
+                    if (Status == "CL" || Status == "RF") {
+                        this.IsCancelVisible = true;
+                        this.wCancelDate = DateTime.Now;
+                        this.LoadCancelReasonDropDown();
+                    } else {
+                        this.IsCancelVisible = false;
+                    }
+                }
             }
         }
 
@@ -505,6 +513,80 @@ namespace CRM.Booking.ViewModel {
 
 
         #endregion
+
+        #region Cancel Reason、Unqualified
+        private long? __wUnqualified;
+        public long? wUnqualified {
+            get { return __wUnqualified; }
+            set { Set(() => wUnqualified, ref __wUnqualified, value); }
+        }
+
+        private long? __wCancelBy;
+        public long? wCancelBy {
+            get { return __wCancelBy; }
+            set { Set(() => wCancelBy, ref __wCancelBy, value); }
+        }
+
+        private bool __isCancelVisible;
+        public bool IsCancelVisible {
+            get { return __isCancelVisible; }
+            set { Set(() => IsCancelVisible, ref __isCancelVisible, value); }
+        }
+
+        private DateTime? __wCancelDate;
+        public DateTime? wCancelDate {
+            get { return __wCancelDate; }
+            set { Set(() => wCancelDate, ref __wCancelDate, value); }
+        }
+
+        private string _wCancelReason;
+        public string wCancelReason {
+            get { return _wCancelReason; }
+            set {
+                Set(() => wCancelReason, ref _wCancelReason, value);
+                IsOtherReasonVisible = (value == "05");
+            }
+        }
+
+        private bool __isOtherReasonVisible;
+        public bool IsOtherReasonVisible {
+            get { return __isOtherReasonVisible; }
+            set { Set(() => IsOtherReasonVisible, ref __isOtherReasonVisible, value); }
+        }
+
+        private string __wOtherReason;
+        public string wOtherReason {
+            get { return __wOtherReason; }
+            set { Set(() => wOtherReason, ref __wOtherReason, value); }
+        }
+
+        private List<Option> __unQualifiedReasonLst;
+        public List<Option> UnQualifiedReasonLst {
+            get { return __unQualifiedReasonLst; }
+            set { Set(() => UnQualifiedReasonLst, ref __unQualifiedReasonLst, value); }
+        }
+
+        private void LoadCancelReasonDropDown() {
+            string reasonTypeName = reasonTypeName = "UNQUALIFIED_REASON";
+            if (!string.IsNullOrEmpty(Status)) {
+                switch (Status.Trim().ToUpper()) {
+                    case "UQ":
+                        reasonTypeName = "UNQUALIFIED_REASON";
+                        break;
+                    case "CL":
+                    case "RF":
+                    case "R":
+                        reasonTypeName = "CANCEL_REASON";
+                        break;
+                }
+            }
+            List<Option> _unQualifiedReasonLst = new List<Option>() { new Option { Title = string.Empty, Key = " " } };
+            if (SysInfo.mCRMDBLookup?.Any() == true) {
+                _unQualifiedReasonLst.AddRange(SysInfo.mCRMDBLookup.Where(obj => obj.wType == reasonTypeName).Select(result => new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode }));
+            }
+            UnQualifiedReasonLst = _unQualifiedReasonLst;
+        }
+        #endregion
         #endregion
 
         #region Private function
@@ -659,20 +741,11 @@ namespace CRM.Booking.ViewModel {
 
         private void SaveHotelRequestDtlPage() {
             if (lvData.Count > 0) {
-                List<SetHotelRequestDtlResult> list = new List<SetHotelRequestDtlResult>();
-                foreach (var item in lvData) {
-                    if (item.IsVisible == true) {
-                        list.Add(
-                            new SetHotelRequestDtlResult {
-                                RowID = item.RowID,
-                                wTotalProvideRoomQty = item.AssignedQty < 0 ? 0 : item.AssignedQty
-                            });
-                    }
-                }
-                int _totalAssignedQty = 0;
-                if (list != null && list.Count > 0) {
-                    _totalAssignedQty = list.Sum(l => l.wTotalProvideRoomQty);
-                }
+                List<SetHotelRequestDtlResult> list = new List<SetHotelRequestDtlResult>(lvData.Where(item => item.IsVisible == true).Select(item => new SetHotelRequestDtlResult {
+                    RowID = item.RowID,
+                    wTotalProvideRoomQty = item.AssignedQty < 0 ? 0 : item.AssignedQty
+                }));
+                int _totalAssignedQty = list.Sum(l => l.wTotalProvideRoomQty);
                 foreach (var item in list) {
                     item.wCounterRid = LoginInfo.wServiceCounterRid;
                     item.wTotalAssignedQuantity = _totalAssignedQty;
@@ -770,6 +843,40 @@ namespace CRM.Booking.ViewModel {
             if (!string.IsNullOrEmpty(LockUnLock))
                 base.Run_Ext1Command();
         }
+
+        //取消，不需要檢查權限
+        public override bool Before_Ext2Command() {
+            Run_Ext2Command();
+            return false;
+        }
+
+        public override void Run_Ext2Command() {
+            Status = "CL";
+            this.LockUnLockFields("CANCELLED");
+        }
+
+        //不達標，不需要檢查權限
+        public override bool Before_Ext3Command() {
+            Run_Ext3Command();
+            return false;
+        }
+
+        public override void Run_Ext3Command() {
+            GetUnqualifiedResult _result = new GetUnqualifiedResult();
+            _result.wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount;
+            ModelBase _param = new ModelBase() { bData = _result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMBOOKINGDETAILS };
+            CreatePopup(typeof(UnqualifiedDtlView), "", _param, true, ActionType.INSERT, true, false);
+
+            if (_param.bRefNo == "UNQUILIFED" && _param.bRowID > 0) {
+                Set_CommandEnable(CommandLst.Ext1Command, false);
+                Set_CommandEnable(CommandLst.Ext2Command, false);
+                Set_CommandEnable(CommandLst.Ext3Command, false);
+                this.wUnqualified = _param.bRowID;
+                this.Status = "UQ";
+
+                this.LockUnLockFields("UNQUALIFIED");
+            }
+        }
         #endregion
 
         #region public function
@@ -782,7 +889,7 @@ namespace CRM.Booking.ViewModel {
             if (!string.IsNullOrEmpty(LockUnLock)) {
                 if (IsLocked)
                     LockUnLock = Share.Global.Constants.ConstantString.HOTELREQUESTUNLOCK;
-                UpdateActionBarHandlerForHotelRequest();
+                UpdateActionBarHandlerForHotelRequest(this.Status);
             }
             base.Set_ViewModel();
         }
@@ -826,45 +933,51 @@ namespace CRM.Booking.ViewModel {
             LockMessage = Lang.wLocked;
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 UcStrCounterAndAccountVM.IsEnable = true;
-                HotelRequestId = (ParamIn.bData as GetHotelBookingRequestResult).RowID;
-                HotelBookingNo = (ParamIn.bData as GetHotelBookingRequestResult).wRefNo;
-                Region = (ParamIn.bData as GetHotelBookingRequestResult).wRegionCode;
-                RequestNumber = (ParamIn.bData as GetHotelBookingRequestResult).wRequestNo;
-                DayOfStay = (ParamIn.bData as GetHotelBookingRequestResult).wDayOfStay;
-                StartDate = (ParamIn.bData as GetHotelBookingRequestResult).wStartDate;
-                EndDate = (ParamIn.bData as GetHotelBookingRequestResult).wEndDate;
-                BedType = (ParamIn.bData as GetHotelBookingRequestResult).wBedType;
-                Remark = (ParamIn.bData as GetHotelBookingRequestResult).wRemark;
-                Status = (ParamIn.bData as GetHotelBookingRequestResult).wStatus;
-                NumberOfRoom = (ParamIn.bData as GetHotelBookingRequestResult).wNumberOfRoom;
+                var result = ParamIn.bData as GetHotelBookingRequestResult;
 
-                UcUpdatedbyVM.wUpdByCName = (ParamIn.bData as GetHotelBookingRequestResult).wUpdByCName;
-                UcUpdatedbyVM.wUpdDt = (ParamIn.bData as GetHotelBookingRequestResult).wUpdDt;
-                UcUpdatedbyVM.wCreateDate = (ParamIn.bData as GetHotelBookingRequestResult).wCrtDt;
-                UcUpdatedbyVM.wCreatedByCName = (ParamIn.bData as GetHotelBookingRequestResult).wCreatedByCName;
+                Status = result.wStatus;
+                HotelRequestId = result.RowID;
+                HotelBookingNo = result.wRefNo;
+                Region = result.wRegionCode;
+                RequestNumber = result.wRequestNo;
+                DayOfStay = result.wDayOfStay;
+                StartDate = result.wStartDate;
+                EndDate = result.wEndDate;
+                BedType = result.wBedType;
+                Remark = result.wRemark;
+                NumberOfRoom = result.wNumberOfRoom;
+                this.wUnqualified = result.wUnqualifiedRid;
+                this.wCancelDate = result.wCancelDt;
+                this.wCancelReason = result.wCancelReasonCd;
+                this.wOtherReason = result.wOtherReason;
+                this.wCancelBy = result.wCancelBy;
+
+                UcUpdatedbyVM.wUpdByCName = result.wUpdByCName;
+                UcUpdatedbyVM.wUpdDt = result.wUpdDt;
+                UcUpdatedbyVM.wCreateDate = result.wCrtDt;
+                UcUpdatedbyVM.wCreatedByCName = result.wCreatedByCName;
 
                 UcUpdatedbyVM.IsShow = true;
 
-                GetHotelBookingRequestResult _result = ParamIn.bData as GetHotelBookingRequestResult;
-                UcStrCounterAndAccountVM.SetServiceCounterAndAccount(_result.wDebitCounterRid.GetValueOrDefault(), _result.wReqCounterRid,
-                         _result.wAgentCodeIn, _result.wDebitAgentCodeIn, _result.wAsstBooker, _result.wAssBookerTel,
-                         _result.wReqCustomerRid.GetValueOrDefault(), _result.wReqDepartment, _result.wReqUserRid.GetValueOrDefault(),
-                         _result.wDebitCustomerRid.GetValueOrDefault(), _result.wApprovalAgentCodeIn,
-                         _result.wAsstBookerEmail, _result.wDeptFollwedCd, _result.wStaffFollwedRid, _result.wStaffTelephone, _result.wOwnerAuthTelephone);
+                UcStrCounterAndAccountVM.SetServiceCounterAndAccount(result.wDebitCounterRid.GetValueOrDefault(), result.wReqCounterRid,
+                         result.wAgentCodeIn, result.wDebitAgentCodeIn, result.wAsstBooker, result.wAssBookerTel,
+                         result.wReqCustomerRid.GetValueOrDefault(), result.wReqDepartment, result.wReqUserRid.GetValueOrDefault(),
+                         result.wDebitCustomerRid.GetValueOrDefault(), result.wApprovalAgentCodeIn,
+                         result.wAsstBookerEmail, result.wDeptFollwedCd, result.wStaffFollwedRid, result.wStaffTelephone, result.wOwnerAuthTelephone);
                 //强制刷新界面，否则后面的代订人电话显示不出来
                 System.Windows.Forms.Application.DoEvents();
-                UcStrCounterAndAccountVM.wStaffTelephone = _result.wStaffTelephone;
-                UcStrCounterAndAccountVM.wAssistantBookerPhn = _result.wAssBookerTel;
+                UcStrCounterAndAccountVM.wStaffTelephone = result.wStaffTelephone;
+                UcStrCounterAndAccountVM.wAssistantBookerPhn = result.wAssBookerTel;
                 GetHotelBookingsByRequestRid();
 
-                if ((Char.ToUpper((ParamIn.bData as GetHotelBookingRequestResult).wIsAgentHotel) == 'Y')) {
+                if ((Char.ToUpper(result.wIsAgentHotel) == 'Y')) {
                     IsAgentHotel = true;
                 } else {
                     IsAgentHotel = false;
                 }
                 string HotelName = string.Empty;
                 List<string> HotelName1 = new List<string>();
-                string HotelNameInput = (ParamIn.bData as GetHotelBookingRequestResult).wHotelCodeSCV;
+                string HotelNameInput = result.wHotelCodeSCV;
 
                 if (!string.IsNullOrWhiteSpace(HotelNameInput)) {
                     LoadHotelDataByCode(HotelNameInput);
@@ -885,7 +998,7 @@ namespace CRM.Booking.ViewModel {
                 TypeOfBooking = BookingType.HOTELREQUEST;
                 Set_ViewModel();
                 LockUnLockFields(Status);
-                UcStrCounterAndAccountVM.wStaffTelephone = _result.wStaffTelephone;
+                UcStrCounterAndAccountVM.wStaffTelephone = result.wStaffTelephone;
                 KeepOldValues();
             }
 
@@ -897,6 +1010,10 @@ namespace CRM.Booking.ViewModel {
             }
 
             base.Preload();
+
+            //取消、不達標，不需要權限（此兩句不可以在base.Preload()之前）
+            Set_CommandEnable(CommandLst.Ext2Command, true);
+            Set_CommandEnable(CommandLst.Ext3Command, true);
         }
 
         private void GetHotelBookingsByRequestRid() {
@@ -912,9 +1029,9 @@ namespace CRM.Booking.ViewModel {
 
         private void LockUnLockFields(string status) {
             if (status.ToLower().Equals("in progress")) { // In progress
-                //Service Counter & Account: All Columns Unlock except Create Date/Time and Created by
-                //Request Details: Unlock all columns, only Day of Stay will be locked and calculated by the system according to the Start date and End Date
-                //Request Hotel:  unlock the Quantity Assigned
+                                                          //Service Counter & Account: All Columns Unlock except Create Date/Time and Created by
+                                                          //Request Details: Unlock all columns, only Day of Stay will be locked and calculated by the system according to the Start date and End Date
+                                                          //Request Hotel:  unlock the Quantity Assigned
 
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = true; //Debit Service Counter
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true; //Service Counter Requested 
@@ -930,9 +1047,9 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsStaffReqEnable = true; //Staff Requested
 
             } else if (status.ToLower().Equals("completed")) { // Completed
-                //Service Counter &Account: Lock the Debit Service Counter, Requested Account, Requested Agent, Debit Account and Debit Agent
-                //Request Details: Lock all items
-                //Request Hotel: Lock the Quantity Assigned
+                                                               //Service Counter &Account: Lock the Debit Service Counter, Requested Account, Requested Agent, Debit Account and Debit Agent
+                                                               //Request Details: Lock all items
+                                                               //Request Hotel: Lock the Quantity Assigned
 
                 //Service Counter and Account Fields
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false; //Debit Service Counter
@@ -1025,9 +1142,9 @@ namespace CRM.Booking.ViewModel {
                 IsEnableQuantityAssigned = true;
 
             } else if (status.ToLower().Equals("partially unqualified")) { // Partially Completed
-                //Service Counter &Account: Lock the Debit Service Counter, Requested Account, Requested Agent, Debit Account and Debit Agent
-                //Request Details: Lock all items
-                //Request Hotel: unlock the Quantity Assigned. However, if the quantity is amended to less than the completed room booking record. Then, an error message should pop up say that “The quantity should set more than (e.g.  1).
+                                                                           //Service Counter &Account: Lock the Debit Service Counter, Requested Account, Requested Agent, Debit Account and Debit Agent
+                                                                           //Request Details: Lock all items
+                                                                           //Request Hotel: unlock the Quantity Assigned. However, if the quantity is amended to less than the completed room booking record. Then, an error message should pop up say that “The quantity should set more than (e.g.  1).
 
                 //Service Counter and Account Fields
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false; //Debit Service Counter
@@ -1057,7 +1174,7 @@ namespace CRM.Booking.ViewModel {
                 IsEnableQuantityAssigned = true;
 
             } else if (status.ToLower().Equals("unqualified")) { // Unqualified
-                //All the same as Cancelled Status.However, there would be no Cancel Date and Cancel Reason.
+                                                                 //All the same as Cancelled Status.However, there would be no Cancel Date and Cancel Reason.
 
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true; //Service Counter Requested 
                 UcStrCounterAndAccountVM.IsDeptReqEnable = true; //Department Requested
@@ -1102,9 +1219,13 @@ namespace CRM.Booking.ViewModel {
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 SetHotelRequestRp _rp = await Task.Factory.StartNew(() => __repository.SetHotelRequest(rt, ParamIn.bActionType));
                 if (_rp.msg == "OK") {
-                    SaveHotelRequestDtlPage();
+                    if (Status == "RF" || Status == "CL" || Status == "UQ")
+                        base.Run_CloseCommand();
+                    else {
+                        SaveHotelRequestDtlPage();
+                        KeepOldValues();
+                    }
                 }
-                KeepOldValues();
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Set Hotel Request ", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
@@ -1116,6 +1237,10 @@ namespace CRM.Booking.ViewModel {
 
         #region before_Save
         public override bool Before_SaveCommand() {
+            //取消、不達標，UnCheck
+            if (this.Status == "CL" || this.Status == "UQ")
+                return true;
+
             if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRequestAssign, " " + Lang.wRequestAccount)));
                 return false;
@@ -1148,7 +1273,7 @@ namespace CRM.Booking.ViewModel {
             } else if (sum > NumberOfRoom) {
                 ShowMessage(DialogType.Warning, Lang.wAssignedQuantityCanNotExceedNoOfRooms);
                 return false;
-            } else if (lvData.Where(l => l.IsVisible == true).ToList().Count > 0 && _assignedQty <= 0) {
+            } else if ((lvData?.Count(l => l.IsVisible == true) ?? 0) > 0 && _assignedQty <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRequestAssign, " " + Lang.txtQuantityAssigned)));
                 return false;
             }
@@ -1268,9 +1393,14 @@ namespace CRM.Booking.ViewModel {
                 wNumberOfRoom = NumberOfRoom,
                 wBedType = string.IsNullOrWhiteSpace(BedType) ? string.Empty : BedType,
                 wRemark = Remark,
-                //wUpdBy = (long)LoginInfo.wUserRid,
                 wUpdBy = base.UpdateUserRid ?? 0,
-                wUpdDt = DateTime.Now
+                wUpdDt = DateTime.Now,
+                wUnqualifiedRid = this.Status == "UQ" ? this.wUnqualified : null,
+                wCancelReasonCd = this.Status == "CL" ? this.wCancelReason : null,
+                wOtherReason = this.Status == "CL" ? this.wOtherReason : null,
+                wCancelDt = this.Status == "CL" ? this.wCancelDate : null,
+                wCancelBy = this.Status == "CL" ? base.UpdateUserRid : null,
+                wStatus = this.Status
             };
             return _setHotelRequestResult;
         }

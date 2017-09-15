@@ -131,6 +131,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>StaticSys.dbml</DependentUpon>
     </Compile>
+    <Compile Include="Extend\Booking\GetHotelBookingRequestResult.cs" />
     <Compile Include="Extend\Master\SetPersonRelationshipResult.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />
     <Compile Include="Helpers\SyncLogUtil.cs" />
@@ -362,6 +363,7 @@
     <Compile Include="RequestModels\Inventory\GetWarehouseLstRt.cs" />
     <Compile Include="RequestModels\Inventory\GetVendorLstRt.cs" />
     <Compile Include="RequestModels\Inventory\GetVendorRt.cs" />
+    <Compile Include="RequestModels\Inventory\RecalInvnetoryRt.cs" />
     <Compile Include="RequestModels\Inventory\SetStockAdjustmentItemRt.cs" />
     <Compile Include="RequestModels\Inventory\SetItemSerialRt.cs" />
     <Compile Include="RequestModels\Inventory\SetPurchaseDtlRt.cs" />
@@ -466,6 +468,7 @@
     <Compile Include="RequestModels\Master\SetHotelRoomRt.cs" />
     <Compile Include="RequestModels\Master\SetHotelRt.cs" />
     <Compile Include="RequestModels\Master\SetServiceCounterLogLstRt.cs" />
+    <Compile Include="RequestModels\Master\SetServiceCounterLogRt.cs" />
     <Compile Include="RequestModels\Master\SetVoucherRt.cs" />
     <Compile Include="RequestModels\Other\GetAgentAuthList_ByAgentCodeRt.cs" />
     <Compile Include="RequestModels\Other\GetCompByUserRidRt.cs" />
@@ -646,6 +649,7 @@
     <Compile Include="RequestModels\Share\SetTaskSheet_ShareRt.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="App.Config" />
     <None Include="DataContext\Agent.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>Agent.designer.cs</LastGenOutput>
@@ -703,7 +707,6 @@
     <Compile Include="RequestModels\Share\GetTaskSheetLst_Base_ShareRt.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Extend\Booking\" />
     <Folder Include="Extend\Marketing\" />
     <Folder Include="Extend\Other\" />
     <Folder Include="Extend\Report\" />

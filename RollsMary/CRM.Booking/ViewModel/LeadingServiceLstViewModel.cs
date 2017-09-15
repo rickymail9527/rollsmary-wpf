@@ -84,6 +84,10 @@ namespace CRM.Booking.ViewModel {
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList7VMItemPropertyChanged;
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingLeadingLstResult));
 
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
             if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
                 AddPropertyChangedForColumnCheckBox();
 
@@ -693,10 +697,6 @@ namespace CRM.Booking.ViewModel {
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
                             pUcList_ShowType = UcListShowType.CheckBox
                         });
-
-                    __spvm.PropertyChanged -= SPVM_PropertyChanged;
-                    __spvm.PropertyChanged += SPVM_PropertyChanged;
-
                 }
                 return __spvm;
             }

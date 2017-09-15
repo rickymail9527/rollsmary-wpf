@@ -82,6 +82,7 @@ namespace CRM.Booking.ViewModel {
         private List<Option> __regionLst;
         private List<Option> __statusLst;
         private List<Option> __bedTypeLst;
+        private List<Option> __districtLst; 
         private List<Option> __personLst;
         private List<Option> __agentLst;
         private UcAgentViewModel __UcAgentVM;
@@ -339,6 +340,11 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => BedTypeLst, ref __bedTypeLst, value); }
         }
 
+        public List<Option> DistrictLst {
+            get { return this.__districtLst; }
+            set { Set(() => DistrictLst, ref __districtLst, value); }
+        }
+
         public List<Option> AgentLst {
             get { return this.__agentLst; }
             set { Set(() => AgentLst, ref __agentLst, value); }
@@ -521,6 +527,7 @@ namespace CRM.Booking.ViewModel {
 
             RegionLst = Helper.Utils.GetLookupList("REGION").ToList();
             BedTypeLst = Helper.Utils.GetLookupList("BED_TYPE").ToList();
+            DistrictLst = Helper.Utils.GetLookupList("DISTRICT", true, false).ToList();
 
             IsBusy = true;
 
@@ -798,6 +805,16 @@ namespace CRM.Booking.ViewModel {
                 tabControl = new TabControl();
                 string _currentRegion = Region;
                 string[] _districtCodes = lvData.Where(x => x.wRegionCode.Equals(_currentRegion)).Select(p => p.wDistrictCd).Distinct().ToArray<string>();
+                //部分在mLookUp中有定義的地區才需要根據lang轉換
+                string[] _districtTitles = new string[_districtCodes.Length];
+                for (int i = 0; i < _districtCodes.Length; i++) {
+                    Option tempDistrict = DistrictLst.Where(x => x.Key == _districtCodes[i]).FirstOrDefault();
+                    if(tempDistrict != null) {
+                        _districtTitles[i] = tempDistrict.Title;
+                    } else {
+                        _districtTitles[i] = _districtCodes[i];
+                    }
+                }
                 var matchingRegion = (from x in lvData
                                       where x.wRegionCode == _currentRegion
                                       select x);
@@ -806,18 +823,18 @@ namespace CRM.Booking.ViewModel {
                                       where x.wRegionCode == _currentRegion && x.wIsBase == '1'
                                       select x);
                 }
-                TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = "All", DataList = new ObservableCollection<GetHotel_BookingResult>(matchingRegion) });
-                foreach (string currDistCode in _districtCodes) {
-                    if (!string.IsNullOrEmpty(currDistCode)) {
+                TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = Lang.txtAll, DataList = new ObservableCollection<GetHotel_BookingResult>(matchingRegion) });
+                for (int i = 0; i < _districtCodes.Length; i++) {
+                    if (!string.IsNullOrEmpty(_districtCodes[i])) {
                         var matchingResult = (from x in matchingRegion
-                                              where x.wDistrictCd == currDistCode
+                                              where x.wDistrictCd == _districtCodes[i]
                                               select x);
                         if (!IsAgentHotel) {
                             matchingResult = (from x in matchingRegion
                                               where x.wRegionCode == _currentRegion && x.wIsBase == '1'
                                               select x);
                         }
-                        TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = currDistCode, DataList = new ObservableCollection<GetHotel_BookingResult>(matchingResult) });
+                        TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = _districtTitles[i], DataList = new ObservableCollection<GetHotel_BookingResult>(matchingResult) });
                     }
                 }
                 tabControl.Items.Add(TabItems);
@@ -1068,6 +1085,9 @@ namespace CRM.Booking.ViewModel {
                 BedType = _result.wBedType;
                 Remark = _result.wRemark;
                 Status = _result.wStatus;
+                if(Status != "P") {
+                    IsDeleteHotelsEnable = false;
+                }
                 RequestNumber = _result.wRequestNo;
                 RoomAssigned = _result.wRoomAssigned;
                 NumberOfRoom = _result.wNumberOfRoom;
@@ -1112,7 +1132,7 @@ namespace CRM.Booking.ViewModel {
                     HotelRequestResultData.wSeqNo = 1;
                 }
                 IsAgentHotel = true;
-                Status = StatusLst.Where(x => x.Key == "P").FirstOrDefault().Title;
+                Status = "P";
             }
 
             UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Collapsed;
@@ -1418,7 +1438,7 @@ namespace CRM.Booking.ViewModel {
                          wUpdBy = base.UpdateUserRid ?? 0,
                          wUpdDt = DateTime.Now,
                          //Following fields need to be updated once confirmed
-                         wStatus = "P",
+                         wStatus = Status,
                          wApprovalAgentCodeIn = UcStrCounterAndAccountVM.wOwnerCode,
                          // wIsLock = 'N',
                          wLockCounterRid = 0,
@@ -1695,6 +1715,15 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => IsDeleteHotelsAvailble, ref __isDeleteHotelsAvailble, value);
                 RaisePropertyChanged("IsDeleteHotelsAvailble");
+            }
+        }
+
+        private bool __isDeleteHotelsEnable = true;
+        public bool IsDeleteHotelsEnable {
+            get { return this.__isDeleteHotelsEnable; }
+            set {
+                Set(() => IsDeleteHotelsEnable, ref __isDeleteHotelsEnable, value);
+                RaisePropertyChanged("IsDeleteHotelsEnable");
             }
         }
 

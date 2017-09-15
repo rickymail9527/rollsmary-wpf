@@ -12,6 +12,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 
@@ -54,22 +55,29 @@ namespace CRM.Master.ViewModel {
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.DIARYLST_COUNTER;
-            ModuleTitle = "DIARYLST_COUNTER";
-            TitleName = Lang.wCounterDiary; ;
+            FunctionCd = ViewModelCode.SERVICE_COUNTER_LOGBOOK;
+            ModuleTitle = "SERVICE_COUNTER_LOGBOOK";
+            TitleName = Lang.typeSERVICE_COUNTER_LOGBOOK_Core;
             IsClientSettingInfo = true;
             base.Set_ViewModel();
         }
 
-        private string _serviceCounter;
+        private string __serviceCounter;
         public string ServiceCounter {
-            get { return _serviceCounter; }
-            set { Set(() => ServiceCounter, ref _serviceCounter, value); }
+            get { return __serviceCounter; }
+            set { Set(() => ServiceCounter, ref __serviceCounter, value); }
         }
-        private string _serviceCounterNo;
+
+        private string __serviceCounterNo;
         public string ServiceCounterNo {
-            get { return _serviceCounterNo; }
-            set { Set(() => ServiceCounterNo, ref _serviceCounterNo, value); }
+            get { return __serviceCounterNo; }
+            set { Set(() => ServiceCounterNo, ref __serviceCounterNo, value); }
+        }
+
+        private long? __serviceCounterRid;
+        public long? ServiceCounterRid {
+            get { return __serviceCounterRid; }
+            set { Set(() => ServiceCounterRid, ref __serviceCounterRid, value); }
         }
 
         private string _serviceDate;
@@ -94,11 +102,24 @@ namespace CRM.Master.ViewModel {
             set { Set(() => IsShowAdd, ref _isShowAdd, value); }
         }
 
+        private bool _isEnbleUse;
+        public bool IsEnbleUse {
+            get { return _isEnbleUse; }
+            set { Set(() => IsEnbleUse, ref _isEnbleUse, value); }
+        }
+
+        private bool _isEnbleAllInfo;
+        public bool IsEnbleAllInfo {
+            get { return _isEnbleAllInfo; }
+            set { Set(() => IsEnbleAllInfo, ref _isEnbleAllInfo, value); }
+        }
+
+
         #region Command
         #region ResetCommand
         public override void Run_ResetCommand() {
             DateTime dt = string.IsNullOrEmpty(this.SearchPanelVM.UcDateVM.wDate.ToString()) ? DateTime.Now : Convert.ToDateTime(this.SearchPanelVM.UcDateVM.wDate.ToString());
-            LoadServiceCounterLogData(dt, ServiceCounterNo);
+            LoadServiceCounterLogData(dt, this.ServiceCounterRid);
             base.Run_ResetCommand();
         }
         #endregion
@@ -114,14 +135,23 @@ namespace CRM.Master.ViewModel {
         }
 
         private void AddServiceCounterLog(object pRecord) {
-            GetCounterLogSheetResult result = new GetCounterLogSheetResult();
-            ModelBase _param = new ModelBase() { bData = result, bRefNo = ServiceCounter, bGuid = ServiceCounterNo.ToString(), bFlowCd = WStatusName, bActionType = ActionType.INSERT };
+            var log = ParamIn.bData as GetCounterLogSheetResult;
+            var result = new GetCounterLogLstResult() {
+                wCompName = log.wCompName,
+                wCompNo = log.wCompNo,
+                wCompRid = log.wCompRid,
+                wCounterCode = log.wCounterCode,
+                wCounterName = log.wCounterName,
+                wCounterRid = log.wCounterRid,
+                wEventDateTime = Convert.ToDateTime(ServiceDate)
+            };
+            ModelBase _param = new ModelBase() { bData = result, bFlowCd = WStatusName, bActionType = ActionType.INSERT };
             _param.bPageActionType = "ClientSettingPageGridList";
             bool isNew = CreatePopup(typeof(ServiceCounterRelativeToLogDtlView), "", _param, true, ActionType.INSERT);
             if (isNew)
                 IsDirty = true;
             DateTime dt = string.IsNullOrEmpty(this.SearchPanelVM.UcDateVM.wDate.ToString()) ? DateTime.Now : Convert.ToDateTime(this.SearchPanelVM.UcDateVM.wDate.ToString());
-            LoadServiceCounterLogData(dt, ServiceCounterNo);
+            LoadServiceCounterLogData(dt, this.ServiceCounterRid);
             base.Run_AddCommand();
         }
         #endregion
@@ -141,12 +171,12 @@ namespace CRM.Master.ViewModel {
                 return;
             }
             GetCounterLogLstResult result = pRecord as GetCounterLogLstResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bFlowCd = WStatusName, bActionType = ActionType.UPDATE };
+            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bFlowCd = WStatusName, bGuid = ServiceDate, bActionType = ActionType.UPDATE };
             bool isNew = CreatePopup(typeof(ServiceCounterRelativeToLogDtlView), "", _param, true, ActionType.UPDATE);
             if (isNew)
                 IsDirty = true;
             DateTime dt = string.IsNullOrEmpty(this.SearchPanelVM.UcDateVM.wDate.ToString()) ? DateTime.Now : Convert.ToDateTime(this.SearchPanelVM.UcDateVM.wDate.ToString());
-            LoadServiceCounterLogData(dt, ServiceCounterNo);
+            LoadServiceCounterLogData(dt, this.ServiceCounterRid);
         }
         #endregion
         #region removeCommand
@@ -165,7 +195,7 @@ namespace CRM.Master.ViewModel {
                 try {
                     GetCounterLogLstResult _Result = pRecord as GetCounterLogLstResult;
                     __repository.SetCounterLog(new SetCounterLogRt() {
-                        pLst = new[] { new SetCounterLogResult {
+                        pLst = new[] { new GetCounterLogResult {
                             RowID=_Result.RowID,
                             wIsImportant=_Result.wIsImportantEvent
                     }},
@@ -178,7 +208,7 @@ namespace CRM.Master.ViewModel {
                     IsBusy = false;
                 }
                 DateTime dt = string.IsNullOrEmpty(this.SearchPanelVM.UcDateVM.wDate.ToString()) ? DateTime.Now : Convert.ToDateTime(this.SearchPanelVM.UcDateVM.wDate.ToString());
-                LoadServiceCounterLogData(dt, ServiceCounterNo);
+                LoadServiceCounterLogData(dt, this.ServiceCounterRid);
             }
         }
         #region Validation add and modify 
@@ -193,10 +223,27 @@ namespace CRM.Master.ViewModel {
         }
         public override void Run_SearchCommand() {
             DateTime dt = string.IsNullOrEmpty(this.SearchPanelVM.UcDateVM.wDate.ToString()) ? DateTime.Now : Convert.ToDateTime(this.SearchPanelVM.UcDateVM.wDate.ToString());
-            LoadServiceCounterLogData(dt, ServiceCounterNo);
+            LoadServiceCounterLogData(dt, this.ServiceCounterRid);
             base.Run_SearchCommand();
         }
         #endregion
+
+        #region SwitchCommand
+        private ICommand _switchCommand;
+        public ICommand SwitchCommand {
+            get {
+                if (_switchCommand == null) {
+                    _switchCommand = new RelayCommand<object>((param) => SetIsEnbleAllInfo());
+                }
+                return _switchCommand;
+            }
+        }
+
+        public void SetIsEnbleAllInfo() {
+            IsEnbleAllInfo = true;
+        }
+        #endregion
+
         #endregion
         public override void Preload() {
             //Set_CommandEnable(CommandLst.ResetCommand, true);
@@ -204,21 +251,24 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 GetCounterLogSheetResult _serviceCounterLogResult = ParamIn.bData as GetCounterLogSheetResult;
-                ServiceCounter = _serviceCounterLogResult.wCompName;
-                ServiceCounterNo = _serviceCounterLogResult.wCompNo;
-                ServiceDate = ((DateTime)_serviceCounterLogResult.wDate).ToString("yyyy-MM-dd"); //DateTime.Now.ToString("yyyy-MM-dd");//(_personResult.wDate).ToString("yyyy-MM-dd");
+                ServiceCounter = _serviceCounterLogResult.wCounterName;
+                ServiceCounterNo = _serviceCounterLogResult.wCounterCode;
+                ServiceCounterRid = _serviceCounterLogResult.wCounterRid;
+                ServiceDate = _serviceCounterLogResult.wDate.GetValueOrDefault(DateTime.Now).ToString("yyyy-MM-dd"); //DateTime.Now.ToString("yyyy-MM-dd");//(_personResult.wDate).ToString("yyyy-MM-dd");
                 WStatusName = _serviceCounterLogResult.wStatus;
-                LoadServiceCounterLogData((DateTime)_serviceCounterLogResult.wDate, _serviceCounterLogResult.wCompNo);
+                LoadServiceCounterLogData((DateTime)_serviceCounterLogResult.wDate, _serviceCounterLogResult.wCounterRid);
                 this.SearchPanelVM.UcDateVM.wDate = Convert.ToDateTime(ServiceDate);
                 __spvm.wText1 = ServiceCounter;
             }
+            LoadStatusName();
+            LoadIsEnable();
             base.Preload();
         }
 
         #region PersonTravelDocInfo
-        private async void LoadServiceCounterLogData(DateTime dtime, string wCompNo) {
+        private async void LoadServiceCounterLogData(DateTime dtime, long? wCounterRid) {
             GetServiceCounterLogDtRt _rt = new GetServiceCounterLogDtRt() {
-                wCompNo = wCompNo,
+                wCounterRid = wCounterRid ?? 0,
                 pDate = dtime,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = _UcPagerVM.PageNum,
@@ -228,10 +278,6 @@ namespace CRM.Master.ViewModel {
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 ServiceCounterDtData = new ObservableCollection<GetCounterLogLstResult>(_u.wLst);
                 _UcPagerVM.RecordCount = _u.wRecordCount ?? 0;
-                //不是当天的日志  设置为不可更改删除
-
-                IsShow = ((DateTime)this.SearchPanelVM.UcDateVM.wDate).ToString("yyyy-MM-dd") == DateTime.Now.ToString("yyyy-MM-dd") ? "true" : "false";
-
             } else {
                 ServiceCounterDtData = null;
                 _UcPagerVM.RecordCount = 0;
@@ -241,14 +287,84 @@ namespace CRM.Master.ViewModel {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Search ServiceCounterLog", _u.msg));
             }
             // __spvm.wText3 = _u.wRecordCount.ToString() ?? "0";//記錄數随着查出来的記錄數总数改变
-
-            //不是当天的日志  设置为不可新增          
-            IsShowAdd = ServiceDate == DateTime.Now.ToString("yyyy-MM-dd") ? "true" : "false";
-
         }
         #endregion
 
+        #region Save Command
+        public override bool Before_SaveCommand() {
+            return base.Before_SaveCommand();
+        }
+        public override void Run_SaveCommand() {
+            SaveServiceCounterLog();
+            base.Run_SaveCommand();
+        }
+        #endregion
 
+        #region save ServiceCounterLog
+        private void SaveServiceCounterLog() {
+            SetServiceCounterLogRt _result = new SetServiceCounterLogRt();
+            _result.pLst = new[] { new SetServiceCounterLogResult {
+                wCode = ServiceCounterNo,
+                wConterRid=ServiceCounterRid??0,
+                wUpdBy = base.UpdateUserRid ?? 0,
+                wUpdDt = DateTime.Now,
+                wStatus =WStatusName==null?' ': WStatusName[0],
+                wCrtBy = LoginInfo.wUserRid ?? 0,
+                wDateTime = Convert.ToDateTime(ServiceDate)
+            } };
+            SetServerCounterLogRp _ult = __repository.SetServerCounterLog(_result, ActionType.INSERT);
+            if (!_ult.msg.Equals("OK")) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", _ult.msg));
+                return;
+            } else {
+                LoadIsEnable();
+                ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+            }
+        }
+        #endregion
+
+        #region Load StatusName
+        private ObservableCollection<Option> __statusNameLst;
+        public ObservableCollection<Option> StatusNameLst {
+            get { return __statusNameLst; }
+            set {
+                Set(() => StatusNameLst, ref __statusNameLst, value);
+            }
+        }
+        public void LoadStatusName() {
+            //StatusNameLst.Add();
+            ObservableCollection<Option> statusNameLst = new ObservableCollection<Option>();
+            statusNameLst.Add(new Option { Title = Lang.txtAvailable, Key = "A" });
+            statusNameLst.Add(new Option { Title = Lang.txtCRMSuspend, Key = "T" });
+            StatusNameLst = statusNameLst;
+        }
+        #endregion
+
+        #region Load isEnable
+        public void LoadIsEnable() {
+            //当天或者比当天大的日期  服务场馆状态不可更改
+            string str = DateTime.Now.ToString("yyyy-MM-dd");
+            if (DateTime.Compare(Convert.ToDateTime(ServiceDate), Convert.ToDateTime(str)) >= 0) {
+                IsEnbleUse = false;
+                IsEnbleAllInfo = false;
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+            } else {
+                //如果save按钮不可用 则没有权限修改服务櫃台状态
+                var p = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "UPDATE" && q.wActionType != "MENU").FirstOrDefault();
+                if (p != null && p.wChkStaffCard == 'Y') {
+                    IsEnbleUse = true;
+                    IsEnbleAllInfo = false;
+                } else {
+                    IsEnbleUse = false;
+                    IsEnbleAllInfo = false;
+                }
+
+            }
+            //根据状态  设置为不可编辑
+            IsShow = WStatusName == "A" ? "true" : "false";
+            IsShowAdd = WStatusName == "A" ? "true" : "false";
+        }
+        #endregion
 
 
         #region UC  
@@ -310,7 +426,7 @@ namespace CRM.Master.ViewModel {
                 case "PageSize":
                 case "SortParam":
                     DateTime dt = string.IsNullOrEmpty(this.SearchPanelVM.UcDateVM.wDate.ToString()) ? DateTime.Now : Convert.ToDateTime(this.SearchPanelVM.UcDateVM.wDate.ToString());
-                    LoadServiceCounterLogData(dt, ServiceCounterNo);
+                    LoadServiceCounterLogData(dt, this.ServiceCounterRid);
                     break;
             }
         }

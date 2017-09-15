@@ -2175,8 +2175,6 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsOwnerEnable = true;
                 UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                 UcTravelPackageVM.IsEnable = false;
-                //Alfred
-                //UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsExpenseDateEnable = false;
                 UCDebitDateVM.IsCancelDebitVisible = false;
@@ -2205,8 +2203,6 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                 UcTravelPackageVM.IsEnable = false;
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
-                //UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsCancelVisible = false;
                 IsAdditionalEnable = true;
@@ -2236,8 +2232,6 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsOwnerEnable = true;
                 UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                 UCDebitDateVM.IsExpenseDateEnable = false;
-                //Alfred
-                //UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
                 IsAdditionalEnable = true;
                 IsPaymentInProgress = false;

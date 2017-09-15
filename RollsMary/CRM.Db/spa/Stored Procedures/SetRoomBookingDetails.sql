@@ -358,7 +358,22 @@ AS
 									ehr.wStartDate = tmp.wStartDate ,
 									ehr.wEndtDate = tmp.wEndtDate ,
 									ehr.wDayOfStay = tmp.wDayOfStay ,
-									ehr.wPaymentMethod = tmp.wPaymentMethod									
+									ehr.wPaymentMethod = tmp.wPaymentMethod,
+									ehr.wAllotmentGroupRid=tmp.wAllotmentGroupRid,
+									ehr.wAsstBooker = tmp.wAsstBooker ,
+									ehr.wAssBookerTel = tmp.wAssBookerTel ,
+									ehr.wReqDepartment = tmp.wReqDepartment ,
+									ehr.wReqUserRid = tmp.wReqUserRid ,
+									ehr.wCashReceiptNo = tmp.wCashReceiptNo ,
+									ehr.wCashTransferReceiptNo = tmp.wCashTransferReceiptNo ,
+									ehr.wUseExtraAllotment = tmp.wUseExtraAllotment ,
+									ehr.wUseUpAllotment = tmp.wUseUpAllotment ,
+									ehr.wGetKeyMethod = tmp.wGetKeyMethod ,
+									ehr.wUseMemberCard = tmp.wUseMemberCard ,
+									ehr.wCurrCode = tmp.wCurrCode ,
+									ehr.wRemark = tmp.wRemark ,
+									ehr.wOrderNo = tmp.wOrderNo ,
+									ehr.wReqCounterRid = tmp.wReqCounterRid 
 							FROM    dbo.eBookingRoom AS ehr
 									INNER JOIN #DataSet_SetRoomBookingDetails tmp ON ehr.RowID = tmp.RowID
 							WHERE   ehr.RowID = tmp.RowID;

@@ -5,7 +5,7 @@ namespace CRM.Data.RequestModels.Master {
     [DataContract]
     public class GetServiceCounterLogLstRt : BaseListRt {
         [DataMember]
-        public string pCompName { set; get; }
+        public string pCounterName { set; get; }
         [DataMember]
         public DateTime pDate { set; get; }
 

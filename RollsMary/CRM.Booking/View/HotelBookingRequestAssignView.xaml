@@ -18,6 +18,7 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:CRMDateConverter x:Key="DateConverterKey" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -65,7 +66,53 @@
                 BorderBrush="Black"
                 BorderThickness="0,2,0,0"
                 DockPanel.Dock="Top" />
-            <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
+            <UniformGrid Columns="2" Rows="1">
+                <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
+                <StackPanel
+                    DockPanel.Dock="Right"
+                    Orientation="Vertical"
+                    Visibility="{Binding IsCancelVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel IsEnabled="False" Orientation="Horizontal">
+                        <TextBlock
+                            Width="64"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.CancelDate}"
+                            Visibility="Visible" />
+                        <DatePicker
+                            Width="220"
+                            SelectedDate="{Binding wCancelDate, Mode=TwoWay, Converter={StaticResource DateConverterKey}}"
+                            Style="{StaticResource DatePickerStyle}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Width="64"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.CancelReason}"
+                            Visibility="Visible" />
+                        <ComboBox
+                            Width="220"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding UnQualifiedReasonLst}"
+                            SelectedValue="{Binding wCancelReason, Mode=TwoWay}"
+                            SelectedValuePath="Key" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,0,0,5"
+                        Orientation="Horizontal"
+                        Visibility="{Binding IsOtherReasonVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock
+                            Width="64"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.wOtherReason}">
+                            <Run Foreground="Red" Text="*" />
+                        </TextBlock>
+                        <TextBox
+                            Width="220"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding wOtherReason}" />
+                    </StackPanel>
+                </StackPanel>
+            </UniformGrid>
         </DockPanel>
 
         <AdornerDecorator>

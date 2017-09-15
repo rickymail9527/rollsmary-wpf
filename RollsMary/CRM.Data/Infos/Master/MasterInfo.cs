@@ -1617,7 +1617,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetCounterLogSheet(pRt.pCompName, pRt.pDate, pwLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetCounterLogSheet(pRt.pCounterName, pRt.pDate, pwLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1633,7 +1633,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetCounterLogLst(pRt.wCompNo, pRt.pDate, pwLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetCounterLogLst(pRt.wCounterRid, pRt.pDate, pwLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1650,7 +1650,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext dc = new MasterDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    string xmlStr = Transform.ToXML<SetCounterLogResult>(pRt.pLst).InnerXml;
+                    string xmlStr = Transform.ToXML(pRt.pLst).InnerXml;
                     XElement xml = XElement.Parse(xmlStr, LoadOptions.PreserveWhitespace);
                     list = dc.SetCounterLog(xml, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref errorCode, ref msg).ToList();
                 }
@@ -2166,6 +2166,29 @@ namespace CRM.Data.Infos.Master {
             }
 
             return list;
+        }
+        #endregion
+
+        #region edit serverCounter status for ecounterLog
+        public List<SetServiceCounterLogResult> SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type, ref int? errorCode, ref string msg) {
+            List<SetServiceCounterLogResult> list = null;
+
+            try {
+                using (MasterDataContext dc = new MasterDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string xmlStr = Transform.ToXML<SetServiceCounterLogResult>(pRt.pLst).InnerXml;
+                    XElement xml = XElement.Parse(xmlStr, LoadOptions.PreserveWhitespace);
+                    list = dc.SetServiceCounterLog(xml, pRt.bMainCompNo, Utils.ParseActionType(type), pRt.bNonceToken, 'Y', ref errorCode, ref msg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(msg, errorCode)) {
+                    msg = "OK";
+                }
+                return list;
+            } catch (Exception _ex) {
+                msg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetServerCounterLog", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
         #endregion
     }

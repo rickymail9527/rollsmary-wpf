@@ -332,5 +332,9 @@ namespace CRM.Master.Service {
         GetBookingVisaRp GetBookingVisa(GetBookingVisaRt pRt);
         Task<GetBookingVisaRp> GetBookingVisaAsync(GetBookingVisaRt pRt);
         #endregion
+
+        #region edit serverCounter status for ecounterLog
+        SetServerCounterLogRp SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type);
+        #endregion
     }
 }
