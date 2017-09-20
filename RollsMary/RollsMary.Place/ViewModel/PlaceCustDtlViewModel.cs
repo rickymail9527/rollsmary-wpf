@@ -1359,6 +1359,11 @@ namespace RollsMary.Place.ViewModel {
                 if (!string.IsNullOrEmpty(_potentialValue)) {
                     decimal.TryParse(_potentialValue, out _potentialCapitalAmt);
                 }
+                decimal _followCapitalAmt = 1000000;
+                string _followValue = SysInfo.GetLoginInfoSysParam("Follow_Capital_" + CustWinLossData.wCurrCode, "");
+                if (!string.IsNullOrEmpty(_potentialValue)) {
+                    decimal.TryParse(_followValue, out _followCapitalAmt);
+                }
 
                 if ((!string.IsNullOrEmpty(CustWinLossData.wOperateType) || CustWinLossData.wIsOperateTran == 'Y' ||
                         !string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay) || CustWinLossData.wCurrCode == "CNY") && IsSameFollower == "Y") {
@@ -1396,9 +1401,10 @@ namespace RollsMary.Place.ViewModel {
                 }
 
                 if (CustWinLossData.wPotentialSMS != 'Y' && CustWinLossData.wPotentialSMS != 'F') {
-                    if ((CustWinLossData.wCompLocation == null ? LoginInfo.wLocation : CustWinLossData.wCompLocation) == "macau" &&
-                        (CustWinLossData.wCurrCode == "HKD" || CustWinLossData.wCurrCode == "CNY") &&
-                        CapitalCashAmt * 10000 >= _followAmtStart && CapitalCashAmt * 10000 < _followAmtEnd) {
+                    //if ((CustWinLossData.wCompLocation == null ? LoginInfo.wLocation : CustWinLossData.wCompLocation) == "macau" &&
+                    //    (CustWinLossData.wCurrCode == "HKD" || CustWinLossData.wCurrCode == "CNY") &&
+                    //    CapitalCashAmt * 10000 >= _followCapitalAmt && CapitalCashAmt * 10000 < _potentialCapitalAmt) {
+                    if (CapitalCashAmt * 10000 >= _followCapitalAmt && CapitalCashAmt * 10000 < _potentialCapitalAmt) {
                         _isGamblersFollow = true;
                         CustWinLossData.wPotentialSMS = 'F';
                     }
