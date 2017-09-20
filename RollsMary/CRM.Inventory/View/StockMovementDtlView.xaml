@@ -96,7 +96,7 @@
                             <!--  Details  -->
                             <StackPanel>
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutWarehouse}" />
                                         <!--<ComboBox ItemsSource="{Binding OutWarehouseLst}" SelectedValue="{Binding SelectedOutWarehouse, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>-->
                                         <editors:AutoCompleteTextBox
@@ -120,11 +120,11 @@
                                             </editors:AutoCompleteTextBox.SelectedItem>
                                         </editors:AutoCompleteTextBox>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutUsr}" />
                                         <uc:UcUserView DataContext="{Binding UcUserVM_Out}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutStockDt}" />
                                         <TextBox
                                             Width="220"
@@ -136,7 +136,7 @@
                                             </i:Interaction.Behaviors>
                                         </TextBox>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInWarehouse}" />
                                         <!--<ComboBox ItemsSource="{Binding InWarehouseLst}" SelectedValue="{Binding SelectedInWarehouse, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>-->
                                         <editors:AutoCompleteTextBox
@@ -160,11 +160,11 @@
                                             </editors:AutoCompleteTextBox.SelectedItem>
                                         </editors:AutoCompleteTextBox>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInUsr}" />
                                         <uc:UcUserView DataContext="{Binding UcUserVM_In}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInStockDt}" />
                                         <TextBox
                                             Width="220"
@@ -176,7 +176,7 @@
                                             </i:Interaction.Behaviors>
                                         </TextBox>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
                                         <TextBox
                                             HorizontalAlignment="Left"
@@ -186,7 +186,7 @@
                                             TextWrapping="Wrap"
                                             VerticalScrollBarVisibility="Visible" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wMovementStatus}" />
                                         <ComboBox
                                             DisplayMemberPath="Title"
@@ -195,7 +195,7 @@
                                             SelectedValue="{Binding SelectedMovementStatus, Mode=TwoWay}"
                                             SelectedValuePath="Key" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
                                         <ComboBox
                                             DisplayMemberPath="Title"
@@ -205,7 +205,7 @@
                                             SelectedValuePath="Key" />
                                     </StackPanel>
                                     <StackPanel Orientation="Vertical" Visibility="{Binding IsVisEditMode}">
-                                        <StackPanel Orientation="Horizontal">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                             <TextBlock
                                                 Width="500"
                                                 Height="31"
@@ -235,6 +235,7 @@
                                             MaxHeight="200"
                                             HorizontalAlignment="Left"
                                             VerticalAlignment="Top"
+                                            ContextMenu="{StaticResource Template_ContextMenu_All}"
                                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                                             ItemsSource="{Binding StockMovementDtlLstData}"

@@ -3396,9 +3396,9 @@ namespace CRM.Booking.ViewModel {
                 UCDebitDateVM.UcUpdatedbyVM.wCreateDate = (ParamIn.bData as GetCheckInServiceResult).wCrtDt;
                 UCDebitDateVM.UcUpdatedbyVM.wCreatedByCName = (ParamIn.bData as GetCheckInServiceResult).wCreatedByCName;
                 UCDebitDateVM.UcUpdatedbyVM.IsShow = true;
-                UCDebitDateVM.wCancelDate = BookingAirTicketResultData.wCancelDt == null ? DateTime.Now : BookingAirTicketResultData.wCancelDt;
-                UCDebitDateVM.wCancelDebitDate = BookingAirTicketResultData.wCancelDt == null ? DateTime.Now : BookingAirTicketResultData.wCancelDt;
-                UCDebitDateVM.wCancelReason = BookingAirTicketResultData.wCancelReasonCd;
+                UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt == null ? DateTime.Now : BookingResultData.wCancelDt;
+                UCDebitDateVM.wCancelDebitDate = BookingResultData.wCancelDebitDt == null ? DateTime.Now : BookingResultData.wCancelDebitDt;
+                UCDebitDateVM.wCancelReason = BookingResultData.wCancelReasonCd;
             }
         }
 

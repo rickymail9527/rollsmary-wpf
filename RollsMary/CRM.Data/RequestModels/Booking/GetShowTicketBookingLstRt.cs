@@ -25,7 +25,7 @@ namespace CRM.Data.RequestModels.Booking {
         public DateTime? pToShowDt { get; set; }
 
         [DataMember]
-        public List<MultipleSelection<string>> pTicketCollectionCdXML { get; set; }
+        public List<MultipleSelection<long>> pTicketCollectionCdXML { get; set; }
 
         [DataMember]
         public long? pShowRid { get; set; }

@@ -67,7 +67,6 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private bool __isEnable;
-
         public bool IsEnable {
             get { return this.__isEnable; }
             set {

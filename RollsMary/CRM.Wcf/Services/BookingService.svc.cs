@@ -2826,6 +2826,23 @@ namespace CRM.Wcf.Services {
 
             return reponse;
         }
+        public GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt) {
+            var reponse = new GetRoomAllotmentNoServiceCounterRp();
+            string msg = string.Empty;
+
+            try {
+                var info = new BookingInfo();
+                reponse.wLst = info.GetRoomAllotmentNoServiceCounter(pRt, ref msg);
+                reponse.wRecordCount = reponse.wLst.Count;
+                reponse.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+
+            } catch (Exception e) {
+                reponse.msg = (e.Message ?? "") + (msg ?? "");
+                reponse.wLst = null;
+            }
+
+            return reponse;
+        }
 
         public CRM_GetAgentAuthList_ByAgentCodeRp CRM_GetAgentAuthList_ByAgentCode(CRM_GetAgentAuthList_ByAgentCodeRt pRt) {
             var reponse = new CRM_GetAgentAuthList_ByAgentCodeRp();
@@ -3017,6 +3034,23 @@ namespace CRM.Wcf.Services {
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAssignRoomTaskSheetLst_BookingRp GetAssignRoomTaskSheetLst_Booking(GetAssignRoomTaskSheetLst_BookingRt pRt) {
+            GetAssignRoomTaskSheetLst_BookingRp _rp = new GetAssignRoomTaskSheetLst_BookingRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetTaskSheetLst_Base(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;

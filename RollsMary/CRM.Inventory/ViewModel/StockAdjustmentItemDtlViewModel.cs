@@ -9,11 +9,13 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using RollsMary.Share.Helper.Report;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Controls;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -324,6 +326,20 @@ namespace CRM.Inventory.ViewModel {
         }
         #endregion
 
+        #region ListViewExportAllCommand
+        public override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+
+            var list = this.LoadDtlLstData(CurrentRid, 1, int.MaxValue);
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetStockAdjustmentItemLstResult>(pListView as ListView, list);
+            }
+
+            base.Run_ListViewExportAllCommand(pListView);
+            this.IsBusy = false;
+        }
+        #endregion
+
         #region ProcessAction
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pActionType) {
@@ -364,29 +380,39 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private void LoadDtlLstData(long pRowID) {
+            this.IsBusy = true;
+
+            var list = this.LoadDtlLstData(pRowID, __UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                StockAdjustmentItemLstData = new ObservableCollection<GetStockAdjustmentItemLstResult>(list);
+                __UcPagerVM.RecordCount = StockAdjustmentItemLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+
+            } else {
+                if (StockAdjustmentItemLstData != null)
+                    StockAdjustmentItemLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+        private GetStockAdjustmentItemLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
             IsBusy = true;
             try {
                 GetStockAdjustmentItemLstRt _rt = new GetStockAdjustmentItemLstRt() {
                     pStockAdjustmentDtlRid = pRowID,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
                 };
 
                 GetStockAdjustmentItemLstRp _u = _repository.GetStockAdjustmentItemLst(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetStockAdjustmentItemLstResult[] _lst = _u.wLst;
-                        StockAdjustmentItemLstData = new ObservableCollection<GetStockAdjustmentItemLstResult>(_lst);
-                        __UcPagerVM.RecordCount = StockAdjustmentItemLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-
-                    } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (StockAdjustmentItemLstData != null)
-                            StockAdjustmentItemLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
+                    if (_u.wRecordCount > 0) {                 
+                        GetStockAdjustmentItemLstResult[] _rtn = _u.wLst;
+                        return _rtn;
+                    } else {                     
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -394,9 +420,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
 
         #region SaveCommand

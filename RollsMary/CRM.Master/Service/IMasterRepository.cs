@@ -336,5 +336,9 @@ namespace CRM.Master.Service {
         #region edit serverCounter status for ecounterLog
         SetServerCounterLogRp SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type);
         #endregion
+
+        #region Hotel Booking Request
+        GetHotelBookingRequestRp GetHotelBookingRequest(GetHotelBookingRequestRt pRt);
+        #endregion
     }
 }

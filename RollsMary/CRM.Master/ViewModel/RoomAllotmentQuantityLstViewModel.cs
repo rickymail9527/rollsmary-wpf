@@ -91,7 +91,8 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            LoadRoomAllotmentQuantityData();
+            __UcPagerVM.PageNum = 1;
+            //LoadRoomAllotmentQuantityData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

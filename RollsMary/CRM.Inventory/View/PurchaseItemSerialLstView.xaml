@@ -116,7 +116,7 @@
                                         <b:ListViewEx  x:Name="lvCompleted"  ItemsSource="{Binding PurchaseItemSerialLstByItemData}"                                              
                                               SelectionMode="Single" Tag="ItemSerialLstByItemData"  SelectedItem="{Binding ItemSerialLstByItemResult, Mode=TwoWay}"                              
                                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                                              ScrollViewer.HorizontalScrollBarVisibility="Auto"                              
+                                              ScrollViewer.HorizontalScrollBarVisibility="Auto"                                             
                                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                               VerticalAlignment="Top" HorizontalAlignment="Left" MinHeight="150" MaxHeight="200">

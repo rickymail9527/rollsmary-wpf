@@ -802,6 +802,20 @@ namespace CRM.Share.Service {
         }
         #endregion
 
+        #region Agent SMS Preference
+        public GetAgentSMSPreferenceRp GetAgentSMSPreference(GetAgentSMSPreferenceRt pRt) {
+            GetAgentSMSPreferenceRp _rtn = new GetAgentSMSPreferenceRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentSMSPreference(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+
         #region Spa
 
         public GetSpaList_ShareRp GetSpaList(GetSpaList_ShareRt pGetSpaListRt) {

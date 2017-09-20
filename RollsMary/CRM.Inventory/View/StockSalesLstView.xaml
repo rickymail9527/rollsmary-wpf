@@ -61,6 +61,7 @@
                               SelectionMode="Single" Tag="TagLstData"                           
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              ContextMenu="{StaticResource Template_ContextMenu_All}"
                               b:GridViewSort.DataSort="True"
                               b:GridViewSort.PagerObj="{Binding ElementName=lvLst}"
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
@@ -88,8 +89,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wSalesman}" DisplayMemberBinding="{Binding wSalesmanName}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wSalesStatus}" DisplayMemberBinding="{Binding wSalesStatusName}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wDebitAccount}" CellTemplate="{StaticResource Template_DebitAgentCode}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wTotalPrice}" DisplayMemberBinding="{Binding wSalesTotalPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wSalesStatus}" DisplayMemberBinding="{Binding wSalesStatusName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wTotalPrice}" DisplayMemberBinding="{Binding wSalesTotalPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>                          
                             <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>

@@ -180,7 +180,7 @@ namespace CRM.Marketing.ViewModel {
 
                 GetGiftLstRt _rt = new GetGiftLstRt() {
                     pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.AgentData == null ? "" : SearchPanelVM.UcAgentCodeVM.AgentData.wAgentCodeIn,
-                    pCompNo = SearchPanelVM.UcCompanyVM.wCompNo,
+                    pReqCounterRid = 0,//SearchPanelVM.UcCompanyVM.wCompNo,
                     pDeptCd = __deptCd,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     bLangCd = LoginInfo.wUsrSysLang,

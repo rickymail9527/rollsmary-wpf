@@ -92,7 +92,8 @@ namespace CRM.Booking.ViewModel {
             base.Run_ResetCommand();
         }
         public override void Run_SearchCommand() {
-            LoadData();
+            __UcPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

@@ -105,9 +105,14 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => wAction, ref __wAction, value);
                 if (__update) {
-                    EndDate = HotelChangeDateCheckInByBookingRoomIdResultData.wEndtDate;
-                    StartDate = HotelChangeDateCheckInByBookingRoomIdResultData.wStartDate;
+                    if (value == "EX" || value == "ECO") {
+                        StartDate = HotelChangeDateCheckInByBookingRoomIdResultData.wStartDate;
+                        EndDate = HotelChangeDateCheckInByBookingRoomIdResultData.wEndtDate;
+                    } else {
+                        EndDate = HotelChangeDateCheckInByBookingRoomIdResultData.wEndtDate;
+                        StartDate = HotelChangeDateCheckInByBookingRoomIdResultData.wStartDate;
 
+                    }
                     EnableDisableDatePicker();
                 }
                 AmountCalculations();

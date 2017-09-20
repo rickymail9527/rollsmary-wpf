@@ -8,13 +8,16 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
+using System.Windows.Controls;
 
 namespace CRM.Inventory.ViewModel {
     class StockAdjustmentLstViewModel : ViewModelBase {
@@ -41,6 +44,18 @@ namespace CRM.Inventory.ViewModel {
         private string __adjustmentStatusKey = "";
         private string __agentCodeKey = "";
         #endregion private properties
+
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = await this.LoadData(1, int.MaxValue);
+
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetStockAdjustmentLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
 
         private UcPagerViewModel __UcPagerVM;
         public UcPagerViewModel UcPagerVM {
@@ -85,10 +100,7 @@ namespace CRM.Inventory.ViewModel {
                 __spvm.Reset();
             }
             __spvm.UcList3VM.SelectedValue = "A";
-            __statusKey = "A";
-            __warehouseKey = "";
-            __adjustmentStatusKey = "";
-            __agentCodeKey = "";
+            GetFilterResult(true);
             LoadWarehouse();
             LoadData();
             base.Run_ResetCommand();
@@ -100,10 +112,7 @@ namespace CRM.Inventory.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
-            __warehouseKey = __spvm.UcList1VM.Key;
-            __statusKey = __spvm.UcList3VM.Key;
-            __adjustmentStatusKey = __spvm.UcList2VM.Key;
-            __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
+            GetFilterResult(false);
             LoadData();
             base.Run_SearchCommand();
         }
@@ -215,7 +224,27 @@ namespace CRM.Inventory.ViewModel {
         #region Function
 
         private async void LoadData() {
-            IsBusy = true;
+            this.IsBusy = true;
+
+            var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                StockAdjustmentLstData = new ObservableCollection<GetStockAdjustmentLstResult>(list);
+                __UcPagerVM.RecordCount = StockAdjustmentLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                if (__spvm != null) {
+                    __spvm.ShowShortSearchPanel();
+                }
+            } else {
+                if (StockAdjustmentLstData != null)
+                    StockAdjustmentLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+
+        private async Task<GetStockAdjustmentLstResult[]> LoadData(int pageNum, int pageSize) {       
+            
             try {
                 GetStockAdjustmentLstRt _rt = new GetStockAdjustmentLstRt() {
                     pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : long.Parse(__warehouseKey),
@@ -225,8 +254,8 @@ namespace CRM.Inventory.ViewModel {
                     pAgentCodeIn = __agentCodeKey,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
                 };
                 GetStockAdjustmentLstRp _u = await __repository.GetStockAdjustmentLstAsync(_rt);
                 if (_u.msg == "OK") {
@@ -236,17 +265,9 @@ namespace CRM.Inventory.ViewModel {
                         _u.wLst.ToList().ForEach(fe => fe.wAdjustmentStatusName = AdjustmentStatusLst.Where(v => v.Key == fe.wAdjustmentStatus).Select(s => s.Title).FirstOrDefault() ?? "");
 
                         GetStockAdjustmentLstResult[] _lst = _u.wLst;
-                        StockAdjustmentLstData = new ObservableCollection<GetStockAdjustmentLstResult>(_lst);
-                        __UcPagerVM.RecordCount = StockAdjustmentLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
-                    } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (StockAdjustmentLstData != null)
-                            StockAdjustmentLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
+                        //var list = new ObservableCollection<GetStockAdjustmentLstResult>(_lst);
+                        return _lst;                        
+                    } else {                      
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -254,8 +275,21 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
+            }
+            return null;
+        }
+
+        private void GetFilterResult(bool pIsInit) {
+            __statusKey = "A";
+            __warehouseKey = "";
+            __adjustmentStatusKey = "";
+            __agentCodeKey = "";
+
+            if (!pIsInit) {
+                __warehouseKey = __spvm.UcList1VM.Key;
+                __statusKey = __spvm.UcList3VM.Key;
+                __adjustmentStatusKey = __spvm.UcList2VM.Key;
+                __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
             }
         }
         private void LoadWarehouse() {

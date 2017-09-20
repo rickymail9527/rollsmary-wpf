@@ -132,7 +132,8 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            LoadDepartmentTeamData();
+            _UcPagerVM.PageNum = 1;
+            //LoadDepartmentTeamData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

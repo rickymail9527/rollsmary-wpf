@@ -93,6 +93,14 @@ namespace CRM.Share.ViewModel.Popup {
             }
         }
 
+        private Visibility _IsVisWarningMsg;
+        public Visibility IsVisWarningMsg {
+            get { return _IsVisWarningMsg; }
+            set {
+                Set(() => IsVisWarningMsg, ref _IsVisWarningMsg, value);
+            }
+        }
+
         private ObservableCollection<Option> __LangLst;
 
         public ObservableCollection<Option> LangLst {
@@ -201,6 +209,8 @@ namespace CRM.Share.ViewModel.Popup {
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
             //Set_CommandEnable(CommandLst.SMSCommand, true);
+
+            IsVisWarningMsg = Visibility.Collapsed;
             SelectedTemplateType = "";
             string _templateType = "";
             if (ParamIn.bPageActionType != null && (!string.IsNullOrEmpty(ParamIn.bRefNo) || !string.IsNullOrEmpty(ParamIn.bGuid))) {
@@ -393,6 +403,21 @@ namespace CRM.Share.ViewModel.Popup {
 
                 if (string.IsNullOrEmpty(wExtraNumber))
                     wExtraNumber = _sms.wTelNo;
+
+                // Show Warning By Flag 
+                //----------------------------------------------------------------------------------
+                GetAgentSMSPreferenceRp _rp = __repository.GetAgentSMSPreference(new GetAgentSMSPreferenceRt() { pAgentCodeIn = __agentCodeIn, pSmsType = SelectedTemplateType });
+                if (_rp != null && _rp.wRecordCount > 0) {
+                    if (_rp.wLst != null && _rp.wLst.FirstOrDefault().wIsIgnore == 'Y') {
+                        IsVisWarningMsg = Visibility.Visible;
+                    } else {
+                        IsVisWarningMsg = Visibility.Collapsed;
+                    }
+                } else {
+                    IsVisWarningMsg = Visibility.Collapsed;
+                }
+                //-----------------------------------
+
 
                 wMessage = _sms.wMessage;
                 GetAgentByAgentCodeResult _agent = new GetAgentByAgentCodeResult();

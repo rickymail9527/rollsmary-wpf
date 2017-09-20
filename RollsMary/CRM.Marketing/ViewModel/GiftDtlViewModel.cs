@@ -75,14 +75,14 @@ namespace CRM.Marketing.ViewModel {
             switch (e.PropertyName) {
                 case "wUsrRid":
                     if (GiftResultData != null) {
-                        GiftResultData.wStaffRid = __ucUserVM.wUsrRid ?? 0;
+                        GiftResultData.wReqStaffRid = __ucUserVM.wUsrRid ?? 0;
                     }
                     break;
                 case "UsrDataIndex":
                     if (DepartmentLst != null) {
                         var _q = DepartmentLst.Where(q => q.Key == __ucUserVM.wDeptCd);
                         if (_q.Any()) {
-                            GiftResultData.wDeptCd = __ucUserVM.wDeptCd;
+                            GiftResultData.wReqDeptCd = __ucUserVM.wDeptCd;
                         }
                     }
                     break;
@@ -140,7 +140,7 @@ namespace CRM.Marketing.ViewModel {
             get { return this.__selectedDeparture; }
             set {
                 Set(() => SelectedDeparture, ref __selectedDeparture, value);
-                if (GiftResultData != null) { GiftResultData.wDeptCd = value != null ? value.Key : string.Empty; }
+                if (GiftResultData != null) { GiftResultData.wReqDeptCd = value != null ? value.Key : string.Empty; }
             }
         }
 
@@ -443,7 +443,7 @@ namespace CRM.Marketing.ViewModel {
             } else {
                 IsVisAddMode = Visibility.Collapsed;
                 GiftResultData = new GetGiftResult() {
-                    wAgentCodeIn = string.Empty,
+                    wReqAgentCodeIn = string.Empty,
                     wDate = Utils.Now.Date,
                     wCompNo = LoginInfo.wCompNo,
                     wCurrCode = LoginInfo.wCurrCode,
@@ -471,7 +471,7 @@ namespace CRM.Marketing.ViewModel {
                 ShowMessage(DialogType.Warning, Lang.global_msgInfoInputMissing + ", " + Lang.wType);
                 return false;
             }
-            if (GiftResultData.wStaffRid <= 0) {
+            if (GiftResultData.wReqStaffRid <= 0) {
                 ShowMessage(DialogType.Warning, Lang.global_msgInfoInputMissing + ", " + Lang.txtStaff);
                 return false;
             }
@@ -497,7 +497,9 @@ namespace CRM.Marketing.ViewModel {
             try {
 
                 SetGiftRt pRt = new SetGiftRt();
-                pRt.pLst = new GetGiftResult[] { GiftResultData };
+                GetGiftResult _data = Utils.CloneObject(GiftResultData) as GetGiftResult;
+                _data.wReqCounterRid = LoginInfo.wServiceCounterRid;
+                pRt.pLst = new GetGiftResult[] { _data };
                 pRt.bActionType = Utils.ParseActionType(ActionType.DELETE);
 
                 SetGiftRp _rp = await __repository.SetGiftAsync(pRt);
@@ -526,7 +528,7 @@ namespace CRM.Marketing.ViewModel {
                 }
 
                 GiftResultData.wDate = UcDateVM.wDate.Value;
-                GiftResultData.wAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn;
+                GiftResultData.wReqAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn;
                 GiftResultData.wCompNo = UcCompanyVM.wCompNo;
                 GiftResultData.wCageCodeIn = UcCompanyVM.wCageCodeIn;
 
@@ -571,13 +573,13 @@ namespace CRM.Marketing.ViewModel {
 
             if (_u.msg == "OK") {
                 GiftResultData = _u.wLst;
-                UcUserVM.SetUsrData(__giftResultData.wStaffRid);
-                UcAgentVM.wAgentCodeIn = GiftResultData.wAgentCodeIn;
+                UcUserVM.SetUsrData(__giftResultData.wReqStaffRid);
+                UcAgentVM.wAgentCodeIn = GiftResultData.wReqAgentCodeIn;
                 UcCompanyVM.wCompNo = GiftResultData.wCompNo;
                 UcCompanyVM.wCageCodeIn = GiftResultData.wCageCodeIn;
                 UcDateVM.wDate = GiftResultData.wDate;
-                if (DepartmentLst != null && DepartmentLst.Count > 0 && GiftResultData.wDeptCd != null) {
-                    SelectedDeparture = DepartmentLst.Where(obj => obj.Key == GiftResultData.wDeptCd).FirstOrDefault();
+                if (DepartmentLst != null && DepartmentLst.Count > 0 && GiftResultData.wReqDeptCd != null) {
+                    SelectedDeparture = DepartmentLst.Where(obj => obj.Key == GiftResultData.wReqDeptCd).FirstOrDefault();
                 }
                 if (GiftResultData.wStatus == 'T') {
                     IsActive = false;

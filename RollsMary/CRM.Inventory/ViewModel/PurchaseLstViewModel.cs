@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -15,6 +16,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
+using System.Windows.Controls;
 
 namespace CRM.Inventory.ViewModel {
     class PurchaseLstViewModel : ViewModelBase {
@@ -85,11 +87,42 @@ namespace CRM.Inventory.ViewModel {
             base.Preload();
         }
 
+        public override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+
+            var list =  this.LoadData(1, int.MaxValue);
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetPurchaseLstResult>(pListView as ListView, list);
+            }
+
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
+
         #region Command
         public override void Run_ResetCommand() {
             if (__spvm != null) {
                 __spvm.Reset();
             }
+            GetFilterResult(true);
+            LoadData();
+            base.Run_ResetCommand();
+        }
+
+        public override bool Before_SearchCommand() {
+            return base.Before_SearchCommand();
+        }
+
+        public override void Run_SearchCommand() {
+            SearchStr = __spvm.GetSearchStr();
+            GetFilterResult(false);
+         
+            LoadData();
+            base.Run_SearchCommand();
+        }
+
+        private void GetFilterResult(bool pIsInit) {
             __lotNoKey = "";
             __vendorKey = "";
             __warehouseKey = "";
@@ -101,27 +134,17 @@ namespace CRM.Inventory.ViewModel {
             __spvm.UcList5VM.SelectedValue = "A";
             __statusKey = "A";
 
-            LoadData();
-            base.Run_ResetCommand();
-        }
-
-        public override bool Before_SearchCommand() {
-            return base.Before_SearchCommand();
-        }
-
-        public override void Run_SearchCommand() {
-            SearchStr = __spvm.GetSearchStr();
-            __lotNoKey = __spvm.wText1;
-            __vendorKey = __spvm.UcList1VM.Key;
-            __warehouseKey = __spvm.UcList2VM.Key;
-            __categoryKey = __spvm.UcList3VM.Key;
-            __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
-            __fromDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
-            __toDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null;
-            __purchaseStatusKey = __spvm.UcList4VM.Key;
-            __statusKey = __spvm.UcList5VM.Key;
-            LoadData();
-            base.Run_SearchCommand();
+            if (!pIsInit) {
+                __lotNoKey = __spvm.wText1;
+                __vendorKey = __spvm.UcList1VM.Key;
+                __warehouseKey = __spvm.UcList2VM.Key;
+                __categoryKey = __spvm.UcList3VM.Key;
+                __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
+                __fromDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
+                __toDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null;
+                __purchaseStatusKey = __spvm.UcList4VM.Key;
+                __statusKey = __spvm.UcList5VM.Key;
+            }
         }
 
 
@@ -255,7 +278,27 @@ namespace CRM.Inventory.ViewModel {
         #region Function
 
         private void LoadData() {
-            IsBusy = true;
+            this.IsBusy = true;
+
+            var list =  this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                PurchaseLstData = new ObservableCollection<GetPurchaseLstResult>(list);
+                __UcPagerVM.RecordCount = PurchaseLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                if (__spvm != null) {
+                    __spvm.ShowShortSearchPanel();
+                }
+            } else {
+                if (PurchaseLstData != null)
+                    PurchaseLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+
+        private GetPurchaseLstResult[] LoadData(int pageNum, int pageSize) {
+            
             try {
 
                 GetPurchaseLstRt _rt = new GetPurchaseLstRt() {
@@ -269,8 +312,8 @@ namespace CRM.Inventory.ViewModel {
                     pPurchaseStatus = string.IsNullOrEmpty(__purchaseStatusKey) ? "" : __purchaseStatusKey,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
                 };
                 GetPurchaseLstRp _u = __repository.GetPurchaseLst(_rt);
                 if (_u.msg == "OK") {
@@ -283,18 +326,9 @@ namespace CRM.Inventory.ViewModel {
                         _u.wLst.ToList().ForEach(fe => fe.wPurchaseTypeName = PurchaseTypeLst.Where(v => v.Key == fe.wType).Select(s => s.Title).FirstOrDefault() ?? "");
                         _u.wLst.ToList().ForEach(fe => fe.wPurchaseStatusName = PurchaseStatusLst.Where(v => v.Key == fe.wPurchaseStatus).Select(s => s.Title).FirstOrDefault() ?? "");
 
-                        GetPurchaseLstResult[] _lst = _u.wLst;
-                        PurchaseLstData = new ObservableCollection<GetPurchaseLstResult>(_lst);
-                        __UcPagerVM.RecordCount = PurchaseLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
-                    } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (PurchaseLstData != null)
-                            PurchaseLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
+                        GetPurchaseLstResult[] _lst = _u.wLst;                      
+                        return _lst;
+                    } else {   
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -302,9 +336,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
 
         private void LoadStatus() {

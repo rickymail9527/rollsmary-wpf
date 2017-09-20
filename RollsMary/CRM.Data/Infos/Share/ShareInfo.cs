@@ -540,6 +540,24 @@ namespace CRM.Data.Infos.Share {
         }
         #endregion
 
+        #region Agent SMS Preference
+        public List<GetAgentSMSPreferenceResult> GetAgentSMSPreference(GetAgentSMSPreferenceRt pRt, ref string pMsg) {
+            List<GetAgentSMSPreferenceResult> _rtnList = new List<GetAgentSMSPreferenceResult>();
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentSMSPreference(pRt.pAgentCodeIn, pRt.pSmsType).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentSMSPreference", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+
         #region Spa
 
         public List<GetSpaListResult> GetSpaList(GetSpaList_ShareRt pRt, ref string pMsg) {

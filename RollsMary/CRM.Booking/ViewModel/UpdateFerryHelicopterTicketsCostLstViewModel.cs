@@ -149,8 +149,9 @@ namespace CRM.Booking.ViewModel {
             else
                 __key2 = __spvm.UcList1VM.Key;
 
-            LoadUpdateFerryHelicopterTicketsCostData();
-            //__spvm.UcPagerVM.PageNum = 1;
+
+            _UcPagerVM.PageNum = 1;
+            //LoadUpdateFerryHelicopterTicketsCostData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

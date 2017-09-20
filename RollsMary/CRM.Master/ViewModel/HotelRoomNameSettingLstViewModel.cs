@@ -92,8 +92,8 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            //LoadHotelRoomNameSettingData();
             __UcPagerVM.PageNum = 1;
+            //LoadHotelRoomNameSettingData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
         #endregion

@@ -127,7 +127,9 @@ namespace CRM.Master.ViewModel {
             __key3 = __spvm.UcList3VM.Key;
             __statusKey2 = __spvm.UcList2VM.Key;
 
-            LoadRouteTicketData();
+
+            _UcPagerVM.PageNum = 1;
+            //LoadRouteTicketData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
         #endregion
@@ -386,7 +388,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-        
+
         #endregion
     }
 }

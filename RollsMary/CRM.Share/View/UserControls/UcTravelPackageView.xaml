@@ -20,12 +20,11 @@
             </ResourceDictionary>
         </DockPanel.Resources>
         <AdornerDecorator>
-            <!--  任何状态下都可以编辑  -->
-            <DockPanel IsEnabled="True">
+            <DockPanel IsEnabled="{Binding IsEnable}">
                 <DockPanel.Resources>
                     <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 </DockPanel.Resources>
-                <DockPanel DockPanel.Dock="Top" IsEnabled="true">
+                <DockPanel DockPanel.Dock="Top" IsEnabled="{Binding IsEnable}">
                     <DockPanel DockPanel.Dock="Top">
                         <TextBlock
                             x:Name="tbInfo"

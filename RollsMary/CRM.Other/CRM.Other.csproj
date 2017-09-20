@@ -168,6 +168,9 @@
     <None Include="Service References\OtherService\CRM.Other.OtherService.GetCasinoCardRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetCompByUserRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\OtherService\CRM.Other.OtherService.GetCompByUserRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -205,6 +208,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OtherService\CRM.Other.OtherService.GetProcessLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetUsers_ByDeptRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OtherService\CRM.Other.OtherService.SetAdviceRp.datasource">

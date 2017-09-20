@@ -1885,5 +1885,13 @@ namespace CRM.Master.Service {
             return response;
         }
         #endregion
+
+        #region Hotel Booking Request
+        public GetHotelBookingRequestRp GetHotelBookingRequest(GetHotelBookingRequestRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetHotelBookingRequest(pRt);
+            }
+        }
+        #endregion
     }
 }

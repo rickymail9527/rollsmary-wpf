@@ -71,6 +71,7 @@
                                           SelectedItem="{Binding StockInventoryLstResult, Mode=TwoWay}"
                                           ScrollViewer.VerticalScrollBarVisibility="Visible" 
                                           ScrollViewer.HorizontalScrollBarVisibility="Auto"                                          
+                                          ContextMenu="{StaticResource Template_ContextMenu_All}"
                                           b:GridViewSort.DataSort="True"
                                           b:GridViewSort.PagerObj="{Binding ElementName=lvInventoryLst}"                              
                                           b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
@@ -112,7 +113,8 @@
                                         <b:ListViewEx ItemsSource="{Binding PurchaseDtlLstByItemData}"
                               SelectionMode="Single" Tag="TagPurchaseDtlLstByItemData"
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                              ScrollViewer.HorizontalScrollBarVisibility="Auto"                                                       
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                              ContextMenu="{StaticResource Template_ContextMenu_All}"
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl_PurchaseHist}"
                               VerticalAlignment="Stretch" HorizontalAlignment="Left">
@@ -163,7 +165,8 @@
                                         <b:ListViewEx ItemsSource="{Binding StockAdjustmentDtlLstByItemData}"
                               SelectionMode="Single" Tag="TagStockAdjustmentDtlLstByItemData"
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                              ScrollViewer.HorizontalScrollBarVisibility="Auto"                           
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              ContextMenu="{StaticResource Template_ContextMenu_All}"
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl_AdjustmentHist}"
                               VerticalAlignment="Stretch" HorizontalAlignment="Left">
@@ -213,6 +216,7 @@
                               SelectionMode="Single" Tag="TagStockMovementDtlLstByItemData"
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"                              
+                              ContextMenu="{StaticResource Template_ContextMenu_All}"
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl_MovementHist}"
                               VerticalAlignment="Stretch" HorizontalAlignment="Left">
@@ -260,7 +264,8 @@
                                         <b:ListViewEx ItemsSource="{Binding StockSalesDtlLstByItemData}"
                               SelectionMode="Single" Tag="TagStockSalesDtlLstByItemData"
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                              ScrollViewer.HorizontalScrollBarVisibility="Auto"                              
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              ContextMenu="{StaticResource Template_ContextMenu_All}"
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl_SalesHist}"
                               VerticalAlignment="Stretch" HorizontalAlignment="Left">

@@ -21385,7 +21385,7 @@
     <value>床類</value>
   </data>
   <data name="txtQueryCompRollingHKD" xml:space="preserve">
-    <value>本月本館轉碼(萬)</value>
+    <value>本館轉碼</value>
   </data>
   <data name="txtQueryConfirmationNo" xml:space="preserve">
     <value>確認號</value>
@@ -21538,7 +21538,7 @@
     <value>電投獲取數據</value>
   </data>
   <data name="txtQueryGroupRollingHKD" xml:space="preserve">
-    <value>本月集團轉碼 (萬)</value>
+    <value>集團轉碼</value>
   </data>
   <data name="txtQueryHotelRequest" xml:space="preserve">
     <value>要求酒店</value>
@@ -21556,7 +21556,7 @@
     <value>已派房</value>
   </data>
   <data name="txtQueryIsAgentHotel" xml:space="preserve">
-    <value>接受外館酒店</value>
+    <value>外館</value>
   </data>
   <data name="txtQueryStatus" xml:space="preserve">
     <value>狀態</value>
@@ -21804,7 +21804,7 @@
   <data name="SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER" xml:space="preserve">
     <value>旅遊套票-溫馨提示</value>
   </data>
- <data name="global_txtAgent_Label" xml:space="preserve">
+  <data name="global_txtAgent_Label" xml:space="preserve">
     <value>戶口 :</value>
   </data>
   <data name="global_txtName_Label" xml:space="preserve">
@@ -21849,5 +21849,139 @@
   <data name="txtCurLevel" xml:space="preserve">
     <value>現在級別</value>
   </data>
-
+  <data name="txtQueryContent" xml:space="preserve">
+    <value>業務內容</value>
+  </data>
+  <data name="txtQueryDate" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="txtQueryDepartment" xml:space="preserve">
+    <value>部門</value>
+  </data>
+  <data name="txtQueryRelatedRidByNo" xml:space="preserve">
+    <value>相關訂務</value>
+  </data>
+  <data name="txtQueryServiceCounterName" xml:space="preserve">
+    <value>服務櫃臺</value>
+  </data>
+  <data name="txtQuerySubTaskType" xml:space="preserve">
+    <value>副類別</value>
+  </data>
+  <data name="txtQueryTaskSheetStatus" xml:space="preserve">
+    <value>工作日誌狀態</value>
+  </data>
+  <data name="txtQueryTaskTypeTitle" xml:space="preserve">
+    <value>類別</value>
+  </data>
+  <data name="txtQueryWorkLogDate" xml:space="preserve">
+    <value>日誌日期</value>
+  </data>
+  <data name="SMS_CRM_TOURGUIDEBOOKING" xml:space="preserve">
+    <value>導遊-預訂</value>
+  </data>
+  <data name="SMS_CRM_TOURGUIDEBOOKING_REFUND" xml:space="preserve">
+    <value>導遊-退款</value>
+  </data>
+  <data name="SMS_CRM_TOURGUIDEBOOKING_REMINDER" xml:space="preserve">
+    <value>導遊-溫馨提示</value>
+  </data>
+  <data name="txtQueryShiftDt" xml:space="preserve">
+    <value>交更日期</value>
+  </data>
+  <data name="txtQueryShiftPeriod" xml:space="preserve">
+    <value>更期</value>
+  </data>
+  <data name="wSelectRoom" xml:space="preserve">
+    <value>選擇廳房</value>
+  </data>
+  <data name="txtKeepLevelRequire" xml:space="preserve">
+    <value>保持此級別還需</value>
+  </data>
+  <data name="txtQueryAgentCode_DisplayInPerson" xml:space="preserve">
+    <value>戶口</value>
+  </data>
+  <data name="txtQueryEnglishPinyinInDoc" xml:space="preserve">
+    <value>英文名稱(拼音)</value>
+  </data>
+  <data name="txtQueryExpiryDateInDoc" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="txtQueryIDNoInDoc" xml:space="preserve">
+    <value>證件號碼</value>
+  </data>
+  <data name="txtQueryIDTypeInDoc" xml:space="preserve">
+    <value>證件類型</value>
+  </data>
+  <data name="txtQueryIssueAtInDoc" xml:space="preserve">
+    <value>簽發地</value>
+  </data>
+  <data name="txtQueryRefRIDInDoc" xml:space="preserve">
+    <value>是否有文件</value>
+  </data>
+  <data name="txtQueryAddress" xml:space="preserve">
+    <value>聯絡地址</value>
+  </data>
+  <data name="txtQueryNationality" xml:space="preserve">
+    <value>國籍</value>
+  </data>
+  <data name="txtQueryNickName" xml:space="preserve">
+    <value>別名</value>
+  </data>
+  <data name="txtQueryProvince" xml:space="preserve">
+    <value>省份</value>
+  </data>
+  <data name="txtQueryQuantityOfTravelDoc" xml:space="preserve">
+    <value>數量 of 證件類別</value>
+  </data>
+  <data name="txtQuerySpeakLangCd" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="txtQueryTelBusiness" xml:space="preserve">
+    <value>電話</value>
+  </data>
+  <data name="txtQueryTelOther" xml:space="preserve">
+    <value>短訊 電話號碼</value>
+  </data>
+  <data name="txtQueryBirthdate" xml:space="preserve">
+    <value>出生日期</value>
+  </data>
+  <data name="txtActive12Mth" xml:space="preserve">
+    <value>近12個月活躍月份 :</value>
+  </data>
+  <data name="txtAvgChip" xml:space="preserve">
+    <value>平均轉碼數(活躍月份) : </value>
+  </data>
+  <data name="txtActiveDay" xml:space="preserve">
+    <value>活躍週期 : </value>
+  </data>
+  <data name="txtIsHighDepositCredit" xml:space="preserve">
+    <value>大額批額 - 是/否 : </value>
+  </data>
+  <data name="txtIsSPappCredit" xml:space="preserve">
+    <value>特批戶口 - 是/否 : </value>
+  </data>
+  <data name="txt12TopChips" xml:space="preserve">
+    <value>近12個月最高轉碼數 :</value>
+  </data>
+  <data name="txtDepositMulti" xml:space="preserve">
+    <value>批額及轉碼倍數 :</value>
+  </data>
+  <data name="txtWinlossRatioLastMth" xml:space="preserve">
+    <value>殺數率 - 上月/開戶 :</value>
+  </data>
+  <data name="txtWinLoss_Year" xml:space="preserve">
+    <value>上下數 - 全年 | 開戶 :</value>
+  </data>
+  <data name="txtIsSeniorAC" xml:space="preserve">
+    <value>資深戶口 - 是/否 :</value>
+  </data>
+  <data name="msgSunAppTransferLimitError" xml:space="preserve">
+    <value>每日轉賬上限為100萬</value>
+  </data>
+  <data name="txtSMSCRMWarning" xml:space="preserve">
+    <value>提示: 本戶已設定不接收此類型SMS.</value>
+  </data>
+  <data name="wAssignRemark" xml:space="preserve">
+    <value>派房備註</value>
+  </data>
 </root>

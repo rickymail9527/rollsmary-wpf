@@ -2001,5 +2001,23 @@ namespace CRM.Wcf.Services {
             return response;
         }
         #endregion
+
+        #region Hotel Booking Request
+        public GetHotelBookingRequestRp GetHotelBookingRequest(GetHotelBookingRequestRt pRt) {
+            var response = new GetHotelBookingRequestRp();
+            string msg = string.Empty;
+            try {
+                var infor = new MasterInfo();
+                response.wLst = infor.GetHotelBookingRequest(pRt, ref msg).ToList();
+                response.wRecordCount = response.wLst.Count;
+                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+            } catch (Exception e) {
+                response.msg = $"{e.Message}{msg}";
+                response.wLst = null;
+            }
+
+            return response;
+        }
+        #endregion
     }
 }

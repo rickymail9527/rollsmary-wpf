@@ -686,7 +686,7 @@ namespace CRM.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetGiftLst(pRt.pAgentCodeIn, pRt.pDate, pRt.pCompNo, pRt.pType, pRt.pDeptCd, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnLst = _dc.GetGiftLst(pRt.pAgentCodeIn, pRt.pDate, pRt.pReqCounterRid, pRt.pType, pRt.pDeptCd, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;

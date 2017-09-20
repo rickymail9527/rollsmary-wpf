@@ -637,6 +637,7 @@ namespace CRM.Booking.Service {
         GetRoomAllotmentRp GetRoomAllotment(GetRoomAllotmentRt pRt);
 
         Task<GetRoomAllotmentRp> GetRoomAllotmentAsync(GetRoomAllotmentRt pRt);
+        GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt);
 
         CRM_GetAgentAuthList_ByAgentCodeRp CRM_GetAgentAuthList_ByAgentCode(CRM_GetAgentAuthList_ByAgentCodeRt pRt);
 
@@ -680,5 +681,7 @@ namespace CRM.Booking.Service {
 
         Task<GetServiceCounterRp> GetServiceCounterAsync(GetServiceCounterRt GetServiceCounterRt);
         GetServiceCounterRp GetServiceCounter(GetServiceCounterRt GetServiceCounterRt);
+        GetAssignRoomTaskSheetLst_BookingRp GetAssignRoomTaskSheetLst_Booking(GetAssignRoomTaskSheetLst_BookingRt GetAssignRoomTaskSheetLst_BookingRt);
+        Task<GetAssignRoomTaskSheetLst_BookingRp> GetAssignRoomTaskSheetLst_BookingAsync(GetAssignRoomTaskSheetLst_BookingRt GetAssignRoomTaskSheetLst_BookingRt);
     }
 }

@@ -197,6 +197,7 @@
                                             Margin="0,0,0,5"
                                             HorizontalAlignment="Left"
                                             VerticalAlignment="Top"
+                                            ContextMenu="{StaticResource Template_ContextMenu_All}"
                                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                                             ItemsSource="{Binding StockAdjustmentDtlLstData}"

@@ -168,7 +168,8 @@ namespace CRM.Master.ViewModel {
             return base.Before_SearchCommand();
         }
         public override void Run_SearchCommand() {
-            LoadEventCodeData();
+            __UcPagerVM.PageNum = 1;
+            //LoadEventCodeData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
         #endregion
@@ -289,7 +290,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-      
+
         #endregion
     }
 }

@@ -205,8 +205,8 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
-
-            LoadData();
+            __UcPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -571,7 +571,8 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
                 GetFilterResult(false);
-                LoadData();
+                __UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -661,6 +662,14 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private void LoadSupplier() {
+            try {
+                SupplierLst = new DataList<Option>(Helper.Utils.GetLookupList("HELICOPTER_BOOKING_LOCATION"));
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
         private void GetFilterResult(bool pIsInit) {
             __bookingLocationKey = null;
             __debitAgentCodeInKey = null;
@@ -727,7 +736,7 @@ namespace CRM.Booking.ViewModel {
                     LoadRoute();
                     LoadServiceCounter();
                     LoadDepartment();
-                    SupplierLst = new DataList<Option>(Helper.Utils.GetLookupList("HELICOPTER_BOOKING_LOCATION"));
+                    LoadSupplier();
                     LoadStatus();
 
                     __spvm.SearchPanelModel.Add(

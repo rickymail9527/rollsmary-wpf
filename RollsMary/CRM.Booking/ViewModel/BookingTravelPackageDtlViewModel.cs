@@ -374,7 +374,7 @@ namespace CRM.Booking.ViewModel {
 
 
                 //List Functions
-                EnableDisableBookings(false);
+                EnableDisableBookings(true);
 
             } else if (status.ToLower().Equals("cl")) { // Cancelled
                 IsNotCancelled = false;
@@ -405,9 +405,9 @@ namespace CRM.Booking.ViewModel {
                 IsBookingSectionEnable = false;
 
                 //List Functions
-                EnableDisableBookings(false);
+                EnableDisableBookings(true);
 
-            } else if (status.ToLower().Equals("rf") || status.ToLower().Equals("rf")) { // Cancelled
+            } else if (status.ToLower().Equals("rf")) { // Refund
                 IsShowGrid = false;
                 //Service Counter Fields
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false;
@@ -439,7 +439,7 @@ namespace CRM.Booking.ViewModel {
                 IsBookingSectionEnable = false;
 
                 //List Functions
-                EnableDisableBookings(false);
+                EnableDisableBookings(true);
 
             } else if (status.ToLower().Equals("uq")) { // unqualified
                 IsNotCancelled = false;
@@ -467,7 +467,7 @@ namespace CRM.Booking.ViewModel {
                 IsBookingSectionEnable = false;
 
                 //List Functions
-                EnableDisableBookings(false);
+                EnableDisableBookings(true);
             } else if (status.ToLower().Equals("dl")) {//delete
                 IsPaymentInProgress = false;
                 IsShowGrid = false;
@@ -483,7 +483,7 @@ namespace CRM.Booking.ViewModel {
                 IsBookingSectionEnable = false;
 
                 //List Functions
-                EnableDisableBookings(false);
+                EnableDisableBookings(true);
                 IsRelatedDocumentEnable = false;
 
                 //copy button
@@ -508,6 +508,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        //#needModify#現在改成所有狀態都可以編輯，所以這個方法及其涉及到的屬性都可以刪除了，再去掉界面中的引用
         private void EnableDisableBookings(bool pIsTrue) {
             IsFerryListEnable = pIsTrue;
             IsHeliListEnable = pIsTrue;
@@ -2933,7 +2934,12 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Information, Lang.msg_saveBookingFirst);
                 return;
             } else {
-                ModelBase _param = new ModelBase() { bData = Utils.SetAdditionalExpensesServiceCounter(UcStrCounterAndAccountVM, UcDebitDateVM, BookingResultData.wEventCodeRid), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+                if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                    SetBookingDetailObject();
+                }
+                ModelBase _param = new ModelBase() { bData = new ActionBookingTravelPackageRt(), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+                _param.bData = ActionBookingTravelPackageResultData;
+                //ModelBase _param = new ModelBase() { bData = Utils.SetAdditionalExpensesServiceCounter(UcStrCounterAndAccountVM, UcDebitDateVM, BookingResultData.wEventCodeRid), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 _param.bPageActionType = "AdditionalExpenseDetails";
                 _param.bRowID = BookingResultData.RowID;
                 _param.bMsg = "Travel Package";

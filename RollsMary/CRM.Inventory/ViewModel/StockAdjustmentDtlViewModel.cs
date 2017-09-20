@@ -9,12 +9,14 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using RollsMary.Share.Helper.Report;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Controls;
 
 
 namespace CRM.Inventory.ViewModel {
@@ -243,6 +245,22 @@ namespace CRM.Inventory.ViewModel {
         }
         #endregion
 
+        #region ListViewExportAllCommand
+        public override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+
+            var list = this.LoadDtlLstData(StockAdjustmentRid, 1, int.MaxValue);
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetStockAdjustmentDtlLstResult>(pListView as ListView, list);
+            }
+
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
+        #endregion
+
+
         #region ProcessAction
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pActionType) {
@@ -324,15 +342,32 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private void LoadDtlLstData(long pRowID) {
-            IsBusy = true;
+            this.IsBusy = true;
+
+            var list = this.LoadDtlLstData(pRowID, __UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>(list);
+                __UcPagerVM.RecordCount = StockAdjustmentDtlLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+               
+            } else {
+                if (StockAdjustmentDtlLstData != null)
+                    StockAdjustmentDtlLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+
+        private GetStockAdjustmentDtlLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {        
             try {
                 GetItemLstRp _itemRp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999 });
                 GetStockAdjustmentDtlLstRt _rt = new GetStockAdjustmentDtlLstRt() {
                     pStockAdjustmentRid = pRowID,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
                 };
                 GetStockAdjustmentDtlLstRp _u = _repository.GetStockAdjustmentDtlLst(_rt);
                 if (_u.msg == "OK") {
@@ -340,16 +375,10 @@ namespace CRM.Inventory.ViewModel {
                         GetStockAdjustmentDtlLstResult[] _lst = _u.wLst;
                         _u.wLst.ToList().ForEach(fe => fe.wItemName = _itemRp.wLst.Where(v => v.RowID == fe.wItemRid).Select(s => LoginInfo.wUsrSysLang == "zh-TW" ? s.wCName : s.wEName).FirstOrDefault() ?? "");
 
-                        StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>(_lst);
-
-                        __UcPagerVM.RecordCount = StockAdjustmentDtlLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-
-                    } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (StockAdjustmentDtlLstData != null)
-                            StockAdjustmentDtlLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
+                        //StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>(_lst);
+                        GetStockAdjustmentDtlLstResult[] _rtn = _u.wLst;
+                        return _rtn;
+                    } else {                       
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -357,9 +386,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
 
         #region SaveCommand

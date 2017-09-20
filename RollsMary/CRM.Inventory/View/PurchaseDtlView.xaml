@@ -185,7 +185,7 @@
                                         <b:ListViewEx  DockPanel.Dock="Bottom"  ItemsSource="{Binding PurchaseDtlLstData}"                                              
                                               SelectionMode="Single" Tag="ItemLstData"  SelectedItem="{Binding PurchaseDtlLstResult, Mode=TwoWay}"                              
                                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                                              ScrollViewer.HorizontalScrollBarVisibility="Auto"                              
+                                              ScrollViewer.HorizontalScrollBarVisibility="Auto" 
                                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                               VerticalAlignment="Top" HorizontalAlignment="Left" MinHeight="150" MaxHeight="200"  Margin="0,0,0,5">

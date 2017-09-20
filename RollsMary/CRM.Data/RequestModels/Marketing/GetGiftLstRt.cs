@@ -10,7 +10,7 @@ namespace CRM.Data.RequestModels.Marketing {
         public System.DateTime pDate { get; set; }
 
         [DataMember]
-        public int pCompNo { get; set; } = 0;
+        public long pReqCounterRid { get; set; } = 0;
 
         [DataMember]
         public string pType { get; set; } = string.Empty;

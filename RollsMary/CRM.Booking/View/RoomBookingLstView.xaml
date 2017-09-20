@@ -83,8 +83,10 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wAssBookerTel}" Header="{x:Static lang:Lang.txtQueryAssBookerTel}" />
                             <!--  入住客人  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wClient}" Header="{x:Static lang:Lang.txtQueryClient}" />
-                            <!--  房型  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryHotelRoomName}">
+                            <!--  房型, 因為 Export All 出唔到 datatemple, workaround 先  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wHotelRoomCode}" Header=" " />
+                            <GridViewColumn DisplayMemberBinding="{Binding wHotelRoomName}" Header="{x:Static lang:Lang.txtQueryHotelRoomName}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryHotelRoomName}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock>
@@ -93,7 +95,7 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  床類  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wBedType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='BED_TYPE'}" Header="{x:Static lang:Lang.txtQueryBedType}" />
                             <!--  單號  -->

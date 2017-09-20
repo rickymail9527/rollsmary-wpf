@@ -214,7 +214,7 @@
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
                                     </StackPanel>
-                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="{Binding IsVisAgentVM_Recipient}">
                                         <uc:UcAgentView DataContext="{Binding UcAgentVM_Recipient}" />
                                     </StackPanel>
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -266,6 +266,7 @@
                                             MaxHeight="200"
                                             HorizontalAlignment="Left"
                                             VerticalAlignment="Top"
+                                            ContextMenu="{StaticResource Template_ContextMenu_All}"
                                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                                             ItemsSource="{Binding StockSalesDtlLstData}"

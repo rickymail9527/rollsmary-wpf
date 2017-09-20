@@ -113,7 +113,9 @@ namespace CRM.Master.ViewModel {
             __key2 = __spvm.UcList2VM.Key;
             __key3 = __spvm.UcList3VM.Key;
             __statusKey4 = __spvm.UcList4VM.Key;
-            LoadRouteData();
+
+            _UcPagerVM.PageNum = 1;
+            //LoadRouteData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -370,7 +372,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-      
+
         #endregion
     }
 }

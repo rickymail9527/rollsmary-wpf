@@ -3430,8 +3430,8 @@ namespace CRM.Data.Infos.Booking {
                         _statusXML = XElement.Parse(_pXMLStr);
                     }
 
-                    _rtnList = _dc.GetHotelBookingRequest(pRt.pCrtDt, _reqCounterRidXML, pRt.pReqAgentCodeIn, pRt.pRegion, pRt.pIsRejected, pRt.pHotelRequest, pRt.pNumberOfRoom, pRt.pFromStartDate, pRt.pToStartDate,
-                                                          pRt.pCounterRid, _statusXML, pRt.pSort, pRt.bPageSize, pRt.pTaskType, pRt.bPageNum, pRt.bLangCd).ToList();
+                    _rtnList = _dc.GetHotelBookingRequest(pRt.pCrtDt, _reqCounterRidXML, pRt.pReqAgentCodeIn, pRt.pRegion, pRt.pIsRejected, pRt.pHotelRequest, pRt.pNumberOfRoom, pRt.pStartDate,
+                                                          pRt.pCounterRid, pRt.pIsAgentHotel, _statusXML, pRt.pSort, pRt.bPageSize, pRt.pTaskType, pRt.bPageNum, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -4872,6 +4872,21 @@ namespace CRM.Data.Infos.Booking {
                 throw new Exception(e.Message);
             }
         }
+        public List<GetRoomAllotmentNotServiceCounter_BookingResult> GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt, ref string pMsg) {
+            List<GetRoomAllotmentNotServiceCounter_BookingResult> list = null;
+            try {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetRoomAllotmentNotServiceCounter_Booking(pRt.pStatus, pRt.pwServiceCounterRid, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum, pRt.pwHotelRid).ToList();
+                }
+                pMsg = "OK";
+                return list;
+            } catch (System.Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetRoomAllotment", e);
+                throw new Exception(e.Message);
+            }
+        }
         #endregion
 
         public List<GetPerson_BookingResult> GetPerson(GetPersonRt pRt, ref string pMsg) {
@@ -5069,6 +5084,22 @@ namespace CRM.Data.Infos.Booking {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetServiceCounter", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAssignRoomTaskSheetLst_BookingResult> GetTaskSheetLst_Base(GetAssignRoomTaskSheetLst_BookingRt pRt, ref string pMsg) {
+            List<GetAssignRoomTaskSheetLst_BookingResult> _rtnLst = null;
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetAssignRoomTaskSheetLst_Booking(pRt.bMainCompNo, pRt.pRelatedType, pRt.pRelatedRid, pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTaskSheetLst_Base", _ex);
                 throw new Exception(_ex.Message);
             }
         }

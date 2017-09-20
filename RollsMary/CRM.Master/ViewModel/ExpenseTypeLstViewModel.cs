@@ -104,7 +104,9 @@ namespace CRM.Master.ViewModel {
             __statusKey2 = __spvm.UcList3VM.Key;
             __txt1 = __spvm.wText1;
             __txt2 = __spvm.wText2;
-            LoadExpenseTypeData();
+
+            _UcPagerVM.PageNum = 1;
+            //LoadExpenseTypeData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

@@ -12,6 +12,7 @@
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -85,6 +86,14 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controls\Margin.cs" />
+    <Compile Include="Controls\TreeListView\IndentConverter.cs" />
+    <Compile Include="Controls\TreeListView\TreeListView.xaml.cs">
+      <DependentUpon>TreeListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\TreeListView\TreeListViewItem.xaml.cs">
+      <DependentUpon>TreeListViewItem.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\Constants\CRMConstant.cs" />
     <Compile Include="Global\Constants\CRMEnum.cs" />
@@ -220,6 +229,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentSMSPreferenceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetBookingRelatedExpTranLstRp.datasource">
@@ -385,6 +397,15 @@
     <None Include="Service References\ShareService\ShareService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\ShareService\ShareService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ShareService\ShareService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\ShareService\ShareService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -432,6 +453,18 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="Controls\TreeListView\TreeListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Controls\TreeListView\TreeListViewItem.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\Popup\PopupCRMSMSPreviewView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

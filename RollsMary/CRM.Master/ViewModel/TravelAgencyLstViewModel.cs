@@ -111,7 +111,10 @@ namespace CRM.Master.ViewModel {
             __txt1 = __spvm.wText1;
             __txt2 = __spvm.wText2;
             __statusKey1 = __spvm.UcList1VM.Key;
-            LoadTravelAgencyData();
+
+
+            _UcPagerVM.PageNum = 1;
+            //LoadTravelAgencyData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

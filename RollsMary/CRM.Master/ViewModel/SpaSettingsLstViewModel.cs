@@ -85,7 +85,9 @@ namespace CRM.Master.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             __statusKey = __spvm.UcList2VM.Key;
-            LoadSpaDatailData();
+
+            _UcPagerVM.PageNum = 1;
+            //LoadSpaDatailData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
         #endregion
@@ -307,7 +309,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-       
+
         #endregion
 
         private void LoadStatusList() {

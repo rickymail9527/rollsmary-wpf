@@ -229,6 +229,10 @@ namespace CRM.Share.Service {
 
         #endregion
 
+        #region Agent SMS Preference 
+        GetAgentSMSPreferenceRp GetAgentSMSPreference(GetAgentSMSPreferenceRt pRt);
+        #endregion
+
         #region Spa
 
         GetSpaList_ShareRp GetSpaList(GetSpaList_ShareRt pGetSpaListRt);

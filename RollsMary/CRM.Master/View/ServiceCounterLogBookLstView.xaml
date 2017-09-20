@@ -68,8 +68,8 @@
                                             <Button
                                                 Command="{Binding Path=DataContext.editServiceCounterLog, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                 CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_List}"
-                                                ToolTip="{x:Static lang:Lang.wLookLog}" />
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}"
+                                                ToolTip="{x:Static lang:Lang.global_btnEdit}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>

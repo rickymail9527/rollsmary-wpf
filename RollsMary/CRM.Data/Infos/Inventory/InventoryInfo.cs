@@ -450,10 +450,13 @@ namespace CRM.Data.Infos.Inventory {
                             }
 
 
-                            if (pRt.pLst != null && pRt.pLst.Count() > 0 && _rtnLst != null && _rtnLst.Count() > 0) {
-                                List<RecalInvnetoryRt> _riRt = new List<RecalInvnetoryRt>();
+                            if (pRt.pLst != null && pRt.pLst.Count() > 0
+                                && pRt.pDtlLst != null && pRt.pDtlLst.Count() > 0
+                                    && _rtnLst != null && _rtnLst.Count() > 0) {
+                                List<RecalInventoryRt> _riRt = new List<RecalInventoryRt>();
+
                                 foreach (GetPurchaseDtlResult _gpdr in pRt.pDtlLst) {
-                                    _riRt.Add(new RecalInvnetoryRt() {
+                                    _riRt.Add(new RecalInventoryRt() {
                                         wInWarehouseRid = pRt.pLst[0].wInWarehouseRid,
                                         wItemRid = _gpdr.wItemRid,
                                         wOutWarehouseRid = 0,
@@ -954,7 +957,7 @@ namespace CRM.Data.Infos.Inventory {
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetStockSales(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                    _rtnLst = _dc.SetStockSales(pXML, pRt.bMainCompNo, pRt.pCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1010,7 +1013,7 @@ namespace CRM.Data.Infos.Inventory {
                                             _changeLst.Add(_rec);
                                             _pXMLStr = Transform.ToXML(_changeLst).InnerXml;
                                             pXML = XElement.Parse(_pXMLStr);
-                                            List<SetStockSalesResult> _rtnChangeLst = _dc.SetStockSales(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                                            List<SetStockSalesResult> _rtnChangeLst = _dc.SetStockSales(pXML, pRt.bMainCompNo, pRt.pCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                                         }
                                     }
                                 }
@@ -1147,7 +1150,7 @@ namespace CRM.Data.Infos.Inventory {
                                                 _pXMLStr = Transform.ToXML(_changeHdrLst).InnerXml;
                                                 pXML = XElement.Parse(_pXMLStr);
                                                 // Update StockSales
-                                                List<SetStockSalesResult> _rtnChangeHdrLst = _dc.SetStockSales(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                                                List<SetStockSalesResult> _rtnChangeHdrLst = _dc.SetStockSales(pXML, pRt.bMainCompNo, pRt.pCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
                                             }
                                         }

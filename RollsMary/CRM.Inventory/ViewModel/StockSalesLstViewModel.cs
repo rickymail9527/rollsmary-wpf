@@ -8,13 +8,16 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
+using System.Windows.Controls;
 
 namespace CRM.Inventory.ViewModel {
     class StockSalesLstViewModel : ViewModelBase {
@@ -88,15 +91,8 @@ namespace CRM.Inventory.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __refnoKey = "";
-            __agentCodeKey = "";
-            __warehouseKey = "";
-            __fromDate = null;
-            __toDate = null;
-            __salesStatusKey = "";
             __spvm.UcList3VM.SelectedValue = "A";
-            __statusKey = "A";
-
+            GetFilterResult(true);
             LoadData();
             base.Run_ResetCommand();
         }
@@ -107,17 +103,22 @@ namespace CRM.Inventory.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
-            __warehouseKey = __spvm.UcList1VM.Key;
-            __refnoKey = __spvm.wText1;
-            __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
-            __fromDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
-            __toDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null;
-            __salesStatusKey = __spvm.UcList2VM.Key;
-            __statusKey = __spvm.UcList3VM.Key;
+            GetFilterResult(false);
             LoadData();
             base.Run_SearchCommand();
         }
 
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = await this.LoadData(1, int.MaxValue);
+
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetStockSalesLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKSALESLST };
@@ -224,10 +225,27 @@ namespace CRM.Inventory.ViewModel {
 
         #region Function
 
-        private void LoadData() {
-            IsBusy = true;
-            try {
+        private async void LoadData() {
+            this.IsBusy = true;
 
+            var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                StockSalesLstData = new ObservableCollection<GetStockSalesLstResult>(list);
+                __UcPagerVM.RecordCount = StockSalesLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                if (__spvm != null) {
+                    __spvm.ShowShortSearchPanel();
+                }
+            } else {
+                if (StockSalesLstData != null)
+                    StockSalesLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+        private async Task<GetStockSalesLstResult[]> LoadData(int pageNum, int pageSize) {
+            try {
                 GetStockSalesLstRt _rt = new GetStockSalesLstRt() {
                     pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
                     pRefNo = __refnoKey,
@@ -237,28 +255,17 @@ namespace CRM.Inventory.ViewModel {
                     pSalesStatus = string.IsNullOrEmpty(__salesStatusKey) ? "" : __salesStatusKey,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
                 };
-                GetStockSalesLstRp _u = __repository.GetStockSalesLst(_rt);
+                GetStockSalesLstRp _u = await __repository.GetStockSalesLstAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
-
                         // Merge with Sales Status and Warehouse List                                               
                         _u.wLst.ToList().ForEach(fe => fe.wSalesStatusName = SalesStatusLst.Where(v => v.Key == fe.wSalesStatus).Select(s => s.Title).FirstOrDefault() ?? "");
-
                         GetStockSalesLstResult[] _lst = _u.wLst;
-                        StockSalesLstData = new ObservableCollection<GetStockSalesLstResult>(_lst);
-                        __UcPagerVM.RecordCount = StockSalesLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
+                        return _lst;
                     } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (StockSalesLstData != null)
-                            StockSalesLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -266,9 +273,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
 
         private void LoadStatus() {
@@ -327,6 +333,25 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
                 IsBusy = false;
+            }
+        }
+        private void GetFilterResult(bool pIsInit) {
+            __refnoKey = "";
+            __agentCodeKey = "";
+            __warehouseKey = "";
+            __fromDate = null;
+            __toDate = null;
+            __salesStatusKey = "";
+            __statusKey = "A";
+
+            if (!pIsInit) {
+                __warehouseKey = __spvm.UcList1VM.Key;
+                __refnoKey = __spvm.wText1;
+                __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
+                __fromDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
+                __toDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null;
+                __salesStatusKey = __spvm.UcList2VM.Key;
+                __statusKey = __spvm.UcList3VM.Key;
             }
         }
         #endregion
@@ -425,7 +450,7 @@ namespace CRM.Inventory.ViewModel {
                     break;
             }
         }
-       
+
 
         #endregion
 
@@ -437,13 +462,14 @@ namespace CRM.Inventory.ViewModel {
                 _result.wUpdBy = (long)base.UpdateUserRid;
                 _result.RecordState = "D";
 
-                SetStockSalesRt _setRt = new SetStockSalesRt();
+                SetStockSalesRt _rt = new SetStockSalesRt();
                 GetStockSalesResult[] _lst = new GetStockSalesResult[1];
                 _lst[0] = Utils.CastWithPropertyNames<GetStockSalesResult>(_result);
-                _setRt.pLst = _lst;
-                _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.pLst = _lst;
+                _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.pCompNo = LoginInfo.wCompNo;
 
-                SetStockSalesRp _setRp = __repository.SetStockSales(_setRt);
+                SetStockSalesRp _setRp = __repository.SetStockSales(_rt);
 
                 if (!_setRp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Sales - Delete", ParamIn.bActionType.ToString(), _setRp.msg));

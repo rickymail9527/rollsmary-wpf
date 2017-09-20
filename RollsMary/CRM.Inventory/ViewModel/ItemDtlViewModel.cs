@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -14,6 +15,8 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Controls;
+using System.Threading.Tasks;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -122,6 +125,21 @@ namespace CRM.Inventory.ViewModel {
             LoadLstData(ItemRid);
         }
         #endregion
+
+        #region ListViewExportAllCommand
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = await this.LoadLstData(ItemRid, 1, int.MaxValue);
+
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetItemSerialLstByItemResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
+        #endregion
+
         private string _SelectedCategory;
         public string SelectedCategory {
             get { return this._SelectedCategory; }
@@ -449,8 +467,21 @@ namespace CRM.Inventory.ViewModel {
         }
         #endregion
 
-        private void LoadLstData(long pItemRid) {
-            IsBusy = true;
+        private async void LoadLstData(long pItemRid) {
+            this.IsBusy = true;
+            var list = await this.LoadLstData(pItemRid, __UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                ItemSerialLstByItemData = new ObservableCollection<GetItemSerialLstByItemResult>(list);
+                __UcPagerVM.RecordCount = ItemSerialLstByItemData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+            } else {
+                if (ItemSerialLstByItemData != null)
+                    ItemSerialLstByItemData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+            this.IsBusy = false;
+        }
+        private async Task<GetItemSerialLstByItemResult[]> LoadLstData(long pItemRid, int pageNum, int pageSize) {
             try {
                 GetItemSerialLstByItemRt _rt = new GetItemSerialLstByItemRt() {
                     pLang = LoginInfo.wUsrSysLang,
@@ -460,30 +491,22 @@ namespace CRM.Inventory.ViewModel {
                     pPageNum = UcPagerVM.PageNum,
                     pPageSize = UcPagerVM.PageSize
                 };
-                GetItemSerialLstByItemRp _u = _repository.GetItemSerialLstByItem(_rt);
+                GetItemSerialLstByItemRp _u = await _repository.GetItemSerialLstByItemAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         GetItemSerialLstByItemResult[] _lst = _u.wLst;
-                        ItemSerialLstByItemData = new ObservableCollection<GetItemSerialLstByItemResult>(_lst);
-                        __UcPagerVM.RecordCount = ItemSerialLstByItemData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                         IsEnableSerialItem = false;
+                        return _lst;
                     } else {
                         IsEnableSerialItem = true;
-
-                        if (ItemSerialLstByItemData != null) {
-                            ItemSerialLstByItemData.Clear();
-                        }
-                        __UcPagerVM.RecordCount = 0;
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
-
+            return null;
         }
 
         #region Del Record

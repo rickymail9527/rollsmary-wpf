@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -14,6 +15,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
+using System.Windows.Controls;
+using System.Threading.Tasks;
 
 namespace CRM.Inventory.ViewModel {
     class ItemCategoryLstViewModel : ViewModelBase {
@@ -36,6 +39,18 @@ namespace CRM.Inventory.ViewModel {
         private string __statusKey = "";
 
         #endregion private properties
+
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = await this.LoadData(1, int.MaxValue);
+
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetItemCategoryLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
 
         private UcPagerViewModel __UcPagerVM;
         public UcPagerViewModel UcPagerVM {
@@ -158,30 +173,41 @@ namespace CRM.Inventory.ViewModel {
         #region Function
 
         private async void LoadData() {
+            this.IsBusy = true;
+
+            var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                ItemCategoryLstData = new ObservableCollection<GetItemCategoryLstResult>(list);
+                __UcPagerVM.RecordCount = ItemCategoryLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                if (__spvm != null) {
+                    __spvm.ShowShortSearchPanel();
+                }
+            } else {
+                if (ItemCategoryLstData != null)
+                    ItemCategoryLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+
+        private async Task<GetItemCategoryLstResult[]> LoadData(int pageNum, int pageSize) {
             IsBusy = true;
             try {
                 GetItemCategoryLstRt _rt = new GetItemCategoryLstRt() {
                     pName = string.IsNullOrEmpty(__spvm.wText1) ? "" : __spvm.wText1,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize,
+                    pPageNum = pageNum,
+                    pPageSize = pageSize,
                     bLangCd = LoginInfo.wUsrSysLang
                 };
                 GetItemCategoryLstRp _u = await __repository.GetItemCategoryLstAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         GetItemCategoryLstResult[] _lst = _u.wLst;
-                        ItemCategoryLstData = new ObservableCollection<GetItemCategoryLstResult>(_lst);
-                        __UcPagerVM.RecordCount = ItemCategoryLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
+                        return _lst;
                     } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (ItemCategoryLstData != null)
-                            ItemCategoryLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -189,9 +215,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
 
         private void LoadStatus() {

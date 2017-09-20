@@ -107,7 +107,8 @@ namespace CRM.Master.ViewModel {
             __txt1 = __spvm.wText1;
             __statusKey3 = __spvm.UcList3VM.Key;
 
-            LoadServiceCounterData();
+            _UcPagerVM.PageNum = 1;
+            //LoadServiceCounterData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -494,7 +495,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-      
+
         #endregion
     }
 

@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -14,6 +15,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
+using System.Windows.Controls;
+using System.Threading.Tasks;
 
 namespace CRM.Inventory.ViewModel {
     class ItemLstViewModel : ViewModelBase {
@@ -41,6 +44,18 @@ namespace CRM.Inventory.ViewModel {
         private string __isSerialItemKey = "";
 
         #endregion private properties
+
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = await this.LoadData(1, int.MaxValue);
+
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetItemLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
 
         private UcPagerViewModel __UcPagerVM;
         public UcPagerViewModel UcPagerVM {
@@ -180,8 +195,26 @@ namespace CRM.Inventory.ViewModel {
 
         #region Function
 
-        private void LoadData() {
-            IsBusy = true;
+        private async void LoadData() {
+            this.IsBusy = true;
+
+            var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                ItemLstData = new ObservableCollection<GetItemLstResult>(list);
+                __UcPagerVM.RecordCount = ItemLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                if (__spvm != null) {
+                    __spvm.ShowShortSearchPanel();
+                }
+            } else {
+                if (ItemLstData != null)
+                    ItemLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+        private async Task<GetItemLstResult[]> LoadData(int pageNum, int pageSize) {            
             try {
 
                 #region Load Category List (Get ALL records)
@@ -204,8 +237,8 @@ namespace CRM.Inventory.ViewModel {
                     pBarcode = string.IsNullOrEmpty(__barcodeKey) ? "" : __barcodeKey,
                     pIsSerialItem = string.IsNullOrEmpty(__isSerialItemKey) ? ' ' : Convert.ToChar(__isSerialItemKey),
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize,
+                    pPageNum = pageNum,
+                    pPageSize = pageNum,
                     bLangCd = LoginInfo.wUsrSysLang
                 };
                 GetItemLstRp _u = __repository.GetItemLst(_rt);
@@ -221,17 +254,8 @@ namespace CRM.Inventory.ViewModel {
                         #endregion
 
                         GetItemLstResult[] _lst = _u.wLst;
-                        ItemLstData = new ObservableCollection<GetItemLstResult>(_lst);
-                        __UcPagerVM.RecordCount = ItemLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
-                    } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (ItemLstData != null)
-                            ItemLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
+                        return _lst;                     
+                    } else {                      
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -239,9 +263,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
 
         private void LoadStatus() {
