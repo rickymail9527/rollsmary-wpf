@@ -892,6 +892,9 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetRouteTicketRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetServerCounterLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetServiceCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -932,14 +935,10 @@
     <None Include="Service References\MasterService\MasterService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService1.wsdl" />
     <None Include="Service References\MasterService\MasterService1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
@@ -998,37 +997,10 @@
     <None Include="Service References\MasterService\configuration.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\MasterService\MasterService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService93.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService94.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService95.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService96.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService97.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService98.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\MasterService\MasterService1.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

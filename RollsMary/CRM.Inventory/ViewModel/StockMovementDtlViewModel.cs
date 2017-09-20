@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -15,7 +16,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-
+using System.Windows.Controls;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -425,7 +426,23 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private void LoadDtlLstData(long pRowID) {
-            IsBusy = true;
+            this.IsBusy = true;
+
+            var list = this.LoadDtlLstData(pRowID, __UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(list);
+                __UcPagerVM.RecordCount = StockMovementDtlLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+
+            } else {
+                if (StockMovementDtlLstData != null)
+                    StockMovementDtlLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+        private GetStockMovementDtlLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
             try {
 
                 GetItemLstRp _itemRp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999 });
@@ -433,25 +450,16 @@ namespace CRM.Inventory.ViewModel {
                     pStockMovementRid = pRowID,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
                 };
                 GetStockMovementDtlLstRp _u = _repository.GetStockMovementDtlLst(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         GetStockMovementDtlLstResult[] _lst = _u.wLst;
                         _u.wLst.ToList().ForEach(fe => fe.wItemName = _itemRp.wLst.Where(v => v.RowID == fe.wItemRid).Select(s => LoginInfo.wUsrSysLang == "zh-TW" ? s.wCName : s.wEName).FirstOrDefault() ?? "");
-
-                        StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(_lst);
-
-                        __UcPagerVM.RecordCount = StockMovementDtlLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-
+                        return _lst;
                     } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (StockMovementDtlLstData != null)
-                            StockMovementDtlLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -459,9 +467,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
         #region Command
 
@@ -514,6 +521,17 @@ namespace CRM.Inventory.ViewModel {
             base.Run_SaveCommand();
         }
 
+        #region ListViewExportAllCommand
+        public override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = this.LoadDtlLstData(CurrentRid, 1, int.MaxValue);
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetStockMovementDtlLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+            this.IsBusy = false;
+        }
+        #endregion
 
         private bool SaveResults() {
             try {

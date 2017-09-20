@@ -758,6 +758,23 @@ namespace CRM.Wcf.Services {
         }
         #endregion
 
+        #region Agent SMS Preference
+        public GetAgentSMSPreferenceRp GetAgentSMSPreference(GetAgentSMSPreferenceRt pRt) {
+            GetAgentSMSPreferenceRp _rp = new GetAgentSMSPreferenceRp();
+            string _msg = String.Empty;
+            try {
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.GetAgentSMSPreference(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        #endregion
+
         #region Spa
 
         public GetSpaList_ShareRp GetSpaList(GetSpaList_ShareRt pRt) {

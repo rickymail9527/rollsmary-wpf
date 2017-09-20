@@ -149,7 +149,8 @@ namespace CRM.Master.ViewModel {
             __txt1 = __spvm.wText1;
             __txt2 = __spvm.wText2;
 
-            LoadExpenseSubtypeData();
+            _UcPagerVM.PageNum = 1;
+            //LoadExpenseSubtypeData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -450,7 +451,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-        
+
         #endregion
 
     }

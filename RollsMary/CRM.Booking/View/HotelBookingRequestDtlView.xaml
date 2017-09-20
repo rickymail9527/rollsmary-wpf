@@ -18,10 +18,13 @@
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
+                <ResourceDictionary.MergedDictionaries>
+                    <!--<ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />-->
+                </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <providers:HotelSuggestionProvider x:Key="HotelSuggestionProvider" />
                 <providers:RegionSuggestionProvider x:Key="RegionSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
@@ -76,7 +79,54 @@
                 BorderBrush="Black"
                 BorderThickness="0,2,0,0"
                 DockPanel.Dock="Top" />
-            <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
+            <UniformGrid Columns="2" Rows="1">
+                <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
+                <StackPanel
+                    DockPanel.Dock="Right"
+                    Orientation="Vertical"
+                    Visibility="{Binding IsCancelVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel IsEnabled="False" Orientation="Horizontal">
+                        <TextBlock
+                            Width="64"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.CancelDate}"
+                            Visibility="Visible" />
+                        <DatePicker
+                            Width="220"
+                            SelectedDate="{Binding wCancelDate, Mode=TwoWay, Converter={StaticResource DateConverterKey}}"
+                            Style="{StaticResource DatePickerStyle}" />
+                    </StackPanel>
+                    <StackPanel IsEnabled="False" Orientation="Horizontal">
+                        <TextBlock
+                            Width="64"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.CancelReason}"
+                            Visibility="Visible" />
+                        <ComboBox
+                            Width="220"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding UnQualifiedReasonLst}"
+                            SelectedValue="{Binding wCancelReason, Mode=TwoWay}"
+                            SelectedValuePath="Key" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,0,0,5"
+                        IsEnabled="False"
+                        Orientation="Horizontal"
+                        Visibility="{Binding IsOtherReasonVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock
+                            Width="64"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.wOtherReason}">
+                            <Run Foreground="Red" Text="*" />
+                        </TextBlock>
+                        <TextBox
+                            Width="220"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding wOtherReason}" />
+                    </StackPanel>
+                </StackPanel>
+            </UniformGrid>
         </DockPanel>
 
         <AdornerDecorator>
@@ -151,6 +201,15 @@
                                             ValidatesOnDataErrors="True" />
                                     </editors:AutoCompleteTextBox.SelectedItem>
                                 </editors:AutoCompleteTextBox>
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wSelectRoom}" />
+                                </TextBlock>
+                                <CheckBox
+                                    Width="220"
+                                    Command="{Binding isSelectRoomChange}"
+                                    CommandParameter="{Binding}"
+                                    IsChecked="{Binding IsSelectRoom}"
+                                    Style="{StaticResource CheckBoxTextStyle}" />
                             </StackPanel>
 
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
@@ -367,9 +426,8 @@
                                                 Margin="0,0,0,2"
                                                 HorizontalAlignment="Left"
                                                 Command="{Binding Path=RemoveAllHotelsCmd}"
-                                                IsEnabled="{Binding IsDeleteHotelsEnable}"
                                                 Style="{StaticResource ButtonStyle_Default}"
-                                                Visibility="{Binding IsDeleteHotelsAvailble}">
+                                                Visibility="{Binding IsDeleteHotelsAvailble, Converter={StaticResource VisiblityConverter}}">
                                                 <TextBlock Text="{x:Static lang:Lang.action_DELETE_type}" />
                                             </Button>
                                             <b:ListViewEx

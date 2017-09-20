@@ -60,6 +60,7 @@
                               SelectionMode="Single" Tag="TagLstData"                           
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              ContextMenu="{StaticResource Template_ContextMenu_All}"
                               b:GridViewSort.DataSort="True"
                               b:GridViewSort.PagerObj="{Binding ElementName=lvLst}"
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 

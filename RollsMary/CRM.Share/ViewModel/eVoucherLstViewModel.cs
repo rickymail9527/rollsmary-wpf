@@ -94,7 +94,8 @@ namespace CRM.Share.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            LoadVoucherData();
+            __UcPagerVM.PageNum = 1;
+            //LoadVoucherData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

@@ -48,6 +48,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelPackageList_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSHistory_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentSMSPreferenceRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSpaList_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelAgencyList_ShareRt))]
@@ -1696,6 +1697,45 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSMSPreferenceRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentSMSPreferenceRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSmsTypeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSmsType {
+            get {
+                return this.pSmsTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSmsTypeField, value) != true)) {
+                    this.pSmsTypeField = value;
+                    this.RaisePropertyChanged("pSmsType");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetSpaList_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
     public partial class GetSpaList_ShareRt : CRM.Share.ShareService.BaseListRt {
@@ -2519,6 +2559,9 @@ namespace CRM.Share.ShareService {
         private char wHasDocField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wHotelRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsInhouseField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2703,6 +2746,19 @@ namespace CRM.Share.ShareService {
                 if ((this.wHasDocField.Equals(value) != true)) {
                     this.wHasDocField = value;
                     this.RaisePropertyChanged("wHasDoc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wHotelRid {
+            get {
+                return this.wHotelRidField;
+            }
+            set {
+                if ((this.wHotelRidField.Equals(value) != true)) {
+                    this.wHotelRidField = value;
+                    this.RaisePropertyChanged("wHotelRid");
                 }
             }
         }
@@ -4530,6 +4586,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelPackageList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSHistory_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentSMSPreferenceRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetEventCodeList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSpaList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRp))]
@@ -4753,6 +4810,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelPackageList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSHistory_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentSMSPreferenceRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetEventCodeList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSpaList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRp))]
@@ -5606,6 +5664,29 @@ namespace CRM.Share.ShareService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Share.ShareService.GetSMSTemplateByPrefixResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSMSPreferenceRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentSMSPreferenceRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Share.ShareService.GetAgentSMSPreferenceResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Share.ShareService.GetAgentSMSPreferenceResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -16406,6 +16487,115 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSMSPreferenceResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentSMSPreferenceResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsIgnoreField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSmsTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsIgnore {
+            get {
+                return this.wIsIgnoreField;
+            }
+            set {
+                if ((this.wIsIgnoreField.Equals(value) != true)) {
+                    this.wIsIgnoreField = value;
+                    this.RaisePropertyChanged("wIsIgnore");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSmsType {
+            get {
+                return this.wSmsTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSmsTypeField, value) != true)) {
+                    this.wSmsTypeField = value;
+                    this.RaisePropertyChanged("wSmsType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetEventCodeListResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
     [System.SerializableAttribute()]
     public partial class GetEventCodeListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -19406,6 +19596,12 @@ namespace CRM.Share.ShareService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetSMSTemplateByPrefix", ReplyAction="http://tempuri.org/IShareService/GetSMSTemplateByPrefixResponse")]
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp> GetSMSTemplateByPrefixAsync(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentSMSPreference", ReplyAction="http://tempuri.org/IShareService/GetAgentSMSPreferenceResponse")]
+        CRM.Share.ShareService.GetAgentSMSPreferenceRp GetAgentSMSPreference(CRM.Share.ShareService.GetAgentSMSPreferenceRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentSMSPreference", ReplyAction="http://tempuri.org/IShareService/GetAgentSMSPreferenceResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentSMSPreferenceRp> GetAgentSMSPreferenceAsync(CRM.Share.ShareService.GetAgentSMSPreferenceRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetEventCodeList", ReplyAction="http://tempuri.org/IShareService/GetEventCodeListResponse")]
         CRM.Share.ShareService.GetEventCodeList_ShareRp GetEventCodeList(CRM.Share.ShareService.GetEventCodeList_ShareRt pRt);
         
@@ -19858,6 +20054,14 @@ namespace CRM.Share.ShareService {
         
         public System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp> GetSMSTemplateByPrefixAsync(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRt pRt) {
             return base.Channel.GetSMSTemplateByPrefixAsync(pRt);
+        }
+        
+        public CRM.Share.ShareService.GetAgentSMSPreferenceRp GetAgentSMSPreference(CRM.Share.ShareService.GetAgentSMSPreferenceRt pRt) {
+            return base.Channel.GetAgentSMSPreference(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentSMSPreferenceRp> GetAgentSMSPreferenceAsync(CRM.Share.ShareService.GetAgentSMSPreferenceRt pRt) {
+            return base.Channel.GetAgentSMSPreferenceAsync(pRt);
         }
         
         public CRM.Share.ShareService.GetEventCodeList_ShareRp GetEventCodeList(CRM.Share.ShareService.GetEventCodeList_ShareRt pRt) {

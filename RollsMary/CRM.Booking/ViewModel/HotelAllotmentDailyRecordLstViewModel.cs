@@ -91,8 +91,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-
-            LoadHotelAllotmentDailyRecordData();
+            __UcPagerVM.PageNum = 1;
+            //LoadHotelAllotmentDailyRecordData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -346,7 +346,7 @@ namespace CRM.Booking.ViewModel {
                     break;
             }
         }
-       
+
         private void LoadStatus() {
             IsBusy = true;
             try {

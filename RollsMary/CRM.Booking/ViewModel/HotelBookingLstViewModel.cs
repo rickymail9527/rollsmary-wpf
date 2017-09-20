@@ -73,26 +73,19 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
             get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
+            set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
         private DataList<Option> __regionLst;
         public DataList<Option> RegionLst {
             get { return __regionLst; }
-            set {
-                Set(() => RegionLst, ref __regionLst, value);
-            }
+            set { Set(() => RegionLst, ref __regionLst, value); }
         }
 
         private DataList<Option> __serviceCounterLst;
         public DataList<Option> ServiceCounterLst {
             get { return __serviceCounterLst; }
-            set {
-                Set(() => ServiceCounterLst, ref __serviceCounterLst, value);
-            }
+            set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
         }
 
         #region Custom Query
@@ -108,34 +101,25 @@ namespace CRM.Booking.ViewModel {
         private Option __visibleCustomQueryColumn;
         public Option VisibleCustomColumn {
             get { return __visibleCustomQueryColumn; }
-            set {
-                Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
-                RaisePropertyChanged("VisibleCustomColumn");
-            }
+            set { Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value); }
         }
 
         private string __sortedCustomQueryColumn = "";
         public string SortedCustomQueryColumn {
             get { return __sortedCustomQueryColumn; }
-            set {
-                Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value);
-            }
+            set { Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value); }
         }
 
-        private bool __sortedCustomQueryColumnAcsc = false;
+        private bool __sortedCustomQueryColumnAcsc;
         public bool SortedCustomQueryColumnAcsc {
             get { return __sortedCustomQueryColumnAcsc; }
-            set {
-                Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value);
-            }
+            set { Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value); }
         }
 
         private string __sortedCustomQueryColumnName = "";
         public string SortedCustomQueryColumnName {
             get { return __sortedCustomQueryColumnName; }
-            set {
-                Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value);
-            }
+            set { Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value); }
         }
         #endregion
 
@@ -218,9 +202,9 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
-
             GetFilterResult(false);
-            LoadHotelDetails();
+            __UcPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -385,7 +369,8 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
                 GetFilterResult(false);
-                LoadHotelDetails();
+                __UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

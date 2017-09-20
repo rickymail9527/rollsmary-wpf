@@ -92,7 +92,8 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            LoadHotelRoomPriceData();
+            __UcPagerVM.PageNum = 1;
+            //LoadHotelRoomPriceData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

@@ -181,7 +181,8 @@ namespace CRM.Marketing.ViewModel {
             SearchStr = __spvm.GetSearchStr();
             __preferenceCd = __spvm.UcList1VM.Key;
             __statusKey = __spvm.UcList2VM.Key;
-            LoadData();
+            __UcPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

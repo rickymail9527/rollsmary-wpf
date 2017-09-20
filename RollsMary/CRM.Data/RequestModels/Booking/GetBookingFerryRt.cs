@@ -44,7 +44,7 @@ namespace CRM.Data.RequestModels.Booking {
         public string pClassCd { get; set; }
 
         [DataMember]
-        public List<MultipleSelection<string>> pTicketCollectionCdXML { get; set; }
+        public List<MultipleSelection<long>> pTicketCollectionCdXML { get; set; }
 
         [DataMember]
         public string pIsTicketCollected { get; set; }

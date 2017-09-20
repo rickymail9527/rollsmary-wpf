@@ -124,8 +124,8 @@ namespace CRM.Master.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             __statusKey1 = __spvm.UcList1VM.Key;
-            LoadData();
-            //__spvm.UcPagerVM.PageNum = 1;
+            __UcPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

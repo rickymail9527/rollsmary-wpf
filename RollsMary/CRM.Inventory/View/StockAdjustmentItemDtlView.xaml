@@ -173,7 +173,8 @@
                                         <b:ListViewEx  x:Name="lvCompleted"  ItemsSource="{Binding  StockAdjustmentItemLstData}"                                              
                                               SelectionMode="Single" Tag="ItemLstData"  SelectedItem="{Binding StockAdjustmentItemLstResult, Mode=TwoWay}"                              
                                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                                              ScrollViewer.HorizontalScrollBarVisibility="Auto"                              
+                                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                              ContextMenu="{StaticResource Template_ContextMenu_All}"
                                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                               VerticalAlignment="Top" HorizontalAlignment="Left" MinHeight="150" MaxHeight="200">

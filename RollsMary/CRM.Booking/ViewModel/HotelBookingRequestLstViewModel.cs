@@ -2,6 +2,7 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Helper;
+using CRM.Share.View;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -57,10 +58,10 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private char? __isAgentHotelKey = ' ';
         private char? __isRejectedKey = ' ';
         private DateTime? __crtDtKey;
-        private DateTime? __fromStartDateKey;
-        private DateTime? __toStartDateKey;
+        private DateTime? __startDateKey;
         private Int32? __numberOfRoomKey = 0;
         private List<MultipleSelection<long>> __reqCounterRidXMLKeys;
         private List<MultipleSelection<string>> __statusXMLKeys;
@@ -163,6 +164,14 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private DataList<Option> __isAgentHotelLst;
+        public DataList<Option> IsAgentHotelLst {
+            get { return __isAgentHotelLst; }
+            set {
+                Set(() => IsAgentHotelLst, ref __isAgentHotelLst, value);
+            }
+        }
+
         #region Custom Query
         private CustomQueryView __customQueryData;
         public CustomQueryView CustomQueryData {
@@ -226,8 +235,29 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void RejectCommand(object pRecord) {
-            if (GetHotelBookingRequestLst.Where(x => x.wIsSelected == true) != null && GetHotelBookingRequestLst.Where(x => x.wIsSelected == true).Count() > 0) {
-                if (MessageBox.Show(Lang.wRejectSelection, Lang.global_txtAskConfirm, MessageBoxButton.YesNo).Equals(MessageBoxResult.Yes)) {
+            if (GetHotelBookingRequestLst?.Any(x => x.wIsSelected == true) == true) {
+                List<Share.ShareService.GetTaskSheetResult> lst = new List<Share.ShareService.GetTaskSheetResult>();
+                string[] HotelRid = null;
+                foreach (GetHotelBookingRequestResult tmp in GetHotelBookingRequestLst) {
+                    HotelRid = tmp.wHotelRid.Split(',');
+                    if (HotelRid != null) {
+                        foreach (string s in HotelRid) {
+                            Share.ShareService.GetTaskSheetResult TaskSheetResult = new Share.ShareService.GetTaskSheetResult();
+                            TaskSheetResult.wRelatedRid = tmp.RowID;
+                            TaskSheetResult.wHotelRid = long.Parse(s);
+                            lst.Add(TaskSheetResult);
+                        }
+                    }
+                }
+                ModelBase _param = new ModelBase() {
+                    bRowID = LoginInfo.wUserRid ?? 0,
+                    bActionType = ActionType.INSERT,
+                    bData = lst,
+                    bPageActionType = "eHotelRequest"
+                };
+                CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT);
+                if (_param != null && _param.bType == "1") {
+                    //if (MessageBox.Show(Lang.wRejectSelection, Lang.global_txtAskConfirm, MessageBoxButton.YesNo).Equals(MessageBoxResult.Yes)) {
                     int invalidRecordCounter = 0;
                     if (GetHotelBookingRequestLst.Count > 0) {
                         StringBuilder _hotelRids = new StringBuilder();
@@ -465,8 +495,8 @@ namespace CRM.Booking.ViewModel {
 
             #region Custom Query
             CustomQueryData.VisibleColumn = new Option();
-            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList7VMItemPropertyChanged;
-            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList7VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList8VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList8VMItemPropertyChanged;
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetHotelBookingRequestResult));
 
             //Avoid repeating property change after StartLoadingCustomQueryView
@@ -523,7 +553,8 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
-            LoadHotelData();
+            __UcPagerVM.PageNum = 1;
+            //LoadHotelData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -613,11 +644,12 @@ namespace CRM.Booking.ViewModel {
                 pIsRejected = __isRejectedKey,
                 pHotelRequest = __hotelRequestKey,
                 pNumberOfRoom = __numberOfRoomKey,
-                pFromStartDate = __fromStartDateKey,
-                pToStartDate = __toStartDateKey,
+                pStartDate = __startDateKey,
                 pCounterRid = LoginInfo.wServiceCounterRid,
+                pIsAgentHotel = __isAgentHotelKey,
                 pStatusXML = __statusXMLKeys.ToArray(),
                 pSort = SortedCustomQueryColumn,
+                pTaskType = __taskTypeKey,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize
@@ -695,17 +727,18 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void LoadIsRejected() {
+        private void LoadYesOrNo() {
             try {
-                DataList<Option> _isRejectedLst = new DataList<Option>();
-                _isRejectedLst.Add(new Option { Title = string.Empty, Key = " " });
+                DataList<Option> _yesOrNotLst = new DataList<Option>();
+                _yesOrNotLst.Add(new Option { Title = string.Empty, Key = " " });
 
                 if (CRMYesNoOptionLst.Options != null && CRMYesNoOptionLst.Options.Count() > 0) {
                     foreach (Option _result in CRMYesNoOptionLst.Options)
-                        _isRejectedLst.Add(_result);
+                        _yesOrNotLst.Add(_result);
                 }
 
-                IsRejectedLst = _isRejectedLst;
+                IsRejectedLst = _yesOrNotLst;
+                IsAgentHotelLst = _yesOrNotLst;
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
@@ -733,21 +766,24 @@ namespace CRM.Booking.ViewModel {
 
         private void GetFilterResult(bool pIsInit) {
             __crtDtKey = null;
-            __fromStartDateKey = null;
+            __startDateKey = null;
             __hotelRequestKey = null;
+            __isAgentHotelKey = null;
             __isRejectedKey = null;
             __numberOfRoomKey = null;
             __regionKey = null;
             __reqAgentCodeInKey = null;
             __reqCounterRidXMLKeys = new List<MultipleSelection<long>>();
             __statusXMLKeys = new List<MultipleSelection<string>>();
-            __toStartDateKey = null;
+            __taskTypeKey = null;
 
             if (!pIsInit) {
                 int _val;
                 __reqAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
                 __regionKey = __spvm.UcList2VM.Key;
+                __isAgentHotelKey = Char.Parse(__spvm.UcList5VM.Key);
                 __isRejectedKey = Char.Parse(__spvm.UcList3VM.Key);
+                __taskTypeKey = __spvm.UcList6VM.Key;
 
                 if (__spvm.UcDateVM.wDate != null)
                     __crtDtKey = __spvm.UcDateVM.wDate.Value.Date;
@@ -760,18 +796,10 @@ namespace CRM.Booking.ViewModel {
                 if (Int32.TryParse(__spvm.wText1, out _val))
                     __numberOfRoomKey = _val;
 
-                if (__spvm.UcDateTimePeriodVM.wFmDate != null)
-                    __fromStartDateKey = __spvm.UcDateTimePeriodVM.wFmDate.Value.Date;
+                if (__spvm.UcDate2VM.wDate != null)
+                    __startDateKey = __spvm.UcDate2VM.wDate;
 
-                if (__spvm.UcDateTimePeriodVM.wToDate != null) {
-                    if (__spvm.UcDateTimePeriodVM.wFmDate.Value.Date == __spvm.UcDateTimePeriodVM.wToDate.Value.Date)
-                        __toStartDateKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
-                    else
-                        __toStartDateKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date.AddMilliseconds(-1);
-                }
-
-
-                __spvm.UcList6VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __statusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
+                __spvm.UcList7VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __statusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
             }
         }
 
@@ -808,7 +836,8 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
                 GetFilterResult(false);
-                LoadHotelData();
+                __UcPagerVM.PageNum = 1;
+                //LoadHotelData(); This command is run inside __UcPagerVM Property Changed.
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -820,9 +849,9 @@ namespace CRM.Booking.ViewModel {
         /// </summary>
         private void AddPropertyChangedForColumnCheckBox() {
             try {
-                foreach (Option _item in __spvm.UcList7VM.ItemList.ToList()) {
-                    _item.PropertyChanged -= OnUcList7VMItemPropertyChanged;
-                    _item.PropertyChanged += OnUcList7VMItemPropertyChanged;
+                foreach (Option _item in __spvm.UcList8VM.ItemList.ToList()) {
+                    _item.PropertyChanged -= OnUcList8VMItemPropertyChanged;
+                    _item.PropertyChanged += OnUcList8VMItemPropertyChanged;
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -830,12 +859,12 @@ namespace CRM.Booking.ViewModel {
         }
 
         /// <summary>
-        /// Event OnUcList7VMItemPropertyChanged will listen to all column check boxes
+        /// Event OnUcList8VMItemPropertyChanged will listen to all column check boxes
         /// It will also be useful when initialize the column check boxes list
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void OnUcList7VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+        private void OnUcList8VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
                 VisibleCustomColumn = null;
                 VisibleCustomColumn = sender as Option;
@@ -940,7 +969,7 @@ namespace CRM.Booking.ViewModel {
 
                     LoadReqCounter();
                     LoadRegion();
-                    LoadIsRejected();
+                    LoadYesOrNo();
                     LoadHotelRequest();
                     LoadStatus();
 
@@ -1028,21 +1057,35 @@ namespace CRM.Booking.ViewModel {
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
-                            pName = "pFromStartDate",
-                            pControl = SearchControl.DateTimePeriod,
+                            pName = "pStartDate",
+                            pControl = SearchControl.Date2,
                             pSeq = 8,
                             pVisibility = true,
-                            pDatePeriod_txtDatePeriod = Lang.txtQueryStartDate,
-                            pDatePeriod_IsShowDateShift = false,
-                            pDatePeriod_IsShowTime = false
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pDate_DateText = Lang.txtQueryStartDate,
+                            pDateIsShowDate = true
                         });
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
+                            pName = "pIsAgentHotel",
                             pControl = SearchControl.UcList5,
+                            pSeq = 9,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = IsAgentHotelLst.ToList(),
+                            pUcList_ItemListName = Lang.txtQueryIsAgentHotel,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.UcList6,
                             pUcList_ItemListName = Lang.wTaskType,
                             pVisibility = true,
-                            pSeq = 9,
+                            pSeq = 10,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = TaskTypeLst.ToList(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -1052,10 +1095,10 @@ namespace CRM.Booking.ViewModel {
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
                             pName = "pStatusXML",
-                            pControl = SearchControl.UcList6,
+                            pControl = SearchControl.UcList7,
                             pUcList_ItemListName = Lang.wStatus,
                             pVisibility = true,
-                            pSeq = 10,
+                            pSeq = 11,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = StatusLst.ToList(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
@@ -1067,10 +1110,10 @@ namespace CRM.Booking.ViewModel {
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
                             pName = "CustomQueryView",
-                            pControl = SearchControl.UcList7,
+                            pControl = SearchControl.UcList8,
                             pUcList_ItemListName = Lang.txtVisibleColumn,
                             pVisibility = true,
-                            pSeq = 11,
+                            pSeq = 12,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = new List<Option>(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,

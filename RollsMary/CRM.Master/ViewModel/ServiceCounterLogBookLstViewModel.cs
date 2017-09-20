@@ -106,7 +106,9 @@ namespace CRM.Master.ViewModel {
         }
         public override void Run_SearchCommand() {
             __txt1 = __spvm.wText1;
-            LoadServiceCountData();
+
+            _UcPagerVM.PageNum = 1;
+            //LoadServiceCountData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
         #endregion

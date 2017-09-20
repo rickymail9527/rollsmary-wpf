@@ -1,22 +1,30 @@
-﻿using System;
+﻿using RollsMary.Share.Models;
+using System;
+using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
     public class GetWorkLogRt : BaseListRt {
         [DataMember]
-        public int? CompanyNo { get; set; }
+        public string pDeptCd { get; set; }
+
         [DataMember]
-        public string DepartmentCode { get; set; }
+        public List<MultipleSelection<long>> pCounterRidXML { get; set; }
+
         [DataMember]
-        public string RelatedAgentCodeIn { get; set; }
+        public string pRelatedAgentCodeIn { get; set; }
+
         [DataMember]
-        public DateTime? DateFrom { get; set; }
+        public DateTime? pFromDate { get; set; }
+
         [DataMember]
-        public DateTime? DateTo { get; set; }
+        public DateTime? pToDate { get; set; }
+
         [DataMember]
-        public string TaskType { get; set; }
+        public List<MultipleSelection<string>> pTaskSheetStatusXML { get; set; }
+
         [DataMember]
-        public char? Status { get; set; }
+        public string pSort { get; set; }
     }
 }

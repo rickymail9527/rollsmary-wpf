@@ -574,7 +574,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPerson_Master(pRt.pwAgentCodeIn, pRt.pwCName, pRt.pwRole, pRt.pwStatus, pRt.bPageSize, pRt.bPageNum, pRt.pwLangCd, pRt.pwIsCompanyAgentCode, pRt.pwAgentCode).ToList();
+                    _rtnList = _dc.GetPerson_Master(pRt.pAgentCodeIn, pRt.pCName, pRt.pRole, pRt.pStatus, pRt.bPageSize, pRt.bPageNum, pRt.pLangCd, pRt.pwIsCompanyAgentCode, pRt.pwAgentCode).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1054,7 +1054,22 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetShiftHandover(pRt.pwStatus, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    string _pXMLStr;
+
+                    XElement _counterRidXML = null;
+                    if (pRt.pCounterRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pCounterRidXML).InnerXml;
+                        _counterRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    XElement _statusXML = null;
+                    if (pRt.pStatusXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pStatusXML).InnerXml;
+                        _statusXML = XElement.Parse(_pXMLStr);
+                    }
+
+
+                    _rtnList = _dc.GetShiftHandover(pRt.pFromShiftDt, pRt.pToShiftDt, pRt.pDepartment, pRt.pShiftRid, _counterRidXML, _statusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1551,19 +1566,22 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext dc = new MasterDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    resultList = dc.GetTaskSheetLst(
-                        pRt.CompanyNo ?? 0,
-                        pRt.DepartmentCode ?? "",
-                        pRt.RelatedAgentCodeIn ?? "",
-                        pRt.DateFrom,
-                        pRt.DateTo,
-                        pRt.TaskType ?? "",
-                        pRt.Status ?? ' ',
-                        pRt.bLangCd ?? "",
-                        pRt.bPageSize,
-                        pRt.bPageNum
-                   ).ToList();
+                    string _pXMLStr;
 
+                    XElement _counterRidXML = null;
+                    if (pRt.pCounterRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pCounterRidXML).InnerXml;
+                        _counterRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    XElement _taskSheetStatusXML = null;
+                    if (pRt.pTaskSheetStatusXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pTaskSheetStatusXML).InnerXml;
+                        _taskSheetStatusXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    resultList = dc.GetTaskSheetLst(pRt.pDeptCd, _counterRidXML, pRt.pRelatedAgentCodeIn, pRt.pFromDate, pRt.pToDate, _taskSheetStatusXML,
+                                                    pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                     msg = "OK";
                 }
             } catch (Exception e) {
@@ -1597,7 +1615,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext dc = new MasterDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    resultList = dc.GetPersonAuth_Master(pRt.pwAgentCodeIn, pRt.pwAgentCode, pRt.pwCName, pRt.pwRole, pRt.pwStatus, pRt.pwLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                    resultList = dc.GetPersonAuth_Master(pRt.pAgentCodeIn, pRt.pCName, pRt.pEName, pRt.pEnglishPinyin, pRt.pIDNo, pRt.pRole, pRt.pStatus, pRt.pSort, pRt.pLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
 
                     msg = "OK";
                 }
@@ -2188,6 +2206,39 @@ namespace CRM.Data.Infos.Master {
                 msg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetServerCounterLog", _ex);
                 throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+
+        #region Hotel Booking Request
+        public List<GetHotelBookingRequest_MasterResult> GetHotelBookingRequest(GetHotelBookingRequestRt pRt, ref string pMsg) {
+            List<GetHotelBookingRequest_MasterResult> _rtnList = null;
+            try {
+                using (var _dc = new MasterDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string _pXMLStr;
+
+                    XElement _reqCounterRidXML = null;
+                    if (pRt.pReqCounterRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pReqCounterRidXML).InnerXml;
+                        _reqCounterRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    XElement _statusXML = null;
+                    if (pRt.pStatusXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pStatusXML).InnerXml;
+                        _statusXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetHotelBookingRequest_Master(pRt.pCrtDt, _reqCounterRidXML, pRt.pReqAgentCodeIn, pRt.pRegion, pRt.pIsRejected, pRt.pHotelRequest, pRt.pHotelRequestRid, pRt.pNumberOfRoom, pRt.pStartDate,
+                                                          pRt.pCounterRid, pRt.pIsAgentHotel, _statusXML, pRt.pSort, pRt.bPageSize, pRt.pTaskType, pRt.bPageNum, pRt.bLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetHotelBookingRequest", _ex);
+                throw;
             }
         }
         #endregion

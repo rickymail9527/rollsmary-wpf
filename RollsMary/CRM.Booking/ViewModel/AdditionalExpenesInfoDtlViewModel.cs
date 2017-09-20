@@ -159,7 +159,8 @@ namespace CRM.Booking.ViewModel {
                         SetServiceCounterAndAccountForRelatedBooking((_additionalExpensesDetails.pAdditionalExpensesServiceCounter));
                     }
                 } else {
-                    SetServiceCounterAndAccountForRelatedBooking((ParamIn.bData as AdditionalExpenseServiceCounter));
+                    if (!ParamIn.bMsg.Equals("Travel Package"))
+                        SetServiceCounterAndAccountForRelatedBooking((ParamIn.bData as AdditionalExpenseServiceCounter));
                 }
 
                 ucAdditionalExpensesDtlVM.SetExpenseTypeValue(ParamIn.bMsg);
@@ -173,7 +174,7 @@ namespace CRM.Booking.ViewModel {
                 SetOldValues();
             }
 
-            if ((ParamIn.bPageActionType != null && ParamIn.bPageActionType.Equals("AdditionalExpensesTravelPackage"))) {
+            if ((ParamIn.bMsg != null && ParamIn.bMsg.Equals("Travel Package"))) {//ParamIn.bPageActionType.Equals("AdditionalExpensesTravelPackage")
                 if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                     BindDefaultData();
                     EnableAddExpFieldsForTravelPkg();
@@ -683,10 +684,6 @@ namespace CRM.Booking.ViewModel {
                     ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDebitDate = DateTime.Now.Date.AddHours(12);
                     ActionAdditionalExpensesResultData.pBookingResult.wCancelDt = DateTime.Now;
                     ucAdditionalExpensesDtlVM.IsEnable = true;
-                    ActionAdditionalExpensesResultData.pBookingResult.wCancelDebitDt = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDate;
-                    ActionAdditionalExpensesResultData.pBookingResult.wCancelDebitDt = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDebitDate;
-                    ActionAdditionalExpensesResultData.pBookingResult.wCancelReasonCd = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelReason;
-                    ActionAdditionalExpensesResultData.pBookingResult.wOtherReason = ucAdditionalExpensesDtlVM.UcDebitDateVM.wOtherReason == null ? string.Empty : ucAdditionalExpensesDtlVM.UcDebitDateVM.wOtherReason;
                     BookingResultData.wCancelBy = (long)LoginInfo.wUserRid;
                     if (ActionAdditionalExpensesResultData != null)
                         LockUnLockFields(ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus);
@@ -963,20 +960,19 @@ namespace CRM.Booking.ViewModel {
 
             ActionAdditionalExpensesResultData.pBookingResult.wCrtDt = DateTime.Now;
             ActionAdditionalExpensesResultData.pBookingResult.wCrtBy = base.UpdateUserRid ?? 0;
-            //ActionAdditionalExpensesResultData.pBookingResult.wUpdBy = (long)LoginInfo.wUserRid;
             ActionAdditionalExpensesResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
             ActionAdditionalExpensesResultData.pBookingResult.wUpdDt = DateTime.Now;
 
             ActionAdditionalExpensesResultData.pBookingResult.wDebitDt = (DateTime)ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate;
             ActionAdditionalExpensesResultData.pBookingResult.wExpDt = (DateTime)ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime;
 
+            ActionAdditionalExpensesResultData.pBookingResult.wCancelDt = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDate;
+            ActionAdditionalExpensesResultData.pBookingResult.wCancelDebitDt = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDebitDate;
             ActionAdditionalExpensesResultData.pBookingResult.wCancelReasonCd = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelReason;
             ActionAdditionalExpensesResultData.pBookingResult.wOtherReason = ucAdditionalExpensesDtlVM.UcDebitDateVM.wOtherReason == null ? string.Empty : ucAdditionalExpensesDtlVM.UcDebitDateVM.wOtherReason;
-            ;
 
             ActionAdditionalExpensesResultData.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) || !ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid);
             ActionAdditionalExpensesResultData.pBookingResult.wEventCodeRid = ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid == 0 ? 0 : ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid;
-            //ActionAdditionalExpensesResultData.pBookingResult.wEventCodeRid = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wEventCodeRid;
 
             ActionAdditionalExpensesResultData.pBookingResult.wDeptFollwedCd = string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDeptFollwedCd) ? string.Empty : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDeptFollwedCd;
             ActionAdditionalExpensesResultData.pBookingResult.wStaffTelephone = string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffTelephone) ? string.Empty : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffTelephone;

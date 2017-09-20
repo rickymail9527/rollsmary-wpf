@@ -967,10 +967,13 @@ namespace RollsMary.Base.ViewModel {
         }
 
         private void Set_UcDate_Config(string pName, string pValue, UserControls.UcDateViewModel pUcDateVM) {
-            if (!string.IsNullOrEmpty(pValue)) {
-                if (pName == "wDate") {
-                    pUcDateVM.wDate = DateTime.UtcNow.AddHours(8).AddDays(double.Parse(pValue));
-                }
+            double _tmpDoubleVal;
+            DateTime _tmpDateTimeVal;
+            if (pName == "wDate" && !string.IsNullOrEmpty(pValue)) {
+                if (double.TryParse(pValue, out _tmpDoubleVal))
+                    pUcDateVM.wDate = DateTime.UtcNow.AddHours(8).AddDays(_tmpDoubleVal);
+                else if (DateTime.TryParse(pValue, out _tmpDateTimeVal))
+                    pUcDateVM.wDate = _tmpDateTimeVal.Date;
             }
         }
 

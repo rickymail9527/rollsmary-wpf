@@ -44,13 +44,14 @@
                         Content="{x:Static lang:Lang.txtReject}"
                         Style="{StaticResource ButtonStyle_Default}"
                         Visibility="{Binding IsVisibleCnt}" />
-                    <Button
+                    <!--<Button
                         MinWidth="80"
                         Margin="10,0,0,0"
                         HorizontalAlignment="Left"
                         Command="{Binding Path=acceptCommand}"
                         Content="{x:Static lang:Lang.txtAccept}"
-                        Style="{StaticResource ButtonStyle_Default}" />
+                        Style="{StaticResource ButtonStyle_Default}"
+                        Visibility="Hidden"/>-->
                 </StackPanel>
                 <b:ListViewEx
                     x:Name="lvHotelBookingRequestInfo"
@@ -118,11 +119,11 @@
                             </GridViewColumn>
                             <!--  使用戶口  -->
                             <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
-                            <!--  本月集團轉碼(萬)  -->
+                            <!--  集團轉碼  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wGroupRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryGroupRollingHKD}" />
-                            <!--  本月本館轉碼(萬)  -->
+                            <!--  本館轉碼  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wCompRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryCompRollingHKD}" />
-                            <!--  是否接受外館酒店  -->
+                            <!--  外館  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsAgentHotel}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>

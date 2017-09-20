@@ -206,7 +206,9 @@ namespace CRM.Master.ViewModel {
             __txt1 = __spvm.wText1;
             __key1 = __spvm.UcList1VM.Key;
 
-            LoadTicketSettingData();
+
+            __UcPagerVM.PageNum = 1;
+            //LoadTicketSettingData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
         #endregion
@@ -371,7 +373,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-       
+
         #endregion
 
     }

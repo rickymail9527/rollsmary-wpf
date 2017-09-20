@@ -430,11 +430,11 @@ namespace CRM.Master.ViewModel {
             ObservableCollection<Option> personTravePersons = new ObservableCollection<Option>();
             //string test = "";
             var temp = new GetPersonRt {
-                pwAgentCodeIn = null,
-                pwCName = null,
-                pwRole = null,
-                pwStatus = null,
-                pwLangCd = LoginInfo.wUsrSysLang
+                pAgentCodeIn = null,
+                pCName = null,
+                pRole = null,
+                pStatus = null,
+                pLangCd = LoginInfo.wUsrSysLang
             };
 
             GetPersonRp personLst = await _repository.GetPersonAsync(temp);

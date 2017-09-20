@@ -848,6 +848,8 @@ namespace CRM.Booking.ViewModel {
 
         private void __ucStrCounterAndAccountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
+            if (e.PropertyName == "wDebitStrCounter")
+                LoadRoomAllotmentNameList();
         }
         #endregion
 
@@ -1129,6 +1131,8 @@ namespace CRM.Booking.ViewModel {
                     bPageSize = int.MaxValue
                 };
                 GetHotelListRp _u = __repository.GetHotelList(_rt);
+                if (HotelLst != null && HotelLst.Count > 0)
+                    HotelLst.Clear();
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
                     foreach (GetHotelListResult item in _u.wLst) {
                         _hotelLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
@@ -1193,6 +1197,8 @@ namespace CRM.Booking.ViewModel {
             };
             var _rp = __repository.GetRoomAllotment(_rt);
             _RoomAllotNameList.Add(new Option { Title = string.Empty, Key = " " });
+            if (AllotmentRoomNameLst != null && AllotmentRoomNameLst.Count > 0)
+                AllotmentRoomNameLst.Clear();
 
             if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
                 List<GetAllotmentHotelDtl_BookingResult> temp = ParamIn.bData as List<GetAllotmentHotelDtl_BookingResult>;
@@ -2085,7 +2091,7 @@ namespace CRM.Booking.ViewModel {
                 if (_u.msg == "OK" && _u.wRecordCount > 0) {
                     ServiceCounterData = new ObservableCollection<GetServiceCounter_BookingResult>(_u.wLst);
                     //加上空值判斷，如果找不到登錄服務櫃檯，此處會報出Null Instance Exception
-                    string temp = ServiceCounterData.FirstOrDefault(x => x.RowID == LoginInfo.wServiceCounterRid)?.wCode;
+                    string temp = ServiceCounterData.FirstOrDefault(x => x.RowID == LoginInfo.wServiceCounterRid)?.wDefaultHotelCode;
                     SelectedHotel = HotelLst.FirstOrDefault(x => !string.IsNullOrWhiteSpace(temp) && x.Title.StartsWith(temp));
                 }
             } catch (Exception ex) {

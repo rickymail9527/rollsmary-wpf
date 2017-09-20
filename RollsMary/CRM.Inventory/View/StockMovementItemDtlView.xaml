@@ -109,7 +109,7 @@
                             <!--Details-->
                             <StackPanel>
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSearchItem}"></TextBlock>
                                         <TextBox Style="{StaticResource WaterMarkStyle}" Tag="{x:Static lang:Lang.txtSearchByBarcode}"
                                                  Text="{Binding InputBarcode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  Width="150" FontSize="16" Height="30">
@@ -136,29 +136,29 @@
                                             </Button.Content>
                                         </Button>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding CategoryLst}" SelectedValue="{Binding SelectedCategory, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding ItemLst}" SelectedValue="{Binding SelectedItem, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Visibility="{Binding IsVisEditMode}">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Visibility="{Binding IsVisEditMode}" Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTotalCost}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockMovementDtlResultData.wTotalCostHKD, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Visibility="{Binding IsVisEditMode}">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Visibility="{Binding IsVisEditMode}" Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemQuantity}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockMovementDtlResultData.wItemQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
 
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding StatusLst}" SelectedValue="{Binding SelectedStatus, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Vertical" Visibility="{Binding IsVisEditMode}" >
-                                        <StackPanel Orientation="Horizontal" >
+                                        <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
                                             <TextBlock   Style="{StaticResource LabelStyle}" MinWidth="100" TextAlignment ="Left" Height="31" Width="200">
                                                     <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtItemLotNo}"/>
                                             </TextBlock>
@@ -178,6 +178,7 @@
                                               SelectionMode="Single" Tag="ItemLstData"  SelectedItem="{Binding StockMovementItemLstResult, Mode=TwoWay}"                              
                                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                                               ScrollViewer.HorizontalScrollBarVisibility="Auto"                              
+                                              ContextMenu="{StaticResource Template_ContextMenu_All}"
                                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                               VerticalAlignment="Top" HorizontalAlignment="Left" MinHeight="150" MaxHeight="200">

@@ -4064,7 +4064,20 @@ namespace CRM.Inventory.InventoryService {
     public partial class SetStockSalesRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Inventory.InventoryService.GetStockSalesResult[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                this.pCompNoField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Inventory.InventoryService.GetStockSalesResult[] pLst {

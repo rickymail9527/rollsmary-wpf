@@ -1756,6 +1756,7 @@ namespace CRM.Booking.ViewModel {
                         // Set cancel reson and date 
                         if (result.wBookingStatus == "CL" || result.wBookingStatus == "RF") {
                             objAdditionalExpensesResult.wSetBookingResult.wCancelDt = result.wCancelDt;
+                            objAdditionalExpensesResult.wSetBookingResult.wCancelDebitDt = result.wCancelDebitDt;
                             objAdditionalExpensesResult.wSetBookingResult.wCancelReasonCd = result.wCancelReason;
                             objAdditionalExpensesResult.wSetBookingResult.wOtherReason = (result.wOtherReason == null ? string.Empty : result.wOtherReason);
                         }

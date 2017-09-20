@@ -111,7 +111,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            LoadRoomAllotmentDailyRecordData();
+            __UcPagerVM.PageNum = 1;
+            //LoadRoomAllotmentDailyRecordData(); This command is run inside __UcPagerVM Property Changed.            
             base.Run_SearchCommand();
         }
 
@@ -479,8 +480,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => HotelRoomList, ref __hotelRoomList, value); }
         }
 
-        private List<GetRoomAllotment_BookingResult> __hotelroomAllotmentLst;
-        public List<GetRoomAllotment_BookingResult> HotelRoomAllotmentLst {
+        private List<GetRoomAllotmentNotServiceCounter_BookingResult> __hotelroomAllotmentLst;
+        public List<GetRoomAllotmentNotServiceCounter_BookingResult> HotelRoomAllotmentLst {
             get { return __hotelroomAllotmentLst; }
             set { Set(() => HotelRoomAllotmentLst, ref __hotelroomAllotmentLst, value); }
         }
@@ -545,7 +546,7 @@ namespace CRM.Booking.ViewModel {
                     if (__spvm.UcList3VM.SelectedItem != null && HotelRoomAllotmentLst != null && HotelRoomAllotmentLst.Count > 0) {
                         __roomAllotmentLst = new List<Option>();
                         __roomAllotmentLst.Add(new Option { Title = string.Empty, Key = "" });
-                        foreach (GetRoomAllotment_BookingResult item in HotelRoomAllotmentLst) {
+                        foreach (GetRoomAllotmentNotServiceCounter_BookingResult item in HotelRoomAllotmentLst) {
                             if (item.wRoomRid.ToString().Equals(__spvm.UcList3VM.SelectedItem.Key)) {
                                 __roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
                             }
@@ -624,7 +625,7 @@ namespace CRM.Booking.ViewModel {
                 bPageSize = 999,
                 pwHotelRid = Convert.ToInt64(__spvm.UcList2VM.Key)
             };
-            var response = __repository.GetRoomAllotment(_rt);
+            var response = __repository.GetRoomAllotmentNoServiceCounter(_rt);
             __roomAllotmentLst.Add(new Option { Title = string.Empty, Key = "" });
             if (HotelRoomAllotmentLst != null) {
                 HotelRoomAllotmentLst.Clear();
@@ -635,7 +636,7 @@ namespace CRM.Booking.ViewModel {
             __roomAllotmentLst = new List<Option>();
             __roomAllotmentLst.Add(new Option { Title = string.Empty, Key = "" });
 
-            foreach (GetRoomAllotment_BookingResult item in HotelRoomAllotmentLst) {
+            foreach (GetRoomAllotmentNotServiceCounter_BookingResult item in HotelRoomAllotmentLst) {
                 __roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
 
             }

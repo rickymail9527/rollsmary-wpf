@@ -97,6 +97,18 @@ namespace CRM.Inventory.Service {
             return _rtn;
         }
 
+        public async Task<GetItemSerialLstByItemRp> GetItemSerialLstByItemAsync(GetItemSerialLstByItemRt GetItemSerialLstByItemRt) {
+            GetItemSerialLstByItemRp _rtn = new GetItemSerialLstByItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetItemSerialLstByItemAsync(GetItemSerialLstByItemRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetItemByKeyRp GetItemByKey(GetItemByKeyRt GetItemByKeyRt) {
             GetItemByKeyRp _rtn = new GetItemByKeyRp();
             using (var _client = CreateClient()) {
@@ -535,6 +547,18 @@ namespace CRM.Inventory.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetStockSalesLstRp> GetStockSalesLstAsync(GetStockSalesLstRt GetStockSalesLstRt) {
+            GetStockSalesLstRp _rtn = new GetStockSalesLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetStockSalesLstAsync(GetStockSalesLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         public SetStockSalesRp SetStockSales(SetStockSalesRt SetStockSalesRt) {
             SetStockSalesRp _rtn = new SetStockSalesRp();
             using (var _client = CreateClient()) {
@@ -639,6 +663,17 @@ namespace CRM.Inventory.Service {
             }
             return _rtn;
         }
+        public async Task<GetStockMovementLstRp> GetStockMovementLstAsync(GetStockMovementLstRt GetStockMovementLstRt) {
+            GetStockMovementLstRp _rtn = new GetStockMovementLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetStockMovementLstAsync(GetStockMovementLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         public SetStockMovementRp SetStockMovement(SetStockMovementRt SetStockMovementRt) {
             SetStockMovementRp _rtn = new SetStockMovementRp();
             using (var _client = CreateClient()) {
@@ -690,7 +725,7 @@ namespace CRM.Inventory.Service {
             GetPurchaseDtlLstByItemRp _rtn = new GetPurchaseDtlLstByItemRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn =  _client.GetPurchaseDtlLstByItem(GetPurchaseDtlLstByItemRt);
+                    _rtn = _client.GetPurchaseDtlLstByItem(GetPurchaseDtlLstByItemRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

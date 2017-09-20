@@ -652,5 +652,12 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetServerCounterLog")]
         SetServerCounterLogRp SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type);
         #endregion
+
+        #region Hotel Booking Request
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelBookingRequest")]
+        GetHotelBookingRequestRp GetHotelBookingRequest(GetHotelBookingRequestRt pRt);
+        #endregion
     }
 }

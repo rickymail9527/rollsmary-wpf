@@ -752,7 +752,7 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wEndtDate, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCheckOutDate}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wDayOfStay}" Header="{x:Static lang:Lang.wDayOfStay}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wClient}" Header="{x:Static lang:Lang.wClient}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wRoomBoookingStatusName}" Header="{x:Static lang:Lang.wStatus}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ROOM_BOOKING_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
                                         <GridViewColumn
                                             b:GridViewSort.PropertyName="wUpdByCName"
                                             DisplayMemberBinding="{Binding wUpdByCName}"

@@ -2942,6 +2942,7 @@ namespace CRM.Booking.ViewModel {
                 SetAdditionalFee();
                 ShowAddionalExpInProgressMsg();
             }
+            IsBusy = false;
         }
 
         private void AddVoucherLstData(ModelBase pRtn) {

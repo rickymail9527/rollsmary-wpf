@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -16,6 +17,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.ComponentModel;
 using System.Collections.Generic;
+using System.Windows.Controls;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -389,44 +391,47 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
         }
-
         private void LoadDtlLstData(long pRowID) {
+            this.IsBusy = true;
+            var list = this.LoadDtlLstData(pRowID, __UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                StockSalesItemLstData = new DataList<GetStockSalesItemLstResult>(list);
+                __UcPagerVM.RecordCount = StockSalesItemLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+
+            } else {
+                if (StockSalesItemLstData != null)
+                    StockSalesItemLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+        private GetStockSalesItemLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
             IsBusy = true;
             try {
                 GetStockSalesItemLstRt _rt = new GetStockSalesItemLstRt() {
                     pStockSalesDtlRid = pRowID,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
                 };
 
                 GetStockSalesItemLstRp _u = _repository.GetStockSalesItemLst(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
-                        GetStockSalesItemLstResult[] _lst = _u.wLst;
-                        StockSalesItemLstData = new DataList<GetStockSalesItemLstResult>(_lst);
-                        __UcPagerVM.RecordCount = StockSalesItemLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        //StockSalesItemLstData.GetChange();
-
-                    } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (StockSalesItemLstData != null)
-                            StockSalesItemLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
+                        return _u.wLst;
+                    } else {                        
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                    }
-                    // Get Summary Info
-                    //LoadLstInfo(pRowID);
+                    }                    
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
 
         #region SaveCommand
@@ -465,6 +470,17 @@ namespace CRM.Inventory.ViewModel {
             base.Run_SaveCommand();
         }
 
+        #region ListViewExportAllCommand
+        public override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = this.LoadDtlLstData(CurrentRid, 1, int.MaxValue);
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetStockSalesItemLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+            this.IsBusy = false;
+        }
+        #endregion
 
         private bool SaveResults() {
             try {

@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -14,6 +15,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
+using System.Threading.Tasks;
+using System.Windows.Controls;
 
 namespace CRM.Inventory.ViewModel {
     class WarehouseLstViewModel : ViewModelBase {
@@ -82,8 +85,7 @@ namespace CRM.Inventory.ViewModel {
                 __spvm.Reset();
             }
             __spvm.UcList2VM.SelectedValue = "A";
-            __statusKey = "A";
-            __departmentKey = "";
+            GetFilterResult(true);
             LoadData();
             base.Run_ResetCommand();
         }
@@ -94,10 +96,21 @@ namespace CRM.Inventory.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
-            __departmentKey = __spvm.UcList1VM.Key;
-            __statusKey = __spvm.UcList2VM.Key;
+            GetFilterResult(false);
             LoadData();
             base.Run_SearchCommand();
+        }
+
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = await this.LoadData(1, int.MaxValue);
+
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetWarehouseLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
         }
 
 
@@ -170,28 +183,40 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region Function
-
         private async void LoadData() {
-            IsBusy = true;
+            this.IsBusy = true;
+
+            var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                WarehouseLstData = new ObservableCollection<GetWarehouseLstResult>(list);
+                __UcPagerVM.RecordCount = WarehouseLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                if (__spvm != null) {
+                    __spvm.ShowShortSearchPanel();
+                }
+            } else {
+                if (WarehouseLstData != null)
+                    WarehouseLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+        private async Task<GetWarehouseLstResult[]> LoadData(int pageNum, int pageSize) {           
             try {
                 GetWarehouseLstRt _rt = new GetWarehouseLstRt() {
                     pName = string.IsNullOrEmpty(__spvm.wText1) ? "" : __spvm.wText1,
                     pWarehouseCd = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize,
+                    pPageNum = pageNum,
+                    pPageSize = pageSize,
                     bLangCd = LoginInfo.wUsrSysLang
                 };
                 GetWarehouseLstRp _u = await __repository.GetWarehouseLstAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         GetWarehouseLstResult[] _lst = _u.wLst;
-                        //string _sort = __UcPagerVM.SortParam ?? "";                   
-                        WarehouseLstData = new ObservableCollection<GetWarehouseLstResult>(_lst);
-                        __UcPagerVM.RecordCount = WarehouseLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
+                        return _lst;
                     } else {
                         __UcPagerVM.RecordCount = 0;
                         if (WarehouseLstData != null)
@@ -205,9 +230,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
 
         private void LoadStatus() {
@@ -236,6 +260,14 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
                 IsBusy = false;
+            }
+        }
+        private void GetFilterResult(bool pIsInit) {
+            __statusKey = "A";
+            __departmentKey = "";
+            if (!pIsInit) {
+                __departmentKey = __spvm.UcList1VM.Key;
+                __statusKey = __spvm.UcList2VM.Key;
             }
         }
         #endregion

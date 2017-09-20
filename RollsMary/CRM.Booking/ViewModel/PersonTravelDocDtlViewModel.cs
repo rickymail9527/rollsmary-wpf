@@ -42,10 +42,7 @@ namespace CRM.Booking.ViewModel {
         private DateTime? _wExpiryDate;
         public DateTime? wExpiryDate {
             get { return this._wExpiryDate; }
-            set {
-                Set(() => wExpiryDate, ref _wExpiryDate, value);
-                RaisePropertyChanged("wExpiryDate");
-            }
+            set { Set(() => wExpiryDate, ref _wExpiryDate, value); }
         }
 
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
@@ -67,64 +64,43 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> _persons;
         public ObservableCollection<Option> Persons {
             get { return this._persons; }
-            set {
-                Set(() => Persons, ref _persons, value);
-                RaisePropertyChanged("Persons");
-            }
+            set { Set(() => Persons, ref _persons, value); }
         }
 
         private ObservableCollection<Option> _personTraveldType;
         public ObservableCollection<Option> PersonTraveldType {
             get { return this._personTraveldType; }
-            set {
-                Set(() => PersonTraveldType, ref _personTraveldType, value);
-                RaisePropertyChanged("PersonTraveldType");
-            }
+            set { Set(() => PersonTraveldType, ref _personTraveldType, value); }
         }
 
         private ObservableCollection<Option> _personTraveIssueAt;
         public ObservableCollection<Option> PersonTraveIssueAt {
             get { return this._personTraveIssueAt; }
-            set {
-                Set(() => PersonTraveIssueAt, ref _personTraveIssueAt, value);
-                RaisePropertyChanged("PersonTraveIssueAt");
-            }
+            set { Set(() => PersonTraveIssueAt, ref _personTraveIssueAt, value); }
         }
 
         private ObservableCollection<Option> _personTravelStatus;
         public ObservableCollection<Option> PersonTravelStatus {
             get { return this._personTravelStatus; }
-            set {
-                Set(() => PersonTravelStatus, ref _personTravelStatus, value);
-                RaisePropertyChanged("PersonTravelStatus");
-            }
+            set { Set(() => PersonTravelStatus, ref _personTravelStatus, value); }
         }
 
         private GetPersonTravelDocListResult _PersonTravelResultData;
         public GetPersonTravelDocListResult PersonTravelResultData {
             get { return _PersonTravelResultData; }
-            set {
-                Set(() => PersonTravelResultData, ref _PersonTravelResultData, value);
-                RaisePropertyChanged("PersonTravelResultData");
-            }
+            set { Set(() => PersonTravelResultData, ref _PersonTravelResultData, value); }
         }
 
         private bool __isClientSettingInfo;
         public bool IsClientSettingInfo {
             get { return __isClientSettingInfo; }
-            set {
-                Set(() => IsClientSettingInfo, ref __isClientSettingInfo, value);
-                RaisePropertyChanged("IsClientSettingInfo");
-            }
+            set { Set(() => IsClientSettingInfo, ref __isClientSettingInfo, value); }
         }
 
         private bool __isVisible;
         public bool IsVisible {
             get { return __isVisible; }
-            set {
-                Set(() => IsVisible, ref __isVisible, value);
-                RaisePropertyChanged("IsVisible");
-            }
+            set { Set(() => IsVisible, ref __isVisible, value); }
         }
 
         public PersonTravelDocDtlViewModel(IBookingRepository pRepository) {
@@ -152,7 +128,7 @@ namespace CRM.Booking.ViewModel {
                 PersonTravelResultData = new GetPersonTravelDocListResult();
             PersonTravelResultData.wStatus = (char)Status.Active;
             LoadPersonTravelData();
-            
+
             IsInitState = false;
             base.Preload();
         }
@@ -343,46 +319,31 @@ namespace CRM.Booking.ViewModel {
         private Nullable<int> __baggageWeight = null;
         public Nullable<int> BaggageWeight {
             get { return this.__baggageWeight; }
-            set {
-                Set(() => BaggageWeight, ref __baggageWeight, value);
-                RaisePropertyChanged("BaggageWeight");
-            }
+            set { Set(() => BaggageWeight, ref __baggageWeight, value); }
         }
 
         private BitmapImage __image;
         public BitmapImage Image {
             get { return this.__image; }
-            set {
-                Set(() => Image, ref __image, value);
-                RaisePropertyChanged("Image");
-            }
+            set { Set(() => Image, ref __image, value); }
         }
 
         private int __imageWidth;
         public int ImageWidth {
             get { return this.__imageWidth; }
-            set {
-                Set(() => ImageWidth, ref __imageWidth, value);
-                RaisePropertyChanged("ImageWidth");
-            }
+            set { Set(() => ImageWidth, ref __imageWidth, value); }
         }
 
         private int __imageHeight;
         public int ImageHeight {
             get { return this.__imageHeight; }
-            set {
-                Set(() => ImageHeight, ref __imageHeight, value);
-                RaisePropertyChanged("ImageHeight");
-            }
+            set { Set(() => ImageHeight, ref __imageHeight, value); }
         }
 
         private string __filePath;
         public string FilePath {
             get { return this.__filePath; }
-            set {
-                Set(() => FilePath, ref __filePath, value);
-                RaisePropertyChanged("FilePath");
-            }
+            set { Set(() => FilePath, ref __filePath, value); }
         }
 
         private ICommand __addFile;
@@ -398,10 +359,7 @@ namespace CRM.Booking.ViewModel {
         private string __accountNo;
         public string AccountNo {
             get { return this.__accountNo; }
-            set {
-                Set(() => AccountNo, ref __accountNo, value);
-                RaisePropertyChanged("AccountNo");
-            }
+            set { Set(() => AccountNo, ref __accountNo, value); }
         }
 
         public void DropBox_DragOver(object sender, DragEventArgs e) {
@@ -467,7 +425,7 @@ namespace CRM.Booking.ViewModel {
             FilePath = "";
             __fileData = null;
             OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.Filter = "All Files (*.*)|*.*| JPEG Files (*.jpeg)|*.jpeg|PNG Files (*.png)|*.png|JPG Files (*.jpg)|*.jpg|GIF Files (*.gif)|*.gif|PDF Files (*.pdf)|*.pdf|Doc Files (*.doc)|*.doc|Docx Files (*.docx)|*.docx";
+            openFileDialog.Filter = "Image Files(*.jpeg,*.png,*.jpg,*.gif)|*.jpeg;*.png;*.jpg;*.gif|PDF Files (*.pdf)|*.pdf|Doc Files(*.doc,*.docx)|*.doc;*.docx";
             if (openFileDialog.ShowDialog() == true) {
                 RenderImageFromPath(openFileDialog.FileName);
             }

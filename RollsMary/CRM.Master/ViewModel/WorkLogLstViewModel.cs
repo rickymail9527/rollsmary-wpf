@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Helper;
 using CRM.Share.Model;
 using CRM.Share.View;
 using GalaSoft.MvvmLight.Messaging;
@@ -13,12 +14,23 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
     public sealed class WorkLogLstViewModel : MvvmObserver {
+
+        #region Private Property
+        private DateTime? __fromDateKey = DateTime.MinValue;
+        private DateTime? __toDateKey = DateTime.MaxValue;
         private IMasterRepository repository;
+        private List<MultipleSelection<long>> __counterRidXMLKeys;
+        private List<MultipleSelection<string>> __taskSheetStatusXMLKeys;
+        private string __deptCdKey = string.Empty;
+        private string __relatedAgentCodeInKey = string.Empty;
+        #endregion
+
         public override void Cleanup() {
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -26,54 +38,179 @@ namespace CRM.Master.ViewModel {
             /**************************************************************/
         }
 
+        #region Data Binding
         private ObservableCollection<GetTaskSheetLstResult> workLogList;
         public ObservableCollection<GetTaskSheetLstResult> WorkLogList {
             get { return workLogList ?? (workLogList = new ObservableCollection<GetTaskSheetLstResult>()); }
             set { this.SetValue(ref workLogList, value); }
         }
 
-        //Search Condition DataContext
-        private SearchPanelViewModel searchDataContext;
-        public SearchPanelViewModel SearchDataContext {
+        private DataList<Option> __departmentLst;
+        public DataList<Option> DepartmentLst {
+            get { return __departmentLst; }
+            set {
+                Set(() => DepartmentLst, ref __departmentLst, value);
+            }
+        }
+
+        private DataList<Option> __serviceCounterLst;
+        public DataList<Option> ServiceCounterLst {
+            get { return __serviceCounterLst; }
+            set {
+                Set(() => ServiceCounterLst, ref __serviceCounterLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __taskSheetStatusLst;
+        public ObservableCollection<Option> TaskSheetStatusLst {
+            get { return __taskSheetStatusLst; }
+            set {
+                Set(() => TaskSheetStatusLst, ref __taskSheetStatusLst, value);
+            }
+        }
+
+        #region Custom Query
+        private CustomQueryView __customQueryData;
+        public CustomQueryView CustomQueryData {
             get {
-                if (searchDataContext == null) {
-                    searchDataContext = new SearchPanelViewModel(this.FunctionCd);
-                    searchDataContext.SearchPanelModel = new List<SearchPanelModel> {
-                        //department
+                if (__customQueryData == null)
+                    __customQueryData = new CustomQueryView();
+                return __customQueryData;
+            }
+        }
+
+        private Option __visibleCustomQueryColumn;
+        public Option VisibleCustomColumn {
+            get { return __visibleCustomQueryColumn; }
+            set {
+                Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
+                RaisePropertyChanged("VisibleCustomColumn");
+            }
+        }
+
+        private string __sortedCustomQueryColumn = "";
+        public string SortedCustomQueryColumn {
+            get { return __sortedCustomQueryColumn; }
+            set {
+                Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value);
+            }
+        }
+
+        private bool __sortedCustomQueryColumnAcsc = false;
+        public bool SortedCustomQueryColumnAcsc {
+            get { return __sortedCustomQueryColumnAcsc; }
+            set {
+                Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value);
+            }
+        }
+
+        private string __sortedCustomQueryColumnName = "";
+        public string SortedCustomQueryColumnName {
+            get { return __sortedCustomQueryColumnName; }
+            set {
+                Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value);
+            }
+        }
+        #endregion
+        #endregion
+
+        #region UC
+        //Search Condition DataContext
+        private SearchPanelViewModel __spvm;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (__spvm == null) {
+                    // Assign ItemList later in Preload()
+                    __spvm = new SearchPanelViewModel(this.FunctionCd) {
+                        ItemList = new DataList<Option>(),
+                        SelectedItem = new Option(),
+                        ItemListConfig = true
+                    };
+                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
+
+                    LoadDepartment();
+                    LoadServiceCounter();
+                    LoadTaskSheetStatus();
+
+                    __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
+                            pName = "pDeptCd",
                             pControl = SearchControl.UcList1,
-                            pUcList_ItemListName = Lang.wDepartment,
-                            pVisibility = true,
                             pSeq = 1,
+                            pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
-                            pUcList_ItemList = new List<Option>(new Option[] { new Option { Key = " ", Title = string.Empty } }.Union(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptWithCode)),
+                            pUcList_ItemList = DepartmentLst.ToList(),
+                            pUcList_ItemListName = Lang.txtQueryDepartment,
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                             pUcList_ShowType = UcListShowType.ComboBox
-                        },
-                        //date from 
+                        });
+
+                    __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
-                           pControl = SearchControl.Date,
-                           pUcList_ItemListName = Lang.wDateFrom,
-                           pDate_DateText = Lang.wDateFrom,
-                           pVisibility = true,
-                           pSeq = 4,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pDateIsShowDate = true
-                       },
-                        //date to
+                            pName = "pCounterRidXML",
+                            pControl = SearchControl.UcList2,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = ServiceCounterLst.ToList(),
+                            pUcList_ItemListName = Lang.txtQueryServiceCounterName,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.ListBox
+                        });
+
+                    __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
-                            pControl = SearchControl.Date2,
-                            pUcList_ItemListName = Lang.wDateTo,
-                            pDate_DateText = Lang.wDateTo,
+                            pName = "pDate",
+                            pControl = SearchControl.DateTimePeriod,
+                            pSeq = 3,
+                            pVisibility = true,
+                            pDatePeriod_txtDatePeriod = Lang.txtQueryWorkLogDate,
+                            pDatePeriod_IsShowDateShift = false,
+                            pDatePeriod_IsShowTime = false
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pRelateAgentCodeIn",
+                            pControl = SearchControl.AgentCode,
+                            pSeq = 4,
+                            pVisibility = true,
+                            pAgentCode_Text = Lang.txtQueryReqAgentCode_Display
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pTaskSheetStatusXML",
+                            pControl = SearchControl.UcList3,
+                            pUcList_ItemListName = Lang.txtQueryTaskSheetStatus,
                             pVisibility = true,
                             pSeq = 5,
                             pParentPanel = ParentPanel.NormalPanel,
-                            pDateIsShowDate = true
-                        }
-                    };
+                            pUcList_ItemList = TaskSheetStatusLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.ListBox
+                        });
+
+                    // Assign ItemList later in Preload()
+                    // Name must be CustomQueryView
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "CustomQueryView",
+                            pControl = SearchControl.UcList4,
+                            pUcList_ItemListName = Lang.txtVisibleColumn,
+                            pVisibility = true,
+                            pSeq = 6,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = new List<Option>(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.CheckBox
+                        });
+
+                    __spvm.UcAgentCodeVM.IsPopup = false;
+                    __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
                 }
 
-                return searchDataContext;
+                return __spvm;
             }
         }
 
@@ -97,6 +234,9 @@ namespace CRM.Master.ViewModel {
                 return pageBarDataContext;
             }
         }
+        #endregion
+
+        #region Public Function 
 
         public WorkLogLstViewModel(IMasterRepository repositoryRepository) {
             this.repository = repositoryRepository;
@@ -110,6 +250,26 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Preload() {
+            #region Custom Query
+            CustomQueryData.VisibleColumn = new Option();
+            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList4VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList4VMItemPropertyChanged;
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetTaskSheetLstResult));
+
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
+            if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
+                AddPropertyChangedForColumnCheckBox();
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
             this.LoadWorkLog();
         }
 
@@ -129,18 +289,26 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_ResetCommand() {
-            this.SearchDataContext.Reset();
-            this.SearchDataContext.UcDateVM.wDate = null;
-            this.SearchDataContext.UcDate2VM.wDate = null;
+            #region Custom Query
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetTaskSheetLstResult));
 
-            this.Run_Base_Command(CommandLst.SearchCommand);
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
             this.LoadWorkLog();
+            base.Run_ResetCommand();
         }
 
         public override void Run_SearchCommand() {
-            this.PageBarDataContext.PageNum = 1;
+            SearchStr = __spvm.GetSearchStr();
+            GetFilterResult(false);
 
-            this.LoadWorkLog();
+            pageBarDataContext.PageNum = 1;
+            //LoadWorkLog(); This command is run inside PageBarDataContext Property Changed.
         }
 
         public async void EditWorkLog(GetTaskSheetLstResult log) {
@@ -152,19 +320,25 @@ namespace CRM.Master.ViewModel {
             if (CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.WORK_LOGBOOK, param, true, ActionType.UPDATE))
                 this.LoadWorkLog();
         }
+        #endregion
+
+        #region Private Function
 
         private async void LoadWorkLog() {
             try {
                 this.IsBusy = true;
 
                 GetWorkLogRt rt = new GetWorkLogRt {
-                    CompanyNo = LoginInfo.wCompNo,
-                    DepartmentCode = this.SearchDataContext.UcList1VM.Key,
+                    pDeptCd = __deptCdKey,
+                    pCounterRidXML = __counterRidXMLKeys.ToArray(),
+                    pRelatedAgentCodeIn = __relatedAgentCodeInKey,
+                    pFromDate = __fromDateKey,
+                    pToDate = __toDateKey,
+                    pTaskSheetStatusXML = __taskSheetStatusXMLKeys.ToArray(),
+                    pSort = null,
                     bLangCd = LoginInfo.wUsrSysLang,
-                    DateFrom = this.SearchDataContext.UcDateVM.wDate,
-                    DateTo = this.SearchDataContext.UcDate2VM.wDate,
+                    bPageSize = this.PageBarDataContext.PageSize,
                     bPageNum = this.PageBarDataContext.PageNum,
-                    bPageSize = this.PageBarDataContext.PageSize
                 };
 
                 var result = await this.repository.GetWorkLogAsync(rt);
@@ -174,6 +348,10 @@ namespace CRM.Master.ViewModel {
                         this.WorkLogList = new ObservableCollection<GetTaskSheetLstResult>(result.wLst);
 
                         this.PageBarDataContext.RecordCount = result.wLst.FirstOrDefault()?.wRecordCount ?? 0;
+
+                        if (__spvm != null) {
+                            __spvm.ShowShortSearchPanel();
+                        }
                     }
                 } else {
                     this.ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + result.msg);
@@ -190,7 +368,7 @@ namespace CRM.Master.ViewModel {
             TaskSheetRelatedModel refItem = null;
             if (log.wRelatedRid.HasValue && log.wRelatedRid.Value > 0) {
                 //get the task sheet related booking
-                switch (log.wRelatedType.ToLower()) {
+                switch (log.wRelatedType?.ToLower()) {
                     case "ebooking":
                         refItem = await this.LoadRelatedBooking(log.wRelatedRid.Value);
                         break;
@@ -202,6 +380,9 @@ namespace CRM.Master.ViewModel {
                         break;
                     case "ecomplaint":
                         refItem = await this.LoadRelatedComplaint(log.wRelatedRid.Value);
+                        break;
+                    case "ehotelrequest":
+                        refItem = this.LoadRelatedHotelRequest(log.wRelatedRid.Value, log.wRelatedRidByNo);
                         break;
                     default:
                         break;
@@ -288,6 +469,14 @@ namespace CRM.Master.ViewModel {
             }
 
             return null;
+        }
+
+        private TaskSheetRelatedModel LoadRelatedHotelRequest(long refRowId, string refNo) {
+            return new TaskSheetRelatedModel {
+                RefRowId = refRowId,
+                RefNo = refNo,
+                RefType = "ehotelrequest"
+            };
         }
 
         private void ShowRelatedView(ModelBase model) {
@@ -489,6 +678,7 @@ namespace CRM.Master.ViewModel {
                             this.TryShowRelatedView(response.msg, "CRM.Other.dll", "CRM.Other.View.ComplaintDtlView", new { RowID = item.RowID }, item.RowID, "WorkLogLst");
                     }
                     break;
+                //房間預訂
                 case "ebookingroom": {
                         var request = new GetRoomBookingDetailsRt() {
                             pRoomBookingRID = rowId,
@@ -498,6 +688,17 @@ namespace CRM.Master.ViewModel {
                         var item = response.wLst?.FirstOrDefault();
                         if (item != null)
                             this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", item, item.RowID, "WorkLogLst");
+                    }
+                    break;
+                case "ehotelrequest": {
+                        var request = new GetHotelBookingRequestRt {
+                            pHotelRequestRid = rowId,
+                            bLangCd = LoginInfo.wUsrSysLang
+                        };
+                        var response = await Task.Factory.StartNew(() => this.repository.GetHotelBookingRequest(request));
+                        var item = response.wLst?.FirstOrDefault();
+                        if (item != null)
+                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.HotelBookingRequestAssignView", item, item.RowID, "WorkLogLst");
                     }
                     break;
                 default:
@@ -517,5 +718,136 @@ namespace CRM.Master.ViewModel {
                 ShowMessage(DialogType.Information, msg);
             }
         }
+
+        private void LoadDepartment() {
+            try {
+                DataList<Option> _departmentLst = new DataList<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptWithCode);
+                _departmentLst.Insert(0, new Option { Title = string.Empty, Key = string.Empty });
+                DepartmentLst = _departmentLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private void LoadServiceCounter() {
+            try {
+                DataList<Option> _serviceCounterLst = new DataList<Option>();
+
+                if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
+                    foreach (mServiceCounterModel _result in SysInfo.mServiceCounter.ToList())
+                        _serviceCounterLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() });
+                }
+
+                ServiceCounterLst = _serviceCounterLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private void LoadTaskSheetStatus() {
+            IsBusy = true;
+            try {
+                TaskSheetStatusLst = Helper.Utils.GetLookupList("TASKSHEET_STATUS", false);
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void GetFilterResult(bool pIsInit) {
+            __taskSheetStatusXMLKeys = new List<MultipleSelection<string>>();
+            __relatedAgentCodeInKey = null;
+            __counterRidXMLKeys = new List<MultipleSelection<long>>();
+            __toDateKey = null;
+            __fromDateKey = null;
+            __deptCdKey = null;
+
+            if (!pIsInit) {
+                __deptCdKey = __spvm.UcList1VM.Key;
+                __relatedAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
+
+                if (__spvm.UcDateTimePeriodVM.wFmDate != null)
+                    __fromDateKey = __spvm.UcDateTimePeriodVM.wFmDate.Value.Date;
+
+                if (__spvm.UcDateTimePeriodVM.wToDate != null)
+                    __toDateKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
+
+                __spvm.UcList2VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __counterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
+
+                __spvm.UcList3VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __taskSheetStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
+            }
+        }
+
+        #region Custom Query
+        /// <summary>
+        /// Event SPVM_PropertyChanged will handle spvm property notification
+        /// This must be created before event OnSPVMSelectedItemPropertyChanged so that category notification can be received
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void SPVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            SearchPanelViewModel _item = sender as SearchPanelViewModel;
+            if (e.PropertyName != "SelectedItem" || _item.SelectedItem == null)
+                return;
+
+            _item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
+            _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
+        }
+
+        /// <summary>
+        /// Event OnSPVMSelectedItemPropertyChanged will handle category selection
+        /// However, reset will also trigger this method
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetTaskSheetLstResult), "", 0, (sender as Option).Key);
+                if ((sender as Option).Key != "")
+                    AddPropertyChangedForColumnCheckBox();
+
+                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+                GetFilterResult(false);
+                LoadWorkLog();
+                __spvm.RefreshLayout();
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
+        /// </summary>
+        private void AddPropertyChangedForColumnCheckBox() {
+            try {
+                foreach (Option _item in __spvm.UcList4VM.ItemList.ToList()) {
+                    _item.PropertyChanged -= OnUcList4VMItemPropertyChanged;
+                    _item.PropertyChanged += OnUcList4VMItemPropertyChanged;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Event OnUcList4VMItemPropertyChanged will listen to all column check boxes
+        /// It will also be useful when initialize the column check boxes list
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnUcList4VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                VisibleCustomColumn = null;
+                VisibleCustomColumn = sender as Option;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+        #endregion
+        #endregion
     }
 }

@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -14,6 +15,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
+using System.Threading.Tasks;
+using System.Windows.Controls;
 
 namespace CRM.Inventory.ViewModel {
     class VendorLstViewModel : ViewModelBase {
@@ -80,8 +83,8 @@ namespace CRM.Inventory.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __spvm.UcList1VM.SelectedValue = "A";
-            __statusKey = "A";
+            __spvm.UcList1VM.SelectedValue = "A";            
+            GetFilterResult(true);
             LoadData();
             base.Run_ResetCommand();
         }
@@ -91,18 +94,35 @@ namespace CRM.Inventory.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            SearchStr = __spvm.GetSearchStr();
-            __statusKey = __spvm.UcList1VM.Key;
+            SearchStr = __spvm.GetSearchStr();           
+            GetFilterResult(false);
             LoadData();
             base.Run_SearchCommand();
         }
 
-       
+
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() {bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.VENDORLST };
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.VENDORLST };
             CreatePopup(typeof(VendorDtlView), "", _param, true, ActionType.INSERT);
             LoadData();
             base.Run_AddCommand();
+        }
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = await this.LoadData(1, int.MaxValue);
+
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetVendorLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
+        private void GetFilterResult(bool pIsInit) {
+            __statusKey = "A";
+            if (!pIsInit) {
+                __statusKey = __spvm.UcList1VM.Key;
+            }
         }
 
         #endregion
@@ -133,11 +153,11 @@ namespace CRM.Inventory.ViewModel {
             CreatePopup(typeof(VendorDtlView), "", _param, true, ActionType.UPDATE);
             LoadData();
         }
-     
+
         #endregion
 
         #endregion
-        
+
         #region Data Binding  
         private ObservableCollection<GetVendorLstResult> __VendorLstData;
         public ObservableCollection<GetVendorLstResult> VendorLstData {
@@ -158,34 +178,39 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region Function
-        
         private async void LoadData() {
-            IsBusy = true;
+            this.IsBusy = true;
+            var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                VendorLstData = new ObservableCollection<GetVendorLstResult>(list);
+                __UcPagerVM.RecordCount = VendorLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                if (__spvm != null) {
+                    __spvm.ShowShortSearchPanel();
+                }
+            } else {
+                if (VendorLstData != null)
+                    VendorLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+            this.IsBusy = false;
+        }
+        private async Task<GetVendorLstResult[]> LoadData(int pageNum, int pageSize) {
             try {
                 GetVendorLstRt _rt = new GetVendorLstRt() {
-                    pName = string.IsNullOrEmpty(__spvm.wText1) ? "": __spvm.wText1,
+                    pName = string.IsNullOrEmpty(__spvm.wText1) ? "" : __spvm.wText1,
                     pTel = string.IsNullOrEmpty(__spvm.wText2) ? "" : __spvm.wText2,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize,
-                    bLangCd = LoginInfo.wUsrSysLang                    
+                    pPageNum = pageNum,
+                    pPageSize = pageSize,
+                    bLangCd = LoginInfo.wUsrSysLang
                 };
                 GetVendorLstRp _u = await __repository.GetVendorLstAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         GetVendorLstResult[] _lst = _u.wLst;
-                        //string _sort = __UcPagerVM.SortParam ?? "";                   
-                        VendorLstData = new ObservableCollection<GetVendorLstResult>(_lst);
-                        __UcPagerVM.RecordCount = VendorLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
+                        return _lst;
                     } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (VendorLstData != null)
-                            VendorLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -193,12 +218,11 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
 
-        private void LoadStatus() {           
+        private void LoadStatus() {
             IsBusy = true;
             try {
                 ObservableCollection<Option> statusList = new ObservableCollection<Option>();
@@ -274,7 +298,7 @@ namespace CRM.Inventory.ViewModel {
                     break;
             }
         }
-        
+
 
         #endregion
     }

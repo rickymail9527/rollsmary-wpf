@@ -4,19 +4,31 @@ namespace CRM.Data.RequestModels.Master {
     [DataContract]
     public class GetPersonRt : BaseListRt {
         [DataMember]
-        public string pwAgentCodeIn { get; set; }
+        public string pAgentCodeIn { get; set; }
 
         [DataMember]
-        public string pwCName { get; set; }
+        public string pCName { get; set; }
 
         [DataMember]
-        public string pwRole { get; set; }
+        public string pEName { get; set; }
 
         [DataMember]
-        public char? pwStatus { get; set; }
+        public string pEnglishPinyin { get; set; }
 
         [DataMember]
-        public string pwLangCd { get; set; }
+        public string pIDNo { get; set; }
+
+        [DataMember]
+        public string pRole { get; set; }
+
+        [DataMember]
+        public char? pStatus { get; set; }
+
+        [DataMember]
+        public string pSort { get; set; }
+
+        [DataMember]
+        public string pLangCd { get; set; }
 
         [DataMember]
         public bool pwIsCompanyAgentCode { get; set; }

@@ -5464,13 +5464,13 @@ namespace CRM.Marketing.MarketingService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime pDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pDeptCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pReqCounterRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pStatusField;
@@ -5485,16 +5485,6 @@ namespace CRM.Marketing.MarketingService {
             }
             set {
                 this.pAgentCodeInField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                this.pCompNoField = value;
             }
         }
         
@@ -5515,6 +5505,16 @@ namespace CRM.Marketing.MarketingService {
             }
             set {
                 this.pDeptCdField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pReqCounterRid {
+            get {
+                return this.pReqCounterRidField;
+            }
+            set {
+                this.pReqCounterRidField = value;
             }
         }
         
@@ -5576,9 +5576,6 @@ namespace CRM.Marketing.MarketingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5603,7 +5600,7 @@ namespace CRM.Marketing.MarketingService {
         private System.DateTime wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wDeptCdField;
+        private long wEventCodeRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wItemCNameField;
@@ -5615,19 +5612,34 @@ namespace CRM.Marketing.MarketingService {
         private System.Nullable<decimal> wItemTotalPriceHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wOriActionTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRecipientField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wRefBookingRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wRefStockSalesDtlRidField;
+        private string wRefTableNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wRefTableRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wStaffRidField;
+        private string wReqAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wReqCounterRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wReqDeptCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wReqStaffRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
@@ -5676,19 +5688,6 @@ namespace CRM.Marketing.MarketingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAgentCodeIn {
-            get {
-                return this.wAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
-                    this.wAgentCodeInField = value;
-                    this.RaisePropertyChanged("wAgentCodeIn");
                 }
             }
         }
@@ -5798,14 +5797,14 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wDeptCd {
+        public long wEventCodeRid {
             get {
-                return this.wDeptCdField;
+                return this.wEventCodeRidField;
             }
             set {
-                if ((object.ReferenceEquals(this.wDeptCdField, value) != true)) {
-                    this.wDeptCdField = value;
-                    this.RaisePropertyChanged("wDeptCd");
+                if ((this.wEventCodeRidField.Equals(value) != true)) {
+                    this.wEventCodeRidField = value;
+                    this.RaisePropertyChanged("wEventCodeRid");
                 }
             }
         }
@@ -5850,6 +5849,19 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wOriActionType {
+            get {
+                return this.wOriActionTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wOriActionTypeField, value) != true)) {
+                    this.wOriActionTypeField = value;
+                    this.RaisePropertyChanged("wOriActionType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRecipient {
             get {
                 return this.wRecipientField;
@@ -5876,14 +5888,27 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wRefStockSalesDtlRid {
+        public string wRefTableName {
             get {
-                return this.wRefStockSalesDtlRidField;
+                return this.wRefTableNameField;
             }
             set {
-                if ((this.wRefStockSalesDtlRidField.Equals(value) != true)) {
-                    this.wRefStockSalesDtlRidField = value;
-                    this.RaisePropertyChanged("wRefStockSalesDtlRid");
+                if ((object.ReferenceEquals(this.wRefTableNameField, value) != true)) {
+                    this.wRefTableNameField = value;
+                    this.RaisePropertyChanged("wRefTableName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wRefTableRid {
+            get {
+                return this.wRefTableRidField;
+            }
+            set {
+                if ((this.wRefTableRidField.Equals(value) != true)) {
+                    this.wRefTableRidField = value;
+                    this.RaisePropertyChanged("wRefTableRid");
                 }
             }
         }
@@ -5902,14 +5927,53 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wStaffRid {
+        public string wReqAgentCodeIn {
             get {
-                return this.wStaffRidField;
+                return this.wReqAgentCodeInField;
             }
             set {
-                if ((this.wStaffRidField.Equals(value) != true)) {
-                    this.wStaffRidField = value;
-                    this.RaisePropertyChanged("wStaffRid");
+                if ((object.ReferenceEquals(this.wReqAgentCodeInField, value) != true)) {
+                    this.wReqAgentCodeInField = value;
+                    this.RaisePropertyChanged("wReqAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wReqCounterRid {
+            get {
+                return this.wReqCounterRidField;
+            }
+            set {
+                if ((this.wReqCounterRidField.Equals(value) != true)) {
+                    this.wReqCounterRidField = value;
+                    this.RaisePropertyChanged("wReqCounterRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wReqDeptCd {
+            get {
+                return this.wReqDeptCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wReqDeptCdField, value) != true)) {
+                    this.wReqDeptCdField = value;
+                    this.RaisePropertyChanged("wReqDeptCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wReqStaffRid {
+            get {
+                return this.wReqStaffRidField;
+            }
+            set {
+                if ((this.wReqStaffRidField.Equals(value) != true)) {
+                    this.wReqStaffRidField = value;
+                    this.RaisePropertyChanged("wReqStaffRid");
                 }
             }
         }
@@ -10023,9 +10087,6 @@ namespace CRM.Marketing.MarketingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10035,13 +10096,13 @@ namespace CRM.Marketing.MarketingService {
         private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCompNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCreatedByNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCrtByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wCrtDtField;
@@ -10053,7 +10114,10 @@ namespace CRM.Marketing.MarketingService {
         private System.DateTime wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wDeptCdField;
+        private long wEventCodeRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wOriActionTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRecipientField;
@@ -10062,7 +10126,31 @@ namespace CRM.Marketing.MarketingService {
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wRefBookingRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefTableNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wRefTableRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wReqAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wReqCounterRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wReqDeptCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wReqStaffRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wServiceCounterNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStaffNameField;
@@ -10075,6 +10163,9 @@ namespace CRM.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdByNameField;
@@ -10119,19 +10210,6 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAgentCodeIn {
-            get {
-                return this.wAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
-                    this.wAgentCodeInField = value;
-                    this.RaisePropertyChanged("wAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wAgentCode_Display {
             get {
                 return this.wAgentCode_DisplayField;
@@ -10171,19 +10249,6 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCompName {
-            get {
-                return this.wCompNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCompNameField, value) != true)) {
-                    this.wCompNameField = value;
-                    this.RaisePropertyChanged("wCompName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public int wCompNo {
             get {
                 return this.wCompNoField;
@@ -10205,6 +10270,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wCreatedByNameField, value) != true)) {
                     this.wCreatedByNameField = value;
                     this.RaisePropertyChanged("wCreatedByName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCrtBy {
+            get {
+                return this.wCrtByField;
+            }
+            set {
+                if ((this.wCrtByField.Equals(value) != true)) {
+                    this.wCrtByField = value;
+                    this.RaisePropertyChanged("wCrtBy");
                 }
             }
         }
@@ -10249,14 +10327,27 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wDeptCd {
+        public long wEventCodeRid {
             get {
-                return this.wDeptCdField;
+                return this.wEventCodeRidField;
             }
             set {
-                if ((object.ReferenceEquals(this.wDeptCdField, value) != true)) {
-                    this.wDeptCdField = value;
-                    this.RaisePropertyChanged("wDeptCd");
+                if ((this.wEventCodeRidField.Equals(value) != true)) {
+                    this.wEventCodeRidField = value;
+                    this.RaisePropertyChanged("wEventCodeRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wOriActionType {
+            get {
+                return this.wOriActionTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wOriActionTypeField, value) != true)) {
+                    this.wOriActionTypeField = value;
+                    this.RaisePropertyChanged("wOriActionType");
                 }
             }
         }
@@ -10288,6 +10379,45 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wRefBookingRid {
+            get {
+                return this.wRefBookingRidField;
+            }
+            set {
+                if ((this.wRefBookingRidField.Equals(value) != true)) {
+                    this.wRefBookingRidField = value;
+                    this.RaisePropertyChanged("wRefBookingRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefTableName {
+            get {
+                return this.wRefTableNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefTableNameField, value) != true)) {
+                    this.wRefTableNameField = value;
+                    this.RaisePropertyChanged("wRefTableName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wRefTableRid {
+            get {
+                return this.wRefTableRidField;
+            }
+            set {
+                if ((this.wRefTableRidField.Equals(value) != true)) {
+                    this.wRefTableRidField = value;
+                    this.RaisePropertyChanged("wRefTableRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRemark {
             get {
                 return this.wRemarkField;
@@ -10296,6 +10426,71 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
                     this.wRemarkField = value;
                     this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wReqAgentCodeIn {
+            get {
+                return this.wReqAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wReqAgentCodeInField, value) != true)) {
+                    this.wReqAgentCodeInField = value;
+                    this.RaisePropertyChanged("wReqAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wReqCounterRid {
+            get {
+                return this.wReqCounterRidField;
+            }
+            set {
+                if ((this.wReqCounterRidField.Equals(value) != true)) {
+                    this.wReqCounterRidField = value;
+                    this.RaisePropertyChanged("wReqCounterRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wReqDeptCd {
+            get {
+                return this.wReqDeptCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wReqDeptCdField, value) != true)) {
+                    this.wReqDeptCdField = value;
+                    this.RaisePropertyChanged("wReqDeptCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wReqStaffRid {
+            get {
+                return this.wReqStaffRidField;
+            }
+            set {
+                if ((this.wReqStaffRidField.Equals(value) != true)) {
+                    this.wReqStaffRidField = value;
+                    this.RaisePropertyChanged("wReqStaffRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wServiceCounterName {
+            get {
+                return this.wServiceCounterNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wServiceCounterNameField, value) != true)) {
+                    this.wServiceCounterNameField = value;
+                    this.RaisePropertyChanged("wServiceCounterName");
                 }
             }
         }
@@ -10348,6 +10543,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
                     this.wTypeField = value;
                     this.RaisePropertyChanged("wType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
                 }
             }
         }

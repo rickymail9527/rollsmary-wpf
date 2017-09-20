@@ -4,16 +4,20 @@ using CRM.Share.ShareService;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Data;
 
 namespace CRM.Share.ViewModel {
 
@@ -50,6 +54,14 @@ namespace CRM.Share.ViewModel {
         }
 
         #endregion Constructor
+
+        #region View Loaded
+        public void TaskSheetView_Loaded(object sender, RoutedEventArgs e) {
+            var view = sender as DependencyObject;
+            if (view != null)
+                Window.GetWindow(view)?.SetBinding(Window.TitleProperty, new Binding { Path = new PropertyPath("TitleName"), Source = this });
+        }
+        #endregion
 
         #region Option List
 
@@ -190,7 +202,6 @@ namespace CRM.Share.ViewModel {
         public void ShowRelatedBooking() {
             Messenger.Default.Send(this.ParamIn, ViewModelCode.WORK_LOGBOOK);
         }
-
         #endregion Related Booking
 
         #region UC
@@ -256,7 +267,7 @@ namespace CRM.Share.ViewModel {
             UcAgentVM.wAgentCodeText = Lang.txtRequestAccount;
             UcAgentVM.IsPopup = false;
             UcAgentVM.IsShowAgentRemark = false;
-
+            TitleName = Lang.typeCRM_TASKSHEETDTL_Core;
             //Load data
             LoadCompany();
             LoadStatus();
@@ -270,36 +281,66 @@ namespace CRM.Share.ViewModel {
                 //show the related booking information
                 if (ParamIn.bFunctionCd == ViewModelCode.WORK_LOGBOOK && ParamIn.bData != null) {
                     var refBooking = ParamIn.bData as TaskSheetRelatedModel;
-                    if (refBooking != null && refBooking.RefRowId > 0 && !string.IsNullOrWhiteSpace(refBooking.RefNo))
-                        this.BookingRefNo = refBooking.RefNo;
+                    if (refBooking != null) {
+                        if (refBooking.RefRowId > 0 && !string.IsNullOrWhiteSpace(refBooking.RefNo))
+                            this.BookingRefNo = refBooking.RefNo;
+
+                        if (refBooking.RefType == "ehotelrequest")
+                            TitleName = Lang.wAssignRemark;
+                    }
                 }
             } else {
-                //LoadTaskType();
-                //Default value
-                IsServiceCounterEnable = true;
-                TaskSheetResultData = new GetTaskSheetResult();
-                TaskSheetResultData.wCompNo = LoginInfo.wCompNo;
-                //UcUserVM.wUsrRid = (long)LoginInfo.wUserRid;
-                TaskSheetResultData.wDeptCd = LoginInfo.wDept;
-                UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
-                TaskSheetResultData.wUsrRid = (long)LoginInfo.wUserRid;
-                TaskSheetResultData.wDate = DateTime.UtcNow.AddHours(8);
-                TaskSheetResultData.wStatus = 'A';
-                TaskSheetResultData.wTaskSheetStatus = "P";
-                TaskSheetResultData.wRelatedRid = ParamIn.bRowID;
-                TaskSheetResultData.wRelatedType = ((TaskSheetModel)ParamIn).pRelatedType;
-                if (TaskSheetResultData.wRelatedType == "eBooking") {
-                    UcAgentVM.wAgentCodeIn = ((TaskSheetModel)ParamIn).pRelateAgentCodeIn;
-                } else {
+                if (ParamIn.bPageActionType?.ToString() == "eHotelRequest") {
+                    TitleName = Lang.wAssignRemark;
+                    //从酒店查询-- 拒绝派房 进入
+                    IsServiceCounterEnable = false;
+                    TaskSheetResultData = new GetTaskSheetResult();
+                    TaskSheetResultData.wCompNo = LoginInfo.wCompNo;
+                    TaskSheetResultData.wDeptCd = LoginInfo.wDept;
+                    UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
+                    TaskSheetResultData.wUsrRid = (long)LoginInfo.wUserRid;
+                    TaskSheetResultData.wDate = DateTime.UtcNow.AddHours(8);
+                    TaskSheetResultData.wStatus = 'A';
+                    TaskSheetResultData.wTaskSheetStatus = "P";
+                    //TaskSheetResultData.wRelatedRid = ParamIn.bRowID;
+                    TaskSheetResultData.wRelatedType = "eHotelRequest";
                     UcAgentVM.wAgentCodeIn = "";
-                }
+                    if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
+                        if (LoginInfo.wServiceCounterRid > 0) {
+                            ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
+                            mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == LoginInfo.wServiceCounterRid).FirstOrDefault();
+                            _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
+                            SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
+                        }
+                    }
+                } else {
+                    //LoadTaskType();
+                    //Default value
+                    IsServiceCounterEnable = true;
+                    TaskSheetResultData = new GetTaskSheetResult();
+                    TaskSheetResultData.wCompNo = LoginInfo.wCompNo;
+                    //UcUserVM.wUsrRid = (long)LoginInfo.wUserRid;
+                    TaskSheetResultData.wDeptCd = LoginInfo.wDept;
+                    UcUserVM.SetUsrData((long)LoginInfo.wUserRid);
+                    TaskSheetResultData.wUsrRid = (long)LoginInfo.wUserRid;
+                    TaskSheetResultData.wDate = DateTime.UtcNow.AddHours(8);
+                    TaskSheetResultData.wStatus = 'A';
+                    TaskSheetResultData.wTaskSheetStatus = "P";
+                    TaskSheetResultData.wRelatedRid = ParamIn.bRowID;
+                    TaskSheetResultData.wRelatedType = ((TaskSheetModel)ParamIn).pRelatedType;
+                    if (TaskSheetResultData.wRelatedType == "eBooking") {
+                        UcAgentVM.wAgentCodeIn = ((TaskSheetModel)ParamIn).pRelateAgentCodeIn;
+                    } else {
+                        UcAgentVM.wAgentCodeIn = "";
+                    }
 
-                if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
-                    if (LoginInfo.wServiceCounterRid > 0) {
-                        ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
-                        mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == LoginInfo.wServiceCounterRid).FirstOrDefault();
-                        _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
-                        SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
+                    if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
+                        if (LoginInfo.wServiceCounterRid > 0) {
+                            ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
+                            mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == LoginInfo.wServiceCounterRid).FirstOrDefault();
+                            _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
+                            SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
+                        }
                     }
                 }
             }
@@ -584,36 +625,74 @@ namespace CRM.Share.ViewModel {
 
         private bool SaveResults() {
             try {
-                TaskSheetResultData.wUpdBy = base.UpdateUserRid ?? 0;
-                TaskSheetResultData.wUpdDt = RollsMary.Share.Utils.Now;
+                if (ParamIn.bPageActionType != null && ParamIn.bPageActionType.ToString() == "eHotelRequest") {
+                    TaskSheetResultData.wUpdBy = base.UpdateUserRid ?? 0;
+                    TaskSheetResultData.wUpdDt = RollsMary.Share.Utils.Now;
 
-                if (ParamIn.bActionType == ActionType.INSERT) {
-                    TaskSheetResultData.wCrtBy = base.UpdateUserRid ?? 0;
-                    TaskSheetResultData.wFollowUpBy = base.UpdateUserRid ?? 0;
-                    TaskSheetResultData.wFollowUpDt = DateTime.UtcNow.AddHours(8);
-                }
-
-                TaskSheetResultData.wUsrRid = UcUserVM.UsrData == null ? 0 : UcUserVM.UsrData.RowID;
-                TaskSheetResultData.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "";
-
-                SetTaskSheet_ShareRt _rt = new SetTaskSheet_ShareRt();
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                GetTaskSheetResult[] _lst = new GetTaskSheetResult[1];
-                TaskSheetResultData.wHasDoc = 'N';
-                _lst[0] = TaskSheetResultData;
-                _rt.pData = _lst;
-                SetTaskSheet_ShareRp _rp = __repository.SetTaskSheet(_rt, ParamIn.bActionType);
-                if (!_rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), _rp.msg));
-                    return false;
-                } else {
-                    if (_rp != null && _rp.wLst.Count() > 0) {
-                        TaskSheetResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
-
-                        if (ParamIn.bActionType == ActionType.INSERT)
-                            LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
+                    if (ParamIn.bActionType == ActionType.INSERT) {
+                        TaskSheetResultData.wCrtBy = base.UpdateUserRid ?? 0;
+                        TaskSheetResultData.wFollowUpBy = base.UpdateUserRid ?? 0;
+                        TaskSheetResultData.wFollowUpDt = DateTime.UtcNow.AddHours(8);
                     }
-                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+
+                    TaskSheetResultData.wUsrRid = UcUserVM.UsrData == null ? 0 : UcUserVM.UsrData.RowID;
+                    TaskSheetResultData.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "";
+                    TaskSheetResultData.wHasDoc = 'N';
+                    SetTaskSheet_ShareRt _rt = new SetTaskSheet_ShareRt();
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    List<GetTaskSheetResult> lst = ParamIn.bData as List<GetTaskSheetResult>;
+                    GetTaskSheetResult[] _lst = new GetTaskSheetResult[lst.Count()];
+                    //foreach (GetTaskSheetResult tmpTaskSheetResultData in lst) {
+                    for (int i = 0; i < lst.Count(); i++) {
+                        GetTaskSheetResult tmp = new GetTaskSheetResult();
+                        Utils.CopyClassProperties(TaskSheetResultData, ref tmp);
+                        tmp.wRelatedRid = lst[i].wRelatedRid;
+                        tmp.wHotelRid = lst[i].wHotelRid;
+                        _lst[i] = tmp;
+                    }
+                    _rt.pData = _lst;
+                    SetTaskSheet_ShareRp _rp = __repository.SetTaskSheet(_rt, ParamIn.bActionType);
+                    if (!_rp.msg.Equals("OK")) {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), _rp.msg));
+                        ParamIn.bType = "0";
+                        return false;
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                    }
+
+                    ParamIn.bType = "1";
+                } else {
+                    TaskSheetResultData.wUpdBy = base.UpdateUserRid ?? 0;
+                    TaskSheetResultData.wUpdDt = RollsMary.Share.Utils.Now;
+
+                    if (ParamIn.bActionType == ActionType.INSERT) {
+                        TaskSheetResultData.wCrtBy = base.UpdateUserRid ?? 0;
+                        TaskSheetResultData.wFollowUpBy = base.UpdateUserRid ?? 0;
+                        TaskSheetResultData.wFollowUpDt = DateTime.UtcNow.AddHours(8);
+                    }
+
+                    TaskSheetResultData.wUsrRid = UcUserVM.UsrData == null ? 0 : UcUserVM.UsrData.RowID;
+                    TaskSheetResultData.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "";
+
+                    SetTaskSheet_ShareRt _rt = new SetTaskSheet_ShareRt();
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    GetTaskSheetResult[] _lst = new GetTaskSheetResult[1];
+                    TaskSheetResultData.wHasDoc = 'N';
+                    _lst[0] = TaskSheetResultData;
+                    _rt.pData = _lst;
+                    SetTaskSheet_ShareRp _rp = __repository.SetTaskSheet(_rt, ParamIn.bActionType);
+                    if (!_rp.msg.Equals("OK")) {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), _rp.msg));
+                        return false;
+                    } else {
+                        if (_rp != null && _rp.wLst.Count() > 0) {
+                            TaskSheetResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
+
+                            if (ParamIn.bActionType == ActionType.INSERT)
+                                LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
+                        }
+                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                    }
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), ex.Message));

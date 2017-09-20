@@ -2775,6 +2775,13 @@ namespace CRM.Booking.Service {
             }
             return response;
         }
+        public GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt) {
+            var response = new GetRoomAllotmentNoServiceCounterRp();
+            using (var client = CreateClient()) {
+                response = client.GetRoomAllotmentNoServiceCounter(pRt);
+            }
+            return response;
+        }
 
         public CRM_GetAgentAuthList_ByAgentCodeRp CRM_GetAgentAuthList_ByAgentCode(CRM_GetAgentAuthList_ByAgentCodeRt pRt) {
             var response = new CRM_GetAgentAuthList_ByAgentCodeRp();
@@ -2953,6 +2960,30 @@ namespace CRM.Booking.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetServiceCounter(GetServiceCounterRt, LoginInfo.wUsrSysLang);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAssignRoomTaskSheetLst_BookingRp GetAssignRoomTaskSheetLst_Booking(GetAssignRoomTaskSheetLst_BookingRt GetAssignRoomTaskSheetLst_BookingRt) {
+            GetAssignRoomTaskSheetLst_BookingRp _rtn = new GetAssignRoomTaskSheetLst_BookingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAssignRoomTaskSheetLst_Booking(GetAssignRoomTaskSheetLst_BookingRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAssignRoomTaskSheetLst_BookingRp> GetAssignRoomTaskSheetLst_BookingAsync(GetAssignRoomTaskSheetLst_BookingRt GetAssignRoomTaskSheetLst_BookingRt) {
+            GetAssignRoomTaskSheetLst_BookingRp _rtn = new GetAssignRoomTaskSheetLst_BookingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAssignRoomTaskSheetLst_BookingAsync(GetAssignRoomTaskSheetLst_BookingRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

@@ -50,7 +50,7 @@ namespace CRM.Booking.ViewModel {
         private IBookingRepository __repository;
         private IShareRepository __shareRepository;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
-        private List<MultipleSelection<string>> __ticketCollectionCdXMLKeys;
+        private List<MultipleSelection<long>> __ticketCollectionCdXMLKeys;
         private List<MultipleSelection<string>> __ticketTypeXMLKeys;
         private long? __routeRidKey = 0;
         private long? __travelAgencyRidKey = 0;
@@ -563,7 +563,8 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
-            LoadData();
+            __ucPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -974,7 +975,8 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
                 GetFilterResult(false);
-                LoadData();
+                __ucPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -1148,7 +1150,7 @@ namespace CRM.Booking.ViewModel {
             __reqDeptCodeKey = null;
             __routeRidKey = null;
             __statusKey1 = null;
-            __ticketCollectionCdXMLKeys = new List<MultipleSelection<string>>();
+            __ticketCollectionCdXMLKeys = new List<MultipleSelection<long>>();
             __ticketTypeXMLKeys = new List<MultipleSelection<string>>();
             __toDebitDtKey = null;
             __toDepartureDtKey = null;
@@ -1187,8 +1189,8 @@ namespace CRM.Booking.ViewModel {
                 foreach (Option _item in __spvm.UcList8VM.ItemList.Where(obj => obj.IsSelected == true)) {
                     long _id = long.Parse(_item.Key);
                     if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0 && SysInfo.mServiceCounter.Where(obj => obj.RowID == _id) != null) {
-                        string _selectionItem = SysInfo.mServiceCounter.Where(obj => obj.RowID == _id).Select(obj => obj.wCollectionPointCd).FirstOrDefault();
-                        __ticketCollectionCdXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = _selectionItem });
+                        long _selectionItem = long.Parse(SysInfo.mServiceCounter.Where(obj => obj.RowID == _id).Select(obj => obj.wCollectionPointCd).FirstOrDefault() ?? "0");
+                        __ticketCollectionCdXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = _selectionItem });
                     }
                 }
 

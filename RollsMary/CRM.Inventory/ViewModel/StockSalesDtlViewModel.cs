@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -15,7 +16,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-
+using System.Windows.Controls;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -301,6 +302,7 @@ namespace CRM.Inventory.ViewModel {
             get { return this._SelectedPaymentMethod; }
             set {
                 Set(() => SelectedPaymentMethod, ref _SelectedPaymentMethod, value);
+                IsVisAgentVM_Recipient = _SelectedPaymentMethod == "GC" ? Visibility.Visible : Visibility.Collapsed;
             }
         }
         private ObservableCollection<Option> __PaymentMethodLst;
@@ -403,6 +405,14 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private Visibility __IsVisAgentVM_Recipient;
+        public Visibility IsVisAgentVM_Recipient {
+            get { return __IsVisAgentVM_Recipient; }
+            set {
+                Set(() => IsVisAgentVM_Recipient, ref __IsVisAgentVM_Recipient, value);
+            }
+        }
+
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.STOCKSALESDTL;
@@ -440,6 +450,8 @@ namespace CRM.Inventory.ViewModel {
             UcAgentVM_Recipient.wAgentCodeText = Lang.txtRecipientAgent;
             UcAgentVM_Recipient.IsPopup = false;
             UcAgentVM_Recipient.IsShowAgentRemark = false;
+            IsVisAgentVM_Recipient = Visibility.Collapsed;
+
             LoadDepartment();
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -536,6 +548,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = StockSalesResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.pCompNo = LoginInfo.wCompNo;
 
                 SetStockSalesRp _rp = _repository.SetStockSales(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -601,6 +614,24 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private void LoadDtlLstData(long pRowID) {
+            this.IsBusy = true;
+
+            var list = this.LoadDtlLstData(pRowID, __UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                StockSalesDtlLstData = new ObservableCollection<GetStockSalesDtlLstResult>(list);
+                __UcPagerVM.RecordCount = StockSalesDtlLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+
+            } else {
+                if (StockSalesDtlLstData != null)
+                    StockSalesDtlLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+
+        private GetStockSalesDtlLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
             IsBusy = true;
             try {
 
@@ -610,25 +641,16 @@ namespace CRM.Inventory.ViewModel {
                     pStockSalesRid = pRowID,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
                 };
                 GetStockSalesDtlLstRp _u = _repository.GetStockSalesDtlLst(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         GetStockSalesDtlLstResult[] _lst = _u.wLst;
-                        _u.wLst.ToList().ForEach(fe => fe.wItemName = _itemRp.wLst.Where(v => v.RowID == fe.wItemRid).Select(s => LoginInfo.wUsrSysLang == "zh-TW" ? s.wCName : s.wEName).FirstOrDefault() ?? "");
-
-                        StockSalesDtlLstData = new ObservableCollection<GetStockSalesDtlLstResult>(_lst);
-
-                        __UcPagerVM.RecordCount = StockSalesDtlLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-
-                    } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (StockSalesDtlLstData != null)
-                            StockSalesDtlLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
+                        _u.wLst.ToList().ForEach(fe => fe.wItemName = _itemRp.wLst.Where(v => v.RowID == fe.wItemRid).Select(s => LoginInfo.wUsrSysLang == "zh-TW" ? s.wCName : s.wEName).FirstOrDefault() ?? "");                        
+                        return _lst;
+                    } else {                        
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -636,9 +658,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
         #region Command
 
@@ -667,11 +688,8 @@ namespace CRM.Inventory.ViewModel {
             } else if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wDebitAgent)));
                 return false;
-            } else if (string.IsNullOrEmpty(UcAgentVM_Recipient.wAgentCodeIn)) {
+            }  else if (string.IsNullOrEmpty(UcAgentVM_Recipient.wAgentCodeIn) && SelectedPaymentMethod == "GC") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtRecipientAgent)));
-                return false;
-            } else if (UcAgentVM.wAgentCodeIn == UcAgentVM_Recipient.wAgentCodeIn) {
-                ShowMessage(DialogType.Caution, string.Format("{0}, {1} - {2}", Lang.wDebitAgent, Lang.txtRecipientAgent, Lang.msgNotAllowInSame));
                 return false;
             } else if (string.IsNullOrEmpty(SelectedSalesStatus)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wSalesStatus)));
@@ -705,6 +723,17 @@ namespace CRM.Inventory.ViewModel {
             base.Run_SaveCommand();
         }
 
+        #region ListViewExportAllCommand
+        public override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = this.LoadDtlLstData(CurrentRid, 1, int.MaxValue);
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetStockSalesDtlLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+            this.IsBusy = false;
+        }
+        #endregion
 
         private bool SaveResults() {
             try {
@@ -716,7 +745,7 @@ namespace CRM.Inventory.ViewModel {
                 StockSalesResultData.wOutWarehouseRid = Convert.ToInt64(SelectedOutWarehouse);
                 StockSalesResultData.wPaymentMethod = SelectedPaymentMethod;
                 StockSalesResultData.wDebitAgentCodeIn = UcAgentVM.wAgentCodeIn;
-                StockSalesResultData.wRecipientAgentCodeIn = UcAgentVM_Recipient.wAgentCodeIn;
+                StockSalesResultData.wRecipientAgentCodeIn = SelectedPaymentMethod == "GC" ? UcAgentVM_Recipient.wAgentCodeIn : "";
                 StockSalesResultData.wSalesTotalPrice = UcAmountVM.wAmount;
                 StockSalesResultData.wSalesStatus = SelectedSalesStatus;
                 StockSalesResultData.wStatus = Convert.ToChar(SelectedStatus);
@@ -733,7 +762,8 @@ namespace CRM.Inventory.ViewModel {
                 GetStockSalesResult[] _lst = new GetStockSalesResult[1];
                 _lst[0] = StockSalesResultData;
                 _rt.pLst = _lst;                
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;                
+                _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.pCompNo = LoginInfo.wCompNo;
 
                 SetStockSalesRp _rp = _repository.SetStockSales(_rt);
                 if (!_rp.msg.Equals("OK")) {

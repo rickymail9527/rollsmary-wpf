@@ -100,7 +100,8 @@ namespace CRM.Master.ViewModel {
             __txt2 = __spvm.wText2;
             __txt3 = __spvm.wText3;
             __statusKey2 = __spvm.UcList2VM.Key;
-            LoadLookUpData();
+            _UcPagerVM.PageNum = 1;
+            //LoadLookUpData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 

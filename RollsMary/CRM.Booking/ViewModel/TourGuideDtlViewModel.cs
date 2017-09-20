@@ -75,6 +75,7 @@ namespace CRM.Booking.ViewModel {
         private string __nonceGuid = Guid.NewGuid().ToString();
         private GetBookingTourGuideResult __oldBookingTourResult;
         private bool __IsLockConfirm = false;
+        private string __originalBookingStatus = string.Empty;
         #endregion private properties
 
         #region Data Binding
@@ -813,6 +814,7 @@ namespace CRM.Booking.ViewModel {
             Task.WaitAll(_taskList.ToArray());
             UcStrCounterAndAccountVM.IsInitState = false;
             IsInitState = false;
+            __originalBookingStatus = BookingTourResultData.wBookingStatus;
             base.Preload();
         }
 
@@ -2085,6 +2087,35 @@ namespace CRM.Booking.ViewModel {
                         IsVisAddMode = Visibility.Visible;
                         TaskSheetLstRt.pRelatedRid = _rp.wBookingRid;
                         TaskSheetLstRt.pRelatedType = "eBooking";
+
+                        // Send SMS
+                        //----------------------------------------------------------                        
+                        if (ParamIn.bActionType != ActionType.INSERT) {
+                            if (__originalBookingStatus != actionBooking.pBookingTourResult.wBookingStatus &&
+                            (actionBooking.pBookingTourResult.wBookingStatus == "C" || actionBooking.pBookingTourResult.wBookingStatus == "RF")) {
+
+                                string _smsTemplateType = "";
+                                if (actionBooking.pBookingTourResult.wBookingStatus == "C")
+                                    _smsTemplateType = SMSTemplateType.SMS_CRM_TOURGUIDEBOOKING;
+                                else if (actionBooking.pBookingTourResult.wBookingStatus == "RF")
+                                    _smsTemplateType = SMSTemplateType.SMS_CRM_TOURGUIDEBOOKING_REFUND;
+
+                                try {
+                                    CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
+                                        bPageActionType = _smsTemplateType,
+                                        bRowID = actionBooking.pBookingResult.RowID,
+                                        bRefNo = "SMS_CRM_TOURGUIDEBOOKING",
+                                        bGuid = __nonceGuid
+                                    }, true);
+
+                                    __originalBookingStatus = actionBooking.pBookingTourResult.wBookingStatus;
+                                } catch (Exception ex) {
+                                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
+                                }
+                            }
+                        }
+                        //------------------------------------
+
                     }
                     LoadAdditionalExpenseDetails(BookingTourResultData.wBookingRid);
                     LoadVoucher(BookingTourResultData.wBookingRid);

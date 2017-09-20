@@ -8,13 +8,16 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
+using System.Windows.Controls;
 
 namespace CRM.Inventory.ViewModel {
     class StockMovementLstViewModel : ViewModelBase {
@@ -90,16 +93,10 @@ namespace CRM.Inventory.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __warehouseOutKey = "";
-            __warehouseInKey = "";
-            __OutFromDt = null;
-            __OutToDt = null;
-            __InFromDt = null;
-            __InToDt = null;
-            __movementstatusKey = "";
-            __agentCodeKey = "";
+
             __spvm.UcList4VM.SelectedValue = "A";
-            __statusKey = "A";
+
+            GetFilterResult(true);
 
             LoadData();
             base.Run_ResetCommand();
@@ -111,15 +108,7 @@ namespace CRM.Inventory.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
-            __warehouseOutKey = __spvm.UcList1VM.Key;
-            __warehouseInKey = __spvm.UcList2VM.Key;
-            __OutFromDt = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
-            __OutToDt = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null;
-            __InFromDt = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null;
-            __InToDt = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null;
-            __movementstatusKey = __spvm.UcList3VM.Key;
-            __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
-            __statusKey = __spvm.UcList4VM.Key;
+            GetFilterResult(false);
             LoadData();
             base.Run_SearchCommand();
         }
@@ -132,6 +121,17 @@ namespace CRM.Inventory.ViewModel {
             base.Run_AddCommand();
         }
 
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = await this.LoadData(1, int.MaxValue);
+
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetStockMovementLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
         #endregion
 
         private bool __isReturnBusy = false;
@@ -238,11 +238,26 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region Function
+        private async void LoadData() {
+            this.IsBusy = true;
+            var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                StockMovementLstData = new ObservableCollection<GetStockMovementLstResult>(list);
+                __UcPagerVM.RecordCount = StockMovementLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                if (__spvm != null) {
+                    __spvm.ShowShortSearchPanel();
+                }
+            } else {
+                if (StockMovementLstData != null)
+                    StockMovementLstData.Clear();
 
-        private void LoadData() {
-            IsBusy = true;
+                __UcPagerVM.RecordCount = 0;
+            }
+            this.IsBusy = false;
+        }
+
+        private async Task<GetStockMovementLstResult[]> LoadData(int pageNum, int pageSize) {
             try {
-
                 GetStockMovementLstRt _rt = new GetStockMovementLstRt() {
                     pWarehouseOutRid = string.IsNullOrEmpty(__warehouseOutKey) ? 0 : Convert.ToInt64(__warehouseOutKey),
                     pWarehouseInRid = string.IsNullOrEmpty(__warehouseInKey) ? 0 : Convert.ToInt64(__warehouseInKey),
@@ -254,10 +269,10 @@ namespace CRM.Inventory.ViewModel {
                     pAgentCodeIn = __agentCodeKey,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
                 };
-                GetStockMovementLstRp _u = __repository.GetStockMovementLst(_rt);
+                GetStockMovementLstRp _u = await __repository.GetStockMovementLstAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
 
@@ -266,17 +281,8 @@ namespace CRM.Inventory.ViewModel {
                         _u.wLst.ToList().ForEach(fe => fe.wOutWarehouseName = WarehouseLst.Where(v => v.Key == Convert.ToString(fe.wOutWarehouseRid)).Select(s => s.Title).FirstOrDefault() ?? "");
                         _u.wLst.ToList().ForEach(fe => fe.wMovementStatusName = MovementStatusLst.Where(v => v.Key == fe.wMovementStatus).Select(s => s.Title).FirstOrDefault() ?? "");
                         GetStockMovementLstResult[] _lst = _u.wLst;
-                        StockMovementLstData = new ObservableCollection<GetStockMovementLstResult>(_lst);
-                        __UcPagerVM.RecordCount = StockMovementLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
+                        return _lst;
                     } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (StockMovementLstData != null)
-                            StockMovementLstData.Clear();
-
-                        __UcPagerVM.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -284,9 +290,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return null;
         }
 
         private void LoadStatus() {
@@ -345,6 +350,29 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
                 IsBusy = false;
+            }
+        }
+        private void GetFilterResult(bool pIsInit) {
+            __warehouseOutKey = "";
+            __warehouseInKey = "";
+            __OutFromDt = null;
+            __OutToDt = null;
+            __InFromDt = null;
+            __InToDt = null;
+            __movementstatusKey = "";
+            __agentCodeKey = "";
+            __statusKey = "A";
+
+            if (!pIsInit) {
+                __warehouseOutKey = __spvm.UcList1VM.Key;
+                __warehouseInKey = __spvm.UcList2VM.Key;
+                __OutFromDt = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
+                __OutToDt = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null;
+                __InFromDt = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null;
+                __InToDt = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null;
+                __movementstatusKey = __spvm.UcList3VM.Key;
+                __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
+                __statusKey = __spvm.UcList4VM.Key;
             }
         }
         #endregion

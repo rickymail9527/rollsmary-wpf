@@ -147,8 +147,8 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
-            LoadData();
-            //__spvm.UcPagerVM.PageNum = 1;
+            __UcPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -262,6 +262,34 @@ namespace CRM.Booking.ViewModel {
 
         #endregion
 
+        #endregion
+
+        #region Send SMS
+        private ICommand __sendSMS;
+        public ICommand sendSMS {
+            get {
+                if (__sendSMS == null)
+                    __sendSMS = new RelayCommand<object>((param) => SendSMS(param));
+
+                return __sendSMS;
+            }
+        }
+        private void SendSMS(object pRecord) {
+            try {
+                GetBookingTourGuideLstResult _rec = pRecord as GetBookingTourGuideLstResult;
+                // Send SMS
+                CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
+                    bPageActionType = SMSTemplateType.SMS_CRM_TOURGUIDEBOOKING,
+                    bRowID = _rec.wBookingRid,
+                    bRefNo = "SMS_CRM_TOURGUIDEBOOKING"
+                }, true);
+                //-----------------------------------------------------------------
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Tour Guide Booking", ex.Message));
+            } finally {
+                IsBusy = false;
+            }
+        }
         #endregion
 
         #region Data Binding
@@ -699,7 +727,8 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
                 GetFilterResult(false);
-                LoadData();
+                __UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

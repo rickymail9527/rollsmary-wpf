@@ -82,8 +82,9 @@ namespace CRM.Booking.ViewModel {
         private List<Option> __regionLst;
         private List<Option> __statusLst;
         private List<Option> __bedTypeLst;
-        private List<Option> __districtLst; 
+        private List<Option> __districtLst;
         private List<Option> __personLst;
+        private ObservableCollection<GetServiceCounter_BookingResult> __serviceCounterData;
         private List<Option> __agentLst;
         private UcAgentViewModel __UcAgentVM;
         private UcDebitDateViewModel _UCDebitDateVM;
@@ -93,12 +94,13 @@ namespace CRM.Booking.ViewModel {
         private bool __isEnableRequestDetails = true;
         private ObservableCollection<GetAssignedHotelBookingDetailsResult> __assignedHotelBookingDetails;
         private string __requestNumber;
-        private bool __isLocked = false;
         public Option __hotelName;
         private string __hotelText;
         #endregion private properties
 
         #region public properties
+
+        private bool __isLocked;
         public bool IsLocked {
             get {
                 return __isLocked;
@@ -204,7 +206,15 @@ namespace CRM.Booking.ViewModel {
         public string Status {
             get { return this.__Status; }
             set {
-                Set(() => Status, ref __Status, value);
+                if (Set(() => Status, ref __Status, value)) {
+                    if (Status == "CL" || Status == "RF") {
+                        this.IsCancelVisible = true;
+                        this.wCancelDate = DateTime.Now;
+                        this.LoadCancelReasonDropDown();
+                    } else {
+                        this.IsCancelVisible = false;
+                    }
+                }
             }
         }
 
@@ -219,6 +229,9 @@ namespace CRM.Booking.ViewModel {
                     lvData = new ObservableCollection<GetHotel_BookingResult>();
                 }
                 LoadDistrictTabs();
+                if (ParamIn.bActionType.Equals(ActionType.INSERT) && !string.IsNullOrWhiteSpace(Region)) {
+                    LoadDefaultHotel();
+                }
             }
         }
 
@@ -282,29 +295,25 @@ namespace CRM.Booking.ViewModel {
         }
 
         public bool IsVisibleCnt {
-            get {
-                return _isVisibleCnt;
-            }
-            set {
-                Set(() => IsVisibleCnt, ref _isVisibleCnt, value);
-            }
+            get { return _isVisibleCnt; }
+            set { Set(() => IsVisibleCnt, ref _isVisibleCnt, value); }
         }
 
         public bool IsSelectedItem {
-            get {
-                return __isSelectedItem;
-            }
-            set {
-                Set(() => IsSelectedItem, ref __isSelectedItem, value);
-            }
+            get { return __isSelectedItem; }
+            set { Set(() => IsSelectedItem, ref __isSelectedItem, value); }
         }
 
         public bool IsAgentHotel {
-            get {
-                return __isAgentHotel;
-            }
+            get { return __isAgentHotel; }
+            set { Set(() => IsAgentHotel, ref __isAgentHotel, value); }
+        }
+
+        private bool _isSelectRoom;
+        public bool IsSelectRoom {
+            get { return _isSelectRoom; }
             set {
-                Set(() => IsAgentHotel, ref __isAgentHotel, value);
+                Set(() => IsSelectRoom, ref _isSelectRoom, value);
                 OkCommand(null);
             }
         }
@@ -316,9 +325,7 @@ namespace CRM.Booking.ViewModel {
 
         private Option __selectedRegion;
         public Option SelectedRegion {
-            get {
-                return __selectedRegion;
-            }
+            get { return __selectedRegion; }
             set {
                 Set(() => SelectedRegion, ref __selectedRegion, value);
                 Region = value != null ? value.Key : string.Empty;
@@ -374,24 +381,17 @@ namespace CRM.Booking.ViewModel {
 
         public GetHotelBookingRequestResult HotelRequestResultData {
             get { return __HotelRequestResultData; }
-            set {
-                Set(() => HotelRequestResultData, ref __HotelRequestResultData, value);
-                RaisePropertyChanged("HotelRequestResultData");
-            }
+            set { Set(() => HotelRequestResultData, ref __HotelRequestResultData, value); }
         }
 
         public ObservableCollection<TabItem> TabItems {
             get { return this.__tabItem; }
-            set {
-                Set(() => TabItems, ref __tabItem, value);
-            }
+            set { Set(() => TabItems, ref __tabItem, value); }
         }
 
         public TabControl tabControl {
             get { return this.__tabControl; }
-            set {
-                Set(() => tabControl, ref __tabControl, value);
-            }
+            set { Set(() => tabControl, ref __tabControl, value); }
         }
 
         #region User control Public properties
@@ -460,6 +460,10 @@ namespace CRM.Booking.ViewModel {
 
         private void _UcStrCounterAndAccountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
+            //新增時 只有「中央客戶訂務部」才默認「接受外館酒店」
+            if (e.PropertyName == "wReqStrCounter" && ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                IsAgentHotel = (sender as UcStrCounterAndAccountViewModel).wReqStrCounter == "10000000010006";
+            }
         }
         #endregion
 
@@ -492,25 +496,101 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private bool __isShowHotelPanel = false;
-        public bool IsShowHotelPanel {
+        private ICommand _isSelectRoomChange;
+        public ICommand isSelectRoomChange {
             get {
-                return __isShowHotelPanel;
+                if (_isSelectRoomChange == null) {
+                    _isSelectRoomChange = new RelayCommand<object>((param) => IsSelectRoomChange());
+                }
+                return _isSelectRoomChange;
             }
-            set {
-                Set(() => IsShowHotelPanel, ref __isShowHotelPanel, value);
-                RaisePropertyChanged("IsShowHotelPanel");
-            }
+        }
+
+        private bool __isShowHotelPanel;
+        public bool IsShowHotelPanel {
+            get { return __isShowHotelPanel; }
+            set { Set(() => IsShowHotelPanel, ref __isShowHotelPanel, value); }
         }
 
         List<string> newlyAdded = new List<string>();
 
         public string RequestNumber {
             get { return this.__requestNumber; }
+            set { Set(() => RequestNumber, ref __requestNumber, value); }
+        }
+        #endregion
+
+        #region Cancel Reason、Unqualified
+        private long? __wUnqualified;
+        public long? wUnqualified {
+            get { return __wUnqualified; }
+            set { Set(() => wUnqualified, ref __wUnqualified, value); }
+        }
+
+        private long? __wCancelBy;
+        public long? wCancelBy {
+            get { return __wCancelBy; }
+            set { Set(() => wCancelBy, ref __wCancelBy, value); }
+        }
+
+        private bool __isCancelVisible;
+        public bool IsCancelVisible {
+            get { return __isCancelVisible; }
+            set { Set(() => IsCancelVisible, ref __isCancelVisible, value); }
+        }
+
+        private DateTime? __wCancelDate;
+        public DateTime? wCancelDate {
+            get { return __wCancelDate; }
+            set { Set(() => wCancelDate, ref __wCancelDate, value); }
+        }
+
+        private string _wCancelReason;
+        public string wCancelReason {
+            get { return _wCancelReason; }
             set {
-                Set(() => RequestNumber, ref __requestNumber, value);
-                RaisePropertyChanged("RequestNumber");
+                Set(() => wCancelReason, ref _wCancelReason, value);
+                IsOtherReasonVisible = (value == "05");
             }
+        }
+
+        private bool __isOtherReasonVisible;
+        public bool IsOtherReasonVisible {
+            get { return __isOtherReasonVisible; }
+            set { Set(() => IsOtherReasonVisible, ref __isOtherReasonVisible, value); }
+        }
+
+        private string __wOtherReason;
+        public string wOtherReason {
+            get { return __wOtherReason; }
+            set { Set(() => wOtherReason, ref __wOtherReason, value); }
+        }
+
+        private List<Option> __unQualifiedReasonLst;
+        public List<Option> UnQualifiedReasonLst {
+            get { return __unQualifiedReasonLst; }
+            set { Set(() => UnQualifiedReasonLst, ref __unQualifiedReasonLst, value); }
+        }
+
+        private void LoadCancelReasonDropDown() {
+            string reasonTypeName = reasonTypeName = "UNQUALIFIED_REASON";
+            if (!string.IsNullOrEmpty(Status)) {
+                switch (Status.Trim().ToUpper()) {
+                    case "UQ":
+                        reasonTypeName = "UNQUALIFIED_REASON";
+                        break;
+                    case "CL":
+                    case "RF":
+                    case "R":
+                        reasonTypeName = "CANCEL_REASON";
+                        break;
+                }
+            }
+            List<Option> _unQualifiedReasonLst = new List<Option>() { new Option { Title = string.Empty, Key = " " } };
+            if (SysInfo.mCRMDBLookup?.Any() == true) {
+                _unQualifiedReasonLst.AddRange(SysInfo.mCRMDBLookup.Where(obj => obj.wType == reasonTypeName).Select(result => new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode }));
+            }
+            UnQualifiedReasonLst = _unQualifiedReasonLst;
         }
         #endregion
 
@@ -600,7 +680,7 @@ namespace CRM.Booking.ViewModel {
                     GetServiceCoutnerListByHotel(hoteCodesCSV.ToString());
 
                     string[] listStrLineElements = hoteCodesCSV.ToString().Split(',');
-                    if (listStrLineElements != null && listStrLineElements.Length > 0 && IsAgentHotel) {
+                    if (listStrLineElements != null && listStrLineElements.Length > 0 && !IsSelectRoom) {
                         foreach (var item in listStrLineElements) {
                             if (!string.IsNullOrWhiteSpace(item)) {
                                 var hotelName = (from x in HotelNameLst where x.wCode == item select x.wName).FirstOrDefault();
@@ -710,7 +790,7 @@ namespace CRM.Booking.ViewModel {
                     }
                     foreach (var item in HotelNameLst) {
                         //Add the central service counter
-                        if (IsAgentHotel) {
+                        if (!IsSelectRoom) {
                             GetServiceCoutnerListByHotelResult cres = new BookingService.GetServiceCoutnerListByHotelResult() {
                                 wHotelCode = item.wCode,
                                 RowID = Int64.Parse(serviceCounterId),
@@ -737,7 +817,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             //當 不接受外館酒店的時候就需要移除未派房的，中央訂務部的 record.
-            if (!IsAgentHotel && ServiceCounterLst != null) {
+            if (IsSelectRoom && ServiceCounterLst != null) {
                 var incorrectItems = ServiceCounterLst.Where(x => x.wQuantityApproved == 0 && x.wQuantityConfirmed == 0 && x.RowID == Int64.Parse(serviceCounterId));
                 if (incorrectItems != null) {
                     ObservableCollection<GetServiceCoutnerListByHotelResult> deletelst = new ObservableCollection<GetServiceCoutnerListByHotelResult>(incorrectItems);
@@ -771,12 +851,16 @@ namespace CRM.Booking.ViewModel {
             GetHotel_BookingResult result = (GetHotel_BookingResult)pRecord;
             if (HotelNameLstTemp.Contains(result) == false) {
                 HotelNameLstTemp.Add(result);
-            } else if (HotelNameLstTemp.Contains(result) == true) {
+            } else {
                 HotelNameLstTemp.RemoveAll(x => x.wCode == result.wCode);
             }
         }
 
         private void IsAgentHotelChange() {
+            //LoadDistrictTabs();
+        }
+
+        private void IsSelectRoomChange() {
             LoadDistrictTabs();
         }
 
@@ -809,7 +893,7 @@ namespace CRM.Booking.ViewModel {
                 string[] _districtTitles = new string[_districtCodes.Length];
                 for (int i = 0; i < _districtCodes.Length; i++) {
                     Option tempDistrict = DistrictLst.Where(x => x.Key == _districtCodes[i]).FirstOrDefault();
-                    if(tempDistrict != null) {
+                    if (tempDistrict != null) {
                         _districtTitles[i] = tempDistrict.Title;
                     } else {
                         _districtTitles[i] = _districtCodes[i];
@@ -818,7 +902,7 @@ namespace CRM.Booking.ViewModel {
                 var matchingRegion = (from x in lvData
                                       where x.wRegionCode == _currentRegion
                                       select x);
-                if (!IsAgentHotel) {
+                if (IsSelectRoom) {
                     matchingRegion = (from x in lvData
                                       where x.wRegionCode == _currentRegion && x.wIsBase == '1'
                                       select x);
@@ -829,7 +913,7 @@ namespace CRM.Booking.ViewModel {
                         var matchingResult = (from x in matchingRegion
                                               where x.wDistrictCd == _districtCodes[i]
                                               select x);
-                        if (!IsAgentHotel) {
+                        if (IsSelectRoom) {
                             matchingResult = (from x in matchingRegion
                                               where x.wRegionCode == _currentRegion && x.wIsBase == '1'
                                               select x);
@@ -848,9 +932,7 @@ namespace CRM.Booking.ViewModel {
         public string __lockMessage;
         public string LockMessage {
             get { return this.__lockMessage; }
-            set {
-                Set(() => LockMessage, ref __lockMessage, value);
-            }
+            set { Set(() => LockMessage, ref __lockMessage, value); }
         }
 
         private void LockUnLockFields(string status) {
@@ -997,6 +1079,7 @@ namespace CRM.Booking.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
+            this.Preload();
             base.Run_ResetCommand();
         }
         #endregion
@@ -1045,7 +1128,7 @@ namespace CRM.Booking.ViewModel {
             //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-
+            
             IsVisibleCnt = true;
             HotelRequestResultData = new GetHotelBookingRequestResult();
             //UcCreateDateVM.wDate = DateTime.Today.Date;
@@ -1073,24 +1156,34 @@ namespace CRM.Booking.ViewModel {
                 } else {
                     IsAgentHotel = false;
                 }
+
+                if ((Char.ToUpper(_result.wIsSelectRoom) == 'Y')) {
+                    IsSelectRoom = true;
+                } else {
+                    IsSelectRoom = false;
+                }
                 HotelRequestResultData.RowID = _result.RowID;
                 Region = _result.wRegionCode;
                 if (!string.IsNullOrEmpty(_result.wRegionCode) && RegionLst != null && RegionLst.Count > 0) {
                     SelectedRegion = RegionLst.Where(dl => dl.Key == _result.wRegionCode).FirstOrDefault();
                 }
+
+                Status = _result.wStatus;
                 DayOfStay = _result.wDayOfStay;
                 StartDate = _result.wStartDate;
                 EndDate = _result.wEndDate;
                 SelectEndtDate = _result.wStartDate.AddDays(1);
                 BedType = _result.wBedType;
                 Remark = _result.wRemark;
-                Status = _result.wStatus;
-                if(Status != "P") {
-                    IsDeleteHotelsEnable = false;
-                }
                 RequestNumber = _result.wRequestNo;
                 RoomAssigned = _result.wRoomAssigned;
                 NumberOfRoom = _result.wNumberOfRoom;
+                //取消原因
+                this.wUnqualified = _result.wUnqualifiedRid;
+                this.wCancelDate = _result.wCancelDt;
+                this.wCancelReason = _result.wCancelReasonCd;
+                this.wOtherReason = _result.wOtherReason;
+                this.wCancelBy = _result.wCancelBy;
 
                 UcUpdatedbyVM.wUpdByCName = _result.wUpdByCName;
                 UcUpdatedbyVM.wUpdDt = _result.wUpdDt;
@@ -1131,10 +1224,13 @@ namespace CRM.Booking.ViewModel {
                 else {
                     HotelRequestResultData.wSeqNo = 1;
                 }
-                IsAgentHotel = true;
+                //只有「中央客戶訂務部」才默認「接受外館酒店」
+                IsAgentHotel = LoginInfo.wServiceCounterRid == 10000000010006;
+                IsSelectRoom = false;
                 Status = "P";
             }
 
+            IsDeleteHotelsAvailble = true;
             UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Collapsed;
             UcStrCounterAndAccountVM.IsVisibleDebitSerCounter = false;
             KeepOldValues();
@@ -1249,6 +1345,39 @@ namespace CRM.Booking.ViewModel {
             } finally {
                 IsBusy = false;
             }
+        }
+
+        private void LoadDefaultHotel() {
+            HotelNameLst.Clear();
+            if (__serviceCounterData == null) {
+                try {
+                    GetServiceCounterRt _rt = new GetServiceCounterRt() {
+                        pDefaultHotelCode = "",
+                        pRegion = "",
+                        pName = "",
+                        pStatus = ' ',
+                        bPageNum = 1,
+                        bPageSize = 999
+                    };
+                    GetServiceCounterRp _u = __repository.GetServiceCounter(_rt);
+                    if (_u.msg == "OK" && _u.wRecordCount > 0) {
+                        __serviceCounterData = new ObservableCollection<GetServiceCounter_BookingResult>(_u.wLst);
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+                }
+            }
+            string temp = __serviceCounterData.FirstOrDefault(x => x.RowID == LoginInfo.wServiceCounterRid)?.wDefaultHotelCode;
+            if (!string.IsNullOrWhiteSpace(temp) && TabItems != null && TabItems[0] != null && TabItems[0].DataList != null) {
+                //TabItems[0].DataList為該地區下全部酒店
+                GetHotel_BookingResult defalutHotel = TabItems[0].DataList.FirstOrDefault(x => x.wCode.Equals(temp));
+                if (defalutHotel != null) {
+                    HotelNameLst.Add((GetHotel_BookingResult)RollsMary.Share.Utils.CloneObject(defalutHotel));
+                    OkCommand(null);
+                    IsDeleteHotelsAvailble = true;
+                }
+            }
+
         }
 
         #region Save Command
@@ -1429,6 +1558,7 @@ namespace CRM.Booking.ViewModel {
                          wEndDate = EndDate,
                          wDayOfStay = DayOfStay,
                          wIsAgentHotel = IsAgentHotel ? 'Y' : 'N',
+                         wIsSelectRoom = IsSelectRoom ? 'Y' : 'N',
                          wBedType = string.IsNullOrWhiteSpace(BedType) ? string.Empty : BedType,
                          wRemark = Remark,
 
@@ -1713,17 +1843,11 @@ namespace CRM.Booking.ViewModel {
         public bool IsDeleteHotelsAvailble {
             get { return this.__isDeleteHotelsAvailble; }
             set {
+                //狀態不是處理中都不能看到刪除鍵
+                if (Status != "P") {
+                    value = false;
+                }
                 Set(() => IsDeleteHotelsAvailble, ref __isDeleteHotelsAvailble, value);
-                RaisePropertyChanged("IsDeleteHotelsAvailble");
-            }
-        }
-
-        private bool __isDeleteHotelsEnable = true;
-        public bool IsDeleteHotelsEnable {
-            get { return this.__isDeleteHotelsEnable; }
-            set {
-                Set(() => IsDeleteHotelsEnable, ref __isDeleteHotelsEnable, value);
-                RaisePropertyChanged("IsDeleteHotelsEnable");
             }
         }
 

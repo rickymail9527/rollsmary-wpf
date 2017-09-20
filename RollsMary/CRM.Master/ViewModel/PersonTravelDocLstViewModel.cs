@@ -101,7 +101,8 @@ namespace CRM.Master.ViewModel {
             __txt1 = __spvm.wText1;
             __statusKey3 = __spvm.UcList3VM.Key;
 
-            LoadPersonTravelDocData();
+            _UcPagerVM.PageNum = 1;
+            //LoadPersonTravelDocData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -348,12 +349,12 @@ namespace CRM.Master.ViewModel {
             ObservableCollection<Option> personTravePersons = new ObservableCollection<Option>();
             // string test = "";
             var temp = new GetPersonRt {
-                pwAgentCodeIn = null,
-                pwCName = null,
-                pwRole = null,
-                pwStatus = null,
+                pAgentCodeIn = null,
+                pCName = null,
+                pRole = null,
+                pStatus = null,
                 pwIsCompanyAgentCode = false,
-                pwLangCd = LoginInfo.wUsrSysLang
+                pLangCd = LoginInfo.wUsrSysLang
             };
 
             GetPersonRp personLst = _repository.GetPerson(temp);
@@ -440,7 +441,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-        
+
         #endregion
     }
 

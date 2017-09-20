@@ -332,7 +332,7 @@ namespace CRM.Other.ViewModel {
                 PointsTradingHistoryResultData.wPoint = wPoint;
                 PointsTradingHistoryResultData.wCurrCode = wCurrCode;
                 PointsTradingHistoryResultData.wUpdBy = (long)LoginInfo.wUserRid;
-
+                PointsTradingHistoryResultData.wRemark = PointsTradingHistoryResultData.wRemark ?? "";
 
                 SetPointsTradingHistoryRt _rt = new SetPointsTradingHistoryRt();
                 GetPointsTradingHistoryResult[] _lst = new GetPointsTradingHistoryResult[1];

@@ -251,7 +251,8 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
-            LoadData();
+            __ucPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
@@ -705,7 +706,8 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
                 GetFilterResult(false);
-                LoadData();
+                UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

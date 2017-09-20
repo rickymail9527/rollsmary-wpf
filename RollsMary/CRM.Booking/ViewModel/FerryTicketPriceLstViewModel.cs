@@ -133,7 +133,8 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             __statusKey1 = __spvm.UcList1VM.Key;
-            LoadData();
+            __UcPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside __UcPagerVM Property Changed.
             //__spvm.UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -416,7 +417,7 @@ namespace CRM.Booking.ViewModel {
                     break;
             }
         }
-      
+
         #endregion
     }
 }

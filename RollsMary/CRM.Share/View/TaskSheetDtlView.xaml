@@ -24,6 +24,11 @@
             </Grid>
         </DataTemplate>
     </local:BaseCore.Resources>
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <ei:CallMethodAction MethodName="TaskSheetView_Loaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <DockPanel LastChildFill="True">
         <DockPanel.Resources>
             <ResourceDictionary>
@@ -41,7 +46,7 @@
                         Margin="10,5,0,0"
                         HorizontalAlignment="Left"
                         Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeCRM_TASKSHEETDTL_Core}" />
+                        <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
                     </StackPanel>
                 </StackPanel>
             </StackPanel>
