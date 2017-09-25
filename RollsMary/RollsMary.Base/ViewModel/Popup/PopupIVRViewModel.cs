@@ -1733,7 +1733,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pAction = _action;
                 _rt.pAccountType = _wAccountType;
                 _rt.pLanguage = _wLang;
-                _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+                _rt.pVerifyDigits = "";// Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
                 _rt.pDevice = string.IsNullOrEmpty(pDevice) ? LoginInfo.wDevice : pDevice;
 
                 PostAgentPasswordActionRp _rp = new PostAgentPasswordActionRp();
