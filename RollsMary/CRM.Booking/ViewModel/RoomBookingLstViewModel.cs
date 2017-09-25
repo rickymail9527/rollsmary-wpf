@@ -540,7 +540,7 @@ namespace CRM.Booking.ViewModel {
                     if (__spvm.UcDateTimePeriodVM.wFmDate.Value.Date == __spvm.UcDateTimePeriodVM.wToDate.Value.Date)
                         __toDtKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
                     else
-                        __toDtKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date.AddMilliseconds(-1);
+                        __toDtKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date;
                 }
 
                 if (__spvm.UcDateVM.wDate != null)

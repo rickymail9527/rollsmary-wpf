@@ -453,6 +453,7 @@
     <Compile Include="Helper\Converters\AreValuesAllEqualConverter.cs" />
     <Compile Include="Helper\Converters\AverageValue10KNoLangConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMMultiLookupConverter.cs" />
+    <Compile Include="Helper\Converters\CRM\CRMPassengerStatusConverter.cs" />
     <Compile Include="Helper\Converters\DayOfStayConverter.cs" />
     <Compile Include="Helper\Converters\DateChangeConverter.cs" />
     <Compile Include="Helper\Converters\InverseCharYOrNToBoolConverter.cs" />

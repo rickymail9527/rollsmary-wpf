@@ -634,6 +634,9 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Service References\BookingService\BookingService98.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.ActionBookingAdditionalExpensesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

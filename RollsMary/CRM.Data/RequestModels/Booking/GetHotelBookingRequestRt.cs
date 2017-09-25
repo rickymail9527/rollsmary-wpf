@@ -31,6 +31,12 @@ namespace CRM.Data.RequestModels.Booking {
         public DateTime? pStartDate { get; set; }
 
         [DataMember]
+        public DateTime? pFromStartDate { get; set; }
+
+        [DataMember]
+        public DateTime? pToStartDate { get; set; }
+
+        [DataMember]
         public long? pCounterRid { get; set; }
 
         [DataMember]
