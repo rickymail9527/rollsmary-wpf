@@ -1698,7 +1698,10 @@ namespace RollsMary.Data.Infos.SMS {
                                 } else if (_dataHeader.wPotentialSMS == 'F' &&
                                     (_dataLatest.wCRMAgentIdentity == "GAMBLERS" || _dataLatest.wCRMAgentIdentity == "CREDIT_GAMBLERS")
                                     /*市場部的客人*/) { //OP11668 客人為市場部的客人, 而且系統身份 = 玩家
-                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_GAMBLERS_FOLLOW.ToString());
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_GAMBLERS.ToString());
+                                    if (pRt.pLocation == "macau") {
+                                        ManageSMSTypeList.Add(SMSTemplateType.SMS_GAMBLERS_FOLLOW.ToString());
+                                    }
                                     if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I')
                                         ManageSMSTypeList.Add(_smsType);
                                 } else {

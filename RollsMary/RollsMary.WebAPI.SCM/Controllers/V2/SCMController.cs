@@ -446,7 +446,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 90;
 
                     //TelebetTranTranInfo
                     List<GetTelebetTranInfoResult> _lst = new List<GetTelebetTranInfoResult>();
