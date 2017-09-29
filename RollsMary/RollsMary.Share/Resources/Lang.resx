@@ -21657,14 +21657,14 @@
   <data name="txtQueryIsWaiting" xml:space="preserve">
     <value>待飛</value>
   </data>
-  <data name="txtQueryLastDepartFlightNo" xml:space="preserve">
-    <value>最後一程航班</value>
+  <data name="txtQuerySecondDepartFlightNo" xml:space="preserve">
+    <value>第二程/回程航班</value>
   </data>
-  <data name="txtQueryLastDepartureAirport" xml:space="preserve">
-    <value>最後一程出發地</value>
+  <data name="txtQuerySecondArrivalAirport" xml:space="preserve">
+    <value>第二程/回程出發地</value>
   </data>
-  <data name="txtQueryLastTakeOffDt" xml:space="preserve">
-    <value>最後一程出發日期/時間</value>
+  <data name="txtQuerySecondTakeOffDt" xml:space="preserve">
+    <value>第二程/回程出發日期/時間</value>
   </data>
   <data name="txtQueryIDNo" xml:space="preserve">
     <value>旅行證件號碼</value>
@@ -22352,5 +22352,323 @@
   </data>
   <data name="wCheckOutDateChange" xml:space="preserve">
     <value>退房日期變動</value>
+  </data>
+  <data name="txtMDChartGroupType_AreaForeign" xml:space="preserve">
+    <value>海外廳轉碼分佈</value>
+  </data>
+  <data name="txtMDChartGroupType_AreaForeignProduct" xml:space="preserve">
+    <value>海外廳產品分佈</value>
+  </data>
+  <data name="txtMDChartGroupType_AreaMacauProduct" xml:space="preserve">
+    <value>澳門產品分佈</value>
+  </data>
+  <data name="txtMDChartGroupType_AreaManilaProduct" xml:space="preserve">
+    <value>馬尼拉產品分佈</value>
+  </data>
+  <data name="txtMDChartGroupType_DemandAndComplaint" xml:space="preserve">
+    <value>需求及投訴個案</value>
+  </data>
+  <data name="txtMDChartGroupType_CashAndMarkerPlaceIn" xml:space="preserve">
+    <value>現金及借貸入場</value>
+  </data>
+  <data name="txtDigitalCommunication" xml:space="preserve">
+    <value>數碼通訊</value>
+  </data>
+  <data name="txtDinner" xml:space="preserve">
+    <value>飯局</value>
+  </data>
+  <data name="txtEntertain" xml:space="preserve">
+    <value>應酬</value>
+  </data>
+  <data name="txtEntryContact" xml:space="preserve">
+    <value>入場接觸</value>
+  </data>
+  <data name="txtMDChartCashAndMarkerPlaceIn" xml:space="preserve">
+    <value>現金及借貸入場</value>
+  </data>
+  <data name="txtMDChartGroupType_AgentComplaintCnt" xml:space="preserve">
+    <value>需求及投訴個案</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeAgentCnt" xml:space="preserve">
+    <value>本月接觸類型</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeCnt" xml:space="preserve">
+    <value>累計約見/需求/投訴</value>
+  </data>
+  <data name="txtMDChartGroupType_CurrMthAgentMeetUp" xml:space="preserve">
+    <value>本月戶口接觸</value>
+  </data>
+  <data name="txtMDChartGroupOtherCnt_NotYet" xml:space="preserve">
+    <value>未</value>
+  </data>
+  <data name="txtMDChartGroupOtherCnt_Solution" xml:space="preserve">
+    <value>案</value>
+  </data>
+  <data name="txtMDChartGroupOtherCnt_Complain" xml:space="preserve">
+    <value>投</value>
+  </data>
+  <data name="txtMDChartGroupOtherCnt_Request" xml:space="preserve">
+    <value>需</value>
+  </data>
+  <data name="txtMDChartGroupOtherCnt_AgentCnt" xml:space="preserve">
+    <value>戶</value>
+  </data>
+  <data name="txtMDChartGroupOtherCnt_New" xml:space="preserve">
+    <value>新</value>
+  </data>
+  <data name="txtFundOut" xml:space="preserve">
+    <value>要求提取</value>
+  </data>
+  <data name="txtFundOutProcess" xml:space="preserve">
+    <value>已提取</value>
+  </data>
+  <data name="txtCreditTranHistory" xml:space="preserve">
+    <value>批額紀錄</value>
+  </data>
+  <data name="txtCashMarker" xml:space="preserve">
+    <value>現金貸款</value>
+  </data>
+  <data name="txtSpecialMarker_Y" xml:space="preserve">
+    <value>營運貸款</value>
+  </data>
+  <data name="txtSpecialMarker_F" xml:space="preserve">
+    <value>海外貸款</value>
+  </data>
+  <data name="txtValueAddType" xml:space="preserve">
+    <value>加/減</value>
+  </data>
+  <data name="txtCreditTranAfter" xml:space="preserve">
+    <value>批後額度</value>
+  </data>
+  <data name="txtApprover" xml:space="preserve">
+    <value>審批人</value>
+  </data>
+  <data name="txtSelf" xml:space="preserve">
+    <value>自己</value>
+  </data>
+  <data name="txtChartPieAgentCreditTran" xml:space="preserve">
+    <value>信貸額使用比例</value>
+  </data>
+  <data name="txUpDownLevelRecord" xml:space="preserve">
+    <value>升降級紀錄</value>
+  </data>
+  <data name="txtExpireTo" xml:space="preserve">
+    <value>期限至</value>
+  </data>
+  <data name="txtAchieved" xml:space="preserve">
+    <value>已達標</value>
+  </data>
+  <data name="typeCHECKBOOKINGEXPENSERPT_CRMReport" xml:space="preserve">
+    <value>綜合對數表</value>
+  </data>
+  <data name="txtTotalNewAgentCnt" xml:space="preserve">
+    <value>新增戶口數</value>
+  </data>
+  <data name="txtCRMContactCnt" xml:space="preserve">
+    <value>接觸次數</value>
+  </data>
+  <data name="txtCRMUnContactAgentCnt" xml:space="preserve">
+    <value>未聯絡戶口</value>
+  </data>
+  <data name="txtFirstUseProdAgentCnt" xml:space="preserve">
+    <value>首次使用產品</value>
+  </data>
+  <data name="txtFlowAwayAgentCnt" xml:space="preserve">
+    <value>流失戶口</value>
+  </data>
+  <data name="txtNewRemoveAgentCnt" xml:space="preserve">
+    <value>調離戶口數</value>
+  </data>
+  <data name="txtPlaceInAgentCnt" xml:space="preserve">
+    <value>戶口數</value>
+  </data>
+  <data name="txtPlaceInRate" xml:space="preserve">
+    <value>入場比率</value>
+  </data>
+  <data name="txttmpRollingMultiple" xml:space="preserve">
+    <value>轉碼倍數</value>
+  </data>
+  <data name="txtTotalAgentCnt" xml:space="preserve">
+    <value>總戶口數</value>
+  </data>
+  <data name="txtTotalForeignAgentCnt" xml:space="preserve">
+    <value>海外點戶口</value>
+  </data>
+  <data name="txtTotalOverSeaAgentCnt" xml:space="preserve">
+    <value>海外廳戶口</value>
+  </data>
+  <data name="txtTotalRollingCash_10M" xml:space="preserve">
+    <value>現金轉碼 (億)</value>
+  </data>
+  <data name="txtTotalRollingCNY_10M" xml:space="preserve">
+    <value>人民幣轉碼 (億)</value>
+  </data>
+  <data name="txtTotalRollingMarker" xml:space="preserve">
+    <value>總M轉碼 (億)</value>
+  </data>
+  <data name="txtTotalRollingOperate_10M" xml:space="preserve">
+    <value>營運轉碼 (億)</value>
+  </data>
+  <data name="txtCRMUnHanderComplaintCnt" xml:space="preserve">
+    <value>未處理投訴</value>
+  </data>
+  <data name="txtCRMUnHanderDemandCnt" xml:space="preserve">
+    <value>未處理需求</value>
+  </data>
+  <data name="txtTotalAgentMarkerExpired" xml:space="preserve">
+    <value>過期額</value>
+  </data>
+  <data name="txtTotalAgentMarkerRate" xml:space="preserve">
+    <value>借貸率</value>
+  </data>
+  <data name="txtContect" xml:space="preserve">
+    <value>接觸</value>
+  </data>
+  <data name="txtFirstRolling" xml:space="preserve">
+    <value>第一次轉碼</value>
+  </data>
+  <data name="global_txtPoint" xml:space="preserve">
+    <value>位</value>
+  </data>
+  <data name="txtQueryLastAirport" xml:space="preserve">
+    <value>最後一程目的地/回程出發地</value>
+  </data>
+  <data name="txtQueryLastDt" xml:space="preserve">
+    <value>最後一程/回程出發日期/時間</value>
+  </data>
+  <data name="txtQueryLastFlightNo" xml:space="preserve">
+    <value>最後一程/回程出發航班</value>
+  </data>
+  <data name="txtMDSearch" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="txtMDFilter" xml:space="preserve">
+    <value>篩選</value>
+  </data>
+  <data name="txtMDAgentList" xml:space="preserve">
+    <value>客戶列表</value>
+  </data>
+  <data name="txtMDNewAssignList" xml:space="preserve">
+    <value>新指派列表</value>
+  </data>
+  <data name="txtMDTransferList" xml:space="preserve">
+    <value>調組列表</value>
+  </data>
+  <data name="txtRollingCurrMonth" xml:space="preserve">
+    <value>轉碼 (本月)</value>
+  </data>
+  <data name="txtRollingLastMonth" xml:space="preserve">
+    <value>轉碼 (上1月)</value>
+  </data>
+  <data name="txtRollingLast2Month" xml:space="preserve">
+    <value>轉碼 (上2月)</value>
+  </data>
+  <data name="txtRollingLast3Month" xml:space="preserve">
+    <value>轉碼 (上3月)</value>
+  </data>
+  <data name="txtCreditRollingRatio" xml:space="preserve">
+    <value>批額轉碼倍數 (本月)</value>
+  </data>
+  <data name="txtCashRollingCurrMonth" xml:space="preserve">
+    <value>現金轉碼 (本月)</value>
+  </data>
+  <data name="txtMRollingCurrMonth" xml:space="preserve">
+    <value>M轉碼 (本月)</value>
+  </data>
+  <data name="txtCNYRollingCurrMonth" xml:space="preserve">
+    <value>人民幣轉碼 (本月)</value>
+  </data>
+  <data name="txtOPRollingCurrMonth" xml:space="preserve">
+    <value>營運轉碼 (本月)</value>
+  </data>
+  <data name="txtForeignAreaRollingCurrMonth" xml:space="preserve">
+    <value>海外廳轉碼 (本月)</value>
+  </data>
+  <data name="txtOverseaRollingCurrMonth" xml:space="preserve">
+    <value>海外點轉碼 (本月)</value>
+  </data>
+  <data name="txtTelbRollingCurrMonth" xml:space="preserve">
+    <value>電投轉碼 (本月)</value>
+  </data>
+  <data name="txtWinLossCurrMonth" xml:space="preserve">
+    <value>上下數 (本月)</value>
+  </data>
+  <data name="txtWinLossLastMonth" xml:space="preserve">
+    <value>上下數 (上1月)</value>
+  </data>
+  <data name="txtWinLossLast2Month" xml:space="preserve">
+    <value>上下數 (上2月)</value>
+  </data>
+  <data name="txtWinLossLast3Month" xml:space="preserve">
+    <value>上下數 (上3月)</value>
+  </data>
+  <data name="txtAgentChipTranTypeB_10k" xml:space="preserve">
+    <value>戶口存卡(萬)</value>
+  </data>
+  <data name="txtOverDue_F" xml:space="preserve">
+    <value>過期海外(萬)</value>
+  </data>
+  <data name="txtOverDue_OP" xml:space="preserve">
+    <value>過期營運(萬)</value>
+  </data>
+  <data name="txtCapitalTranF_10k" xml:space="preserve">
+    <value>凍M(萬)</value>
+  </data>
+  <data name="txtMarker_M_10k" xml:space="preserve">
+    <value>過期M(萬)</value>
+  </data>
+  <data name="txtTotalOverDue_10k" xml:space="preserve">
+    <value>總過期(萬)</value>
+  </data>
+  <data name="txtCashReturnM_10k" xml:space="preserve">
+    <value>現金回M(萬)</value>
+  </data>
+  <data name="txtCredited_10k" xml:space="preserve">
+    <value>已簽額(萬)</value>
+  </data>
+  <data name="action_WITHDRAW_type" xml:space="preserve">
+    <value>提取</value>
+  </data>
+  <data name="txtContactType" xml:space="preserve">
+    <value>接觸類型</value>
+  </data>
+  <data name="txtAgentContactPieChartDesc" xml:space="preserve">
+    <value>{0:P0}，{1}次</value>
+  </data>
+  <data name="SMS_CRM_AIRTICKETCLIENT" xml:space="preserve">
+    <value>機票乘客 - 改票</value>
+  </data>
+  <data name="SMS_CRM_AIRTICKETCLIENT_REFUND" xml:space="preserve">
+    <value>機票乘客 - 退票</value>
+  </data>
+  <data name="SMS_CRM_AIRTICKETCLIENT_WAIT" xml:space="preserve">
+    <value>機票乘客 - 待飛</value>
+  </data>
+  <data name="SMS_CRM_HELICLIENT" xml:space="preserve">
+    <value>直昇機票乘客 - 改票</value>
+  </data>
+  <data name="SMS_CRM_HELICLIENT_REFUND" xml:space="preserve">
+    <value>直昇機票乘客 - 退票</value>
+  </data>
+  <data name="txtToSomeOne" xml:space="preserve">
+    <value>致</value>
+  </data>
+  <data name="txtEasyBetTypeCash" xml:space="preserve">
+    <value>卡錢</value>
+  </data>
+  <data name="txtEasyBetTypeIOU" xml:space="preserve">
+    <value>出M</value>
+  </data>
+  <data name="txtMsgInfoPlsSelect_MembershipClub" xml:space="preserve">
+    <value>請選擇貴賓會</value>
+  </data>
+  <data name="txtMsgInfoDuplicate_MembershipClub" xml:space="preserve">
+    <value>貴賓會資料重複</value>
+  </data>
+  <data name="typeMD_ACCOUNTDATATRACKING_Core" xml:space="preserve">
+    <value>客戶跟進及追蹤</value>
+  </data>
+  <data name="action_TRACKING_type" xml:space="preserve">
+    <value>客戶跟進及追蹤</value>
   </data>
 </root>

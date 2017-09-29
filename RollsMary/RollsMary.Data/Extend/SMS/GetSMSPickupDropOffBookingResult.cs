@@ -1,16 +1,27 @@
 ﻿using System.Runtime.Serialization;
 namespace RollsMary.Data.DataContext {
     public partial class GetSMSPickupDropOffBookingResult {
-        private string _wRegionName;
+        //private string _wRegionName;
+        private string _wTripInfo;
         private int _wNoOfPeople;
 
+        //[DataMember]
+        //public string wRegionName {
+        //    get {
+        //        return _wRegionName;
+        //    }
+        //    set {
+        //        _wRegionName = value;
+        //    }
+        //}
+
         [DataMember]
-        public string wRegionName {
+        public string wTripInfo {
             get {
-                return _wRegionName;
+                return _wTripInfo;
             }
             set {
-                _wRegionName = value;
+                _wTripInfo = value;
             }
         }
 

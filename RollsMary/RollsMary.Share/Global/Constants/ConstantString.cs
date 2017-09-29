@@ -284,5 +284,8 @@ namespace RollsMary.Share.Global.Constants {
         public const string PARTNER = "PARTNER";
         public const string STAFF = "STAFF";
         public const string WARRANTOR = "WARRANTOR";
+        public const string ASSISTANT = "ASSISTANT";
+        public const string MARKETNG = "MARKETNG";
+        public const string DIRECTOR = "DIRECTOR";
     }
 }

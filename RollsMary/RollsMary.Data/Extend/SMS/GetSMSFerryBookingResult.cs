@@ -6,6 +6,7 @@ namespace RollsMary.Data.DataContext {
     public partial class GetSMSFerryBookingResult {
         private string _wRouteAndClass;
         private string _wDepartDtStr;
+        private string _wTicketTypeInfo;
 
         [DataMember]
         public string wRouteAndClass {
@@ -16,13 +17,14 @@ namespace RollsMary.Data.DataContext {
                 _wRouteAndClass = value;
             }
         }
+
         [DataMember]
-        public string wDepartDtStr {
+        public string wTicketTypeInfo {
             get {
-                return ((DateTime)wDepartDt).ToString("yyyy-MM-dd HH:mm");
+                return _wTicketTypeInfo;
             }
             set {
-                _wDepartDtStr = value;
+                _wTicketTypeInfo = value;
             }
         }
 

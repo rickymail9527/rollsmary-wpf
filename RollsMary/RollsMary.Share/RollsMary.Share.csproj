@@ -645,6 +645,7 @@
     <Compile Include="Models\ApiResponseObj.cs" />
     <Compile Include="Models\BaseRt.cs" />
     <Compile Include="Models\CageOption.cs" />
+    <Compile Include="Models\CRM\AirTicketChangeModel.cs" />
     <Compile Include="Models\CRM\SC_ComplaintFollowModel.cs" />
     <Compile Include="Models\CRM\SC_ComplaintModel.cs" />
     <Compile Include="Models\CRM\SC_AdviceAndReqModel.cs" />
