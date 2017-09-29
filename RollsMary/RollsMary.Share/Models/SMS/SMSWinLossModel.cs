@@ -9,6 +9,8 @@ namespace RollsMary.Share.Models.SMS {
     public class SMSWinLossModel {
         public System.Nullable<long> RowID { get; set; }
 
+        public string wAgentCodeIn { get; set; }
+
         public string wAgentCode { get; set; }
 
         public string wAgentCode_Display { get; set; }
