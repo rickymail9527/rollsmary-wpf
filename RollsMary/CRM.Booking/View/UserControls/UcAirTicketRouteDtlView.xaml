@@ -9,6 +9,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
     xmlns:editors="http://wpfcontrols.com/"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ignore="http://www.ignore.com"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
@@ -103,6 +104,7 @@
                                         <Run Foreground="Red" Text="*" />
                                     </TextBlock>
                                     <editors:AutoCompleteTextBox
+                                        x:Name="DepartureAirport"
                                         Width="220"
                                         Height="26"
                                         HorizontalAlignment="Left"
@@ -121,6 +123,11 @@
                                                 UpdateSourceTrigger="PropertyChanged"
                                                 ValidatesOnDataErrors="True" />
                                         </editors:AutoCompleteTextBox.SelectedItem>
+                                        <i:Interaction.Triggers>
+                                            <ei:PropertyChangedTrigger Binding="{Binding ElementName=DepartureAirport, Path=SelectedItem}">
+                                                <i:InvokeCommandAction Command="{Binding Path=DataContext.ChangeDepartureAirportCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" CommandParameter="{Binding}" />
+                                            </ei:PropertyChangedTrigger>
+                                        </i:Interaction.Triggers>
                                     </editors:AutoCompleteTextBox>
 
                                     <StackPanel IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" Orientation="Horizontal">
@@ -152,6 +159,7 @@
                                         <Run Foreground="Red" Text="*" />
                                     </TextBlock>
                                     <editors:AutoCompleteTextBox
+                                        x:Name="ArrivalAirport"
                                         Width="220"
                                         Height="26"
                                         HorizontalAlignment="Left"
@@ -170,6 +178,11 @@
                                                 UpdateSourceTrigger="PropertyChanged"
                                                 ValidatesOnDataErrors="True" />
                                         </editors:AutoCompleteTextBox.SelectedItem>
+                                        <i:Interaction.Triggers>
+                                            <ei:PropertyChangedTrigger Binding="{Binding ElementName=ArrivalAirport, Path=SelectedItem}">
+                                                <i:InvokeCommandAction Command="{Binding Path=DataContext.ChangeArrivalAirportCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" CommandParameter="{Binding}" />
+                                            </ei:PropertyChangedTrigger>
+                                        </i:Interaction.Triggers>
                                     </editors:AutoCompleteTextBox>
 
                                     <StackPanel IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" Orientation="Horizontal">

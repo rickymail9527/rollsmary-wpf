@@ -21,7 +21,7 @@ AS
                         BR.[wStartDate] ,
                         BR.[wEndtDate] ,
                         BR.[wDayOfStay] ,
-                        LUPPAYMENT.wCode AS [wPaymentMethod] ,
+                        BR.wPaymentMethod ,
                         BR.wCashReceiptNo AS wCashReceiptNo ,
                         BR.[wCashTransferReceiptNo] ,
                         BR.[wGetKeyMethod] ,
@@ -73,7 +73,10 @@ AS
 						CAST(0 AS NUMERIC(18, 4)) AS wCostChange,
 						BR.wTotalAmount AS wCurrTotalAmount,
 						BR.wTotalCost AS wCurrTotalCost,
-						'' AS wDateChange
+						'' AS wDateChange,
+						 BR.[wStartDate] AS wCheckInDateChange,-- 入住日期變動,
+						 BR.[wEndtDate] AS wCheckOutDateChange--退房日期變動,
+
                 FROM    ( SELECT    *
                           FROM      [dbo].[eBookingRoom] (NOLOCK) BR
                           WHERE     RowID = @pBookingRoomId
@@ -85,9 +88,6 @@ AS
                         LEFT JOIN [dbo].[mLookUp] (NOLOCK) LUPC ON LUPC.wCode = BR.wCurrCode
                                                               AND LUPC.wLangCd = @pLangCd
                                                               AND LUPC.wType = 'CURRENCY'
-                        LEFT JOIN [dbo].[mLookUp] (NOLOCK) LUPPAYMENT ON LUPPAYMENT.wCode = BR.wPaymentMethod
-                                                              AND LUPPAYMENT.wLangCd = @pLangCd
-                                                              AND LUPPAYMENT.wType = 'PAYMENT_TYPE_HOTEL'
                 ORDER BY BR.[wUpdDt] DESC;
             END;
         ELSE
@@ -105,7 +105,7 @@ AS
                         CNG.wOriStartDate AS [wStartDate] ,
                         CNG.wOriEndDate AS [wEndtDate] ,
                         CNG.[wDayOfStay] ,
-                        LUPPAYMENT.wCode AS [wPaymentMethod] ,
+                        BR.wPaymentMethod ,
                         CNG.[wCashReceiptNo] ,
                         CNG.[wCashTransferReceiptNo] ,
                         CNG.[wGetKeyMethod] ,
@@ -159,7 +159,22 @@ AS
 						CNG.wCostChange,
 						CNG.wTotalAmount AS wCurrTotalAmount,  --更改入住记录后的总值
 						CNG.wTotalCost AS wCurrTotalCost,	   --更改入住记录后的总成本
-						CNG.wDateChange AS wDateChange         --變動日期
+						CNG.wDateChange AS wDateChange,         --變動日期
+						CASE CNG.wAction when 'C' THEN CNG.wNewStartDate
+							when 'RF' THEN CNG.wOriStartDate
+							when 'EX' THEN CNG.wOriEndDate
+							when 'ECI' THEN CNG.wNewStartDate
+							when 'LC' THEN CNG.wOriStartDate
+							when 'ECO' THEN CNG.wNewEndDate
+							END AS wCheckInDateChange, --入住日期變動,
+						CASE CNG.wAction when 'C' THEN wNewEndDate
+							when 'RF' THEN CNG.wOriEndDate
+							when 'EX' THEN CNG.wNewEndDate
+							when 'ECI' THEN CNG.wOriStartDate
+							when 'LC' THEN CNG.wNewStartDate
+							when 'ECO' THEN CNG.wOriEndDate
+							END AS wCheckOutDateChange--退房日期變動,
+
                 FROM    ( SELECT    *
                           FROM      [dbo].[eHotelChange] (NOLOCK)
                           WHERE     wRoomBookingRid = @pBookingRoomId
@@ -177,9 +192,6 @@ AS
                         LEFT JOIN [dbo].[mLookUp] (NOLOCK) LUPC ON LUPC.wCode = BR.wCurrCode
                                                               AND LUPC.wLangCd = @pLangCd
                                                               AND LUPC.wType = 'CURRENCY'
-                        LEFT JOIN [dbo].[mLookUp] (NOLOCK) LUPPAYMENT ON LUPPAYMENT.wCode = BR.wPaymentMethod
-                                                              AND LUPPAYMENT.wLangCd = @pLangCd
-                                                              AND LUPPAYMENT.wType = 'PAYMENT_TYPE_HOTEL'
                         LEFT JOIN RollsMary.dbo.[mUsr] (NOLOCK) USR ON USR.RowID = CNG.wRequestStaffRid
                 ORDER BY CNG.[wUpdDt];
             END;

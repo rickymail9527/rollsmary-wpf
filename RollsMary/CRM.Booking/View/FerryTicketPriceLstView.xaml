@@ -16,7 +16,7 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMFerryTicketIsDisableStatusConverter x:Key="CRMFerryTicketIsDisableStatusConverterKey" />
                 <convert:YNToVisibilityConverter x:Key="VisiblityConverter" />
-                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <TextBlock

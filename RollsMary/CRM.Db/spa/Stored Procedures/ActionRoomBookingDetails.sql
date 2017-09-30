@@ -1,72 +1,464 @@
 ﻿CREATE PROCEDURE [spa].[ActionRoomBookingDetails]
-	@pXMLBooking XML = NULL,
-	@pXMLRoomBookingDetail XML = NULL,      
-	@pXMLAdditionalExpense XML = NULL,    
-	@pXMLPassengerDetail XML = NULL,       
-	@pXMLPassengerTravelDoc XML = NULL,   
-	@pXMLHotelCheckIn XML = NULL,  
-	@pActionType CHAR(1), 
-	@pMainCompNo INT,
-	@pNonceToken VARCHAR(64),
-	@pRoomBookingDetailRid BigINT = 0,
-	@pRoomBookingId BIGINT = 0 OUTPUT,
-	@pBookingRid BIGINT = 0 OUTPUT,
-	@pSeqNo INT OUTPUT,
-	@pErrCode INT = 0 OUTPUT,
-	@pErrMsg NVARCHAR(200) = '' OUTPUT	
+	@pXMLBooking XML = NULL ,
+	@pXMLRoomBookingDetail XML = NULL ,
+	@pXMLAdditionalExpense XML = NULL ,
+	@pXMLPassengerDetail XML = NULL ,
+	@pXMLPassengerTravelDoc XML = NULL ,
+	@pXMLHotelCheckIn XML = NULL ,
+	@pActionType CHAR(1) ,
+	@pMainCompNo INT ,
+	@pNonceToken VARCHAR(64) ,
+	@pRoomBookingDetailRid BIGINT = 0 ,
+	@pRoomBookingId BIGINT = 0 OUTPUT ,
+	@pBookingRid BIGINT = 0 OUTPUT ,
+	@pSeqNo INT OUTPUT ,
+	@pErrCode INT = 0 OUTPUT ,
+	@pErrMsg NVARCHAR(200) = '' OUTPUT
 AS
 BEGIN
 	SET NOCOUNT ON;
 	
 	--SELECT COUNT(*) AS wRecordCount  FROM eBookingRoom
 
-	DECLARE @sBeginTranCount INT = 0	
+	DECLARE	@sBeginTranCount INT = 0 ,
+		@sBookingStatus VARCHAR(5) ,
+		@sXMLHotelCheckIn XML;
 		 
 	SET @sBeginTranCount = @@trancount;
-		SELECT  @pErrCode = 0 ,
-				@pErrMsg = '';
+	SELECT	@pErrCode = 0 ,
+			@pErrMsg = '';
 
-	 BEGIN TRY
+	BEGIN TRY
 			-- Try to make the transaction scope as small as possible to reduce locking
+
+		DECLARE	@tbl TABLE
+			(
+			  RowID BIGINT NULL ,
+			  wHotelBookingRid BIGINT NULL ,
+			  wRequestRid BIGINT NULL ,
+			  wHotelRid BIGINT NULL ,
+			  wHotelRoomRid BIGINT NULL ,
+			  wCounterRid BIGINT NULL ,
+			  wTravelAgencyRid BIGINT NULL ,
+			  wOrderNo NVARCHAR(60) NULL ,
+			  wBedType VARCHAR(30) NULL ,
+			  wStartDate DATE NULL ,
+			  wEndtDate DATE NULL ,
+			  wDayOfStay INT NULL ,
+			  wPaymentMethod VARCHAR(30) NULL ,
+			  wReceiptNo NVARCHAR(50) NULL ,
+			  wVoucherNo VARCHAR(40) NULL ,
+			  wConfirmationNo NVARCHAR(40) NULL ,
+			  wCashReceiptNo NVARCHAR(40) NULL ,
+			  wCashTransferReceiptNo VARCHAR(40) NULL ,
+			  wGetKeyMethod VARCHAR(30) NULL ,
+			  wCurrCode CHAR(3) NULL ,
+			  wUseMemberCard CHAR(1) NULL
+									 DEFAULT ( 'N' ) ,
+			  wIncludeBreakfast CHAR(1) NULL
+										DEFAULT ( 'N' ) ,
+			  wUseExtraAllotment CHAR(1) NULL
+										 DEFAULT ( 'N' ) ,
+			  wUseUpAllotment CHAR(1) NULL
+									  DEFAULT ( 'N' ) ,
+			  wTotalAmount DECIMAL(18, 4) NULL
+										  DEFAULT ( (0) ) ,
+			  wAdditionalFee DECIMAL(18, 4) NULL
+											DEFAULT ( (0) ) ,
+			  wActualTotalAmount DECIMAL(18, 4) NULL ,
+			  wTotalCost DECIMAL(18, 4) NULL ,
+			  wRoomNo NVARCHAR(20) NULL
+								   DEFAULT ( '' ) ,
+			  wGetKeyPasscode VARCHAR(10) NULL
+										  DEFAULT ( '' ) ,
+			  wHasStaffGetKey CHAR(1) NULL
+									  DEFAULT ( 'N' ) ,
+			  wHasClientGetKey CHAR(1) NULL
+									   DEFAULT ( 'N' ) ,
+			  wReGetKeyDate DATE NULL ,
+			  wSmsCount INT NULL ,
+			  wIsConsigned CHAR(1) NULL
+								   DEFAULT ( 'N' ) ,
+			  wSameFloor CHAR(1) NULL
+								 DEFAULT ( 'N' ) ,
+			  wRoomExpenseState VARCHAR(30) NULL ,
+			  wCallCustomer CHAR(1) NULL
+									DEFAULT ( 'N' ) ,
+			  wQuickCollectKey CHAR(1) NULL
+									   DEFAULT ( 'N' ) ,
+			  wIsCleaning CHAR(1) NULL
+								  DEFAULT ( 'N' ) ,
+			  wWarmReminderSMS CHAR(1) NULL
+									   DEFAULT ( 'N' ) ,
+			  wNoteRemark CHAR(1) NULL
+								  DEFAULT ( 'N' ) ,
+			  wIsConnectedRoom CHAR(1) NULL
+									   DEFAULT ( 'N' ) ,
+			  wRemark NVARCHAR(500) NULL
+									DEFAULT ( '' ) ,
+			  wCrtDt DATETIME2 NULL ,
+			  wCrtBy BIGINT NULL ,
+			  wUpdDt DATETIME2 NULL ,
+			  wUpdBy BIGINT NULL ,
+			  wAllotmentGroupRid BIGINT NULL ,
+			  wRoomSMSSent CHAR(1) NULL
+								   DEFAULT ( 'N' ) ,
+			  wDisplayAgencyHotel CHAR(1) NULL
+										  DEFAULT ( 'N' ) ,
+			  wUseAgencyAllotment CHAR(1) NULL
+										  DEFAULT ( 'N' ) ,
+			  wCancelDebitDt DATETIME2 NULL ,
+			  wCancelReasonCd VARCHAR(30) NULL ,
+			  wCancelBy BIGINT NULL ,
+			  wCancelDt DATETIME2 NULL ,
+			  wStatus CHAR(1) NULL
+							  DEFAULT ( 'A' ) ,
+			  wSeqNo INT NULL
+						 DEFAULT ( (1) ) ,
+			  wReqCounterRid BIGINT NULL
+									DEFAULT ( ( -1) ) ,
+			  wAsstBooker NVARCHAR(50) NULL
+									   DEFAULT ( '' ) ,
+			  wAssBookerTel VARCHAR(100) NULL
+										 DEFAULT ( '' ) ,
+			  wReqDepartment VARCHAR(30) NULL
+										 DEFAULT ( '' ) ,
+			  wReqUserRid BIGINT NULL
+								 DEFAULT ( ( -1) ) ,
+			  wApprovalAgentCodeIn VARCHAR(14) NULL
+											   DEFAULT ( '' ) ,
+			  wBookingStatus VARCHAR(5) NULL
+										DEFAULT ( 'P' ) ,
+			  wOtherReason NVARCHAR(200) NULL
+										 DEFAULT ( '' ) ,
+			  wTravelPkgRid BIGINT NULL
+								   DEFAULT ( ( -1) ) ,
+			  wEventCodeRid BIGINT NULL
+								   DEFAULT ( ( -1) ) ,
+			  wAsstBookerEmail NVARCHAR(50) NULL
+											DEFAULT ( '' ) ,
+			  wDeptFollwedCd VARCHAR(30) NULL
+										 DEFAULT ( '' ) ,
+			  wStaffFollwedRid BIGINT NULL
+									  DEFAULT ( ( -1) ) ,
+			  wStaffTelephone VARCHAR(100) NULL
+										   DEFAULT ( '' ) ,
+			  wOwnerAuthTelephone VARCHAR(100) NULL
+											   DEFAULT ( '' ) ,
+			  wDebitCounterRid BIGINT NULL
+									  DEFAULT ( ( -1) ) ,
+			  wUnqualifiedRid BIGINT NULL
+									 DEFAULT ( (0) ) ,
+			  wBookingRid BIGINT NULL
+								 DEFAULT ( (0) ) ,
+			  wCheckoutRemarks NVARCHAR(500) NULL
+			);
 	
-			IF @sBeginTranCount = 0
-			BEGIN
-				BEGIN TRAN;
-			END
+		INSERT	INTO @tbl
+				( RowID ,
+				  wHotelBookingRid ,
+				  wRequestRid ,
+				  wHotelRid ,
+				  wHotelRoomRid ,
+				  wCounterRid ,
+				  wTravelAgencyRid ,
+				  wOrderNo ,
+				  wBedType ,
+				  wStartDate ,
+				  wEndtDate ,
+				  wDayOfStay ,
+				  wPaymentMethod ,
+				  wReceiptNo ,
+				  wVoucherNo ,
+				  wConfirmationNo ,
+				  wCashReceiptNo ,
+				  wCashTransferReceiptNo ,
+				  wGetKeyMethod ,
+				  wCurrCode ,
+				  wUseMemberCard ,
+				  wIncludeBreakfast ,
+				  wUseExtraAllotment ,
+				  wUseUpAllotment ,
+				  wTotalAmount ,
+				  wAdditionalFee ,
+				  wActualTotalAmount ,
+				  wTotalCost ,
+				  wRoomNo ,
+				  wGetKeyPasscode ,
+				  wHasStaffGetKey ,
+				  wHasClientGetKey ,
+				  wReGetKeyDate ,
+				  wSmsCount ,
+				  wIsConsigned ,
+				  wSameFloor ,
+				  wRoomExpenseState ,
+				  wCallCustomer ,
+				  wQuickCollectKey ,
+				  wIsCleaning ,
+				  wWarmReminderSMS ,
+				  wNoteRemark ,
+				  wIsConnectedRoom ,
+				  wRemark ,
+				  wCrtDt ,
+				  wCrtBy ,
+				  wUpdDt ,
+				  wUpdBy ,
+				  wAllotmentGroupRid ,
+				  wRoomSMSSent ,
+				  wDisplayAgencyHotel ,
+				  wUseAgencyAllotment ,
+				  wCancelDebitDt ,
+				  wCancelReasonCd ,
+				  wCancelBy ,
+				  wCancelDt ,
+				  wStatus ,
+				  wSeqNo ,
+				  wReqCounterRid ,
+				  wAsstBooker ,
+				  wAssBookerTel ,
+				  wReqDepartment ,
+				  wReqUserRid ,
+				  wApprovalAgentCodeIn ,
+				  wBookingStatus ,
+				  wOtherReason ,
+				  wTravelPkgRid ,
+				  wEventCodeRid ,
+				  wAsstBookerEmail ,
+				  wDeptFollwedCd ,
+				  wStaffFollwedRid ,
+				  wStaffTelephone ,
+				  wOwnerAuthTelephone ,
+				  wDebitCounterRid ,
+				  wUnqualifiedRid ,
+				  wBookingRid ,
+				  wCheckoutRemarks
+				)
+				( SELECT	b.value('@RowID[1]', 'bigint') AS RowID,
+							b.value('@wHotelBookingRid[1]', 'bigint') AS wHotelBookingRid,
+							b.value('@wRequestRid[1]', 'bigint') AS wRequestRid,
+							b.value('@wHotelRid[1]', 'bigint') AS wHotelRid,
+							b.value('@wHotelRoomRid[1]', 'bigint') AS wHotelRoomRid,
+							b.value('@wCounterRid[1]', 'bigint') AS wCounterRid,
+							b.value('@wTravelAgencyRid[1]', 'bigint') AS wTravelAgencyRid,
+							b.value('@wOrderNo[1]', 'nvarchar(60)') AS wOrderNo,
+							b.value('@wBedType[1]', 'varchar(30)') AS wBedType,
+							b.value('@wStartDate[1]', 'date') AS wStartDate,
+							b.value('@wEndtDate[1]', 'date') AS wEndtDate,
+							b.value('@wDayOfStay[1]', 'int') AS wDayOfStay,
+							b.value('@wPaymentMethod[1]', 'varchar(30)') AS wPaymentMethod,
+							b.value('@wReceiptNo[1]', 'nvarchar(50)') AS wReceiptNo,
+							b.value('@wVoucherNo[1]', 'varchar(40)') AS wVoucherNo,
+							b.value('@wConfirmationNo[1]', 'nvarchar(40)') AS wConfirmationNo,
+							b.value('@wCashReceiptNo[1]', 'nvarchar(40)') AS wCashReceiptNo,
+							b.value('@wCashTransferReceiptNo[1]', 'varchar(40)') AS wCashTransferReceiptNo,
+							b.value('@wGetKeyMethod[1]', 'varchar(30)') AS wGetKeyMethod,
+							b.value('@wCurrCode[1]', 'char(3)') AS wCurrCode,
+							b.value('@wUseMemberCard[1]', 'char(1)') AS wUseMemberCard,
+							b.value('@wIncludeBreakfast[1]', 'char(1)') AS wIncludeBreakfast,
+							b.value('@wUseExtraAllotment[1]', 'char(1)') AS wUseExtraAllotment,
+							b.value('@wUseUpAllotment[1]', 'char(1)') AS wUseUpAllotment,
+							b.value('@wTotalAmount[1]', 'decimal(18,4)') AS wTotalAmount,
+							b.value('@wAdditionalFee[1]', 'decimal(18,4)') AS wAdditionalFee,
+							b.value('@wActualTotalAmount[1]', 'decimal(18,4)') AS wActualTotalAmount,
+							b.value('@wTotalCost[1]', 'decimal(18,4)') AS wTotalCost,
+							b.value('@wRoomNo[1]', 'nvarchar(20)') AS wRoomNo,
+							b.value('@wGetKeyPasscode[1]', 'varchar(10)') AS wGetKeyPasscode,
+							b.value('@wHasStaffGetKey[1]', 'char(1)') AS wHasStaffGetKey,
+							b.value('@wHasClientGetKey[1]', 'char(1)') AS wHasClientGetKey,
+							b.value('@wReGetKeyDate[1]', 'date') AS wReGetKeyDate,
+							b.value('@wSmsCount[1]', 'int') AS wSmsCount,
+							b.value('@wIsConsigned[1]', 'char(1)') AS wIsConsigned,
+							b.value('@wSameFloor[1]', 'char(1)') AS wSameFloor,
+							b.value('@wRoomExpenseState[1]', 'varchar(30)') AS wRoomExpenseState,
+							b.value('@wCallCustomer[1]', 'char(1)') AS wCallCustomer,
+							b.value('@wQuickCollectKey[1]', 'char(1)') AS wQuickCollectKey,
+							b.value('@wIsCleaning[1]', 'char(1)') AS wIsCleaning,
+							b.value('@wWarmReminderSMS[1]', 'char(1)') AS wWarmReminderSMS,
+							b.value('@wNoteRemark[1]', 'char(1)') AS wNoteRemark,
+							b.value('@wIsConnectedRoom[1]', 'char(1)') AS wIsConnectedRoom,
+							b.value('@wRemark[1]', 'nvarchar(500)') AS wRemark,
+							b.value('@wCrtDt[1]', 'datetime2') AS wCrtDt,
+							b.value('@wCrtBy[1]', 'bigint') AS wCrtBy,
+							b.value('@wUpdDt[1]', 'datetime2') AS wUpdDt,
+							b.value('@wUpdBy[1]', 'bigint') AS wUpdBy,
+							b.value('@wAllotmentGroupRid[1]', 'bigint') AS wAllotmentGroupRid,
+							b.value('@wRoomSMSSent[1]', 'char(1)') AS wRoomSMSSent,
+							b.value('@wDisplayAgencyHotel[1]', 'char(1)') AS wDisplayAgencyHotel,
+							b.value('@wUseAgencyAllotment[1]', 'char(1)') AS wUseAgencyAllotment,
+							b.value('@wCancelDebitDt[1]', 'datetime2') AS wCancelDebitDt,
+							b.value('@wCancelReasonCd[1]', 'varchar(30)') AS wCancelReasonCd,
+							b.value('@wCancelBy[1]', 'bigint') AS wCancelBy,
+							b.value('@wCancelDt[1]', 'datetime2') AS wCancelDt,
+							b.value('@wStatus[1]', 'char(1)') AS wStatus,
+							b.value('@wSeqNo[1]', 'int') AS wSeqNo,
+							b.value('@wReqCounterRid[1]', 'bigint') AS wReqCounterRid,
+							b.value('@wAsstBooker[1]', 'nvarchar(50)') AS wAsstBooker,
+							b.value('@wAssBookerTel[1]', 'varchar(100)') AS wAssBookerTel,
+							b.value('@wReqDepartment[1]', 'varchar(30)') AS wReqDepartment,
+							b.value('@wReqUserRid[1]', 'bigint') AS wReqUserRid,
+							b.value('@wApprovalAgentCodeIn[1]', 'varchar(14)') AS wApprovalAgentCodeIn,
+							b.value('@wBookingStatus[1]', 'varchar(5)') AS wBookingStatus,
+							b.value('@wOtherReason[1]', 'nvarchar(200)') AS wOtherReason,
+							b.value('@wTravelPkgRid[1]', 'bigint') AS wTravelPkgRid,
+							b.value('@wEventCodeRid[1]', 'bigint') AS wEventCodeRid,
+							b.value('@wAsstBookerEmail[1]', 'nvarchar(50)') AS wAsstBookerEmail,
+							b.value('@wDeptFollwedCd[1]', 'varchar(30)') AS wDeptFollwedCd,
+							b.value('@wStaffFollwedRid[1]', 'bigint') AS wStaffFollwedRid,
+							b.value('@wStaffTelephone[1]', 'varchar(100)') AS wStaffTelephone,
+							b.value('@wOwnerAuthTelephone[1]', 'varchar(100)') AS wOwnerAuthTelephone,
+							b.value('@wDebitCounterRid[1]', 'bigint') AS wDebitCounterRid,
+							b.value('@wUnqualifiedRid[1]', 'bigint') AS wUnqualifiedRid,
+							b.value('@wBookingRid[1]', 'bigint') AS wBookingRid,
+							b.value('@wCheckoutRemarks[1]', 'nvarchar(500)') AS wCheckoutRemarks
+				  FROM		@pXMLRoomBookingDetail.nodes('/DataSet/Record') a ( b )
+				);
+	
+
+		DECLARE	@tblCheckIn TABLE
+			(
+			  RowID BIGINT NULL ,
+			  wRoomBookingRid BIGINT NULL ,
+			  wHotelRid BIGINT NULL ,
+			  wRoomRid BIGINT NULL ,
+			  wAllotmentGroupRid BIGINT NULL ,
+			  wRoomNo NVARCHAR(20) NULL ,
+			  wBookingDate DATE NULL ,
+			  wCurrCode CHAR(3) NULL ,
+			  wPrice DECIMAL(18, 4) NULL
+									DEFAULT ( (0) ) ,
+			  wCost DECIMAL(18, 4) NULL
+								   DEFAULT ( (0) ) ,
+			  wIncludeBreakfast CHAR(1) NULL
+										DEFAULT ( 'N' ) ,
+			  wExtraRoom CHAR(1) NULL
+								 DEFAULT ( 'N' ) ,
+			  wDismiss CHAR(1) NULL
+							   DEFAULT ( 'N' ) ,
+			  wExtent CHAR(1) NULL
+							  DEFAULT ( 'N' ) ,
+			  wAgencyRoom CHAR(1) NULL
+								  DEFAULT ( 'N' ) ,
+			  wStatus CHAR(1) NULL
+							  DEFAULT ( 'A' ) ,
+			  wBookingStatus VARCHAR(5) NULL
+										DEFAULT ( 'P' ) ,
+			  wCrtDt DATETIME2 NULL ,
+			  wCrtBy BIGINT NULL ,
+			  wUpdDt DATETIME2 NULL ,
+			  wUpdBy BIGINT NULL
+			);
+	
+		INSERT	INTO @tblCheckIn
+				( RowID ,
+				  wRoomBookingRid ,
+				  wHotelRid ,
+				  wRoomRid ,
+				  wAllotmentGroupRid ,
+				  wRoomNo ,
+				  wBookingDate ,
+				  wCurrCode ,
+				  wPrice ,
+				  wCost ,
+				  wIncludeBreakfast ,
+				  wExtraRoom ,
+				  wDismiss ,
+				  wExtent ,
+				  wAgencyRoom ,
+				  wStatus ,
+				  wCrtDt ,
+				  wCrtBy ,
+				  wUpdDt ,
+				  wUpdBy
+				)
+				( SELECT	b.value('@RowID[1]', 'bigint') AS RowID,
+							b.value('@wRoomBookingRid[1]', 'bigint') AS wRoomBookingRid,
+							b.value('@wHotelRid[1]', 'bigint') AS wHotelRid,
+							b.value('@wRoomRid[1]', 'bigint') AS wRoomRid,
+							b.value('@wAllotmentGroupRid[1]', 'bigint') AS wAllotmentGroupRid,
+							b.value('@wRoomNo[1]', 'nvarchar(20)') AS wRoomNo,
+							b.value('@wBookingDate[1]', 'date') AS wBookingDate,
+							b.value('@wCurrCode[1]', 'char(3)') AS wCurrCode,
+							b.value('@wPrice[1]', 'decimal(18,4)') AS wPrice,
+							b.value('@wCost[1]', 'decimal(18,4)') AS wCost,
+							b.value('@wIncludeBreakfast[1]', 'char(1)') AS wIncludeBreakfast,
+							b.value('@wExtraRoom[1]', 'char(1)') AS wExtraRoom,
+							b.value('@wDismiss[1]', 'char(1)') AS wDismiss,
+							b.value('@wExtent[1]', 'char(1)') AS wExtent,
+							b.value('@wAgencyRoom[1]', 'char(1)') AS wAgencyRoom,
+							b.value('@wStatus[1]', 'char(1)') AS wStatus,
+							b.value('@wCrtDt[1]', 'datetime2') AS wCrtDt,
+							b.value('@wCrtBy[1]', 'bigint') AS wCrtBy,
+							b.value('@wUpdDt[1]', 'datetime2') AS wUpdDt,
+							b.value('@wUpdBy[1]', 'bigint') AS wUpdBy
+				  FROM		@pXMLHotelCheckIn.nodes('//DataSet/GetHotelDailyCheckInRecordByRoombookingIdResult') a ( b )
+				);
+		SELECT	@sBookingStatus = wBookingStatus FROM @tbl WHERE RowID = @pRoomBookingDetailRid;
+
+		UPDATE	@tblCheckIn	SET	wBookingStatus = @sBookingStatus, wRoomBookingRid = @pRoomBookingDetailRid;
+
+		SET @sXMLHotelCheckIn = ( SELECT	*
+								  FROM		@tblCheckIn
+								  FOR XML RAW('GetHotelDailyCheckInRecordByRoombookingIdResult') , ROOT('DataSet')
+								);
+
+		IF @sBeginTranCount = 0
+		BEGIN
+			BEGIN TRAN;
+		END;
 								
-				DECLARE @pClientTicketId BigINT = 0;
-				DECLARE @pAirPassengerInfoId BIGINT = 0;
-				DECLARE @pTempRid BIGINT = 0;
+		DECLARE	@pClientTicketId BIGINT = 0;
+		DECLARE	@pAirPassengerInfoId BIGINT = 0;
+		DECLARE	@pTempRid BIGINT = 0;
 				
-				DECLARE @pResetAllotment VARCHAR(1) = 'N', @sInsertCheckInFirst VARCHAR(1) = 'N';
-				IF(@pRoomBookingDetailRid > 0 )
-					SELECT @pResetAllotment = (CASE WHEN wBookingStatus IN ('C','CI', 'RF') THEN 'Y' ELSE 'N' END) FROM dbo.eBookingRoom WHERE RowID = @pRoomBookingDetailRid;
-				IF @pActionType = 'U' AND @pXMLHotelCheckIn IS NOT NULL AND 
-					( NOT EXISTS(SELECT 1 FROM dbo.eHotelCheckIn WHERE wRoomBookingRid = @pRoomBookingDetailRid AND wStatus = 'A') OR
-					  NOT EXISTS(SELECT 1 FROM dbo.eHotelChange WHERE wRoomBookingRid = @pRoomBookingDetailRid AND wAction = 'C')
-					)
-					SET @sInsertCheckInFirst = 'Y';
+		DECLARE	@pResetAllotment VARCHAR(1) = 'N' ,
+			@sInsertCheckInFirst VARCHAR(1) = 'N';
+		IF ( @pRoomBookingDetailRid > 0 )
+			SELECT	@pResetAllotment = ( CASE WHEN wBookingStatus IN ( 'C', 'CI', 'CO', 'RF' ) THEN 'Y' ELSE 'N' END )
+			FROM	dbo.eBookingRoom
+			WHERE	RowID = @pRoomBookingDetailRid;
+		IF @pActionType = 'U'
+			AND @pXMLHotelCheckIn IS NOT NULL
+			AND ( NOT EXISTS ( SELECT	1
+							   FROM		dbo.eHotelCheckIn
+							   WHERE	wRoomBookingRid = @pRoomBookingDetailRid
+										AND wStatus = 'A' )
+				  OR NOT EXISTS ( SELECT	1
+								  FROM		dbo.eHotelChange
+								  WHERE		wRoomBookingRid = @pRoomBookingDetailRid
+											AND wAction = 'C' )
+				)
+			SET @sInsertCheckInFirst = 'Y';
 
-				IF @pXMLBooking IS NOT NULL						
-					EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+		IF @pXMLBooking IS NOT NULL
+			EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 
-				IF @sInsertCheckInFirst = 'Y'
-					EXEC [spa].[SetHotelCheckIn] @pXMLHotelCheckIn, @pActionType, @pMainCompNo, @pNonceToken, @pResetAllotment, 'N', @pRoomBookingDetailRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-				IF @pXMLRoomBookingDetail IS NOT NULL
-					EXEC [spa].[SetRoomBookingDetails] @pXMLRoomBookingDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pRoomBookingDetailRid OUTPUT, @pSeqNo OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+		IF @sInsertCheckInFirst = 'Y'
+			EXEC [spa].[SetHotelCheckIn] @sXMLHotelCheckIn, @pActionType, @pMainCompNo, @pNonceToken, @pResetAllotment, 'N', @pRoomBookingDetailRid,
+				@pErrCode OUTPUT, @pErrMsg OUTPUT;
+		IF @pXMLRoomBookingDetail IS NOT NULL
+			EXEC [spa].[SetRoomBookingDetails] @pXMLRoomBookingDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid,
+				@pRoomBookingDetailRid OUTPUT, @pSeqNo OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 				
-				IF @pBookingRid IS NOT NULL AND @pSeqNo IS NOT NULL
-					UPDATE dbo.eBooking SET wRefNo = CONCAT(SUBSTRING(wRefNo, 0, CASE WHEN CHARINDEX('-', wRefNo) = 0 THEN LEN(wRefNo) + 2 ELSE CHARINDEX('-', wRefNo) END ), '-', FORMAT(@pSeqNo, '000')) WHERE RowID = @pBookingRid;
+		IF @pBookingRid IS NOT NULL	AND @pSeqNo IS NOT NULL
+			UPDATE	dbo.eBooking
+			SET		wRefNo = CONCAT(SUBSTRING(wRefNo, 0, CASE WHEN CHARINDEX('-', wRefNo) = 0 THEN LEN(wRefNo) + 2
+															  ELSE CHARINDEX('-', wRefNo)
+														 END), '-', FORMAT(@pSeqNo, '000'))
+			WHERE	RowID = @pBookingRid;
 				
-				IF @pXMLPassengerDetail IS NOT NULL
-					EXEC [spa].[SetPassengerDetailsRoomBooking] @pXMLPassengerDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N',@pRoomBookingDetailRid, 0, 0, @pErrCode OUTPUT, @pErrMsg OUTPUT
-				IF @pXMLPassengerTravelDoc IS NOT NULL
-					EXEC [spa].[SetPassengerTravelDocRoomBooking] @pXMLPassengerTravelDoc,'I', @pMainCompNo, @pNonceToken, 'N',@pRoomBookingDetailRid, @pErrCode OUTPUT, @pErrMsg OUTPUT
-				IF @sInsertCheckInFirst = 'N' AND @pXMLHotelCheckIn IS NOT NULL
-					EXEC [spa].[SetHotelCheckIn] @pXMLHotelCheckIn, @pActionType, @pMainCompNo, @pNonceToken, @pResetAllotment, 'N', @pRoomBookingDetailRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+		IF @pXMLPassengerDetail IS NOT NULL
+			EXEC [spa].[SetPassengerDetailsRoomBooking] @pXMLPassengerDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pRoomBookingDetailRid, 0, 0,
+				@pErrCode OUTPUT, @pErrMsg OUTPUT;
+		IF @pXMLPassengerTravelDoc IS NOT NULL
+			EXEC [spa].[SetPassengerTravelDocRoomBooking] @pXMLPassengerTravelDoc, 'I', @pMainCompNo, @pNonceToken, 'N', @pRoomBookingDetailRid,
+				@pErrCode OUTPUT, @pErrMsg OUTPUT;
+		IF @sInsertCheckInFirst = 'N'
+			AND @pXMLHotelCheckIn IS NOT NULL
+			EXEC [spa].[SetHotelCheckIn] @sXMLHotelCheckIn, @pActionType, @pMainCompNo, @pNonceToken, @pResetAllotment, 'N', @pRoomBookingDetailRid,
+				@pErrCode OUTPUT, @pErrMsg OUTPUT;
 				-- EXEC [spa].[SetActivityLog] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pRoomBookingDetailRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
 			
-				SET @pRoomBookingId = @pRoomBookingDetailRid
+		SET @pRoomBookingId = @pRoomBookingDetailRid;
 
 				--- Need to call below procedue to update amount in rolls mary
 				/*EXEC PROCEDURE [apiSet].[CRM_SetExpTran]
@@ -94,42 +486,43 @@ BEGIN
 				 @pErrMsg_In		NVARCHAR(200) OUTPUT
 				 */	
 
-				 IF @sBeginTranCount = 0
-					 AND @@trancount > 0
-				BEGIN
-					COMMIT;		
-				END;
+		IF @sBeginTranCount = 0
+			AND @@trancount > 0
+			BEGIN
+				COMMIT;		
+			END;
 					
-			RETURN ;
-		END TRY
-		BEGIN CATCH
-			DECLARE @sErrorNum INT ,
-				@sCatchErrorMessage NVARCHAR(4000) ,
-				@xstate INT ,
-				@sProcedureName VARCHAR(100) ,
-				@sRtnCodeLog INT ,
-				@sErrMessageLog NVARCHAR(4000);
+		RETURN;
+	END TRY
+	BEGIN CATCH
+		DECLARE	@sErrorNum INT ,
+			@sCatchErrorMessage NVARCHAR(4000) ,
+			@xstate INT ,
+			@sProcedureName VARCHAR(100) ,
+			@sRtnCodeLog INT ,
+			@sErrMessageLog NVARCHAR(4000);
 			
-			SELECT  @sErrorNum = ERROR_NUMBER() ,
-					@sCatchErrorMessage = ERROR_MESSAGE() ,
-					@xstate = XACT_STATE() ,
-					@sProcedureName = OBJECT_NAME(@@PROCID);
+		SELECT	@sErrorNum = ERROR_NUMBER() ,
+				@sCatchErrorMessage = ERROR_MESSAGE() ,
+				@xstate = XACT_STATE() ,
+				@sProcedureName = OBJECT_NAME(@@PROCID);
 			
-			IF ISNULL(@pErrCode, 0) = 0
+		IF ISNULL(@pErrCode, 0) = 0
 			BEGIN
 				SET @pErrCode = 999;
 			END;
-			SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-								  @sCatchErrorMessage);
-			PRINT @pErrMsg
-			IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1)
+		SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+		PRINT @pErrMsg;
+		IF @sBeginTranCount = 0
+			AND ( @xstate = 1
+				  OR @xstate = -1
+				)
 			BEGIN
 				-- transaction created within this sp
 				ROLLBACK;
 			END;
 			
 			-- Write Log
-			EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-				@pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
-		END CATCH;
+		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+	END CATCH;
 END;

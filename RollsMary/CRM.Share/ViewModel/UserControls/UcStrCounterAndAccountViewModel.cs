@@ -221,9 +221,9 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => cmbOwnerText, ref __cmbOwnerText, value);
                 if (__tmpOwnerLst != null) {
                     if (!string.IsNullOrEmpty(value))
-                        OwnerLst = new ObservableCollection<GetAgentAuthList_ByAgentCodeResult>(__tmpOwnerLst.Where(obj => obj.wCName.ToLower().IndexOf(value.ToLower()) >= 0).ToList());
+                        OwnerLst = new ObservableCollection<GetAgentAuthList_ByAgentCodeInResult>(__tmpOwnerLst.Where(obj => obj.wCName.ToLower().IndexOf(value.ToLower()) >= 0).ToList());
                     else
-                        OwnerLst = new ObservableCollection<GetAgentAuthList_ByAgentCodeResult>(__tmpOwnerLst);
+                        OwnerLst = new ObservableCollection<GetAgentAuthList_ByAgentCodeInResult>(__tmpOwnerLst);
                 }
                 RaisePropertyChanged("cmbOwnerText");
             }
@@ -499,10 +499,10 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
-        private List<GetAgentAuthList_ByAgentCodeResult> __tmpOwnerLst;
-        private ObservableCollection<GetAgentAuthList_ByAgentCodeResult> __ownerLst;
+        private List<GetAgentAuthList_ByAgentCodeInResult> __tmpOwnerLst;
+        private ObservableCollection<GetAgentAuthList_ByAgentCodeInResult> __ownerLst;
 
-        public ObservableCollection<GetAgentAuthList_ByAgentCodeResult> OwnerLst {
+        public ObservableCollection<GetAgentAuthList_ByAgentCodeInResult> OwnerLst {
             get { return this.__ownerLst; }
             set {
                 Set(() => OwnerLst, ref __ownerLst, value);
@@ -1154,6 +1154,16 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
+        private bool __isOwnerShow = false;
+
+        public bool IsOwnerShow {
+            get { return this.__isOwnerShow; }
+            set {
+                Set(() => IsOwnerShow, ref __isOwnerShow, value);
+            }
+        }
+
+
         private bool __isVisibleEventCode;
 
         public bool IsVisibleEventCode {
@@ -1303,7 +1313,7 @@ namespace CRM.Share.ViewModel.UserControls {
             __tmpassistantBookerLst = new List<GetAgentAuthListsResult>();
             __tmpClientRequestLst = new List<GetAgentAuthListsResult>();
             __tmpDebitClientReqLst = new List<GetAgentAuthListsResult>();
-            __tmpOwnerLst = new List<GetAgentAuthList_ByAgentCodeResult>();
+            __tmpOwnerLst = new List<GetAgentAuthList_ByAgentCodeInResult>();
         }
 
         private void LoadRequestedClients() {
@@ -1324,18 +1334,15 @@ namespace CRM.Share.ViewModel.UserControls {
                     if (UcAgentVM.AgentData != null && UcAgentVM.AgentData.wAgentCodeIn != null) {
                         wAccountRequested = UcAgentVM.AgentData.wAgentCodeIn;
 
-                        AccountRequestAgentLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM.AgentData.wAgentCode, bLangCd = LoginInfo.wUsrSysLang });
+                        AccountRequestAgentLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang });
                         if (AccountRequestAgentLst.msg.Equals("OK")) {
                             //Get the account owner
-                            GetAgentAuthList_ByAgentCodeResult accountOwner = AccountRequestAgentLst.wLst.Where(obj => obj.wAuthIdentity == AUTH_IDENTITY.OWNER).FirstOrDefault();
+                            GetAgentAuthList_ByAgentCodeInResult accountOwner = AccountRequestAgentLst.wLst.Where(obj => obj.wAuthIdentity == AUTH_IDENTITY.OWNER).FirstOrDefault();
                             string _accountOwnerName = (accountOwner != null && !string.IsNullOrWhiteSpace(accountOwner.wCName)) ? accountOwner.wCName : string.Empty;
 
                             //Assistant Booker
-                            var _filteredList = AccountRequestAgentLst.wLst.Where(agent =>
-                                                     (agent.wAuthIdentity == AUTH_IDENTITY.AUTH || agent.wAuthIdentity == AUTH_IDENTITY.BOSS ||
-                                                      agent.wAuthIdentity == AUTH_IDENTITY.CLIENT || agent.wAuthIdentity == AUTH_IDENTITY.FAMILY ||
-                                                      agent.wAuthIdentity == AUTH_IDENTITY.OWNER || agent.wAuthIdentity == AUTH_IDENTITY.PARTNER ||
-                                                      agent.wAuthIdentity == AUTH_IDENTITY.STAFF || agent.wAuthIdentity == AUTH_IDENTITY.WARRANTOR));
+                            var _filteredList = AccountRequestAgentLst.wLst.Where(q => q.wAuthIdentity != AUTH_IDENTITY.ASSISTANT &&
+                                q.wAuthIdentity != AUTH_IDENTITY.MARKETNG && q.wAuthIdentity != AUTH_IDENTITY.DIRECTOR);
                             AssistantBookerLst = new ObservableCollection<ShareService.GetAgentAuthListsResult>();
                             AssistantBookerLst.Clear();
 
@@ -1402,7 +1409,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
                             Application.Current.Dispatcher.Invoke(() => {
                                 if (OwnerLst != null) OwnerLst.Clear();
-                                OwnerLst = new ObservableCollection<GetAgentAuthList_ByAgentCodeResult>(_filteredList);
+                                OwnerLst = new ObservableCollection<GetAgentAuthList_ByAgentCodeInResult>(_filteredList);
                                 __tmpOwnerLst = OwnerLst.ToList();
                             });
 
@@ -1440,6 +1447,12 @@ namespace CRM.Share.ViewModel.UserControls {
 
                     DisableFields();
                 }
+                //控制確認戶主/授權人显示和隐藏
+                if (UcAgentVM?.AgentData?.wType != "AGENT") {
+                    IsOwnerShow = true;
+                } else {
+                    IsOwnerShow = false;
+                }
             }
         }
 
@@ -1450,15 +1463,12 @@ namespace CRM.Share.ViewModel.UserControls {
                         IsEnableClientReqDetail = true;
                         wDebitAccount = UcAgentVM1.AgentData.wAgentCodeIn;
                         wDebitAccountName = UcAgentVM1.AgentData.wCName;
-                        DebitAccountRequestLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM1.AgentData.wAgentCode, bLangCd = LoginInfo.wUsrSysLang });
+                        DebitAccountRequestLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM1.AgentData.wAgentCodeIn, bLangCd = LoginInfo.wUsrSysLang });
                         if (DebitAccountRequestLst.msg.Equals("OK") && DebitAccountRequestLst.wRecordCount > 0) {
-                            GetAgentAuthList_ByAgentCodeResult accountOwner = DebitAccountRequestLst.wLst.Where(obj => obj.wAuthIdentity == AUTH_IDENTITY.OWNER).FirstOrDefault();
+                            GetAgentAuthList_ByAgentCodeInResult accountOwner = DebitAccountRequestLst.wLst.Where(obj => obj.wAuthIdentity == AUTH_IDENTITY.OWNER).FirstOrDefault();
                             string accountOwnerName = (accountOwner != null && !string.IsNullOrWhiteSpace(accountOwner.wCName)) ? accountOwner.wCName : string.Empty;
-                            var filterDebitAccList = DebitAccountRequestLst.wLst.Where(obj => obj.wCName == DebitAccountRequestLst.wLst[0].wCName
-                                              && (obj.wAuthIdentity == AUTH_IDENTITY.AUTH || obj.wAuthIdentity == AUTH_IDENTITY.BOSS ||
-                                                  obj.wAuthIdentity == AUTH_IDENTITY.CLIENT || obj.wAuthIdentity == AUTH_IDENTITY.FAMILY ||
-                                                  obj.wAuthIdentity == AUTH_IDENTITY.OWNER || obj.wAuthIdentity == AUTH_IDENTITY.PARTNER ||
-                                                  obj.wAuthIdentity == AUTH_IDENTITY.STAFF || obj.wAuthIdentity == AUTH_IDENTITY.WARRANTOR));
+                            var filterDebitAccList = DebitAccountRequestLst.wLst.Where(q => q.wCName == DebitAccountRequestLst.wLst[0].wCName
+                                && q.wAuthIdentity != AUTH_IDENTITY.ASSISTANT && q.wAuthIdentity != AUTH_IDENTITY.MARKETNG && q.wAuthIdentity != AUTH_IDENTITY.DIRECTOR);
                             DebitClientReqLst = new ObservableCollection<ShareService.GetAgentAuthListsResult>();
                             DebitClientReqLst.Clear();
                             foreach (var agent in filterDebitAccList) {

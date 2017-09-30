@@ -49,7 +49,7 @@ namespace CRM.Data.RequestModels.Booking {
         public string pIsTicketCollected { get; set; }
 
         [DataMember]
-        public string pBookingStatus { get; set; }
+        public List<MultipleSelection<string>> pBookingStatusXML { get; set; }
 
         [DataMember]
         public string pSort { get; set; }

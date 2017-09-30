@@ -231,8 +231,8 @@ namespace CRM.Master.ViewModel {
                     RoomAllotmentQuantityResultData.wRoomRid = RoomId = _allotmentHotelResult.wRoomRid;
                     RoomAllotmentQuantityResultData.wIsSpecialDate = _allotmentHotelResult.wIsSpecialDate;
                     RoomAllotmentQuantityResultData.wSeqNo = _allotmentHotelResult.wSeqNo;
-                    wStartDate = _allotmentHotelResult.wStartDate;
-                    wEndDate = _allotmentHotelResult.wEndDate;
+                    wStartDate = _allotmentHotelResult.wStartDt;
+                    wEndDate = _allotmentHotelResult.wEndDt;
                     SequenceNo = _allotmentHotelResult.wSeqNo;
                     LoadRoomAllotmentQuantityDtl(RoomAllotmentQuantityResultData.RowID);
                     RoomAllotmentQuantityResultData.wStatus = _allotmentHotelResult.wStatus;
@@ -336,7 +336,7 @@ namespace CRM.Master.ViewModel {
                 GetAllotmentHotelResult getHotelAllotmentQuantityResult = GetRecord();
                 if (getHotelAllotmentQuantityResult != null) {
                     ShowMessage(DialogType.Caution, string.Format("{0} : {1}  -  {2} {3} {0} : {4}  -  {5} {6}", Lang.wSpecialPeriod,
-                       getHotelAllotmentQuantityResult.wStartDate.ToShortDateString(), ((DateTime)getHotelAllotmentQuantityResult.wEndDate).ToShortDateString(), Lang.wAnd,
+                       getHotelAllotmentQuantityResult.wStartDt.ToShortDateString(), ((DateTime)getHotelAllotmentQuantityResult.wEndDt).ToShortDateString(), Lang.wAnd,
                        ((DateTime)wStartDate).ToShortDateString(), ((DateTime)wEndDate).ToShortDateString(),
                        Lang.global_msgInfoCannotBeExistedAtTheSameTime));
                     return false;
@@ -348,9 +348,9 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SaveCommand() {
             try {
-                RoomAllotmentQuantityResultData.wStartDate = (DateTime)wStartDate;
+                RoomAllotmentQuantityResultData.wStartDt = (DateTime)wStartDate;
                 if (wEndDate != null)
-                    RoomAllotmentQuantityResultData.wEndDate = (DateTime)wEndDate;
+                    RoomAllotmentQuantityResultData.wEndDt = (DateTime)wEndDate;
 
                 RoomAllotmentQuantityResultData.wHotelRid = HotelId;
 
@@ -367,8 +367,8 @@ namespace CRM.Master.ViewModel {
                     wHotelRid = RoomAllotmentQuantityResultData.wHotelRid,
                     wRoomRid = RoomAllotmentQuantityResultData.wRoomRid,
                     wIsSpecialDate = RoomAllotmentQuantityResultData.wIsSpecialDate,
-                    wStartDate = RoomAllotmentQuantityResultData.wStartDate,
-                    wEndDate = RoomAllotmentQuantityResultData.wEndDate,
+                    wStartDate = RoomAllotmentQuantityResultData.wStartDt,
+                    wEndDate = RoomAllotmentQuantityResultData.wEndDt,
                     // wSeqNo = RoomAllotmentQuantityResultData.wSeqNo,
                     wSeqNo = (int)SequenceNo,
                     wStatus = RoomAllotmentQuantityResultData.wStatus, //'A',
@@ -468,8 +468,8 @@ namespace CRM.Master.ViewModel {
                     wHotelRid = result.wHotelRid,
                     wRoomRid = result.wRoomRid,
                     wIsSpecialDate = result.wIsSpecialDate,
-                    wStartDate = result.wStartDate,
-                    wEndDate = result.wEndDate,
+                    wStartDate = result.wStartDt,
+                    wEndDate = result.wEndDt,
                     wSeqNo = result.wSeqNo,
                     wStatus = 'A',
                     wCrtDt = DateTime.Now,
@@ -505,7 +505,7 @@ namespace CRM.Master.ViewModel {
 
         private bool CompareRoomAllotmentQuantity() {
             char IsSpecialDate = IsSPeriod == true ? 'Y' : 'N';
-            if (_oldAllotmentHotelResult.wEndDate != RoomAllotmentQuantityResultData.wEndDate)
+            if (_oldAllotmentHotelResult.wEndDt != RoomAllotmentQuantityResultData.wEndDt)
                 return true;
             else if (_oldAllotmentHotelResult.wHotelRid != HotelId)
                 return true;
@@ -513,7 +513,7 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (_oldAllotmentHotelResult.wRoomRid != RoomAllotmentQuantityResultData.wRoomRid)
                 return true;
-            else if (wStartDate != null && _oldAllotmentHotelResult.wStartDate != wStartDate)
+            else if (wStartDate != null && _oldAllotmentHotelResult.wStartDt != wStartDate)
                 return true;
             else if (_oldAllotmentHotelResult.wStatus != RoomAllotmentQuantityResultData.wStatus)
                 return true;
@@ -562,7 +562,7 @@ namespace CRM.Master.ViewModel {
 
             if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
                 foreach (GetHotel_MasterResult item in _u.wLst) {
-                    _hotelLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
+                    _hotelLst.Add(new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() });
                 }
                 HotelLst = new ObservableCollection<Option>(from i in _hotelLst orderby i.Title select i);
             }
@@ -580,7 +580,7 @@ namespace CRM.Master.ViewModel {
             GetAllotmentHotelRp _u = __repository.GetAllotmentHotel(_rt);
             if (_u != null && _u.wLst.Length > 0) {
                 return (_u.wLst.FirstOrDefault(Ra => Ra.wRoomRid == RoomId && Ra.wIsSpecialDate == 'Y' && Ra.wStatus == 'A' &&
-                DateTime.Compare(Ra.wStartDate, (DateTime)wEndDate) <= 0 && DateTime.Compare((DateTime)Ra.wEndDate, (DateTime)wStartDate) >= 0
+                DateTime.Compare(Ra.wStartDt, (DateTime)wEndDate) <= 0 && DateTime.Compare((DateTime)Ra.wEndDt, (DateTime)wStartDate) >= 0
                 && Ra.RowID != RoomAllotmentQuantityResultData.RowID));
             }
             return null;
@@ -601,7 +601,7 @@ namespace CRM.Master.ViewModel {
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
                     _hotelRoomLst = _u.wLst.Where(hr => hr.wHotelRid == HotelId).ToList();
                     foreach (GetHotelRoom_MasterResult item in _hotelRoomLst) {
-                        _roomLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
+                        _roomLst.Add(new Option { Title = item.wHotelEname + " - " + item.wName, Key = item.RowID.ToString() });
                     }
                     RoomLst = _roomLst;
                     if (RoomId > 0 && RoomLst != null && RoomLst.Count > 0)

@@ -17,6 +17,7 @@
         <DockPanel.Resources>
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <providers:RestaurantSupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
                 <providers:RestaurantSuggestionProvider x:Key="RestaurantSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">

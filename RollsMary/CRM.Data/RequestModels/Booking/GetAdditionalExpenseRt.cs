@@ -40,7 +40,7 @@ namespace CRM.Data.RequestModels.Booking {
         public string pReqAgentCodeIn { get; set; }
 
         [DataMember]
-        public string pBookingStatus { get; set; }
+        public List<MultipleSelection<string>> pBookingStatusXML { get; set; }
 
         [DataMember]
         public string pSort { get; set; }

@@ -43,6 +43,12 @@ namespace CRM.Data.RequestModels.Booking {
         public string pReqAgentCodeIn { get; set; }
 
         [DataMember]
+        public DateTime? pBookingDt { get; set; }
+
+        [DataMember]
+        public List<MultipleSelection<string>> pBookingStatusXML { get; set; }
+
+        [DataMember]
         public string pBookingStatus { get; set; }
 
         [DataMember]

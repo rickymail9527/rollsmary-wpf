@@ -144,7 +144,7 @@ namespace CRM.Master.ViewModel {
             }
             set {
                 Set(() => SelectedRegion, ref __selectedRegion, value);
-                if (HotelResultData != null) { HotelResultData.wRegion = value != null ? value.Key : string.Empty; }
+                if (HotelResultData != null) { HotelResultData.wLocation = value != null ? value.Key : string.Empty; }
             }
         }
 
@@ -193,20 +193,20 @@ namespace CRM.Master.ViewModel {
                     }
                     IsForUpdate = true;
                     HotelResultData.RowID = _hotelResult.RowID;
-                    HotelResultData.wCode = _hotelResult.wCode;
+                    HotelResultData.wHotelCode = _hotelResult.wHotelCode;
                     HotelResultData.wName = _hotelResult.wName;
-                    HotelResultData.wEname = _hotelResult.wEname;
+                    HotelResultData.wHotelEname = _hotelResult.wHotelEname;
                     HotelResultData.wJname = _hotelResult.wJname;
                     HotelResultData.wThname = _hotelResult.wThname;
                     HotelResultData.wKname = _hotelResult.wKname;
                     HotelResultData.wStatus = _hotelResult.wStatus;
-                    HotelResultData.wRegion = _hotelResult.wRegionCode;
+                    HotelResultData.wLocation = _hotelResult.wLocation;
                     HotelResultData.wDistrictCd = _hotelResult.wDistrictCd;
                     HotelResultData.wIsBase = _hotelResult.wIsBase;
                     HotelResultData.wCurrCode = _hotelResult.wCurrCode;
                     HotelResultData.wAddress = _hotelResult.wAddress;
                     HotelResultData.wRemark = _hotelResult.wRemark;
-                    HotelResultData.wSmsRemark = _hotelResult.wSmsRemark;
+                    HotelResultData.wSMSRemark = _hotelResult.wSMSRemark;
                     HotelResultData.wSeqNo = _hotelResult.wSeqNo;
                     SequenceNo = _hotelResult.wSeqNo;
                     UcUpdatedbyVM.wUpdByCName = _hotelResult.wUpdByCName;
@@ -256,13 +256,13 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(HotelResultData.wCode) || HotelResultData.wCode.Trim() == "") {
+            if (string.IsNullOrEmpty(HotelResultData.wHotelCode) || HotelResultData.wHotelCode.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.wCode)));
                 return false;
             } else if (string.IsNullOrEmpty(HotelResultData.wName) || HotelResultData.wName.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.wName)));
                 return false;
-            } else if (string.IsNullOrEmpty(HotelResultData.wRegion) || HotelResultData.wRegion.Trim() == "") {
+            } else if (string.IsNullOrEmpty(HotelResultData.wLocation) || HotelResultData.wLocation.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.msgLocationError)));
                 return false;
             } else if (string.IsNullOrEmpty(HotelResultData.wCurrCode) || HotelResultData.wCurrCode.Trim() == "") {
@@ -286,8 +286,8 @@ namespace CRM.Master.ViewModel {
                 else
                     HotelResultData.wIsBase = '0';
 
-                if (HotelResultData.wEname == null)
-                    HotelResultData.wEname = string.Empty;
+                if (HotelResultData.wHotelEname == null)
+                    HotelResultData.wHotelEname = string.Empty;
                 if (HotelResultData.wJname == null)
                     HotelResultData.wJname = string.Empty;
                 if (HotelResultData.wThname == null)
@@ -299,19 +299,19 @@ namespace CRM.Master.ViewModel {
                 list.Add(
         new SetHotelResult {
             RowID = HotelResultData.RowID,
-            wCode = HotelResultData.wCode,
+            wCode = HotelResultData.wHotelCode,
             wName = HotelResultData.wName,
-            wEname = HotelResultData.wEname,
+            wEname = HotelResultData.wHotelEname,
             wJname = HotelResultData.wJname,
             wThname = HotelResultData.wThname,
             wKname = HotelResultData.wKname,
-            wRegion = HotelResultData.wRegion,
+            wRegion = HotelResultData.wLocation,
             wDistrictCd = string.IsNullOrEmpty(HotelResultData.wDistrictCd) ? string.Empty : HotelResultData.wDistrictCd,
             wCurrCode = HotelResultData.wCurrCode,
             wIsBase = HotelResultData.wIsBase,
             wAddress = HotelResultData.wAddress,
             wRemark = HotelResultData.wRemark,
-            wSmsRemark = HotelResultData.wSmsRemark,
+            wSmsRemark = HotelResultData.wSMSRemark,
             wSeqNo = (int)SequenceNo,
             wStatus = (string.IsNullOrEmpty(Convert.ToString(HotelResultData.wStatus)) || HotelResultData.wStatus == '\0') ? 'A' : HotelResultData.wStatus,
             wUpdBy = base.UpdateUserRid ?? 0,
@@ -375,15 +375,15 @@ namespace CRM.Master.ViewModel {
             char chkIsAllotment = IsAllotment == true ? '1' : '0';
             if (HotelResultData.wAddress != _oldHotelResult.wAddress)
                 return true;
-            else if (HotelResultData.wCode != _oldHotelResult.wCode)
+            else if (HotelResultData.wHotelCode != _oldHotelResult.wHotelCode)
                 return true;
-            else if (HotelResultData.wRegion != _oldHotelResult.wRegionCode)
+            else if (HotelResultData.wLocation != _oldHotelResult.wLocation)
                 return true;
             else if (HotelResultData.wCurrCode != _oldHotelResult.wCurrCode)
                 return true;
             else if (HotelResultData.wDistrictCd != _oldHotelResult.wDistrictCd)
                 return true;
-            else if (HotelResultData.wEname != _oldHotelResult.wEname)
+            else if (HotelResultData.wHotelEname != _oldHotelResult.wHotelEname)
                 return true;
             else if (HotelResultData.wJname != _oldHotelResult.wJname)
                 return true;
@@ -395,7 +395,7 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (HotelResultData.wRemark != _oldHotelResult.wRemark)
                 return true;
-            else if (HotelResultData.wSmsRemark != _oldHotelResult.wSmsRemark)
+            else if (HotelResultData.wSMSRemark != _oldHotelResult.wSMSRemark)
                 return true;
             else if (HotelResultData.wStatus != _oldHotelResult.wStatus)
                 return true;
@@ -415,7 +415,7 @@ namespace CRM.Master.ViewModel {
                 ObservableCollection<Option> _districtLst = new ObservableCollection<Option>();
                 _districtLst.Add(new Option { Title = string.Empty, Key = " " });
                 if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(x => x.wType == "DISTRICT" && x.wStatus == 'A' && x.wParentCode == HotelResultData.wRegion).ToList())
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(x => x.wType == "DISTRICT" && x.wStatus == 'A' && x.wParentCode == HotelResultData.wLocation).ToList())
                         _districtLst.Add(new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode.ToString() });
                 }
                 DistrictLst = _districtLst;
@@ -423,12 +423,12 @@ namespace CRM.Master.ViewModel {
 
             CurrencyLst = Helper.Utils.GetLookupList("CURRENCY");
             StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-            if (RegionLst != null && RegionLst.Count > 0 && HotelResultData.wRegion != null) {
-                SelectedRegion = RegionLst.Where(obj => obj.Key == HotelResultData.wRegion).FirstOrDefault();
+            if (RegionLst != null && RegionLst.Count > 0 && HotelResultData.wLocation != null) {
+                SelectedRegion = RegionLst.Where(obj => obj.Key == HotelResultData.wLocation).FirstOrDefault();
             }
 
         }
 
-     
+
     }
 }

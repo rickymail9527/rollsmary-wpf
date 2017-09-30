@@ -1,5 +1,7 @@
 ﻿
 CREATE PROCEDURE [spq].[GetRoomAllotment_Master]
+    @pName NVARCHAR(50) ,
+    @pCode VARCHAR(30) ,
     @pwStatus CHAR(1) ,
     @pwServiceCounterRid BIGINT = NULL ,
     @pwLangCd VARCHAR(10) = 'en-GB' ,
@@ -11,6 +13,10 @@ AS
 -- SET NOCOUNT ON added to prevent extra result sets from
 -- interfering with SELECT statements.
         SET NOCOUNT ON;
+
+        SET @pName = ISNULL(@pName, '');
+        SET @pCode = ISNULL(@pCode, '');
+
 -- Insert statements for procedure here
         IF @pwHotelRid != NULL
             OR @pwHotelRid > 0
@@ -28,12 +34,10 @@ AS
                                         mhr.wUpdDt ,
                                         mhr.wUpdBy ,
                                         ALLOT.wRoomRid ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN usr.wName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
                                              ELSE usr.wCName
                                         END AS wUpdByCName ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN crusr.wName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
                                              ELSE crusr.wCName
                                         END AS wCreatedByCName
                                FROM     dbo.mAllotmentGroup mhr
@@ -51,6 +55,12 @@ AS
                                                               AND ALTDTL.wAllotmentGroupRid = ALLOT.wAllotmentGroupRid
                                         LEFT JOIN [RollsMary].[dbo].[mUsr] (NOLOCK) usr ON usr.RowID = mhr.wUpdBy
                                         LEFT JOIN [RollsMary].[dbo].[mUsr] (NOLOCK) crusr ON crusr.RowID = mhr.wCrtBy
+                               WHERE    ( @pName = ''
+                                          OR mhr.wName LIKE '%' + @pName + '%'
+                                        )
+                                        AND ( @pCode = ''
+                                              OR mhr.wCode = @pCode
+                                            )
                              ),
                         tCount
                           AS ( SELECT   wRecordCount = COUNT(*)
@@ -79,12 +89,10 @@ AS
                                         mhr.wUpdDt ,
                                         mhr.wUpdBy ,
                                         CAST(0 AS BIGINT) AS wRoomRid ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN usr.wName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
                                              ELSE usr.wCName
                                         END AS wUpdByCName ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN crusr.wName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
                                              ELSE crusr.wCName
                                         END AS wCreatedByCName
                                FROM     dbo.mAllotmentGroup mhr
@@ -96,6 +104,12 @@ AS
                                           OR @pwStatus IS NULL
                                           OR @pwStatus = mhr.wStatus
                                         )
+                                        AND ( @pName = ''
+                                              OR mhr.wName LIKE '%' + @pName + '%'
+                                            )
+                                        AND ( @pCode = ''
+                                              OR mhr.wCode = @pCode
+                                            )
                              ),
                         tCount
                           AS ( SELECT   wRecordCount = COUNT(*)
@@ -106,7 +120,7 @@ AS
                     FROM    tResult ,
                             tCount
                     ORDER BY wCrtDt DESC
-                            OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
+                            OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS;
 	--FETCH NEXT @pPageSize ROWS ONLY;
             END;
 

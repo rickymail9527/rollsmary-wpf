@@ -280,37 +280,40 @@
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Width="160" Style="{StaticResource LabelStyle}">
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding IsOwnerShow, Converter={StaticResource InverseVisiblityConverter}}">
+                                    <TextBlock Width="160" Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wAccOwnerAuthorizer}" />
-                                </TextBlock>
-                                <ComboBox
+                                    <Run Foreground="Red" Text="*" />
+                                    </TextBlock>
+                                    <ComboBox
                                     Width="220"
                                     DisplayMemberPath="wCName"
-                                    IsEditable="True"
+                                       IsEditable="False"
                                     IsEnabled="{Binding IsOwnerEnable}"
                                     ItemsSource="{Binding OwnerLst}"
                                     SelectedValue="{Binding wOwnerName, Mode=TwoWay}"
                                     SelectedValuePath="wCName"
                                     Text="{Binding cmbOwnerText, Mode=TwoWay}"
                                     Visibility="{Binding IsUpdate, Converter={StaticResource InverseVisiblityConverter}}">
-                                    <i:Interaction.Triggers>
-                                        <i:EventTrigger EventName="LostFocus">
-                                            <i:InvokeCommandAction Command="{Binding Path=GetOwnerCommand}" CommandParameter="{Binding}" />
-                                        </i:EventTrigger>
-                                    </i:Interaction.Triggers>
-                                </ComboBox>
-                                <TextBlock Style="{StaticResource TextStyle_Data}" Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="LostFocus">
+                                                <i:InvokeCommandAction Command="{Binding Path=GetOwnerCommand}" CommandParameter="{Binding}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </ComboBox>
+                                    <TextBlock Style="{StaticResource TextStyle_Data}" Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}">
                                     <Run Text="{Binding wOwnerName}" />
-                                </TextBlock>
-                                <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleEBookingFields, Converter={StaticResource VisiblityConverter}}">
-                                    <TextBlock Width="160" Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wOwnerAuthorizerTelephone}" />
                                     </TextBlock>
-                                    <TextBox
+                                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleEBookingFields, Converter={StaticResource VisiblityConverter}}">
+                                        <TextBlock Width="160" Style="{StaticResource LabelStyle}">
+                                        <Run Text="{x:Static lang:Lang.wOwnerAuthorizerTelephone}" />
+                                        </TextBlock>
+                                        <TextBox
                                         Width="220"
                                         IsEnabled="{Binding IswOwnerAuthTelephoneEnable}"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding wOwnerAuthTelephone, Mode=TwoWay}" />
+                                    </StackPanel>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleEventCode, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <TextBlock Width="160" Style="{StaticResource LabelStyle}">

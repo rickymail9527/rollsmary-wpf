@@ -86,6 +86,11 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestDtlLst")]
+        GetHotelRequestDtlLstRp GetHotelRequestDtlLst(GetHotelRequestDtlLstRt prt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestPriorityHotels")]
         GetHotelRequestPriorityHotelsRp GetHotelRequestPriorityHotels(GetHotelRequestPriorityHotelsRt pRt);
 
@@ -969,7 +974,7 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAssignRoomTaskSheetLst_Booking")]
-        GetAssignRoomTaskSheetLst_BookingRp GetAssignRoomTaskSheetLst_Booking(GetAssignRoomTaskSheetLst_BookingRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAssignedRoomTaskSheetLst")]
+        GetAssignedRoomTaskSheetLstRp GetAssignedRoomTaskSheetLst(GetAssignedRoomTaskSheetLstRt pRt);
     }
 }

@@ -28,6 +28,8 @@
                 </DataTemplate>
 
                 <convert:DateTimeOperationConverter x:Key="DateTimeOperationConverter" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <DockPanel Margin="10,0,10,0" DockPanel.Dock="Top">
@@ -126,10 +128,7 @@
                             <ucShare:UcStrCounterAndAccountView DataContext="{Binding UcStrCounterAndAccountVM}" DockPanel.Dock="Top" />
                         </DockPanel>
                     </StackPanel>
-                    <DockPanel
-                        Margin="10,10,10,0"
-                        DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsEnableBookingDetails}">
+                    <DockPanel Margin="10,10,10,0" DockPanel.Dock="Top">
                         <TextBlock
                             HorizontalAlignment="Left"
                             DockPanel.Dock="Top"
@@ -193,7 +192,7 @@
                             <CheckBox
                                 Width="220"
                                 IsChecked="{Binding IsUseAgentHotel}"
-                                IsEnabled="{Binding IsProcessEnable}" />
+                                IsEnabled="True" />
                             <StackPanel Orientation="Horizontal" Visibility="{Binding IsUseAgentHotel, Converter={StaticResource VisiblityConverter}}">
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wUseAgentHotel}" />
@@ -221,7 +220,7 @@
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
                             <TextBox
-                                IsEnabled="{Binding IsProcessEnable}"
+                                IsEnabled="True"
                                 Style="{StaticResource TextBoxDerivedStyle}"
                                 Text="{Binding Quantity, Mode=TwoWay, TargetNullValue=''}" />
 
@@ -247,7 +246,7 @@
                             <TextBox
                                 x:Name="StartDate"
                                 Width="220"
-                                IsEnabled="{Binding IsProcessEnable}"
+                                IsEnabled="True"
                                 Style="{StaticResource TextBoxStyle}"
                                 Text="{Binding StartDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                 <i:Interaction.Triggers>
@@ -298,7 +297,7 @@
                             </TextBlock>
                             <TextBox
                                 Width="220"
-                                IsEnabled="{Binding IsProcessEnable}"
+                                IsEnabled="True"
                                 Style="{StaticResource TextBoxStyle}"
                                 Text="{Binding EndDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                 <i:Interaction.Behaviors>
@@ -325,7 +324,7 @@
                             <ComboBox
                                 Width="220"
                                 DisplayMemberPath="Title"
-                                IsEnabled="{Binding IsProcessEnable}"
+                                IsEnabled="True"
                                 ItemsSource="{Binding BedTypeLst}"
                                 SelectedValue="{Binding BedType, Mode=TwoWay}"
                                 SelectedValuePath="Key" />
@@ -342,7 +341,7 @@
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
                                 AcceptsReturn="True"
-                                IsEnabled="{Binding IsEnable}"
+                                IsEnabled="True"
                                 Style="{StaticResource TextBoxMultiple}"
                                 Text="{Binding BookingHotelResult.wRemark, Mode=TwoWay}"
                                 TextWrapping="Wrap"

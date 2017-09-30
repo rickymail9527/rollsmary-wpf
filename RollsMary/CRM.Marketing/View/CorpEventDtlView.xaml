@@ -27,6 +27,7 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <Style x:Key="flatButton" TargetType="Button">
                     <Setter Property="Template">
                         <Setter.Value>
@@ -45,10 +46,6 @@
         </DockPanel.Resources>
 
         <StackPanel DockPanel.Dock="Top">
-            <StackPanel.Resources>
-                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
-            </StackPanel.Resources>
-
             <StackPanel Orientation="Horizontal">
                 <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
                     <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">

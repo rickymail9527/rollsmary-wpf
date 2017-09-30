@@ -25,6 +25,7 @@
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <providers:HotelSuggestionProvider x:Key="HotelSuggestionProvider" />
                 <providers:RegionSuggestionProvider x:Key="RegionSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
@@ -542,6 +543,13 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wQuantityConfirmed}" Header="{x:Static lang:Lang.wQuantityConfirmed}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wIsRejected}" Header="{x:Static lang:Lang.wRejected}" />
+                                        <GridViewColumn Width="100" Header="{x:Static lang:Lang.wRemark}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wRemark}" TextTrimming="CharacterEllipsis" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>

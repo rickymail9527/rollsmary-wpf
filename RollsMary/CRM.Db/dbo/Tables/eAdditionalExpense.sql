@@ -25,9 +25,11 @@
     [wRestaurantRid]   BIGINT          CONSTRAINT [DF_eAdditionalExpenses_wRestaurantRid] DEFAULT ((-1)) NOT NULL,
     [wTravelAgencyRid] BIGINT          CONSTRAINT [DF_eAdditionalExpense_wTravelAgencyRid] DEFAULT ('0') NOT NULL,
     [wUnqualifiedRid]  BIGINT          CONSTRAINT [DF_eAdditionalExpense_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
-    [wPersonRid]       BIGINT          CONSTRAINT [DF_eAdditionalExpense_wPersonRid] DEFAULT ((-1)) NOT NULL,
+    [wPersonRid]       VARCHAR (1000)  NOT NULL,
     CONSTRAINT [PK_eAdditionalExpenses] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

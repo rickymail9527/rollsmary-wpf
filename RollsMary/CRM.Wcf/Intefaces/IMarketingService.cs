@@ -214,6 +214,16 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingDetailsRecord")]
+        GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingRoomByBookingRid")]
+        GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetGift")]
         SetGiftRp SetGift(SetGiftRt pRt);
         #endregion
@@ -281,6 +291,13 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheetLst_Base")]
         GetTaskSheetLst_BaseRp GetTaskSheetLst_Base(GetTaskSheetLst_BaseRt pRt);
+        #endregion
+
+        #region User Master
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsers_ByDept")]
+        GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
         #endregion
     }
 }

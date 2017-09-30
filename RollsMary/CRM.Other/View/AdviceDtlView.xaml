@@ -36,6 +36,7 @@
                     </Grid>
                 </DataTemplate>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 

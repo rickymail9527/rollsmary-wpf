@@ -718,6 +718,12 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetExpenseTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelBookingRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRequestDtlByRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRoomPricingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

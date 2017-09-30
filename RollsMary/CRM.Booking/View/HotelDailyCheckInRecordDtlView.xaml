@@ -7,7 +7,9 @@
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions">
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
@@ -16,6 +18,11 @@
                 <convert:CRMStatusConverter x:Key="StatusConverterKey" />
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -85,6 +92,16 @@
                             BorderBrush="Black"
                             BorderThickness="1"
                             DockPanel.Dock="Top" />
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" IsEnabled="False">
+                            <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" IsEnabled="False">
+                            <TextBlock Width="160" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wDebitServiceCounter}" />
+                            </TextBlock>
+                            <ComboBox Width="150" Margin="5,0,0,0" ItemsSource="{Binding CounterLst}" SelectedValue="{Binding wCounterRID,Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"
+                                      IsEditable="True"/>
+                        </StackPanel>
                         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}">
                                 <Run Text="{x:Static lang:Lang.wBookingDate}" />
@@ -162,7 +179,7 @@
                             <TextBox
                                 IsEnabled="{Binding HotelDailyCheckInResultData.IsAgencyRoom}"
                                 Style="{StaticResource TextBoxDerivedStyle}"
-                                Text="{Binding HotelDailyCheckInResultData.wPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                Text="{Binding HotelDailyCheckInResultData.wRoomPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                         </StackPanel>
 
                         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
@@ -189,6 +206,28 @@
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
                             <TextBlock Style="{StaticResource LabelValueStyle}" Text="{Binding HotelDailyCheckInResultData.wUpdByCName}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <StackPanel.Style>
+                                <Style TargetType="{x:Type StackPanel}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding BookingRefNo}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRelatedBooking}" />
+                            <TextBlock VerticalAlignment="Center" FontSize="16">
+                                <Hyperlink>
+                                  <Run Text="{Binding BookingRefNo}" />
+                                    <i:Interaction.Triggers>
+                                       <i:EventTrigger EventName="Click">
+                                          <ei:CallMethodAction MethodName="ShowRelatedBooking" TargetObject="{Binding}" />
+                                       </i:EventTrigger>
+                                   </i:Interaction.Triggers>
+                               </Hyperlink>
+                            </TextBlock>
                         </StackPanel>
                     </DockPanel>
                 </StackPanel>

@@ -34,7 +34,7 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <Style
                     x:Key="TextBoxDerivedStyle"
                     BasedOn="{StaticResource TextBoxStyle}"

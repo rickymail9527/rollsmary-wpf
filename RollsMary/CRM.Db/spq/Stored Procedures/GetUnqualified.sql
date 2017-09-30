@@ -8,6 +8,8 @@ AS
 
         SELECT  uq.RowID ,
                 uq.wAgentCodeIn ,
+				uq.wBookingRid ,
+				uq.wBookingType ,
                 uq.wDeptCd ,
 				uq.wCounterRid ,
                 uq.wCompNo ,

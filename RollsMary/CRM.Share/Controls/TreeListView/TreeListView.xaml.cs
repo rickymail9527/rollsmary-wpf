@@ -1,7 +1,7 @@
 ﻿namespace System.Windows.Controls {
     [TemplatePart(Name = "PART_Header", Type = typeof(GridViewHeaderRowPresenter))]
     public class TreeListView : TreeView {
-        public static readonly DependencyProperty HierarchicalIndentProperty = DependencyProperty.Register("HierarchicalIndent", typeof(double), typeof(TreeListView));
+        public static readonly DependencyProperty HierarchicalIndentProperty = DependencyProperty.Register("HierarchicalIndent", typeof(double), typeof(TreeListView), new PropertyMetadata(0.0));
         public double HierarchicalIndent {
             get { return (double)this.GetValue(HierarchicalIndentProperty); }
             set { this.SetValue(HierarchicalIndentProperty, value); }

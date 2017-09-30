@@ -19,6 +19,7 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <providers:RegionSuggestionProvider x:Key="RegionSuggestionProvider" />
                 <providers:SupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">

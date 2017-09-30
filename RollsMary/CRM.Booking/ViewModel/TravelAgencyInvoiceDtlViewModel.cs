@@ -541,7 +541,7 @@ namespace CRM.Booking.ViewModel {
 
         private void ExportTravelInvoice(GetTravelAgencyInvoiceResult _getTravelAgencyInvoiceResult) {
             Dictionary<string, string> dataItems = new Dictionary<string, string>();
-            dataItems.Add("[Supplier]", _getTravelAgencyInvoiceResult.wTravelAgencyName);
+            dataItems.Add("致：[Supplier]", Lang.txtToSomeOne + "：" + _getTravelAgencyInvoiceResult.wTravelAgencyName);
             dataItems.Add("[invoice no]", _getTravelAgencyInvoiceResult.wInvoiceNo);
             dataItems.Add("[Guest Name]", _getTravelAgencyInvoiceResult.wPersonName);
             dataItems.Add("[Hotel]", _getTravelAgencyInvoiceResult.HotelName);

@@ -15,8 +15,15 @@
     [wUpdBy]             BIGINT         NOT NULL,
     [wCounterRid]        BIGINT         CONSTRAINT [DF_eUnqualified_wCounterRid_1] DEFAULT ((0)) NOT NULL,
     [wBookingRid]        BIGINT         CONSTRAINT [DF_eUnqualified_wBookingRid] DEFAULT ((-1)) NOT NULL,
+    [wBookingType]       VARCHAR (30)   DEFAULT ('') NOT NULL,
     CONSTRAINT [PK_eUnqualified] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 
 
+
+
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'預訂類型', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eUnqualified', @level2type = N'COLUMN', @level2name = N'wBookingType';
 

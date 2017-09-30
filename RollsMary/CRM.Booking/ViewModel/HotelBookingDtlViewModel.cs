@@ -923,6 +923,8 @@ namespace CRM.Booking.ViewModel {
                     }
                     Quantity = (ParamIn.bData as GetHotelBookingRequestResult).wNumberOfRoom;
                 }
+                //新增時 只有「中央客戶訂務部」才默認「接受外館酒店」
+                IsUseAgentHotel = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).FirstOrDefault()?.wCode == "CR";
                 KeepOldValues();
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //暂时隐藏
@@ -1174,7 +1176,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsAccReqEnable = false; //Account Requested
                 UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = false; //Debit Account
                 UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = false; //Debit Agent 
-                UcStrCounterAndAccountVM.IsStaffReqEnable = false; //Staff Requested
+                UcStrCounterAndAccountVM.IsStaffReqEnable = true; //Staff Requested
 
                 IsEnableUCDebitDateVM = false;
                 IsEnableCancelDateTime = true;
@@ -1184,8 +1186,8 @@ namespace CRM.Booking.ViewModel {
                 //ToDo: The Cancel Date and Cancel Reason should be displayed.
 
                 //Debit Date
-                UCDebitDateVM.IsCancelVisible = true;
-                UCDebitDateVM.IsCancelDebitVisible = true;
+                UCDebitDateVM.IsCancelVisible = false;
+                UCDebitDateVM.IsCancelDebitVisible = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
                 IsCancelDateTimeVisible = true;
                 IsProcessEnable = false;
@@ -1268,7 +1270,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsAccReqEnable = false; //Account Requested
                 UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = false; //Debit Account
                 UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = false; //Debit Agent 
-                UcStrCounterAndAccountVM.IsStaffReqEnable = false; //Staff Requested
+                UcStrCounterAndAccountVM.IsStaffReqEnable = true; //Staff Requested
 
                 IsEnableUCDebitDateVM = false;
                 IsEnableCancelDateTime = false;

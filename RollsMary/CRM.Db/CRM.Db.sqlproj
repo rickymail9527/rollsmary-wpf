@@ -456,7 +456,6 @@
     <Build Include="spq\Stored Procedures\GetAgentAuthListByAgent.sql" />
     <Build Include="spq\Stored Procedures\GetAgentAuthList_ByCName.sql" />
     <Build Include="spq\Stored Procedures\GetAgentAuthList_ByAgentCodeInForPassenger.sql" />
-    <Build Include="spq\Stored Procedures\GetAgentAuthList_ByAgentCode.sql" />
     <Build Include="spq\Stored Procedures\GetAdviceLst.sql" />
     <Build Include="spq\Stored Procedures\GetAdvice.sql" />
     <Build Include="spq\Stored Procedures\GetAdditionalExpensesByBookingId.sql" />
@@ -794,13 +793,30 @@
     <Build Include="spq\Stored Procedures\GetCompByUserRid.sql" />
     <Build Include="dbo\Tables\eServiceCounterLog.sql" />
     <Build Include="util\Stored Procedures\CheckHotelCheckIn.sql" />
-    <Build Include="test\Stored Procedures\GetHotelBookingRequest.sql" />
     <Build Include="test\Stored Procedures\GetAdditionalExpensesByBookingId.sql" />
     <Build Include="spq\Stored Procedures\GetSMSTravelPackageBooking.sql" />
     <Build Include="spq\Stored Procedures\GetCounterLog.sql" />
     <Build Include="spa\Stored Procedures\SetServiceCounterLog.sql" />
     <Build Include="dbo\Functions\fnGetBookingRefNoByRelatedRid.sql" />
     <Build Include="spq\Stored Procedures\GetSMSTourGuideBooking.sql" />
+    <Build Include="spq\Stored Procedures\GetRoomAllotmentNotServiceCounter_Booking.sql" />
+    <Build Include="spq\Stored Procedures\GetHotelBookingRequest_Master.sql" />
+    <Build Include="spq\Stored Procedures\GetAgentSMSPreference.sql" />
+    <Build Include="spq\Stored Procedures\GetAssignedRoomTaskSheetLst.sql" />
+    <Build Include="spq\Stored Procedures\GetBooking_Share.sql" />
+    <Build Include="spq\Stored Procedures\GetHotelRequestByRid_Share.sql" />
+    <Build Include="spq\Stored Procedures\GetHotelRequestDtlByRid.sql" />
+    <Build Include="spq\Stored Procedures\GetHotelRequestDtlLst.sql" />
+    <Build Include="spq\Stored Procedures\GetRoomBookingDetails_Share.sql" />
+    <Build Include="spq\Stored Procedures\GetRptCheckBookingExpense.sql" />
+    <Build Include="spq\Stored Procedures\SC_GetAdviceAndReq.sql" />
+    <Build Include="spq\Stored Procedures\SC_GetComplaint.sql" />
+    <Build Include="spq\Stored Procedures\SC_GetComplaintFollowByComplaintRid.sql" />
+    <Build Include="spq\Stored Procedures\SC_GetTaskSheetByRelatedRid.sql" />
+    <Build Include="test\Stored Procedures\GetPassengerDetailsByBookingId_Booking.sql" />
+    <Build Include="test\Stored Procedures\GetAirTicketPassengerLst.sql" />
+    <Build Include="spq\Stored Procedures\GetBookingRoomByBookingRid.sql" />
+    <Build Include="spq\Stored Procedures\GetAgentAuthList_ByAgentCodeIn.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ACSCompare.scmp" />

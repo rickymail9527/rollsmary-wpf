@@ -1909,6 +1909,12 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
+        public GetHotelRequestDtlLstRp GetHotelRequestDtlLst(GetHotelRequestDtlLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetHotelRequestDtlLst(pRt);
+            }
+        }
+
         public GetHotelRequestPriorityHotelsRp GetHotelRequestPriorityHotels(GetHotelRequestPriorityHotelsRt getHotelRequestRt) {
             GetHotelRequestPriorityHotelsRp _rtn = new GetHotelRequestPriorityHotelsRp();
             using (var _client = CreateClient()) {
@@ -2967,28 +2973,10 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
-        public GetAssignRoomTaskSheetLst_BookingRp GetAssignRoomTaskSheetLst_Booking(GetAssignRoomTaskSheetLst_BookingRt GetAssignRoomTaskSheetLst_BookingRt) {
-            GetAssignRoomTaskSheetLst_BookingRp _rtn = new GetAssignRoomTaskSheetLst_BookingRp();
+        public GetAssignedRoomTaskSheetLstRp GetAssignedRoomTaskSheetLst(GetAssignedRoomTaskSheetLstRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetAssignRoomTaskSheetLst_Booking(GetAssignRoomTaskSheetLst_BookingRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetAssignedRoomTaskSheetLst(pRt);
             }
-            return _rtn;
-        }
-
-        public async Task<GetAssignRoomTaskSheetLst_BookingRp> GetAssignRoomTaskSheetLst_BookingAsync(GetAssignRoomTaskSheetLst_BookingRt GetAssignRoomTaskSheetLst_BookingRt) {
-            GetAssignRoomTaskSheetLst_BookingRp _rtn = new GetAssignRoomTaskSheetLst_BookingRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAssignRoomTaskSheetLst_BookingAsync(GetAssignRoomTaskSheetLst_BookingRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
         }
     }
 }

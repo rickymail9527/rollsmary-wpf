@@ -2832,6 +2832,9 @@
   <data name="global_txtPage" xml:space="preserve">
     <value>頁面</value>
   </data>
+  <data name="typeCUSTWINLOSSTABLESTAFF_Core" xml:space="preserve">
+    <value>枱號跟單員工管理</value>
+  </data>
   <data name="global_txtPaidByLocal" xml:space="preserve">
     <value>[本地出]</value>
   </data>
@@ -11578,7 +11581,7 @@
     <value>買碼要求未確認</value>
   </data>
   <data name="txtTelbSysStageOptLst_v1_2" xml:space="preserve">
-    <value>Rollsmary 買確要求已確認</value>
+    <value>Rollsmary 買碼要求已確認</value>
   </data>
   <data name="txtTelbSysStageOptLst_v1_3" xml:space="preserve">
     <value>Call SCM 快速存入</value>
@@ -21562,7 +21565,7 @@
     <value>狀態</value>
   </data>
   <data name="wDayOfStayChange" xml:space="preserve">
-    <value>變動日數</value>
+    <value>日數變動</value>
   </data>
   <data name="wChangeCheckDate" xml:space="preserve">
     <value>請更改入住日期及退房日期</value>
@@ -22670,5 +22673,68 @@
   </data>
   <data name="action_TRACKING_type" xml:space="preserve">
     <value>客戶跟進及追蹤</value>
+  </data>
+  <data name="txtQueryDisplayName" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="txtQueryHotelCode" xml:space="preserve">
+    <value>酒店編碼</value>
+  </data>
+  <data name="txtQueryLocation" xml:space="preserve">
+    <value>地點</value>
+  </data>
+  <data name="txtQuerySeqNo" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="txtQuerySMSRemark" xml:space="preserve">
+    <value>SMS備註</value>
+  </data>
+  <data name="txtQueryHotelEname" xml:space="preserve">
+    <value>英文名稱</value>
+  </data>
+  <data name="txtQueryRoomCode" xml:space="preserve">
+    <value>房間編號</value>
+  </data>
+  <data name="txtQueryRoomName" xml:space="preserve">
+    <value>房間類型</value>
+  </data>
+  <data name="txtQueryEndDt" xml:space="preserve">
+    <value>結束日期</value>
+  </data>
+  <data name="txtQueryFriQty" xml:space="preserve">
+    <value>週五</value>
+  </data>
+  <data name="txtQueryIsSpecialDate" xml:space="preserve">
+    <value>特別日子</value>
+  </data>
+  <data name="txtQueryMonQty" xml:space="preserve">
+    <value>週一</value>
+  </data>
+  <data name="txtQueryRoomAllotmentName" xml:space="preserve">
+    <value>房間配額名稱</value>
+  </data>
+  <data name="txtQuerySatQty" xml:space="preserve">
+    <value>週六</value>
+  </data>
+  <data name="txtQuerySunQty" xml:space="preserve">
+    <value>週日</value>
+  </data>
+  <data name="txtQueryThuQty" xml:space="preserve">
+    <value>週四</value>
+  </data>
+  <data name="txtQueryTueQty" xml:space="preserve">
+    <value>週二</value>
+  </data>
+  <data name="txtQueryWedQty" xml:space="preserve">
+    <value>週三</value>
+  </data>
+  <data name="txtMDFilter_ProductRoll_A" xml:space="preserve">
+    <value>產品分佈 - A數</value>
+  </data>
+  <data name="txtMDFilter_ProductRoll_B" xml:space="preserve">
+    <value>產品分佈 - B數</value>
+  </data>
+  <data name="txtMDFilter_ProductRoll_TEL" xml:space="preserve">
+    <value>產品分佈 - 電投</value>
   </data>
 </root>

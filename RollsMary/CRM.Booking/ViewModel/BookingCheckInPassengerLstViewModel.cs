@@ -190,7 +190,7 @@ namespace CRM.Booking.ViewModel {
                 _ucPassengerInfoModel.BookingRefNo = result.wBookingRefNo;
                 //Open Passenger Info Page from booking page to update data
                 _ucPassengerInfoModel.GetPassengerDetailsResult = new GetPassengerDetailsByBookingId_BookingResult();
-                _ucPassengerInfoModel.GetPassengerDetailsResult.RowId = result.RowID;
+                _ucPassengerInfoModel.GetPassengerDetailsResult.RowID = result.RowID;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wAccount = result.wAccount;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wAgentCode_Display = result.wDebitAccountName;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wAirlineId = result.wAirlineId;
@@ -405,7 +405,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-       
+
         #endregion
 
         #region Function

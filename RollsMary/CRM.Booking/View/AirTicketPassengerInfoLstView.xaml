@@ -16,6 +16,7 @@
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
                 <convert:CRMMultiLookupConverter x:Key="CRMMultiLookupConverterKey" />
+                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -148,24 +149,24 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wFirstTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryFirstTakeOffDt}" />
                             <!--  第一程出發航班  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryFirstDepartFlightNo}" />
-                            <!--  最後一程出發地  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryLastDepartureAirport}">
+                            <!--  最後一程目的地/回程出發地  -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryLastAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
                                             Width="160"
                                             Style="{StaticResource TextStyle_Data}"
                                             TextWrapping="Wrap">
-                                            <Run Text="{Binding wLastDepartureAirport}" />
-                                            <Run Text="{Binding wLastDepartAirportCityCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CITY'}" />
+                                            <Run Text="{Binding wLastAirport}" />
+                                            <Run Text="{Binding wLastCityCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CITY'}" />
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <!--  最後一程出發日期/時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wLastTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryLastTakeOffDt}" />
-                            <!--  最後一程出發航班  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wLastDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryLastDepartFlightNo}" />
+                            <!--  最後一程/回程出發日期/時間  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wLastDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryLastDt}" />
+                            <!--  最後一程/回程出發航班  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wLastFlightNo}" Header="{x:Static lang:Lang.txtQueryLastFlightNo}" />
                             <!--  改票次數  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wChangeOrderCount}" Header="{x:Static lang:Lang.txtQueryChangeOrderCount}" />
                             <!--  是否待飛  -->

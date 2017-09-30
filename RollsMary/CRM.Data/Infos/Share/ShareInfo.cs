@@ -102,12 +102,12 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region Agent Auth
-        public List<GetAgentAuthList_ByAgentCodeResult> GetAgentAuthList_ByAgentCode(GetAgentAuthList_AgentCode_ShareRt pRt, ref string pMsg) {
-            List<GetAgentAuthList_ByAgentCodeResult> _rtnList = null;
+        public List<GetAgentAuthList_ByAgentCodeInResult> GetAgentAuthList_ByAgentCode(GetAgentAuthList_AgentCode_ShareRt pRt, ref string pMsg) {
+            List<GetAgentAuthList_ByAgentCodeInResult> _rtnList = null;
             try {
                 using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAgentAuthList_ByAgentCode(pRt.pAgentCode, pRt.bLangCd).ToList();
+                    _rtnList = _dc.GetAgentAuthList_ByAgentCodeIn(pRt.pAgentCode, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1084,6 +1084,61 @@ namespace CRM.Data.Infos.Share {
             } catch (Exception e) {
                 pMsg = e.Message;
                 AcsUtils.WriteEvtLog("SetDocument_Share", e);
+            }
+
+            return list;
+        }
+        #endregion
+
+        #region Booking
+        public List<GetBooking_ShareResult> GetBooking(GetBooking_ShareRt pRt, ref string pMsg) {
+            List<GetBooking_ShareResult> list = null;
+
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetBooking_Share(pRt.pBookingRid).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetBooking", e);
+            }
+
+            return list;
+        }
+
+        public List<GetRoomBookingDetails_ShareResult> GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt, ref string pMsg) {
+            List<GetRoomBookingDetails_ShareResult> list = null;
+
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetRoomBookingDetails_Share(pRt.pOrderNo, pRt.pDate, pRt.pDebitCounterRid, pRt.pHotelRid, pRt.pDebitAgentCodeIn, pRt.pRequestAgentCodeIn, pRt.pRequestDeptCd,
+                        pRt.pFollowUpDeptCd, pRt.pBookerTel, pRt.pRoomRid, pRt.pRoomSerialNo, pRt.pReceiptNo, pRt.pConfirmNo, pRt.pRoomNo, pRt.pGetKeyMethod,
+                        pRt.pHasClientGetKey, pRt.pGetKeyPasscode, pRt.pCheckInDate, pRt.pNote, pRt.pHotelBookingRID, pRt.pRoomBookingRID, pRt.pTravelPkgRid,
+                        pRt.pBookingStatus, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetRoomBookingDetails", e);
+            }
+
+            return list;
+        }
+
+        public List<GetHotelRequestByRid_ShareResult> GetHotelRequestByRid(GetHotelRequestByRid_ShareRt pRt, ref string pMsg) {
+            List<GetHotelRequestByRid_ShareResult> list = null;
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetHotelRequestByRid_Share(pRt.pRowId).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetHotelRequestDtl", e);
             }
 
             return list;

@@ -19,12 +19,14 @@ AS
 
         WITH    tResult
                   AS ( SELECT   hrd.RowID ,
+								mh.RowID AS wHotelRid,
                                 hrd.wHotelCode ,
                                 hrd.wCounterRid ,
                                 mh.wName AS HotelName ,
                                 wTotalProvideRoomQty AS AssignedQty ,
                                 hrd.wSeqNo ,
-                                CONVERT(BIT, 1) AS IsVisible
+                                CONVERT(BIT, 1) AS IsVisible,
+								CONVERT(BIT, 1) AS isEnabledReject
                        FROM     mHotel mh
                                 INNER JOIN eHotelRequestDtl hrd ON hrd.wHotelCode = mh.wCode
                                                               AND mh.wStatus = 'A'
@@ -40,7 +42,8 @@ AS
                                   AND ( @pwHotelRequestID IS NULL
                                         OR hrd.wHotelRequestRid = @pwHotelRequestID
                                       )
-                                  AND ( hrd.wIsReject = 'N' )
+								  --不管是否拒絕派房都返回要求酒店
+                                  --AND ( hrd.wIsReject = 'N' )
                                 )
 			--AND
 			--(	@pwLangCd = '' 

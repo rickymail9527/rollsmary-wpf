@@ -69,8 +69,8 @@ namespace CRM.Data.Infos.Share.Tests {
 
         [Test()]
         public void GetAgentAuthList_ByAgentCodeTest() {
-            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAgentAuthList_ByAgentCodeResult)),
-              RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAgentAuthList_ByAgentCode", "CRM"), new List<string>());
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAgentAuthList_ByAgentCodeInResult)),
+              RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAgentAuthList_ByAgentCodeIn", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));

@@ -23,6 +23,8 @@ AS
         WITH    cteData
                   AS ( SELECT   uq.RowID ,
                                 uq.wAgentCodeIn ,
+								uq.wBookingRid,
+								uq.wBookingType,
                                 uq.wDeptCd ,
                                 uq.wCompNo ,
 								uq.wCounterRid ,
@@ -85,6 +87,6 @@ AS
             ORDER BY d.wUpdDt DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 	FETCH NEXT @pPageSize ROWS ONLY
-        OPTION  ( RECOMPILE );
+    OPTION  ( RECOMPILE );
 
     END;

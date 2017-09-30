@@ -4,7 +4,7 @@ CREATE PROCEDURE [spa].[SetGift]
       @pXML XML ,
       @pMainCompNo INT ,
       @pTestMode INT = 0 , -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
-      @pNonceToken VARCHAR(64) = '' ,
+      @pNonceToken VARCHAR(64) ,
       @pReturnResultSet CHAR(1) = 'N' ,
       @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) OUTPUT
@@ -14,7 +14,9 @@ CREATE PROCEDURE [spa].[SetGift]
 DECLARE @pErrCode INT ,
     @pErrMsg NVARCHAR(200);
 EXEC spa.SetGift @pXML = 
-	N'<DataSet><Record RowID="0" wCompNo="10" wCageCodeIn="1000000001" wDeptCd="SEC" wStaffRid="1" wAgentCodeIn="1000010180" wDate="2017-05-01 00:00:00.000000" wRecipient="測試" wCurrCode="HKD" wAmount="23" wType="01" wSubType="0104" wRemark="測試" wRefBookingRid="0" wRefStockSalesRid="0" wStatus="A" wCrtDt="2017-05-29 16:28:13.681430" wCrtBy="1000002505" wUpdDt="2017-05-29 16:28:13.682430" wUpdBy="1000002505" wBookingRefNo=""/></DataSet>', -- xml
+	N'<DataSet>
+  <Record RowID="10000000001012" wRefBookingRid="123" wRefTableName="" wRefTableRid="0" wOriActionType="" wReqCounterRid="10000000010003" wCompNo="19" wCageCodeIn="" wReqDeptCd="CAGE" wReqStaffRid="1000000380" wReqAgentCodeIn="1000013269" wDate="2017-09-20 00:00:00.000000" wRecipient="Testing......" wCurrCode="HKD" wAmount="10.0000" wType="02" wSubType="0204" wRemark="test" wEventCodeRid="0" wStatus="A" wCrtDt="2017-09-20 16:22:49.658887" wCrtBy="1000000124" wUpdDt="2017-09-20 16:48:46.149520" wUpdBy="1000000124" RecordState="U" />
+</DataSet>', -- xml
     @pMainCompNo = 10, -- int
     @pTestMode = 0, -- int
     @pNonceToken = '', -- varchar(64)
@@ -30,11 +32,12 @@ AS
         SET XACT_ABORT ON;
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-		-- FOR DBML
-		--SELECT  
-		--	RowID = CAST(0 AS BIGINT)
-		--RETURN;
-		-- 
+		----------result set-----------
+		--DECLARE @sResultSet TABLE (
+		--  RowID  BIGINT
+		--)     
+		--SELECT * FROM @sResultSet; RETURN
+		---------end result set--------
 
         DECLARE @sThisTableName VARCHAR(50) = 'eGift' ,
             @sBeginTranCount INT = 0 ,
@@ -54,36 +57,42 @@ AS
                 *
         INTO    #sDataSet_SetGift
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-	WITH (
-         RowID BIGINT, wCompNo INT, wCageCodeIn VARCHAR(14), wDeptCd VARCHAR(30), wStaffRid BIGINT, 
-		 wAgentCodeIn VARCHAR(14), wDate DATE, wRecipient NVARCHAR(50), wCurrCode VARCHAR(6), 
-		 wAmount NUMERIC(18, 4), wType VARCHAR(30), wSubType VARCHAR(30), wRemark NVARCHAR(500), 
-		 wRefBookingRid BIGINT, wRefStockSalesRid BIGINT, wStatus CHAR(1), wCrtDt DATETIME2, 
-		 wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1),
-
-		 wBookingRefNo VARCHAR(30)
-	); 
+		WITH (
+         RowID BIGINT, wRefBookingRid BIGINT, wRefTableName VARCHAR(50), wRefTableRid BIGINT,  wOriActionType VARCHAR(50), wReqCounterRid BIGINT, wCompNo INT, wCageCodeIn VARCHAR(14), wReqDeptCd VARCHAR(30), wReqStaffRid BIGINT, wReqAgentCodeIn VARCHAR(14), wDate DATE, wRecipient NVARCHAR(50), wCurrCode VARCHAR(6), wAmount NUMERIC(18, 4), wType VARCHAR(30), wSubType VARCHAR(30), wReasonCd VARCHAR(30), wRemark NVARCHAR(500), wEventCodeRid BIGINT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;
 
-			-- Validate BookingRefNo
+			
+			-- Validate wRefBookingRid
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetGift tmp
-                                LEFT JOIN dbo.eBooking b ON tmp.wBookingRefNo = b.wRefNo
-                        WHERE   tmp.wBookingRefNo != ''
+                                LEFT JOIN dbo.eBooking b ON tmp.wRefBookingRid = b.RowID
+                        WHERE   ISNULL(tmp.wRefBookingRid, 0) > 0
                                 AND b.RowID IS NULL )
                 BEGIN
-                    THROW 50001, 'Booking reference number not exists', 1;
-                END;
+                    ;
+                    THROW  50001, 'Booking reference number not exists', 1;				
+                END;			
 
-			-- Update RefBookingRid
-            UPDATE  tmp
-            SET     wRefBookingRid = b.RowID
-            FROM    #sDataSet_SetGift tmp
-                    INNER JOIN dbo.eBooking b ON tmp.wBookingRefNo = b.wRefNo;
+			-- Set Cage Code In
+            WITH    cteCageList
+                      AS ( SELECT   m.wCompNo ,
+                                    MIN(m.wCageCodeIn) AS wCageCodeIn
+                           FROM     RollsMary.dbo.mCage m
+                                    INNER JOIN #sDataSet_SetGift e ON e.wCompNo = m.wCompNo
+                           WHERE    m.wStatus = 'A'
+                           GROUP BY m.wCompNo
+                         )
+                UPDATE  e
+                SET     e.wCageCodeIn = cg.wCageCodeIn
+                FROM    #sDataSet_SetGift e
+                        INNER JOIN cteCageList cg ON e.wCompNo = cg.wCompNo;
+			
+		
+			
         		
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetGift
@@ -93,6 +102,7 @@ AS
                     UPDATE  #sDataSet_SetGift
                     SET     RowID = 0
                     WHERE   RecordState = 'I';
+
                     SELECT  @sRecCount = COUNT(*)
                     FROM    #sDataSet_SetGift;
 
@@ -103,8 +113,7 @@ AS
                                         WHERE   RecordState = 'I'
                                                 AND wRowNum = @sRuningIndex )
                                 BEGIN
-                                    EXEC spq.GetRowID @pMainCompNo,
-                                        @sThisTableName, @sRowID OUTPUT;
+                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
                                     UPDATE  #sDataSet_SetGift
                                     SET     RowID = @sRowID
                                     WHERE   wRowNum = @sRuningIndex;
@@ -114,20 +123,25 @@ AS
 
                     INSERT  INTO [dbo].[eGift]
                             ( RowID ,
+                              wRefBookingRid ,
+                              wRefTableName ,
+                              wRefTableRid ,
+                              wOriActionType ,
+                              wReqCounterRid ,
                               wCompNo ,
                               wCageCodeIn ,
-                              wDeptCd ,
-                              wStaffRid ,
-                              wAgentCodeIn ,
+                              wReqDeptCd ,
+                              wReqStaffRid ,
+                              wReqAgentCodeIn ,
                               wDate ,
                               wRecipient ,
                               wCurrCode ,
                               wAmount ,
                               wType ,
                               wSubType ,
+                              wReasonCd ,
                               wRemark ,
-                              wRefBookingRid ,
-                              wRefStockSalesRid ,
+                              wEventCodeRid ,
                               wStatus ,
                               wCrtDt ,
                               wCrtBy ,
@@ -135,20 +149,25 @@ AS
                               wUpdBy
                             )
                             SELECT  RowID ,
+                                    wRefBookingRid ,
+                                    wRefTableName ,
+                                    wRefTableRid ,
+                                    wOriActionType ,
+                                    wReqCounterRid ,
                                     wCompNo ,
                                     wCageCodeIn ,
-                                    wDeptCd ,
-                                    wStaffRid ,
-                                    wAgentCodeIn ,
+                                    wReqDeptCd ,
+                                    wReqStaffRid ,
+                                    wReqAgentCodeIn ,
                                     wDate ,
                                     wRecipient ,
                                     wCurrCode ,
                                     wAmount ,
                                     wType ,
                                     wSubType ,
+                                    wReasonCd ,
                                     wRemark ,
-                                    wRefBookingRid ,
-                                    wRefStockSalesRid ,
+                                    wEventCodeRid ,
                                     wStatus ,
                                     wCrtDt ,
                                     wCrtBy ,
@@ -161,22 +180,28 @@ AS
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetGift
                         WHERE   RecordState = 'U' )
-                BEGIN
+                BEGIN              
+				 
                     UPDATE  g_t
-                    SET     wCompNo = tmp.wCompNo ,
+                    SET     wRefBookingRid = tmp.wRefBookingRid ,
+                            wRefTableName = tmp.wRefTableName ,
+                            wRefTableRid = tmp.wRefTableRid ,
+                            wOriActionType = tmp.wOriActionType ,
+                            wReqCounterRid = tmp.wReqCounterRid ,
+                            wCompNo = tmp.wCompNo ,
                             wCageCodeIn = tmp.wCageCodeIn ,
-                            wDeptCd = tmp.wDeptCd ,
-                            wStaffRid = tmp.wStaffRid ,
-                            wAgentCodeIn = tmp.wAgentCodeIn ,
+                            wReqDeptCd = tmp.wReqDeptCd ,
+                            wReqStaffRid = tmp.wReqStaffRid ,
+                            wReqAgentCodeIn = tmp.wReqAgentCodeIn ,
                             wDate = tmp.wDate ,
                             wRecipient = tmp.wRecipient ,
                             wCurrCode = tmp.wCurrCode ,
                             wAmount = tmp.wAmount ,
                             wType = tmp.wType ,
                             wSubType = tmp.wSubType ,
+                            wReasonCd = tmp.wReasonCd ,
                             wRemark = tmp.wRemark ,
-                            wRefBookingRid = tmp.wRefBookingRid ,
-                            wRefStockSalesRid = tmp.wRefStockSalesRid ,
+                            wEventCodeRid = tmp.wEventCodeRid ,
                             wStatus = tmp.wStatus ,
                             wCrtDt = tmp.wCrtDt ,
                             wCrtBy = tmp.wCrtBy ,
@@ -187,16 +212,18 @@ AS
                     WHERE   tmp.RecordState = 'U';
                 END;
 
+
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetGift
                         WHERE   RecordState = 'D' )
                 BEGIN			
-                    UPDATE  g
-                    SET     g.wStatus = 'T' ,
-                            g.wUpdDt = @sNow ,
-                            g.wUpdBy = tmp.wUpdBy
-                    FROM    dbo.eGift g
-                            INNER JOIN #sDataSet_SetGift tmp ON g.RowID = tmp.RowID;
+                    --;THROW 70002, 'Deleted operation is not allowed', 1;
+                    UPDATE  g_t
+                    SET     wStatus = 'T' ,
+                            wUpdDt = @sNow
+                    FROM    [dbo].[eGift] g_t
+                            INNER JOIN #sDataSet_SetGift tmp ON g_t.RowID = tmp.RowID
+                    WHERE   tmp.RecordState = 'D';
                 END;          
 
             IF @sBeginTranCount = 0
@@ -210,43 +237,43 @@ AS
 
 			-- Return RowID List
             IF @pReturnResultSet = 'Y'
-                SELECT  RowID
-                FROM    #sDataSet_SetGift;
-
+                BEGIN
+                    SELECT  RowID
+                    FROM    #sDataSet_SetGift;
+                END;
         END TRY
-        BEGIN CATCH
+        BEGIN CATCH		
             DECLARE @sErrorNum INT ,
                 @sCatchErrorMessage NVARCHAR(4000) ,
                 @xstate INT ,
                 @sProcedureName VARCHAR(100) ,
                 @sRtnCodeLog INT ,
                 @sErrMessageLog NVARCHAR(4000);
-        
+
             SET @sErrorNum = ERROR_NUMBER();
+            SET @pErrCode = ERROR_NUMBER();
             SET @sCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @sProcedureName = OBJECT_NAME(@@PROCID);
-		
+			
+         
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 70001;
                 END;
 
             SET @pErrMsg = CONCAT('(', @sErrorNum, ') ', @sCatchErrorMessage);
-
+			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-
+					
                     -- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
-                        @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
             ELSE
-                THROW;             			
-                              
+                THROW;             			                              
         END CATCH;
 
         EXEC sp_xml_removedocument @sDocHandle;

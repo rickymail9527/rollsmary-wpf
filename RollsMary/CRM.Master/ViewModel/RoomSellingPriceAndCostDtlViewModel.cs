@@ -588,7 +588,7 @@ namespace CRM.Master.ViewModel {
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
                     _hotelRoomLst = _u.wLst.Where(hr => hr.wHotelRid == HotelId).ToList();
                     foreach (GetHotelRoom_MasterResult item in _hotelRoomLst) {
-                        _roomLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
+                        _roomLst.Add(new Option { Title = item.wHotelEname + " - " + item.wName, Key = item.RowID.ToString() });
                     }
                     RoomLst = _roomLst;
                     if (RoomLst.Count > 0) {
@@ -613,7 +613,7 @@ namespace CRM.Master.ViewModel {
 
             if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
                 foreach (GetHotel_MasterResult item in _u.wLst) {
-                    _hotelLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
+                    _hotelLst.Add(new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() });
                 }
                 HotelLst = new ObservableCollection<Option>(from i in _hotelLst orderby i.Title select i);
             }

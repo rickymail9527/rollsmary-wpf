@@ -19,6 +19,8 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -390,7 +392,8 @@
                                                 IsEnabled="{Binding IsEnableCurrency}"
                                                 ItemsSource="{Binding CurrencyLst}"
                                                 SelectedValue="{Binding ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wCurrCode, Mode=TwoWay}"
-                                                SelectedValuePath="Key" Visibility="Hidden"/>
+                                                SelectedValuePath="Key"
+                                                Visibility="Hidden" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Style="{StaticResource StackPanelMargin}">
                                             <TextBlock Style="{StaticResource LabelStyle}">
@@ -487,7 +490,7 @@
                             </DockPanel>
                             <StackPanel
                                 DockPanel.Dock="Top"
-                                IsEnabled="{Binding IsEnable}"
+                                IsEnabled="{Binding IsEnableFlightDetail}"
                                 Orientation="Vertical">
                                 <Border
                                     Margin="0,4,4,4"

@@ -1135,6 +1135,26 @@ namespace CRM.Share.Service {
             return _rtn;
         }
         #endregion
+
+        #region Booking
+        public GetBooking_ShareRp GetBooking(GetBooking_ShareRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetBooking(pRt);
+            }
+        }
+
+        public GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetRoomBookingDetails(pRt);
+            }
+        }
+
+        public GetHotelRequestByRid_ShareRp GetHotelRequestByRid(GetHotelRequestByRid_ShareRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetHotelRequestByRid(pRt);
+            }
+        }
+        #endregion
     }
 }
 

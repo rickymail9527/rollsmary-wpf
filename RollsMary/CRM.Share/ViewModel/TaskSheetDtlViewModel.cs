@@ -285,12 +285,24 @@ namespace CRM.Share.ViewModel {
                         if (refBooking.RefRowId > 0 && !string.IsNullOrWhiteSpace(refBooking.RefNo))
                             this.BookingRefNo = refBooking.RefNo;
 
-                        if (refBooking.RefType == "ehotelrequest")
+                        if (refBooking.RefType == "eHotelRequestDtl")
                             TitleName = Lang.wAssignRemark;
+                    }
+                } else {
+                    if (ParamIn.bPageActionType?.ToString() == "eHotelRequestDtl") {
+                        TitleName = Lang.wAssignRemark;
                     }
                 }
             } else {
-                if (ParamIn.bPageActionType?.ToString() == "eHotelRequest") {
+                if (ParamIn.bPageActionType?.ToString() == "eHotelRequestDtl") {
+                    //从查询列表进入
+                    if (ParamIn.bType?.ToString() == "Lst") {
+                        IsShow = "Collapsed";
+                    }
+                    if (ParamIn.bType?.ToString() == "Edit") {
+                        UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                    }
+
                     TitleName = Lang.wAssignRemark;
                     //从酒店查询-- 拒绝派房 进入
                     IsServiceCounterEnable = false;
@@ -301,10 +313,9 @@ namespace CRM.Share.ViewModel {
                     TaskSheetResultData.wUsrRid = (long)LoginInfo.wUserRid;
                     TaskSheetResultData.wDate = DateTime.UtcNow.AddHours(8);
                     TaskSheetResultData.wStatus = 'A';
-                    TaskSheetResultData.wTaskSheetStatus = "P";
-                    //TaskSheetResultData.wRelatedRid = ParamIn.bRowID;
-                    TaskSheetResultData.wRelatedType = "eHotelRequest";
-                    UcAgentVM.wAgentCodeIn = "";
+                    TaskSheetResultData.wTaskSheetStatus = "C";
+                    TaskSheetResultData.wRelatedType = "eHotelRequestDtl";
+                    TaskSheetResultData.wTaskType = "030";
                     if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
                         if (LoginInfo.wServiceCounterRid > 0) {
                             ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
@@ -625,7 +636,7 @@ namespace CRM.Share.ViewModel {
 
         private bool SaveResults() {
             try {
-                if (ParamIn.bPageActionType != null && ParamIn.bPageActionType.ToString() == "eHotelRequest") {
+                if (ParamIn.bActionType == ActionType.INSERT && ParamIn.bPageActionType != null && ParamIn.bPageActionType.ToString() == "eHotelRequestDtl") {
                     TaskSheetResultData.wUpdBy = base.UpdateUserRid ?? 0;
                     TaskSheetResultData.wUpdDt = RollsMary.Share.Utils.Now;
 
@@ -642,12 +653,11 @@ namespace CRM.Share.ViewModel {
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
                     List<GetTaskSheetResult> lst = ParamIn.bData as List<GetTaskSheetResult>;
                     GetTaskSheetResult[] _lst = new GetTaskSheetResult[lst.Count()];
-                    //foreach (GetTaskSheetResult tmpTaskSheetResultData in lst) {
                     for (int i = 0; i < lst.Count(); i++) {
                         GetTaskSheetResult tmp = new GetTaskSheetResult();
                         Utils.CopyClassProperties(TaskSheetResultData, ref tmp);
                         tmp.wRelatedRid = lst[i].wRelatedRid;
-                        tmp.wHotelRid = lst[i].wHotelRid;
+                        tmp.wRelateAgentCodeIn = lst[i].wRelateAgentCodeIn;
                         _lst[i] = tmp;
                     }
                     _rt.pData = _lst;
@@ -715,5 +725,16 @@ namespace CRM.Share.ViewModel {
         }
 
         #endregion Enable
+
+        #region Visibility
+        private string __isShow = "Visible";
+
+        public string IsShow {
+            get { return this.__isShow; }
+            set {
+                Set(() => IsShow, ref __isShow, value);
+            }
+        }
+        #endregion
     }
 }

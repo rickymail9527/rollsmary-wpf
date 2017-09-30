@@ -89,10 +89,7 @@ AS
                                 ebr.wHotelBookingRid ,
                                 mh.wName AS wHotelName ,
                                 mhr.wName AS wHotelRoomName ,
-                                CONCAT(eb.wRefNo, '-',
-                                       REPLICATE('0',
-                                                 3 - LEN(RTRIM(ebr.wSeqNo)))
-                                       + RTRIM(ebr.wSeqNo)) AS wBookingNo ,
+                                etb.wRefNo,
                                 ebr.wRequestRid ,
                                 dbo.fnGetPersonNamesByRoomBookingID(ebr.RowID,
                                                               @pLangCd) AS wClient ,
@@ -154,7 +151,7 @@ AS
                                 ebr.wUnqualifiedRid ,
                                 lu.wTitle AS wRoomBoookingStatusName ,
                                 ebr.wCounterRid ,
-                                mh.wIsBase ,
+                                ISNULL(mh.wIsBase, '') wIsBase ,
                                 ebr.wCancelDebitDt ,
                                 ebr.wCancelReasonCd ,
                                 ebr.wCancelBy ,
@@ -208,6 +205,7 @@ AS
                                                       )
                                                 )
                                 ) ebr
+								INNER JOIN dbo.eBooking etb ON etb.RowID = ebr.wBookingRid
                                 LEFT JOIN dbo.mLookUp luppt ON luppt.wCode = ebr.wPaymentMethod
                                                               AND luppt.wLangCd = @pLangCd
                                                               AND luppt.wType = 'PAYMENT_TYPE_HOTEL'
@@ -223,7 +221,7 @@ AS
                                 LEFT JOIN mLookUp lu ON lu.wCode = ebr.wBookingStatus
                                                         AND lu.wLangCd = @pLangCd
                                                         AND lu.wType = 'ROOM_BOOKING_STATUS'
-                                INNER JOIN mHotel mh ON mh.RowID = ebr.wHotelRid
+                                LEFT JOIN mHotel mh ON mh.RowID = ebr.wHotelRid
                                 INNER JOIN eBookingHotel ebh ON ebh.RowID = ebr.wHotelBookingRid
                                 LEFT JOIN eHotelRequest hr ON hr.RowID = ebh.wRequestRid
                                 INNER JOIN eBooking eb ON eb.RowID = ebh.wBookingRid

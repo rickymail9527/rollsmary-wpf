@@ -1,6 +1,6 @@
 ﻿CREATE TABLE [dbo].[eCounterLog] (
     [RowID]              BIGINT          NOT NULL,
-    [wCompNo]            INT             NOT NULL,
+    [wCompNo]            INT             CONSTRAINT [DF_eCounterLog_wCompNo] DEFAULT ((0)) NOT NULL,
     [wDeptCd]            VARCHAR (30)    NOT NULL,
     [wUserRid]           BIGINT          NOT NULL,
     [wType]              NVARCHAR (50)   NOT NULL,
@@ -17,9 +17,11 @@
     [wCrtBy]             BIGINT          NOT NULL,
     [wUpdDt]             DATETIME2 (7)   CONSTRAINT [DF__eCounterL__wUpdD__0DD09EEF] DEFAULT (getdate()) NOT NULL,
     [wUpdBy]             BIGINT          NOT NULL,
-    [wCounterRid]        BIGINT          NOT NULL,
+    [wCounterRid]        BIGINT          CONSTRAINT [DF_eCounterLog_wCounterRid] DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK__eCounter__FFEE7451AB14BFBF] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

@@ -51,6 +51,7 @@ namespace CRM.Booking.ViewModel {
         private IShareRepository __shareRepository;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<long>> __ticketCollectionCdXMLKeys;
+        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
         private List<MultipleSelection<string>> __ticketTypeXMLKeys;
         private long? __routeRidKey = 0;
         private long? __travelAgencyRidKey = 0;
@@ -63,7 +64,6 @@ namespace CRM.Booking.ViewModel {
         private string __refNoKey = string.Empty;
         private string __reqAgentCodeInKey = string.Empty;
         private string __reqDeptCodeKey = string.Empty;
-        private string __statusKey1 = string.Empty;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -374,15 +374,15 @@ namespace CRM.Booking.ViewModel {
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
-                            pName = "pBookingStatus",
+                            pName = "pBookingStatusXML",
                             pControl = SearchControl.UcList10,
                             pUcList_ItemListName = Lang.wStatus,
                             pVisibility = true,
                             pSeq = 17,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = StatusLst.ToList(),
-                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                            pUcList_ShowType = UcListShowType.ComboBox
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.ListBox
                         });
 
                     // Assign ItemList later in Preload()
@@ -689,7 +689,7 @@ namespace CRM.Booking.ViewModel {
                 pTicketTypeXML = __ticketTypeXMLKeys.ToArray(),
                 pBookingRefRid = 0,
                 pSort = SortedCustomQueryColumn,
-                pStatus = __statusKey1,
+                pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
@@ -844,7 +844,7 @@ namespace CRM.Booking.ViewModel {
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = Helper.Utils.GetLookupList("FERRY_STATUS");
+                StatusLst = Helper.Utils.GetLookupList("FERRY_STATUS", false);
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -1136,6 +1136,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void GetFilterResult(bool pIsInit) {
+            __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
             __classCdKey = null;
             __debitAgentCodeInKey = null;
             __debitCounterRidXMLKeys = new List<MultipleSelection<long>>();
@@ -1149,7 +1150,6 @@ namespace CRM.Booking.ViewModel {
             __reqAgentCodeInKey = null;
             __reqDeptCodeKey = null;
             __routeRidKey = null;
-            __statusKey1 = null;
             __ticketCollectionCdXMLKeys = new List<MultipleSelection<long>>();
             __ticketTypeXMLKeys = new List<MultipleSelection<string>>();
             __toDebitDtKey = null;
@@ -1166,7 +1166,6 @@ namespace CRM.Booking.ViewModel {
                 __reqAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
                 __reqDeptCodeKey = __spvm.UcList3VM.Key;
                 __routeRidKey = long.Parse(__spvm.UcList1VM.Key ?? "0");
-                __statusKey1 = __spvm.UcList10VM.Key;
                 __travelAgencyRidKey = long.Parse(__spvm.UcList5VM.Key);
 
                 if (__spvm.UcDateTimePeriodVM.wFmDate != null)
@@ -1195,6 +1194,8 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 __spvm.UcList6VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __ticketTypeXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
+
+                __spvm.UcList10VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
 
                 if (__spvm.UcList9VM.Key == "Y")
                     __isTicketCollectedKey = "true";

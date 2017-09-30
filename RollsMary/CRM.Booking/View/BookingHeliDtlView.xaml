@@ -26,6 +26,10 @@
                 <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
                 <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+                <convert:CRMConverterGroup x:Key="CRMConverterGroupKey">
+                    <convert:CRMPassengerStatusConverter />
+                    <convert:CRMLookupConverter />
+                </convert:CRMConverterGroup>
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -375,7 +379,7 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wPersonRole}" Header="{x:Static lang:Lang.wIdtyClient}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocTypeName}" Header="{x:Static lang:Lang.wTravelDocumentType}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wTravelDocNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMConverterGroupKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                     </GridView>
                                 </b:ListViewEx.View>

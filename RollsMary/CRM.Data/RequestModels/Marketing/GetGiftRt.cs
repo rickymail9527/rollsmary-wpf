@@ -6,5 +6,7 @@ namespace CRM.Data.RequestModels.Marketing {
     public class GetGiftRt : BaseRt {
         [DataMember]
         public long pRowID { get; set; } = 0;
+        [DataMember]
+        public string pLangCd { get; set; }
     }
 }

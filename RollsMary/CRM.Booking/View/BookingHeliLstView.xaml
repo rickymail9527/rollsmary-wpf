@@ -15,6 +15,7 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -82,22 +83,22 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
                             <!--  扣數櫃台  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounterName}" Header="{x:Static lang:Lang.txtQueryDebitServiceCounterName}" />
-                            <!--  要求部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
-                            <!--  要求同事  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
-                            <!--  跟進部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
-                            <!--  跟進同事  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                             <!--  扣數戶口  -->
                             <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
+                            <!--  扣數戶口名稱  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryAgentCodeByName}" />
                             <!--  使用戶口  -->
                             <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
-                            <!--  供應商  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wBookingLocation, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HELICOPTER_BOOKING_LOCATION'}" Header="{x:Static lang:Lang.txtQueryBookingLocation}" />
+                            <!--  使用戶口名稱  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryReqAgentCodeByName}" />
+                            <!--  代訂人  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wAsstBooker}" Header="{x:Static lang:Lang.txtQueryAsstBooker}" />
+                            <!--  代訂人電話  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wAssBookerTel}" Header="{x:Static lang:Lang.txtQueryAsstBookerTel}" />
                             <!--  單號/確認號  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.txtQueryOrderNo}" />
+                            <!--  供應商  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wBookingLocation, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HELICOPTER_BOOKING_LOCATION'}" Header="{x:Static lang:Lang.txtQueryBookingLocation}" />
                             <!--  航線  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryRoute}">
                                 <GridViewColumn.CellTemplate>
@@ -123,8 +124,6 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
                             <!--  備註  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
-                            <!--  狀態  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HELICOPTER_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                             <!--  包機  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsCharteredFlight}">
                                 <GridViewColumn.CellTemplate>
@@ -133,6 +132,14 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
+                            <!--  要求部門  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
+                            <!--  要求同事  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
+                            <!--  跟進部門  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
+                            <!--  跟進同事  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                             <!--  經手人  -->
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdByCName"
@@ -140,6 +147,10 @@
                                 Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                             <!--  經手日期  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                            <!--  狀態  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HELICOPTER_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                            <!--  活動代碼  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wEventCodeByName}" Header="{x:Static lang:Lang.txtQueryEventCodeByName}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

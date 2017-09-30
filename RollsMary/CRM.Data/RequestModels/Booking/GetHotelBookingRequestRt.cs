@@ -25,6 +25,9 @@ namespace CRM.Data.RequestModels.Booking {
         public string pHotelRequest { get; set; }
 
         [DataMember]
+        public long? pHotelRequestRid { get; set; }
+
+        [DataMember]
         public Int32? pNumberOfRoom { get; set; }
 
         [DataMember]

@@ -381,8 +381,8 @@ namespace CRM.Master.ViewModel {
                     case "ecomplaint":
                         refItem = await this.LoadRelatedComplaint(log.wRelatedRid.Value);
                         break;
-                    case "ehotelrequest":
-                        refItem = this.LoadRelatedHotelRequest(log.wRelatedRid.Value, log.wRelatedRidByNo);
+                    case "ehotelrequestdtl":
+                        refItem = await this.LoadRelatedHotelRequest(log.wRelatedRid.Value, log.wRelatedRidByNo);
                         break;
                     default:
                         break;
@@ -442,7 +442,7 @@ namespace CRM.Master.ViewModel {
                 if (item != null) {
                     return new TaskSheetRelatedModel {
                         RefRowId = item.RowID,
-                        RefNo = item.wBookingNo,
+                        RefNo = item.wRefNo,
                         RefType = "ebookingroom"
                     };
                 }
@@ -471,12 +471,24 @@ namespace CRM.Master.ViewModel {
             return null;
         }
 
-        private TaskSheetRelatedModel LoadRelatedHotelRequest(long refRowId, string refNo) {
-            return new TaskSheetRelatedModel {
-                RefRowId = refRowId,
-                RefNo = refNo,
-                RefType = "ehotelrequest"
+        private async Task<TaskSheetRelatedModel> LoadRelatedHotelRequest(long refRowId, string refNo) {
+            var request = new GetHotelRequestDtlByRidRt {
+                pRowId = refRowId
             };
+
+            var response = await Task.Factory.StartNew(() => this.repository.GetHotelRequestDtlByRid(request));
+            if (response.msg == "OK") {
+                var item = response.wLst?.FirstOrDefault();
+                if (item != null) {
+                    return new TaskSheetRelatedModel {
+                        RefRowId = item.wHotelRequestRid,
+                        RefNo = refNo,
+                        RefType = "ehotelrequestdtl"
+                    };
+                }
+            }
+
+            return null;
         }
 
         private void ShowRelatedView(ModelBase model) {
@@ -680,25 +692,28 @@ namespace CRM.Master.ViewModel {
                     break;
                 //房間預訂
                 case "ebookingroom": {
-                        var request = new GetRoomBookingDetailsRt() {
-                            pRoomBookingRID = rowId,
-                            bLangCd = LoginInfo.wUsrSysLang
-                        };
-                        var response = await this.repository.GetRoomBookingDetailsAsync(request);
-                        var item = response.wLst?.FirstOrDefault();
-                        if (item != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", item, item.RowID, "WorkLogLst");
+                        //var request = new GetRoomBookingDetailsRt() {
+                        //    pRoomBookingRID = rowId,
+                        //    bLangCd = LoginInfo.wUsrSysLang
+                        //};
+                        //var response = await this.repository.GetRoomBookingDetailsAsync(request);
+                        //var item = response.wLst?.FirstOrDefault();
+                        //if (item != null)
+                        //this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", item, item.RowID, "WorkLogLst");
+                        this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", rowId, rowId, "WorkLogLst");
                     }
                     break;
-                case "ehotelrequest": {
-                        var request = new GetHotelBookingRequestRt {
-                            pHotelRequestRid = rowId,
-                            bLangCd = LoginInfo.wUsrSysLang
-                        };
-                        var response = await Task.Factory.StartNew(() => this.repository.GetHotelBookingRequest(request));
-                        var item = response.wLst?.FirstOrDefault();
-                        if (item != null)
-                            this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.HotelBookingRequestAssignView", item, item.RowID, "WorkLogLst");
+                //酒店查詢
+                case "ehotelrequestdtl": {
+                        //var request = new GetHotelBookingRequestRt {
+                        //    pHotelRequestRid = rowId,
+                        //    bLangCd = LoginInfo.wUsrSysLang
+                        //};
+                        //var response = await Task.Factory.StartNew(() => this.repository.GetHotelBookingRequest(request));
+                        //var item = response.wLst?.FirstOrDefault();
+                        //if (item != null)
+                        //    this.TryShowRelatedView(response.msg, "CRM.Booking.dll", "CRM.Booking.View.HotelBookingRequestAssignView", item, item.RowID, "WorkLogLst");
+                        this.TryShowRelatedView("OK", "CRM.Booking.dll", "CRM.Booking.View.HotelBookingRequestAssignView", rowId, rowId, "WorkLogLst");
                     }
                     break;
                 default:

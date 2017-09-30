@@ -6,7 +6,7 @@ namespace CRM.Share.Model {
     public class AdditionalExpensesDetails {
 
         //关联客户消费
-        public long wPersonRid { get; set; }
+        public string wPersonRid { get; set; }
 
         public DateTime? wDebitDate { get; set; }
 

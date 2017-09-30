@@ -28,6 +28,7 @@ namespace CRM.Master.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<HotelRoomNameSettingDtlViewModel>(TypeKey);
             /**************************************************************/
         }
+
         #region private properties
         private IMasterRepository __repository;
         private GetHotelRoom_MasterResult _oldHotelRoomResult;
@@ -59,7 +60,6 @@ namespace CRM.Master.ViewModel {
                 RaisePropertyChanged("SequenceNo");
             }
         }
-
 
         private ObservableCollection<Option> __hotelLst;
         public ObservableCollection<Option> HotelLst {
@@ -107,6 +107,7 @@ namespace CRM.Master.ViewModel {
                 RaisePropertyChanged("IsActive");
             }
         }
+
         private Option __selectedHotel;
         public Option SelectedHotel {
             get {
@@ -117,6 +118,7 @@ namespace CRM.Master.ViewModel {
                 if (HotelRoomResultData != null) { HotelRoomResultData.wHotelRid = value != null ? Convert.ToInt64(value.Key) : 0; }
             }
         }
+
         public HotelRoomNameSettingDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
         }
@@ -150,7 +152,7 @@ namespace CRM.Master.ViewModel {
                     }
                     HotelRoomResultData.RowID = _hotelRoomResult.RowID;
                     HotelRoomResultData.wHotelRid = _hotelRoomResult.wHotelRid;
-                    HotelRoomResultData.wCode = _hotelRoomResult.wCode;
+                    HotelRoomResultData.wHotelEname = _hotelRoomResult.wHotelEname;
                     HotelRoomResultData.wName = _hotelRoomResult.wName;
                     HotelRoomResultData.wEname = _hotelRoomResult.wEname;
                     HotelRoomResultData.wJname = _hotelRoomResult.wJname;
@@ -207,7 +209,7 @@ namespace CRM.Master.ViewModel {
             if (HotelRoomResultData.wHotelRid.Equals(0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.msgHotelNameError)));
                 return false;
-            } else if (string.IsNullOrEmpty(HotelRoomResultData.wCode) || HotelRoomResultData.wCode.Trim() == "") {
+            } else if (string.IsNullOrEmpty(HotelRoomResultData.wRoomCode) || HotelRoomResultData.wRoomCode.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wCode)));
                 return false;
             } else if (string.IsNullOrEmpty(HotelRoomResultData.wName) || HotelRoomResultData.wName.Trim() == "") {
@@ -240,7 +242,7 @@ namespace CRM.Master.ViewModel {
                      new SetHotelRoomResult {
                          RowID = HotelRoomResultData.RowID,
                          wHotelRid = HotelRoomResultData.wHotelRid,
-                         wCode = HotelRoomResultData.wCode,
+                         wCode = HotelRoomResultData.wRoomCode,
                          wName = HotelRoomResultData.wName,
                          wEname = HotelRoomResultData.wEname,
                          wJname = HotelRoomResultData.wJname,
@@ -305,8 +307,9 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #endregion
+
         private bool CompareHotelRoomSetting() {
-            if (_oldHotelRoomResult.wCode != HotelRoomResultData.wCode)
+            if (_oldHotelRoomResult.wRoomCode != HotelRoomResultData.wRoomCode)
                 return true;
             else if (_oldHotelRoomResult.wEname != HotelRoomResultData.wEname)
                 return true;
@@ -341,7 +344,7 @@ namespace CRM.Master.ViewModel {
             if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
 
                 foreach (GetHotel_MasterResult result in _rp.wLst)
-                    _hotelList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
+                    _hotelList.Add(new Option { Title = result.wHotelCode + " - " + result.wName, Key = result.RowID.ToString() });
             }
             HotelLst = new ObservableCollection<Option>(from i in _hotelList orderby i.Title select i);
             if (HotelLst != null && HotelLst.Count > 0 && HotelRoomResultData != null && HotelRoomResultData.wHotelRid > 0) {
@@ -349,7 +352,7 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-      
+
 
     }
 }

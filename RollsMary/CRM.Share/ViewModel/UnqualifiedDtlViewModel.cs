@@ -1,4 +1,5 @@
-﻿using CRM.Share.Service;
+﻿using CRM.Share.Model;
+using CRM.Share.Service;
 using CRM.Share.ShareService;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -11,6 +12,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -229,9 +231,13 @@ namespace CRM.Share.ViewModel {
             LoadUnqualifiedStatus();
             if (ParamIn.bActionType == ActionType.UPDATE) {
                 LoadData(ParamIn.bRowID);
+                LoadRelated(ParamIn.bData as GetUnqualifiedLstResult);
             } else {
-                if (ParamIn.bData != null && (ParamIn.bData as GetUnqualifiedResult) != null) {
-                    UcAgentVM1.wAgentCodeIn = ((GetUnqualifiedResult)ParamIn.bData).wAgentCodeIn;
+                var result = ParamIn.bData as GetUnqualifiedResult;
+                if (result != null) {
+                    UcAgentVM1.wAgentCodeIn = result.wAgentCodeIn;
+                    UnqualifiedResultData.wBookingRid = result.wBookingRid;
+                    UnqualifiedResultData.wBookingType = result.wBookingType;
                 }
 
                 SetSelectedServiceCounter(LoginInfo.wServiceCounterRid);
@@ -400,7 +406,6 @@ namespace CRM.Share.ViewModel {
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
 
                 GetUnqualifiedResult[] _lst = new GetUnqualifiedResult[1];
-
                 _lst[0] = UnqualifiedResultData;
                 _rt.pLst = _lst;
                 _rt.bActionType = Utils.ParseActionType(ParamIn.bActionType);
@@ -478,5 +483,193 @@ namespace CRM.Share.ViewModel {
             }
         }
         #endregion Private functions
+
+        #region Related Booking
+        private UnqualifiedRelatedBookingModel __relatedBooking;
+        public UnqualifiedRelatedBookingModel RelatedBooking {
+            get { return __relatedBooking; }
+            set {
+                Set(() => RelatedBooking, ref __relatedBooking, value);
+                this.RaisePropertyChanged("BookingRefNo");
+            }
+        }
+
+        public string BookingRefNo => this.RelatedBooking?.RefNo;
+
+        public void ShowRelatedBooking() {
+            var refItem = this.RelatedBooking;
+            if (refItem != null)
+                this.ShowRelatedView(refItem.RefRowId, refItem.RefNo, refItem.RefType);
+        }
+
+        private void ShowRelatedView(long rowId, string refNo, string refType) {
+            if (rowId > 0) {
+                switch (refType?.ToLower()) {
+                    //其他消費 RefNo like 'D%'
+                    case "additionalexpenses":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.AdditionalExpensesInfoDtlView", rowId);
+                        break;
+                    //機票預訂  RefNo like 'A%'
+                    case "airticket":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingAirTicketDtlView", rowId);
+                        break;
+                    //流動登機  RefNo like 'C%'
+                    case "chk_in_svc":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingCheckInDtlView", rowId);
+                        break;
+                    //船票訂務  RefNo like 'F%'
+                    case "ferry":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingFerryDtlView", rowId);
+                        break;
+                    //直升機票預訂  RefNo like 'L%'
+                    case "heli":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingHeliDtlView", rowId);
+                        break;
+                    //酒店預訂  RefNo like 'H%'
+                    case "hotel":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.HotelBookingDtlView", rowId);
+                        break;
+                    //警察開路預訂  RefNo like 'E%'
+                    case "leading_service":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.LeadingServiceDtlView", rowId);
+                        break;
+                    //機場貴賓服務  RefNo like 'U%'
+                    case "pickup_service":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.PickupServiceDtlView", rowId);
+                        break;
+                    //私人飛機預訂  RefNo like 'P%'
+                    case "pp":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingPrivatePlaneDtlView", rowId);
+                        break;
+                    //餐廳預訂  RefNo like 'R'
+                    case "restaurant":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingRestaurantDtlView", rowId);
+                        break;
+                    //表演門票預訂  RefNo like 'S%'
+                    case "showticket":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", rowId);
+                        break;
+                    //導遊預訂  RefNo like 'G%'
+                    case "tour":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.TourGuideDtlView", rowId);
+                        break;
+                    //旅遊套票  RefNo like 'K%'
+                    case "travel_package":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingTravelPackageDtlView", rowId);
+                        break;
+                    //簽證  RefNo like 'V%'
+                    case "visa":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingVisaApplicationDtlView", rowId);
+                        break;
+                    //投訴管理  RefNo  like 'CAS%'
+                    case "complaint":
+                        this.TryShowRelatedView("CRM.Other.dll", "CRM.Other.View.ComplaintDtlView", rowId);
+                        break;
+                    //房間預訂
+                    case "ebookingroom": {
+                            this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", rowId);
+                        }
+                        break;
+                    //酒店查詢
+                    case "ehotelrequest":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.HotelBookingRequestAssignView", rowId);
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        private void TryShowRelatedView(string assemblyName, string className, long? rowId, string pageActionType = "UnqualifiedDtl") {
+            if (rowId.HasValue && (rowId.Value == -1 || rowId.Value > 0)) {
+                ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd, bRowID = rowId.Value, bPageActionType = pageActionType };
+                CreatePopup(assemblyName, className, "", _param, true, _param.bActionType);
+            } else {
+                ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+            }
+        }
+
+        private async void LoadRelated(GetUnqualifiedLstResult result) {
+            this.RelatedBooking = null;
+            if (result != null && result.wBookingRid > 0) {
+                switch (result.wBookingType?.ToLower()) {
+                    case "ebooking":
+                        this.RelatedBooking = await this.LoadRelatedBooking(result.wBookingRid);
+                        break;
+                    case "ebookingroom":
+                        this.RelatedBooking = await this.LoadRelatedBookingRoom(result.wBookingRid);
+                        break;
+                    case "ebookingadditionexpense":
+                        //refItem = await this.LoadRelatedBookingAdditionExpense(log.wRelatedRid.Value);
+                        break;
+                    case "ehotelrequest":
+                        this.RelatedBooking = await this.LoadRelatedHotelRequest(result.wBookingRid);
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBooking(long refRowId) {
+            var request = new GetBooking_ShareRt {
+                pBookingRid = refRowId,
+                bLangCd = LoginInfo.wUsrSysLang
+            };
+            var response = await Task.Factory.StartNew(() => this._repository.GetBooking(request));
+            if (response.msg == "OK") {
+                var item = response.wLst?.FirstOrDefault();
+                if (item != null) {
+                    return new UnqualifiedRelatedBookingModel {
+                        RefRowId = item.RowID,
+                        RefNo = item.wRefNo,
+                        RefType = item.wBookingType
+                    };
+                }
+            }
+
+            return null;
+        }
+
+        private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBookingRoom(long refRowId) {
+            var request = new GetRoomBookingDetails_ShareRt() {
+                pRoomBookingRID = refRowId,
+                bLangCd = LoginInfo.wUsrSysLang
+            };
+            var response = await Task.Factory.StartNew(() => this._repository.GetRoomBookingDetails(request));
+            if (response.msg == "OK") {
+                var item = response.wLst?.FirstOrDefault();
+                if (item != null) {
+                    return new UnqualifiedRelatedBookingModel {
+                        RefRowId = item.RowID,
+                        RefNo = item.wRefNo,
+                        RefType = "ebookingroom"
+                    };
+                }
+            }
+
+            return null;
+        }
+
+        private async Task<UnqualifiedRelatedBookingModel> LoadRelatedHotelRequest(long refRowId) {
+            var request = new GetHotelRequestByRid_ShareRt {
+                pRowId = refRowId
+            };
+
+            var response = await Task.Factory.StartNew(() => this._repository.GetHotelRequestByRid(request));
+            if (response.msg == "OK") {
+                var item = response.wLst?.FirstOrDefault();
+                if (item != null) {
+                    return new UnqualifiedRelatedBookingModel {
+                        RefRowId = item.RowID,
+                        RefNo = item.wRequestNo,
+                        RefType = "eHotelRequest"
+                    };
+                }
+            }
+
+            return null;
+        }
+        #endregion Related Booking
     }
 }

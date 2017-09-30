@@ -828,11 +828,34 @@ namespace CRM.Booking.ViewModel {
             base.Set_ViewModel();
         }
 
-        public override void Preload() {
+        public async override void Preload() {
             //Convert GetBookingFerry_MasterResult to GetBookingFerryResult, which come from worklog
             if (ParamIn.bActionType == ActionType.UPDATE && ParamIn.bPageActionType?.Equals("WorkLogLst") == true)
                 ParamIn.bData = Utils.CopyTo<object, GetBookingFerryResult>(ParamIn.bData);
 
+            //工作日誌、不達標【相關訂務】
+            if (ParamIn.bActionType == ActionType.UPDATE && new[] { "TaskSheetDtl", "UnqualifiedDtl" }.Contains(ParamIn.bPageActionType?.ToString())) {
+                ParamIn.bData = null;
+                var result = await Task.Factory.StartNew(() => this.__repository.GetBookingFerry(new GetBookingFerryRt() {
+                    pBookingRefRid = ParamIn.bRowID,
+                    bLangCd = LoginInfo.wUsrSysLang
+                }));
+                if (result.msg == "OK") {
+                    if (result.wLst?.Any() == true) {
+                        ParamIn.bData = result.wLst.FirstOrDefault();
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, result.msg);
+                }
+
+                //No Record, close the detail window
+                if (ParamIn.bData == null) {
+                    base.PopupClose();
+                    return;
+                }
+            }
             // If this is null then featch value.
             if (UcStrCounterAndAccountVM == null)
                 UcStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
@@ -1177,6 +1200,9 @@ namespace CRM.Booking.ViewModel {
                 //if (BookingFerryResultData != null)
                 //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
 
+                UCDebitDateVM.IsOtherReasonVisible = false;
+                UCDebitDateVM.IsCancelVisible = false;
+
                 base.Run_ConfirmPaymentCommand();
             } else {
                 BookingFerryResultData.wBookingStatus = tempStatus;
@@ -1194,17 +1220,22 @@ namespace CRM.Booking.ViewModel {
             BookingResultData.wCancelReasonCd = UCDebitDateVM.wCancelReason;
             BookingResultData.wOtherReason = UCDebitDateVM.wOtherReason;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
-            if (BookingFerryResultData != null)
-                LockUnLockFields(BookingFerryResultData.wBookingStatus);
+            //if (BookingFerryResultData != null)
+            //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
+
+            UCDebitDateVM.IsCancelDebitVisible = false;
+            UCDebitDateVM.IsCancelVisible = true;
 
             base.Run_CancelCommand();
         }
 
         public override void Run_UnqualifiedCommand() {
-            if (BookingFerryResultData != null) {
-                GetUnqualifiedResult _result = new GetUnqualifiedResult();
-
-                _result.wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount;
+            if (this.BookingFerryResultData?.wBookingRid > 0) {
+                var _result = new GetUnqualifiedResult {
+                    wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
+                    wBookingRid = this.BookingFerryResultData.wBookingRid,
+                    wBookingType = "eBooking"
+                };
 
                 ModelBase _param = new ModelBase() { bData = _result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGFERRYDTL };
                 CreatePopup(typeof(UnqualifiedDtlView), "", _param, true, ActionType.INSERT, true, false);
@@ -1218,12 +1249,13 @@ namespace CRM.Booking.ViewModel {
                     BookingFerryResultData.wBookingStatus = "UQ";
                     // BookingFerryResultData.wStatusName = "Unqualified";
                     UCDebitDateVM.Status = BookingFerryResultData.wBookingStatus;
+                    UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UCDebitDateVM.IsOtherReasonVisible = false;
+                    UCDebitDateVM.IsCancelVisible = false;
                 }
             }
-            UcStrCounterAndAccountVM.wDepositAmt = 0;
-            if (BookingFerryResultData != null)
-                LockUnLockFields(BookingFerryResultData.wBookingStatus);
-
+            //if (BookingFerryResultData != null)
+            //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
             base.Run_UnqualifiedCommand();
         }
 
@@ -1239,8 +1271,11 @@ namespace CRM.Booking.ViewModel {
             BookingResultData.wCancelReasonCd = UCDebitDateVM.wCancelReason;
             BookingResultData.wOtherReason = UCDebitDateVM.wOtherReason;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
-            if (BookingFerryResultData != null)
-                LockUnLockFields(BookingFerryResultData.wBookingStatus);
+            //if (BookingFerryResultData != null)
+            //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
+
+            UCDebitDateVM.IsCancelVisible = true;
+            UCDebitDateVM.IsCancelDebitVisible = true;
             base.Run_RefundCommand();
         }
 
@@ -1253,8 +1288,11 @@ namespace CRM.Booking.ViewModel {
             TicketCollectionResultData.wCollDate = RollsMary.Share.Utils.Now;
             TicketCollectionResultData.wUpdDt = RollsMary.Share.Utils.Now;
 
-            if (BookingFerryResultData != null)
-                LockUnLockFields(BookingFerryResultData.wBookingStatus);
+            //if (BookingFerryResultData != null)
+            //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
+            UCDebitDateVM.IsOtherReasonVisible = false;
+            UCDebitDateVM.IsCancelDebitVisible = false;
+            UCDebitDateVM.IsCancelVisible = false;
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
@@ -1664,12 +1702,9 @@ namespace CRM.Booking.ViewModel {
                     wAsstBooker = BookingResultData.wAsstBooker,
                     wAssBookerTel = BookingResultData.wAssBookerTel,
                     wApprovalAgentCodeIn = BookingResultData.wApprovalAgentCodeIn,
-                    wCancelReasonCd = _ucDebitDateVM.wCancelReason,
-                    wOtherReason = _ucDebitDateVM.wOtherReason == null ? string.Empty : _ucDebitDateVM.wOtherReason,
-                    wCancelDt = _ucDebitDateVM.wCancelDate,
-                    wCancelDebitDt = _ucDebitDateVM.wCancelDebitDate,
-                    wDebitDt = (DateTime)_ucDebitDateVM.wDebitDate,
-                    wExpDt = (DateTime)_ucDebitDateVM.wExpenseDateTime,
+                    wOtherReason = string.Empty,
+                    wDebitDt = (DateTime)UCDebitDateVM.wDebitDate,
+                    wExpDt = (DateTime)UCDebitDateVM.wExpenseDateTime,
                     wUpdBy = base.UpdateUserRid ?? 0,
                     wUpdDt = DateTime.Now,
                     wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid),
@@ -1681,6 +1716,16 @@ namespace CRM.Booking.ViewModel {
                     wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
                     wDepositAmt = BookingResultData.wDepositAmt
                 };
+                if (BookingFerryResultData.wBookingStatus == "RF" || BookingFerryResultData.wBookingStatus == "UQ" || BookingFerryResultData.wBookingStatus == "CL") {
+                    actionBooking.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(0);
+                    actionBooking.pBookingResult.wOtherReason = UCDebitDateVM.wOtherReason == null ? string.Empty : UCDebitDateVM.wOtherReason;
+                    if (BookingFerryResultData.wBookingStatus == "RF" || BookingFerryResultData.wBookingStatus == "CL") {
+                        actionBooking.pBookingResult.wCancelReasonCd = UCDebitDateVM.wCancelReason;
+                    }
+                    actionBooking.pBookingResult.wCancelDebitDt = UCDebitDateVM.wCancelDebitDate;
+                    actionBooking.pBookingResult.wCancelDt = UCDebitDateVM.wCancelDate;
+                }
+
 
                 actionBooking.pBookingFerryResult = GetUpdatedBookingFerryResultData();
                 actionBooking.pTicketCollectionResult = GetUpdatedTicketCollectionResultData(BookingResultData.RowID);
@@ -2034,7 +2079,7 @@ namespace CRM.Booking.ViewModel {
                             GetPassengerDetailsByBookingIdResult = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_clientList.wLst);
                             foreach (GetPassengerDetailsByBookingId_BookingResult result in GetPassengerDetailsByBookingIdResult) {
                                 SetPassengerDetailsResult _setPassengerDetailsResult = new SetPassengerDetailsResult();
-                                _setPassengerDetailsResult.RowID = result.RowId;
+                                _setPassengerDetailsResult.RowID = result.RowID;
                                 _setPassengerDetailsResult.wBookingRid = result.wBookingRid;
                                 _setPassengerDetailsResult.wCheckInServiceBookingRid = result.wCheckInServiceBookingRid;
                                 _setPassengerDetailsResult.wAirTicketGroupBookingRid = result.wAirTicketGroupBookingRid;
@@ -2085,9 +2130,9 @@ namespace CRM.Booking.ViewModel {
 
             /* ----- Grid Visibility Common Code Started ----- */
             UpdateGridVisibilityHandler(pStatus);
-            ucAdditionalExpensesLstVM.IsVisibleAddAdditionalExpBtn = AdditionalExpGridStatusHandler.AddVisibility;
-            ucAdditionalExpensesLstVM.IsVisibleDeleteAdditionalExpBtn = AdditionalExpGridStatusHandler.DeleteVisibility;
-            ucAdditionalExpensesLstVM.IsVisibleEditAdditionalExpBtn = AdditionalExpGridStatusHandler.EditVisibility;
+            //ucAdditionalExpensesLstVM.IsVisibleAddAdditionalExpBtn = AdditionalExpGridStatusHandler.AddVisibility;
+            //ucAdditionalExpensesLstVM.IsVisibleDeleteAdditionalExpBtn = AdditionalExpGridStatusHandler.DeleteVisibility;
+            //ucAdditionalExpensesLstVM.IsVisibleEditAdditionalExpBtn = AdditionalExpGridStatusHandler.EditVisibility;
 
             IsReceiptShow = false;
             IsNotCancelled = true;
@@ -2174,7 +2219,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsStaffReqEnable = true;
                 UcStrCounterAndAccountVM.IsOwnerEnable = true;
                 UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
-                UcTravelPackageVM.IsEnable = false;
+                UcTravelPackageVM.IsEnable = true;
                 UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsExpenseDateEnable = false;
                 UCDebitDateVM.IsCancelDebitVisible = false;
@@ -2201,7 +2246,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsStaffReqEnable = true;
                 UcStrCounterAndAccountVM.IsOwnerEnable = true;
                 UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
-                UcTravelPackageVM.IsEnable = false;
+                UcTravelPackageVM.IsEnable = true;
                 UCDebitDateVM.IsExpenseDateEnable = false;
                 UCDebitDateVM.IsDebitDateEnable = false;
                 UCDebitDateVM.IsCancelVisible = false;
@@ -3098,6 +3143,11 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wDebitAccount)));
                 return false;
             }
+            //确认消费时要check確認戶主/授權人 
+            if (BookingFerryResultData?.wBookingStatus == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrEmpty(UcStrCounterAndAccountVM.cmbOwnerText)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wAccOwnerAuthorizer)));
+                return false;
+            }
 
             if (BookingFerryResultData != null && (BookingFerryResultData.wBookingStatus ?? "P") != "P") {
                 if (string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested) || UcStrCounterAndAccountVM.wDepartmentRequested.Trim() == "") {
@@ -3149,7 +3199,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool BeforeSaveBookingFerryResult() {
-            if (BookingFerryResultData != null && (BookingFerryResultData.wBookingStatus ?? "P") != "P") {
+            if (BookingFerryResultData != null && (BookingFerryResultData.wBookingStatus ?? "P") != "P" && (BookingFerryResultData.wBookingStatus ?? "P") != "CL" && (BookingFerryResultData.wBookingStatus ?? "P") != "UQ") {
                 if (string.IsNullOrEmpty(BookingFerryResultData.wOrderNo)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wOrderNoOrConfirmationNo)));
                     return false;
@@ -3234,7 +3284,7 @@ namespace CRM.Booking.ViewModel {
                 _ucPassengerInfoModel.GetPassengerDetailsResult = new GetPassengerDetailsByBookingId_BookingResult();
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wCrtDt = DateTime.Now;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wCrtBy = base.UpdateUserRid ?? 0;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.RowId = 0;
+                _ucPassengerInfoModel.GetPassengerDetailsResult.RowID = 0;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wStatus = "A";
                 _ucPassengerInfoModel.ReqAgentCodeIn = Convert.ToInt64(UcStrCounterAndAccountVM.wAccountRequested);
             }
@@ -3338,13 +3388,13 @@ namespace CRM.Booking.ViewModel {
             PassengerInfoModelData = pRtn.bData as UcPassengerInfoModel;
             if (PassengerInfoModelData != null) {
                 SetPassengerDetailsResult _setPassengerDetailsResult = new SetPassengerDetailsResult();
-                _setPassengerDetailsResult.RowID = PassengerInfoModelData.GetPassengerDetailsResult.RowId == -1 ? 0 : PassengerInfoModelData.GetPassengerDetailsResult.RowId;
+                _setPassengerDetailsResult.RowID = PassengerInfoModelData.GetPassengerDetailsResult.RowID == -1 ? 0 : PassengerInfoModelData.GetPassengerDetailsResult.RowID;
                 if (GetPassengerDetailsByBookingIdResult == null) {
                     GetPassengerDetailsByBookingIdResult = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>();
                 }
-                if (PassengerInfoModelData.GetPassengerDetailsResult.RowId > 0) {
-                    result.Remove(result.FirstOrDefault(r => r.RowID == PassengerInfoModelData.GetPassengerDetailsResult.RowId));
-                    GetPassengerDetailsByBookingIdResult.Remove(GetPassengerDetailsByBookingIdResult.FirstOrDefault(r => r.RowId == PassengerInfoModelData.GetPassengerDetailsResult.RowId));
+                if (PassengerInfoModelData.GetPassengerDetailsResult.RowID > 0) {
+                    result.Remove(result.FirstOrDefault(r => r.RowID == PassengerInfoModelData.GetPassengerDetailsResult.RowID));
+                    GetPassengerDetailsByBookingIdResult.Remove(GetPassengerDetailsByBookingIdResult.FirstOrDefault(r => r.RowID == PassengerInfoModelData.GetPassengerDetailsResult.RowID));
                 } else if (GetPassengerDetailsByBookingIdResult.Count > 0) {
                     GetPassengerDetailsByBookingId_BookingResult _item = GetPassengerDetailsByBookingIdResult.FirstOrDefault(r => r.wPassengerSeqNo == PassengerInfoModelData.GetPassengerDetailsResult.wPassengerSeqNo);
                     if (_item != null) {
@@ -3353,7 +3403,7 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
 
-                _setPassengerDetailsResult.RowID = PassengerInfoModelData.GetPassengerDetailsResult.RowId == -1 ? 0 : PassengerInfoModelData.GetPassengerDetailsResult.RowId;
+                _setPassengerDetailsResult.RowID = PassengerInfoModelData.GetPassengerDetailsResult.RowID == -1 ? 0 : PassengerInfoModelData.GetPassengerDetailsResult.RowID;
                 _setPassengerDetailsResult.wBookingRid = PassengerInfoModelData.GetPassengerDetailsResult.wBookingRid;
                 _setPassengerDetailsResult.wCheckInServiceBookingRid = 0;
                 _setPassengerDetailsResult.wAirTicketGroupBookingRid = 0;

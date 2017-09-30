@@ -550,6 +550,11 @@ namespace CRM.Booking.ViewModel {
                             if (item.wRoomRid.ToString().Equals(__spvm.UcList3VM.SelectedItem.Key)) {
                                 __roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
                             }
+                            if (__spvm.UcList3VM.SelectedItem.Key == "") {
+                                if ((__roomAllotmentLst != null && __roomAllotmentLst.Where(s => s.Key == item.RowID.ToString()).FirstOrDefault() == null)) {
+                                    __roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
+                                }
+                            }
                         }
                         RoomAllotmentLst = __roomAllotmentLst;
                         __spvm.UcList4VM.ItemList = RoomAllotmentLst;
@@ -632,12 +637,15 @@ namespace CRM.Booking.ViewModel {
             }
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 HotelRoomAllotmentLst = response.wLst.ToList();
+
             }
             __roomAllotmentLst = new List<Option>();
             __roomAllotmentLst.Add(new Option { Title = string.Empty, Key = "" });
 
             foreach (GetRoomAllotmentNotServiceCounter_BookingResult item in HotelRoomAllotmentLst) {
-                __roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
+                if ((__roomAllotmentLst != null && __roomAllotmentLst.Where(s => s.Key == item.RowID.ToString()).FirstOrDefault() == null)) {
+                    __roomAllotmentLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() });
+                }
 
             }
             RoomAllotmentLst = __roomAllotmentLst;

@@ -9,6 +9,9 @@ AS
 
         SELECT  uq.RowID ,
                 uq.wAgentCodeIn ,
+				uq.wBookingRid ,
+				uq.wBookingType ,
+				uq.wCounterRid ,
                 uq.wDeptCd ,
                 uq.wCompNo ,
                 uq.wUnqualifiedType ,

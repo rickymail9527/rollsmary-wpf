@@ -26,7 +26,7 @@ AS
                                 END AS wName
                        FROM     ePassengerDetails pd
                                 INNER JOIN cteClientMin AS cm ON pd.wRoomBookingRid = cm.wRoomBookingRid
-                                                              AND pd.wSeqNo = cm.wMinSeqNo
+                                                                 AND pd.wSeqNo = cm.wMinSeqNo
                                 INNER JOIN mPerson p ON pd.wPersonRid = p.RowID
                      )
             SELECT  bh.RowID ,
@@ -40,15 +40,15 @@ AS
                     bh.wRoomCancelled ,
                     bh.wRoomUnQualified ,
                     --bh.wQuantity ,
-					CAST(1 AS INT) as wQuantity ,
+                    CAST(1 AS INT) AS wQuantity ,
                     bh.wRegion ,
                     bh.wIsAgentHotel ,
                     --bh.wStartDate ,
                     --bh.wEndDate ,
-					br.wStartDate ,
+                    br.wStartDate ,
                     br.wEndtDate AS wEndDate ,
                     --bh.wDayOfStay ,
-					br.wDayOfStay ,
+                    br.wDayOfStay ,
                     bh.wBedType ,
                     bh.wPaymentMethod ,
                     bh.wReceiptNo ,
@@ -58,7 +58,9 @@ AS
                     br.wCurrCode ,
                     br.wTotalAmount ,
                     hr.wName AS wRoomName ,
-                    (CASE WHEN br.wUseAgencyAllotment ='Y' then h_ag.wName else h.wName END) AS wHotelName ,
+                    ( CASE WHEN br.wUseAgencyAllotment = 'Y' THEN h_ag.wName
+                           ELSE h.wName
+                      END ) AS wHotelName ,
                     b.wBookingType ,
                     b.wRefNo ,
                     b.GUID ,
@@ -101,20 +103,23 @@ AS
                     u.wCName AS wUpdByCName ,
                     ISNULL(c.wName, '') AS wClientName ,
                     scc.wTel AS wServiceCounterTel ,
-                    sc.wSMSName AS wServiceCounterName
+                    sc.wSMSName AS wServiceCounterName ,
+                    h.wSmsRemark
             FROM    eBookingRoom br
                     INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
                     INNER JOIN eBooking b ON bh.wBookingRid = b.RowID
                     LEFT JOIN mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
                     LEFT JOIN mHotel h ON h.RowID = hr.wHotelRid
-					LEFT JOIN mHotel h_ag ON h_ag.RowID = br.wHotelRid
+                    LEFT JOIN mHotel h_ag ON h_ag.RowID = br.wHotelRid
                     LEFT JOIN cteClient c ON br.RowID = c.wRoomBookingRid
                     LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
                     LEFT JOIN RollsMary.dbo.mUsr u_crt ON u_crt.RowID = b.wCrtBy
                     LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
-                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
-					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
+                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
+                                                            AND sc.wStatus = 'A'
+                    LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
+                                                                    AND scc.wContactType = 'CSSMS'
             WHERE   br.RowID = @pBookingRoomRowID;
     END;

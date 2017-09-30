@@ -40,8 +40,11 @@
     [wCancelDt]            DATETIME2 (7)  NULL,
     [wCancelBy]            BIGINT         NULL,
     [wUnqualifiedRid]      BIGINT         NULL,
+    [wIsSelectRoom]        CHAR (1)       DEFAULT ('N') NOT NULL,
     CONSTRAINT [PK_eHotelRequest] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

@@ -29,10 +29,10 @@ CREATE PROCEDURE [spq].[GetBookingHeliLst]
       @pDebitCounterRidXML XML ,
       @pReqDeptCd VARCHAR(30) ,
       @pFollowUpDeptCd VARCHAR(30) ,
-	  @pRefNo VARCHAR(30),
-	  @pReqAgentCodeIn AS VARCHAR(14) ,
-	  @pBookingLocation VARCHAR(20),
-      @pBookingStatus VARCHAR(5) ,
+      @pRefNo VARCHAR(30) ,
+      @pReqAgentCodeIn AS VARCHAR(14) ,
+      @pBookingLocation VARCHAR(20) ,
+      @pBookingStatusXML AS XML ,
       @pSort VARCHAR(200) ,
       @pLangCd VARCHAR(10) ,
       @pPageSize INT = 999 ,
@@ -46,17 +46,42 @@ AS
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;						
 
-		DECLARE	@sDocHandle INT,
-				@pDebitCounterRidCount INT
+        DECLARE @sDocHandle INT ,
+            @vDebitCounterRidCount INT ,
+            @vBookingStatusCount AS INT;
 
-		EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pDebitCounterRidXML;
+        DECLARE @vData_DebitCounterRid AS TABLE ( SelectionItem BIGINT );
 
-		SELECT * 
-		INTO #sData_DebitCounterRid
-		FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
-		WITH (SelectionItem BIGINT)
+        DECLARE @vData_BookingStatus AS TABLE
+            (
+              SelectionItem VARCHAR(5)
+            );
 
-		SET @pDebitCounterRidCount = (SELECT COUNT(1) FROM #sData_DebitCounterRid);
+        IF CAST(@pDebitCounterRidXML AS NVARCHAR(MAX)) != N'<DataSet/>'
+            BEGIN
+                INSERT  INTO @vData_DebitCounterRid
+                        ( SelectionItem
+                        )
+                        SELECT  tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
+                        FROM    @pDebitCounterRidXML.nodes('/DataSet/Record') AS T ( tmp );
+            END;
+
+        IF CAST(@pBookingStatusXML AS NVARCHAR(MAX)) != N'<DataSet/>'
+            BEGIN
+                INSERT  INTO @vData_BookingStatus
+                        ( SelectionItem
+                        )
+                        SELECT  tmp.value('@SelectionItem', 'VARCHAR(5)') AS SelectionItem
+                        FROM    @pBookingStatusXML.nodes('/DataSet/Record') AS T ( tmp );
+            END;
+
+        SET @vDebitCounterRidCount = ( SELECT   COUNT(1)
+                                       FROM     @vData_DebitCounterRid
+                                     );
+
+        SET @vBookingStatusCount = ( SELECT COUNT(1)
+                                     FROM   @vData_BookingStatus
+                                   );
 
         SET @pOrderNo = ISNULL(@pOrderNo, '');
         SET @pFromDebitDt = ISNULL(@pFromDebitDt, '0001-01-01');
@@ -73,15 +98,14 @@ AS
         SET @pDebitAgentCodeIn = ISNULL(@pDebitAgentCodeIn, '');
         SET @pReqDeptCd = ISNULL(@pReqDeptCd, '');
         SET @pFollowUpDeptCd = ISNULL(@pFollowUpDeptCd, '');
-		SET @pRefNo = ISNULL(@pRefNo, '');
-		SET @pBookingLocation = ISNULL(@pBookingLocation, '');
-        SET @pBookingStatus = ISNULL(@pBookingStatus, '');		   
+        SET @pRefNo = ISNULL(@pRefNo, '');
+        SET @pBookingLocation = ISNULL(@pBookingLocation, '');
         SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '|wDebitDt_DESC|'
                           ELSE @pSort
                      END;
         SET @pLangCd = LOWER(ISNULL(@pLangCd, 'zh-tw'));
         SET @pBookingRefRid = ISNULL(@pBookingRefRid, 0);
-		SET @pReqAgentCodeIn = ISNULL(@pReqAgentCodeIn, '');
+        SET @pReqAgentCodeIn = ISNULL(@pReqAgentCodeIn, '');
 
         WITH    tResult
                   AS ( SELECT   ebh.RowID ,
@@ -96,15 +120,15 @@ AS
                                 ebh.wTotalAmt ,
                                 ebh.wOrderNo ,
                                 ebh.wBookingLocation ,
-                                r.wRouteFrom,
-								r.wRouteTo,
+                                r.wRouteFrom ,
+                                r.wRouteTo ,
                                 sc.wName AS wDebitServiceCounterName ,
                                 ebh.wDepartDt ,
                                 ebh.wQuantity ,
                                 ebh.wIsCharteredFlight ,
                                 ebh.wUpdDt ,
                                 eb.wDebitCounterRid ,
-                                wAgentCodeIn = eb.wDebitAgentCodeIn,
+                                wAgentCodeIn = eb.wDebitAgentCodeIn ,
                                 daAgent.wAgentCode_Display ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
                                      ELSE usr.wCName
@@ -113,16 +137,27 @@ AS
                                      ELSE crusr.wCName
                                 END AS wCreatedByCName ,
                                 ebh.wChangeOrderCount ,
-								eb.wReqDepartment ,
+                                eb.wReqDepartment ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN rqusr.wName
                                      ELSE rqusr.wCName
                                 END AS wReqUserRidByCName ,
-								eb.wDeptFollwedCd ,
+                                eb.wDeptFollwedCd ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN sfusr.wName
                                      ELSE sfusr.wCName
                                 END AS wStaffFollwedRidByCName ,
-								rqAgent.wAgentCode_Display AS wReqAgentCode_Display ,
-								ebh.wRemark
+                                rqAgent.wAgentCode_Display AS wReqAgentCode_Display ,
+                                ebh.wRemark ,
+                                eb.wAsstBooker ,
+                                eb.wAssBookerTel ,
+                                CASE WHEN @pLangCd = 'en-gb' THEN daAgent.wEName
+                                     ELSE daAgent.wCName
+                                END AS wAgentCodeByName ,
+                                CASE WHEN @pLangCd = 'en-gb' THEN rqAgent.wEName
+                                     ELSE rqAgent.wCName
+                                END AS wReqAgentCodeByName ,
+                                CASE WHEN @pLangCd = 'en-gb' THEN mec.wEName
+                                     ELSE mec.wCName
+                                END AS wEventCodeByName
                        FROM     [dbo].eBookingHeli ebh
                                 INNER JOIN dbo.eBooking eb ON eb.RowID = ebh.wBookingRid
                                 INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid
@@ -130,9 +165,12 @@ AS
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ebh.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ebh.wCrtBy
-								LEFT JOIN [RollsMary].[dbo].[mUsr] rqusr ON rqusr.RowID = eb.wReqUserRid
-								LEFT JOIN [RollsMary].[dbo].[mUsr] sfusr ON sfusr.RowID = eb.wStaffFollwedRid
-								LEFT JOIN [RollsMary].[dbo].[mAgent] rqAgent ON rqAgent.wAgentCodeIn = eb.wReqAgentCodeIn
+                                LEFT JOIN [RollsMary].[dbo].[mUsr] rqusr ON rqusr.RowID = eb.wReqUserRid
+                                LEFT JOIN [RollsMary].[dbo].[mUsr] sfusr ON sfusr.RowID = eb.wStaffFollwedRid
+                                LEFT JOIN [RollsMary].[dbo].[mAgent] rqAgent ON rqAgent.wAgentCodeIn = eb.wReqAgentCodeIn
+                                LEFT JOIN @vData_DebitCounterRid v ON eb.wDebitCounterRid = v.SelectionItem
+                                LEFT JOIN @vData_BookingStatus vs ON vs.SelectionItem = ebh.wBookingStatus
+                                LEFT JOIN dbo.mEventCode mec ON mec.RowID = eb.wEventCodeRid
                        WHERE    ( @pOrderNo = ''
                                   OR @pOrderNo = ebh.wOrderNo
                                 )
@@ -148,9 +186,9 @@ AS
                                 AND ( @pDebitAgentCodeIn = ''
                                       OR @pDebitAgentCodeIn = eb.wDebitAgentCodeIn
                                     )
-								AND (@pDebitCounterRidCount <= 0
-									  OR eb.wDebitCounterRid IN (SELECT SelectionItem FROM #sData_DebitCounterRid)
-									)
+                                AND ( @vDebitCounterRidCount <= 0
+                                      OR v.SelectionItem IS NOT NULL
+                                    )
                                 AND ( @pReqDeptCd = ''
                                       OR @pReqDeptCd = eb.wReqDepartment
                                     )
@@ -163,15 +201,15 @@ AS
                                 AND ( @pBookingLocation = ''
                                       OR @pBookingLocation = ebh.wBookingLocation
                                     )
-                                AND ( @pBookingStatus = ''
-                                      OR @pBookingStatus = ebh.wBookingStatus
+                                AND ( @vBookingStatusCount <= 0
+                                      OR vs.SelectionItem IS NOT NULL
                                     )
                                 AND ( @pBookingRefRid <= 0
                                       OR @pBookingRefRid = ebh.wBookingRid
                                     )
-								AND ( @pReqAgentCodeIn = ''
-									   OR @pReqAgentCodeIn = eb.wReqAgentCodeIn
-									)
+                                AND ( @pReqAgentCodeIn = ''
+                                      OR @pReqAgentCodeIn = eb.wReqAgentCodeIn
+                                    )
                      ),
                 tCount
                   AS ( SELECT   wRecordCount = COUNT(*)
@@ -181,28 +219,19 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY CASE WHEN CHARINDEX('|wTicketNo_DESC|', @pSort) = 1
-                          THEN tResult.wTicketNo
+            ORDER BY CASE WHEN CHARINDEX('|wTicketNo_DESC|', @pSort) = 1 THEN tResult.wTicketNo
                      END DESC ,
-                    CASE WHEN CHARINDEX('|wTicketNo|', @pSort) = 1
-                         THEN tResult.wTicketNo
+                    CASE WHEN CHARINDEX('|wTicketNo|', @pSort) = 1 THEN tResult.wTicketNo
                     END ,
-                    CASE WHEN CHARINDEX('|wDebitDt_DESC|', @pSort) = 1
-                         THEN tResult.wDebitDt
+                    CASE WHEN CHARINDEX('|wDebitDt_DESC|', @pSort) = 1 THEN tResult.wDebitDt
                     END DESC ,
-                    CASE WHEN CHARINDEX('|wDebitDt|', @pSort) = 1
-                         THEN tResult.wDebitDt
+                    CASE WHEN CHARINDEX('|wDebitDt|', @pSort) = 1 THEN tResult.wDebitDt
                     END ,
-                    CASE WHEN CHARINDEX('|wDepartDt_DESC|', @pSort) = 1
-                         THEN tResult.wDepartDt
+                    CASE WHEN CHARINDEX('|wDepartDt_DESC|', @pSort) = 1 THEN tResult.wDepartDt
                     END DESC ,
-                    CASE WHEN CHARINDEX('|wDepartDt|', @pSort) = 1
-                         THEN tResult.wDepartDt
+                    CASE WHEN CHARINDEX('|wDepartDt|', @pSort) = 1 THEN tResult.wDepartDt
                     END
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		   FETCH NEXT @pPageSize ROWS ONLY
-		   OPTION (RECOMPILE);
-
-		   EXEC sp_xml_removedocument @sDocHandle;
-		   IF OBJECT_ID('tempdb..#sData_DebitCounterRid') IS NOT NULL DROP TABLE #sData_DebitCounterRid
+        OPTION  ( RECOMPILE );
     END;

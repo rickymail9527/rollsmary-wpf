@@ -1251,7 +1251,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotelRoom_Master(pRt.pHotelRid, pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetHotelRoom_Master(pRt.pHotelName, pRt.pHotelEName, pRt.pCode, pRt.pName, pRt.pHotelRid, pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1267,7 +1267,8 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotel_Master(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetHotel_Master(pRt.pName, pRt.pEName, pRt.pRegion, pRt.pDistrictCd, pRt.pIsBase, pRt.pCode, pRt.pCurrCode, pRt.pStatus,
+                                                   pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1322,7 +1323,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRoomAllotment_Master(pRt.pStatus, pRt.pwServiceCounterRid, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum, pRt.pwHotelRid).ToList();
+                    _rtnList = _dc.GetRoomAllotment_Master(pRt.pName, pRt.pCode, pRt.pStatus, pRt.pwServiceCounterRid, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum, pRt.pwHotelRid).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1357,7 +1358,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAllotmentHotel(pRt.pHotelRid, pRt.pStatus, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetAllotmentHotel(pRt.pHotelRid, pRt.pRoomRid, pRt.pAllotmentGroupRid, pRt.pIsSpecialDate, pRt.pStartDate, pRt.pStatus, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2240,6 +2241,22 @@ namespace CRM.Data.Infos.Master {
                 AcsUtils.WriteEvtLog("GetHotelBookingRequest", _ex);
                 throw;
             }
+        }
+
+        public List<GetHotelRequestDtlByRidResult> GetHotelRequestDtlByRid(GetHotelRequestDtlByRidRt pRt, ref string pMsg) {
+            List<GetHotelRequestDtlByRidResult> list = null;
+            try {
+                using (var dc = new MasterDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetHotelRequestDtlByRid(pRt.pRowId).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("MasterInfo.GetHotelRequestDtl", e);
+            }
+
+            return list;
         }
         #endregion
     }

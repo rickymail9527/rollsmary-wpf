@@ -391,5 +391,22 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetBookingRelatedExpTranLst")]
         GetBookingRelatedExpTranLstRp GetBookingRelatedExpTranLst(GetBookingRelatedExpTranLstRt pRt);
         #endregion
+
+        #region Booking
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBooking")]
+        GetBooking_ShareRp GetBooking(GetBooking_ShareRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingDetails")]
+        GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestByRid")]
+        GetHotelRequestByRid_ShareRp GetHotelRequestByRid(GetHotelRequestByRid_ShareRt prt);
+        #endregion
     }
 }

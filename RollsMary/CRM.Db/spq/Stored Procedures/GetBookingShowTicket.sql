@@ -27,7 +27,7 @@ AS
                 stb.[wOrderNo] ,
                 eb.[wDebitDt] ,
                 stb.[wTravelAgencyRid] ,
-                mta.wName AS wSupplier,
+                mta.wName AS wSupplier ,
                 stb.[wShowDt] ,
                 stb.[wCurrCode] ,
                 stb.[wTotalQuantity] ,
@@ -36,7 +36,7 @@ AS
                 stb.[wTotalCost] ,
                 stb.[wPaymentMethod] ,
                 stb.[wReceiptNo] ,
-                stb.[wUseBlackCard] ,
+                ISNULL(stb.[wUseBlackCard], '') AS wUseBlackCard,
                 stb.[wRemark] ,
                 stb.[wStatus] ,
                 stb.[wBookingStatus] ,
@@ -45,12 +45,12 @@ AS
                 stb.[wCrtDt] ,
                 stb.[wUpdBy] ,
                 stb.[wUpdDt] ,
-                stb.[wHaveTicket] ,
+                ISNULL(stb.[wHaveTicket], '') AS wHaveTicket ,
                 stb.[wOtherName] ,
-                stb.[wScalpedTicket] ,
+                ISNULL(stb.[wScalpedTicket], '') AS  wScalpedTicket,
                 stb.wGetTicketTime ,
                 ms.wName AS wShowName ,
-                ms.wIsFullDay AS wIsShowFullDay ,
+                ISNULL(ms.wIsFullDay, '') AS wIsShowFullDay ,
                 stb.wShowDt AS wShowPerformanceDate ,
                 eb.wReqDepartment ,
                 eb.wReqAgentCodeIn ,
@@ -75,7 +75,7 @@ AS
                 LEFT JOIN dbo.mServiceCounter MSC ON MSC.RowID = eb.wReqCounterRid
                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = stb.wUpdBy
                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = stb.wCrtBy
-				LEFT JOIN [dbo].[mTravelAgency] AS mta ON mta.RowID = stb.wTravelAgencyRid --供應商
+                LEFT JOIN [dbo].[mTravelAgency] AS mta ON mta.RowID = stb.wTravelAgencyRid --供應商
         WHERE   ( @pBookingRefRid <= 0
                   OR @pBookingRefRid = stb.wBookingRid
                 )

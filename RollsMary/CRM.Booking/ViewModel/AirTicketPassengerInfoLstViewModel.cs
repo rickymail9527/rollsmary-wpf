@@ -379,7 +379,7 @@ namespace CRM.Booking.ViewModel {
                 _ucPassengerInfoModel.BookingRefNo = string.Format("{0}-{1}", result.wRefNo, ((int)result.wSeqNo).ToString("D3"));
                 //Open Passenger Info Page from booking page to update data
                 _ucPassengerInfoModel.GetPassengerDetailsResult = new GetPassengerDetailsByBookingId_BookingResult();
-                _ucPassengerInfoModel.GetPassengerDetailsResult.RowId = result.RowID;
+                _ucPassengerInfoModel.GetPassengerDetailsResult.RowID = result.RowID;
                 _ucPassengerInfoModel.wDebitDt = result.wDebitDt;
                 _ucPassengerInfoModel.wExpDt = result.wExpDt;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wAccount = result.wAgentCodeIn;

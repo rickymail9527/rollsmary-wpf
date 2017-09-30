@@ -4,7 +4,7 @@
     @pLangCd VARCHAR(30)
     
 -- TEST case
--- EXEC spq.GetSMSHotelChange 16000000010000, 'zh-TW'
+-- EXEC spq.GetSMSHotelChange 10000000001425, 'x222','zh-TW'
 --
 AS
     BEGIN
@@ -33,37 +33,30 @@ AS
                                 p.wEName
                        FROM     ePassengerDetails pd
                                 INNER JOIN cteClientMin AS cm ON pd.wRoomBookingRid = cm.wRoomBookingRid
-                                                              AND pd.wSeqNo = cm.wMinSeqNo
+                                                                 AND pd.wSeqNo = cm.wMinSeqNo
                                 INNER JOIN mPerson p ON pd.wPersonRid = p.RowID
                      )
-            SELECT  hc.RowID ,
-                    wServiceCounterName = sc.wName ,
+            SELECT  hc.RowID ,                  
+					b.wRefNo ,
                     b.wReqAgentCodeIn ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,
-                    wReqAgentName = CASE WHEN @pLangCd = 'zh-TW'
-                                         THEN a_r.wCName
+                    wReqAgentName = CASE WHEN @pLangCd = 'zh-TW' THEN a_r.wCName
                                          ELSE a_r.wEName
                                     END ,
                     wReqAgentCode_Display = a_r.wAgentCode_Display ,
-                    wDebitAgentName = CASE WHEN @pLangCd = 'zh-TW'
-                                           THEN a_d.wCName
+                    wDebitAgentName = CASE WHEN @pLangCd = 'zh-TW' THEN a_d.wCName
                                            ELSE a_d.wEName
                                       END ,
                     wDebitAgentCode_Display = a_d.wAgentCode_Display ,
-                    wApprovalName = CASE WHEN @pLangCd = 'zh-TW'
-                                         THEN a_a.wCName
+                    wApprovalName = CASE WHEN @pLangCd = 'zh-TW' THEN a_a.wCName
                                          ELSE a_a.wEName
                                     END ,
                     wApprovalAgentCode_Display = a_a.wAgentCode_Display ,
-                    wChangeType = CASE WHEN hc.wOriStartDate > hc.wNewStartDate
-                                       THEN 'EARLY'
-                                       WHEN hc.wOriStartDate < hc.wNewStartDate
-                                       THEN 'LATE'
-                                       WHEN hc.wNewStartDate > hc.wOriEndDate
-                                       THEN 'EXTEND'
-                                       WHEN hc.wNewStartDate < hc.wOriEndDate
-                                       THEN 'LEAVE_EARLY'
+                    wChangeType = CASE WHEN hc.wOriStartDate > hc.wNewStartDate THEN 'EARLY'
+                                       WHEN hc.wOriStartDate < hc.wNewStartDate THEN 'LATE'
+                                       WHEN hc.wNewStartDate > hc.wOriEndDate THEN 'EXTEND'
+                                       WHEN hc.wNewStartDate < hc.wOriEndDate THEN 'LEAVE_EARLY'
                                        ELSE ''
                                   END ,
                     hc.wDayOfStay ,
@@ -71,8 +64,10 @@ AS
                     hc.wOriEndDate ,
                     hc.wNewStartDate ,
                     hc.wNewEndDate ,
-                    hc.wCurrCode ,					
-                    wAmount = hc.wAmountChange * (CASE WHEN hc.wAmountChange < 0 THEN -1 ELSE 1 END),
+                    hc.wCurrCode ,
+                    wAmount = hc.wAmountChange * ( CASE WHEN hc.wAmountChange < 0 THEN -1
+                                                        ELSE 1
+                                                   END ) ,
                     br.wGetKeyPasscode ,
                     wRoomName = CASE @pLangCd
                                   WHEN 'zh-TW' THEN hr.wName
@@ -88,24 +83,26 @@ AS
                                    WHEN 'th-TH' THEN h.wThname
                                    ELSE h.wEname
                                  END ,
-                    wClientName = ISNULL(CASE WHEN @pLangCd = 'zh-TW'
-                                              THEN c.wCName
+                    wClientName = ISNULL(CASE WHEN @pLangCd = 'zh-TW' THEN c.wCName
                                               ELSE c.wEName
                                          END, '') ,
                     hc.wUpdDt ,
                     wUpdByName = CASE WHEN @pLangCd = 'zh-TW' THEN u.wCName
                                       ELSE u.wName
                                  END ,
-                    wServiceCounterTel = scc.wTel,
-					wServiceCounterName = sc.wSMSName,
-					br.wRoomNo
+                    wServiceCounterTel = scc.wTel ,
+                    wServiceCounterName = sc.wSMSName ,
+                    br.wRoomNo ,
+					h.wSmsRemark
             FROM    eHotelChange hc
                     INNER JOIN eBookingRoom br ON hc.wRoomBookingRid = br.RowID
-                    INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
-                    INNER JOIN eBooking b ON bh.wBookingRid = b.RowID
+                    --INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
+                    INNER JOIN eBooking b ON hc.wBookingRid = b.RowID
                     LEFT JOIN cteClient c ON br.RowID = c.wRoomBookingRid
-                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
-					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
+                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
+                                                            AND sc.wStatus = 'A'
+                    LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
+                                                                    AND scc.wContactType = 'CSSMS'
                     LEFT JOIN mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
                     LEFT JOIN mHotel h ON h.RowID = br.wHotelRid
                     LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn

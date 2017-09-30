@@ -11,10 +11,12 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:providers="clr-namespace:CRM.Share.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     MinHeight="250">
     <local:BaseCore.Resources>
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <providers:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
         <providers:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
         <providers:EventCodeSuggestionProvider x:Key="EventCodeSuggestionProvider" />
@@ -201,13 +203,15 @@
                                     <StackPanel
                                         Margin="0,0,0,5"
                                         IsEnabled="{Binding IsActive}"
+                                        Visibility="{Binding IsShow}"
                                         Orientation="Horizontal">
                                         <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
                                     </StackPanel>
                                     <StackPanel
                                         Margin="0,0,0,5"
                                         IsEnabled="{Binding IsActive}"
-                                        Orientation="Horizontal">
+                                        Orientation="Horizontal"
+                                         Visibility="{Binding IsShow}">
                                         <CheckBox Margin="120,0,2,0" IsChecked="{Binding TaskSheetResultData.wIsInhouse, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" />
                                         <TextBlock
                                             Margin="0,5,0,5"
@@ -219,7 +223,8 @@
                                     <StackPanel
                                         Margin="0,0,0,5"
                                         IsEnabled="{Binding IsActive}"
-                                        Orientation="Horizontal">
+                                        Orientation="Horizontal"
+                                         Visibility="{Binding IsShow}">
                                         <TextBlock Style="{StaticResource LabelStyle}">
                                             <Run Text="{x:Static lang:Lang.txtTaskContent}" />
                                         </TextBlock>

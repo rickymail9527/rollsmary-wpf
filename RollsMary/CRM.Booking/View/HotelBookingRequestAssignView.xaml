@@ -21,6 +21,28 @@
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <convert:YesNoToStringConverter x:Key="YesNoToStringConverter" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <Style
+                    x:Key="UnEnabledButtonStyle"
+                    BasedOn="{StaticResource ButtonStyle_Default}"
+                    TargetType="{x:Type Button}">
+                    <Style.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Background" Value="Gray" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+                <Style
+                    x:Key="UnEnabledTextBoxStyle"
+                    BasedOn="{StaticResource TextBoxStyle_Text}"
+                    TargetType="{x:Type TextBox}">
+                    <Style.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="Gray" />
+                            <Setter Property="BorderBrush" Value="Gray" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -311,7 +333,7 @@
                                                             <b:TextBoxEx
                                                                 Width="100"
                                                                 MinTextValue="0"
-                                                                Style="{StaticResource TextBoxStyle_Text}"
+                                                                Style="{StaticResource UnEnabledTextBoxStyle}"
                                                                 Text="{Binding AssignedQty}"
                                                                 Visibility="{Binding IsVisible, Converter={StaticResource VisiblityConverter}}" />
                                                         </StackPanel>
@@ -328,16 +350,16 @@
                                                                 Command="{Binding Path=DataContext.AssignRemarkCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
                                                                 CommandParameter="{Binding}"
                                                                 Content="{x:Static lang:Lang.wAssignRemark}"
-                                                                Style="{StaticResource ButtonStyle_Default}" />
-                                                            <TextBlock Text="   "></TextBlock>                                                         
+                                                                Style="{StaticResource UnEnabledButtonStyle}" />
+                                                            <TextBlock Text="   " />
                                                             <Button
                                                                 Width="80"
                                                                 Margin="5"
-                                                                IsEnabled="{Binding isEnabledReject}"
                                                                 Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
                                                                 CommandParameter="{Binding}"
                                                                 Content="{x:Static lang:Lang.txtQueryIsRejected}"
-                                                                Style="{StaticResource ButtonStyle_Default}" />
+                                                                IsEnabled="{Binding isEnabledReject}"
+                                                                Style="{StaticResource UnEnabledButtonStyle}" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
@@ -556,7 +578,10 @@
                                     </GridViewColumn>
                                     <GridViewColumn DisplayMemberBinding="{Binding Status, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ROOM_BOOKING_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding IsRejected, Converter={StaticResource YesNoToStringConverter}}" Header="{x:Static lang:Lang.wRejected}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding Remark}" Header="{x:Static lang:Lang.wAssignRemark}" />
+                                    <GridViewColumn
+                                        Width="320"
+                                        DisplayMemberBinding="{Binding Remark}"
+                                        Header="{x:Static lang:Lang.wAssignRemark}" />
                                 </TreeListView.View>
                             </TreeListView>
                         </StackPanel>

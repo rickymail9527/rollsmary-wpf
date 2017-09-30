@@ -81,18 +81,14 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
                             <!--  扣數櫃台  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounter}" Header="{x:Static lang:Lang.txtQueryDebitServiceCounter}" />
-                            <!--  要求部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
-                            <!--  要求同事  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
-                            <!--  跟進部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
-                            <!--  跟進同事  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                             <!--  扣數戶口  -->
                             <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
+                            <!--  扣數戶口名稱  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryAgentCodeByName}" />
                             <!--  使用戶口  -->
                             <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
+                            <!--  使用戶口名稱  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryReqAgentCodeByName}" />
                             <!--  代訂人  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wAsstBooker}" Header="{x:Static lang:Lang.txtQueryAsstBooker}" />
                             <!--  消費單號  -->
@@ -110,9 +106,16 @@
                             <!--  備註  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
                             <!--  相關消費  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wParentRefNo}" Header="{x:Static lang:Lang.txtQueryParentRefNo}" />
                             <!--  本館房間消費  -->
-                            <!--  狀態  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                            <!--  要求部門  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
+                            <!--  要求同事  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
+                            <!--  跟進部門  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
+                            <!--  跟進同事  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                             <!--  經手人  -->
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdByCName"
@@ -123,6 +126,10 @@
                                 b:GridViewSort.PropertyName="wUpdDt"
                                 DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
                                 Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                            <!--  狀態  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                            <!--  活動代碼  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wEventCodeByName}" Header="{x:Static lang:Lang.txtQueryEventCodeByName}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

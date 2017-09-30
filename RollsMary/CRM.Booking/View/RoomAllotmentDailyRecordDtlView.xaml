@@ -16,6 +16,7 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <TextBlock

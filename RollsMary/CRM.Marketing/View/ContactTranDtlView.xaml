@@ -32,6 +32,7 @@
                 </DataTemplate>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 

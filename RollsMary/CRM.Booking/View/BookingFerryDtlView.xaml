@@ -149,7 +149,7 @@
                                     <TextBox
                                         Width="220"
                                         Margin="5,0,0,0"
-                                        IsEnabled="{Binding IsBookingCompleted}"
+                                        IsEnabled="True"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding BookingFerryResultData.wOrderNo}" />
                                     <TextBlock Style="{StaticResource LabelStyle}">
@@ -160,7 +160,7 @@
                                         Width="220"
                                         Margin="5,0,0,0"
                                         DisplayMemberPath="Title"
-                                        IsEnabled="{Binding IsPaymentInProgress}"
+                                        IsEnabled="True"
                                         ItemsSource="{Binding TicketTypeLst}"
                                         SelectedValue="{Binding TicketType, Mode=TwoWay}"
                                         SelectedValuePath="Key">
@@ -486,7 +486,7 @@
                                 Command="{Binding AddPassengerInfoCmd}"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}"
-                                Visibility="{Binding PassengerGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
+                                Visibility="Visible" />
                             <TextBlock Style="{StaticResource TextStyle_Data}">
                                 <Run FontWeight="Bold" Text="{x:Static lang:Lang.wClientInfo}" />
                             </TextBlock>

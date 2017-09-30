@@ -1,5 +1,4 @@
-﻿using CRM.Master.Helper;
-using CRM.Master.MasterService;
+﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Share.Global.Constants;
 using GalaSoft.MvvmLight.Command;
@@ -278,7 +277,7 @@ namespace CRM.Master.ViewModel {
                 }
 
             }
-            
+
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                (string.Equals(SetRestaurantSettingResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
                string.Equals(SetRestaurantSettingResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
@@ -481,7 +480,7 @@ namespace CRM.Master.ViewModel {
             if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
 
                 foreach (GetHotel_MasterResult result in _rp.wLst)
-                    _hotelList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
+                    _hotelList.Add(new Option { Title = result.wHotelCode + " - " + result.wName, Key = result.RowID.ToString() });
             }
             HotelList = new ObservableCollection<Option>(from i in _hotelList orderby i.Title select i);
         }

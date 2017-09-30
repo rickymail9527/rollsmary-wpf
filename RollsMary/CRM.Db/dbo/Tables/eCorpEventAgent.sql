@@ -15,7 +15,8 @@
 );
 
 
+
+
 GO
-CREATE NONCLUSTERED INDEX [IX_eCorpEventAgent]
-    ON [dbo].[eCorpEventAgent]([RowID] ASC);
+
 

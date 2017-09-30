@@ -628,6 +628,43 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        public GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt) {
+            GetRoomBookingDetailsRp _rp = new GetRoomBookingDetailsRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetRoomBookingDetails(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt pRt) {
+            GetBookingRoomByBookingRidRp _rp = new GetBookingRoomByBookingRidRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetBookingRoomByBookingRid(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public SetGiftRp SetGift(SetGiftRt pRt) {
             SetGiftRp _rp = new SetGiftRp();
             string _msg = String.Empty;
@@ -835,6 +872,23 @@ namespace CRM.Wcf.Services {
                 _rp.wLst = null;
             }
 
+            return _rp;
+        }
+        #endregion
+
+        #region User Maser
+        public GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt) {
+            GetUsers_ByDeptRp _rp = new GetUsers_ByDeptRp();
+            string _msg = String.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetUsers_ByDept(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
             return _rp;
         }
         #endregion

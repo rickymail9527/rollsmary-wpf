@@ -428,6 +428,8 @@ namespace CRM.Booking.Service {
 
         GetHotelRequestDtlRp GetHotelRequestDtl(GetHotelRequestDtlRt getHotelRequestDtlRt);
 
+        GetHotelRequestDtlLstRp GetHotelRequestDtlLst(GetHotelRequestDtlLstRt pRt);
+
         Task<GetLockServiceCounterForHotelRequestRp> GetLockServiceCounterForHotelRequestAsync(GetLockServiceCounterForHotelRequestRt GetLockServiceCounterForHotelRequestRt);
 
         GetLockServiceCounterForHotelRequestRp GetLockServiceCounterForHotelRequest(GetLockServiceCounterForHotelRequestRt getLockServiceCounterForHotelRequestRt);
@@ -681,7 +683,6 @@ namespace CRM.Booking.Service {
 
         Task<GetServiceCounterRp> GetServiceCounterAsync(GetServiceCounterRt GetServiceCounterRt);
         GetServiceCounterRp GetServiceCounter(GetServiceCounterRt GetServiceCounterRt);
-        GetAssignRoomTaskSheetLst_BookingRp GetAssignRoomTaskSheetLst_Booking(GetAssignRoomTaskSheetLst_BookingRt GetAssignRoomTaskSheetLst_BookingRt);
-        Task<GetAssignRoomTaskSheetLst_BookingRp> GetAssignRoomTaskSheetLst_BookingAsync(GetAssignRoomTaskSheetLst_BookingRt GetAssignRoomTaskSheetLst_BookingRt);
+        GetAssignedRoomTaskSheetLstRp GetAssignedRoomTaskSheetLst(GetAssignedRoomTaskSheetLstRt pRt);
     }
 }

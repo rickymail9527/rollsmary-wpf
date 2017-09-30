@@ -21,6 +21,7 @@
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <providers:NationalitySuggestionProvider x:Key="NationalitySuggestionProvider" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <DataTemplate x:Key="AutoTemplate">
             <Grid>
                 <TextBlock Text="{Binding Path=Title}" />

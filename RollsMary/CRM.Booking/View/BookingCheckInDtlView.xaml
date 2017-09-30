@@ -19,6 +19,7 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <providers:CheckInTicketCollPointSuggestionProvider x:Key="TCPSuggestionProvider" />
                 <providers:AirportSuggestionProvider x:Key="AirportSuggestionProvider" />
                 <providers:CheckInSupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
@@ -519,7 +520,7 @@
                                             <TextBlock Style="{StaticResource LabelStyle}">
                                                 <Run Text="{x:Static lang:Lang.wIsTicketCollected}" />
                                             </TextBlock>
-                                            <CheckBox Width="220" IsChecked="{Binding ActionCheckInServiceDtlResultData.pTicketCollectionResult.wIsCollected}" />
+                                            <CheckBox IsEnabled="False" Width="220" IsChecked="{Binding ActionCheckInServiceDtlResultData.pTicketCollectionResult.wIsCollected}" />
                                             <TextBlock Style="{StaticResource LabelStyle}">
                                                 <Run Text="{x:Static lang:Lang.wHandleBy}" />
                                             </TextBlock>

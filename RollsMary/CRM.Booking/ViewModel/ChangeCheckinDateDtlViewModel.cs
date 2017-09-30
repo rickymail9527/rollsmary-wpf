@@ -105,6 +105,7 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => wAction, ref __wAction, value);
                 if (__update) {
+                    //更改類型 切換的時候,StartDate,EndDate順序不一樣，計算房間配額就不一樣
                     if (value == "EX" || value == "ECO") {
                         StartDate = HotelChangeDateCheckInByBookingRoomIdResultData.wStartDate;
                         EndDate = HotelChangeDateCheckInByBookingRoomIdResultData.wEndtDate;
@@ -116,6 +117,8 @@ namespace CRM.Booking.ViewModel {
                     EnableDisableDatePicker();
                 }
                 AmountCalculations();
+                //Load 入住日期變動,退房日期變動
+                CheckeDateChange();
             }
         }
 
@@ -310,6 +313,9 @@ namespace CRM.Booking.ViewModel {
                         DayOfStay = 0;
                 }
 
+                //Load 入住日期變動,退房日期變動
+                CheckeDateChange();
+
             }
         }
 
@@ -327,6 +333,8 @@ namespace CRM.Booking.ViewModel {
                     } else
                         DayOfStay = 0;
                 }
+                //Load 入住日期變動,退房日期變動
+                CheckeDateChange();
             }
         }
 
@@ -367,6 +375,26 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => NewEndEndDate, ref __newEndEndDate, value);
+            }
+        }
+
+        public DateTime __checkInDateChange;
+        public DateTime CheckInDateChange {
+            get {
+                return __checkInDateChange;
+            }
+            set {
+                Set(() => CheckInDateChange, ref __checkInDateChange, value);
+            }
+        }
+
+        public DateTime __checkOutDateChange;
+        public DateTime CheckOutDateChange {
+            get {
+                return __checkOutDateChange;
+            }
+            set {
+                Set(() => CheckOutDateChange, ref __checkOutDateChange, value);
             }
         }
 
@@ -712,6 +740,8 @@ namespace CRM.Booking.ViewModel {
                     _oldStartDate = HotelChangeDateCheckInByBookingRoomIdResultData.wNewStartDate;
                     _oldEndDate = HotelChangeDateCheckInByBookingRoomIdResultData.wNewEndDate;
                     IsIncludeBreakFast = (HotelChangeDateCheckInByBookingRoomIdResultData.wIncludeBreakfast == 'Y');
+                    CheckOutDateChange = HotelChangeDateCheckInByBookingRoomIdResultData.wCheckOutDateChange;
+                    CheckInDateChange = HotelChangeDateCheckInByBookingRoomIdResultData.wCheckInDateChange;
                     if (StartDate != null && EndDate != null && EndDate > StartDate) {
                         PreiousDay = (int)Math.Ceiling((EndDate - StartDate).TotalDays);
                     }
@@ -1062,7 +1092,7 @@ namespace CRM.Booking.ViewModel {
                 __roomPricingDetails = new List<GetRoomPricingDetailsByRoomIdAllotmentIdResult>();
                 GetRoomPricingDetailsByRoomIdAllotmentIdRt _req = new GetRoomPricingDetailsByRoomIdAllotmentIdRt() {
                     pwRoomRid = HotelChangeDateCheckInByBookingRoomIdResultData.wHotelRoomRid,
-                    pwAllotmentGroupId = RoomAllotmentRp.wLst.Where(x => x.wName == AllotmentGroup).FirstOrDefault().RowID,
+                    pwAllotmentGroupId = RoomAllotmentRp.wLst.Where(x => x.wName == AllotmentGroup).Select(s => s.RowID).FirstOrDefault(),
                     pwStartDate = StartDate,
                     pwEndDate = EndDate
                 };
@@ -1471,5 +1501,40 @@ namespace CRM.Booking.ViewModel {
             }
         }
         #endregion
+
+        #region Change Date
+        public void CheckeDateChange() {
+            if (flag) {
+                switch (wAction) {
+                    case "C":
+                        CheckInDateChange = StartDate;
+                        CheckOutDateChange = EndDate;
+                        break;
+                    case "RF":
+                        CheckInDateChange = HotelChangeDateCheckInByBookingRoomIdResultData.wStartDate;
+                        CheckOutDateChange = HotelChangeDateCheckInByBookingRoomIdResultData.wEndtDate;
+                        break;
+                    case "EX":
+                        CheckInDateChange = HotelChangeDateCheckInByBookingRoomIdResultData.wEndtDate;
+                        CheckOutDateChange = EndDate;
+                        break;
+                    case "ECI":
+                        CheckInDateChange = StartDate;
+                        CheckOutDateChange = HotelChangeDateCheckInByBookingRoomIdResultData.wStartDate;
+                        break;
+                    case "LC":
+                        CheckInDateChange = HotelChangeDateCheckInByBookingRoomIdResultData.wStartDate;
+                        CheckOutDateChange = StartDate;
+                        break;
+                    case "ECO":
+                        CheckInDateChange = EndDate;
+                        CheckOutDateChange = HotelChangeDateCheckInByBookingRoomIdResultData.wEndtDate;
+                        break;
+                    default: break;
+                }
+            }
+        }
+        #endregion
+
     }
 }

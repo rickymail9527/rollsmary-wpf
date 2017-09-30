@@ -59,7 +59,7 @@ namespace CRM.Booking.ViewModel {
         private string __refNoKey = string.Empty;
         private string __reqAgentCodeInKey = string.Empty;
         private string __reqDeptCodeKey = string.Empty;
-        private string __statusKey1 = string.Empty;
+        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
         #endregion private properties
 
         private UcPagerViewModel __UcPagerVM;
@@ -439,7 +439,7 @@ namespace CRM.Booking.ViewModel {
                 pRefNo = __refNoKey,
                 pReqAgentCodeIn = __reqAgentCodeInKey,
                 pBookingLocation = __bookingLocationKey,
-                pBookingStatus = __statusKey1,
+                pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
@@ -529,7 +529,7 @@ namespace CRM.Booking.ViewModel {
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = Helper.Utils.GetLookupList("HELICOPTER_BOOKING_STATUS");
+                StatusLst = Helper.Utils.GetLookupList("HELICOPTER_BOOKING_STATUS", false);
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -672,6 +672,7 @@ namespace CRM.Booking.ViewModel {
 
         private void GetFilterResult(bool pIsInit) {
             __bookingLocationKey = null;
+            __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
             __debitAgentCodeInKey = null;
             __debitCounterRidXMLKeys = new List<MultipleSelection<long>>();
             __debitDtKey = null;
@@ -683,7 +684,6 @@ namespace CRM.Booking.ViewModel {
             __reqAgentCodeInKey = null;
             __reqDeptCodeKey = null;
             __routeRidKey = null;
-            __statusKey1 = null;
             __toDebitDtKey = null;
             __toDepartureDtKey = null;
 
@@ -696,7 +696,6 @@ namespace CRM.Booking.ViewModel {
                 __reqDeptCodeKey = __spvm.UcList3VM.Key;
                 __refNoKey = __spvm.wText1;
                 __routeRidKey = long.Parse(__spvm.UcList1VM.Key ?? "0");
-                __statusKey1 = __spvm.UcList6VM.Key;
 
                 if (__spvm.UcDateTimePeriodVM.wFmDate != null)
                     __fromDepartureDtKey = __spvm.UcDateTimePeriodVM.wFmDate.Value.Date;
@@ -714,6 +713,8 @@ namespace CRM.Booking.ViewModel {
                     __debitDtKey = __spvm.UcDateVM.wDate.Value.Date;
 
                 __spvm.UcList2VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
+
+                __spvm.UcList6VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
             }
         }
 
@@ -829,30 +830,30 @@ namespace CRM.Booking.ViewModel {
                         });
 
                     __spvm.SearchPanelModel.Add(
-                      new SearchPanelModel {
-                          pName = "pReqDeptCode",
-                          pControl = SearchControl.UcList3,
-                          pSeq = 9,
-                          pVisibility = true,
-                          pParentPanel = ParentPanel.NormalPanel,
-                          pUcList_ItemList = ReqDeptCodeLst.ToList(),
-                          pUcList_ItemListName = Lang.txtQueryReqDepartment,
-                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                          pUcList_ShowType = UcListShowType.ComboBox
-                      });
+                        new SearchPanelModel {
+                            pName = "pReqDeptCode",
+                            pControl = SearchControl.UcList3,
+                            pSeq = 9,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = ReqDeptCodeLst.ToList(),
+                            pUcList_ItemListName = Lang.txtQueryReqDepartment,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
 
                     __spvm.SearchPanelModel.Add(
-                      new SearchPanelModel {
-                          pName = "pFollowUpDeptCode",
-                          pControl = SearchControl.UcList4,
-                          pSeq = 10,
-                          pVisibility = true,
-                          pParentPanel = ParentPanel.NormalPanel,
-                          pUcList_ItemList = FollowUpDeptCodeLst.ToList(),
-                          pUcList_ItemListName = Lang.txtQueryDeptFollwedCd,
-                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                          pUcList_ShowType = UcListShowType.ComboBox
-                      });
+                        new SearchPanelModel {
+                            pName = "pFollowUpDeptCode",
+                            pControl = SearchControl.UcList4,
+                            pSeq = 10,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = FollowUpDeptCodeLst.ToList(),
+                            pUcList_ItemListName = Lang.txtQueryDeptFollwedCd,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
@@ -879,15 +880,15 @@ namespace CRM.Booking.ViewModel {
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
-                            pName = "pBookingStatus",
+                            pName = "pBookingStatusXML",
                             pControl = SearchControl.UcList6,
                             pUcList_ItemListName = Lang.wStatus,
                             pVisibility = true,
                             pSeq = 13,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = StatusLst.ToList(),
-                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                            pUcList_ShowType = UcListShowType.ComboBox
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.ListBox
                         });
 
                     // Assign ItemList later in Preload()

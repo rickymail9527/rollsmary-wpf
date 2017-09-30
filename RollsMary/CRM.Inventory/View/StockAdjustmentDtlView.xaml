@@ -32,6 +32,7 @@
                     </Grid>
                 </DataTemplate>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <Style x:Key="flatButton" TargetType="Button">
                     <Setter Property="Template">
                         <Setter.Value>

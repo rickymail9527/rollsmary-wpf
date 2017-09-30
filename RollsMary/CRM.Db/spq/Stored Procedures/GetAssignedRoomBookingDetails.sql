@@ -1,15 +1,15 @@
 ﻿CREATE PROCEDURE [spq].[GetAssignedRoomBookingDetails]
-(
-    @pHotelRequestID BIGINT = NULL
-)
+    (
+      @pHotelRequestID BIGINT = NULL
+    )
 AS
     BEGIN
-		IF @@trancount = 0
+        IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
         DECLARE @Request TABLE
             (
               wRequestRid BIGINT ,
-              wHotelCode VARCHAR(10) ,
+              wHotelCode VARCHAR(20) ,
               wCounterRid BIGINT ,
               ProvideRoomQty INT ,
               wIsReject CHAR(1) ,
@@ -20,7 +20,7 @@ AS
               RowID BIGINT ,
               wSeqNo INT ,
               wRequestRid BIGINT ,
-              wHotelCode VARCHAR(10) ,
+              wHotelCode VARCHAR(20) ,
               wCounterRid BIGINT ,
               Confirmed INT ,
               wBookingStatus VARCHAR(5) ,
@@ -60,6 +60,7 @@ AS
                 ISNULL(( REPLICATE('0', 3 - LEN(RTRIM(res.RoomSeqNo)))
                          + RTRIM(res.RoomSeqNo) ), 0) AS RoomSeqNo ,
                 mHotel.wName AS HotelName ,
+				mHotel.RowID AS HotelRid,
                 wHotelCode AS wCode ,
                 res.wCounterRid AS ServiceCounterRID ,
                 sc.wName AS ServiceCounterName ,

@@ -61,9 +61,6 @@
         </DockPanel.Resources>
 
         <StackPanel DockPanel.Dock="Top">
-            <StackPanel.Resources>
-                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
-            </StackPanel.Resources>
             <!--<fa:FontAwesome Icon="Edit" Background="Black"  Width="50" Height="50" FontSize="20" Foreground="Red"/>-->
             <StackPanel Orientation="Horizontal" >
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Left" >

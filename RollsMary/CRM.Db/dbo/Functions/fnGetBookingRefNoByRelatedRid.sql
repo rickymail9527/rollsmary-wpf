@@ -45,7 +45,14 @@ BEGIN
 		SELECT @refNo = ISNULL(wRefNo, '')
 		FROM dbo.eComplaint
 		WHERE RowID = @pRelatedRid
-    END		
+    END
+	ELSE IF @vRelatedType = 'eHotelRequestdtl'   --酒店查詢RefNo
+	BEGIN
+		SELECT @refNo = ISNULL(hr.wRequestNo, '')
+		FROM dbo.eHotelRequest hr
+		INNER JOIN dbo.eHotelRequestDtl hrd ON hrd.wHotelRequestRid = hr.RowID
+		WHERE hrd.RowID = @pRelatedRid
+	END		
 
 	-- Return the result of the function
 	RETURN @refNo

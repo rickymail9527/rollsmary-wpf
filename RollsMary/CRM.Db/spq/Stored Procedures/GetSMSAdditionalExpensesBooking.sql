@@ -9,7 +9,19 @@ AS
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;    
 		
-		SET @pLangCd = LOWER(ISNULL(@pLangCd, ''));  
+        IF ( @pBookingRid = -1 )
+            BEGIN
+                SELECT TOP 1
+                        @pBookingRid = ae.wBookingRid
+                FROM    CRM.dbo.eAdditionalExpense ae
+                        INNER JOIN CRM.dbo.eActionAffectedTableLog aatl ON aatl.wRefTableName = 'eAdditionalExpense'
+                                                                           AND aatl.wNonceToken = @pGuid
+                                                                           AND aatl.wRefRid = ae.RowID
+                                                                           AND aatl.wActionType = 'I';
+            END;
+        
+
+        SET @pLangCd = LOWER(ISNULL(@pLangCd, ''));  
 
         DECLARE @sGuidRelatedBookingRid AS BIGINT;      
       
@@ -88,8 +100,10 @@ AS
                 LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
                 LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                 LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
-                LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
-		        LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
-				LEFT JOIN CRM.dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
+                LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
+                                                        AND sc.wStatus = 'A'
+                LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
+                                                                AND scc.wContactType = 'CSSMS'
+                LEFT JOIN CRM.dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
         WHERE   ae.wBookingRid = @pBookingRid;
     END;

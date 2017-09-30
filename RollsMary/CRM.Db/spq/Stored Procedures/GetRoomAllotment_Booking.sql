@@ -45,7 +45,7 @@ AS
                                                             INNER JOIN dbo.eAllotmentHotelDtl (NOLOCK) DTL ON DTL.wAllotmentHotelRid = ALT.RowID
                                                      WHERE  ALT.wHotelRid = @pwHotelRid
                                                    ) ALLOT ON ALLOT.wAllotmentGroupRid = mhr.RowID
-                                        LEFT JOIN ( SELECT  *
+                                        INNER JOIN ( SELECT  *
                                                     FROM    dbo.mAllotmentGroupDtl (NOLOCK)
                                                   ) ALTDTL ON ALTDTL.wCounterRid = @pwServiceCounterRid
                                                               AND ALTDTL.wAllotmentGroupRid = ALLOT.wAllotmentGroupRid

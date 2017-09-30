@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Helper;
 //using CRM.Share.Service;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -13,6 +14,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -34,7 +36,13 @@ namespace CRM.Master.ViewModel {
         }
 
         #region private properties
+        private char? __statusKey;
         private IMasterRepository __repository;
+        private long __hotelRidKey;
+        private string __codeKey;
+        private string __hotelENameKey;
+        private string __hotelNameKey;
+        private string __nameKey;
         #endregion private properties
 
         private UcPagerViewModel __UcPagerVM;
@@ -68,6 +76,27 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
+
+            #region Custom Query
+            CustomQueryData.VisibleColumn = new Option();
+            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList3VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList3VMItemPropertyChanged;
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetHotelRoom_MasterResult));
+
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
+            if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
+                AddPropertyChangedForColumnCheckBox();
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
             LoadHotelRoomNameSettingData();
             base.Preload();
         }
@@ -79,8 +108,18 @@ namespace CRM.Master.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
+
+            #region Custom Query
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetHotelRoom_MasterResult));
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
             LoadHotelRoomNameSettingData();
-            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -92,6 +131,7 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            GetFilterResult(false);
             __UcPagerVM.PageNum = 1;
             //LoadHotelRoomNameSettingData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -211,6 +251,50 @@ namespace CRM.Master.ViewModel {
             set { Set(() => HotelLst, ref __hotelLst, value); }
         }
 
+        #region Custom Query
+        private CustomQueryView __customQueryData;
+        public CustomQueryView CustomQueryData {
+            get {
+                if (__customQueryData == null)
+                    __customQueryData = new CustomQueryView();
+                return __customQueryData;
+            }
+        }
+
+        private Option __visibleCustomQueryColumn;
+        public Option VisibleCustomColumn {
+            get { return __visibleCustomQueryColumn; }
+            set {
+                Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
+                RaisePropertyChanged("VisibleCustomColumn");
+            }
+        }
+
+        private string __sortedCustomQueryColumn = "";
+        public string SortedCustomQueryColumn {
+            get { return __sortedCustomQueryColumn; }
+            set {
+                Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value);
+            }
+        }
+
+        private bool __sortedCustomQueryColumnAcsc = false;
+        public bool SortedCustomQueryColumnAcsc {
+            get { return __sortedCustomQueryColumnAcsc; }
+            set {
+                Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value);
+            }
+        }
+
+        private string __sortedCustomQueryColumnName = "";
+        public string SortedCustomQueryColumnName {
+            get { return __sortedCustomQueryColumnName; }
+            set {
+                Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value);
+            }
+        }
+        #endregion
+
         #endregion
 
         #region Function
@@ -218,8 +302,12 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
                 GetHotelRoomRt _rt = new GetHotelRoomRt() {
-                    pHotelRid = string.IsNullOrWhiteSpace(__spvm.UcList1VM.Key) ? 0 : long.Parse(__spvm.UcList1VM.Key),
-                    pStatus = string.IsNullOrWhiteSpace(__spvm.UcList2VM.Key) ? ' ' : __spvm.UcList2VM.Key.ToCharArray()[0],
+                    pHotelName = __hotelNameKey,
+                    pHotelEName = __hotelENameKey,
+                    pCode = __codeKey,
+                    pName = __nameKey,
+                    pHotelRid = __hotelRidKey,
+                    pStatus = __statusKey,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize
@@ -256,9 +344,9 @@ namespace CRM.Master.ViewModel {
                             } else if (_sort.IndexOf("|wName|") == 0) {
                                 _lst = _lst.OrderBy(s => s.wName).ToArray();
                             } else if (_sort.IndexOf("|txtRoomNameCode_DESC|") == 0) {//wCode
-                                _lst = _lst.OrderByDescending(s => s.wCode).ToArray();
+                                _lst = _lst.OrderByDescending(s => s.wRoomCode).ToArray();
                             } else if (_sort.IndexOf("|txtRoomNameCode|") == 0) {
-                                _lst = _lst.OrderBy(s => s.wCode).ToArray();
+                                _lst = _lst.OrderBy(s => s.wRoomCode).ToArray();
                             }
                         }
 
@@ -291,7 +379,8 @@ namespace CRM.Master.ViewModel {
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
+                StatusLst.Insert(0, new Option() { Title = string.Empty, Key = " " });
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -306,9 +395,9 @@ namespace CRM.Master.ViewModel {
                 GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue });
 
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
-                    _u.wLst = _u.wLst.OrderBy(s => s.wCode).ToArray();
+                    _u.wLst = _u.wLst.OrderBy(s => s.wHotelCode).ToArray();
                     foreach (GetHotel_MasterResult _result in _u.wLst) {
-                        _hotelLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() });
+                        _hotelLst.Add(new Option { Title = _result.wHotelCode + " - " + _result.wName, Key = _result.RowID.ToString() });
                     }
                 }
 
@@ -318,6 +407,96 @@ namespace CRM.Master.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
         }
+
+        #region Custom Query
+        /// <summary>
+        /// Event SPVM_PropertyChanged will handle spvm property notification
+        /// This must be created before event OnSPVMSelectedItemPropertyChanged so that category notification can be received
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void SPVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            SearchPanelViewModel _item = sender as SearchPanelViewModel;
+            if (e.PropertyName != "SelectedItem" || _item.SelectedItem == null)
+                return;
+
+            _item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
+            _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
+        }
+
+        /// <summary>
+        /// Event OnSPVMSelectedItemPropertyChanged will handle category selection
+        /// However, reset will also trigger this method
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetHotelRoom_MasterResult), "", 0, (sender as Option).Key);
+                if ((sender as Option).Key != "")
+                    AddPropertyChangedForColumnCheckBox();
+
+                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+                GetFilterResult(false);
+                __UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                __spvm.RefreshLayout();
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
+        /// </summary>
+        private void AddPropertyChangedForColumnCheckBox() {
+            try {
+                foreach (Option _item in __spvm.UcList3VM.ItemList.ToList()) {
+                    _item.PropertyChanged -= OnUcList3VMItemPropertyChanged;
+                    _item.PropertyChanged += OnUcList3VMItemPropertyChanged;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Event OnUcList3VMItemPropertyChanged will listen to all column check boxes
+        /// It will also be useful when initialize the column check boxes list
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnUcList3VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                VisibleCustomColumn = null;
+                VisibleCustomColumn = sender as Option;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+        #endregion
+
+        private void GetFilterResult(bool pIsInit) {
+            __hotelNameKey = null;
+            __hotelENameKey = null;
+            __codeKey = null;
+            __nameKey = null;
+            __hotelRidKey = 0;
+            __statusKey = null;
+
+            if (!pIsInit) {
+                __hotelNameKey = __spvm.wText1;
+                __hotelENameKey = __spvm.wText2;
+                __codeKey = __spvm.wText3;
+                __nameKey = __spvm.wText4;
+                __hotelRidKey = long.Parse(__spvm.UcList1VM.Key ?? "0");
+                __statusKey = char.Parse(__spvm.UcList2VM.Key);
+            }
+        }
+
         #endregion
 
         #region UC
@@ -327,7 +506,12 @@ namespace CRM.Master.ViewModel {
         public SearchPanelViewModel SearchPanelVM {
             get {
                 if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
+                    // Assign ItemList later in Preload()
+                    __spvm = new SearchPanelViewModel(this.FunctionCd) {
+                        ItemList = new DataList<Option>(),
+                        SelectedItem = new Option(),
+                        ItemListConfig = true
+                    };
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
 
                     LoadHotel();
@@ -335,9 +519,50 @@ namespace CRM.Master.ViewModel {
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
+                            pName = "pHotelName",
+                            pControl = SearchControl.Text1,
+                            pSeq = 1,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.txtQueryHotelName
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pHotelEName",
+                            pControl = SearchControl.Text2,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.txtQueryHotelEname
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pCode",
+                            pControl = SearchControl.Text3,
+                            pSeq = 3,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.txtQueryRoomCode
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pName",
+                            pControl = SearchControl.Text4,
+                            pSeq = 4,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.txtQueryRoomName
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pHotelRid",
                             pControl = SearchControl.UcList1,
                             pVisibility = true,
-                            pSeq = 1,
+                            pSeq = 5,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = HotelLst.ToList(),
                             pUcList_ItemListName = Lang.txtHotelName,
@@ -347,15 +572,31 @@ namespace CRM.Master.ViewModel {
 
                     __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
+                           pName = "pStatus",
                            pControl = SearchControl.UcList2,
                            pUcList_ItemListName = Lang.wStatus,
                            pVisibility = true,
-                           pSeq = 2,
+                           pSeq = 6,
                            pParentPanel = ParentPanel.NormalPanel,
                            pUcList_ItemList = StatusLst.ToList(),
                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                            pUcList_ShowType = UcListShowType.ComboBox
                        });
+
+                    // Assign ItemList later in Preload()
+                    // Name must be CustomQueryView
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "CustomQueryView",
+                            pControl = SearchControl.UcList3,
+                            pUcList_ItemListName = Lang.txtVisibleColumn,
+                            pVisibility = true,
+                            pSeq = 7,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = new List<Option>(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.CheckBox
+                        });
 
                 }
                 return __spvm;
@@ -378,9 +619,3 @@ namespace CRM.Master.ViewModel {
         #endregion
     }
 }
-
-
-
-
-
-

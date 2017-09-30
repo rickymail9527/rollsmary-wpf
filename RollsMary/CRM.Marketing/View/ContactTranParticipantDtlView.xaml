@@ -52,7 +52,6 @@
                     <Setter Property="Margin" Value="10,0,5,0" />
                     <Setter Property="Width" Value="200"/>
                 </Style>
-                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
             </StackPanel.Resources>
             <StackPanel Orientation="Horizontal" >
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Left" >

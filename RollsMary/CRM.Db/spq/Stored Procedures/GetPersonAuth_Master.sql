@@ -1,46 +1,51 @@
 ﻿
 CREATE PROCEDURE [spq].[GetPersonAuth_Master]
-     (
+    (
       @pAgentCodeIn VARCHAR(14) ,
-      @pAgentCode VARCHAR(15) = '' ,
       @pCName NVARCHAR(50) ,
+      @pEName NVARCHAR(500) ,
+      @pEnglishPinyin NVARCHAR(100) ,
+      @pIDNo VARCHAR(30) ,
       @pRole NCHAR(10) ,
       @pStatus CHAR(1) ,
-      @pLangCd VARCHAR(30) = 'en-GB' ,
-      @pPageNum INT = 1 ,
-      @pPageSize INT = 999
+      @pSort AS VARCHAR(200) ,
+      @pLangCd VARCHAR(30) ,
+      @pPageNum INT ,
+      @pPageSize INT
     )
 AS
     BEGIN    
 	-- SET NOCOUNT ON added to prevent extra result sets from    
 	-- interfering with SELECT statements.    
         SET NOCOUNT ON;	
-		IF @@TRANCOUNT = 0
-			SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+        IF @@TRANCOUNT = 0
+            SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+
+        SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
+        SET @pCName = ISNULL(@pCName, '');
+        SET @pEName = ISNULL(@pEName, '');
+        SET @pEnglishPinyin = ISNULL(@pEnglishPinyin, '');
+        SET @pIDNo = ISNULL(@pIDNo, '');
+        SET @pRole = ISNULL(@pRole, '');
+        SET @pStatus = ISNULL(@pStatus, ' ');
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
+                          ELSE @pSort
+                     END;
+        SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-gb'));
+        SET @pPageSize = ISNULL(@pPageSize, 9999);
+        SET @pPageNum = ISNULL(@pPageNum, 1);	
 
 	-- Insert statements for procedure here
-        WITH    tTmp
+        WITH      tTmp
                   AS ( SELECT   mp.RowID ,
-                                ( SELECT    COUNT(1)
-                                  FROM      dbo.mPersonTravelDoc
-                                  WHERE     wPersonRID = mp.RowID
-                                ) AS wQuantityOfTravelDoc ,
-                                STUFF(( SELECT  ', '
-                                                + CAST(wIDNo AS VARCHAR(MAX))
-                                        FROM    dbo.mPersonTravelDoc
-                                        WHERE   wPersonRID = mp.RowID
-                                      FOR
-                                        XML PATH('')
-                                      ), 1, 1, '') AS wIDNo ,
+                                COUNT(ptd.wPersonRID) AS wQuantityOfTravelDoc ,
                                 ( CASE WHEN mp.wRefRID IS NULL THEN 'N'
                                        ELSE 'Y'
                                   END ) AS wIsAuth ,
-                                ( CASE WHEN mp.wRefRID IS NULL
-                                       THEN mp.wAgentCodeIn
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wAgentCodeIn
                                        ELSE auth.wUpLvlAgentCodeIn
                                   END ) AS wAgentCodeIn ,
-                                ( CASE WHEN mp.wRefRID IS NULL
-                                       THEN mp.wAgentCodeIn
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wAgentCodeIn
                                        ELSE auth.wAgentCodeIn
                                   END ) AS wAgentCodeIn_I ,
                                 ( CASE WHEN mp.wRefRID IS NULL THEN mp.wCName
@@ -49,8 +54,7 @@ AS
                                 ( CASE WHEN mp.wRefRID IS NULL THEN mp.wEName
                                        ELSE auth.wEName
                                   END ) AS wEName ,
-                                ( CASE WHEN mp.wRefRID IS NULL
-                                       THEN mp.wNickname
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wNickname
                                        ELSE auth.wNickName
                                   END ) AS wNickname ,
                                 mp.wRole ,
@@ -59,20 +63,16 @@ AS
                                 ( CASE WHEN mp.wRefRID IS NULL THEN mp.wGender
                                        ELSE auth.wSex
                                   END ) AS wGender ,
-                                ( CASE WHEN mp.wRefRID IS NULL
-                                       THEN mp.wBirthdate
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wBirthdate
                                        ELSE auth.wBirthDate
                                   END ) AS wBirthdate ,
-                                ( CASE WHEN mp.wRefRID IS NULL
-                                       THEN mp.wNationality
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wNationality
                                        ELSE auth.wNationality
                                   END ) AS wNationality ,
-                                ( CASE WHEN mp.wRefRID IS NULL
-                                       THEN mp.wProvince
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wProvince
                                        ELSE auth.wProvince
                                   END ) AS wProvince ,
-                                ( CASE WHEN mp.wRefRID IS NULL
-                                       THEN mp.wAddress
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wAddress
                                        ELSE auth.wAddress
                                   END ) AS wAddress ,
                                 mp.wTelBusiness ,
@@ -91,24 +91,144 @@ AS
                                   END ) AS wUpdDt ,
                                 ( CASE WHEN mp.wRefRID IS NULL THEN mp.wUpdBy
                                        ELSE auth.wUpdBy
-                                  END ) AS wUpdBy
+                                  END ) AS wUpdBy ,
+                                STUFF(( SELECT  ', ' + mptd.wEnglishPinyin
+                                        FROM    mPersonTravelDoc mptd
+                                        WHERE   mptd.wPersonRID = ptd.wPersonRID
+                                      FOR
+                                        XML PATH('')
+                                      ), 1, 1, '') AS wEnglishPinyinInDoc ,
+                                STUFF(( SELECT  ',' + mptd.wIDType
+                                        FROM    mPersonTravelDoc mptd
+                                        WHERE   mptd.wPersonRID = ptd.wPersonRID
+                                      FOR
+                                        XML PATH('')
+                                      ), 1, 1, '') AS wIDTypeInDoc ,
+                                STUFF(( SELECT  ', ' + mptd.wIDNo
+                                        FROM    mPersonTravelDoc mptd
+                                        WHERE   mptd.wPersonRID = ptd.wPersonRID
+                                      FOR
+                                        XML PATH('')
+                                      ), 1, 1, '') AS wIDNoInDoc ,
+                                STUFF(( SELECT  ',' + mptd.wIssueAt
+                                        FROM    mPersonTravelDoc mptd
+                                        WHERE   mptd.wPersonRID = ptd.wPersonRID
+                                      FOR
+                                        XML PATH('')
+                                      ), 1, 1, '') AS wIssueAtInDoc ,
+                                STUFF(( SELECT  ', ' + FORMAT(mptd.wExpiryDate, 'yyyy-MM-dd')
+                                        FROM    mPersonTravelDoc mptd
+                                        WHERE   mptd.wPersonRID = ptd.wPersonRID
+                                      FOR
+                                        XML PATH('')
+                                      ), 1, 1, '') AS wExpiryDateInDoc ,
+                                STUFF(( SELECT  ', ' + CASE WHEN mptd.wRefRID > 0 THEN 'Y'
+                                                            ELSE 'N'
+                                                       END
+                                        FROM    mPersonTravelDoc mptd
+                                        WHERE   mptd.wPersonRID = ptd.wPersonRID
+                                      FOR
+                                        XML PATH('')
+                                      ), 1, 1, '') AS wRefRIDInDoc
                        FROM     [dbo].mPerson mp --left join dbo.mPersonTravelDoc mpt on mpt.wPersonRID = mp.RowID
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] auth ON auth.RowID = mp.wRefRID
-                                                              AND auth.wType = 'AUTH'
-                                                              AND auth.wAuthIdentity IN (
-                                                              'AUTH'/*授權人*/,
-                                                              'BOSS'/*幕後老闆*/,
-                                                              'OWNER'/*戶主*/,
-                                                              'DIRECTOR'/*總監*/,
-                                                              'STAFF'/*伙記*/,
-                                                              'PARTNER' /*拍檔*/
-															  
-				)
-                                                              AND mp.wStatus = 'A'
+                                                                             AND auth.wType = 'AUTH'
+                                                                             AND auth.wAuthIdentity IN ( 'AUTH'/*授權人*/, 'BOSS'/*幕後老闆*/, 'OWNER'/*戶主*/, 'DIRECTOR'/*總監*/, 'STAFF'/*伙記*/, 'PARTNER' /*拍檔*/ )
+                                LEFT JOIN mPersonTravelDoc ptd ON ptd.wPersonRID = mp.RowID
+                       WHERE    ( @pAgentCodeIn = ''
+                                  OR ( mp.wRefRID IS NULL
+                                       AND @pAgentCodeIn = mp.wAgentCodeIn
+                                     )
+                                  OR ( mp.wRefRID IS NOT NULL
+                                       AND @pAgentCodeIn = auth.wAgentCodeIn
+                                     )
+                                )
+                                AND ( @pCName = ''
+                                      OR ( mp.wRefRID IS NULL
+                                           AND @pCName = mp.wCName
+                                         )
+                                      OR ( mp.wRefRID IS NOT NULL
+                                           AND @pCName = auth.wCName
+                                         )
+                                    )
+                                AND ( @pEName = ''
+                                      OR ( mp.wRefRID IS NULL
+                                           AND @pEName = mp.wEName
+                                         )
+                                      OR ( mp.wRefRID IS NOT NULL
+                                           AND @pEName = auth.wEName
+                                         )
+                                    )
+                                AND ( @pEnglishPinyin = ''
+                                      OR @pEnglishPinyin = ptd.wEnglishPinyin
+                                    )
+                                AND ( @pIDNo = ''
+                                      OR @pIDNo = ptd.wIDNo
+                                    )
+                                AND ( @pRole = ''
+                                      OR @pRole = mp.wRole
+                                    )
+                                AND ( @pStatus = ''
+                                      OR @pStatus = mp.wStatus
+                                    )
+                       GROUP BY mp.RowID ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN 'N'
+                                       ELSE 'Y'
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wAgentCodeIn
+                                       ELSE auth.wUpLvlAgentCodeIn
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wAgentCodeIn
+                                       ELSE auth.wAgentCodeIn
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wCName
+                                       ELSE auth.wCName
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wEName
+                                       ELSE auth.wEName
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wNickname
+                                       ELSE auth.wNickName
+                                  END ) ,
+                                mp.wRole ,
+                                mp.wSpeakLangCd ,
+                                mp.wWritenLangCd ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wGender
+                                       ELSE auth.wSex
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wBirthdate
+                                       ELSE auth.wBirthDate
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wNationality
+                                       ELSE auth.wNationality
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wProvince
+                                       ELSE auth.wProvince
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wAddress
+                                       ELSE auth.wAddress
+                                  END ) ,
+                                mp.wTelBusiness ,
+                                mp.wTelHome ,
+                                mp.wTelOther ,
+                                mp.wRefRID ,
+                                mp.wStatus ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wCrtDt
+                                       ELSE auth.wCreateDate
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wCrtBy
+                                       ELSE auth.wCrtby
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wUpdDt
+                                       ELSE auth.wUpdDt
+                                  END ) ,
+                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wUpdBy
+                                       ELSE auth.wUpdBy
+                                  END ) ,
+                                ptd.wPersonRID
                        UNION
                        SELECT   -1 AS RowID ,
                                 0 AS wQuantityOfTravelDoc ,
-                                auth1.wIDNo AS wIDNo ,
                                 'Y' AS wIsAuth ,
                                 auth1.wUpLvlAgentCodeIn AS wAgentCodeIn ,
                                 auth1.wAgentCodeIn AS wAgentCodeIn_I ,
@@ -131,27 +251,41 @@ AS
                                 auth1.wCreateDate AS wCrtDt ,
                                 auth1.wCrtby AS wCrtBy ,
                                 auth1.wUpdDt AS wUpdDt ,
-                                auth1.wUpdBy AS wUpdBy
+                                auth1.wUpdBy AS wUpdBy ,
+                                '' AS wEnglishPinyinInDoc ,
+                                auth1.wIDType AS wIDTypeInDoc ,
+                                auth1.wIDNo AS wIDNoInDoc ,
+                                '' AS wIssueAtInDoc ,
+                                '' AS wExpiryDateInDoc ,
+                                '' AS wRefRIDInDoc
                        FROM     [RollsMary].[dbo].[mAgent] auth1
                                 LEFT JOIN [dbo].mPerson mp1 ON auth1.RowID = mp1.wRefRID
                        WHERE    auth1.wType = 'AUTH'
-                                AND auth1.wAuthIdentity IN ( 'AUTH'/*授權人*/,
-                                                             'BOSS'/*幕後老闆*/,
-                                                             'OWNER'/*戶主*/,
-                                                             'DIRECTOR'/*總監*/,
-                                                             'STAFF'/*伙記*/,
-                                                             'PARTNER' /*拍檔*/
-			)
+                                AND auth1.wAuthIdentity IN ( 'AUTH'/*授權人*/, 'BOSS'/*幕後老闆*/, 'OWNER'/*戶主*/, 'DIRECTOR'/*總監*/, 'STAFF'/*伙記*/, 'PARTNER' /*拍檔*/ )
                                 AND mp1.RowID IS NULL
-								AND mp1.wStatus = 'A'
+                                AND mp1.wStatus = 'A'
+                                AND ( @pAgentCodeIn = ''
+                                      OR @pAgentCodeIn = auth1.wAgentCodeIn
+                                    )
+                                AND ( @pCName = ''
+                                      OR @pCName = auth1.wCName
+                                    )
+                                AND ( @pEName = ''
+                                      OR @pEName = auth1.wEName
+                                    )
+                                AND ( @pIDNo = ''
+                                      OR @pIDNo = auth1.wIDNo
+                                    )
+                                AND ( @pRole = ''
+                                      OR @pRole = 'CLNT'
+                                    )
                      ),
                 tResult
                   AS ( SELECT   ROW_NUMBER() OVER ( ORDER BY mp.RowID, mp.wAgentCodeIn ) AS wSeqNo ,
                                 mp.RowID ,
-                                mp.wIDNo ,
                                 mp.wIsAuth ,
                                 mp.wAgentCodeIn ,
-                                cstmr.wAgentCode_Display AS wTitle ,
+                                cstmr.wAgentCode_Display AS wAgentCode_DisplayInPerson ,
                                 mp.wCName ,
                                 mp.wEName ,
                                 mp.wNickname ,
@@ -177,26 +311,17 @@ AS
                                 END AS wUpdByCName ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
                                      ELSE crusr.wCName
-                                END AS wCreatedByCName
+                                END AS wCreatedByCName ,
+                                mp.wEnglishPinyinInDoc ,
+                                mp.wIDTypeInDoc ,
+                                mp.wIDNoInDoc ,
+                                mp.wIssueAtInDoc ,
+                                mp.wExpiryDateInDoc ,
+                                mp.wRefRIDInDoc
                        FROM     tTmp mp --left join dbo.mPersonTravelDoc mpt on mpt.wPersonRID = mp.RowID
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mp.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mp.wCrtBy
                                 INNER JOIN [RollsMary].[dbo].[mAgent] cstmr ON ( cstmr.wAgentCodeIn = mp.wAgentCodeIn_I )
-                       WHERE    ( ISNULL(@pAgentCodeIn, '') = ''
-                                  OR @pAgentCodeIn = mp.wAgentCodeIn
-                                )
-                                AND ( ISNULL(@pCName, '') = ''
-                                      OR @pCName = mp.wCName
-                                    )
-                                AND ( ISNULL(@pRole, '') = ''
-                                      OR @pRole = mp.wRole
-                                    )
-                                AND ( ISNULL(@pStatus, '') = ''
-                                      OR @pStatus = mp.wStatus
-                                    )
-                                AND ( ISNULL(@pAgentCode, '') = ''
-                                      OR @pAgentCode = cstmr.wAgentCode
-                                    )
                      ),
                 tCount
                   AS ( SELECT   wRecordCount = COUNT(1)
@@ -206,7 +331,8 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY wUpdDt DESC
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wUpdDt
+                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE ); 

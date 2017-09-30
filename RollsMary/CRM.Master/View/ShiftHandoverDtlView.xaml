@@ -23,6 +23,7 @@
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <Color x:Key="LowlightColor">#FF4D4D4D</Color>
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <SolidColorBrush
             x:Key="LowlightBrush"
             Options:Freeze="True"

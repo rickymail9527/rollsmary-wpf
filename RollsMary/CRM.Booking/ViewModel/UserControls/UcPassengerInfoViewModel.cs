@@ -4,7 +4,6 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
 using CRM.Share.Model;
-using CRM.Share.View.UserControls;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel.UserControls;
@@ -14,6 +13,7 @@ using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -49,13 +49,13 @@ namespace CRM.Booking.ViewModel.UserControls {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcPassengerInfoViewModel>(TypeKey);
             /**************************************************************/
         }
+
         public UcPassengerInfoViewModel() {
             __repository = new BookingRepository();
         }
 
         #region Properties
         private bool __isAirTicketVisible;
-        private string __nonceGuid = Guid.NewGuid().ToString();
         public bool IsAirTicketVisible {
             get { return this.__isAirTicketVisible; }
             set {
@@ -63,9 +63,13 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
+        private string __nonceGuid = Guid.NewGuid().ToString();
+
         private bool __isUpdate;
+
         private bool __isAddedAdditionalExpenses;
         public AdditionalExpensesDetails _additionalExpensesDetails;
+
         private bool __isDebitDateVisible;
         public bool IsDebitDateVisible {
             get { return this.__isDebitDateVisible; }
@@ -73,7 +77,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 Set(() => IsDebitDateVisible, ref __isDebitDateVisible, value);
             }
         }
-
+        private List<UcAirTicketRouteModel> temp;
 
         private List<UcAirTicketRouteModel> __oldAirTicketRoutesResultList;
         public List<UcAirTicketRouteModel> OldAirTicketRoutesResultList {
@@ -188,19 +192,6 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
-        //private string __reqAgentCode;
-        //public string ReqAgentCode {
-        //    get { return this.__reqAgentCode; }
-        //    set {
-        //        Set(() => ReqAgentCode, ref __reqAgentCode, value);
-        //        if (!string.IsNullOrEmpty(ReqAgentCode)) {
-        //            if (UcAgentVM.AgentData == null)
-        //                UcAgentVM.wAgentCodeIn = ReqAgentCode;
-        //        }
-
-        //    }
-        //}
-
         private string __clientStatusName;
         public string ClientStatusName {
             get { return this.__clientStatusName; }
@@ -233,6 +224,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 GetPriceCostAndHandlingFee();
             }
         }
+
         private decimal __unitPrice;
         public decimal UnitPrice {
             get { return __unitPrice; }
@@ -269,6 +261,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 this.ClientProvider = new Provider.ClientNameSuggestionProvider(value?.Select(client => new Option { KeyID = client.RowID, Key = client.RowID.ToString(), Title = client.wCName }).ToList());
             }
         }
+
         public GetDocumentByRowIDResult[] GetDocumentByRowID = null;
         private byte[] __fileData;
 
@@ -397,6 +390,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 Set(() => IsHeliEnable, ref __isHeliEnable, value);
             }
         }
+
         private bool __isDetailEnable;
         public bool IsDetailEnable {
             get { return this.__isDetailEnable; }
@@ -404,6 +398,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 Set(() => IsDetailEnable, ref __isDetailEnable, value);
             }
         }
+
         private void SelectAllTravelCommand(object pRecord) {
             if ((BookingType == BookingType.HELI && PersonTravelDocListResult.Count == 1) || (BookingType != BookingType.HELI)) {
                 PersonTravelDocListResult = new ObservableCollection<GetPersonTravelDocListResult>(PersonTravelDocListResult.Select(p => { p.IsSelected = IsAllTravelDocSelected; return p; }).ToList());
@@ -661,17 +656,24 @@ namespace CRM.Booking.ViewModel.UserControls {
             get { return this.__isHeliPassenger; }
             set { Set(() => IsHeliPassenger, ref __isHeliPassenger, value); }
         }
+
         private bool __isVisaPassenger;
         public bool IsVisaPassenger {
             get { return this.__isVisaPassenger; }
             set { Set(() => IsVisaPassenger, ref __isVisaPassenger, value); }
         }
 
+        private List<UcPassengerInfoModel> __passengerInfoLst;
+        public List<UcPassengerInfoModel> PassengerInfoLst {
+            get { return __passengerInfoLst; }
+            set { Set(() => PassengerInfoLst, ref __passengerInfoLst, value); }
+        }
 
         #endregion
 
         #region Close command
         public override void Run_CloseCommand() {
+            Set_CommandEnable(CommandLst.ResetCommand, false);
             if (ParamOut == null)
                 base.Run_CloseCommand();
             else
@@ -873,6 +875,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         public override async void Run_SaveCommand() {
             this.IsBusy = true;
+            Set_CommandEnable(CommandLst.ResetCommand, false);
             string _personTravelDocTypes = string.Empty;
             string _personTravelDocIDNumbers = string.Empty;
             UcPassengerInfoModel _ucPassengerInfoModel = new UcPassengerInfoModel();
@@ -937,7 +940,15 @@ namespace CRM.Booking.ViewModel.UserControls {
             PassengerInfoModel.AdditionalExpenseModel = null;
             __isAddedAdditionalExpenses = false;
             if (!PassengerInfoModel.IsPassengerType) {
-                ParamIn.bData = _ucPassengerInfoModel;
+                if (PassengerInfoLst != null) {
+                    PassengerInfoLst.RemoveAt(0);
+                    PassengerInfoLst.Insert(0, _ucPassengerInfoModel);
+
+                    ParamIn.bData = PassengerInfoLst;
+                } else {
+                    ParamIn.bData = _ucPassengerInfoModel;
+                }
+
                 if (!ParamIn.IsDirty)
                     ParamIn.IsDirty = CheckChanges();
                 ParamOut = ParamIn;
@@ -955,34 +966,12 @@ namespace CRM.Booking.ViewModel.UserControls {
                 LockUnLockFields();
                 ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
-
-                // Send SMS
-                //----------------------------------------------------------------------------------------------------
-                if (
-                    //OldBookingClientStatus != BookingClientStatus && 
-                    BookingClientStatus == "C" &&
-                    OldIsWaiting != PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting && PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting == 'Y') {
-
-                    try {
-                        CreatePopup(typeof(CRM.Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
-                            bPageActionType = SMSTemplateType.SMS_CRM_AIRTICKETSTANDBY,
-                            bRowID = PassengerInfoModel.GetPassengerDetailsResult.RowId,
-                            bRefNo = "SMS_CRM_AIRTICKETSTANDBY",
-                            bGuid = __nonceGuid
-                        }, true);
-                        OldBookingClientStatus = BookingClientStatus;
-                        OldIsWaiting = PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting;
-                    } catch (Exception ex) {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
-                    }
-                }
-
                 base.Run_SaveCommand();
             } else {
                 // To Update Passenger detail if it is from Passenger Detail List UI.
                 ActionPassengerResult _actionPassengerResult = new ActionPassengerResult();
                 _actionPassengerResult.pPassengerDetailsResult = new SetPassengerDetailsResult {
-                    RowID = PassengerInfoModel.GetPassengerDetailsResult.RowId,
+                    RowID = PassengerInfoModel.GetPassengerDetailsResult.RowID,
                     wBookingRid = PassengerInfoModel.GetPassengerDetailsResult.wBookingRid,
                     wCheckInServiceBookingRid = PassengerInfoModel.GetPassengerDetailsResult.wCheckInServiceBookingRid,
                     wAirTicketGroupBookingRid = _ucPassengerInfoModel.GetPassengerDetailsResult.wAirTicketGroupBookingRid,
@@ -1092,7 +1081,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                         if (!string.IsNullOrEmpty(travelDoc.wIDNo))
                             _personTravelDocIDNumbersLst.Add(travelDoc.wIDNo);
                         if (!string.IsNullOrEmpty(travelDoc.wIDType)) {
-                            var _q = SysInfo.mCRMLookUp.Where(q => q.wType == "ID_TYPE" && q.wCode == travelDoc.wIDType);
+                            var _q = SysInfo.mCRMDBLookup.Where(q => q.wType == "ID_TYPE" && q.wCode == travelDoc.wIDType);
                             if (_q.Any())
                                 _personTravelDocTypesLst.Add(_q.Select(q => q.wTitle).FirstOrDefault());
                         }
@@ -1114,7 +1103,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 _getPassengerDetailsResult.wCrtDt = DateTime.Now;
                 _getPassengerDetailsResult.wCrtBy = base.UpdateUserRid ?? 0;
                 _getPassengerDetailsResult.wBookingRid = PassengerInfoModel.BookingRid;
-                _getPassengerDetailsResult.RowId = PassengerInfoModel.GetPassengerDetailsResult.RowId;
+                _getPassengerDetailsResult.RowID = PassengerInfoModel.GetPassengerDetailsResult.RowID;
                 _getPassengerDetailsResult.wApplicationStatus = PassengerInfoModel.GetPassengerDetailsResult.wApplicationStatus;
                 _getPassengerDetailsResult.wApplicationType = PassengerInfoModel.GetPassengerDetailsResult.wApplicationType;
                 _getPassengerDetailsResult.wAmount = PassengerInfoModel.GetPassengerDetailsResult.wAmount;
@@ -1138,7 +1127,8 @@ namespace CRM.Booking.ViewModel.UserControls {
             _getPassengerDetailsResult.wPersonRole = ClientData.wRoleName;
             _getPassengerDetailsResult.wGender = ClientData.wGender;
             _getPassengerDetailsResult.wExpiryDt = PassengerInfoModel.GetPassengerDetailsResult.wExpiryDt;
-            _getPassengerDetailsResult.wPassengerBookingStatus = BookingClientStatus;
+            // Keep original action for air ticket / heli identification
+            _getPassengerDetailsResult.wPassengerBookingStatus = string.IsNullOrEmpty(OldBookingClientStatus) ? BookingClientStatus : OldBookingClientStatus;
             _getPassengerDetailsResult.wPersonRid = (long)ClientId;
             if (UcAgentVM.AgentData != null) {
                 _getPassengerDetailsResult.wAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
@@ -1190,14 +1180,12 @@ namespace CRM.Booking.ViewModel.UserControls {
         #region Action bar status buttons command
 
         public override void Run_ConfirmPaymentCommand() {
+            Set_CommandEnable(CommandLst.ResetCommand, false);
             if (BookingClientStatus == "CO") {
                 if (!Validate()) {
                     return;
                 } else {
                     if (MessageBox.Show(Lang.msg_ConfirmChange, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                        if (MessageBox.Show(Lang.Msg_ChangeOrderAddAdditionExpConf, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                            SetAdditionalExpensesServiceCounter();
-                        }
                         Set_CommandEnable(CommandLst.SaveCommand, true);
                         BookingClientStatus = "C";
                         PassengerInfoModel.GetPassengerDetailsResult.wChangeOrderCount++;
@@ -1237,16 +1225,15 @@ namespace CRM.Booking.ViewModel.UserControls {
         public override void Run_RefundCommand() {
             bool isRefund = true;
             if (BookingType == BookingType.AIRTICKET || BookingType == BookingType.HELI) {
-                if (MessageBox.Show(Lang.msg_ConfirmRefund, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                    if (MessageBox.Show(Lang.Msg_RefundOrderAddAdditionExpConf, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                        SetAdditionalExpensesServiceCounter();
-                    }
-                } else {
+                if (!MessageBox.Show(Lang.msg_ConfirmRefund, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                     isRefund = false;
                 }
             }
 
             if (isRefund) {
+                ResetData();
+                Set_CommandEnable(CommandLst.ResetCommand, false);
+                Set_CommandEnable(CommandLst.Ext4Command, false);
                 //点击了退款不能再點擊改票和待飛
                 if (Ext2ActionType == "CHANGEORDER") {
                     Set_CommandEnable(CommandLst.Ext2Command, false);
@@ -1254,6 +1241,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (Ext3ActionType == "WAITINGTODEPART") {
                     Set_CommandEnable(CommandLst.Ext3Command, false);
                 }
+                OldBookingClientStatus = "RF";
                 BookingClientStatus = "RF";
                 UCDebitDateVM.Status = "RF";
                 LockUnLockFields();
@@ -1269,7 +1257,9 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         public override void Run_ChangeOrderCommand() {
+            ResetData();
             Validate();
+            OldBookingClientStatus = "CO";
             BookingClientStatus = "CO";
             LockUnLockFields();
             DisplayStatus();
@@ -1277,6 +1267,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             UCDebitDateVM.IsCancelVisible = false;
             Set_CommandEnable(CommandLst.Ext4Command, true);
             Set_CommandEnable(CommandLst.SaveCommand, false);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
             //点击了改票不能再點擊退款和待飛
             if (Ext1ActionType == "REFUND") {
                 Set_CommandEnable(CommandLst.Ext1Command, false);
@@ -1288,6 +1279,8 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         public override void Run_WaitingToDepartCommand() {
+            OldBookingClientStatus = "WT";
+            ResetData();
             if (PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting == 'N') {
                 IsWaitingToDepartVisible = true;
                 PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting = 'Y';
@@ -1295,7 +1288,9 @@ namespace CRM.Booking.ViewModel.UserControls {
                 IsWaitingToDepartVisible = false;
                 PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting = 'N';
             }
+            Set_CommandEnable(CommandLst.Ext4Command, false);
             //点击了待飛不能再點擊退款和改票
+            Set_CommandEnable(CommandLst.ResetCommand, false);
             if (Ext1ActionType == "REFUND") {
                 Set_CommandEnable(CommandLst.Ext1Command, false);
             }
@@ -1335,40 +1330,19 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
-        private void CreateAddtionalExpenseForChangeOrder() {
-            if (MessageBox.Show(Lang.msg_ConfirmChange, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                if (MessageBox.Show(Lang.Msg_ChangeOrderAddAdditionExpConf, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                    SetAdditionalExpensesServiceCounter();
-                    BookingClientStatus = "C";
-                }
-            }
-        }
-
-        private void OpenAddionalExpense() {
-            ModelBase _paramAddionalExp = new ModelBase() { bData = new ucAdditionalExpensesDtlView(), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
-            _paramAddionalExp.bPageActionType = ViewModelCode.ADDITIONALEXPENESINFODTL;
-
-            switch (BookingType) {
-                case BookingType.HELI:
-                    _paramAddionalExp.bMsg = "Heli";
-                    _additionalExpensesDetails.wTotalAmt = PassengerInfoModel.wHandlingFee;
-                    break;
-                case BookingType.AIRTICKET:
-                    _paramAddionalExp.bMsg = "Air Ticket";
-                    break;
-                default:
-                    break;
-            }
-            ModelBase _param = new ModelBase() { bData = _additionalExpensesDetails, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
-            _param.bMsg = string.IsNullOrEmpty(_paramAddionalExp.bMsg) ? "Passanger" : _paramAddionalExp.bMsg;
-            _param.bPageActionType = "AdditionalExpenseDetails";
-            _param.bRowID = PassengerInfoModel.BookingRid;
-            CreatePopup(typeof(AdditionalExpensesInfoDtlView), "AdditionalExpensesInfoDtlView", _param, true, ActionType.INSERT, true, false);
-            //when save, it will change to update
-            if (_param.bActionType == ActionType.UPDATE) {
-                //其他消費保存后就不能再點擊完成鍵
-                Set_CommandEnable(CommandLst.Ext4Command, false);
-            }
+        public override void Run_ResetCommand() {
+            ResetData();
+            LockUnLockFields();
+            DisplayStatus();
+            UCDebitDateVM.wCancelDate = null;
+            UCDebitDateVM.wCancelDebitDate = null;
+            UCDebitDateVM.IsCancelVisible = false;
+            //退款状态，显示退款扣数日期
+            UCDebitDateVM.IsCancelDebitVisible = false;
+            Set_CommandEnable(CommandLst.ResetCommand, false);
+            Set_CommandEnable(CommandLst.SaveCommand, false);
+            Set_CommandEnable(CommandLst.Ext4Command, false);
+            base.Run_ResetCommand();
         }
         #endregion
 
@@ -1383,7 +1357,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             List<SetPassengerDetailsResult> resultList = new List<SetPassengerDetailsResult>();
             resultList.Add(
                     new SetPassengerDetailsResult {
-                        RowID = result.RowId,
+                        RowID = result.RowID,
                         wBookingRid = result.wBookingRid,
                         wStatus = "T",
                         wPassengerBookingStatus = _status,
@@ -1444,19 +1418,29 @@ namespace CRM.Booking.ViewModel.UserControls {
                 Set_CommandEnable(CommandLst.Ext4Command, false);
             }
         }
+
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
             Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
             LoadPassengerStatusValue();
             LoadStatusValue();
             IsImageAvailableToShow = true;
             IsDetailEnable = true;
             //IsClientListEnable = true;
-            //PassengerInfoModel = (ParamIn.bData as UcPassengerInfoModel);
-            PassengerInfoModel = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
+            UcPassengerInfoModel _originalPassengerInfo = new UcPassengerInfoModel();
+            if (IsList(ParamIn.bData)) {
+                PassengerInfoLst = ParamIn.bData as List<UcPassengerInfoModel>;
+                // Actual Passenger Info Data
+                PassengerInfoModel = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(PassengerInfoLst.FirstOrDefault());
+                // Original Passenger Info Data
+                _originalPassengerInfo = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(PassengerInfoLst.LastOrDefault());
+            } else {
+                PassengerInfoModel = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
+            }
 
             if (PassengerInfoModel.ReqAgentCodeIn > 0)
                 UcAgentVM.wAgentCodeIn = PassengerInfoModel.ReqAgentCodeIn.ToString();
@@ -1464,9 +1448,22 @@ namespace CRM.Booking.ViewModel.UserControls {
             UCDebitDateVM.wDebitDate = PassengerInfoModel.wDebitDt;
             UCDebitDateVM.wExpenseDateTime = PassengerInfoModel.wExpDt;
             BookingType = PassengerInfoModel.BookingType;
-            BookingStatus = PassengerInfoModel.BookingClientStatus;
-            BookingClientStatus = PassengerInfoModel.BookingClientStatus;
-            ParentBookingStatus = PassengerInfoModel.BookingStatus;
+
+            if (PassengerInfoModel.BookingClientStatus == "CO" || PassengerInfoModel.BookingClientStatus == "WT")
+                BookingStatus = "C";
+            else
+                BookingStatus = PassengerInfoModel.BookingClientStatus;
+
+            if (PassengerInfoModel.BookingClientStatus == "CO" || PassengerInfoModel.BookingClientStatus == "WT")
+                BookingClientStatus = "C";
+            else
+                BookingClientStatus = PassengerInfoModel.BookingClientStatus;
+
+            if (PassengerInfoModel.BookingClientStatus == "CO" || PassengerInfoModel.BookingClientStatus == "WT")
+                ParentBookingStatus = "C";
+            else
+                ParentBookingStatus = PassengerInfoModel.BookingStatus;
+
             IsChangeOrderVisible = !PassengerInfoModel.IsCharteredFlight;
             //客戶資料頁只有直升機非包機、飛機、簽證才能退款
             IsRefundVisible = false;
@@ -1511,6 +1508,15 @@ namespace CRM.Booking.ViewModel.UserControls {
                     }
                     if (PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting == 'Y')
                         IsWaitingToDepartVisible = true;
+                    if (UcRouteDetailsVM != null && UcRouteDetailsVM.AirRouteLst != null && UcRouteDetailsVM.AirRouteLst.Count > 0 && OldAirTicketRoutesResultList == null) {
+                        OldAirTicketRoutesResultList = UcRouteDetailsVM.AirRouteLst.Select(x => {
+                            var item = new UcAirTicketRouteModel();
+                            RollsMary.Share.Utils.CopyClassProperties(x, ref item);
+                            item.wTypeRid = item.wTypeRid;
+                            item.wType = BookingType.PASSENGER.ToString();
+                            return item;
+                        }).ToList();
+                    }
 
                     //Keep Old Values For SMS Checking
                     //-----------------------------------------------------------------
@@ -1546,7 +1552,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     IsHeliPassenger = false;
                     break;
                 case BookingType.HELI:
-                    LoadHeliDetails();
+                    LoadHeliDetails(PassengerInfoModel.GetPassengerDetailsResult.wPersonRid);
                     LoadCancelReasonAndCancelDate();
                     IsHeliEnable = false;
                     IsVisaPassenger = false;
@@ -1568,7 +1574,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     //IsDebitDateVisible = false;
                     IsVisaPassenger = true;
                     IsHeliPassenger = false;
-                    IsRefundVisible = true;
+                    //暫時不可以在小單退款
+                    //IsRefundVisible = true;
                     break;
                 case BookingType.PRIVATEPLANE:
                     LoadPrivatePlaneDetails();
@@ -1617,10 +1624,19 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (this.BookingStatus == "RF") {
                 UCDebitDateVM.IsEnableCancelDebitDate = false;
             }
+
             Set_CommandEnable(CommandLst.Ext1Command, true);
+            if ((BookingType == BookingType.AIRTICKET || BookingType == BookingType.HELI) && ParamIn.bMsg == null) {
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+                Set_CommandEnable(CommandLst.Ext1Command, false);
+                Set_CommandEnable(CommandLst.Ext2Command, false);
+                Set_CommandEnable(CommandLst.Ext3Command, false);
+            }
+
+            Set_CommandEnable(CommandLst.ResetCommand, (BookingType == BookingType.AIRTICKET || BookingType == BookingType.HELI) &&
+                                                        PassengerInfoModel.BookingClientStatus == "RF" && // Determine if this order is changed to refund status
+                                                        PassengerInfoModel.BookingClientStatus != _originalPassengerInfo.BookingClientStatus); // Determine if this order is ever changed
         }
-
-
 
         private void KeepOldValues() {
             OldPassengerInfoModel = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(PassengerInfoModel);
@@ -1645,7 +1661,8 @@ namespace CRM.Booking.ViewModel.UserControls {
             wDepartDt = RollsMary.Share.Utils.Now;
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 UcPassengerInfoModel _ucPassengerInfoModel = new UcPassengerInfoModel();
-                _ucPassengerInfoModel = (ParamIn.bData as UcPassengerInfoModel);
+                if (!IsList(ParamIn.bData))
+                    _ucPassengerInfoModel = (ParamIn.bData as UcPassengerInfoModel);
                 ClientId = _ucPassengerInfoModel.GetPassengerDetailsResult.wPersonRid;
             }
         }
@@ -1655,22 +1672,23 @@ namespace CRM.Booking.ViewModel.UserControls {
             wDepartDt = RollsMary.Share.Utils.Now;
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 UcPassengerInfoModel _ucPassengerInfoModel = new UcPassengerInfoModel();
-                _ucPassengerInfoModel = (ParamIn.bData as UcPassengerInfoModel);
+                if (!IsList(ParamIn.bData))
+                    _ucPassengerInfoModel = (ParamIn.bData as UcPassengerInfoModel);
                 ClientId = _ucPassengerInfoModel.GetPassengerDetailsResult.wPersonRid;
             }
         }
 
-        private void LoadHeliDetails() {
+        private void LoadHeliDetails(long pPersonRid) {
             IsHeliVisible = true;
-            _ucPassengerInfoModel = (ParamIn.bData as UcPassengerInfoModel);
+
             LoadRouteLst();
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 UnitPrice = PassengerInfoModel.wTicketPrice;
                 if (PassengerInfoModel.GetPassengerDetailsResult.wChangeOrderCount <= 0) {
-                    wDepartDt = PassengerInfoModel.GetPassengerDetailsResult.wTakeOffDt;
+                    wDepartDt = PassengerInfoModel.wDepartDt;
                     RouteRid = PassengerInfoModel.wRouteRid.Equals(0) ? -1 : PassengerInfoModel.wRouteRid;
                 } else {
-                    wDepartDt = PassengerInfoModel.wDepartDt;
+                    wDepartDt = PassengerInfoModel.GetPassengerDetailsResult.wTakeOffDt;
                     RouteRid = PassengerInfoModel.GetPassengerDetailsResult.wRouteRid.Equals(0) ? -1 : PassengerInfoModel.GetPassengerDetailsResult.wRouteRid;
                 }
                 //PassengerInfoModel.wRouteRid.Equals(0) ? -1 : PassengerInfoModel.wRouteRid;
@@ -1680,7 +1698,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 RouteRid = PassengerInfoModel.GetPassengerDetailsResult.wRouteRid.Equals(0) ? -1 : PassengerInfoModel.GetPassengerDetailsResult.wRouteRid;
             }
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                ClientId = _ucPassengerInfoModel.GetPassengerDetailsResult.wPersonRid;
+                ClientId = pPersonRid;
             }
 
         }
@@ -1792,7 +1810,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 //ReqAgentCode = ClientLst.FirstOrDefault().wTitle;
             }
             if (ParamIn.bRowID != 0) {
-                if (ParamIn.bData != null && ParamIn.bData.GetType() == typeof(UcPassengerInfoModel)) {
+                if (ParamIn.bData != null && (ParamIn.bData.GetType() == typeof(UcPassengerInfoModel) || ParamIn.bData.GetType() == typeof(List<UcPassengerInfoModel>))) {
                     this.ClientData = ClientLst.FirstOrDefault(item => item.RowID == ParamIn.bRowID);
 
                     ClientId = ParamIn.bRowID;
@@ -1854,8 +1872,8 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             IsBusy = true;
             long _passengerRid = 0;
-            if (PassengerInfoModel.GetPassengerDetailsResult != null && PassengerInfoModel.GetPassengerDetailsResult.RowId > 0) {
-                _passengerRid = PassengerInfoModel.GetPassengerDetailsResult.RowId;
+            if (PassengerInfoModel.GetPassengerDetailsResult != null && PassengerInfoModel.GetPassengerDetailsResult.RowID > 0) {
+                _passengerRid = PassengerInfoModel.GetPassengerDetailsResult.RowID;
             }
             try {
                 GetPersonTravelDocListRt _rt = new GetPersonTravelDocListRt() {
@@ -1976,7 +1994,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (!_return) {
                 GetPassengerDuplicateValuesRt _req = new GetPassengerDuplicateValuesRt() {
                     pBookingType = BookingType.AIRTICKET.ToString(),
-                    pPassengerRid = PassengerInfoModel.GetPassengerDetailsResult.RowId,
+                    pPassengerRid = PassengerInfoModel.GetPassengerDetailsResult.RowID,
                     pColumnName = "wClientTicketNo",
                     pValue = PassengerInfoModel.GetPassengerDetailsResult.wClientTicketNo
                 };
@@ -2035,7 +2053,10 @@ namespace CRM.Booking.ViewModel.UserControls {
                     IsHeliEnable = false;
                     IsAirTicketChangeOrder = false;
                     UcRouteDetailsVM.IsEnableAirRoute = false;
-                    UcRouteDetailsVM.IsEnableAirTravelClass = true;
+                    if (PassengerInfoModel.BookingType == BookingType.AIRTICKET)
+                        UcRouteDetailsVM.IsEnableAirTravelClass = false;
+                    else
+                        UcRouteDetailsVM.IsEnableAirTravelClass = true;
                     //IsClientListEnable = false;
                     break;
                 case "RF":
@@ -2063,11 +2084,104 @@ namespace CRM.Booking.ViewModel.UserControls {
                     UcRouteDetailsVM.IsEnableAirRoute = true;
                     //IsClientListEnable = BookingType == BookingType.AIRTICKET;
                     //IsTravelDocEnable = BookingType == BookingType.AIRTICKET;
+                    if (PassengerInfoModel.BookingType == BookingType.AIRTICKET)
+                        UcRouteDetailsVM.IsEnableAirTravelClass = true;
+
                     break;
             }
             if (BookingType == BookingType.AIRTICKET || BookingType == BookingType.HELI) {
                 if (PassengerInfoModel.GetPassengerDetailsResult.wChangeOrderCount > 0) {
                     IsChangeOrder = true;
+                }
+            }
+        }
+
+        private bool IsList(object pObj) {
+            return pObj is IList && pObj.GetType().IsGenericType && pObj.GetType().GetGenericTypeDefinition().IsAssignableFrom(typeof(List<>));
+        }
+
+        private void ResetData() {
+            //Reset Passenger Info data
+            if (PassengerInfoLst != null) {
+                if (PassengerInfoLst.LastOrDefault() != null) {
+                    PassengerInfoModel = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(PassengerInfoLst.LastOrDefault());
+
+                    UCDebitDateVM.wDebitDate = PassengerInfoModel.wDebitDt;
+                    UCDebitDateVM.wExpenseDateTime = PassengerInfoModel.wExpDt;
+                    BookingType = PassengerInfoModel.BookingType;
+
+                    if (PassengerInfoModel.BookingClientStatus == "CO" || PassengerInfoModel.BookingClientStatus == "WT")
+                        BookingStatus = "C";
+                    else
+                        BookingStatus = PassengerInfoModel.BookingClientStatus;
+
+                    if (PassengerInfoModel.BookingClientStatus == "CO" || PassengerInfoModel.BookingClientStatus == "WT")
+                        BookingClientStatus = "C";
+                    else
+                        BookingClientStatus = PassengerInfoModel.BookingClientStatus;
+
+                    if (PassengerInfoModel.BookingClientStatus == "CO" || PassengerInfoModel.BookingClientStatus == "WT")
+                        ParentBookingStatus = "C";
+                    else
+                        ParentBookingStatus = PassengerInfoModel.BookingStatus;
+
+                    IsWaitingToDepartVisible = false;
+                    IsChangeOrder = false;
+                    IsChangeOrderVisible = !PassengerInfoModel.IsCharteredFlight;
+                    IsRefundVisible = false;
+
+                    switch (BookingType) {
+                        case BookingType.AIRTICKET:
+                            BookingFlightTypeName = PassengerInfoModel.BookingFlightTypeName;
+                            if (BookingFlightTypeName == BookingFlightType.MULTI.ToString())
+                                UcRouteDetailsVM.IsVisibileAddFlightBtn = true;
+                            Currency = PassengerInfoModel.Currency;
+
+                            if (PassengerInfoModel.IsPassengerType)
+                                LoadAirTicketRoutesForPassengerType();
+                            else if (PassengerInfoModel.UcAirTicketRouteModelList != null) {
+                                PassengerInfoModel.UcAirTicketRouteModelList = PassengerInfoModel.UcAirTicketRouteModelList.Select(x => {
+                                    var item = new UcAirTicketRouteModel();
+                                    //小单航线修改会影响到大单航线，因为传过来的是大单航线的引用
+                                    //此处Copy一个副本到小单
+                                    RollsMary.Share.Utils.CopyClassProperties(x, ref item);
+                                    //小单的wTypeRid需要跟Passenger的一致（因为传过来的值是大单数据，它跟的是大单的wTypeRid）
+                                    item.wTypeRid = PassengerInfoModel.wPassengerSeqNo;
+                                    //此标志为小单的航线资料
+                                    item.wType = BookingType.PASSENGER.ToString();
+                                    return item;
+                                }).ToList();
+
+                                UcRouteDetailsVM.AirRouteLst = new ObservableCollection<UcAirTicketRouteModel>(PassengerInfoModel.UcAirTicketRouteModelList.OrderBy(x => x.wLine));
+                            }
+
+                            if (PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting == 'Y')
+                                IsWaitingToDepartVisible = true;
+
+                            if (UcRouteDetailsVM != null && UcRouteDetailsVM.AirRouteLst != null && UcRouteDetailsVM.AirRouteLst.Count > 0 && OldAirTicketRoutesResultList == null) {
+                                OldAirTicketRoutesResultList = UcRouteDetailsVM.AirRouteLst.Select(x => {
+                                    var item = new UcAirTicketRouteModel();
+                                    RollsMary.Share.Utils.CopyClassProperties(x, ref item);
+                                    item.wTypeRid = item.wTypeRid;
+                                    item.wType = BookingType.PASSENGER.ToString();
+                                    return item;
+                                }).ToList();
+                            }
+
+                            break;
+
+                        case BookingType.HELI:
+                            RouteRid = -1;
+                            wDepartDt = PassengerInfoModel.GetPassengerDetailsResult.wTakeOffDt;
+                            LoadHeliDetails(PassengerInfoModel.GetPassengerDetailsResult.wPersonRid);
+                            IsHeliEnable = false;
+                            IsVisaPassenger = false;
+                            IsNewCheckInServiceRecord = true;
+                            IsHeliPassenger = true;
+                            IsRefundVisible = !PassengerInfoModel.IsCharteredFlight;
+                            break;
+                    }
+                    UCDebitDateVM.Status = BookingClientStatus;
                 }
             }
         }
@@ -2127,7 +2241,13 @@ namespace CRM.Booking.ViewModel.UserControls {
         private void LoadCheckInServiceDetails() {
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 UcPassengerInfoModel _ucPassengerInfoModel = new UcPassengerInfoModel();
-                _ucPassengerInfoModel = (ParamIn.bData as UcPassengerInfoModel);
+
+                if (PassengerInfoLst != null) {
+                    _ucPassengerInfoModel = PassengerInfoLst.FirstOrDefault();
+                } else {
+                    _ucPassengerInfoModel = (ParamIn.bData as UcPassengerInfoModel);
+                }
+
                 PassengerDetailsData = new GetPassengerDetailsByAirTicketNoResult();
                 __isUpdate = true;
                 AirTicketNo = _ucPassengerInfoModel.GetPassengerDetailsResult.wClientTicketNo;
@@ -2261,7 +2381,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 bLangCd = LoginInfo.wUsrSysLang,
                 pStatus = 'A',
                 pType = BookingType.PASSENGER.ToString(),
-                pTypeRid = PassengerInfoModel.GetPassengerDetailsResult.RowId,
+                pTypeRid = PassengerInfoModel.GetPassengerDetailsResult.RowID,
                 pBookingRid = PassengerInfoModel.BookingRid
             };
             GetAirTicketRouteLstRp _getAirTicketRoutesRp = __repository.GetAirTicketRouteLst(_req);
@@ -2378,7 +2498,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (_isChanged) {
                     foreach (var _item in UcRouteDetailsVM.AirRouteLst) {
                         _item.wType = BookingType.PASSENGER.ToString();// Asign wType As Passenger
-                        _item.wTypeRid = PassengerInfoModel.GetPassengerDetailsResult.RowId;
+                        _item.wTypeRid = PassengerInfoModel.GetPassengerDetailsResult.RowID;
                     }
                 } else
                     UcRouteDetailsVM.AirRouteLst.Clear();
@@ -2429,10 +2549,16 @@ namespace CRM.Booking.ViewModel.UserControls {
                         IsDirty = CheckCheckIn();
                         break;
                     case BookingType.AIRTICKET:
-                        IsDirty = CheckAirTicket() || ComparePassengerRouteChanges();
+                        if (!PassengerInfoModel.IsPassengerType)
+                            IsDirty = CheckAirTicket() || ComparePassengerRouteChanges();
+                        else
+                            IsDirty = false;
                         break;
                     case BookingType.HELI:
-                        IsDirty = CheckHeli();
+                        if (!PassengerInfoModel.IsPassengerType)
+                            IsDirty = CheckHeli();
+                        else
+                            IsDirty = false;
                         break;
                 }
             }
@@ -2616,86 +2742,6 @@ namespace CRM.Booking.ViewModel.UserControls {
         #endregion
 
         #region Add Addiotion Expense from passenger list
-        private void SetAdditionalExpensesServiceCounter() {
-            try {
-                GetBookingResult _getBookingResult;
-                GetBookingRp _rp = __repository.GetBooking(new GetBookingRt() { pBookingId = PassengerInfoModel.BookingRid });
-                if (!_rp.msg.Equals("OK") || _rp.wRecordCount <= 0) {
-                    return;
-                } else {
-                    _getBookingResult = _rp.wLst.FirstOrDefault();
-                    //“其他消费”关联到指定客户
-                    _additionalExpensesDetails = new AdditionalExpensesDetails() { wPersonRid = (ParamIn.bRowID) };
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter = new AdditionalExpenseServiceCounter();
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAccountRequested = Convert.ToString(_getBookingResult.wReqAgentCodeIn);
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDebitStrCounter = Convert.ToString(_getBookingResult.wDebitCounterRid);
-
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAssistantBooker = _getBookingResult.wAsstBooker;
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAssistantBookerPhn = _getBookingResult.wAssBookerTel;
-
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDebitAccount = _getBookingResult.wDebitAgentCodeIn;
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDebitAccountName = Convert.ToString(_getBookingResult.wDebitCustomerRid);
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDebitClientAccount = Convert.ToString(_getBookingResult.wDebitCustomerRid);
-
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wClientRequested = Convert.ToString(_getBookingResult.wReqCustomerRid);
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDepartmentRequested = _getBookingResult.wReqDepartment;
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wReqStrCounter = _getBookingResult.wReqCounterRid.ToString();
-
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wStaffRequested = _getBookingResult.wReqUserRid.ToString();
-
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAgentCode1 = _getBookingResult.wDebitAgentCodeIn;
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAgentCode2 = _getBookingResult.wReqAgentCodeIn;
-
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDebitDate = UCDebitDateVM.wDebitDate;
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wExpDt = UCDebitDateVM.wExpenseDateTime;
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wEventCodeRid = _getBookingResult.wEventCodeRid;
-
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDeptFollwedCd = _getBookingResult.wDeptFollwedCd;
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wStaffTelephone = _getBookingResult.wStaffTelephone;
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wStaffFollwedRid = _getBookingResult.wStaffFollwedRid;
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wOwnerAuthTelephone = _getBookingResult.wOwnerAuthTelephone;
-                    _additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAsstBookerEmail = _getBookingResult.wAsstBookerEmail;
-                    _additionalExpensesDetails.wExpenseSubtype = 10000000010012;
-                    if (BookingType == BookingType.AIRTICKET) {
-                        GetBookingAirTicketRt _rt = new GetBookingAirTicketRt() {
-                            bPageNum = 1,
-                            bPageSize = 999,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            pBookingRid = PassengerInfoModel.BookingRid
-                        };
-                        GetBookingAirTicketRp _u = __repository.GetBookingAirTicket(_rt);
-                        if (_u.msg == "OK") {
-                            _additionalExpensesDetails.wOrderNo = _u.wLst.FirstOrDefault().wOrderNo;
-                            _additionalExpensesDetails.wBookingId = _u.wLst.FirstOrDefault().wBookingRid;
-                            _additionalExpensesDetails.wPaymentMethod = _u.wLst.FirstOrDefault().wPaymentMethod;
-                            _additionalExpensesDetails.wCurrcode = _u.wLst.FirstOrDefault().wCurrCode;
-                            OpenAddionalExpense();
-                        }
-                    } else if (BookingType == BookingType.HELI) {
-                        GetBookingHeliRt _rt = new GetBookingHeliRt() {
-                            pBookingStatus = string.Empty,
-                            bLangCd = LoginInfo.wUsrSysLang,
-                            bPageNum = 1,
-                            bPageSize = 999,
-                            pBookingRefRid = PassengerInfoModel.BookingRid
-                        };
-                        GetBookingHeliRp _rep = __repository.GetBookingHeli(_rt);
-                        if (_rep.msg == "OK") {
-                            _additionalExpensesDetails.wOrderNo = _rep.wLst.FirstOrDefault().wOrderNo;
-                            _additionalExpensesDetails.wBookingId = _rep.wLst.FirstOrDefault().wBookingRid;
-                            _additionalExpensesDetails.wTotalAmt = PassengerInfoModel.wHandlingFee;
-                            _additionalExpensesDetails.wPaymentMethod = _rep.wLst.FirstOrDefault().wPaymentMethod;
-                            _additionalExpensesDetails.wCurrcode = _rep.wLst.FirstOrDefault().wCurrCode;
-                            OpenAddionalExpense();
-                        }
-                    }
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
 
         private AdditionalExpensesResult[] SetAdditionalExpensesList() {
             List<AdditionalExpensesResult> additionalExpenseResult = new List<AdditionalExpensesResult>();

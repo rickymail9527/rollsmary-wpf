@@ -21,6 +21,7 @@
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top" Orientation="Vertical">

@@ -2018,6 +2018,20 @@ namespace CRM.Wcf.Services {
 
             return response;
         }
+
+        public GetHotelRequestDtlByRidRp GetHotelRequestDtlByRid(GetHotelRequestDtlByRidRt pRt) {
+            GetHotelRequestDtlByRidRp _rp = new GetHotelRequestDtlByRidRp();
+            string _msg = String.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetHotelRequestDtlByRid(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
     }
 }

@@ -53,29 +53,28 @@ AS
 	     --getting currency, period, mCompany ... 
 	 
 	--- Task Sheet Required Field Validation Start
-		DECLARE @errorMsg varchar(max);
-		IF  @pActionType IN ('I', 'U') BEGIN				 
-			SELECT  @errorMsg = case 
-								  when eb.wCompNo <= 0  then 'CRM Place is Missing' 
-								  when  RTRIM(ISNULL(eb.wDeptCd,'')) = ''  then 'Department is Missing'								 				 
-							end
-		   FROM #sDataSet_SetTaskSheet eb
-		END
-		IF @errorMsg <> ''
-			THROW 50001, @errorMsg, 1;		
+		DECLARE @errorMsg VARCHAR(MAX);
+        IF @pActionType IN ( 'I', 'U' )
+            BEGIN				 
+                SELECT  @errorMsg = CASE WHEN eb.wCompNo <= 0 THEN 'CRM Place is Missing'
+                                         WHEN RTRIM(ISNULL(eb.wDeptCd, '')) = '' THEN 'Department is Missing'
+                                    END
+                FROM    #sDataSet_SetTaskSheet eb
+            END
+        IF @errorMsg <> ''
+            THROW 50001, @errorMsg, 1;		
 		--- Task Sheet  Required Field Validation end
 
-		IF @pActionType = 'U' 
-		BEGIN
-		SELECT  @errorMsg = case 
-								  when temp.wCompNo <> ets.wCompNo  then 'Can not edit CRM Place' 
-								  when  temp.wDeptCd <> ets.wDeptCd   then 'Can not change Department'								 				 
-							end
-		   FROM eTaskSheet ets
-		   INNER JOIN #sDataSet_SetTaskSheet temp ON temp.RowID=ets.RowID
-		END
-		 IF @errorMsg <> ''
-			THROW 50001, @errorMsg, 1;		
+        IF @pActionType = 'U'
+            BEGIN
+                SELECT  @errorMsg = CASE WHEN temp.wCompNo <> ets.wCompNo THEN 'Can not edit CRM Place'
+                                         WHEN temp.wDeptCd <> ets.wDeptCd THEN 'Can not change Department'
+                                    END
+                FROM    eTaskSheet ets
+                        INNER JOIN #sDataSet_SetTaskSheet temp ON temp.RowID = ets.RowID
+            END
+        IF @errorMsg <> ''
+            THROW 50001, @errorMsg, 1;
 
         BEGIN TRY 
 		    -- Try to make the transaction scope as small as possible to reduce locking 
@@ -158,7 +157,7 @@ AS
                                     wUpdBy , 
                                     wFollowUpDt , 
                                     wFollowUpBy ,
-									isnull(wTaskSheetStatus,'')
+									ISNULL(wTaskSheetStatus,'')
                             FROM    #sDataSet_SetTaskSheet s; 
                 END; 
             ELSE 
@@ -167,7 +166,7 @@ AS
                         UPDATE  d 
                         SET     -- PRINT [dbo].[fnGetAllFieldNameInTable]('eTaskSheet', '', 'N', '', 'Y', 'tmp')							  
                                 wCompNo = tmp.wCompNo , 
-								wCounterRid = isnull(tmp.wCounterRid, 0) , 
+								wCounterRid = ISNULL(tmp.wCounterRid, 0) , 
                                 wDeptCd = tmp.wDeptCd , 
 								wUsrRid = tmp.wUsrRid , 
                                 wDate = tmp.wDate , 
@@ -185,7 +184,7 @@ AS
                                 wFollowUpBy = tmp.wFollowUpBy , 
                                 wUpdDt = dbo.fnUTC8Now() , 
                                 wUpdBy = tmp.wUpdBy ,
-								wTaskSheetStatus = isnull(tmp.wTaskSheetStatus,'')
+								wTaskSheetStatus = ISNULL(tmp.wTaskSheetStatus,'')
                         FROM    dbo.eTaskSheet AS d 
                                 INNER JOIN #sDataSet_SetTaskSheet tmp ON d.RowID = tmp.RowID 
                         WHERE   d.RowID = tmp.RowID; 

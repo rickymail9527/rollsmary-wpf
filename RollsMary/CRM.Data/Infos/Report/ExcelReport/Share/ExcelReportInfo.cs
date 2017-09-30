@@ -129,5 +129,22 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             return list;
         }
+
+        public GetRptCheckBookingExpenseResult[] GetRptCheckBookingExpense(GetRptCheckBookingExpenseRt pRt, ref string pMsg) {
+            GetRptCheckBookingExpenseResult[] list = null;
+            try {
+                using (var dc = this.ReportDataContext) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    //list = dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
+                    // 暫時用住 distinct 先, 飛機, 直昇機要諗下個結構實質上要點做
+                    list = dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).Distinct().ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptCheckBookingExpense", e);
+            }
+
+            return list;
+        }
     }
 }

@@ -22,10 +22,10 @@ using System.Windows.Input;
 namespace CRM.Marketing.ViewModel {
     public class GiftDtlViewModel : ViewModelBase {
         public override void Cleanup() {
-            if (__ucCompanyVM != null) {
-                __ucCompanyVM.Cleanup();
-                __ucCompanyVM = null;
-            }
+            //if (__ucCompanyVM != null) {
+            //    __ucCompanyVM.Cleanup();
+            //    __ucCompanyVM = null;
+            //}
             if (__ucAgentVM != null) {
                 __ucAgentVM.Cleanup();
                 __ucAgentVM = null;
@@ -60,6 +60,7 @@ namespace CRM.Marketing.ViewModel {
         #endregion
 
         #region "getter / setter"
+        /*
         private UcUserViewModel __ucUserVM;
         public UcUserViewModel UcUserVM {
             get {
@@ -69,8 +70,9 @@ namespace CRM.Marketing.ViewModel {
                 }
                 return __ucUserVM;
             }
-        }
+        }*/
 
+        /*
         private void __ucUserVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wUsrRid":
@@ -95,8 +97,8 @@ namespace CRM.Marketing.ViewModel {
 
             }
         }
-
-        private UcCompanyViewModel __ucCompanyVM;
+        */
+        /* private UcCompanyViewModel __ucCompanyVM;
 
         public UcCompanyViewModel UcCompanyVM {
             get {
@@ -110,8 +112,46 @@ namespace CRM.Marketing.ViewModel {
                 }
                 return __ucCompanyVM;
             }
+        }*/
+
+        private ObservableCollection<Option> __serviceCountLst;
+
+        public ObservableCollection<Option> ServiceCountLst {
+            get { return this.__serviceCountLst; }
+            set {
+                Set(() => ServiceCountLst, ref __serviceCountLst, value);
+            }
         }
 
+        private string __selectedServiceCounter;
+
+        public string selectedServiceCounter {
+            get { return this.__selectedServiceCounter; }
+            set {
+                Set(() => selectedServiceCounter, ref __selectedServiceCounter, value);
+            }
+        }
+
+        private Option __selectedServiceStrCounter;
+
+        public Option SelectedServiceStrCounter {
+            get {
+                return __selectedServiceStrCounter;
+            }
+            set {
+                Set(() => SelectedServiceStrCounter, ref __selectedServiceStrCounter, value);
+                selectedServiceCounter = value != null ? value.Key : string.Empty;
+            }
+        }
+
+        private bool __isServiceCounterEnable = true;
+
+        public bool IsServiceCounterEnable {
+            get { return this.__isServiceCounterEnable; }
+            set {
+                Set(() => IsServiceCounterEnable, ref __isServiceCounterEnable, value);
+            }
+        }
         private UcAgentViewModel __ucAgentVM;
 
         public UcAgentViewModel UcAgentVM {
@@ -161,9 +201,187 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-        public ObservableCollection<Option> DepartmentLst {
+        //public ObservableCollection<Option> DepartmentLst {
+        //    get {
+        //        return new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
+        //    }
+        //}
+
+        private GetUsers_ByDeptRp __mUsersLists;
+        public GetUsers_ByDeptRp MUsersLists {
+            get { return this.__mUsersLists; }
+            set {
+                Set(() => MUsersLists, ref __mUsersLists, value);
+            }
+        }
+
+        private bool _isEnableMode = true;
+        public bool IsEnableMode {
+            get { return _isEnableMode; }
+            set { Set(() => IsEnableMode, ref _isEnableMode, value); }
+        }
+
+        private bool __isUpdate;
+        public bool IsUpdate {
+            get { return this.__isUpdate; }
+            set {
+                Set(() => IsUpdate, ref __isUpdate, value);
+            }
+        }
+
+        private string __comboText;
+        public string ComboText {
             get {
-                return new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
+                return __comboText;
+            }
+            set {
+                Set(() => ComboText, ref __comboText, value);
+                IsDirty = true;
+            }
+        }
+
+        private string __cmbStaffText;
+        public string cmbStaffText {
+            get {
+                return __cmbStaffText;
+            }
+            set {
+                if (__cmbStaffText == value)
+                    return;
+
+                Set(() => cmbStaffText, ref __cmbStaffText, value);
+                if (__tmpStaffLst != null) {
+                    if (!string.IsNullOrEmpty(value))
+                        StaffLst = __tmpStaffLst.Where(obj => obj.wCName.ToLower().Contains(value.ToLower())).ToList();
+                    else
+                        StaffLst = __tmpStaffLst.ToList();
+                }
+
+                if (!IsInitState) {
+                    ComboText = value;
+                }
+                RaisePropertyChanged("ShowStaffDropDown");
+            }
+        }
+
+        private List<MarketingService.GetUsers_ByDeptResult> __tmpStaffLst;
+        private List<MarketingService.GetUsers_ByDeptResult> __staffLst;
+        public List<MarketingService.GetUsers_ByDeptResult> StaffLst {
+            get { return this.__staffLst; }
+            set {
+                Set(() => StaffLst, ref __staffLst, value);
+                if (StaffLst != null)
+                    System.Diagnostics.Debug.WriteLine("####StaffLst" + StaffLst.Count().ToString() + cmbStaffText);
+            }
+        }
+
+        private string __wStaff;
+
+        public string wStaff {
+            get { return this.__wStaff; }
+            set {
+                Set(() => wStaff, ref __wStaff, value);
+            }
+        }
+
+        private string __wStaffName;
+
+        public string wStaffName {
+            get { return this.__wStaffName; }
+            set {
+                Set(() => wStaffName, ref __wStaffName, value);
+            }
+        }
+        private MarketingService.GetUsers_ByDeptResult __selectedStaff;
+
+        public MarketingService.GetUsers_ByDeptResult SelectedStaff {
+            get { return this.__selectedStaff; }
+            set {
+                Set(() => SelectedStaff, ref __selectedStaff, value);
+                if (__selectedStaff != null) {
+                    wStaffName = __selectedStaff.wCName;
+                    wStaff = __selectedStaff.RowID.ToString();
+                }
+            }
+        }
+
+        private Option __selectedDepartment;
+
+        public Option SelectedDepartment {
+            get {
+                return __selectedDepartment;
+            }
+            set {
+                Set(() => SelectedDepartment, ref __selectedDepartment, value);
+                wDepartment = value != null ? value.Key : string.Empty;
+            }
+        }
+
+        private string __wDepartment;
+
+        public string wDepartment {
+            get { return this.__wDepartment; }
+            set {
+                if (__wDepartment == value)
+                    return;
+
+                Set(() => wDepartment, ref __wDepartment, value);
+                if (!IsUpdate) {
+                    if (!string.IsNullOrEmpty(__wDepartment)) {
+                        MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
+                            StaffLst = MUsersLists.wLst.ToList();
+                            __tmpStaffLst = StaffLst.Select(s => s).ToList();
+                        }
+                    } else {
+                        StaffLst = new List<MarketingService.GetUsers_ByDeptResult>();
+                        __tmpStaffLst = new List<MarketingService.GetUsers_ByDeptResult>();
+                        wStaffName = string.Empty;
+                        wStaff = string.Empty;
+                    }
+                }
+                if (!string.IsNullOrEmpty(__wDepartment)) {
+                    MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
+                        StaffLst = MUsersLists.wLst.ToList();
+                        __tmpStaffLst = StaffLst.Select(s => s).ToList();
+                    }
+                }
+            }
+        }
+
+        private ObservableCollection<Option> __departmentLst;
+
+        public ObservableCollection<Option> DepartmentLst {
+            get { return this.__departmentLst; }
+            set {
+                Set(() => DepartmentLst, ref __departmentLst, value);
+            }
+        }
+
+        private ICommand _getStaffCommand;
+
+        public ICommand GetStaffCommand {
+            get {
+                if (_getStaffCommand == null) {
+                    _getStaffCommand = new RelayCommand<object>((param) => OnGetStaffCommand((param as string)));
+                }
+                return _getStaffCommand;
+            }
+        }
+
+        private Visibility __IsVisRefBookingInfo;
+        public Visibility IsVisRefBookingInfo {
+            get { return __IsVisRefBookingInfo; }
+            set {
+                Set(() => IsVisRefBookingInfo, ref __IsVisRefBookingInfo, value);
+            }
+        }
+        private Visibility __IsVisRefInventoryInfo;
+        public Visibility IsVisRefInventoryInfo {
+            get { return __IsVisRefInventoryInfo; }
+            set {
+                Set(() => IsVisRefInventoryInfo, ref __IsVisRefInventoryInfo, value);
             }
         }
 
@@ -294,6 +512,9 @@ namespace CRM.Marketing.ViewModel {
                 return __deleteDocumentCmd;
             }
         }
+
+        public RelayCommand<object> PopupLinkCmd { get; private set; }
+
         private bool __isActive = true;
         public bool IsActive {
             get { return this.__isActive; }
@@ -330,6 +551,138 @@ namespace CRM.Marketing.ViewModel {
         private void DeleteDocumentData(object pRecord) {
             MarketingService.GetDocumentByRefTable_MarketingResult _rec = pRecord as MarketingService.GetDocumentByRefTable_MarketingResult;
             Check_ActionCodeProcess("DELETE", new ModelBase { bActionType = ActionType.DELETE, bRowID = _rec.RowID, bData = _rec }, ViewModelCode.POPUPUPLOADFILE);
+        }
+
+        private void PopupLinkInfo(string pRefTableName) {
+            if (pRefTableName == "eBooking") {
+                if (GiftResultData.wRefTableRid > 0 && !string.IsNullOrEmpty(GiftResultData.wSubType)) {
+                    ModelBase _param = new ModelBase() { bRowID = GiftResultData.wRefTableRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.CRM_GIFTDTL };
+                    switch (GiftResultData.wSubType) {
+                        //私人飛機
+                        case "0205":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingPrivatePlaneDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+                        //其他禮物
+                        case "0208":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.AdditionalExpensesInfoDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+
+                        //房間
+                        case "0209":
+                            GetBookingRoomByBookingRidRt _rt = new GetBookingRoomByBookingRidRt() { pBookingRid = GiftResultData.wRefTableRid };
+                            GetBookingRoomByBookingRidRp _rp = __repository.GetBookingRoomByBookingRid(_rt);
+                            if (_rp != null && _rp.wLst != null) {
+                                GetRoomBookingDetailsRt request = new GetRoomBookingDetailsRt() {
+                                    pOrderNo = "",
+                                    pFromDt = null,
+                                    pToDt = null,
+                                    pDebitCounterRidXML = null,
+                                    pHotelRid = 0,
+                                    pDebitAgentCodeIn = "",
+                                    pReqAgentCodeIn = "",
+                                    pReqDeptCode = "",
+                                    pFollowUpDeptCode = "",
+                                    pAssBookerTel = "",
+                                    pRoomRid = null,
+                                    pRoomNo = "",
+                                    pGetKeyMethod = "",
+                                    pHasClientGetKey = ' ',
+                                    pGetKeyPasscode = "",
+                                    pCheckOutDt = null,
+                                    pHotelBookingRID = null,
+                                    pRoomBookingRID = _rp.wLst.RowID,
+                                    pTravelPkgRid = null,
+                                    pRefNo = "",
+                                    pCounterRid = 0,
+                                    pConfirmationNo = "",
+                                    pIsExtension = ' ',
+                                    pIsConsigned = ' ',
+                                    pCallCustomer = ' ',
+                                    pQuickCollectKey = ' ',
+                                    pIsCleaning = ' ',
+                                    pNoteRemark = ' ',
+                                    pWarmReminderSMS = ' ',
+                                    pIsConnectedRoom = ' ',
+                                    pRoomSMSSent = ' ',
+                                    pSameFloor = ' ',
+                                    pHasStaffGetKey = ' ',
+                                    pBookingStatusXML = null,
+                                    pSort = "",
+                                    bLangCd = LoginInfo.wUsrSysLang,
+                                    bPageNum = 1,
+                                    bPageSize = 999
+                                };
+                                var response = __repository.GetRoomBookingDetails(request);
+                                if (response != null) {
+                                    if (response.wLst != null && response.wLst.Count() > 0) {
+                                        GetRoomBookingDetailsResult result = response.wLst.FirstOrDefault();
+                                        _param.bRowID = _rp.wLst.RowID;
+                                        _param.bData = result;
+                                        CreatePopup("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                                    }
+                                }
+                            }
+                            break;
+                        //直升機票
+                        case "0213":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingHeliDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+
+                        //門票
+                        case "0215":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+                        //流動登機服務
+                        case "0217":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingCheckInDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+
+                        //船票
+                        case "0223":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingFerryDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+                        
+                        //機票
+                        case "0228":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingAirTicketDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+                        
+                        //旅遊套票
+                        case "0235":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingTravelPackageDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+                        
+                        //導遊服務
+                        case "0236":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.TourGuideDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+
+                        //機場貴賓服務
+                        case "0237":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.PickupServiceDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+
+                        //警察開路
+                        case "0238":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.LeadingServiceDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+
+                        //簽證服務
+                        case "0239":
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingVisaApplicationDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            break;
+
+                        default:
+                            ShowMessage(DialogType.Caution, GiftResultData.wSubType + " " + Lang.global_msgInfoNotFound);
+                            break;
+                    }
+                }
+            } else if (pRefTableName == "eStockSales") {
+                if (GiftResultData.wRefTableRid > 0) {
+                    ModelBase _param = new ModelBase() { bRowID = GiftResultData.wRefTableRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.CRM_GIFTDTL };
+                    CreatePopup("CRM.Inventory.dll", "CRM.Inventory.View.StockSalesDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                }
+            }
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             OnDeleteData(pParam.bRowID);
@@ -412,6 +765,7 @@ namespace CRM.Marketing.ViewModel {
         }
         public GiftDtlViewModel(IMarketingRepository pRepository) {
             __repository = pRepository;
+            PopupLinkCmd = new RelayCommand<object>((param) => PopupLinkInfo(param as string));
         }
 
         public override void Set_ViewModel() {
@@ -427,16 +781,19 @@ namespace CRM.Marketing.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
-            IsVisAddMode = Visibility.Collapsed;
+            IsVisAddMode = IsVisRefBookingInfo = IsVisRefInventoryInfo = Visibility.Collapsed;
+            IsEnableMode = true;
+
+            LoadDepartment();
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 IsVisAddMode = Visibility.Visible;
-
                 if (ParamIn.bRowID > 0) {
                     TaskSheetLstRt.pRelatedRid = ParamIn.bRowID;
                     TaskSheetLstRt.pRelatedType = "eGift";
                     LoadData(ParamIn.bRowID);
                     LoadDocumentData();
+
                 }
 
 
@@ -451,8 +808,23 @@ namespace CRM.Marketing.ViewModel {
                     wStatus = 'A',
                     wRemark = string.Empty,
                     wBookingRefNo = string.Empty,
+                    wRefTableName = string.Empty,
+                    wRefTableRid = 0,
+                    wOriActionType = string.Empty,
+                    wRecipient = string.Empty,
+                    wType = string.Empty,
+                    wSubType = string.Empty
                 };
                 UcDateVM.wDate = DateTime.Now;
+
+                if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
+                    if (LoginInfo.wServiceCounterRid > 0) {
+                        ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
+                        mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == LoginInfo.wServiceCounterRid).FirstOrDefault();
+                        _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
+                        SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
+                    }
+                }
             }
             LoadGiftType();
 
@@ -463,16 +835,17 @@ namespace CRM.Marketing.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
-            if (UcAgentVM.AgentData == null) {
+            if (string.IsNullOrEmpty(selectedServiceCounter)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtServiceCounter)));
+                return false;
+            } else if (UcAgentVM.AgentData == null) {
                 ShowMessage(DialogType.Warning, Lang.global_msgInfoAgentNotFound);
                 return false;
-            }
-            if (String.IsNullOrEmpty(GiftResultData.wType)) {
+            } else if (String.IsNullOrEmpty(GiftResultData.wType)) {
                 ShowMessage(DialogType.Warning, Lang.global_msgInfoInputMissing + ", " + Lang.wType);
                 return false;
-            }
-            if (GiftResultData.wReqStaffRid <= 0) {
-                ShowMessage(DialogType.Warning, Lang.global_msgInfoInputMissing + ", " + Lang.txtStaff);
+            } else if (SelectedDepartment == null || string.IsNullOrEmpty(SelectedDepartment.Key)) {
+                ShowMessage(DialogType.Warning, Lang.global_msgInfoInputMissing + ", " + Lang.txtDepartment);
                 return false;
             }
             return base.Before_SaveCommand();
@@ -529,8 +902,18 @@ namespace CRM.Marketing.ViewModel {
 
                 GiftResultData.wDate = UcDateVM.wDate.Value;
                 GiftResultData.wReqAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn;
-                GiftResultData.wCompNo = UcCompanyVM.wCompNo;
-                GiftResultData.wCageCodeIn = UcCompanyVM.wCageCodeIn;
+
+                GiftResultData.wReqCounterRid = Func.ConvertStringToInt64(selectedServiceCounter);
+                GiftResultData.wCompNo = SysInfo.mServiceCounter.Where(x => x.RowID == GiftResultData.wReqCounterRid).FirstOrDefault().wRollexCompNo;
+
+                // It would be pass to SP to handle
+                GiftResultData.wCageCodeIn = "";
+
+                GiftResultData.wReqDeptCd = SelectedDepartment.Key;
+                GiftResultData.wReqStaffRid = SelectedStaff == null ? 0 : SelectedStaff.RowID;
+
+                // GiftResultData.wCompNo = UcCompanyVM.wCompNo;
+                //  GiftResultData.wCageCodeIn = UcCompanyVM.wCageCodeIn;
 
                 GiftResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
                 GiftResultData.wUpdBy = base.UpdateUserRid ?? 0;
@@ -540,6 +923,7 @@ namespace CRM.Marketing.ViewModel {
                 SetGiftRt pRt = new SetGiftRt();
                 pRt.pLst = new GetGiftResult[] { GiftResultData };
                 pRt.bActionType = Utils.ParseActionType(ParamIn.bActionType);
+                pRt.bMainCompNo = LoginInfo.wCompMainNo;
 
                 SetGiftRp _rp = await __repository.SetGiftAsync(pRt);
 
@@ -568,21 +952,48 @@ namespace CRM.Marketing.ViewModel {
         private async void LoadData(long pRowID) {
             GetGiftRt _rt = new GetGiftRt {
                 pRowID = pRowID,
+                pLangCd = LoginInfo.wUsrSysLang
             };
             GetGiftRp _u = await __repository.GetGiftAsync(_rt);
 
             if (_u.msg == "OK") {
                 GiftResultData = _u.wLst;
-                UcUserVM.SetUsrData(__giftResultData.wReqStaffRid);
+                //UcUserVM.SetUsrData(__giftResultData.wReqStaffRid);
                 UcAgentVM.wAgentCodeIn = GiftResultData.wReqAgentCodeIn;
-                UcCompanyVM.wCompNo = GiftResultData.wCompNo;
-                UcCompanyVM.wCageCodeIn = GiftResultData.wCageCodeIn;
+                // UcCompanyVM.wCompNo = GiftResultData.wCompNo;
+                // UcCompanyVM.wCageCodeIn = GiftResultData.wCageCodeIn;
                 UcDateVM.wDate = GiftResultData.wDate;
-                if (DepartmentLst != null && DepartmentLst.Count > 0 && GiftResultData.wReqDeptCd != null) {
-                    SelectedDeparture = DepartmentLst.Where(obj => obj.Key == GiftResultData.wReqDeptCd).FirstOrDefault();
+                //if (DepartmentLst != null && DepartmentLst.Count > 0 && GiftResultData.wReqDeptCd != null) {
+                //    SelectedDeparture = DepartmentLst.Where(obj => obj.Key == GiftResultData.wReqDeptCd).FirstOrDefault();
+                //}
+
+                if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
+                    ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
+                    if (SysInfo.mServiceCounter.Where(s => s.RowID == GiftResultData.wReqCounterRid).Any() && GiftResultData.wReqCounterRid > 0) {
+                        mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == GiftResultData.wReqCounterRid).FirstOrDefault();
+                        _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
+                        SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
+                    }
                 }
+
+                SelectedDepartment = DepartmentLst.Where(q => q.Key == GiftResultData.wReqDeptCd).FirstOrDefault();
+                SelectedStaff = StaffLst.Where(q => q.RowID == GiftResultData.wReqStaffRid).FirstOrDefault();
+
                 if (GiftResultData.wStatus == 'T') {
                     IsActive = false;
+                }
+
+                if (GiftResultData.wRefTableName == "eBooking") {
+                    //if (GiftResultData.wSubType == "0209") {
+
+                    IsVisRefBookingInfo = Visibility.Visible;
+                    IsEnableMode = false;
+                    //}
+                } else if (GiftResultData.wRefTableName == "eStockSales") {
+                    IsVisRefInventoryInfo = Visibility.Visible;
+                    IsEnableMode = false;
+                } else if (!string.IsNullOrEmpty(GiftResultData.wRefTableName)) {    //Other Transaction Case    
+                    IsEnableMode = false;
                 }
                 LoadGiftSubType();
             } else {
@@ -621,6 +1032,21 @@ namespace CRM.Marketing.ViewModel {
 
             GiftSubTypeLst = new ObservableCollection<Option>(_q);
         }
+        public void OnGetStaffCommand(string pInputStaff) {
+        }
+
+        private void LoadDepartment() {
+            DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptWithCode);
+
+            // Do not show the first element by default.
+            if (DepartmentLst.Count > 0) {
+                if (DepartmentLst.Where(w => w.Key == LoginInfo.wDept).Any())
+                    SelectedDepartment = DepartmentLst.Where(w => w.Key == LoginInfo.wDept).FirstOrDefault();
+                else
+                    SelectedDepartment = DepartmentLst[0];
+            }
+        }
+
         #endregion
 
 

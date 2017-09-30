@@ -1,4 +1,4 @@
-CREATE TABLE [dbo].[mHotel] (
+﻿CREATE TABLE [dbo].[mHotel] (
     [RowID]       BIGINT          NOT NULL,
     [wCode]       VARCHAR (20)    NOT NULL,
     [wName]       NVARCHAR (100)  NOT NULL,
@@ -28,8 +28,16 @@ CREATE TABLE [dbo].[mHotel] (
 
 
 
+
+
 GO
 CREATE NONCLUSTERED INDEX [PI_mHotel_01]
     ON [dbo].[mHotel]([wRegion] ASC, [wIsBase] ASC, [wStatus] ASC)
     INCLUDE([RowID], [wCode], [wCrtBy], [wCurrCode], [wDistrictCd], [wEname], [wJname], [wKname], [wName], [wSeqNo], [wThname], [wUpdBy], [wUpdDt]);
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_mHotel_02]
+    ON [dbo].[mHotel]([wCode] ASC)
+    INCLUDE([wName]);
 

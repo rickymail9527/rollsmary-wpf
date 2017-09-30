@@ -90,6 +90,43 @@ namespace CRM.Booking.ViewModel {
 
         #endregion
 
+        #region Send SMS
+        private ICommand __sendSMS;
+        public ICommand sendSMS {
+            get {
+                if (__sendSMS == null)
+                    __sendSMS = new RelayCommand<object>((param) => SendSMS(param));
+
+                return __sendSMS;
+            }
+        }
+        private void SendSMS(object pRecord) {
+            try {
+                GetHotelChangeCheckInListResult result = pRecord as GetHotelChangeCheckInListResult;
+                // Send SMS
+                RollsMary.Share.Models.SMS.SetSMSPreviewModel _smsPreviewModel = new RollsMary.Share.Models.SMS.SetSMSPreviewModel();
+                // Assume Counter to get Key and Early Check In as Default Action
+
+                // SMS ==> Early Check -in, Early Check-out, Late Check-in and Extend 
+                // wAction == "ECI" || wAction == "ECO" || wAction == "LC" || wAction == "EX")
+                string _action = "ECI";
+                if (result.wAction=="ECI" || result.wAction == "ECO" || result.wAction == "LC" || result.wAction == "EX") {
+                    _action = result.wAction;
+                }
+                _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_COUNTERCOLLECTKEY_" + _action;
+                CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
+                    bData = _smsPreviewModel,
+                    bPageActionType = SMSTemplateType.SMS_CRM_HOTELCHANGE,
+                    bRowID = result.RowID,
+                    bRefNo = "SMS_CRM_HOTELCHANGE"
+                }, true);
+                //-----------------------------------------------------------------
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Room Change Check In Date Booking", ex.Message));
+            } 
+        }
+        #endregion
+
         #region Edit Command
         private ICommand __editDetail;
         public ICommand EditDetail {

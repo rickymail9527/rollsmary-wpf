@@ -3,6 +3,7 @@ CREATE PROCEDURE [spa].[SetStockSales]
     (
       @pXML XML ,
       @pMainCompNo INT ,
+      @pCompNo INT ,
       @pTestMode INT = 0 , -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
       @pNonceToken VARCHAR(64) ,
       @pErrCode INT = 0 OUTPUT ,
@@ -27,12 +28,18 @@ AS
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
             @sRowID BIGINT = 0 ,
-            @sRecalInventoryXML NVARCHAR(4000) = '' ,
-            @sNow DATETIME2 = dbo.fnUTC8Now();
+            @sRecalInventoryXML NVARCHAR(MAX) = '' ,
+            @sXMLeGift NVARCHAR(MAX) = '' ,
+            @sNow DATETIME2 = dbo.fnUTC8Now() ,
+            @sCageCodeIn VARCHAR(14);
         
         SET @sBeginTranCount = @@trancount;
         SELECT  @pErrCode = 0 ,
                 @pErrMsg = '';
+
+        SELECT  @sCageCodeIn = wCageCodeIn
+        FROM    RollsMary.dbo.mCage
+        WHERE   wCompNo = @pCompNo;
     
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
     
@@ -51,23 +58,22 @@ AS
                                                  AND p.wCurrectStepValue = ds.wSalesStatus
                  WHERE  p.wPreviousStepValue = ''
                         AND ds.RecordState = 'I'
-               )
-                + ( SELECT  COUNT(*)
-                    FROM    #sDataSet_SetStockSales ds
+               ) + ( SELECT COUNT(*)
+                     FROM   #sDataSet_SetStockSales ds
                             INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_SALES'
                                                      AND p.wScopeType = 'STATE'
                                                      AND p.wCurrectStepValue = ds.wSalesStatus
                             INNER JOIN dbo.eStockSales ss ON ss.RowID = ds.RowID
-                    WHERE   ( p.wPreviousStepValue = ss.wSalesStatus
+                     WHERE  ( p.wPreviousStepValue = ss.wSalesStatus
                               OR ss.wSalesStatus = ds.wSalesStatus
                             )
                             AND ds.RecordState = 'U'
-                  ) + ( SELECT  COUNT(*)
-                        FROM    #sDataSet_SetStockSales ds
-                        WHERE   ds.RecordState = 'D'
-                      ) <> ( SELECT COUNT(*)
-                             FROM   #sDataSet_SetStockSales
-                           )
+                   ) + ( SELECT COUNT(*)
+                         FROM   #sDataSet_SetStockSales ds
+                         WHERE  ds.RecordState = 'D'
+                       ) <> ( SELECT    COUNT(*)
+                              FROM      #sDataSet_SetStockSales
+                            )
                 BEGIN			                    
                     ;
                     THROW 70002, 'process not allowed', 1;
@@ -76,8 +82,8 @@ AS
             IF EXISTS ( SELECT  1
                         FROM    eStockSales ss
                                 INNER JOIN #sDataSet_SetStockSales ds ON ss.wRefNo = ds.wRefNo
-                                                              AND ss.wStatus = ds.wStatus
-                                                              AND ds.RecordState = 'I' )
+                                                                         AND ss.wStatus = ds.wStatus
+                                                                         AND ds.RecordState = 'I' )
                 BEGIN
 			 ;
                     THROW 50001, 'Ref No already exists', 1;
@@ -87,6 +93,116 @@ AS
                 BEGIN
                     BEGIN TRAN;
                 END;
+				            
+			
+			---------------------------------------------------------------------------------------------
+			-- Add eGift record
+			---------------------------------------------------------------------------------------------
+            IF EXISTS ( SELECT  1
+                        FROM    #sDataSet_SetStockSales tmp
+                                INNER JOIN dbo.eStockSales ss ON ss.RowID = tmp.RowID
+                                INNER JOIN dbo.eStockSalesDtl ssd ON ssd.wStockSalesRid = tmp.RowID
+                                                                     AND ( tmp.RecordState = 'U'
+                                                                           OR tmp.RecordState = 'D'
+                                                                         )
+                                                                     AND ( tmp.wRecipientAgentCodeIn <> ''
+                                                                           OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
+                                                                         ) )
+                BEGIN
+                    --SELECT  '#sDataSet_SetStockSales' ,
+                    --        tmp.*
+                    --FROM    #sDataSet_SetStockSales tmp
+                    --        INNER JOIN dbo.eStockSales ss ON ss.RowID = tmp.RowID
+                    --        INNER JOIN dbo.eStockSalesDtl ssd ON ssd.wStockSalesRid = tmp.RowID
+                    --                                             AND ( tmp.RecordState = 'U'
+                    --                                                   OR tmp.RecordState = 'D'
+                    --                                                 )
+                    --                                             AND ( tmp.wRecipientAgentCodeIn <> ''
+                    --                                                   OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
+                    --                                                 )
+                    --SELECT  'eStockSales' ,
+                    --        ss.*
+                    --FROM    #sDataSet_SetStockSales tmp
+                    --        INNER JOIN dbo.eStockSales ss ON ss.RowID = tmp.RowID
+                    --        INNER JOIN dbo.eStockSalesDtl ssd ON ssd.wStockSalesRid = tmp.RowID
+                    --                                             AND ( tmp.RecordState = 'U'
+                    --                                                   OR tmp.RecordState = 'D'
+                    --                                                 )
+                    --                                             AND ( tmp.wRecipientAgentCodeIn <> ''
+                    --                                                   OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
+                    --                                                 )
+
+                    SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
+                                                0 AS wRefBookingRid ,
+                                                @sThisTableName AS wRefTableName ,
+                                                tmp.RowID AS wRefTableRid ,
+                                                tmp.wSalesStatus AS wOriActionType ,
+                                                0 AS wReqCounterRid ,
+                                                @pCompNo AS wCompNo ,
+                                                @sCageCodeIn AS wCageCodeIn ,
+                                                tmp.wSalesDeptCd AS wReqDeptCd ,
+                                                tmp.wSalesmanRid AS wReqStaffRid ,
+                                                tmp.wDebitAgentCodeIn AS wReqAgentCodeIn ,
+                                                GETDATE() AS wDate ,
+                                                a.wCName AS wRecipient ,
+                                                'HKD' AS wCurrCode ,
+                                                tmp.wSalesTotalPrice * CASE WHEN tmp.RecordState = 'D' THEN -1
+                                                                            ELSE 1
+                                                                       END AS wAmount ,
+                                                '02' AS wType , --送禮
+                                                '0208' AS wSubType , --其他禮物
+                                                '' AS wRemark ,
+                                                0 AS wEventCodeRid ,
+                                                'A' AS wStatus ,
+                                                tmp.wCrtDt ,
+                                                tmp.wCrtBy ,
+                                                tmp.wUpdDt ,
+                                                tmp.wUpdBy ,
+                                                CASE 
+													--WHEN ( ( tmp.wRecipientAgentCodeIn = ''
+             --                                                 AND ss.wRecipientAgentCodeIn <> ''
+             --                                               )
+             --                                               OR tmp.RecordState = 'D'
+             --                                             )
+             --                                             AND ISNULL(g.wRefTableRid, '') <> '' THEN 'D'
+                                                     WHEN ( ( tmp.wRecipientAgentCodeIn <> ''
+                                                              AND tmp.wSalesStatus = 'COMPLETE'
+                                                              AND ss.wSalesStatus = 'OPEN'
+                                                              AND tmp.RecordState = 'U' -- no need to handle RecordState = 'I'
+                                                            )
+                                                            AND ISNULL(g.wRefTableRid, 0) <= 0
+                                                          )
+                                                          OR tmp.RecordState = 'D' THEN 'I'
+                                                     ELSE 'U'
+                                                END AS RecordState
+                                       FROM     #sDataSet_SetStockSales tmp
+                                                INNER JOIN dbo.eStockSales ss ON ss.RowID = tmp.RowID
+                                                INNER JOIN dbo.eStockSalesDtl ssd ON ssd.wStockSalesRid = tmp.RowID
+                                                                                     AND ( tmp.RecordState = 'U'
+                                                                                           OR tmp.RecordState = 'D'
+                                                                                         )
+                                                                                     AND ( tmp.wRecipientAgentCodeIn <> ''
+                                                                                           OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
+                                                                                         )
+                                                LEFT JOIN eGift g ON g.wRefTableRid = tmp.RowID
+                                                                     AND g.wStatus = 'A'
+                                                INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ss.wRecipientAgentCodeIn
+                                     FOR
+                                       XML RAW('Record') ,
+                                           ROOT('DataSet')
+                                     );
+									                     
+                    EXEC spa.SetGift @sXMLeGift, -- xml
+                        @pMainCompNo, -- int
+                        @pTestMode = 0, -- int
+                        @pNonceToken = '', -- varchar(64)
+                        @pReturnResultSet = 'N', -- char(1)
+                        @pErrCode = 0, -- int
+                        @pErrMsg = N''; -- nvarchar(200)     
+                END;               
+				---------------------------------------------------------------------------------------------
+				-- End Add eGift record
+				---------------------------------------------------------------------------------------------
         		
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetStockSales
@@ -115,13 +231,10 @@ AS
                                         WHERE   RecordState = 'I'
                                                 AND wRowNum = @sRuningIndex )
                                 BEGIN
-                                    EXEC spq.GetRowID @pMainCompNo,
-                                        @sThisTableName, @sRowID OUTPUT;
+                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
                                     UPDATE  #sDataSet_SetStockSales
                                     SET     RowID = @sRowID ,
-                                            wRefNo = CONVERT(VARCHAR(6), SYSDATETIME(), 12)
-                                            + FORMAT(NEXT VALUE FOR dbo.seqeStockSalesRefNo,
-                                                     '0000000')
+                                            wRefNo = CONVERT(VARCHAR(6), SYSDATETIME(), 12) + FORMAT(NEXT VALUE FOR dbo.seqeStockSalesRefNo, '0000000')
                                     WHERE   wRowNum = @sRuningIndex;
                                 END;
                             SET @sRuningIndex = @sRuningIndex + 1;
@@ -261,9 +374,7 @@ AS
                         ROLLBACK;
 
                     -- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
-                        @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;             			

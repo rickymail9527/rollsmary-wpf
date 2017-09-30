@@ -1130,6 +1130,54 @@ namespace CRM.Wcf.Services {
         }
         #endregion
 
+        #region Booking
+        public GetBooking_ShareRp GetBooking(GetBooking_ShareRt pRt) {
+            var response = new GetBooking_ShareRp();
+            string msg = string.Empty;
+
+            try {
+                var info = new ShareInfo();
+                response.wLst = info.GetBooking(pRt, ref msg);
+                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+            } catch (Exception e) {
+                response.msg = (e.Message ?? "") + (msg ?? "");
+                response.wLst = null;
+            }
+
+            return response;
+        }
+
+        public GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt) {
+            var response = new GetRoomBookingDetails_ShareRp();
+            string msg = string.Empty;
+
+            try {
+                var info = new ShareInfo();
+                response.wLst = info.GetRoomBookingDetails(pRt, ref msg);
+                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+            } catch (Exception e) {
+                response.msg = (e.Message ?? "") + (msg ?? "");
+                response.wLst = null;
+            }
+
+            return response;
+        }
+
+        public GetHotelRequestByRid_ShareRp GetHotelRequestByRid(GetHotelRequestByRid_ShareRt pRt) {
+            GetHotelRequestByRid_ShareRp _rp = new GetHotelRequestByRid_ShareRp();
+            string _msg = String.Empty;
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetHotelRequestByRid(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        #endregion
+
         private Tout Convert<Tin, Tout>(Tin obj) {
             return Newtonsoft.Json.JsonConvert.DeserializeObject<Tout>(Newtonsoft.Json.JsonConvert.SerializeObject(obj));
         }

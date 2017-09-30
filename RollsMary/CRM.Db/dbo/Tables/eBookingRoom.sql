@@ -14,7 +14,7 @@
     [wPaymentMethod]         VARCHAR (30)    NOT NULL,
     [wReceiptNo]             NVARCHAR (50)   NOT NULL,
     [wVoucherNo]             VARCHAR (40)    NOT NULL,
-    [wConfirmationNo]        VARCHAR (40)    NOT NULL,
+    [wConfirmationNo]        NVARCHAR (40)   NOT NULL,
     [wCashReceiptNo]         NVARCHAR (40)   NOT NULL,
     [wCashTransferReceiptNo] VARCHAR (40)    NOT NULL,
     [wGetKeyMethod]          VARCHAR (30)    NOT NULL,
@@ -78,6 +78,8 @@
     [wCheckoutRemarks]       NVARCHAR (500)  NULL,
     CONSTRAINT [PK_eBookingRoom] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

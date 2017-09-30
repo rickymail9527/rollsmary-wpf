@@ -23,7 +23,7 @@ namespace CRM.Master.Provider {
 
             var hotelList = new List<Option>() { new Option { Title = string.Empty, Key = " " } };
             if (response.msg.Equals("OK") && response.wLst?.Any() == true) {
-                hotelList.AddRange(response.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+                hotelList.AddRange(response.wLst.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() }));
             }
             HotelList = new ObservableCollection<Option>(hotelList.OrderBy(item => item.Title));
         }

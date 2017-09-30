@@ -38,7 +38,7 @@ AS
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 				-- PRINT [dbo].[fnGetAllFieldNameInTable]('eUnqualified', '', 'Y', '', '', '')
-			RowID BIGINT, wAgentCodeIn VARCHAR(14), wDeptCd VARCHAR(30), wCompNo INT, wCounterRid BIGINT, wUnqualifiedType VARCHAR(30), wUnqualifiedStatus VARCHAR(30), wReason VARCHAR(30), wDetails NVARCHAR(500), wFollowUpDetails NVARCHAR(500), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT
+			RowID BIGINT, wAgentCodeIn VARCHAR(14), wDeptCd VARCHAR(30), wCompNo INT, wCounterRid BIGINT, wUnqualifiedType VARCHAR(30), wUnqualifiedStatus VARCHAR(30), wReason VARCHAR(30), wDetails NVARCHAR(500), wFollowUpDetails NVARCHAR(500), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, wBookingRid BIGINT, wBookingType varchar(30)
 		);	
 	    
         BEGIN TRY
@@ -83,7 +83,9 @@ AS
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy
+                              wUpdBy,
+							  wBookingRid,
+							  wBookingType
 							)
                             SELECT
 								-- PRINT [dbo].[fnGetAllFieldNameInTable]('eUnqualified', '', 'N', '', 'Y', 's')
@@ -101,7 +103,9 @@ AS
                                     wCrtDt = s.wCrtDt ,
                                     wCrtBy = s.wCrtBy ,
                                     wUpdDt = s.wUpdDt ,
-                                    wUpdBy = s.wUpdBy
+                                    wUpdBy = s.wUpdBy,
+									wBookingRid = s.wBookingRid,
+									wBookingType = s.wBookingType
                             FROM    #sDataSet_SetUnqualified s;
                 END;
             ELSE
@@ -122,7 +126,9 @@ AS
                                 wCrtDt = tmp.wCrtDt ,
                                 wCrtBy = tmp.wCrtBy ,
                                 wUpdDt = tmp.wUpdDt ,
-                                wUpdBy = tmp.wUpdBy
+                                wUpdBy = tmp.wUpdBy,
+								wBookingRid = tmp.wBookingRid,
+								wBookingType = tmp.wBookingType
                         FROM    dbo.eUnqualified AS d
                                 INNER JOIN #sDataSet_SetUnqualified tmp ON d.RowID = tmp.RowID
                         WHERE   d.RowID = tmp.RowID;

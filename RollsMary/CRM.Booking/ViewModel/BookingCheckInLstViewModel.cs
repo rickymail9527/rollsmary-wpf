@@ -273,7 +273,7 @@ namespace CRM.Booking.ViewModel {
 
         private void SetCheckInServiceDetails(GetCheckInServiceLstResult result) {
             if (result != null) {
-                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.RowID = result.RowID;
+                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.RowID = result.RowId;
                 if (result.wBookingStatus == "C")
                     ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus = "RF";
                 else

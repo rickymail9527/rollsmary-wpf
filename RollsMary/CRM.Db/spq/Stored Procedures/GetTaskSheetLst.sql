@@ -1,22 +1,66 @@
 ﻿CREATE PROCEDURE [spq].[GetTaskSheetLst]
     (
-      @pCompNo INT ,
-      @pDepartmentCode VARCHAR(30) ,
-      @pRelatedAgentCodeIn VARCHAR(14) ,
-      @pDateFrom DATETIME2 ,
-      @pDateTo DATETIME2 ,
-      @pTaskType VARCHAR(30) ,
-      @pStatus CHAR(1) ,
-      @pLangCd VARCHAR(30) ,
-      @pPageSize INT = 999 ,
-      @pPageNum INT = 1
+      @pDeptCd AS VARCHAR(30) ,
+      @pCounterRidXML AS XML ,
+      @pRelatedAgentCodeIn AS VARCHAR(14) ,
+      @pFromDate AS DATETIME2 ,
+      @pToDate AS DATETIME2 ,
+      @pTaskSheetStatusXML AS XML ,
+      @pSort AS VARCHAR(200) ,
+      @pLangCd AS VARCHAR(30) ,
+      @pPageSize AS INT ,
+      @pPageNum AS INT
     )
 AS
     BEGIN
         SET NOCOUNT ON;
         SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
-        SET @pDateFrom = ISNULL(@pDateFrom, '0001-01-01');
-        SET @pDateTo = ISNULL(@pDateTo, '9999-12-31');
+
+        DECLARE @vCounterRidCount AS INT ,
+            @vTaskSheetStatusCount AS INT;
+        DECLARE @vData_CounterRid AS TABLE ( SelectionItem BIGINT );
+        DECLARE @vData_TaskSheetStatus AS TABLE
+            (
+              SelectionItem VARCHAR(30)
+            );
+
+        IF CAST(@pCounterRidXML AS NVARCHAR(MAX)) != N'<DataSet/>'
+            BEGIN
+                INSERT  INTO @vData_CounterRid
+                        ( SelectionItem
+                        )
+                        SELECT  tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
+                        FROM    @pCounterRidXML.nodes('/DataSet/Record') AS T ( tmp );
+            END;
+
+        IF CAST(@pTaskSheetStatusXML AS NVARCHAR(MAX)) != N'<DataSet/>'
+            BEGIN
+                INSERT  INTO @vData_TaskSheetStatus
+                        ( SelectionItem
+                        )
+                        SELECT  tmp.value('@SelectionItem', 'VARCHAR(30)') AS SelectionItem
+                        FROM    @pTaskSheetStatusXML.nodes('/DataSet/Record')
+                                AS T ( tmp );
+            END;
+
+        SET @vCounterRidCount = ( SELECT    COUNT(1)
+                                  FROM      @vData_CounterRid
+                                );
+        SET @vTaskSheetStatusCount = ( SELECT   COUNT(1)
+                                       FROM     @vData_TaskSheetStatus
+                                     );
+
+        SET @pDeptCd = ISNULL(@pDeptCd, '');
+        SET @pRelatedAgentCodeIn = ISNULL(@pRelatedAgentCodeIn, '');
+        SET @pFromDate = ISNULL(@pFromDate, '0001-01-01');
+        SET @pToDate = ISNULL(@pToDate, '9999-12-31');
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
+                          ELSE @pSort
+                     END;
+        SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-gb'));
+        SET @pPageSize = ISNULL(@pPageSize, 9999);
+        SET @pPageNum = ISNULL(@pPageNum, 1);
+
         WITH    tResult
                   AS ( SELECT   ts.RowID ,
                                 ts.wCompNo ,
@@ -59,21 +103,22 @@ AS
                                                               AND tstSub.wParentCode = ts.wTaskType
                                                               AND ts.wDeptCd = tst.wDepartmentCode
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] rAgent ON rAgent.wAgentCodeIn = ts.wRelateAgentCodeIn
-                       WHERE    ( @pCompNo = 0
-                                  OR ts.wCompNo = @pCompNo
+                                LEFT JOIN @vData_CounterRid v ON v.SelectionItem = ts.wCounterRid
+                                LEFT JOIN @vData_TaskSheetStatus vs ON vs.SelectionItem = ts.wTaskSheetStatus
+                       WHERE    ( @pDeptCd = ''
+                                  OR ts.wDeptCd = @pDeptCd
                                 )
+                                AND ( @vCounterRidCount <= 0
+                                      OR v.SelectionItem IS NOT NULL
+                                    )
                                 AND ( @pRelatedAgentCodeIn = ''
-                                      OR ts.wRelateAgentCodeIn = @pRelatedAgentCodeIn
+                                      OR @pRelatedAgentCodeIn = ts.wRelateAgentCodeIn
                                     )
-                                AND ts.wCrtDt BETWEEN @pDateFrom AND @pDateTo
-                                AND ( @pTaskType = ''
-                                      OR ts.wTaskType = @pTaskType
+                                AND ( @pFromDate <= ts.wDate
+                                      AND @pToDate >= ts.wDate
                                     )
-                                AND ( @pStatus = ' '
-                                      OR ts.wStatus = @pStatus
-                                    )
-                                AND ( @pDepartmentCode = ''
-                                      OR ts.wDeptCd = @pDepartmentCode
+                                AND ( @vTaskSheetStatusCount <= 0
+                                      OR vs.SelectionItem IS NOT NULL
                                     )
                      ),
                 tCount
@@ -84,8 +129,13 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY tResult.wDate DESC ,
-                    tResult.wCrtDt DESC
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wDate
+                     END DESC ,
+                    CASE WHEN CHARINDEX('||', @pSort) = 1
+                         THEN tResult.wCounterRid
+                    END DESC ,
+                    CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.RowID
+                    END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS FETCH NEXT @pPageSize
                     ROWS ONLY;
     END;

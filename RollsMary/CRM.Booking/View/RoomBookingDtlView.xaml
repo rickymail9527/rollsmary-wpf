@@ -37,6 +37,8 @@
                 <convert:DateTimeOperationConverter x:Key="DateTimeOperationConverter" />
                 <convert:DateChangeConverter x:Key="DateChangeConverter" />
                 <convert:DayOfStayConverter x:Key="DayOfStayConverter" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
 
                 <Style x:Key="LabelStyle" TargetType="TextBlock">
                     <Setter Property="FontSize" Value="16" />
@@ -581,7 +583,7 @@
                         VerticalAlignment="Top"
                         BorderBrush="Black"
                         BorderThickness="0,2,0,0">
-                        <StackPanel IsEnabled="{Binding IsEnableOtherInfo}">
+                        <StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal">

@@ -5,6 +5,12 @@ namespace CRM.Data.RequestModels.Master {
     public class GetRoomAllotmentRt : BaseListRt {
 
         [DataMember]
+        public string pName { get; set; }
+
+        [DataMember]
+        public string pCode { get; set; }
+
+        [DataMember]
         public long? pwHotelRid { get; set; }
 
         [DataMember]

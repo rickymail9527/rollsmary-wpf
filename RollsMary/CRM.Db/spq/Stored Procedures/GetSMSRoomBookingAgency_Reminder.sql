@@ -18,7 +18,8 @@ AS
 			wNoOfRoom   INT,
 			wAgentCodeIn VARCHAR(14) NOT NULL,
 			wApprovalName NVARCHAR(80),
-			wApprovalAgentCode_Display NVARCHAR(60)
+			wApprovalAgentCode_Display NVARCHAR(60),
+			wSmsRemark NVARCHAR(2000)
 		)
 		Select * from @vRtnList
 		return	
@@ -38,12 +39,13 @@ AS
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (wRoomBookingRid BIGINT, wCheckInDate DATE);       
 
-	    ;WITH    cteHotelCheckIn
+	    ;
+        WITH    cteHotelCheckIn
                   AS ( SELECT   hc.wRoomBookingRid
                        FROM     CRM.dbo.eHotelCheckIn hc
                                 INNER JOIN CRM.dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
                                 INNER JOIN #sData_BookingRoomRid rm ON rm.wRoomBookingRid = br.RowID
-                                                              AND rm.wCheckInDate = br.wStartDate
+                                                                       AND rm.wCheckInDate = br.wStartDate
                        WHERE    hc.wStatus = 'A'
                                 AND hc.wExtent = 'N'
                                 AND hc.wAgencyRoom = 'Y'
@@ -59,7 +61,7 @@ AS
                        FROM     CRM.dbo.eBookingRoom br
                                 INNER JOIN cteHotelCheckIn hc ON hc.wRoomBookingRid = br.RowID
                                 INNER JOIN #sData_BookingRoomRid rmbkg ON rmbkg.wRoomBookingRid = br.RowID
-                                                              AND rmbkg.wCheckInDate = br.wStartDate
+                                                                          AND rmbkg.wCheckInDate = br.wStartDate
                                 INNER JOIN eBookingHotel bh ON bh.RowID = br.wHotelBookingRid
                                 INNER JOIN eBooking b ON b.RowID = bh.wBookingRid
                                 LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
@@ -79,7 +81,8 @@ AS
                     CASE WHEN @pLangCd = 'en-gb' THEN a_a.wEName
                          ELSE a_a.wCName
                     END AS wApprovalName ,
-                    a_a.wAgentCode_Display AS wApprovalAgentCode_Display
+                    a_a.wAgentCode_Display AS wApprovalAgentCode_Display,
+					h.wSmsRemark
             FROM    cteReminderList lst
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = lst.wApprovalAgentCodeIn
                     LEFT JOIN mHotel h ON h.RowID = lst.wHotelRid;

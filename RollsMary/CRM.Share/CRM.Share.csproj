@@ -114,6 +114,7 @@
     <Compile Include="Model\TaskSheetModel.cs" />
     <Compile Include="Model\TaskSheetRelatedBookingModel.cs" />
     <Compile Include="Model\UcStrCounterAndAccountModel.cs" />
+    <Compile Include="Model\UnqualifiedRelatedBookingModel.cs" />
     <Compile Include="Model\VoucherDetails.cs" />
     <Compile Include="Helper\PathUtils.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

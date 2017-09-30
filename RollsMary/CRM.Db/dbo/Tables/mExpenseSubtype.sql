@@ -3,7 +3,7 @@
     [wCode]          NVARCHAR (30) NOT NULL,
     [wName]          NVARCHAR (50) NOT NULL,
     [wExpenseTypeId] BIGINT        NOT NULL,
-    [wExpCat]        VARCHAR (10)  NOT NULL,
+    [wExpCat]        VARCHAR (30)  NOT NULL,
     [wGiftType]      VARCHAR (10)  NOT NULL,
     [wGiftSubtype]   VARCHAR (10)  NOT NULL,
     [wStatus]        CHAR (1)      NOT NULL,
@@ -14,6 +14,8 @@
     [wUpdBy]         BIGINT        NOT NULL,
     CONSTRAINT [PK_mExpenseSubtype] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

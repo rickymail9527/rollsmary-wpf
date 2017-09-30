@@ -18,6 +18,7 @@
         <DockPanel.Resources>
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <providers:FerryTicketsServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
                 <providers:FerryRouteSuggestionProvider x:Key="FerryRouteSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">

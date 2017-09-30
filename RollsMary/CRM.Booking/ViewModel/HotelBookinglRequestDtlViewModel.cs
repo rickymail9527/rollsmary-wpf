@@ -1042,6 +1042,12 @@ namespace CRM.Booking.ViewModel {
                                 result.wName = item.ServiceCounterName;
                                 result.wCrtByCounterRid = item.wCrtByCounterRid.ToString();
                                 result.wHotelCode = item.wCode;
+                                result.wRemark = this.AssignRoomTaskSheetLst?.OrderByDescending(log => log.wCrtDt)
+                                                             .Where(log => log.wCounterRid == result.RowID && log.wHotelName == result.wHotelAssigned)
+                                                             .Select(log => $"{(string.IsNullOrWhiteSpace(log.wTaskTypeTitle) ? null : $"{Lang.global_txtType}：{log.wTaskTypeTitle}\r\n")}" +
+                                                                            $"{(string.IsNullOrWhiteSpace(log.wSubTaskTypeTitle) ? null : $"{Lang.global_txtSubType}：{log.wSubTaskTypeTitle}\r\n")}" +
+                                                                            $"{(string.IsNullOrWhiteSpace(log.wContent) ? null : $"{Lang.wContent}：{log.wContent}\r\n")}" +
+                                                                            $"{(string.IsNullOrWhiteSpace(log.wRemark) ? null : $"{Lang.wRemark}：{log.wRemark}")}").FirstOrDefault();
                                 if (ServiceCounterLst == null) {
                                     ServiceCounterLst = new ObservableCollection<BookingService.GetServiceCoutnerListByHotelResult>();
                                 }
@@ -1122,13 +1128,14 @@ namespace CRM.Booking.ViewModel {
                     LockMessage = Lang.wLocked;
                     ShowMessage(DialogType.Warning, Lang.wHotelRequestLockedWarning);
                 }
+                LoadAssignRemark();
             }
             AssignedHotelBookingDetails = new ObservableCollection<GetAssignedHotelBookingDetailsResult>();
             Set_CommandEnable(CommandLst.SearchCommand, false);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            
+
             IsVisibleCnt = true;
             HotelRequestResultData = new GetHotelBookingRequestResult();
             //UcCreateDateVM.wDate = DateTime.Today.Date;
@@ -1275,6 +1282,12 @@ namespace CRM.Booking.ViewModel {
                                 result.wName = item.ServiceCounterName;
                                 result.wCrtByCounterRid = item.wCrtByCounterRid.ToString();
                                 result.wHotelCode = item.wCode;
+                                result.wRemark = this.AssignRoomTaskSheetLst?.OrderByDescending(log => log.wCrtDt)
+                                                             .Where(log => log.wCounterRid == result.RowID && log.wHotelName == result.wHotelAssigned)
+                                                             .Select(log => $"{(string.IsNullOrWhiteSpace(log.wTaskTypeTitle) ? null : $"{Lang.global_txtType}：{log.wTaskTypeTitle}\r\n")}" +
+                                                                            $"{(string.IsNullOrWhiteSpace(log.wSubTaskTypeTitle) ? null : $"{Lang.global_txtSubType}：{log.wSubTaskTypeTitle}\r\n")}" +
+                                                                            $"{(string.IsNullOrWhiteSpace(log.wContent) ? null : $"{Lang.wContent}：{log.wContent}\r\n")}" +
+                                                                            $"{(string.IsNullOrWhiteSpace(log.wRemark) ? null : $"{Lang.wRemark}：{log.wRemark}")}").FirstOrDefault();
                                 if (ServiceCounterLst == null) {
                                     ServiceCounterLst = new ObservableCollection<BookingService.GetServiceCoutnerListByHotelResult>();
                                 }
@@ -1973,6 +1986,29 @@ namespace CRM.Booking.ViewModel {
 
         }
         #endregion
+
+        #region RemarkLst
+        private ObservableCollection<GetAssignedRoomTaskSheetLstResult> __assignRoomTaskSheetLst;
+        public ObservableCollection<GetAssignedRoomTaskSheetLstResult> AssignRoomTaskSheetLst {
+            get { return __assignRoomTaskSheetLst; }
+            set { Set(() => AssignRoomTaskSheetLst, ref __assignRoomTaskSheetLst, value); }
+        }
+        public async void LoadAssignRemark() {
+            var _rt = new GetAssignedRoomTaskSheetLstRt() {
+                pHotelRequestRid = ParamIn.bRowID,
+                pRelatedType = "eHotelRequestDtl",
+                bMainCompNo = LoginInfo.wCompNo,
+                pStatus = 'A',
+                bPageSize = int.MaxValue
+            };
+            var _u = await Task.Factory.StartNew(() => __repository.GetAssignedRoomTaskSheetLst(_rt));
+            if (_u.msg == "OK") {
+                if (_u.wRecordCount > 0) {
+                    AssignRoomTaskSheetLst = new ObservableCollection<GetAssignedRoomTaskSheetLstResult>(_u.wLst);
+                }
+            }
+        }
+        #endregion
     }
 
     public static class EnumerableExtensions {
@@ -2003,18 +2039,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SelectAllCommand(object pRecord) {
-
             if (pRecord != null) {
-                if (IsAllSelected == true && pRecord.ToString() == "All") {
-                    DataList.ToList().ForEach(x => x.wIsSelected = true);
-                    HotelBookingRequestDtlViewModel.HotelNameLstTemp = DataList.ToList();
-                } else if (IsAllSelected == true && pRecord.ToString() != "All") {
-                    DataList.ToList().ForEach(x => x.wIsSelected = true);
-                    HotelBookingRequestDtlViewModel.HotelNameLstTemp = DataList.ToList();
-                }
-                if ((IsAllSelected == false && pRecord.ToString() == "All")) {
+                if (IsAllSelected)
+                    HotelBookingRequestDtlViewModel.HotelNameLstTemp = DataList.Select(item => { item.wIsSelected = true; return item; }).ToList();
+                else
                     HotelBookingRequestDtlViewModel.HotelNameLstTemp = new List<GetHotel_BookingResult>();
-                }
             }
         }
 

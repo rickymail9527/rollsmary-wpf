@@ -10,8 +10,8 @@
  @pErrMsg NVARCHAR(200) = '' OUTPUT       
  )    
 AS    
-    BEGIN    
-        SET NOCOUNT ON;
+	BEGIN    
+		SET NOCOUNT ON;
 
 		DECLARE @sThisTableName VARCHAR(50) = 'eBooking' ,-- For RowID    
 			@sBeginTranCount INT = 0 ,    
@@ -23,13 +23,13 @@ AS
 			@vMthEndYearMth     VARCHAR(6),
 			@vDateUsingCRM      DATETIME2,
 			@sDocHandle INT;    
-        
-		DECLARE @bookingType VARCHAR(30), @refNo Varchar(30);     
-             
-        SET @sBeginTranCount = @@trancount;    
-           
-        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;    
-         
+		
+		DECLARE @bookingType VARCHAR(30), @refNo VARCHAR(30), @changHotelRefNo VARCHAR(30);     
+			 
+		SET @sBeginTranCount = @@trancount;    
+		   
+		EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;    
+		 
 		SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,    
 			*    
 		INTO #sDataSet_SetBooking    
@@ -70,7 +70,7 @@ AS
 			wOwnerAuthTelephone VARCHAR(100),
 			wDepositAmt NUMERIC(18, 4)
 		);  
-    
+	
 		--- Booking Required Field Validation Start
 		DECLARE @errorMsg varchar(max);
 		IF  @pActionType IN ('I', 'U') BEGIN				 
@@ -86,7 +86,7 @@ AS
 		IF @errorMsg <> ''
 			THROW 50001, @errorMsg, 1;		
 		--- Booking Required Field Validation end
-		SELECT top 1 @bookingType=wBookingType FROM #sDataSet_SetBooking ;
+		SELECT top 1 @bookingType = wBookingType, @changHotelRefNo = wRefNo FROM #sDataSet_SetBooking ;
 
 		-- Validations for Private Plane Booking
 		--IF @bookingType = 'PP'  
@@ -171,120 +171,120 @@ AS
 			#sDataSet_SetBooking tmp
 		LEFT JOIN
 			dbo.eBooking b ON tmp.RowID = b.RowID
-                
-        BEGIN TRY
+				
+		BEGIN TRY
 		-- Try to make the transaction scope as small as possible to reduce locking            
 			 IF @sBeginTranCount = 0
-                BEGIN
-                    BEGIN TRAN;
-                END;
+				BEGIN
+					BEGIN TRAN;
+				END;
 
-        IF @pActionType = 'I'    
-            BEGIN    
-			            --- All records from #sDataSet_SetBooking should be having same booking type, so takan booking type of first record
-						IF @bookingType = 'ADDITIONALEXPENSES'  
-						BEGIN 
-						   IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeAdditionalExpensesRefNo') AND type = 'SO') BEGIN
-   	            	         CREATE SEQUENCE seqeAdditionalExpensesRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                   END							
-						END
-						ELSE IF @bookingType = 'HOTEL'  
-						BEGIN  
-						  IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeHotelRefNo') AND type = 'SO') BEGIN
-   	            	         CREATE SEQUENCE seqeHotelRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                   END							
-						END						
-						ELSE IF @bookingType = 'SHOWTICKET'  
-						BEGIN  						    
-							  IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeShowTicketRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqeShowTicketRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END
-						END  
+		IF @pActionType = 'I'    
+			BEGIN    
+				--- All records from #sDataSet_SetBooking should be having same booking type, so takan booking type of first record
+				IF @bookingType = 'ADDITIONALEXPENSES'  
+				BEGIN 
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeAdditionalExpensesRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeAdditionalExpensesRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							
+				END
+				ELSE IF @bookingType = 'HOTEL'  
+				BEGIN  
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeHotelRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeHotelRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							
+				END						
+				ELSE IF @bookingType = 'SHOWTICKET'  
+				BEGIN  						    
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeShowTicketRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeShowTicketRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END
+				END  
 
-						ELSE IF @bookingType = 'TRAVEL_PACKAGE'  
-						BEGIN  
-						      IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeTravelPackageRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqeTravelPackageRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END							  							  							
-						END  
+				ELSE IF @bookingType = 'TRAVEL_PACKAGE'  
+				BEGIN  
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeTravelPackageRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeTravelPackageRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END  
 
-						ELSE IF @bookingType = 'FERRY'  
-						BEGIN  
-						   IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeFerryRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqeFerryRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END							  							  							
-						END  
+				ELSE IF @bookingType = 'FERRY'  
+				BEGIN  
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeFerryRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeFerryRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END  
 
-						ELSE IF @bookingType = 'HELI'  
-						BEGIN 
-						     IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeHeliRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqeHeliRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END							  							  							
-						END  
+				ELSE IF @bookingType = 'HELI'  
+				BEGIN 
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeHeliRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeHeliRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END  
 
-						ELSE IF @bookingType = 'AIRTICKET'  
-						BEGIN  
-						     IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeAirTicketRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqeAirTicketRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END							  							  							
-						END  
+				ELSE IF @bookingType = 'AIRTICKET'  
+				BEGIN  
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeAirTicketRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeAirTicketRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END  
 
-						ELSE IF @bookingType = 'PP'  
-						BEGIN  
-						   IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqePrivatePlaneRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqePrivatePlaneRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END							  							  							
-						END 
+				ELSE IF @bookingType = 'PP'  
+				BEGIN  
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqePrivatePlaneRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqePrivatePlaneRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END 
 
-						ELSE IF @bookingType = 'CHK_IN_SVC'  
-						BEGIN 						
-						      IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeCheckInServiceRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqeCheckInServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-   	                      END							  							  							
-						END  
+				ELSE IF @bookingType = 'CHK_IN_SVC'  
+				BEGIN 						
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeCheckInServiceRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeCheckInServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END  
 
-						ELSE IF @bookingType = 'LEADING_SERVICE'  
-						BEGIN  
-						      IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeLeadingServiceRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqeLeadingServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END							  							  							
-						END 
+				ELSE IF @bookingType = 'LEADING_SERVICE'  
+				BEGIN  
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeLeadingServiceRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeLeadingServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END 
 
-						ELSE IF @bookingType = 'PickUp_SERVICE'  
-						BEGIN
-						  IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqePickUpServiceRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqePickUpServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END							  							  							
-						END 
+				ELSE IF @bookingType = 'PickUp_SERVICE'  
+				BEGIN
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqePickUpServiceRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqePickUpServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END 
 
-						ELSE IF @bookingType = 'TOUR'  
-						BEGIN  
-						  IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeTourRefNo') AND type = 'SO') BEGIN
-   	  	           CREATE SEQUENCE seqeTourRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END							  							  							
-						END
+				ELSE IF @bookingType = 'TOUR'  
+				BEGIN  
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeTourRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeTourRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END
 
-						ELSE IF @bookingType = 'RESTAURANT'  
-						BEGIN  
-						 IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeRestaurantRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqeRestaurantRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END							  							  							
-						END 
+				ELSE IF @bookingType = 'RESTAURANT'  
+				BEGIN  
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeRestaurantRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeRestaurantRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END 
 
-						ELSE IF @bookingType = 'Visa'  
-						BEGIN  
-							 IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeVisaRefNo') AND type = 'SO') BEGIN
-   	            	           CREATE SEQUENCE seqeVisaRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-       	                      END							  							  							
-						END 
+				ELSE IF @bookingType = 'Visa'  
+				BEGIN  
+					IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeVisaRefNo') AND type = 'SO') BEGIN
+						CREATE SEQUENCE seqeVisaRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+					END							  							  							
+				END 
 
 				-- Set RowID by Sequence    
-                UPDATE  #sDataSet_SetBooking SET RowID = 0; 
-				SELECT  @sRecCount = COUNT(*) FROM #sDataSet_SetBooking;  
+				UPDATE  #sDataSet_SetBooking SET RowID = 0; 
+				SELECT  @sRecCount = COUNT(1) FROM #sDataSet_SetBooking;  
   
-                WHILE @sRuningIndex <= @sRecCount BEGIN
+				WHILE @sRuningIndex <= @sRecCount BEGIN
 					EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;        
-					    ---- Generating reference number for booking
+						---- Generating reference number for booking
 						
 						IF @bookingType = 'ADDITIONALEXPENSES'  
 						BEGIN 
@@ -302,12 +302,12 @@ AS
 
 						ELSE IF @bookingType = 'SHOWTICKET'  
 						BEGIN  						    
-						     SET @refNo = 'S' + FORMAT(NEXT VALUE FOR dbo.seqeShowTicketRefNo, '0000000')	
+							 SET @refNo = 'S' + FORMAT(NEXT VALUE FOR dbo.seqeShowTicketRefNo, '0000000')	
 						END  
 
 						ELSE IF @bookingType = 'TRAVEL_PACKAGE'  
 						BEGIN  
-						     SET @refNo = 'K' + FORMAT(NEXT VALUE FOR dbo.seqeTravelPackageRefNo, '0000000')
+							 SET @refNo = 'K' + FORMAT(NEXT VALUE FOR dbo.seqeTravelPackageRefNo, '0000000')
 						END  
 
 						ELSE IF @bookingType = 'FERRY'  
@@ -358,7 +358,12 @@ AS
 						ELSE IF @bookingType = 'Visa'  
 						BEGIN  
 						   SET @refNo = 'V' + FORMAT(NEXT VALUE FOR dbo.seqeVisaRefNo, '0000000')								
-						END 
+						END
+
+						ELSE IF @bookingType = 'CHANGEHOTEL'
+						BEGIN
+							SET @refNo = @changHotelRefNo;
+						END
 
 						SET @refNo = ISNULL(@refNo, '');
 						---- Update row id and refNo
@@ -374,7 +379,7 @@ AS
 
 						SET @sRuningIndex = @sRuningIndex + 1;  
 					END;                  
-            
+			
 					-- MAIN Logic here, example here is inserting dataset to eIOUPenalty    
 					INSERT  INTO dbo.[eBooking]  
 					(  
@@ -513,8 +518,8 @@ AS
 		IF @sAnyDepositChange > 0 BEGIN
 			DECLARE 
 				@pAcsId_In BIGINT ,
-			    @pErrCode_In INT ,
-			    @pErrMsg_In NVARCHAR(200),
+				@pErrCode_In INT ,
+				@pErrMsg_In NVARCHAR(200),
 
 				@sCompNo INT,
 				@sUsrCName NVARCHAR(50),
@@ -609,13 +614,13 @@ AS
 
 					EXEC RollsMary.apiSet.CRM_ActionDepositDone 
 						@pXML = @vXMLVoidDeposit, -- nvarchar(max)
-					    @pUpdBy = @vwUpdBy, -- bigint
+						@pUpdBy = @vwUpdBy, -- bigint
 						@pVoidDt = @vwDebitDt, -- datetime2
-					    @pMainCompNo = @pMainCompNo, -- int
-					    @pNonceToken = @pNonceToken, -- varchar(64)
-					    @pReturnResultSet = 'N', -- char(1)
-					    @pErrCode = @vErrCodeVoidDeposit OUTPUT, -- int
-					    @pErrMsg = @vErrMsgVoidDeposit OUTPUT -- nvarchar(200)
+						@pMainCompNo = @pMainCompNo, -- int
+						@pNonceToken = @pNonceToken, -- varchar(64)
+						@pReturnResultSet = 'N', -- char(1)
+						@pErrCode = @vErrCodeVoidDeposit OUTPUT, -- int
+						@pErrMsg = @vErrMsgVoidDeposit OUTPUT -- nvarchar(200)
 				END
 
 				-- INSERT NEW Deposit Amt
@@ -662,51 +667,51 @@ AS
 		---------------------------------------------------------------------------------- 
 
 		 IF @sBeginTranCount = 0 AND @@trancount > 0
-                BEGIN
-                    COMMIT;
-                END;
+				BEGIN
+					COMMIT;
+				END;
 			
 		-- Return RowID affected
-            IF @pReturnResultSet = 'Y'
-                SELECT  RowID
-                FROM    #sDataSet_SetBooking;	
-			        
-        RETURN;
-    END TRY
+			IF @pReturnResultSet = 'Y'
+				SELECT  RowID
+				FROM    #sDataSet_SetBooking;	
+					
+		RETURN;
+	END TRY
 	BEGIN CATCH
-        DECLARE @vErrorNum INT ,
-            @vCatchErrorMessage NVARCHAR(4000) ,
-            @xstate INT ,
-            @vProcedureName VARCHAR(100) ,
-            @vRtnCodeLog INT ,
-            @vErrMessageLog NVARCHAR(4000);
-	        
-        SET @vErrorNum = ERROR_NUMBER();
-        SET @vCatchErrorMessage = ERROR_MESSAGE();
-        SET @xstate = XACT_STATE();
-        SET @vProcedureName = OBJECT_NAME(@@PROCID);
+		DECLARE @vErrorNum INT ,
+			@vCatchErrorMessage NVARCHAR(4000) ,
+			@xstate INT ,
+			@vProcedureName VARCHAR(100) ,
+			@vRtnCodeLog INT ,
+			@vErrMessageLog NVARCHAR(4000);
 			
-        IF ISNULL(@pErrCode, 0) = 0
-            BEGIN
-                SET @pErrCode = 999;
-            END;
-        SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
-                                @vCatchErrorMessage);
+		SET @vErrorNum = ERROR_NUMBER();
+		SET @vCatchErrorMessage = ERROR_MESSAGE();
+		SET @xstate = XACT_STATE();
+		SET @vProcedureName = OBJECT_NAME(@@PROCID);
 			
-        IF @sBeginTranCount = 0
-            BEGIN
-                IF @xstate != 0
-                    ROLLBACK;
-                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                    @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT,
-                    @vErrMessageLog OUTPUT;
-            END;
-        ELSE
-            THROW;
+		IF ISNULL(@pErrCode, 0) = 0
+			BEGIN
+				SET @pErrCode = 999;
+			END;
+		SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
+								@vCatchErrorMessage);
+			
+		IF @sBeginTranCount = 0
+			BEGIN
+				IF @xstate != 0
+					ROLLBACK;
+				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+					@vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT,
+					@vErrMessageLog OUTPUT;
+			END;
+		ELSE
+			THROW;
 
-    END CATCH;		    
-                 
-    EXEC sp_xml_removedocument @sDocHandle; 
+	END CATCH;		    
+				 
+	EXEC sp_xml_removedocument @sDocHandle; 
 		
 	IF OBJECT_ID('tempdb..#sDataSet_SetBooking') IS NOT NULL DROP TABLE #sDataSet_SetBooking 
 	IF OBJECT_ID('tempdb..#sTmpDepositAmt') IS NOT NULL DROP TABLE #sTmpDepositAmt 

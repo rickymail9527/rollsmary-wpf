@@ -24,6 +24,8 @@ AS
         WITH    cteData
                   AS ( SELECT   uq.RowID ,
                                 uq.wAgentCodeIn ,
+								uq.wBookingRid ,
+								uq.wBookingType ,
                                 uq.wDeptCd ,
                                 uq.wCompNo ,
                                 uq.wUnqualifiedType ,

@@ -396,15 +396,22 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string _pXMLStr;
 
-                    XElement pXML = null;
+                    XElement _debitCounterRidXML = null;
                     if (pRt.pDebitCounterRidXML != null) {
-                        string _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
+                        _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
+                        _debitCounterRidXML = XElement.Parse(_pXMLStr);
                     }
 
-                    _rtnList = _dc.GetAdditionalExpenseLst(pRt.pOrderNo, pRt.pFromDebitDt, pRt.pToDebitDt, pRt.pDebitAgentCodeIn, pXML, pRt.pReqDeptCd, pRt.pFollowUpDeptCd,
-                    pRt.pExpenseType, pRt.pExpenseSubType, pRt.pRefNo, pRt.pReqAgentCodeIn, pRt.pBookingStatus, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    XElement _bookingStatusXML = null;
+                    if (pRt.pDebitCounterRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pBookingStatusXML).InnerXml;
+                        _bookingStatusXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetAdditionalExpenseLst(pRt.pOrderNo, pRt.pFromDebitDt, pRt.pToDebitDt, pRt.pDebitAgentCodeIn, _debitCounterRidXML, pRt.pReqDeptCd, pRt.pFollowUpDeptCd,
+                    pRt.pExpenseType, pRt.pExpenseSubType, pRt.pRefNo, pRt.pReqAgentCodeIn, _bookingStatusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1346,8 +1353,14 @@ namespace CRM.Data.Infos.Booking {
                         _ticketCollectionCdXML = XElement.Parse(_pXMLStr);
                     }
 
+                    XElement _bookingStatusXML = null;
+                    if (pRt.pTicketCollectionCdXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pBookingStatusXML).InnerXml;
+                        _bookingStatusXML = XElement.Parse(_pXMLStr);
+                    }
+
                     _rtnList = _dc.GetBookingShowTicketLst(pRt.pRefNo, pRt.pHaveTicket, pRt.pFromDebitDt, pRt.pToDebitDt, pRt.pFromShowDt, pRt.pToShowDt, _ticketCollectionCdXML, pRt.pShowRid, pRt.pReqAgentCodeIn,
-                        pRt.pDebitAgentCodeIn, _debitCounterRidXML, pRt.pReqDeptCode, pRt.pFollowUpDeptCode, pRt.pIsTicketCollected, pRt.pBookingStatus, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                        pRt.pDebitAgentCodeIn, _debitCounterRidXML, pRt.pReqDeptCode, pRt.pFollowUpDeptCode, pRt.pIsTicketCollected, _bookingStatusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1690,10 +1703,16 @@ namespace CRM.Data.Infos.Booking {
                         _ticketTypeXML = XElement.Parse(_pXMLStr);
                     }
 
+                    XElement _bookingStatusXML = null;
+                    if (pRt.pTicketTypeXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pBookingStatusXML).InnerXml;
+                        _bookingStatusXML = XElement.Parse(_pXMLStr);
+                    }
+
                     _rtnList = _dc.GetBookingFerryLst(pRt.pOrderNo, pRt.pFromDebitDt, pRt.pToDebitDt, pRt.pFromDepartureDt, pRt.pToDepartureDt,
                         pRt.pRouteRid, pRt.pDebitDt, pRt.pDebitAgentCodeIn, _debitCounterRidXML, pRt.pReqDeptCode, pRt.pFollowUpDeptCode,
                         pRt.pClassCd, _ticketCollectionCdXML, pRt.pIsTicketCollected, pRt.pRefNo, pRt.pReqAgentCodeIn, pRt.pTravelAgencyRid,
-                        _ticketTypeXML, pRt.pBookingRefRid, pRt.pSort, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                        _ticketTypeXML, pRt.pBookingRefRid, pRt.pSort, _bookingStatusXML, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2168,16 +2187,23 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string _pXMLStr;
 
-                    XElement pXML = null;
+                    XElement _debitCounterRidXML = null;
                     if (pRt.pDebitCounterRidXML != null) {
-                        string _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
+                        _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
+                        _debitCounterRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    XElement _bookingStatusXML = null;
+                    if (pRt.pBookingStatusXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pBookingStatusXML).InnerXml;
+                        _bookingStatusXML = XElement.Parse(_pXMLStr);
                     }
 
                     _rtnList = _dc.GetBookingHeliLst(pRt.pOrderNo, pRt.pFromDebitDt, pRt.pToDebitDt, pRt.pFromDepartureDt,
-                        pRt.pToDepartureDt, pRt.pRouteRid, pRt.pDebitDt, pRt.pDebitAgentCodeIn, pXML, pRt.pReqDeptCd, pRt.pFollowUpDeptCd,
-                        pRt.pRefNo, pRt.pReqAgentCodeIn, pRt.pBookingLocation, pRt.pBookingStatus, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum, pRt.pBookingRefRid).ToList();
+                        pRt.pToDepartureDt, pRt.pRouteRid, pRt.pDebitDt, pRt.pDebitAgentCodeIn, _debitCounterRidXML, pRt.pReqDeptCd, pRt.pFollowUpDeptCd,
+                        pRt.pRefNo, pRt.pReqAgentCodeIn, pRt.pBookingLocation, _bookingStatusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum, pRt.pBookingRefRid).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2266,15 +2292,22 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string _pXMLStr;
 
-                    XElement pXML = null;
+                    XElement _debitCounterRidXML = null;
                     if (pRt.pDebitCounterRidXML != null) {
-                        string _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
+                        _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
+                        _debitCounterRidXML = XElement.Parse(_pXMLStr);
                     }
 
-                    _rtnList = _dc.GetBookingRestaurantLst(pRt.pRefNo, pRt.pFromDt, pRt.pToDt, pXML, pRt.pDebitAgentCodeIn, pRt.pDebitDt, pRt.pReqDeptCd, pRt.pFollowUpDeptCd,
-                        pRt.pBookingRid, pRt.pReqAgentCodeIn, pRt.pBookingStatus, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    XElement _bookingStatusXML = null;
+                    if (pRt.pBookingStatusXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pBookingStatusXML).InnerXml;
+                        _bookingStatusXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetBookingRestaurantLst(pRt.pRefNo, pRt.pFromDt, pRt.pToDt, _debitCounterRidXML, pRt.pDebitAgentCodeIn, pRt.pDebitDt, pRt.pReqDeptCd, pRt.pFollowUpDeptCd,
+                        pRt.pBookingRid, pRt.pReqAgentCodeIn, pRt.pBookingDt, _bookingStatusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -3430,7 +3463,7 @@ namespace CRM.Data.Infos.Booking {
                         _statusXML = XElement.Parse(_pXMLStr);
                     }
 
-                    _rtnList = _dc.GetHotelBookingRequest(pRt.pCrtDt, _reqCounterRidXML, pRt.pReqAgentCodeIn, pRt.pRegion, pRt.pIsRejected, pRt.pHotelRequest, pRt.pNumberOfRoom, pRt.pStartDate,
+                    _rtnList = _dc.GetHotelBookingRequest(pRt.pCrtDt, _reqCounterRidXML, pRt.pReqAgentCodeIn, pRt.pRegion, pRt.pIsRejected, pRt.pHotelRequest, pRt.pHotelRequestRid, pRt.pNumberOfRoom, pRt.pStartDate,
                                                           pRt.pFromStartDate, pRt.pToStartDate, pRt.pCounterRid, pRt.pIsAgentHotel, _statusXML, pRt.pSort, pRt.bPageSize, pRt.pTaskType, pRt.bPageNum, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
@@ -3677,7 +3710,22 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnList = _dc.GetHotelDailyCheckInRecord(pRt.pwStatus, pRt.pwHotelRid, pRt.pwFromDate, pRt.pwToDate, pRt.pwRoomRid, pRt.pwAllotmentGroupRid, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    string _pXMLStr;
+
+                    XElement _debitCounterRegionXML = null;
+                    if (pRt.pDebitCounterRegionXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pDebitCounterRegionXML).InnerXml;
+                        _debitCounterRegionXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    XElement _debitCounterRidXML = null;
+                    if (pRt.pDebitCounterRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
+                        _debitCounterRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetHotelDailyCheckInRecord(pRt.pHotelRid, pRt.pRoomRid, pRt.pAllotmentGroupRid, pRt.pRoomStartDate, pRt.pRoomEndDate, _debitCounterRegionXML,
+                                                            _debitCounterRidXML, pRt.pHotelRegion, pRt.pAgencyRoom, pRt.pStatus, pRt.pSort, pRt.pLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -3727,6 +3775,22 @@ namespace CRM.Data.Infos.Booking {
                 AcsUtils.WriteEvtLog("GetHotelRequestDtl", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetHotelRequestDtlLstResult> GetHotelRequestDtlLst(GetHotelRequestDtlLstRt pRt, ref string pMsg) {
+            List<GetHotelRequestDtlLstResult> list = null;
+            try {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetHotelRequestDtlLst(pRt.pHotelRequestRids, pRt.bLangCd).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetHotelRequestDtl", e);
+            }
+
+            return list;
         }
 
         public List<GetLockServiceCounterForHotelRequestResult> GetLockServiceCounterForHotelRequest(GetLockServiceCounterForHotelRequestRt pRt, ref string pMsg) {
@@ -5088,20 +5152,20 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public List<GetAssignRoomTaskSheetLst_BookingResult> GetTaskSheetLst_Base(GetAssignRoomTaskSheetLst_BookingRt pRt, ref string pMsg) {
-            List<GetAssignRoomTaskSheetLst_BookingResult> _rtnLst = null;
+        public List<GetAssignedRoomTaskSheetLstResult> GetAssignedRoomTaskSheetLst(GetAssignedRoomTaskSheetLstRt pRt, ref string pMsg) {
+            List<GetAssignedRoomTaskSheetLstResult> list = null;
             try {
-                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetAssignRoomTaskSheetLst_Booking(pRt.bMainCompNo, pRt.pRelatedType, pRt.pRelatedRid, pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                using (var dc = new BookingDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetAssignedRoomTaskSheetLst(pRt.bMainCompNo, pRt.pHotelRequestRid, pRt.pRelatedType, pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetTaskSheetLst_Base", _ex);
-                throw new Exception(_ex.Message);
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetTaskSheetLst_Base", e);
             }
+
+            return list;
         }
     }
 }

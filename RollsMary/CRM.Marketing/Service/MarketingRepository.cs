@@ -404,6 +404,31 @@ namespace CRM.Marketing.Service {
             }
             return _rtn;
         }
+        public GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt GetRoomBookingDetailsRt) {
+            GetRoomBookingDetailsRp _rtn = new GetRoomBookingDetailsRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetRoomBookingDetails(GetRoomBookingDetailsRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt GetBookingRoomByBookingRidRt) {
+            GetBookingRoomByBookingRidRp _rtn = new GetBookingRoomByBookingRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
         public SetGiftRp SetGift(SetGiftRt SetGiftRt) {
             SetGiftRp _rtn = new SetGiftRp();
             using (var _client = CreateClient()) {
@@ -575,6 +600,20 @@ namespace CRM.Marketing.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetTaskSheetLst_BaseAsync(GetTaskSheetLst_BaseRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
+
+        #region User Master
+        public GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt GetUsers_ByDeptRt) {
+            GetUsers_ByDeptRp _rtn = new GetUsers_ByDeptRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUsers_ByDept(GetUsers_ByDeptRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

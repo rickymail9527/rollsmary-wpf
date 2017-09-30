@@ -45,7 +45,8 @@ namespace CRM.Marketing.Service {
         Task<GetGiftLstRp> GetGiftLstAsync(GetGiftLstRt pRt);
         GetGiftRp GetGift(GetGiftRt pRt);
         Task<GetGiftRp> GetGiftAsync(GetGiftRt pRt);
-
+        GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt GetRoomBookingDetailsRt);
+        GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt GetBookingRoomByBookingRidRt);
         SetGiftRp SetGift(SetGiftRt pRt);
         Task<SetGiftRp> SetGiftAsync(SetGiftRt pRt);
         #endregion
@@ -79,6 +80,10 @@ namespace CRM.Marketing.Service {
         #region 工作日誌
         GetTaskSheetLst_BaseRp GetTaskSheetLst_Base(GetTaskSheetLst_BaseRt GetTaskSheetLst_BaseRt);
         Task<GetTaskSheetLst_BaseRp> GetTaskSheetLst_BaseAsync(GetTaskSheetLst_BaseRt GetTaskSheetLst_BaseRt);
+        #endregion
+
+        #region User Maser
+        GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
         #endregion
     }
 

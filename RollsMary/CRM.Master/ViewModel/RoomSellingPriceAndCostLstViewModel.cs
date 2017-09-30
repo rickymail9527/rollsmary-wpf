@@ -314,9 +314,9 @@ namespace CRM.Master.ViewModel {
                 GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue });
 
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
-                    _u.wLst = _u.wLst.OrderBy(s => s.wCode).ToArray();
+                    _u.wLst = _u.wLst.OrderBy(s => s.wHotelCode).ToArray();
                     foreach (GetHotel_MasterResult _result in _u.wLst) {
-                        _hotelLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() });
+                        _hotelLst.Add(new Option { Title = _result.wHotelCode + " - " + _result.wName, Key = _result.RowID.ToString() });
                     }
                 }
 

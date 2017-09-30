@@ -362,9 +362,15 @@ namespace CRM.Share.ViewModel.Popup {
             if (ParamIn.bRefNo == "SMS_CRM_HOTELCHANGE") {
                 _smsModel.SMSType = SMSTemplateType.SMS_CRM_HOTELCHANGE;
                 _smsModel.pExtNo = SelectedTemplateType.Replace("SMS_CRM_HOTELCHANGE_", "");
+            } else if (ParamIn.bRefNo == "SMS_CRM_AIRTICKETCLIENT" || ParamIn.bRefNo == "SMS_CRM_HELICLIENT") {
+                _smsModel.SMSType = SelectedTemplateType;
+                _smsModel.pExtNo = ParamIn.bType;
+                _smsModel.pGuid = (string) ParamIn.bData;            
             } else {
                 _smsModel.SMSType = SelectedTemplateType;      //  __SmsTemplateType;
+                _smsModel.pGuid = ParamIn.bGuid;
             }
+
             _smsModel.MainCompNo = LoginInfo.wCompMainNo;
             _smsModel.ActionType = 'I';
             _smsModel.pUpdBy = LoginInfo.wUserRid;

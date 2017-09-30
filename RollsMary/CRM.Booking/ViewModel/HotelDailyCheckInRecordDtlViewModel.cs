@@ -1,6 +1,8 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
+using CRM.Booking.View;
 using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -27,6 +29,8 @@ namespace CRM.Booking.ViewModel {
         private GetHotelDailyCheckInRecordResult __hotelDailyCheckInResultData;
         private ObservableCollection<Option> __statusLst;
         private string __nonceGuid = Guid.NewGuid().ToString();
+        private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
+        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
         #endregion private properties
 
         #region Public Properties
@@ -70,6 +74,15 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
+            UcAgentVM.wAgentCodeText = Lang.wDebitAgent;
+            UcAgentVM.IsPopup = false;
+            UcAgentVM.IsShowAgentRemark = false;
+            if (HotelDailyCheckInResultData != null) {
+                UcAgentVM.wAgentCodeIn = HotelDailyCheckInResultData.wDebitAgentCodeIn;
+                wCounterRID = HotelDailyCheckInResultData.wDebitCounterRid.GetValueOrDefault(0);
+                BookingRefNo = HotelDailyCheckInResultData.wRoomBookingRefNo;
+            }
+            LoadServerCounter();
             LoadStatus();
             KeepOldValues();
 
@@ -100,7 +113,7 @@ namespace CRM.Booking.ViewModel {
                 list.Add(
                       new SetHotelDailyCheckInRecordResult {
                           RowID = HotelDailyCheckInResultData.RowID,
-                          wPrice = HotelDailyCheckInResultData.wPrice,
+                          wPrice = HotelDailyCheckInResultData.wRoomPrice,
                           wAgencyRoom = HotelDailyCheckInResultData.IsAgencyRoom.HasValue ? 'Y' : 'N',
                           wCost = HotelDailyCheckInResultData.wCost,
                           wDismiss = HotelDailyCheckInResultData.wDismiss,
@@ -157,7 +170,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool CompareChanges() {
-            if (__hotelDailyCheckInOldData.wPrice != HotelDailyCheckInResultData.wPrice)
+            if (__hotelDailyCheckInOldData.wRoomPrice != HotelDailyCheckInResultData.wRoomPrice)
                 return true;
             else if (__hotelDailyCheckInOldData.wCost != HotelDailyCheckInResultData.wCost)
                 return true;
@@ -167,6 +180,116 @@ namespace CRM.Booking.ViewModel {
         }
 
         #endregion
+
+        #region UC
+        private UcAgentViewModel _UcAgentVM;
+
+        public UcAgentViewModel UcAgentVM {
+            get {
+                //Load when using control
+                if (_UcAgentVM == null) {
+                    _UcAgentVM = new UcAgentViewModel(this.FunctionCd);
+                }
+                return _UcAgentVM;
+            }
+        }
+
+        #endregion UC
+
+        #region Load serverCounter
+        private List<Option> __counterLst;
+        public List<Option> CounterLst {
+            get { return this.__counterLst; }
+            set {
+                Set(() => CounterLst, ref __counterLst, value);
+            }
+        }
+        private long __wCounterRID;
+        public long wCounterRID {
+            get { return __wCounterRID; }
+            set {
+                Set(() => wCounterRID, ref __wCounterRID, value);
+            }
+        }
+        public void LoadServerCounter() {
+            List<Option> _serviceCountList = new List<Option>();
+            foreach (mServiceCounterModel result in SysInfo.mServiceCounter)
+                _serviceCountList.Add(new Option { Title = result.wCode.Trim() + " - " + result.wName.Trim(), Key = result.RowID.ToString() });
+            CounterLst = _serviceCountList;
+        }
+        #endregion
+
+        #region Related Booking
+
+        private string __bookingRefNo;
+
+        public string BookingRefNo {
+            get { return __bookingRefNo; }
+            set { this.Set(() => BookingRefNo, ref __bookingRefNo, value); }
+        }
+        public async void ShowRelatedBooking() {
+            GetRoomBookingDetailsResult result = new GetRoomBookingDetailsResult();
+            __debitCounterRidXMLKeys = new List<MultipleSelection<long>>();
+            __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
+            GetRoomBookingDetailsRt request = new GetRoomBookingDetailsRt() {
+                pOrderNo = null,
+                pFromDt = null,
+                pToDt = null,
+                pDebitCounterRidXML = __debitCounterRidXMLKeys.ToArray(),
+                pHotelRid = null,
+                pDebitAgentCodeIn = null,
+                pReqAgentCodeIn = null,
+                pReqDeptCode = null,
+                pFollowUpDeptCode = null,
+                pAssBookerTel = null,
+                pRoomRid = null,
+                pRoomNo = null,
+                pGetKeyMethod = null,
+                pHasClientGetKey = null,
+                pGetKeyPasscode = null,
+                pCheckOutDt = null,
+                pHotelBookingRID = null,
+                pRoomBookingRID = HotelDailyCheckInResultData.wRoomBookingRid,
+                pTravelPkgRid = null,
+                pRefNo = null,
+                pCounterRid = LoginInfo.wServiceCounterRid,
+                pConfirmationNo = null,
+                pIsExtension = null,
+                pIsConsigned = null,
+                pCallCustomer = null,
+                pQuickCollectKey = null,
+                pIsCleaning = null,
+                pNoteRemark = null,
+                pWarmReminderSMS = null,
+                pIsConnectedRoom = null,
+                pRoomSMSSent = null,
+                pSameFloor = null,
+                pHasStaffGetKey = null,
+                pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
+                pSort = null,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bPageNum = 1,
+                bPageSize = 20
+            };
+            try {
+                var response = await __repository.GetRoomBookingDetailsAsync(request);
+                if (response.msg == "OK") {
+                    if (response.wRecordCount > 0) {
+                        result = response.wLst[0];
+                        ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ROOMBOOKINGDETAILS };
+                        CreatePopup(typeof(RoomBookingDtlView), "", _param, true, ActionType.UPDATE);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + response.msg);
+                }
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+        }
+        #endregion Related Booking
 
     }
 }

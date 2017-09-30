@@ -669,7 +669,7 @@ namespace CRM.Data.Infos.Marketing {
 
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnList = _dc.GetGift(pRt.pRowID).FirstOrDefault();
+                    _rtnList = _dc.GetGift(pRt.pRowID, pRt.pLangCd).FirstOrDefault();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -909,5 +909,72 @@ namespace CRM.Data.Infos.Marketing {
             }
         }
         #endregion
+
+        #region User List
+        public List<GetUsers_ByDeptResult> GetUsers_ByDept(GetUsers_ByDeptRt pRt, ref string pMsg) {
+            List<GetUsers_ByDeptResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetUsers_ByDept(pRt.pDept, pRt.pStatus, pRt.bLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUsers_ByDept", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+
+        public List<GetRoomBookingDetailsResult> GetRoomBookingDetails(GetRoomBookingDetailsRt pRt, ref string pMsg) {
+            List<GetRoomBookingDetailsResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string _pXMLStr;
+
+                    XElement _debitCounterRidXML = null;
+                    if (pRt.pDebitCounterRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
+                        _debitCounterRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    XElement _bookingStatusXML = null;
+                    if (pRt.pBookingStatusXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pBookingStatusXML).InnerXml;
+                        _bookingStatusXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetRoomBookingDetails(pRt.pOrderNo, pRt.pFromDt, pRt.pToDt, _debitCounterRidXML, pRt.pHotelRid, pRt.pDebitAgentCodeIn, pRt.pReqAgentCodeIn, pRt.pReqDeptCode,
+                        pRt.pFollowUpDeptCode, pRt.pAssBookerTel, pRt.pRoomRid, pRt.pRoomNo, pRt.pGetKeyMethod, pRt.pHasClientGetKey, pRt.pGetKeyPasscode, pRt.pCheckOutDt, pRt.pHotelBookingRID, pRt.pRoomBookingRID,
+                        pRt.pTravelPkgRid, pRt.pRefNo, pRt.pCounterRid, pRt.pConfirmationNo, pRt.pIsExtension, pRt.pIsConsigned, pRt.pCallCustomer, pRt.pQuickCollectKey, pRt.pIsCleaning, pRt.pNoteRemark,
+                        pRt.pWarmReminderSMS, pRt.pIsConnectedRoom, pRt.pRoomSMSSent, pRt.pSameFloor, pRt.pHasStaffGetKey, _bookingStatusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("Marketing - GetRoomBookingDetails", _ex);
+                throw;
+            }
+        }
+
+        public GetBookingRoomByBookingRidResult GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt pRt, ref string pMsg) {
+            GetBookingRoomByBookingRidResult _rtnList = new GetBookingRoomByBookingRidResult();
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetBookingRoomByBookingRid(pRt.pBookingRid).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBookingRoomByBookingRid", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

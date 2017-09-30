@@ -247,6 +247,21 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        public GetHotelRequestDtlLstRp GetHotelRequestDtlLst(GetHotelRequestDtlLstRt pRt) {
+            var response = new GetHotelRequestDtlLstRp();
+            string msg = string.Empty;
+            try {
+                var info = new BookingInfo();
+                response.wLst = info.GetHotelRequestDtlLst(pRt, ref msg).ToList();
+                response.wRecordCount = response.wLst.Count;
+                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+            } catch (Exception e) {
+                response.msg = (e.Message ?? "") + (msg ?? "");
+                response.wLst = null;
+            }
+            return response;
+        }
+
         public GetHotelRequestPriorityHotelsRp GetHotelRequestPriorityHotels(GetHotelRequestPriorityHotelsRt pRt) {
             GetHotelRequestPriorityHotelsRp _rp = new GetHotelRequestPriorityHotelsRp();
             string _msg = String.Empty;
@@ -3042,13 +3057,13 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetAssignRoomTaskSheetLst_BookingRp GetAssignRoomTaskSheetLst_Booking(GetAssignRoomTaskSheetLst_BookingRt pRt) {
-            GetAssignRoomTaskSheetLst_BookingRp _rp = new GetAssignRoomTaskSheetLst_BookingRp();
+        public GetAssignedRoomTaskSheetLstRp GetAssignedRoomTaskSheetLst(GetAssignedRoomTaskSheetLstRt pRt) {
+            GetAssignedRoomTaskSheetLstRp _rp = new GetAssignedRoomTaskSheetLstRp();
             string _msg = String.Empty;
 
             try {
                 BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetTaskSheetLst_Base(pRt, ref _msg).ToList();
+                _rp.wLst = _info.GetAssignedRoomTaskSheetLst(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

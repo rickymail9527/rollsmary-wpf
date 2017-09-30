@@ -368,7 +368,7 @@ namespace CRM.Booking.ViewModel {
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wBookingRid = result.wBookingRid;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wAccount = result.wAccount;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wCheckInServiceBookingRid = result.wCheckInServiceBookingRid;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.RowId = result.RowID;
+                _ucPassengerInfoModel.GetPassengerDetailsResult.RowID = result.RowID;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wBookingRid = result.wBookingRid;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wCheckInServiceBookingRid = result.wCheckInServiceBookingRid;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wAirTicketGroupBookingRid = result.wAirTicketGroupBookingRid;

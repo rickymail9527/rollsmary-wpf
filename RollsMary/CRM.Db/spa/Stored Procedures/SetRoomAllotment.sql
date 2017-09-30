@@ -1,12 +1,12 @@
 ﻿CREATE PROCEDURE [spa].[SetRoomAllotment]
     (
       @pXML XML ,
-      @pActionType CHAR(1), -- I/U/D
-      @pMainCompNo INT,
-	  @pNonceToken VARCHAR(64), 
-	  @pReturnResultSet CHAR(1) = 'N',
-	  @pRoomAllotmentNameRid  BIGINT OUTPUT,
-	  @pErrCode INT = 0 OUTPUT ,
+      @pActionType CHAR(1) , -- I/U/D
+      @pMainCompNo INT ,
+      @pNonceToken VARCHAR(64) ,
+      @pReturnResultSet CHAR(1) = 'N' ,
+      @pRoomAllotmentNameRid BIGINT OUTPUT ,
+      @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) = '' OUTPUT
     
 	)
@@ -16,14 +16,14 @@ AS
 
 		--SELECT * FROM [mAllotmentGroup]
 
-	    DECLARE @sThisTableName VARCHAR(50) = 'mAllotmentGroup' , -- For RowID
+        DECLARE @sThisTableName VARCHAR(50) = 'mAllotmentGroup' , -- For RowID
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
             @sRowID BIGINT = 0 ,
             @sDocHandle INT;
 		 
-	    SET @sBeginTranCount = @@trancount;			
+        SET @sBeginTranCount = @@trancount;			
 	        
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );
 	    
@@ -45,15 +45,18 @@ AS
 				wUpdDt DATETIME2(7)
 			);
 
-		 BEGIN TRY
+		IF @pActionType = 'U' 
+		   AND EXISTS(SELECT 1 FROM dbo.eBookingRoom AS br INNER JOIN #sDataSet_SetRoomAllotment AS da ON br.wAllotmentGroupRid = da.RowID AND da.wStatus = 'T' AND br.wStatus = 'A')
+			THROW 50001, 'Cannot terminate using alloment group ', 1;
+
+        BEGIN TRY
 		    -- Try to make the transaction scope as small as possible to reduce locking
 	
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;
-		  
-      	        
+		        	        
             IF @pActionType = 'I'
                 BEGIN
 				-- Set RowID by Sequence
@@ -63,8 +66,7 @@ AS
                     FROM    #sDataSet_SetRoomAllotment;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetRoomAllotment
                             SET     RowID = @sRowID
@@ -72,34 +74,31 @@ AS
                             SET @sRuningIndex = @sRuningIndex + 1;
                         END;    		        
 				
-				SET @pRoomAllotmentNameRid = @sRowID;
+                    SET @pRoomAllotmentNameRid = @sRowID;
 				-- MAIN Logic here, example here is inserting dataset
                     INSERT  INTO dbo.[mAllotmentGroup]
-                            (
-								[RowID]
-								,[wCode]
-								,[wName]
-								,[wRemark]
-								,[wSeqNo]
-								,[wStatus]
-								,[wCrtDt]
-								,[wCrtBy]
-								,[wUpdDt]
-								,[wUpdBy]
+                            ( [RowID] ,
+                              [wCode] ,
+                              [wName] ,
+                              [wRemark] ,
+                              [wSeqNo] ,
+                              [wStatus] ,
+                              [wCrtDt] ,
+                              [wCrtBy] ,
+                              [wUpdDt] ,
+                              [wUpdBy]
 							    
 							)
-                            SELECT
-									s.RowID
-									,s.wCode
-									,s.wName
-									,s.wRemark
-									,s.wSeqNo
-									,s.wStatus
-									,dbo.fnUTC8Now()
-									,s.wUpdBy
-									,dbo.fnUTC8Now()
-									,s.wUpdBy
-									
+                            SELECT  s.RowID ,
+                                    s.wCode ,
+                                    s.wName ,
+                                    s.wRemark ,
+                                    s.wSeqNo ,
+                                    s.wStatus ,
+                                    dbo.fnUTC8Now() ,
+                                    s.wUpdBy ,
+                                    dbo.fnUTC8Now() ,
+                                    s.wUpdBy
                             FROM    #sDataSet_SetRoomAllotment s;
 
 
@@ -109,32 +108,29 @@ AS
                     BEGIN
                         UPDATE  met
                         SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
-								
-								met.wCode = tmp.wCode ,
-								met.wName = tmp.wName ,					
-								met.wRemark = tmp.wRemark ,								
-								met.wSeqNo = tmp.wSeqNo ,								
-								met.wStatus = tmp.wStatus ,
+                                met.wCode = tmp.wCode ,
+                                met.wName = tmp.wName ,
+                                met.wRemark = tmp.wRemark ,
+                                met.wSeqNo = tmp.wSeqNo ,
+                                met.wStatus = tmp.wStatus ,
                                 met.wUpdBy = tmp.wUpdBy ,
-                                met.wUpdDt = dbo.fnUTC8Now(),
-								@pRoomAllotmentNameRid = tmp.RowID
-                               
+                                met.wUpdDt = dbo.fnUTC8Now() ,
+                                @pRoomAllotmentNameRid = tmp.RowID
                         FROM    dbo.mAllotmentGroup AS met
                                 INNER JOIN #sDataSet_SetRoomAllotment tmp ON met.RowID = tmp.RowID
                         WHERE   met.RowID = tmp.RowID;
                     END;
                 ELSE
-  IF @pActionType = 'D'
+                    IF @pActionType = 'D'
                         BEGIN
-
-						 UPDATE  met
-							SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string																					
-								met.wStatus = 'T',
-								wUpdDt = dbo.fnUTC8Now()                               
-                        FROM    dbo.mAllotmentGroup AS met
-                                INNER JOIN #sDataSet_SetRoomAllotment tmp ON met.RowID = tmp.RowID
-                        WHERE   met.RowID = tmp.RowID;                            		
-                   END;    
+                            UPDATE  met
+                            SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string																					
+                                    met.wStatus = 'T' ,
+                                    wUpdDt = dbo.fnUTC8Now()
+                            FROM    dbo.mAllotmentGroup AS met
+                                    INNER JOIN #sDataSet_SetRoomAllotment tmp ON met.RowID = tmp.RowID
+                            WHERE   met.RowID = tmp.RowID;                            		
+                        END;    
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
@@ -147,7 +143,7 @@ AS
                 SELECT  RowID
                 FROM    #sDataSet_SetContactTran;
          			
-            RETURN ;
+            RETURN;
 
         END TRY
         BEGIN CATCH
@@ -167,8 +163,7 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -180,13 +175,12 @@ AS
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 
-		 EXEC sp_xml_removedocument @sDocHandle;
+        EXEC sp_xml_removedocument @sDocHandle;
 
-		IF OBJECT_ID('tempdb..#sDataSet_SetRoomAllotment') IS NOT NULL
-			DROP TABLE #sDataSet_SetRoomAllotment
+        IF OBJECT_ID('tempdb..#sDataSet_SetRoomAllotment') IS NOT NULL
+            DROP TABLE #sDataSet_SetRoomAllotment
 		
     END;

@@ -1,7 +1,6 @@
 ﻿using CRM.Marketing.MarketingService;
 using CRM.Marketing.Model;
 using CRM.Marketing.Service;
-using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
@@ -13,7 +12,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.ComponentModel;
 using System.Linq;
-using System.Windows.Input;
 
 namespace CRM.Marketing.ViewModel {
 
@@ -106,6 +104,12 @@ namespace CRM.Marketing.ViewModel {
             loadUcAgentVM();
             loadTabItem();
             SetTabControl();
+
+            if (ParamIn != null) {
+                UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                __pRefid = ParamIn.bRowID;
+                Run_SearchCommand();
+            }
 
             base.Preload();
         }

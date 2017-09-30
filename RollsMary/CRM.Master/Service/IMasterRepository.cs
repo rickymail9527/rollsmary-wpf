@@ -339,6 +339,8 @@ namespace CRM.Master.Service {
 
         #region Hotel Booking Request
         GetHotelBookingRequestRp GetHotelBookingRequest(GetHotelBookingRequestRt pRt);
+
+        GetHotelRequestDtlByRidRp GetHotelRequestDtlByRid(GetHotelRequestDtlByRidRt pRt);
         #endregion
     }
 }

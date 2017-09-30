@@ -373,7 +373,7 @@ namespace CRM.Master.ViewModel {
             if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
 
                 foreach (GetHotel_MasterResult result in _rp.wLst)
-                    _hotelList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
+                    _hotelList.Add(new Option { Title = result.wHotelCode + " - " + result.wName, Key = result.RowID.ToString() });
             }
             HotelLst = new ObservableCollection<Option>(from i in _hotelList orderby i.Title select i);
 

@@ -68,7 +68,7 @@ namespace CRM.Data.RequestModels.Booking {
         public string pSort { get; set; }
 
         [DataMember]
-        public String pStatus { get; set; }
+        public List<MultipleSelection<string>> pBookingStatusXML { get; set; }
 
         [DataMember]
         public List<GetBookingFerryResult> pLst { get; set; }

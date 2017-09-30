@@ -19,6 +19,7 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <providers:VisaTicketCollPointSuggestionProvider x:Key="TCPSuggestionProvider" />
                 <providers:VisaSupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
                 <providers:PlaceOfIssueLstSuggestionProvider x:Key="PlaceOfIssueLstSuggestionProvider" />
@@ -396,13 +397,15 @@
                                         <CheckBox
                                             Width="220"
                                             Margin="5,0,0,0"
-                                            IsChecked="{Binding IsVisaCollected}" />
+                                            IsChecked="{Binding IsVisaCollected}"
+                                            IsEnabled="False"/>
                                         <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right">
                                             <Run Text="{x:Static lang:Lang.wTicketCollectionDateTime}" />
                                         </TextBlock>
                                         <TextBox
                                             Width="220"
                                             Margin="5,0,0,0"
+                                            IsEnabled="False"
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding wCollectDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                             <i:Interaction.Behaviors>

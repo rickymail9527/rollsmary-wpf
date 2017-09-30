@@ -48,6 +48,7 @@ namespace CRM.Booking.ViewModel {
         private IBookingRepository __repository;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<long>> __ticketCollectionCdXMLKeys;
+        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
         private long? __showRidKey = 0;
         private string __debitAgentCodeInKey = string.Empty;
         private string __followUpDeptCodeKey = string.Empty;
@@ -56,7 +57,6 @@ namespace CRM.Booking.ViewModel {
         private string __refNoKey = string.Empty;
         private string __reqAgentCodeInKey = string.Empty;
         private string __reqDeptCodeKey = string.Empty;
-        private string __statusKey1 = string.Empty;
         #endregion private properties
 
         private UcPagerViewModel __UcPagerVM;
@@ -500,7 +500,7 @@ namespace CRM.Booking.ViewModel {
                 pReqDeptCode = __reqDeptCodeKey,
                 pFollowUpDeptCode = __followUpDeptCodeKey,
                 pIsTicketCollected = __isTicketCollectedKey,
-                pBookingStatus = __statusKey1,
+                pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
@@ -590,7 +590,7 @@ namespace CRM.Booking.ViewModel {
             IsBusy = true;
             try {
 
-                StatusLst = Helper.Utils.GetLookupList("PERFORMANCE_TICKET_STATUS");
+                StatusLst = Helper.Utils.GetLookupList("PERFORMANCE_TICKET_STATUS", false);
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -779,7 +779,7 @@ namespace CRM.Booking.ViewModel {
             __reqAgentCodeInKey = null;
             __reqDeptCodeKey = null;
             __showRidKey = null;
-            __statusKey1 = null;
+            __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
             __ticketCollectionCdXMLKeys = new List<MultipleSelection<long>>();
             __toDebitDtKey = null;
             __toShowDtKey = null;
@@ -792,7 +792,6 @@ namespace CRM.Booking.ViewModel {
                 __reqAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
                 __reqDeptCodeKey = __spvm.UcList5VM.Key;
                 __showRidKey = long.Parse(__spvm.UcList3VM.Key);
-                __statusKey1 = __spvm.UcList8VM.Key;
 
                 if (__spvm.UcDateTimePeriodVM.wFmDate != null)
                     __fromDebitDtKey = __spvm.UcDateTimePeriodVM.wFmDate.Value.Date;
@@ -815,6 +814,8 @@ namespace CRM.Booking.ViewModel {
                         __ticketCollectionCdXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = _selectionItem });
                     }
                 }
+
+                __spvm.UcList8VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
 
                 if (__spvm.UcList7VM.Key == "Y")
                     __isTicketCollectedKey = "true";
@@ -990,15 +991,15 @@ namespace CRM.Booking.ViewModel {
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
-                            pName = "pBookingStatus",
+                            pName = "pBookingStatusXML",
                             pControl = SearchControl.UcList8,
                             pSeq = 13,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = StatusLst.ToList(),
                             pUcList_ItemListName = Lang.wStatus,
-                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                            pUcList_ShowType = UcListShowType.ComboBox
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.ListBox
                         });
 
                     // Assign ItemList later in Preload()

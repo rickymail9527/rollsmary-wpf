@@ -18,7 +18,7 @@
         <DockPanel.Resources>
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />                
                 <providers:ShowTicketCollPointSuggestionProvider x:Key="TCPSuggestionProvider" />
                 <providers:ShowTicketSupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
                 <providers:ShowSuggestionProvider x:Key="ShowSuggestionProvider" />
@@ -141,7 +141,7 @@
                                                 <Run Text="{x:Static lang:Lang.wReceiptNo}" />
                                             </TextBlock>
                                             <TextBox
-                                                IsEnabled="{Binding IsReceiptShow}"
+                                                IsEnabled="True"
                                                 Style="{StaticResource TextBoxStyle}"
                                                 Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wReceiptNo, Mode=TwoWay}" />
                                         </StackPanel>
@@ -151,7 +151,7 @@
                                                 <Run Foreground="Red" Text="*" />
                                             </TextBlock>
                                             <TextBox
-                                                IsEnabled="{Binding IsEnableOrderNo}"
+                                                IsEnabled="True"
                                                 Style="{StaticResource TextBoxStyle}"
                                                 Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wOrderNo, Mode=TwoWay}" />
                                             <TextBlock Style="{StaticResource LabelStyle}">
@@ -170,7 +170,7 @@
                                                 HorizontalAlignment="Left"
                                                 CharacterCasing="Upper"
                                                 DisplayMember="Title"
-                                                IsEnabled="{Binding IsEnableTravelAgency}"
+                                                IsEnabled="True"
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
                                                 Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
@@ -239,7 +239,7 @@
                                                 <Run Foreground="Red" Text="*" />
                                             </TextBlock>
                                             <TextBox
-                                                IsEnabled="{Binding IsEnableShowDateTime}"
+                                                IsEnabled="True"
                                                 Style="{StaticResource TextBoxStyle}"
                                                 Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                                                 Visibility="{Binding IsShowFullDay, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='False'}">
@@ -248,7 +248,7 @@
                                                 </i:Interaction.Behaviors>
                                             </TextBox>
                                             <TextBox
-                                                IsEnabled="{Binding IsEnableShowDateTime}"
+                                                IsEnabled="True"
                                                 Style="{StaticResource TextBoxStyle}"
                                                 Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
                                                 Visibility="{Binding IsShowFullDay, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='True'}">
@@ -643,7 +643,8 @@
                             <ucShare:UcTaskSheetLstView
                                 Margin="0,10,7,0"
                                 HorizontalAlignment="Stretch"
-                                DataContext="{Binding UcTaskSheetLstViewModel}" />
+                                DataContext="{Binding UcTaskSheetLstViewModel}"
+                                Visibility="{Binding DataContext.IsVisAddMode, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" />
                         </DockPanel>
 
                         <!--  Related Document  -->

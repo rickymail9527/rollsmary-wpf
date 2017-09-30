@@ -28,15 +28,16 @@ namespace CRM.Booking.ViewModel {
         private DateTime? __debitDtKey;
         private DateTime? __fromDtKey = DateTime.MinValue;
         private DateTime? __toDtKey = DateTime.MaxValue;
+        private DateTime? __bookingDtKey;
         private IBookingRepository __repository;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
+        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
         private string __debitAgentCodeInKey = string.Empty;
         private string __followUpDeptCdKey = string.Empty;
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __refNoKey = string.Empty;
         private string __reqAgentCodeInKey = string.Empty;
         private string __reqDeptCdKey = string.Empty;
-        private string __statusKey1 = " ";
 
         //Cleanup Action
         public override void Cleanup() {
@@ -338,7 +339,6 @@ namespace CRM.Booking.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __statusKey1 = "";
 
             #region Custom Query
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingRestaurantLstResult));
@@ -487,15 +487,26 @@ namespace CRM.Booking.ViewModel {
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
-                            pName = "pBookingStatus",
+                            pName = "pBookingDt",
+                            pControl = SearchControl.Date2,
+                            pSeq = 9,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pDate_DateText = Lang.txtQueryBookingDt,
+                            pDateIsShowDate = true
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pBookingStatusXML",
                             pControl = SearchControl.UcList4,
                             pUcList_ItemListName = Lang.wStatus,
                             pVisibility = true,
-                            pSeq = 9,
+                            pSeq = 10,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = StatusLst.ToList(),
-                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                            pUcList_ShowType = UcListShowType.ComboBox
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.ListBox
                         });
 
                     // Assign ItemList later in Preload()
@@ -506,7 +517,7 @@ namespace CRM.Booking.ViewModel {
                             pControl = SearchControl.UcList5,
                             pUcList_ItemListName = Lang.txtVisibleColumn,
                             pVisibility = true,
-                            pSeq = 10,
+                            pSeq = 11,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = new List<Option>(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
@@ -571,7 +582,8 @@ namespace CRM.Booking.ViewModel {
                 pFollowUpDeptCd = __followUpDeptCdKey,
                 pBookingRid = null,
                 pReqAgentCodeIn = __reqAgentCodeInKey,
-                pBookingStatus = __statusKey1,
+                pBookingDt = __bookingDtKey,
+                pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
@@ -604,7 +616,7 @@ namespace CRM.Booking.ViewModel {
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = Helper.Utils.GetLookupList("RESTAURANT_BOOKING_STATUS");
+                StatusLst = Helper.Utils.GetLookupList("RESTAURANT_BOOKING_STATUS", false);
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -721,6 +733,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void GetFilterResult(bool pIsInit) {
+            __bookingDtKey = null;
+            __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
             __debitAgentCodeInKey = null;
             __debitCounterRidXMLKeys = new List<MultipleSelection<long>>();
             __debitDtKey = null;
@@ -729,7 +743,6 @@ namespace CRM.Booking.ViewModel {
             __refNoKey = null;
             __reqAgentCodeInKey = null;
             __reqDeptCdKey = null;
-            __statusKey1 = null;
             __toDtKey = null;
 
             if (!pIsInit) {
@@ -738,7 +751,6 @@ namespace CRM.Booking.ViewModel {
                 __refNoKey = __spvm.wText1;
                 __reqAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
                 __reqDeptCdKey = __spvm.UcList2VM.Key;
-                __statusKey1 = __spvm.UcList4VM.Key;
 
                 if (__spvm.UcDateTimePeriodVM.wFmDate != null)
                     __fromDtKey = __spvm.UcDateTimePeriodVM.wFmDate.Value.Date;
@@ -749,7 +761,12 @@ namespace CRM.Booking.ViewModel {
                 if (__spvm.UcDateVM.wDate != null)
                     __debitDtKey = __spvm.UcDateVM.wDate.Value.Date;
 
+                if (__spvm.UcDate2VM.wDate != null)
+                    __bookingDtKey = __spvm.UcDate2VM.wDate.Value.Date;
+
                 __spvm.UcList1VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
+
+                __spvm.UcList4VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
             }
         }
 

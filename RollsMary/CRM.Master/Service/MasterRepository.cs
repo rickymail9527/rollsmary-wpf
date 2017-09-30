@@ -1892,6 +1892,12 @@ namespace CRM.Master.Service {
                 return client.GetHotelBookingRequest(pRt);
             }
         }
+
+        public GetHotelRequestDtlByRidRp GetHotelRequestDtlByRid(GetHotelRequestDtlByRidRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetHotelRequestDtlByRid(pRt);
+            }
+        }
         #endregion
     }
 }

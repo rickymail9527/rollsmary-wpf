@@ -2,12 +2,12 @@
 
 CREATE PROCEDURE [spq].[GetSMSPrivatePlaneBooking_Reminder]
 	/*
-		EXEC spq.GetSMSPrivatePlaneBooking_Reminder '1000010180', '<DataSet><Record wBookingRid="19000000012711"/></DataSet>', '', 'zh-TW'		
+		EXEC spq.GetSMSPrivatePlaneBooking_Reminder '1000010180', '<DataSet><Record wBookingRid="10000000011554"/></DataSet>', '', 'zh-TW'		
 	*/
-    @pAgentCodeIn		VARCHAR(14),
-	@pBookingRidXML		XML,
-	@pGuid				VARCHAR(50) ,		
-    @pLangCd			VARCHAR(30)
+    @pAgentCodeIn VARCHAR(14) ,
+    @pBookingRidXML XML ,
+    @pGuid VARCHAR(50) ,
+    @pLangCd VARCHAR(30)
 AS
     BEGIN
         SET NOCOUNT ON;
@@ -17,23 +17,23 @@ AS
 
         SET @pLangCd = LOWER(@pLangCd);  
 		
-		DECLARE @sDocHandle			INT
+        DECLARE @sDocHandle INT;
 
-		EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pBookingRidXML;    
-        SELECT
-		       *
-        INTO    #sData_BookingRid FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
+        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pBookingRidXML;    
+        SELECT  *
+        INTO    #sData_BookingRid
+        FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (wBookingRid BIGINT); 
 
 
         WITH    ctePassengerData
-                  AS ( SELECT  pd.wBookingRid, 
-								CASE WHEN @pLangCd = 'en-gb' THEN p.wEName
+                  AS ( SELECT   pd.wBookingRid ,
+                                CASE WHEN @pLangCd = 'en-gb' THEN p.wEName
                                      ELSE p.wCName
                                 END AS wName ,
                                 pd.wClientTicketNo
-                       FROM     dbo.ePassengerDetails pd								
-								INNER JOIN #sData_BookingRid bk ON bk.wBookingRid =pd.wBookingRid
+                       FROM     dbo.ePassengerDetails pd
+                                INNER JOIN #sData_BookingRid bk ON bk.wBookingRid = pd.wBookingRid
                                 LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
                      )
             SELECT  bpp.wBookingRid ,
@@ -43,8 +43,8 @@ AS
                     pprd.wTakeOffDt wGoDepartTime ,
                     pprd.wArrivalDt wGoArrivalTime ,
                     pprd.wTakeOffDt wReturnDepartTime ,
-                    pprd.wArrivalDt wReturnArrivalTime ,					
-					pprd.wLine,
+                    pprd.wArrivalDt wReturnArrivalTime ,
+                    pprd.wLine ,
                     bpp.wPlaneModel ,					
                  --   bpp.wSupplier ,
                  --   bpp.wHotelRid ,
@@ -68,13 +68,21 @@ AS
                     --bpp.wBookingNo ,
                     --bpp.wCancelDate ,
                     --bpp.wCancelReason ,
-                    CASE WHEN @pLangCd = 'en-gb' THEN a_go_dep.wEName ELSE a_go_dep.wCName END AS wGoDepartureCityName ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN a_go_dep.wEName
+                         ELSE a_go_dep.wCName
+                    END AS wGoDepartureCityName ,
                     a_go_dep.wCity AS wGoDepartureCityCode ,
-                    CASE WHEN @pLangCd = 'en-gb' THEN a_go_arr.wEName ELSE a_go_arr.wCName END AS wGoArrivalCityName ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN a_go_arr.wEName
+                         ELSE a_go_arr.wCName
+                    END AS wGoArrivalCityName ,
                     a_go_arr.wCity AS wGoArrivalCityCode ,
-                    CASE WHEN @pLangCd = 'en-gb' THEN a_rtn_dep.wEName ELSE a_rtn_dep.wCName END AS wReturnDepartureCityName ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN a_rtn_dep.wEName
+                         ELSE a_rtn_dep.wCName
+                    END AS wReturnDepartureCityName ,
                     a_rtn_dep.wCity AS wReturnDepartureCityCode ,
-                    CASE WHEN @pLangCd = 'en-gb' THEN a_rtn_arr.wEName ELSE a_rtn_arr.wCName END AS wReturnArrivalCityName ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN a_rtn_arr.wEName
+                         ELSE a_rtn_arr.wCName
+                    END AS wReturnArrivalCityName ,
                     a_rtn_arr.wCity AS wReturnArrivalCityCode ,
                     b.wBookingType ,
                     b.wRefNo ,
@@ -121,18 +129,20 @@ AS
                     CASE WHEN @pLangCd = 'en-gb' THEN u.wName
                          ELSE u.wCName
                     END AS wUpdByName ,
-                    ISNULL(STUFF((SELECT ',' + ctePD.wName                            
-                          FOR
-                            XML PATH('')
-                          ), 1, 1, ''),'') AS wPassengerName ,
-                    ISNULL(STUFF(( SELECT  ',' + ctePD.wClientTicketNo                            
-                            FOR
-                            XML PATH('')
-                          ), 1, 1, ''),'') AS wPassengerTicketNo ,        
+                    ISNULL(STUFF(( SELECT   ',' + ctePD.wName
+                                 FROM    ctePassengerData ctePD
+								 FOR
+                                   XML PATH('')
+                                 ), 1, 1, ''), '') AS wPassengerName ,
+                    ISNULL(STUFF(( SELECT   ',' + ctePD.wClientTicketNo
+									FROM    ctePassengerData ctePD
+                                 FOR
+                                   XML PATH('')
+                                 ), 1, 1, ''), '') AS wPassengerTicketNo ,
                     scc.wTel AS wServiceCounterTel ,
                     sc.wSMSName AS wServiceCounterName
             FROM    dbo.eBookingPrivatePlane bpp
-					INNER JOIN #sData_BookingRid bk ON bk.wBookingRid =bpp.wBookingRid
+                    INNER JOIN #sData_BookingRid bk ON bk.wBookingRid = bpp.wBookingRid
                     LEFT JOIN ePrivatePlaneRouteDtl pprd ON pprd.wBookingPrivatePlaneRid = bpp.RowID
                     LEFT JOIN CRM.dbo.eBooking b ON bpp.wBookingRid = b.RowID
                     LEFT JOIN mAirport a_go_dep ON a_go_dep.RowID = CAST(pprd.wDepartureAirportRid AS BIGINT)
@@ -149,12 +159,14 @@ AS
                     LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
-                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
-					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
-					LEFT JOIN ctePassengerData ctePD ON ctePD.wBookingRid =bpp.wBookingRid 
-            WHERE    b.wApprovalAgentCodeIn = @pAgentCodeIn
+                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
+                                                            AND sc.wStatus = 'A'
+                    LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
+                                                                    AND scc.wContactType = 'CSSMS'
+                    --LEFT JOIN ctePassengerData ctePD ON ctePD.wBookingRid = bpp.wBookingRid
+            WHERE   b.wApprovalAgentCodeIn = @pAgentCodeIn;
 		
-		EXEC sp_xml_removedocument @sDocHandle;
+        EXEC sp_xml_removedocument @sDocHandle;
         IF OBJECT_ID('tempdb..#sData_BookingRid') IS NOT NULL
             DROP TABLE #sData_BookingRid;
     END;

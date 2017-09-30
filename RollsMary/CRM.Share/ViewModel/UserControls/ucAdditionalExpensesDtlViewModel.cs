@@ -1555,9 +1555,9 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
-        private async void LoadSupplier() {
+        private void LoadSupplier() {
             ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-            GetTravelAgencyListForShare_ShareRp _u = await __shareRepository.GetTravelAgencyListForShareAsync(new GetTravelAgencyList_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+            GetTravelAgencyListForShare_ShareRp _u = __shareRepository.GetTravelAgencyListForShare(new GetTravelAgencyList_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
             travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (GetTravelAgencyListForShareResult result in _u.wLst)

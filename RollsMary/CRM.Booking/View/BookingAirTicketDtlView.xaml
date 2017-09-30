@@ -27,6 +27,11 @@
                 <convert:CRMStatusConverter x:Key="StatusConverterKey" />
                 <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+                <convert:CRMConverterGroup x:Key="CRMConverterGroupKey">
+                    <convert:CRMPassengerStatusConverter />
+                    <convert:CRMLookupConverter />
+                </convert:CRMConverterGroup>
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -229,7 +234,7 @@
                             <ComboBox
                                 Width="220"
                                 DisplayMemberPath="Title"
-                                IsEnabled="{Binding IsPaymentIsCompleted}"
+                                IsEnabled="True"
                                 ItemsSource="{Binding RefundLst}"
                                 SelectedValue="{Binding SelectedIsRefund, Mode=TwoWay}"
                                 SelectedValuePath="Key" />
@@ -251,7 +256,7 @@
                             <ComboBox
                                 Width="220"
                                 DisplayMemberPath="Title"
-                                IsEnabled="{Binding IsPaymentIsCompleted}"
+                                IsEnabled="True"
                                 ItemsSource="{Binding TicketChangeOptionLst}"
                                 SelectedValue="{Binding ActionBookingAirTicketResultData.pBookingAirTicketResult.wChangeTicket, Mode=TwoWay}"
                                 SelectedValuePath="Key" />
@@ -466,11 +471,11 @@
                                                     IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}"
                                                     Style="{StaticResource ButtonStyle_ListView_Del}"
                                                     Visibility="{Binding DataContext.PassengerGridStatusHandler.DeleteVisibility, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}, Converter={StaticResource VisiblityConverter}}" />
-                                                <Button
+                                                <!--<Button
                                                     Command="{Binding Path=DataContext.sendSMS, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"                                                
+                                                    CommandParameter="{Binding}"
                                                     IsEnabled="{Binding wIsWaiting, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='Y'}"
-                                                    Style="{StaticResource ButtonStyle_ListView_SMS}" />
+                                                    Style="{StaticResource ButtonStyle_ListView_SMS}" />-->
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
@@ -494,11 +499,11 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn DisplayMemberBinding="{Binding wDepartureAirport}" Header="{x:Static lang:Lang.wDepartureAirport}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wArrivalAirport}" Header="{x:Static lang:Lang.wDestination}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wArrivalAirport}" Header="{x:Static lang:Lang.txtQueryLastAirport}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wAirportTravelClass}" Header="{x:Static lang:Lang.wTravalClass}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wReturnDepartureTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wReturnDepartTime}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wReturnDepartureTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryLastDt}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wChangeOrderCount}" Header="{x:Static lang:Lang.wChangeOrderStatusCount}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMConverterGroupKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                             </GridView>
                         </b:ListViewEx.View>

@@ -8,6 +8,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
@@ -166,7 +167,57 @@ namespace CRM.Booking.ViewModel.UserControls {
                 LoadAirportList();
         }
         #endregion
+        #region 
 
+        private ICommand __changeDepartureAirportCmd;
+        public ICommand ChangeDepartureAirportCmd {
+            get {
+                if (__changeDepartureAirportCmd == null) {
+
+                    __changeDepartureAirportCmd = new RelayCommand(() => AddFlight());
+                }
+                return __changeDepartureAirportCmd;
+            }
+        }
+        private ICommand __changeArrivalAirportCmd;
+        public ICommand ChangeArrivalAirportCmd {
+            get {
+                if (__changeArrivalAirportCmd == null) {
+
+                    __changeArrivalAirportCmd = new RelayCommand(() => AddFlight());
+                }
+                return __changeArrivalAirportCmd;
+            }
+        }
+        private bool __first = true;
+        private void AddFlight() {
+            if (AirRouteLst.Count == 2) {
+
+                if (__first) {
+                    if (AirRouteLst[0].SelectedDepartureAirport != null && AirRouteLst[1].SelectedArrivalAirport == null)
+                        AirRouteLst[1].SelectedArrivalAirport = AirRouteLst[0].SelectedDepartureAirport;
+
+                    if (AirRouteLst[0].SelectedArrivalAirport != null && AirRouteLst[1].SelectedDepartureAirport == null)
+                        AirRouteLst[1].SelectedDepartureAirport = AirRouteLst[0].SelectedArrivalAirport;
+
+                    if (AirRouteLst[1].SelectedArrivalAirport != null && AirRouteLst[1].SelectedDepartureAirport != null)
+                        __first = false;
+                }
+
+                List<UcAirTicketRouteModel> _ucAirTicketRouteModelList = new List<UcAirTicketRouteModel>();
+                foreach (var item in AirRouteLst) {
+                    _ucAirTicketRouteModelList.Add(item);
+                }
+                if (AirRouteLst[0].SelectedDepartureAirport != null && AirRouteLst[1].SelectedDepartureAirport != null
+                    && AirRouteLst[0].SelectedArrivalAirport != null && AirRouteLst[1].SelectedArrivalAirport != null) {
+                    if (AirRouteLst != null)
+                        AirRouteLst.Clear();
+                    AirRouteLst = new ObservableCollection<UcAirTicketRouteModel>(_ucAirTicketRouteModelList);
+                }
+
+            }
+        }
+        #endregion
 
     }
 }

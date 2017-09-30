@@ -1,5 +1,4 @@
 ﻿using CRM.Booking.BookingService;
-using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.View;
@@ -76,7 +75,6 @@ namespace CRM.Booking.ViewModel {
         private DateTime __endDate;
 
         private ObservableCollection<GetHotel_BookingResult> __hotelNameLst;
-        private ObservableCollection<GetHotelRequestDtlResult> __lvData;
 
         private ObservableCollection<GetHotelRequestDtlResult> __hotelRequestData;
 
@@ -95,9 +93,6 @@ namespace CRM.Booking.ViewModel {
         private UcStrCounterAndAccountViewModel _UcStrCounterAndAccountVM;
 
         private long __serviceCounterId;
-
-        private ICommand _rejectCommand;
-        private ICommand _assignRemarkCommand;
         #endregion private properties.
 
         #region Constructor
@@ -268,8 +263,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => AssignedRoomResult, ref __AssignedRoomResult, value); }
         }
 
-        private ObservableCollection<GetAssignRoomTaskSheetLst_BookingResult> __assignRoomTaskSheetLst;
-        public ObservableCollection<GetAssignRoomTaskSheetLst_BookingResult> AssignRoomTaskSheetLst {
+        private ObservableCollection<GetAssignedRoomTaskSheetLstResult> __assignRoomTaskSheetLst;
+        public ObservableCollection<GetAssignedRoomTaskSheetLstResult> AssignRoomTaskSheetLst {
             get { return __assignRoomTaskSheetLst; }
             set {
                 if (Set(() => AssignRoomTaskSheetLst, ref __assignRoomTaskSheetLst, value)) {
@@ -278,6 +273,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private ObservableCollection<GetHotelRequestDtlResult> __lvData;
         public ObservableCollection<GetHotelRequestDtlResult> lvData {
             get { return __lvData; }
             set { Set(() => lvData, ref __lvData, value); }
@@ -576,7 +572,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void SetAssignedRoomBookingDetails(IEnumerable<GetAssignedRoomBookingDetailsResult> result, IEnumerable<GetAssignRoomTaskSheetLst_BookingResult> taskSheetLst) {
+        private void SetAssignedRoomBookingDetails(IEnumerable<GetAssignedRoomBookingDetailsResult> result, IEnumerable<GetAssignedRoomTaskSheetLstResult> taskSheetLst) {
             if (result?.Any() == true) {
                 this.AssignedRoomResult = new ObservableCollection<AssignedRoomBookingDetailsModel>(
                     result.GroupBy(counter => new { CounterRid = counter.ServiceCounterRID, CounterName = counter.ServiceCounterName })
@@ -787,17 +783,23 @@ namespace CRM.Booking.ViewModel {
         private void GetSumOfQuantity(ref int pAssignedQty, ref int pApprovedQty) {
             pAssignedQty = 0;
             pApprovedQty = 0;
-            List<GetAssignedRoomBookingDetailsResult> lst = new List<GetAssignedRoomBookingDetailsResult>();
-            if (lvData != null && lvData.Count > 0) {
-                pAssignedQty = lvData.Where(l => l.IsVisible == true).Sum(l => l.AssignedQty);
+            //可提供數量
+            if (lvData?.Any() == true) {
+                //pAssignedQty = lvData.Where(l => l.IsVisible == true).Sum(l => l.AssignedQty);
+                pAssignedQty = lvData?.Where(item => item.IsVisible == true).Sum(item => item.AssignedQty < 0 ? 0 : item.AssignedQty) ?? 0;
             }
-            if (AssignedRoomBookingDetails != null && AssignedRoomBookingDetails.Count > 0) {
-                if (lvData != null && lvData.Count > 0) {
-                    pApprovedQty = AssignedRoomBookingDetails.Where(a => !lvData.Any(l => l.RowID == a.RowID && l.IsVisible == true)).ToList().
-                       GroupBy(x => x.RowID).Select(y => y.First()).Sum(q => q.QtyApproved);
-                } else {
-                    pApprovedQty = AssignedRoomBookingDetails.Sum(a => a.QtyApproved);
-                }
+
+            //已提供數量（其他場館）
+            if (AssignedRoomBookingDetails?.Any() == true) {
+                //if (lvData?.Any() == true) {
+                //    pApprovedQty = AssignedRoomBookingDetails.Where(a => !lvData.Any(l => l.RowID == a.RowID && l.IsVisible == true)).
+                //       GroupBy(x => x.RowID).Select(y => y.First()).Sum(q => q.QtyApproved);
+                //} else {
+                //    pApprovedQty = AssignedRoomBookingDetails.Sum(a => a.QtyApproved);
+                //}
+
+                pApprovedQty = AssignedRoomBookingDetails.Where(item => lvData?.Any(l => l.RowID == item.RowID && l.IsVisible == true) != true).
+                           GroupBy(x => x.RowID).Select(y => y.First()).Sum(q => q.QtyApproved);
             }
         }
 
@@ -852,19 +854,26 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_Ext3Command() {
-            GetUnqualifiedResult _result = new GetUnqualifiedResult();
-            _result.wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount;
-            ModelBase _param = new ModelBase() { bData = _result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMBOOKINGDETAILS };
-            CreatePopup(typeof(UnqualifiedDtlView), "", _param, true, ActionType.INSERT, true, false);
+            if (this.HotelRequestId > 0) {
+                this.IsCancelVisible = false;
 
-            if (_param.bRefNo == "UNQUILIFED" && _param.bRowID > 0) {
-                Set_CommandEnable(CommandLst.Ext1Command, false);
-                Set_CommandEnable(CommandLst.Ext2Command, false);
-                Set_CommandEnable(CommandLst.Ext3Command, false);
-                this.wUnqualified = _param.bRowID;
-                this.Status = "UQ";
+                var result = new GetUnqualifiedResult {
+                    wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
+                    wBookingRid = this.HotelRequestId,
+                    wBookingType = "eHotelRequest"
+                };
+                ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMBOOKINGDETAILS };
+                CreatePopup(typeof(UnqualifiedDtlView), "", _param, true, ActionType.INSERT, true, false);
 
-                this.LockUnLockFields("UNQUALIFIED");
+                if (_param.bRefNo == "UNQUILIFED" && _param.bRowID > 0) {
+                    Set_CommandEnable(CommandLst.Ext1Command, false);
+                    Set_CommandEnable(CommandLst.Ext2Command, false);
+                    Set_CommandEnable(CommandLst.Ext3Command, false);
+                    this.wUnqualified = _param.bRowID;
+                    this.Status = "UQ";
+
+                    this.LockUnLockFields("UNQUALIFIED");
+                }
             }
         }
         #endregion
@@ -884,10 +893,30 @@ namespace CRM.Booking.ViewModel {
             base.Set_ViewModel();
         }
 
-        public override void Preload() {
-            //Convert GetHotelBookingRequest_MasterResult to GetHotelBookingRequestResult, which come from worklog
-            if (ParamIn.bActionType == ActionType.UPDATE && ParamIn.bPageActionType?.Equals("WorkLogLst") == true)
-                ParamIn.bData = Utils.CopyTo<object, GetHotelBookingRequestResult>(ParamIn.bData);
+        public async override void Preload() {
+            //工作日誌、不達標【相關訂務】
+            if (ParamIn.bActionType == ActionType.UPDATE && new[] { "WorkLogLst", "TaskSheetDtl", "UnqualifiedDtl" }.Contains(ParamIn.bPageActionType?.ToString())) {
+                ParamIn.bData = null;
+                var result = await Task.Factory.StartNew(() => this.__repository.GetHotelBookingRequestDtl(new GetHotelBookingRequestDtlRt {
+                    pHotelRequestRid = ParamIn.bRowID,
+                    bLangCd = LoginInfo.wUsrSysLang
+                }));
+                if (result.msg == "OK") {
+                    if (result.wLst?.Any() == true) {
+                        ParamIn.bData = result.wLst.FirstOrDefault();
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, result.msg);
+                }
+
+                //No Record, close the detail window
+                if (ParamIn.bData == null) {
+                    base.PopupClose();
+                    return;
+                }
+            }
 
             //Update code to get the Service Counter from LoginInfo object
             ServiceCounterId = LoginInfo.wServiceCounterRid; //LoginInfo.wServiceCounterRid;
@@ -976,18 +1005,27 @@ namespace CRM.Booking.ViewModel {
 
                 if (!string.IsNullOrWhiteSpace(HotelNameInput)) {
                     LoadHotelDataByCode(HotelNameInput);
+                    //取消、不達標，不允許拒絕派房
                     //控制拒绝派房按钮是否可用 --根据结果的列表的当前登录人场馆的 和 是否拒绝派房 的值设置
-                    HotelRequestDtlData.Foreach(item => item.isEnabledReject = AssignedRoomBookingDetails?.FirstOrDefault(x => x.ServiceCounterRID == LoginInfo.wServiceCounterRid && x.HotelRid == item.wHotelRid)?.IsRejected != 'Y');
+                    HotelRequestDtlData.Foreach(item => item.isEnabledReject = this.Status != "UQ" && this.Status != "CL" && AssignedRoomBookingDetails?.FirstOrDefault(x => x.ServiceCounterRID == LoginInfo.wServiceCounterRid && x.HotelRid == item.wHotelRid)?.IsRejected != 'Y');
                     lvData = new ObservableCollection<GetHotelRequestDtlResult>();
                     if ((HotelRequestDtlData != null) && (HotelRequestDtlData.Count > 0)) {
-                        lvData = new ObservableCollection<GetHotelRequestDtlResult>(HotelRequestDtlData.Where(hrd => hrd.wCounterRid == ServiceCounterId).ToList());
-                        foreach (var item in HotelRequestDtlData) {
-                            if (!(lvData.Any(l => l.wHotelCode == item.wHotelCode))) {
-                                item.IsVisible = !Status.Equals("C");
-                                item.AssignedQty = 0;
-                                lvData.Add(item);
-                            }
-                        }
+                        //與登錄場館匹配的數據
+                        lvData = new ObservableCollection<GetHotelRequestDtlResult>(HotelRequestDtlData.Where(item => item.wCounterRid == ServiceCounterId));
+                        //不顯示與登錄場館不匹配的數據
+                        //與登錄場館不匹配的數據
+                        //中央客戶服務部
+                        //bool isCRServiceCounter = SysInfo.mServiceCounter.FirstOrDefault(counter => counter.RowID == LoginInfo.wServiceCounterRid)?.wCode == "CR";
+                        //foreach (var item in HotelRequestDtlData) {
+                        //    if (!(lvData.Any(l => l.wHotelCode == item.wHotelCode))) {
+                        //        var value = Utils.CopyTo<GetHotelRequestDtlResult, HotelRequestDtlModel>(item);
+                        //        value.IsVisible = Status != "C";
+                        //        value.AssignedQty = 0;
+                        //        //中央客戶服務部派房不受限制
+                        //        value.IsAssignRoomEnabled = isCRServiceCounter;
+                        //        lvData.Add(value);
+                        //    }
+                        //}
                     }
                 }
                 IsLocked = CheckIsLockEnabled();
@@ -1201,18 +1239,17 @@ namespace CRM.Booking.ViewModel {
         }
 
         public async void LoadAssignRemark() {
-            GetAssignRoomTaskSheetLst_BookingRt _rt = new GetAssignRoomTaskSheetLst_BookingRt() {
-
-                pRelatedRid = HotelRequestId,
-                pRelatedType = "eHotelRequest",
+            var _rt = new GetAssignedRoomTaskSheetLstRt() {
+                pHotelRequestRid = ParamIn.bData == null ? 0 : (ParamIn.bData as GetHotelBookingRequestResult).RowID, //HotelRequestId,
+                pRelatedType = "eHotelRequestDtl",
                 bMainCompNo = LoginInfo.wCompNo,
                 pStatus = 'A',
                 bPageSize = int.MaxValue
             };
-            GetAssignRoomTaskSheetLst_BookingRp _u = await __repository.GetAssignRoomTaskSheetLst_BookingAsync(_rt);
+            var _u = await Task.Factory.StartNew(() => __repository.GetAssignedRoomTaskSheetLst(_rt));
             if (_u.msg == "OK") {
                 if (_u.wRecordCount > 0) {
-                    AssignRoomTaskSheetLst = new ObservableCollection<GetAssignRoomTaskSheetLst_BookingResult>(_u.wLst);
+                    AssignRoomTaskSheetLst = new ObservableCollection<GetAssignedRoomTaskSheetLstResult>(_u.wLst);
                 }
             }
         }
@@ -1285,6 +1322,12 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRequestAssign, " " + Lang.wQuantity)));
                 return false;
             }
+            //确认消费时要check確認戶主/授權人 
+            //if (this.Status == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrEmpty(UcStrCounterAndAccountVM.cmbOwnerText)) {
+            //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRequestAssign, " " + Lang.wAccOwnerAuthorizer)));
+            //    return false;
+            //}
+
             int _approvedQty = 0;
             int _assignedQty = 0;
             GetSumOfQuantity(ref _assignedQty, ref _approvedQty);
@@ -1295,7 +1338,7 @@ namespace CRM.Booking.ViewModel {
             } else if (sum > NumberOfRoom) {
                 ShowMessage(DialogType.Warning, Lang.wAssignedQuantityCanNotExceedNoOfRooms);
                 return false;
-            } else if ((lvData?.Count(l => l.IsVisible == true) ?? 0) > 0 && _assignedQty <= 0) {
+            } else if ((lvData?.Count(l => l.IsVisible == true) ?? 0) > 0 && _assignedQty < 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRequestAssign, " " + Lang.txtQuantityAssigned)));
                 return false;
             }
@@ -1392,27 +1435,38 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool CompareHotelAssignChanges() {
+            if (__setHotelRequestOldData == null)
+                return true;
+
             if (__setHotelRequestOldData.wDayOfStay != DayOfStay)
                 return true;
-            else if (__setHotelRequestOldData.wIsAgentHotel != (IsAgentHotel ? 'Y' : 'N'))
+
+            if (__setHotelRequestOldData.wIsAgentHotel != (IsAgentHotel ? 'Y' : 'N'))
                 return true;
-            else if (__setHotelRequestOldData.wNumberOfRoom != NumberOfRoom)
+
+            if (__setHotelRequestOldData.wNumberOfRoom != NumberOfRoom)
                 return true;
-            else if (__setHotelRequestOldData.wBedType != (string.IsNullOrWhiteSpace(BedType) ? string.Empty : BedType))
+
+            if (__setHotelRequestOldData.wBedType != (string.IsNullOrWhiteSpace(BedType) ? string.Empty : BedType))
                 return true;
-            else if (__setHotelRequestOldData.wRemark != Remark)
+
+            if (__setHotelRequestOldData.wRemark != Remark)
                 return true;
+
             return false;
         }
 
         private SetHotelRequestResult GetSetHotelRequestData() {
             //派房總數
-            int totalAssignedQty = lvData?.Where(item => item.IsVisible == true).Sum(item => item.AssignedQty < 0 ? 0 : item.AssignedQty) ?? 0;
+            int _approvedQty = 0;
+            int _assignedQty = 0;
+            GetSumOfQuantity(ref _assignedQty, ref _approvedQty);
+            int totalAssignedQty = _assignedQty + _approvedQty;
             //當處理中、部份完成狀態
             //可提供房間總數小於等於0，狀態為處理中（P）
             //可提供房間總數大於0，小于要求數量，狀態為部份完成（PC）
             //可提供數量總數大於等於要求數量，狀態為完成（C）
-            string status = (this.Status == "P" || this.Status == "PC") ? (totalAssignedQty <= 0 ? "P" : (totalAssignedQty < NumberOfRoom ? "PC" : "C")) : this.Status;
+            string status = this.Status == "CL" || this.Status == "UQ" ? this.Status : (totalAssignedQty <= 0 ? "P" : (totalAssignedQty < NumberOfRoom ? "PC" : "C"));
 
             return new SetHotelRequestResult {
                 RowID = HotelRequestId,
@@ -1425,11 +1479,11 @@ namespace CRM.Booking.ViewModel {
                 wRemark = Remark,
                 wUpdBy = base.UpdateUserRid ?? 0,
                 wUpdDt = DateTime.Now,
-                wUnqualifiedRid = this.Status == "UQ" ? this.wUnqualified : null,
-                wCancelReasonCd = this.Status == "CL" ? this.wCancelReason : null,
-                wOtherReason = this.Status == "CL" ? this.wOtherReason : null,
-                wCancelDt = this.Status == "CL" ? this.wCancelDate : null,
-                wCancelBy = this.Status == "CL" ? base.UpdateUserRid : null,
+                wUnqualifiedRid = status == "UQ" ? this.wUnqualified : null,
+                wCancelReasonCd = status == "CL" ? this.wCancelReason : null,
+                wOtherReason = status == "CL" ? this.wOtherReason : null,
+                wCancelDt = status == "CL" ? this.wCancelDate : null,
+                wCancelBy = status == "CL" ? base.UpdateUserRid : null,
                 wStatus = status
             };
         }
@@ -1446,151 +1500,122 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region 加「拒絶派房」鍵 ,「派房備註」鍵
+        private ICommand __rejectCommand;
+
         public ICommand RejectCommand {
-            get {
-                if (_rejectCommand == null) {
-                    _rejectCommand = new RelayCommand<object>((param) => Reject(param));
-                }
-                return _rejectCommand;
-            }
+            get { return __rejectCommand ?? (__rejectCommand = new RelayCommand<GetHotelRequestDtlResult>((param) => RejectAssignedRoom(param))); }
         }
-        private void Reject(object pRecord) {
-            List<GetTaskSheetResult> lst = new List<GetTaskSheetResult>();
-            GetTaskSheetResult TaskSheetResult = new GetTaskSheetResult();
-            TaskSheetResult.wRelatedRid = ParamIn.bData == null ? 0 : (ParamIn.bData as GetHotelBookingRequestResult).RowID;
-            TaskSheetResult.wHotelRid = pRecord == null ? 0 : (pRecord as GetHotelRequestDtlResult).wHotelRid;
-            lst.Add(TaskSheetResult);
-            ModelBase _param = new ModelBase() {
-                bRowID = LoginInfo.wUserRid ?? 0,
-                bActionType = ActionType.INSERT,
-                bData = lst,
-                bPageActionType = "eHotelRequest"
-            };
-            if (CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT)) {
-                int invalidRecordCounter = 0;
-                var list = new List<GetHotelBookingRequestResult>(new[] { ParamIn.bData as GetHotelBookingRequestResult });
 
-                ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt();
-                rt.pResult = new ActionHotelRequestResult();
-                List<SetHotelBookingRequestDtlResult> setHotelBookingRequestDtlResultList = new List<SetHotelBookingRequestDtlResult>();
-                List<string> requestRefNoLst = new List<string>();
-                foreach (var hotelRequestDtl in list) {
-                    SetHotelBookingRequestDtlResult currentSetHotelBookingRequestDtlResult = new SetHotelBookingRequestDtlResult() {
-                        RowID = hotelRequestDtl.wRequestRID,
-                        //RowID = hotelRequestDtl.wRequestRID.GetValueOrDefault(-1),
-                        wHotelRequestRid = hotelRequestDtl.RowID,
-                        wIsReject = 'Y',
-                        //wUpdBy = (long)LoginInfo.wUserRid,
-                        wUpdBy = base.UpdateUserRid ?? 0,
-                        wUpdDt = DateTime.Now,
+
+        private ICommand __assignRemarkCommand;
+        public ICommand AssignRemarkCommand {
+            get { return __assignRemarkCommand ?? (__assignRemarkCommand = new RelayCommand<GetHotelRequestDtlResult>((param) => AssignedRoomRemark(param))); }
+        }
+
+        private void RejectAssignedRoom(GetHotelRequestDtlResult pRecord) {
+            var hotelRequestDtl = ParamIn.bData as GetHotelBookingRequestResult;
+            bool _isLocked = CheckIsLockEnabled(hotelRequestDtl.RowID);
+            //被鎖單，不允許拒絕派房
+            if (_isLocked)
+                ShowMessage(DialogType.Warning, Lang.wHotelRequestLockedWarningForReject + "(" + hotelRequestDtl.wRequestNo + ")");
+            else {
+                if (pRecord != null && pRecord.RowID > 0) {
+                    List<GetTaskSheetResult> lst = new List<GetTaskSheetResult>() {
+                        new GetTaskSheetResult {
+                            wRelatedRid = pRecord.RowID,
+                            wRelatedType = "eHotelRequestDtl",
+                            wRelateAgentCodeIn = (ParamIn.bData as GetHotelBookingRequestResult)?.wAgentCodeIn ?? "0"
+                        }
                     };
-
-                    bool _isLocked = CheckIsLockEnabled(hotelRequestDtl.RowID);
-                    mSysTableModel _item = SysInfo.mSysTable.FirstOrDefault(p => p.wItemCode.Equals("CENTRAL_COUNTER"));
-                    string serviceCounterId = _item.wValue;
-
-
-                    var isLoginAsCentralServiceCounter = (LoginInfo.wServiceCounterRid.ToString() == serviceCounterId) ? true : false;
-                    //Central service counter can reject any of the request.
-                    if (isLoginAsCentralServiceCounter) {
-                        setHotelBookingRequestDtlResultList.Add(currentSetHotelBookingRequestDtlResult);
-                    } else {
-                        //Check whether hotel exists for login service counter:
-                        GetAssignedHotelBookingDetailsRt _rt = new GetAssignedHotelBookingDetailsRt() {
-                            pHotelRequestId = hotelRequestDtl.RowID,
-                            bPageSize = int.MaxValue
+                    ModelBase _param = new ModelBase() {
+                        bRowID = LoginInfo.wUserRid ?? 0,
+                        bActionType = ActionType.INSERT,
+                        bData = lst,
+                        bPageActionType = "eHotelRequestDtl",
+                        bAgentCodeIn = (ParamIn.bData as GetHotelBookingRequestResult)?.wAgentCodeIn ?? "0",
+                        bType = "Edit"
+                    };
+                    if (CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT)) {
+                        string serviceCounterId = SysInfo.mSysTable.FirstOrDefault(p => p.wItemCode.Equals("CENTRAL_COUNTER")).wValue;
+                        ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt() {
+                            pResult = new ActionHotelRequestResult()
                         };
-                        GetAssignedHotelBookingDetailsRp _u = __repository.GetAssignedHotelBookingDetails(_rt);
-                        ObservableCollection<GetAssignedHotelBookingDetailsResult> AssignedHotelBookingDetails = null;
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
-                                GetAssignedHotelBookingDetailsResult[] _lst = _u.wLst;
-                                AssignedHotelBookingDetails = new ObservableCollection<GetAssignedHotelBookingDetailsResult>(_lst);
+                        rt.pResult.pSetHotelBookingRequestResult = new SetHotelBookingRequestResult() {
+                            RowID = 0,
+                            wHotelCodeSCV = string.Empty,
+                            wApprovalAgentCodeIn = string.Empty,
+                            wAssBookerTel = string.Empty,
+                            wAsstBooker = string.Empty,
+                            wBedType = string.Empty,
+                            wCrtBy = 0,
+                            wCrtDt = DateTime.Now,
+                            wDayOfStay = 0,
+                            wDebitAgentCodeIn = string.Empty,
+                            wDebitCounterRid = 0,
+                            wDebitCustomerRid = 0,
+                            wEndDate = DateTime.Now,
+                            wIsAgentHotel = 'N',
+                            //wIsLock = 'N',
+                            wLockCounterRid = 0,
+                            wNumberOfRoom = 0,
+                            wRegion = string.Empty,
+                            wRemark = string.Empty,
+                            wReqAgentCodeIn = string.Empty,
+                            wReqCounterRid = 0,
+                            wReqCustomerRid = 0,
+                            wReqDepartment = string.Empty,
+                            wRequestNo = string.Empty,
+                            wReqUserRid = 0,
+                            //wSeqNo = 0,
+                            wStartDate = DateTime.Now,
+                            wStatus = string.Empty,
+                            wUpdBy = 0,
+                            wUpdDt = DateTime.Now,
+                            wCounterRid = LoginInfo.wServiceCounterRid
+                        };
+                        rt.pResult.pSetHotelBookingRequestDtlResult = new[] {
+                            new SetHotelBookingRequestDtlResult() {
+                                //對登錄場館下的指定酒店拒絕派房
+                                RowID = pRecord.RowID,
+                                wHotelRequestRid = hotelRequestDtl.RowID,
+                                wIsReject = 'Y',
+                                wUpdBy = base.UpdateUserRid ?? 0,
+                                wUpdDt = DateTime.Now,
                             }
-                        }
+                        };
+                        rt.bActionType = ActionType.DELETE.ToString().ToCharArray()[0];
+                        rt.bMainCompNo = LoginInfo.wCompMainNo;
+                        __repository.ActionHotelBookingRequest(rt, ActionType.DELETE);
 
-                        var isHotelAvailableForSC = AssignedHotelBookingDetails.Where(x => x.ServiceCounterRID == LoginInfo.wServiceCounterRid).Count();
-                        //var approvedQuantity = AssignedHotelBookingDetails.Where(x => x.ServiceCounterRID == LoginInfo.wServiceCounterRid && x.QtyApproved > 0).Count();
-                        if (_isLocked || isHotelAvailableForSC == 0) {
-                            requestRefNoLst.Add(hotelRequestDtl.wRequestNo);
-                            invalidRecordCounter++;
-                        } else {
-                            setHotelBookingRequestDtlResultList.Add(currentSetHotelBookingRequestDtlResult);
-                        }
+                        //拒絕派房后不能再進行拒絕派房操作
+                        pRecord.isEnabledReject = false;
+                        this.LoadAssignedRoomBookingDetails();
+                        this.LoadAssignRemark();
                     }
                 }
+            }
+        }
 
-                if (invalidRecordCounter > 0) {
-                    ShowMessage(DialogType.Warning, Lang.wHotelRequestLockedWarningForReject + "(" + string.Join(",", requestRefNoLst) + ")");
-                }
-
-                SetHotelBookingRequestResult setHotelBookingRequestResult = new SetHotelBookingRequestResult() {
-                    RowID = 0,
-                    wHotelCodeSCV = string.Empty,
-                    wApprovalAgentCodeIn = string.Empty,
-                    wAssBookerTel = string.Empty,
-                    wAsstBooker = string.Empty,
-                    wBedType = string.Empty,
-                    wCrtBy = 0,
-                    wCrtDt = DateTime.Now,
-                    wDayOfStay = 0,
-                    wDebitAgentCodeIn = string.Empty,
-                    wDebitCounterRid = 0,
-                    wDebitCustomerRid = 0,
-                    wEndDate = DateTime.Now,
-                    wIsAgentHotel = 'N',
-                    //wIsLock = 'N',
-                    wLockCounterRid = 0,
-                    wNumberOfRoom = 0,
-                    wRegion = string.Empty,
-                    wRemark = string.Empty,
-                    wReqAgentCodeIn = string.Empty,
-                    wReqCounterRid = 0,
-                    wReqCustomerRid = 0,
-                    wReqDepartment = string.Empty,
-                    wRequestNo = string.Empty,
-                    wReqUserRid = 0,
-                    //wSeqNo = 0,
-                    wStartDate = DateTime.Now,
-                    wStatus = string.Empty,
-                    wUpdBy = 0,
-                    wUpdDt = DateTime.Now,
-                    wCounterRid = LoginInfo.wServiceCounterRid
+        private void AssignedRoomRemark(GetHotelRequestDtlResult pRecord) {
+            if (pRecord != null && pRecord.RowID > 0) {
+                List<GetTaskSheetResult> lst = new List<GetTaskSheetResult>() {
+                    new GetTaskSheetResult {
+                        wRelatedRid = pRecord.RowID,
+                        wRelatedType = "eHotelRequestDtl",
+                        wRelateAgentCodeIn = (ParamIn.bData as GetHotelBookingRequestResult)?.wAgentCodeIn ?? "0"
+                    }
                 };
-                rt.pResult.pSetHotelBookingRequestResult = setHotelBookingRequestResult;
-                rt.pResult.pSetHotelBookingRequestDtlResult = setHotelBookingRequestDtlResultList.ToArray<SetHotelBookingRequestDtlResult>();
-                rt.bActionType = ActionType.DELETE.ToString().ToCharArray()[0];
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.ActionHotelBookingRequest(rt, ActionType.DELETE);
-
-                this.LoadAssignedRoomBookingDetails();
-                this.LoadAssignRemark();
-            }
-        }
-
-
-        public ICommand AssignRemarkCommand {
-            get {
-                if (_assignRemarkCommand == null) {
-                    _assignRemarkCommand = new RelayCommand<object>((param) => AssignRemark(param));
+                ModelBase _param = new ModelBase() {
+                    bRowID = LoginInfo.wUserRid ?? 0,
+                    bActionType = ActionType.INSERT,
+                    bData = lst,
+                    bPageActionType = "eHotelRequestDtl",
+                    bAgentCodeIn = (ParamIn.bData as GetHotelBookingRequestResult)?.wAgentCodeIn ?? "0",
+                    bType = "Edit"
+                };
+                if (CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT)) {
+                    this.LoadAssignRemark();
                 }
-                return _assignRemarkCommand;
-            }
-        }
-        private void AssignRemark(object pRecord) {
-            List<GetTaskSheetResult> lst = new List<GetTaskSheetResult>();
-            GetTaskSheetResult TaskSheetResult = new GetTaskSheetResult();
-            TaskSheetResult.wRelatedRid = ParamIn.bData == null ? 0 : (ParamIn.bData as GetHotelBookingRequestResult).RowID;
-            TaskSheetResult.wHotelRid = pRecord == null ? 0 : (pRecord as GetHotelRequestDtlResult).wHotelRid;
-            lst.Add(TaskSheetResult);
-            ModelBase _param = new ModelBase() {
-                bRowID = LoginInfo.wUserRid ?? 0,
-                bActionType = ActionType.INSERT,
-                bData = lst,
-                bPageActionType = "eHotelRequest"
-            };
-            if (CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT)) {
-                this.LoadAssignRemark();
             }
         }
 
@@ -1610,8 +1635,8 @@ namespace CRM.Booking.ViewModel {
             return false;
         }
 
-        public void EditAssignRoomRemark(GetAssignRoomTaskSheetLst_BookingResult result) {
-            ModelBase _param = new ModelBase() { bData = null, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd, bRowID = result.RowID };
+        public void EditAssignRoomRemark(GetAssignedRoomTaskSheetLstResult result) {
+            ModelBase _param = new ModelBase() { bData = null, bActionType = ActionType.UPDATE, bPageActionType = "eHotelRequestDtl", bFunctionCd = FunctionCd, bRowID = result.RowID };
             CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.CRM_TASKSHEETDTL, _param, true, ActionType.UPDATE);
             LoadAssignRemark();
         }

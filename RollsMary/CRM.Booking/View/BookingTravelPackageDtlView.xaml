@@ -26,6 +26,8 @@
             <convert:ZeroOneToBoolConverter x:Key="ZeroOneToBoolConverter" />
             <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
             <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+            <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+            <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             <Style x:Key="LabelStyle" TargetType="TextBlock">
                 <Setter Property="Margin" Value="0,0,5,0" />
                 <Setter Property="FontSize" Value="16" />

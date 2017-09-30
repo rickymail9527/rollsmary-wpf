@@ -27,6 +27,7 @@ BEGIN
 	WITH (
 					RowID BIGINT,
 					wBookingDate DATE,
+					wRoomBookingRid BIGINT,
 					wHotelBookingRid BIGINT,
 					wHotelRid BIGINT,
 					wRoomRid BIGINT,
@@ -42,15 +43,20 @@ BEGIN
 					wUpdBy BIGINT,
 					wAgencyRoom CHAR(1),
 					wDismiss CHAR(1),
-					wStatus CHAR(1)
+					wStatus CHAR(1),
+					wBookingStatus VARCHAR(5)
 				);
 
 	SELECT TOP 1 @updatedBy=wUpdBy FROM #DataSet_SetHotelCheckIn;
 
-	DECLARE @pRoomBookingStatus VARCHAR(3)='';
-	SELECT @pRoomBookingStatus=wBookingStatus FROM dbo.eBookingRoom WHERE RowID=@pRoomBookingDetailRid;
+	DECLARE @pRoomBookingStatus VARCHAR(3)='', @sRoomBookingStatus VARCHAR(5) = '';
+	SELECT TOP 1 @pRoomBookingStatus = wBookingStatus FROM #DataSet_SetHotelCheckIn WHERE wRoomBookingRid = @pRoomBookingDetailRid;
+	
+	SELECT @sRoomBookingStatus=wBookingStatus FROM dbo.eBookingRoom WHERE RowID=@pRoomBookingDetailRid;
 
-	 BEGIN TRY
+	IF ISNULL(@pRoomBookingStatus, '') = '' SET @pRoomBookingStatus = @sRoomBookingStatus;
+
+	BEGIN TRY
 			-- Try to make the transaction scope as small as possible to reduce locking
 			IF @sBeginTranCount = 0
 				BEGIN
@@ -58,6 +64,25 @@ BEGIN
 				END;
 	IF @pRoomBookingStatus IN('P','C','CI','RF')
 	BEGIN
+		------删除旧记录前获取记录总数
+		IF @pResetAllotment = 'Y'
+		BEGIN
+			UPDATE ALT
+			SET	ALT.wBookedQty = (CASE WHEN ALT.wBookedQty <= 0 THEN 0 ELSE  ALT.wBookedQty - 1 END),
+				ALT.wExtraQty = (CASE WHEN CHK.wExtraRoom='Y' THEN ( CASE WHEN ALT.wExtraQty <= 0 THEN 0 ELSE ALT.wExtraQty - 1 END)
+									ELSE ALT.wExtraQty
+									END),
+				wUpdBy=@updatedBy,
+				wUpdDt=dbo.fnUTC8Now()
+			FROM dbo.eAllotmentHotelDaily ALT
+			INNER JOIN dbo.eHotelCheckIn CHK ON ALT.wDate = CHK.wBookingDate
+				AND CHK.wRoomBookingRid= @pRoomBookingDetailRid
+				AND ALT.wAllotmentGroupRid=CHK.wAllotmentGroupRid
+				AND ALT.wRoomRid=CHK.wRoomRid
+				AND CHK.wStatus='A'
+				AND @sRoomBookingStatus <> 'P';
+		END
+
 		UPDATE dbo.eHotelCheckIn SET wStatus = 'T', wUpdDt = dbo.fnUTC8Now(), wUpdBy = @updatedBy WHERE wRoomBookingRid=@pRoomBookingDetailRid AND wStatus='A';
 
 		SELECT @sRecCount = COUNT(1)
@@ -119,27 +144,7 @@ BEGIN
 		FROM #DataSet_SetHotelCheckIn;
 
 		EXEC sp_xml_removedocument @sDocHandle;			
-
-		------删除旧记录前获取记录总数
-		IF(@pResetAllotment = 'Y')
-		BEGIN
-			UPDATE ALT
-			SET	ALT.wBookedQty = (CASE WHEN ALT.wBookedQty <= 0 THEN 0 ELSE  ALT.wBookedQty - 1 END),
-				ALT.wExtraQty = (CASE WHEN CHK.wExtraRoom='Y' THEN ( CASE WHEN ALT.wExtraQty <= 0 THEN 0 ELSE ALT.wExtraQty - 1 END)
-									ELSE ALT.wExtraQty
-									END),
-				wUpdBy=@updatedBy,
-				wUpdDt=dbo.fnUTC8Now()
-			FROM dbo.eAllotmentHotelDaily ALT
-			INNER JOIN dbo.eHotelCheckIn CHK ON ALT.wDate = CHK.wBookingDate
-				AND CHK.wRoomBookingRid= @pRoomBookingDetailRid
-				AND ALT.wAllotmentGroupRid=CHK.wAllotmentGroupRid
-				AND ALT.wRoomRid=CHK.wRoomRid
-				AND (CHK.wDismiss = 'Y' OR CHK.wStatus='T' OR (@pRoomBookingStatus = 'RF' AND CHK.wStatus = 'A'))
-			INNER JOIN dbo.eBookingRoom EBR ON EBR.RowID = CHK.wRoomBookingRid
-				AND (EBR.wBookingStatus IN ('C','CI','RF'));
-		END
-
+		
 		--Increment daily room allotment count
 		UPDATE ALT
 		SET	ALT.wBookedQty = ALT.wBookedQty+1,
@@ -154,9 +159,8 @@ BEGIN
 			AND ALT.wAllotmentGroupRid=CHK.wAllotmentGroupRid
 			AND ALT.wRoomRid=CHK.wRoomRid
 			AND CHK.wDismiss <> 'Y'
-			AND (CHK.wStatus='A' AND @pRoomBookingStatus <> 'RF')
-		INNER JOIN dbo.eBookingRoom EBR ON EBR.RowID = CHK.wRoomBookingRid
-			AND (EBR.wBookingStatus IN ('C','CI','RF'));
+			AND CHK.wStatus='A'
+			AND @pRoomBookingStatus IN ('C','CI');
 
 		----UPDATE ly SET ly.wBookedQty = ISNULL(a.wBookedQty, 0), ly.wExtraQty = ISNULL(a.wExtraQty,0) 
 		----	FROM 

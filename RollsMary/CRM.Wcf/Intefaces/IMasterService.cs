@@ -658,6 +658,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetHotelBookingRequest")]
         GetHotelBookingRequestRp GetHotelBookingRequest(GetHotelBookingRequestRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestDtlByRid")]
+        GetHotelRequestDtlByRidRp GetHotelRequestDtlByRid(GetHotelRequestDtlByRidRt prt);
         #endregion
     }
 }

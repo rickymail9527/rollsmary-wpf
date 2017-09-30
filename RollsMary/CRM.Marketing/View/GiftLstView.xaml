@@ -9,7 +9,8 @@
     xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share">
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
@@ -66,10 +67,11 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCompName}" Header="{x:Static lang:Lang.txtCompany}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wCompName}" Header="{x:Static lang:Lang.txtCompany}" />-->
+                            <GridViewColumn DisplayMemberBinding="{Binding wServiceCounterName}" Header="{x:Static lang:Lang.global_txtServiceCounter}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAgentCodeIn}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wDeptCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='DEPARTMENT'}" Header="{x:Static lang:Lang.wDepartment}" />
+                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAgentCodeIn}" />                            
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDeptCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.wDepartment}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wStaffName}" Header="{x:Static lang:Lang.txtStaff}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wRecipient}" Header="{x:Static lang:Lang.wRecipient}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GIFT_TYPE'}" Header="{x:Static lang:Lang.wType}" />

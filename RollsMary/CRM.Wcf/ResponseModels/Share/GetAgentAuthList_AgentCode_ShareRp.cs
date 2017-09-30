@@ -8,6 +8,6 @@ namespace CRM.Wcf.ResponseModels.Share {
     public class GetAgentAuthList_AgentCode_ShareRp : BaseListRp {
 
         [DataMember]
-        public List<GetAgentAuthList_ByAgentCodeResult> wLst { get; set; }
+        public List<GetAgentAuthList_ByAgentCodeInResult> wLst { get; set; }
     }
 }

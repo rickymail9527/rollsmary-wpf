@@ -63,8 +63,8 @@
                                     Margin="10,0"
                                     Command="{Binding CopyOrder}"
                                     ToolTip="{x:Static lang:Lang.global_txtCopy}"
-                                    Visibility="Collapsed">
-                                    <!--  Visibility="{Binding IsShowCopy}">  -->
+                                    Visibility="{Binding IsShowCopy}">
+                                    <!--  Visibility="Collapsed">  -->
                                     <TextBlock Style="{DynamicResource FontAwesome}">
                                         <Run Text="&#xf055;" />
                                         <Run Text="{x:Static lang:Lang.global_txtCopy}" />
@@ -182,7 +182,7 @@
                                             HorizontalAlignment="Left"
                                             CharacterCasing="Upper"
                                             DisplayMember="Title"
-                                            IsEnabled="{Binding IsNotCancelled}"
+                                            IsEnabled="True"
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
                                             Provider="{StaticResource ResourceKey=ExpenseTypeProvider}"
@@ -226,7 +226,7 @@
                                                 HorizontalAlignment="Left"
                                                 CharacterCasing="Upper"
                                                 DisplayMember="Title"
-                                                IsEnabled="{Binding IsNotCancelled}"
+                                                IsEnabled="True"
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
                                                 Provider="{StaticResource ResourceKey=RestaurantOptionProvider}"
@@ -247,7 +247,7 @@
                                                 HorizontalAlignment="Left"
                                                 CharacterCasing="Upper"
                                                 DisplayMember="Title"
-                                                IsEnabled="{Binding IsNotCancelled}"
+                                                IsEnabled="True"
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
                                                 Provider="{StaticResource ResourceKey=SpaOptionProvider}"
@@ -280,7 +280,7 @@
                                         <ComboBox
                                             Width="220"
                                             DisplayMemberPath="Title"
-                                            IsEnabled="{Binding IsNotCancelled}"
+                                            IsEnabled="True"
                                             ItemsSource="{Binding ExpenseSubTypeLst}"
                                             SelectedValue="{Binding ExpenseSubTypeId, Mode=TwoWay}"
                                             SelectedValuePath="Key" />
@@ -319,7 +319,7 @@
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding Cost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </StackPanel>
-                                    <StackPanel IsEnabled="{Binding IsBookingDetailsEnable}" Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal">
                                         <TextBlock Width="160" Style="{StaticResource LabelStyle}">
                                             <Run Text="{x:Static lang:Lang.wExpenseAmount}" />
                                             <Run Foreground="Red" Text="*" />
@@ -333,7 +333,7 @@
                                         <TextBlock Width="160" Style="{StaticResource LabelStyle}">
                                             <Run Text="{x:Static lang:Lang.wUseBlackCardFlag}" />
                                         </TextBlock>
-                                        <CheckBox IsChecked="{Binding IsUseBlackCard, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" IsEnabled="{Binding IsPaymentInProgress}" />
+                                        <CheckBox IsChecked="{Binding IsUseBlackCard, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" IsEnabled="True" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Width="160" Style="{StaticResource LabelStyle}">
@@ -343,7 +343,7 @@
                                             MaxWidth="220"
                                             Margin="0,2,2,0"
                                             AcceptsReturn="True"
-                                            IsEnabled="{Binding IsPaymentInProgress}"
+                                            IsEnabled="True"
                                             Style="{StaticResource TextBoxMultiple}"
                                             Text="{Binding Remarks, Mode=TwoWay}"
                                             TextWrapping="Wrap"

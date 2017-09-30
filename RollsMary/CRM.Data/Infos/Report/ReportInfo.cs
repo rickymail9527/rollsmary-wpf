@@ -191,6 +191,9 @@ namespace CRM.Data.Infos.Report {
                 case "CHECKINSERVICERPT":
                     report = new BookingCheckInServiceReport(@params);
                     break;
+                case "CHECKBOOKINGEXPENSERPT":
+                    report = new CheckBookingExpenseReport(@params);
+                    break;
                 default:
                     break;
             }
