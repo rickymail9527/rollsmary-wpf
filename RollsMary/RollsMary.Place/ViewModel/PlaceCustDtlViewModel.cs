@@ -1418,25 +1418,26 @@ namespace RollsMary.Place.ViewModel {
                 SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";
                 string _LeaveRemarkTraceID = Func.GenTraceID() + "LeaveRemark";
-
-                if (__capitalRemarkChangeList.Count() > 0) {
-                    if (_rp != null && _rp.wCustWinLossRowID > 0)
-                        __capitalRemarkChangeList.ForEach(e => e.wCustWinLossTranRID = _rp.wCustWinLossRowID);
-
-                    if (SaveCapitalRemarkChanges(__capitalRemarkChangeList.Where(s => s.wRemarkType == "CAPITAL").ToList(), _CapitalRemarkTraceID))
-                        __capitalRemarkChangeList.Clear();
-                }
-
-                if (__leaveRemarkChangeList.Count() > 0) {
-                    if (_rp != null && _rp.wCustWinLossRowID > 0)
-                        __leaveRemarkChangeList.ForEach(e => e.wCustWinLossTranRID = _rp.wCustWinLossRowID);
-
-                    if (SaveLeaveRemarkChanges(__leaveRemarkChangeList.Where(s => s.wRemarkType == "LEAVE").ToList(), _LeaveRemarkTraceID))
-                        __leaveRemarkChangeList.Clear();
-                }
-
-                string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
                 if (_rp.msg == "" || _rp.msg == "OK") {
+
+                    if (_rp != null && _rp.wCustWinLossRowID > 0) {
+                        if (__capitalRemarkChangeList.Count() > 0) {
+                            __capitalRemarkChangeList.ForEach(e => e.wCustWinLossTranRID = _rp.wCustWinLossRowID);
+
+                            if (SaveCapitalRemarkChanges(__capitalRemarkChangeList.Where(s => s.wRemarkType == "CAPITAL").ToList(), _CapitalRemarkTraceID))
+                                __capitalRemarkChangeList.Clear();
+                        }
+
+                        if (__leaveRemarkChangeList.Count() > 0) {
+                            __leaveRemarkChangeList.ForEach(e => e.wCustWinLossTranRID = _rp.wCustWinLossRowID);
+
+                            if (SaveLeaveRemarkChanges(__leaveRemarkChangeList.Where(s => s.wRemarkType == "LEAVE").ToList(), _LeaveRemarkTraceID))
+                                __leaveRemarkChangeList.Clear();
+                        }
+                    }
+
+                    string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
+
                     if ((!string.IsNullOrEmpty(CustWinLossData.wOperateType) || CustWinLossData.wIsOperateTran == 'Y' ||
                         !string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay) || CustWinLossData.wCurrCode == "CNY") && (IsCheckFollower == "Y" && !__compExcludeCompNo.Contains(CustWinLossData.wCompNo.ToString()))) {
                         if (/*__custWinLossStaffResult.wStatus != 'O' && */pSPActionType == 'I') {
