@@ -2521,7 +2521,7 @@ namespace CRM.Booking.ViewModel {
                 wRemark = BookingLeadingResultData.wRemark,
                 wAdditionalExp = 0,
                 wUseBlackCard = BookingLeadingResultData.wUseBlackCard == 'Y' ? 'Y' : 'N',
-                wStartDt = BookingLeadingResultData.wStartDt,
+                wStartDt = DateTime.Now,
                 wStatus = 'A',
                 wSeqNo = 1,
                 wBookingStatus = "",

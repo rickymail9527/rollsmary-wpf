@@ -382,6 +382,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
                 //StatusUpdate(RestaurantBookingStatus);
                 IsCancelVisible = false;
+                StatusText = GetStatusTextFromCode(RestaurantBookingStatus);
             } else {
                 ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus = tempStatus;
             }
@@ -394,6 +395,7 @@ namespace CRM.Booking.ViewModel {
             LoadCancelReasonDropDown();
             //StatusUpdate(RestaurantBookingStatus);
             IsCancelVisible = true;
+            StatusText = GetStatusTextFromCode(RestaurantBookingStatus);
             base.Run_CancelCommand();
         }
 
@@ -415,6 +417,7 @@ namespace CRM.Booking.ViewModel {
                     LoadCancelReasonDropDown();
                     //StatusUpdate(RestaurantBookingStatus);
                     IsCancelVisible = false;
+                    StatusText = GetStatusTextFromCode(RestaurantBookingStatus);
                 }
             }
         }

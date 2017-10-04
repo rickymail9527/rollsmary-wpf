@@ -1127,9 +1127,10 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_ConfirmPaymentCommand() {
             string tempStatus = ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus;
-            ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus = "C";
+            string tempStatus1 = Status;
+            Status = ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus = "C";
             if (ValidateCommonBookingObject() && ValidateShowBookingObject()) {
-                BookingShowTicketResultData.wBookingStatus = Status = "C";
+                BookingShowTicketResultData.wBookingStatus = "C";
                 //取消按金金額
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
                 StatusName = StatusLst.Find(x => x.Key == Status).Title;
@@ -1139,6 +1140,7 @@ namespace CRM.Booking.ViewModel {
                 base.Run_ConfirmPaymentCommand();
             } else {
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus = tempStatus;
+                Status = tempStatus1;
             }
 
         }

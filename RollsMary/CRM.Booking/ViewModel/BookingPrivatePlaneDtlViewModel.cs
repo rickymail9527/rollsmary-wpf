@@ -148,6 +148,7 @@ namespace CRM.Booking.ViewModel {
                 //LockUnLockFields(PrivatePlaneBookingStatus);
                 UCDebitDateVM.IsCancelVisible = true;
                 UCDebitDateVM.IsCancelDebitVisible = true;
+                UCDebitDateVM.IsEnable = true;
             }
         }
 
