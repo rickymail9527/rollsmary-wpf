@@ -289,10 +289,41 @@
     <None Include="Service References\RollingService\RollingService.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\RollingService\RollingService1.wsdl" />
     <None Include="Service References\RollingService\RollingService1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\RollingService\RollingService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService103.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService104.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService105.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService106.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService107.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService108.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService109.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\RollingService\RollingService2.xsd">
@@ -527,6 +558,9 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\RollingService\RollingService1.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
