@@ -35,7 +35,7 @@
                                             <Button Tag="{Binding Path=wTitle}" Command="{Binding DataContext.SelectImageCommand,
                                     RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}" 
                                         CommandParameter="{Binding}" Margin="2,0,3,0" BorderThickness="0"   MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                                <Image Source="{Binding wFileDataByte,Mode=OneWay,Converter={StaticResource ByteToBitmapImageConverter}}" MaxHeight="200" MaxWidth="200" HorizontalAlignment="Left"/>
+                                                <Image Source="{Binding WateMarkPhoto}" MaxHeight="200" MaxWidth="200" HorizontalAlignment="Left"/>
                                             </Button>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>

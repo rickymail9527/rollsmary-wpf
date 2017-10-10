@@ -807,7 +807,11 @@
 
                             <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtAddress}" />
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtAddress}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding ShowAddressCommand}"/>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
                                 </Border>
                             </Border>
 
@@ -833,7 +837,11 @@
 
                             <Border Grid.Row="3" Grid.Column="4" Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtTelNo}" />
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtTelNo}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding ShowTelNoCommand}"/>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
                                 </Border>
                             </Border>
 
@@ -1204,7 +1212,7 @@
                             <Border Grid.Row="5" Grid.Column="3" Grid.ColumnSpan="3" Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wAddress}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wAddress}" Visibility="{Binding VisAddress, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -1329,7 +1337,7 @@
                             <Border Grid.Row="3" Grid.Column="5" Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wTel}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wTel}" Visibility="{Binding VisTelNo, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -1412,10 +1420,17 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtTel}">
+                                        <GridViewColumn>
+                                            <GridViewColumn.Header>
+                                                <TextBlock Text="{x:Static lang:Lang.global_txtTel}" Style="{StaticResource TextStyle_Path}" >
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick" Command="{Binding ShowTelNoColumnCommand}"/>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </GridViewColumn.Header>
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBox Text="{Binding wTel,Mode=OneWay}" MinWidth="300" MaxWidth="300" TextWrapping="Wrap" Foreground="White" Background="Gray" BorderThickness="0" IsReadOnly="True" />
+                                                    <TextBox Text="{Binding wTel,Mode=TwoWay}" MinWidth="300" MaxWidth="300" TextWrapping="Wrap" Foreground="White" Background="Gray" BorderThickness="0" IsReadOnly="True" Visibility="{Binding DataContext.VisTelNoColumn, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>

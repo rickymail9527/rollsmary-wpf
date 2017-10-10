@@ -1217,9 +1217,9 @@ namespace RollsMary.Share {
             }
         }
 
-        public static BitmapSource AddWatermark(BitmapSource image, string watermarkText) {
-
-            Brush _textColor = new SolidColorBrush(Color.FromArgb(30, 0, 0, 0));
+        public static BitmapSource AddWatermark(BitmapSource image, string watermarkText, Color? pColor) {
+            if (pColor == null) pColor = Color.FromArgb(30, 0, 0, 0);
+            Brush _textColor = new SolidColorBrush(pColor.Value);
 
             // 計算斜邊長, 用作計算font size, 行距, repeat watermark 長度
             double _lineLenght = Math.Sqrt(Math.Pow(image.Width, 2) + Math.Pow(image.Height, 2));

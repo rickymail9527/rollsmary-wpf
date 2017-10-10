@@ -255,6 +255,9 @@ namespace RollsMary.Agent.ViewModel {
             TopBarClickCommand = new RelayCommand(OnTopBarClickCommand);
             Call_GroupMarkerInfoCommand = new RelayCommand(Call_GroupMarkerInfo);
             SwitchPageCommand = new RelayCommand(OnSwitchPageCommand);
+            ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
+            ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
+            ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -297,6 +300,10 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand Call_GroupMarkerInfoCommand { get; private set; }
 
         public RelayCommand SwitchPageCommand { get; private set; }
+
+        public RelayCommand ShowTelNoCommand { get; private set; }
+        public RelayCommand ShowTelNoColumnCommand { get; private set; }
+        public RelayCommand ShowAddressCommand { get; private set; }
 
         private ICommand __RemarkHisListCommand;
 
@@ -663,6 +670,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (__ucAgentPhotoVM == null) {
                     __ucAgentPhotoVM = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), false);
                     __ucAgentPhotoVM.borderThickness = 0;
+                    __ucAgentPhotoVM.IsUseWaterMark = true;
                     __ucAgentPhotoVM.IsShowDefaultPhoto = true;
                     __ucAgentPhotoVM.PropertyChanged += _UcAgentPhotoVM_PropertyChanged;
                 }
@@ -686,6 +694,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (__ucAgentIDVM == null) {
                     __ucAgentIDVM = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), false);
                     __ucAgentIDVM.borderThickness = 0;
+                    __ucAgentIDVM.IsUseWaterMark = true;
                     __ucAgentIDVM.IsShowDefaultPhoto = true;
                     __ucAgentIDVM.PropertyChanged += _UcAgentIDVM_PropertyChanged;
                 }
@@ -709,6 +718,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (__ucAgentPassportVM == null) {
                     __ucAgentPassportVM = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), false);
                     __ucAgentPassportVM.borderThickness = 0;
+                    __ucAgentPassportVM.IsUseWaterMark = true;
                     __ucAgentPassportVM.IsShowDefaultPhoto = true;
                     __ucAgentPassportVM.PropertyChanged += _UcAgentPassportVM_PropertyChanged;
                 }
@@ -732,6 +742,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (__ucAgentApplicationVM == null) {
                     __ucAgentApplicationVM = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), false);
                     __ucAgentApplicationVM.borderThickness = 0;
+                    __ucAgentApplicationVM.IsUseWaterMark = true;
                     __ucAgentApplicationVM.IsShowDefaultPhoto = true;
                     __ucAgentApplicationVM.PropertyChanged += _UcAgentApplicationVM_PropertyChanged;
                 }
@@ -755,6 +766,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (__ucAgentSignatureVM == null) {
                     __ucAgentSignatureVM = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), false);
                     __ucAgentSignatureVM.borderThickness = 0;
+                    __ucAgentSignatureVM.IsUseWaterMark = true;
                     __ucAgentSignatureVM.IsShowDefaultPhoto = true;
                     __ucAgentSignatureVM.PropertyChanged += _UcAgentSignatureVM_PropertyChanged;
                 }
@@ -1310,6 +1322,30 @@ namespace RollsMary.Agent.ViewModel {
                 Set(() => wCreditRollRatio, ref __wCreditRollRatio, value);
             }
         }
+
+
+        private bool __VisTelNo = false;
+
+        public bool VisTelNo {
+            get { return __VisTelNo; }
+            set { Set(() => VisTelNo, ref __VisTelNo, value); }
+        }
+
+        private bool __VisTelNoColumn = false;
+
+        public bool VisTelNoColumn {
+            get { return __VisTelNoColumn; }
+            set { Set(() => VisTelNoColumn, ref __VisTelNoColumn, value); }
+        }
+
+
+        private bool __VisAddress = false;
+
+        public bool VisAddress {
+            get { return __VisAddress; }
+            set { Set(() => VisAddress, ref __VisAddress, value); }
+        }
+
 
         public ObservableCollection<GetCustomer_UserControlResult> CustomerDataList_All {
             get { return __customerDataList_All; }
@@ -3580,7 +3616,7 @@ namespace RollsMary.Agent.ViewModel {
 
                             _ms = new MemoryStream();
                             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                            encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId)));
+                            encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId, null)));
                             encoder.Save(_ms);
                         } else {
                             _ms = new MemoryStream(obj.wFileData.Bytes);
@@ -3618,7 +3654,7 @@ namespace RollsMary.Agent.ViewModel {
 
                             _ms = new MemoryStream();
                             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                            encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId)));
+                            encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId, null)));
                             encoder.Save(_ms);
                         } else {
                             _ms = new MemoryStream(obj.wFileData.Bytes);
@@ -3845,6 +3881,45 @@ namespace RollsMary.Agent.ViewModel {
             ShowCRMTopBar = !ShowCRMTopBar;
         }
 
+        private void OnShowTelNoCommand() {
+
+            if (!VisTelNo) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "查數易-電話";
+                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNo" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                SearchStr = "";
+            }
+
+        }
+
+        private void OnShowTelNoColumnCommand() {
+
+            if (!VisTelNoColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "查數易-授權人電話";
+                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNoColumn" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                SearchStr = "";
+            }
+
+        }
+
+
+
+        private void OnShowAddressCommand() {
+            if (!VisAddress) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "查數易-地址";
+                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAddress" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                SearchStr = "";
+            }
+        }
+
         private void Set_AgentRelation(Char pOtherAgent) {
             if (CreditControlAgent != null) {
                 if (CreatePopup(typeof(Base.View.Popup.PopupAgentRelateView).Module.Name,
@@ -3944,14 +4019,22 @@ namespace RollsMary.Agent.ViewModel {
 
                 case "AGENT_SUMMARY":
 
-                    __Authorized = Authorized;
+
 
                     if (pParam is AgentSummaryDetailLstModel) {
+                        __Authorized = Authorized;
+
                         if (((AgentSummaryDetailLstModel)pParam).pIsDetailLst) {
                             foreach (string DetailTitle in __detailTitleLst) {
                                 Check_ActionCodeProcess("VIEW", null, DetailTitle, __Authorized, true);
                             }
                         }
+                    }
+
+                    if (pActionType == "SEARCH") {
+                        if (pParam.bType == "ShowTelNo") VisTelNo = true;
+                        else if (pParam.bType == "ShowAddress") VisAddress = true;
+                        else if (pParam.bType == "ShowTelNoColumn") VisTelNoColumn = true;
                     }
                     break;
             }

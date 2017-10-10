@@ -55,6 +55,18 @@ namespace RollsMary.Base.ViewModel.UserControls {
             if (((UploadFileModel)ParamIn).wDocumentByCategoryTypeLst != null) {
                 VisPhotoLst = Visibility.Visible;
                 ImageLst = ((UploadFileModel)ParamIn).wDocumentByCategoryTypeLst;
+                foreach (var item in ImageLst) {
+                    if (item.wFileDataByte.Length > 0) {
+                        var _image = new BitmapImage();
+                        using (var _ms = new MemoryStream(item.wFileDataByte)) {
+                            _image.BeginInit();
+                            _image.CacheOption = BitmapCacheOption.OnLoad; // here
+                            _image.StreamSource = _ms;
+                            _image.EndInit();
+                        }
+                        item.WateMarkPhoto = Share.Utils.AddWatermark(_image, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
+                    }
+                }
             }
             IsManage = (ParamIn.bActionType == ActionType.EDIT) ? true : false;
             LoadPhoto();
@@ -78,7 +90,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         _image.StreamSource = _ms;
                         _image.EndInit();
                     }
-                    wPhoto = Share.Utils.AddWatermark(_image, LoginInfo.wUserId);
+                    wPhoto = Share.Utils.AddWatermark(_image, LoginInfo.wUserId, null);
                 }
             }
         }
