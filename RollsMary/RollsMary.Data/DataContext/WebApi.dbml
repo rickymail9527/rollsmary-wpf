@@ -11057,29 +11057,6 @@
       <Column Name="wMDBossName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.Process_AgentCard" Method="Process_AgentCard">
-    <Parameter Name="pTxId" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCardNo" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pShopName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pInternalTx" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pCardType" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pTxTime" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pTxYear" Type="System.String" DbType="Char(4)" />
-    <Parameter Name="pTxMonth" Type="System.String" DbType="Char(2)" />
-    <Parameter Name="pTotalPrice" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pCompsumptionType" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pExpCategory" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="Char(3)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="pProductCategory" Type="System.String" DbType="NVarChar(40)" />
-    <Parameter Name="pProductDetail" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="pErrCode" Type="System.String" DbType="NVarChar(6)" Direction="InOut" />
-    <Parameter Name="pMessage" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Parameter Name="pResponseCode" Type="System.String" DbType="NVarChar(2)" Direction="InOut" />
-    <Return Type="System.Int32" />
-  </Function>
   <Function Name="apiGet.SUN_GetAgentSummaryInHKD" Method="SUN_GetAgentSummaryInHKD">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -11309,6 +11286,61 @@
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
       <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wSetAmtDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.Process_AgentCard" Method="Process_AgentCard">
+    <Parameter Name="pTxId" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCardNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pShopName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pInternalTx" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pCardType" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pTxTime" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pTxYear" Type="System.String" DbType="Char(4)" />
+    <Parameter Name="pTxMonth" Type="System.String" DbType="Char(2)" />
+    <Parameter Name="pTotalPrice" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pCompsumptionType" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pExpCategory" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="Char(3)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pAuthorizer_CRM" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pProductCategory" Type="System.String" DbType="NVarChar(40)" />
+    <Parameter Name="pProductDetail" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pErrCode" Type="System.String" DbType="NVarChar(6)" Direction="InOut" />
+    <Parameter Name="pMessage" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Parameter Name="pResponseCode" Type="System.String" DbType="NVarChar(2)" Direction="InOut" />
+    <ElementType Name="Process_AgentCardResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCardCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wEliteCodeIn" Type="System.String" DbType="VarChar(18)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCurCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="wExpGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wDeductType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCustName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wAuthorizer_CRM" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wShopName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wExpType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wReferId" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="wIsAdj" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wExpCategory" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wProductCategory" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wProductDetail" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wBookingRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wBookingActionRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsDepositExposed" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wBookingStatus" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

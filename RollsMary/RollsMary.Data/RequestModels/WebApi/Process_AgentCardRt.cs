@@ -51,6 +51,9 @@ namespace RollsMary.Data.RequestModels.WebApi {
         public string pCustName { get; set; }
 
         [DataMember]
+        public string pAuthorizer_CRM { get; set; }
+
+        [DataMember]
         public string pProductCategory { get; set; }
 
         [DataMember]

@@ -39,6 +39,7 @@ namespace RollsMary.Web.Api_For_UO {
                 string pCurrCode = string.Empty;
                 string pExpCategory = string.Empty;
                 string pCustName = string.Empty;
+                string pAuthorizer_CRM = string.Empty;
                 string pProductCategory = string.Empty;
                 string pProductDetail = string.Empty;
 
@@ -68,6 +69,7 @@ namespace RollsMary.Web.Api_For_UO {
                 if (__valCollect["currency"] is string) pCurrCode = __valCollect["currency"].ToString();
                 if (__valCollect["exp_category"] is string) pExpCategory = __valCollect["exp_category"].ToString();
                 if (__valCollect["customer_name"] is string) pCustName = __valCollect["customer_name"].ToString();
+                if (__valCollect["authorizer_name"] is string) pAuthorizer_CRM = __valCollect["authorizer_name"].ToString();
                 if (__valCollect["product_category"] is string) pProductCategory = __valCollect["product_category"].ToString();
                 if (__valCollect["product_detail"] is string) pProductDetail = __valCollect["product_detail"].ToString();
 
@@ -106,6 +108,7 @@ namespace RollsMary.Web.Api_For_UO {
                         pCurrCode = pCurrCode,
                         pExpCategory = pExpCategory,
                         pCustName = pCustName ?? "",
+                        pAuthorizer_CRM = pAuthorizer_CRM ?? "",
                         pProductCategory = pProductCategory ?? "",
                         pProductDetail = pProductDetail ?? ""
                     };

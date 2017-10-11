@@ -1876,7 +1876,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _dc.Process_AgentCard(pRt.pTxId, pRt.pCompNo, pRt.pCardNo, pRt.pShopName, pRt.pInternalTx, pRt.pCardType, pRt.pTxTime,
                             pRt.pTxYear, pRt.pTxMonth, pRt.pTotalPrice, pRt.pCompsumptionType, pRt.pExpCategory, pRt.pCurrCode, pRt.bMainCompNo,
-                            pRt.pCustName, pRt.pProductCategory, pRt.pProductDetail,
+                            pRt.pCustName, pRt.pAuthorizer_CRM, pRt.pProductCategory, pRt.pProductDetail,
                             ref _errCode, ref _errMsg, ref _repsonseCode);
                     _rtn.wErrorCode = _errCode;
                     _rtn.wMessage = _errMsg;

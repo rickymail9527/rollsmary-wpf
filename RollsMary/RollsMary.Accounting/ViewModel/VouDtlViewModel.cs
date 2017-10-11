@@ -61,10 +61,12 @@ namespace RollsMary.Accounting.ViewModel {
             get {
                 //Load when using control
                 if (_UcCompanyLst == null && GlVou_ByRowIDResult != null) {
-                    _UcCompanyLst = new ObservableCollection<Option>(SysInfo.UcCompany.Where(w => w.wLocationGrp == GlVou_ByRowIDResult.wLocationGrp || GlVou_ByRowIDResult.wLocationGrp == "").Select(x => new Option() {
-                        Key = x.wCompNo.ToString(),
-                        Title = x.wCName
-                    }));
+                    _UcCompanyLst = new ObservableCollection<Option>(SysInfo.UcCompany.Where(w => w.wLocationGrp == GlVou_ByRowIDResult.wLocationGrp || GlVou_ByRowIDResult.wLocationGrp == "")
+                                                                                      .GroupBy(g => new { g.wCompNo, g.wCName })
+                                                                                      .Select(x => new Option() {
+                                                                                          Key = x.First().wCompNo.ToString(),
+                                                                                          Title = x.First().wCName
+                                                                                      }));
                     _UcCompanyLst.Insert(0, new Option() { Key = "0", Title = Lang.CompanyGroup });
                     SelectedCompany = _UcCompanyLst.FirstOrDefault();
                 }
