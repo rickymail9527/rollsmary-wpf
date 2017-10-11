@@ -1003,7 +1003,7 @@ namespace CRM.Booking.ViewModel {
                     KeepOldBookingObj();
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
-                    //IsShowCopy = Visibility.Visible;
+                    IsShowCopy = Visibility.Visible;
                     // Get Booking Visa Object when comes from voucher
                     //Rewrite: The Loading Part is totally rubbish & no hope
                     long _bookingRid = (ParamIn.bData is GetBookingFerryResult) ? (ParamIn.bData as GetBookingFerryResult).wBookingRid : ParamIn.bRowID;
@@ -1065,54 +1065,31 @@ namespace CRM.Booking.ViewModel {
 
                     KeepOldValues();
                 } else if (ParamIn.bActionType.Equals(ActionType.COPY)) {
-                    Quantity = 1;
+                    ActionBookingFerryRt actionBooking = ParamIn.bData as ActionBookingFerryRt;
+                    GetBookingResult tempResult = new GetBookingResult();
+                    RollsMary.Share.Utils.CopyClassProperties(actionBooking.pBookingResult, ref tempResult);
+                    BookingResultData = tempResult;
+                    ParamIn.bData = BookingFerryResultData = actionBooking.pBookingFerryResult;
+
                     UcStrCounterAndAccountVM.IsEnable = true;
                     UCDebitDateVM.IsEnable = true;
                     UCDebitDateVM.wExpenseDateTime = DateTime.Now;
-
-
-                    GetBookingFerryRp _rp = __repository.GetBookingFerry(new GetBookingFerryRt() { pBookingRefRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang });
-                    if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
-                        ParamIn.bData = _rp.wLst.FirstOrDefault();
-                    }
-                    GetBookingFerryResult tempBookingFerryResultData = ParamIn.bData as GetBookingFerryResult;
-                    BookingFerryResultData.wDepartDt = tempBookingFerryResultData.wDepartDt;
-                    BookingFerryResultData.wCost = tempBookingFerryResultData.wCost;
-                    BookingFerryResultData.wTicketType = tempBookingFerryResultData.wTicketType;
-                    BookingFerryResultData.wPaymentMethod = tempBookingFerryResultData.wPaymentMethod;
-                    BookingFerryResultData.wRouteRid = tempBookingFerryResultData.wRouteRid;
-                    PaymentMethod = BookingFerryResultData.wPaymentMethod;
+                    
                     RouteRID = BookingFerryResultData.wRouteRid;
                     if (RouteRID > 0 && RouteLst != null && RouteLst.Count > 0) {
                         SelectedRoute = RouteLst.Where(dl => dl.Key == RouteRID.ToString()).FirstOrDefault();
                     }
-                    BookingFerryResultData.wRoute = tempBookingFerryResultData.wRoute;
-                    BookingFerryResultData.wDebitDt = tempBookingFerryResultData.wDebitDt;
-                    BookingFerryResultData.wCurrCode = tempBookingFerryResultData.wCurrCode;
-                    BookingFerryResultData.wExpAmt = tempBookingFerryResultData.wExpAmt;
-                    BookingFerryResultData.wRemark = tempBookingFerryResultData.wRemark;
-                    BookingFerryResultData.wOrderNo = tempBookingFerryResultData.wOrderNo;
-                    BookingFerryResultData.wReceiptNo = tempBookingFerryResultData.wReceiptNo;
-                    BookingFerryResultData.wUseBlackCard = tempBookingFerryResultData.wUseBlackCard;
-                    BookingFerryResultData.wWaived = tempBookingFerryResultData.wWaived;
-                    TicketType = BookingFerryResultData.wTicketType;
-                    BookingFerryResultData.wClassCd = tempBookingFerryResultData.wClassCd;
                     FerryClassCd = BookingFerryResultData.wClassCd;
-                    BookingFerryResultData.wQuantity = tempBookingFerryResultData.wQuantity;
-                    Quantity = BookingFerryResultData.wQuantity;
-                    BookingFerryResultData.wTotalAmt = tempBookingFerryResultData.wTotalAmt;
                     TotalAmount = BookingFerryResultData.wTotalAmt;
-                    BookingFerryResultData.wUnitAmt = tempBookingFerryResultData.wUnitAmt;
-                    UnitPrice = (BookingFerryResultData.wUnitAmt);
                     Cost = (BookingFerryResultData.wCost);
-                    BookingFerryResultData.wRemark = tempBookingFerryResultData.wRemark;
-                    BookingFerryResultData.wBookingRid = tempBookingFerryResultData.wBookingRid;
+                    PaymentMethod = BookingFerryResultData.wPaymentMethod;
+                    UnitPrice = (BookingFerryResultData.wUnitAmt);
+                    Quantity = BookingFerryResultData.wQuantity;
+                    TicketType = BookingFerryResultData.wTicketType;
 
-                    GetTicketCollectionCopy();
-                    GetBookingCopy();
+                    //GetTicketCollectionCopy();
                     KeepOldValues();
                     KeepOldBookingObj();
-                    BookingFerryResultData.wTravelAgencyRid = tempBookingFerryResultData.wTravelAgencyRid;
                     ParamIn.bActionType = ActionType.INSERT;
                 }
             }
@@ -3559,13 +3536,67 @@ namespace CRM.Booking.ViewModel {
                 return;
             }
 
+            ActionBookingFerryRt actionBooking = new ActionBookingFerryRt();
+            actionBooking.pBookingResult = new BookingService.SetBookingResult() {
+                wBookingType = BookingResultData.wBookingType,
+                wRefNo = "",
+                wReqCounterRid = BookingResultData.wReqCounterRid,
+                wDebitCounterRid = BookingResultData.wDebitCounterRid,
+                wReqAgentCodeIn = BookingResultData.wReqAgentCodeIn,
+                wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn,
+                wReqCustomerRid = BookingResultData.wReqCustomerRid,
+                wDebitCustomerRid = BookingResultData.wDebitCustomerRid,
+                wReqDepartment = BookingResultData.wReqDepartment,
+                wReqUserRid = BookingResultData.wReqUserRid,
+                wAsstBooker = BookingResultData.wAsstBooker,
+                wAssBookerTel = BookingResultData.wAssBookerTel,
+                wApprovalAgentCodeIn = BookingResultData.wApprovalAgentCodeIn,
+                wDebitDt = DateTime.Now,
+                wExpDt = DateTime.Now,
+                wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid),
+                wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid,
+                wDeptFollwedCd = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDeptFollwedCd) ? string.Empty : UcStrCounterAndAccountVM.wDeptFollwedCd,
+                wStaffTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wStaffTelephone) ? string.Empty : UcStrCounterAndAccountVM.wStaffTelephone,
+                wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid > 0 ? UcStrCounterAndAccountVM.wStaffFollwedRid : -1,
+                wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
+                wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
+                wDepositAmt = BookingResultData.wDepositAmt
+            };
+
+            actionBooking.pBookingFerryResult = new GetBookingFerryResult {
+                wBookingRid = -1,
+                wClassCd = FerryClassCd,
+                wTicketType = TicketType,
+                wPaymentMethod = PaymentMethod,
+                wRouteRid = RouteRID,
+                wDepartDt = DateTime.Now,
+                wCurrCode = BookingFerryResultData.wCurrCode,
+                wExpAmt = BookingFerryResultData.wExpAmt,
+                wQuantity = Quantity.HasValue ? Quantity.Value : 0,
+                wTotalAmt = TotalAmount.HasValue ? TotalAmount.Value : 0,
+                wCost = Cost,
+                wRemark = string.IsNullOrEmpty(BookingFerryResultData.wRemark) ? string.Empty : BookingFerryResultData.wRemark,
+                wOrderNo = BookingFerryResultData.wOrderNo,
+                wReceiptNo = BookingFerryResultData.wReceiptNo == null ? string.Empty : BookingFerryResultData.wReceiptNo,
+                wUnitAmt = UnitPrice.HasValue ? UnitPrice.Value : 0,
+                wStatus = 'A',
+                wSeqNo = BookingFerryResultData.wSeqNo,
+                wBookingStatus = "",
+                wUnqualifiedRid = BookingFerryResultData.wUnqualifiedRid,
+                wUseBlackCard = BookingFerryResultData.wUseBlackCard == '\0' ? 'N' : 'Y',
+                wWaived = BookingFerryResultData.wWaived != 'Y' ? 'N' : 'Y',
+                wTravelAgencyRid = BookingFerryResultData.wTravelAgencyRid
+            };
+
+
             Before_CloseCommand();
             base.Run_CloseCommand();
-            ModelBase _param = new ModelBase() { bData = ParamIn.bData, bActionType = ActionType.COPY, bFunctionCd = ViewModelCode.BOOKINGFERRYLST, bRowID = ParamIn.bRowID };
+            ModelBase _param = new ModelBase() { bData = actionBooking, bActionType = ActionType.COPY, bFunctionCd = ViewModelCode.BOOKINGFERRYLST, bRowID = ParamIn.bRowID };
             CreatePopup(typeof(BookingFerryDtlView), string.Empty, _param, true, _param.bActionType);
         }
 
         #endregion        
+
         #region Set default value
         public void SetDefualtValue(ActionBookingFerryRt rt) {
             if (BookingFerryResultData == null || (BookingFerryResultData.wBookingStatus ?? "P") == "P") {

@@ -305,10 +305,12 @@ namespace RollsMary.Agent.ViewModel {
             ShowAgentSummary = true;
             txtSwitchPageBtn = Lang.global_txtAgentCRMDashboard;
             Set_CommandEnable(CommandLst.SaveCommand, true);
+            
             if (base.IsPopup) {
                 this.AgentSummaryViewModel.IsDashboardPopUp = true;
             }
             if (!IsLoadedSummary) {
+                AgentSummaryViewModel.__PageAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
                 this.AgentSummaryViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
                 this.AgentSummaryViewModel.Load_AgentSummary();
                 IsLoadedSummary = true;

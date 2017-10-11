@@ -1652,14 +1652,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void AddVoucherLstData(ModelBase pRtn) {
-            List<GetVoucher_BookingResult> result = pRtn.bData as List<GetVoucher_BookingResult>;
+            //List<GetVoucher_BookingResult> result = pRtn.bData as List<GetVoucher_BookingResult>;
+            var result = pRtn.bData as List<GetVoucherResult>;
 
             if (VoucherLstData == null)
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             SeteVoucherResult rt;
 
             if (result != null && result.Count > 0) {
-                foreach (GetVoucher_BookingResult item in result) {
+                foreach (var item in result) {
                     rt = new SeteVoucherResult();
                     rt.wVoucherRid = item.RowID;
                     rt.wVoucherNo = item.wVoucherRefNo.ToString();
@@ -2026,7 +2027,7 @@ namespace CRM.Booking.ViewModel {
                     wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
                     wDepositAmt = BookingResultData.wDepositAmt
                 };
-                
+
                 actionBooking.pBookingTourResult = LoadBookingTourResult();
 
                 // Set Passengers
@@ -2878,8 +2879,8 @@ namespace CRM.Booking.ViewModel {
                 wTravelAgencyRid = BookingTourResultData.wTravelAgencyRid.Equals(0) ? -1 : BookingTourResultData.wTravelAgencyRid,
                 wLang = BookingTourResultData.wLang,
                 wOrderNo = BookingTourResultData.wOrderNo,
-                wStartDt = BookingTourResultData.wStartDt,
-                wEndtDt = BookingTourResultData.wEndtDt,
+                wStartDt = DateTime.Now,
+                wEndtDt = DateTime.Now,
                 wPaymentMethod = BookingTourResultData.wPaymentMethod = PaymentMethod,
                 wPeriod = string.IsNullOrEmpty(BookingTourResultData.wPeriod) ? string.Empty : BookingTourResultData.wPeriod,
                 wExpenseAmt = BookingTourResultData.wExpenseAmt,

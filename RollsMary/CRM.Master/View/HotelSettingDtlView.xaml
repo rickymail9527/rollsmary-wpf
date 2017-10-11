@@ -1,36 +1,37 @@
-﻿<local:BaseCore x:Class="CRM.Master.View.HotelSettingDtlView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:ignore="http://www.ignore.com"
-        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-        xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
-        xmlns:editors="http://wpfcontrols.com/"
-        xmlns:providers="clr-namespace:CRM.Master.Provider"
-        mc:Ignorable="d ignore" >
+﻿<local:BaseCore
+    x:Class="CRM.Master.View.HotelSettingDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:providers="clr-namespace:CRM.Master.Provider"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
-                </ResourceDictionary.MergedDictionaries>
-                <providers:RegionMasterSuggestionProvider x:Key="RegionSuggestionProvider"/>
+                <ResourceDictionary.MergedDictionaries />
+                <providers:RegionMasterSuggestionProvider x:Key="RegionSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
-                        <TextBlock Text="{Binding Path=Title}"></TextBlock>
+                        <TextBlock Text="{Binding Path=Title}" />
                     </Grid>
                 </DataTemplate>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <Style x:Key="TextBoxDerivedStyle" TargetType="TextBox" BasedOn="{StaticResource TextBoxStyle}">
+                <Style
+                    x:Key="TextBoxDerivedStyle"
+                    BasedOn="{StaticResource TextBoxStyle}"
+                    TargetType="TextBox">
                     <Setter Property="MinWidth" Value="220" />
                 </Style>
 
@@ -39,7 +40,7 @@
                 </Style>
 
                 <Style x:Key="LabelStyle" TargetType="TextBlock">
-                    <Setter Property="Margin" Value="0,0,5,0"/>
+                    <Setter Property="Margin" Value="0,0,5,0" />
                     <Setter Property="FontSize" Value="16" />
                     <Setter Property="VerticalAlignment" Value="Center" />
                     <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
@@ -52,60 +53,83 @@
         </DockPanel.Resources>
 
         <StackPanel DockPanel.Dock="Top">
-            <TextBlock Margin="10,5,0,0" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeHOTELDTL_Core}" />
+            <TextBlock
+                Margin="10,5,0,0"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.typeHOTELDTL_Core}" />
         </StackPanel>
 
         <AdornerDecorator>
             <DockPanel Margin="10,0,10,10">
                 <DockPanel DockPanel.Dock="Left">
 
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" IsEnabled="{Binding IsActive}">
+                    <StackPanel
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsActive}"
+                        Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
-                                                        <Run Text="{x:Static lang:Lang.wHotelCode}"/>
-                                                        <Run Text="*" Foreground="Red" />
+                            <Run Text="{x:Static lang:Lang.wHotelCode}" />
+                            <Run Foreground="Red" Text="*" />
                         </TextBlock>
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wCode,StringFormat='#,#'.}" IsReadOnly="{Binding IsForUpdate}"/>
+                        <TextBox
+                            IsReadOnly="{Binding IsForUpdate}"
+                            Style="{StaticResource TextBoxDerivedStyle}"
+                            Text="{Binding HotelResultData.wHotelCode}" />
 
                         <TextBlock Style="{StaticResource LabelStyle}">
-                                                        <Run Text="{x:Static lang:Lang.wSeqNo}"/>
-                                                        <Run Text="*" Foreground="Red" />
+                            <Run Text="{x:Static lang:Lang.wSeqNo}" />
+                            <Run Foreground="Red" Text="*" />
                         </TextBlock>
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding SequenceNo, Mode=TwoWay, TargetNullValue=''}"/>
-
-                    </StackPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" IsEnabled="{Binding IsActive}">
-                        <TextBlock Style="{StaticResource LabelStyle}">
-                                                        <Run Text="{x:Static lang:Lang.wName}"/>
-                                                        <Run Text="*" Foreground="Red" />
-                        </TextBlock>
-                        <TextBox Width="220" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wName,StringFormat='#,#'.}"/>
-
-                        <TextBlock Style="{StaticResource LabelStyle}">
-                                                        <Run Text="{x:Static lang:Lang.txtwEname}"/>
-                        </TextBlock>
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wEname,StringFormat='#,#'.}" />
+                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding SequenceNo, Mode=TwoWay, TargetNullValue=''}" />
 
                     </StackPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" IsEnabled="{Binding IsActive}">
+                    <StackPanel
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsActive}"
+                        Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
-                                                       <Run Text="{x:Static lang:Lang.wLocation}"/> 
-                                                       <Run Text="*" Foreground="Red" />
+                            <Run Text="{x:Static lang:Lang.wName}" />
+                            <Run Foreground="Red" Text="*" />
                         </TextBlock>
-                        <ComboBox Width="220" ItemsSource="{Binding RegionLst}" SelectedValue="{Binding HotelResultData.wRegion,Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" >
+                        <TextBox
+                            Width="220"
+                            Style="{StaticResource TextBoxDerivedStyle}"
+                            Text="{Binding HotelResultData.wName}" />
+
+                        <TextBlock Style="{StaticResource LabelStyle}">
+                            <Run Text="{x:Static lang:Lang.txtwEname}" />
+                        </TextBlock>
+                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wHotelEname}" />
+
+                    </StackPanel>
+                    <StackPanel
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsActive}"
+                        Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}">
+                            <Run Text="{x:Static lang:Lang.wLocation}" />
+                            <Run Foreground="Red" Text="*" />
+                        </TextBlock>
+                        <ComboBox
+                            Width="220"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding RegionLst}"
+                            SelectedValue="{Binding HotelResultData.wLocation, Mode=TwoWay}"
+                            SelectedValuePath="Key">
                             <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="SelectionChanged" >
-                                    <i:InvokeCommandAction Command="{Binding Path=GetRegionSelectedCommand}" CommandParameter="{Binding HotelResultData.wRegion}"/>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding Path=GetRegionSelectedCommand}" CommandParameter="{Binding HotelResultData.wRegion}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                         </ComboBox>
-                        <!--<editors:AutoCompleteTextBox HorizontalAlignment="Left"                                                                         
+                        <!--<editors:AutoCompleteTextBox HorizontalAlignment="Left"
                                                                          Watermark=""
                                                                          Text=""
-                                                                         MaxLength="50"                         
+                                                                         MaxLength="50"
                                                                          CharacterCasing="Upper"
                                                                          DisplayMember="Title"
                                                                          Height="26"
-                                                                         Width="220"                                                                     
+                                                                         Width="220"
                                                                          Provider="{StaticResource ResourceKey=RegionSuggestionProvider}"
                                                                          ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                                          >
@@ -119,97 +143,138 @@
                             </i:Interaction.Triggers>
                         </editors:AutoCompleteTextBox>-->
                         <TextBlock Style="{StaticResource LabelStyle}">
-                                                        <Run Text="{x:Static lang:Lang.wJname}"/>
+                            <Run Text="{x:Static lang:Lang.wJname}" />
                         </TextBlock>
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wJname,StringFormat='#,#'.}"/>
+                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wJname,StringFormat='#,#'.}" />
 
                     </StackPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" IsEnabled="{Binding IsActive}">
+                    <StackPanel
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsActive}"
+                        Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
-                                                       <Run Text="{x:Static lang:Lang.wDistrictCd}"/>
+                            <Run Text="{x:Static lang:Lang.wDistrictCd}" />
                         </TextBlock>
-                        <ComboBox Width="220" ItemsSource="{Binding DistrictLst}" SelectedValue="{Binding HotelResultData.wDistrictCd,Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"/>
+                        <ComboBox
+                            Width="220"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding DistrictLst}"
+                            SelectedValue="{Binding HotelResultData.wDistrictCd, Mode=TwoWay}"
+                            SelectedValuePath="Key" />
 
                         <TextBlock Style="{StaticResource LabelStyle}">
-                                                        <Run Text="{x:Static lang:Lang.wThname}"/>
+                            <Run Text="{x:Static lang:Lang.wThname}" />
                         </TextBlock>
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wThname,StringFormat='#,#'.}"/>
+                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wThname,StringFormat='#,#'.}" />
 
                     </StackPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"  IsEnabled="{Binding IsActive}">
+                    <StackPanel
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsActive}"
+                        Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
-                                            <Run Text="{x:Static lang:Lang.wHasAllotment}"></Run>
+                            <Run Text="{x:Static lang:Lang.wHasAllotment}" />
                         </TextBlock>
-                        <CheckBox Width="220" VerticalAlignment="Center" IsChecked="{Binding IsAllotment}"/>
+                        <CheckBox
+                            Width="220"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding IsAllotment}" />
 
                         <TextBlock Style="{StaticResource LabelStyle}">
-                                                        <Run Text="{x:Static lang:Lang.wKname}"/>
+                            <Run Text="{x:Static lang:Lang.wKname}" />
                         </TextBlock>
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wKname,StringFormat='#,#'.}"/>
+                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wKname,StringFormat='#,#'.}" />
                     </StackPanel>
                     <DockPanel DockPanel.Dock="Top">
                         <DockPanel DockPanel.Dock="Left" IsEnabled="{Binding IsActive}">
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                                       <Run Text="{x:Static lang:Lang.wCurrency}"/> 
-                                                       <Run Text="*" Foreground="Red" />
+                                    <Run Text="{x:Static lang:Lang.wCurrency}" />
+                                    <Run Foreground="Red" Text="*" />
                                 </TextBlock>
-                                <ComboBox Width="220" ItemsSource="{Binding CurrencyLst }" SelectedValue="{Binding HotelResultData.wCurrCode,Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"
-                                          IsEditable="True" IsTextSearchEnabled="True"/>
+                                <ComboBox
+                                    Width="220"
+                                    DisplayMemberPath="Title"
+                                    IsEditable="True"
+                                    IsTextSearchEnabled="True"
+                                    ItemsSource="{Binding CurrencyLst}"
+                                    SelectedValue="{Binding HotelResultData.wCurrCode, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
                             </StackPanel>
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                                        <Run Text="{x:Static lang:Lang.wAddress}"/>
+                                    <Run Text="{x:Static lang:Lang.wAddress}" />
                                 </TextBlock>
                                 <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelResultData.wAddress,StringFormat='#,#'.}" />
                             </StackPanel>
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                                <TextBlock  Grid.Row="2" Style="{StaticResource LabelStyle}" >
-                                      <Run Text="{x:Static lang:Lang.wStatus}"/>
-                                      <Run Text="*" Foreground="Red" />
+                                <TextBlock Grid.Row="2" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wStatus}" />
+                                    <Run Foreground="Red" Text="*" />
                                 </TextBlock>
-                                <ComboBox Width="220" ItemsSource="{Binding StatusLst}" SelectedValue="{Binding HotelResultData.wStatus,Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" />
+                                <ComboBox
+                                    Width="220"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding StatusLst}"
+                                    SelectedValue="{Binding HotelResultData.wStatus, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
                             </StackPanel>
-                            <StackPanel Margin="0,2,0,0" DockPanel.Dock="Top" Orientation="Horizontal">
+                            <StackPanel
+                                Margin="0,2,0,0"
+                                DockPanel.Dock="Top"
+                                Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                                        <Run Text="{x:Static lang:Lang.wRemark}"/>
+                                    <Run Text="{x:Static lang:Lang.wRemark}" />
                                 </TextBlock>
-                                <TextBox  IsEnabled="{Binding IsEnable}"
-                                            HorizontalAlignment="Left"
-                                            VerticalAlignment="Center"
-                                            AcceptsReturn="True"
-                                            Height="120" Width="220"
-                                            Style="{StaticResource TextBoxMultiple}"
-                                            TextWrapping="Wrap"
-                                            VerticalScrollBarVisibility="Visible"
-                                            Text="{Binding HotelResultData.wRemark,Mode=TwoWay,StringFormat='#,#'.}" />
+                                <TextBox
+                                    Width="220"
+                                    Height="120"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    AcceptsReturn="True"
+                                    IsEnabled="{Binding IsEnable}"
+                                    Style="{StaticResource TextBoxMultiple}"
+                                    Text="{Binding HotelResultData.wRemark,Mode=TwoWay,StringFormat='#,#'.}"
+                                    TextWrapping="Wrap"
+                                    VerticalScrollBarVisibility="Visible" />
 
                             </StackPanel>
-                            <StackPanel Margin="0,2,0,0" DockPanel.Dock="Top" Orientation="Horizontal">
+                            <StackPanel
+                                Margin="0,2,0,0"
+                                DockPanel.Dock="Top"
+                                Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                                        <Run Text="{x:Static lang:Lang.wSMSRemark}"/>
+                                    <Run Text="{x:Static lang:Lang.wSMSRemark}" />
                                 </TextBlock>
 
-                                <TextBox  IsEnabled="{Binding IsEnable}"
-                                            HorizontalAlignment="Left"
-                                            VerticalAlignment="Center"
-                                            AcceptsReturn="True"
-                                            Height="120" Width="220"
-                                            Style="{StaticResource TextBoxMultiple}"
-                                            TextWrapping="Wrap"
-                                            VerticalScrollBarVisibility="Visible"
-                                            Text="{Binding HotelResultData.wSmsRemark,Mode=TwoWay,StringFormat='#,#'.}" />
+                                <TextBox
+                                    Width="220"
+                                    Height="120"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    AcceptsReturn="True"
+                                    IsEnabled="{Binding IsEnable}"
+                                    Style="{StaticResource TextBoxMultiple}"
+                                    Text="{Binding HotelResultData.wSMSRemark, Mode=TwoWay}"
+                                    TextWrapping="Wrap"
+                                    VerticalScrollBarVisibility="Visible" />
                             </StackPanel>
                         </DockPanel>
 
                     </DockPanel>
                 </DockPanel>
                 <DockPanel Margin="10,2,0,0" DockPanel.Dock="Left">
-                    <TextBlock DockPanel.Dock="Top"
-                                            FontWeight="Bold" Margin="10,5,0,0"
-                                            Style="{StaticResource TextStyle_Data}"
-                                            Text="{x:Static lang:Lang.wCreateDate}" />
-                    <Border DockPanel.Dock="Top" BorderBrush="Black" Margin="10,0,5,0" BorderThickness="0,2,0,0"/>
+                    <TextBlock
+                        Margin="10,5,0,0"
+                        DockPanel.Dock="Top"
+                        FontWeight="Bold"
+                        Style="{StaticResource TextStyle_Data}"
+                        Text="{x:Static lang:Lang.wCreateDate}" />
+                    <Border
+                        Margin="10,0,5,0"
+                        BorderBrush="Black"
+                        BorderThickness="0,2,0,0"
+                        DockPanel.Dock="Top" />
                     <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
                 </DockPanel>
             </DockPanel>

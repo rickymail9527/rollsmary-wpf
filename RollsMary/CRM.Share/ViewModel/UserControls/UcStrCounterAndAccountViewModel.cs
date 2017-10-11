@@ -219,13 +219,14 @@ namespace CRM.Share.ViewModel.UserControls {
             }
             set {
                 Set(() => cmbOwnerText, ref __cmbOwnerText, value);
-                if (__tmpOwnerLst != null) {
-                    if (!string.IsNullOrEmpty(value))
-                        OwnerLst = new ObservableCollection<GetAgentAuthList_ByAgentCodeInResult>(__tmpOwnerLst.Where(obj => obj.wCName.ToLower().IndexOf(value.ToLower()) >= 0).ToList());
-                    else
-                        OwnerLst = new ObservableCollection<GetAgentAuthList_ByAgentCodeInResult>(__tmpOwnerLst);
-                }
-                RaisePropertyChanged("cmbOwnerText");
+                //ComboBox不需要過濾授權人
+                //if (__tmpOwnerLst != null) {
+                //    if (!string.IsNullOrEmpty(value))
+                //        OwnerLst = new ObservableCollection<GetAgentAuthList_ByAgentCodeInResult>(__tmpOwnerLst.Where(obj => obj.wCName.ToLower().IndexOf(value.ToLower()) >= 0).ToList());
+                //    else
+                //        OwnerLst = new ObservableCollection<GetAgentAuthList_ByAgentCodeInResult>(__tmpOwnerLst);
+                //}
+                //RaisePropertyChanged("cmbOwnerText");
             }
         }
 

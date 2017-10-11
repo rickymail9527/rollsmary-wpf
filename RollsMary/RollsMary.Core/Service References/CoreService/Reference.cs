@@ -9175,6 +9175,9 @@ namespace RollsMary.Core.CoreService {
         private string wCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCollectionPointCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCreatedByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9205,7 +9208,7 @@ namespace RollsMary.Core.CoreService {
         private string wRollexCompNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRollexCompNoField;
+        private int wRollexCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
@@ -9270,6 +9273,19 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.wCodeField, value) != true)) {
                     this.wCodeField = value;
                     this.RaisePropertyChanged("wCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCollectionPointCd {
+            get {
+                return this.wCollectionPointCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCollectionPointCdField, value) != true)) {
+                    this.wCollectionPointCdField = value;
+                    this.RaisePropertyChanged("wCollectionPointCd");
                 }
             }
         }
@@ -9405,7 +9421,7 @@ namespace RollsMary.Core.CoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRollexCompNo {
+        public int wRollexCompNo {
             get {
                 return this.wRollexCompNoField;
             }

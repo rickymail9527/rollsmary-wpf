@@ -79,7 +79,7 @@ namespace RollsMary.Operate.ViewModel.UserControls {
                         _image.StreamSource = _ms;
                         _image.EndInit();
                     }
-                    wPhoto = Share.Utils.AddWatermark(_image, LoginInfo.wUserId);
+                    wPhoto = Share.Utils.AddWatermark(_image, LoginInfo.wUserId,null);
                 }
             }
         }

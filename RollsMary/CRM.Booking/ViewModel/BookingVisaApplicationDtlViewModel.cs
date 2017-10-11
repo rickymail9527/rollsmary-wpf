@@ -25,7 +25,7 @@ using System.Windows;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-    public class BookingVisaApplicationDtlViewModel :BookingBase {
+    public class BookingVisaApplicationDtlViewModel : BookingBase {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
@@ -195,8 +195,9 @@ namespace CRM.Booking.ViewModel {
             //StatusUpdate(VisaBookingStatus);
             UcBookingDateVM.IsCancelVisible = true;
             UcBookingDateVM.IsCancelDebitVisible = true;
-            if (PassengerInfoListData != null && PassengerInfoListData.Count > 0)
-                Quantity = PassengerInfoListData.Where(obj => obj.wPassengerBookingStatus == "P" || obj.wPassengerBookingStatus == "C").Count();
+            //fixed  bug  --签证 退款 数量为零
+            //if (PassengerInfoListData != null && PassengerInfoListData.Count > 0)
+            //    Quantity = PassengerInfoListData.Where(obj => obj.wPassengerBookingStatus == "P" || obj.wPassengerBookingStatus == "C").Count();
 
             base.Run_RefundCommand();
         }
@@ -3196,7 +3197,7 @@ namespace CRM.Booking.ViewModel {
                 wReceiptNo = ReceiptNo,
                 wOrderNo = ActionBookingVisaDtlResultData.pBookingVisaResult.wOrderNo,
                 wTravelAgencyRid = ActionBookingVisaDtlResultData.pBookingVisaResult.wTravelAgencyRid.Equals(0) ? -1 : ActionBookingVisaDtlResultData.pBookingVisaResult.wTravelAgencyRid,
-                wApplyDt = ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt,
+                wApplyDt = DateTime.Now,
                 wPlaceOfIssue = PlaceOfIssue,
                 wRemark = string.IsNullOrEmpty(ActionBookingVisaDtlResultData.pBookingVisaResult.wRemark) ? string.Empty : ActionBookingVisaDtlResultData.pBookingVisaResult.wRemark,
                 wAdditionalExp = 0,

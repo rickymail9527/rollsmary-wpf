@@ -1642,7 +1642,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                             _ms = new MemoryStream();
                             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                            encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId)));
+                            encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId, null)));
                             encoder.Save(_ms);
                         } else {
                             _ms = new MemoryStream(obj.wFileData.Bytes);

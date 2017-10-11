@@ -429,6 +429,9 @@
     <None Include="Service References\OperateDbService\OperateDbService15.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\OperateDbService\OperateDbService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\OperateDbService\OperateDbService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -489,6 +492,9 @@
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.EOperateSettleProcessRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerFilterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -505,6 +511,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetEnquiryTranLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetIdentifyFaceRp.datasource">

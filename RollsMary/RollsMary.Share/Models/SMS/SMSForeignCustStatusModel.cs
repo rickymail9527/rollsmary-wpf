@@ -789,5 +789,13 @@ namespace RollsMary.Share.Models.SMS {
             }
             set { __wOnTableAmtStr = value; }
         }
+        public string wCRMAgentIdentity { get; set; }
+        public string wCRMAgentIdentityStr {
+            get {
+                //var _rtnStr = string.IsNullOrEmpty(wAgentType) ? "" : "<wtxtCustAgentType_" + wAgentType + ">";
+                return "<wtxtSysIdentity>" + "：" + "<wtxtCRMAgentIdentity_" + wCRMAgentIdentity + ">";
+            }
+            set { wCRMAgentIdentityStr = value; }
+        }
     }
 }

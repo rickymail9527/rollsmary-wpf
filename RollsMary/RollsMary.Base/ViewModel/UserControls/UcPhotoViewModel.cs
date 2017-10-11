@@ -13,6 +13,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 namespace RollsMary.Base.ViewModel.UserControls {
@@ -157,6 +158,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private bool __IsUseWaterMark = true;
+        public bool IsUseWaterMark {
+            get { return __IsUseWaterMark; }
+            set {
+                Set(() => IsUseWaterMark, ref __IsUseWaterMark, value);
+            }
+        }
 
         public string wCategory {
             get { return _wCategory; }
@@ -452,12 +460,30 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     }
                     //byte[] _bytes = Convert.FromBase64String(wBytePhoto);
                     var _image = new BitmapImage();
-                    using (var _ms = new MemoryStream(wBytePhoto)) {
+                    if (IsUseWaterMark) {
+                        BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(wBytePhoto);
+                        bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
+
+
+                        JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                        MemoryStream memoryStream = new MemoryStream();
+
+                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                        encoder.Save(memoryStream);
+
+                        memoryStream.Position = 0;
                         _image.BeginInit();
-                        _image.CacheOption = BitmapCacheOption.OnLoad; // here
-                        _image.StreamSource = _ms;
+                        _image.StreamSource = memoryStream;
                         _image.EndInit();
+                    } else {
+                        using (var _ms = new MemoryStream(wBytePhoto)) {
+                            _image.BeginInit();
+                            _image.CacheOption = BitmapCacheOption.OnLoad; // here
+                            _image.StreamSource = _ms;
+                            _image.EndInit();
+                        }
                     }
+
                     wUpdDt = __docResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
                     wPhoto = _image;
 

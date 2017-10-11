@@ -68,7 +68,7 @@
                 Orientation="Horizontal">
                 <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wCreateDateAt}" />
                 <TextBlock Margin="5,0,10,0" Style="{StaticResource TextStyle_Data}">
-                    <Run Text="{Binding HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt, StringFormat=yyyy-MM-dd}" />
+                    <Run Text="{Binding HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
                 </TextBlock>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
@@ -151,17 +151,17 @@
                         </TextBlock>
                         <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelChangeDateCheckInByBookingRoomIdResultData.wOrderNo, Mode=TwoWay}" />
                         <StackPanel
-                                IsEnabled="{Binding IsEnbleAllInfo}"
-                                Orientation="Horizontal"
-                                Visibility="{Binding IsVisibleUseExtraAllotment, Converter={StaticResource VisiblityConverter}}">
+                            IsEnabled="{Binding IsEnbleAllInfo}"
+                            Orientation="Horizontal"
+                            Visibility="{Binding IsVisibleUseExtraAllotment, Converter={StaticResource VisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}">
-                                    <Run Text="{x:Static lang:Lang.wUseExtraRoom}" />
+                                <Run Text="{x:Static lang:Lang.wUseExtraRoom}" />
                             </TextBlock>
                             <CheckBox IsChecked="{Binding IsUseExtraAllotment, Converter={StaticResource CharYOrNToBoolConverter}}" />
 
                             <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleUseUpAllotment, Converter={StaticResource VisiblityConverter}}">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wUseUpAllotment}" />
+                                    <Run Text="{x:Static lang:Lang.wUseUpAllotment}" />
                                 </TextBlock>
                                 <CheckBox Width="220" IsChecked="{Binding IsUseUpAllotment, Converter={StaticResource CharYOrNToBoolConverter}}" />
                             </StackPanel>
@@ -169,7 +169,7 @@
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
-                                    <Run Text="{x:Static lang:Lang.wReceiptNo}" />
+                            <Run Text="{x:Static lang:Lang.wReceiptNo}" />
                         </TextBlock>
                         <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelChangeDateCheckInByBookingRoomIdResultData.wCashReceiptNo, Mode=TwoWay}" />
                         <TextBlock Style="{StaticResource LabelStyle}">
@@ -198,9 +198,9 @@
                             Text="{Binding PreviousCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" />-->
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wChangeItemTotalCost}" />
                         <TextBox
-                                    IsEnabled="False"
-                                    Style="{StaticResource TextBoxDerivedStyle}"
-                                    Text="{Binding TotalCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            IsEnabled="False"
+                            Style="{StaticResource TextBoxDerivedStyle}"
+                            Text="{Binding TotalCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
@@ -214,12 +214,12 @@
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding HotelChangeDateCheckInByBookingRoomIdResultData.wEndtDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
                         <TextBlock Style="{StaticResource LabelStyle}">
-                                    <Run Text="{x:Static lang:Lang.wAmountChange}" />
+                            <Run Text="{x:Static lang:Lang.wAmountChange}" />
                         </TextBlock>
                         <TextBox
-                                    IsEnabled="{Binding IsEnabledAmountCtrl}"
-                                    Style="{StaticResource TextBoxDerivedStyle}"
-                                    Text="{Binding HotelChangeDateCheckInByBookingRoomIdResultData.wAmountChange, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}">
+                            IsEnabled="{Binding IsEnabledAmountCtrl}"
+                            Style="{StaticResource TextBoxDerivedStyle}"
+                            Text="{Binding HotelChangeDateCheckInByBookingRoomIdResultData.wAmountChange, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">
                                     <i:InvokeCommandAction Command="{Binding Path=ChangeAmountCmd}" CommandParameter="{Binding}" />
@@ -239,9 +239,9 @@
                             Text="{Binding DayOfStay, Mode=TwoWay}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCostChange}" />
                         <TextBox
-                                    IsEnabled="{Binding IsEnabledAmountCtrl}"
-                                    Style="{StaticResource TextBoxDerivedStyle}"
-                                    Text="{Binding HotelChangeDateCheckInByBookingRoomIdResultData.wCostChange, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                            IsEnabled="{Binding IsEnabledAmountCtrl}"
+                            Style="{StaticResource TextBoxDerivedStyle}"
+                            Text="{Binding HotelChangeDateCheckInByBookingRoomIdResultData.wCostChange, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">
                                     <i:InvokeCommandAction Command="{Binding Path=ChangeAmountCmd}" CommandParameter="{Binding}" />
@@ -259,8 +259,9 @@
                             Width="220"
                             DisplayDateEnd="{Binding NewEndStartDate, Mode=TwoWay}"
                             DisplayDateStart="{Binding NewStartStartDate, Mode=TwoWay}"
+                            Focusable="False"
                             IsEnabled="{Binding IsEnabled}"
-                            SelectedDate="{Binding StartDate, Mode=TwoWay, StringFormat=dd/MM/yyyy}"
+                            SelectedDate="{Binding StartDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}}"
                             Style="{StaticResource DatePickerStyle}" />
                         <TextBlock Padding="0,5,5,0" Style="{StaticResource LabelStyle}">
                             <Run Text="{x:Static lang:Lang.wCheckInDateChange}" />
@@ -269,7 +270,7 @@
                         <DatePicker
                             Width="220"
                             IsEnabled="False"
-                            SelectedDate="{Binding CheckInDateChange, Mode=TwoWay, StringFormat=dd/MM/yyyy}"
+                            SelectedDate="{Binding CheckInDateChange, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}}"
                             Style="{StaticResource DatePickerStyle}" />
                         <!--<TextBox
                             Width="220"
@@ -279,7 +280,7 @@
                             <i:Interaction.Behaviors>
                                 <basebehav:ClickSelectAllBehavior />
                             </i:Interaction.Behaviors>
-                        </TextBox>-->                      
+                        </TextBox>-->
                     </StackPanel>
 
                     <StackPanel
@@ -294,6 +295,7 @@
                             Width="220"
                             DisplayDateEnd="{Binding NewEndEndDate, Mode=TwoWay}"
                             DisplayDateStart="{Binding NewEndStartDate, Mode=TwoWay}"
+                            Focusable="False"
                             IsEnabled="{Binding IsEnableControl}"
                             SelectedDate="{Binding EndDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
                             Style="{StaticResource DatePickerStyle}" />
@@ -337,8 +339,7 @@
                         Style="{StaticResource StackPanelMargin}">
                         <StackPanel VerticalAlignment="Top" Orientation="Vertical">
 
-                            <StackPanel VerticalAlignment="Top" Orientation="Horizontal">
-                            </StackPanel>
+                            <StackPanel VerticalAlignment="Top" Orientation="Horizontal" />
                             <StackPanel VerticalAlignment="Top" Orientation="Horizontal">
                                 <TextBlock VerticalAlignment="Center" Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wRemarks}" />
@@ -396,7 +397,7 @@
                                 </TextBlock>
                                 <CheckBox Width="220" IsChecked="{Binding HotelChangeDateCheckInByBookingRoomIdResultData.UseBlackCard, Converter={StaticResource CharYOrNToBoolConverter}}" />
                             </StackPanel>
-                           
+
 
                             <StackPanel IsEnabled="{Binding IsEnbleAllInfo}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">

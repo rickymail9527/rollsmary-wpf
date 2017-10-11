@@ -213,6 +213,7 @@ namespace CRM.Booking.ViewModel {
             //}
             UCDebitDateVM.IsCancelVisible = true;
             UCDebitDateVM.IsCancelDebitVisible = true;
+            UCDebitDateVM.IsEnable = true;
             base.Run_RefundCommand();
         }
 

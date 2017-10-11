@@ -408,6 +408,11 @@ namespace RollsMary.Agent.ViewModel {
 
             }
 
+            if (AgentExtResult.wSunAppTransferLimit > 1000000) {
+                ShowMessage(DialogType.Error, Lang.msgSunAppTransferLimitError);
+                return false;
+            }
+
             if (!__IsAuthNeeded) {
                 Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.AGENTMEMBERCARDOTHER);
                 __IsAuthNeeded = false;
@@ -770,6 +775,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (_ucPhotoVM1 == null) {
                     _ucPhotoVM1 = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), true);
                     _ucPhotoVM1.borderThickness = 0;
+                    _ucPhotoVM1.IsUseWaterMark = true;
                     _ucPhotoVM1.IsAutoSave = true;
                 }
                 return _ucPhotoVM1;
@@ -783,6 +789,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (_ucPhotoVM2 == null) {
                     _ucPhotoVM2 = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), true);
                     _ucPhotoVM2.borderThickness = 0;
+                    _ucPhotoVM2.IsUseWaterMark = true;
                     _ucPhotoVM2.IsAutoSave = true;
                 }
                 return _ucPhotoVM2;
@@ -797,6 +804,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (_ucPhotoVM3 == null) {
                     _ucPhotoVM3 = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), true);
                     _ucPhotoVM3.borderThickness = 0;
+                    _ucPhotoVM3.IsUseWaterMark = true;
                     _ucPhotoVM3.IsAutoSave = true;
                 }
                 return _ucPhotoVM3;
@@ -811,6 +819,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (_ucPhotoVM4 == null) {
                     _ucPhotoVM4 = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), true);
                     _ucPhotoVM4.borderThickness = 0;
+                    _ucPhotoVM4.IsUseWaterMark = true;
                     _ucPhotoVM4.IsAutoSave = true;
                 }
                 return _ucPhotoVM4;
@@ -825,6 +834,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (_ucPhotoVM5 == null) {
                     _ucPhotoVM5 = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), true);
                     _ucPhotoVM5.borderThickness = 0;
+                    _ucPhotoVM5.IsUseWaterMark = true;
                     _ucPhotoVM5.IsAutoSave = true;
                 }
                 return _ucPhotoVM5;
@@ -2693,7 +2703,7 @@ namespace RollsMary.Agent.ViewModel {
                     wBindingSunAppTel = "",
                     wStoreOutOneTimeLimitAmt = Decimal.Zero,
                     wStoreOutPeriodLimitAmt = Decimal.Zero,
-                    wSunAppTransferLimit = 200000
+                    wSunAppTransferLimit = 1000000
                 };
                 #endregion
 
@@ -2803,7 +2813,7 @@ namespace RollsMary.Agent.ViewModel {
         private void UcNationVMCountry_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "EnteredCountry") {
                 if (UcNationVM.EnteredCountry != null && AgentExtResult != null && AgentDtlResult != null) {
-                   if (UcNationVM.EnteredCountry.wCountryCode != "CHN") {
+                    if (UcNationVM.EnteredCountry.wCountryCode != "CHN") {
                         AgentExtResult.wProvinceCode = "";
                         AgentExtResult.wProvinceDesc = "";
                         //AgentDtlResult.wProvince = "";
@@ -3088,7 +3098,7 @@ namespace RollsMary.Agent.ViewModel {
                             wStoreOutOneTimeLimitAmt = Decimal.Zero,
                             wStoreOutPeriodLimitAmt = Decimal.Zero,
                             wAgentTypeRemark = "EMPTY",
-                            wSunAppTransferLimit = 200000
+                            wSunAppTransferLimit = 1000000
 
                         };
 
