@@ -2707,4 +2707,13 @@
       <Column Name="wHasLabel" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.WriteRequestLog" Method="WriteRequestLog">
+    <Parameter Name="pIISName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pThreadID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pOperateName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pParams" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pTimeSpent" Type="System.TimeSpan" DbType="Time" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>

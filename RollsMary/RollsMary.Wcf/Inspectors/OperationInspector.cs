@@ -1,12 +1,14 @@
 ﻿using Newtonsoft.Json;
 using NLog;
+using RollsMary.Data.Infos.Base;
 using System;
-using System.ServiceModel.Channels;
 using System.ServiceModel.Dispatcher;
+using System.Threading;
 
 namespace RollsMary.Wcf.Inspectors {
 
     public class OperationInspector : IParameterInspector {
+        private int __threadID = 0;
         private const int MAX_LENGTH = 2000;
 
         public void AfterCall(string operationName, object[] outputs, object returnValue, object correlationState) {
@@ -32,9 +34,24 @@ namespace RollsMary.Wcf.Inspectors {
             }
 
             _log.Log(theEvent);
+
+            //--Write DB Log
+            BaseInfo _info = new BaseInfo();
+            new Thread(() => {
+                _info.WriteRequestLog(new Data.RequestModels.Base.WriteRequestLogRt() {
+                    pIISName = System.Environment.MachineName,
+                    pTheadID = __threadID,
+                    pType = "RESPONSE",
+                    pOperateName = operationName,
+                    pParams = (returnValue != null) ? theEvent.Properties["queryParms"].ToString() : "",
+                    pTimeSpent = correlationState is DateTime ? TimeSpan.Parse(theEvent.Properties["timeSpent"].ToString()) : new TimeSpan()
+                });
+            }).Start();
         }
 
         public object BeforeCall(string operationName, object[] inputs) {
+            __threadID = int.Parse(DateTime.Now.ToString("ffffff"));
+
             Logger _log = LogManager.GetLogger("requestLogger");
 
             LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
@@ -48,6 +65,19 @@ namespace RollsMary.Wcf.Inspectors {
             }
 
             _log.Log(theEvent);
+
+            //--Write DB Log
+            BaseInfo _info = new BaseInfo();
+            new Thread(() => {
+                _info.WriteRequestLog(new Data.RequestModels.Base.WriteRequestLogRt() {
+                    pIISName = System.Environment.MachineName,
+                    pTheadID = __threadID,
+                    pType = "REQUEST",
+                    pOperateName = operationName,
+                    pParams = (inputs != null && inputs.Length > 0) ? JsonConvert.SerializeObject(inputs) : "",
+                    pTimeSpent = new TimeSpan()
+                });
+            }).Start();
 
             return DateTime.Now;
         }

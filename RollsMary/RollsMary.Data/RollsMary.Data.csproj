@@ -1547,6 +1547,7 @@
     <Compile Include="RequestModels\Base\SetNameCardRt.cs" />
     <Compile Include="RequestModels\Base\SetTransferCentreRollBackRt.cs" />
     <Compile Include="RequestModels\Base\PostIpad3BORt.cs" />
+    <Compile Include="RequestModels\Base\WriteRequestLogRt.cs" />
     <Compile Include="RequestModels\BPlay\GetBPlayIOURowIDRt.cs" />
     <Compile Include="RequestModels\BPlay\GetBPlaySettleItemSetRt.cs" />
     <Compile Include="RequestModels\BPlay\GetAgentByCodeRt.cs" />

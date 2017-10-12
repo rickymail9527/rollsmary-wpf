@@ -616,6 +616,16 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public void WriteRequestLog(WriteRequestLogRt pRt) {
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.WriteRequestLog(pRt.pIISName, pRt.pTheadID, pRt.pType, pRt.pOperateName, pRt.pParams, pRt.pTimeSpent);
+                }
+            } catch (Exception) {
+
+            }
+        }
+
         //Function  =========================================================================
 
 
