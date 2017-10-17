@@ -690,6 +690,22 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => PLC_TopBarURL, ref __PLC_TopBarURL, value); }
         }
 
+        private bool __wCapitalRemarkChange = false;
+        public bool wCapitalRemarkChange {
+            get { return __wCapitalRemarkChange; }
+            set {
+                Set(() => wCapitalRemarkChange, ref __wCapitalRemarkChange, value);
+            }
+        }
+
+        private bool __wLeaveRemarkChange = false;
+        public bool wLeaveRemarkChange {
+            get { return __wLeaveRemarkChange; }
+            set {
+                Set(() => wLeaveRemarkChange, ref __wLeaveRemarkChange, value);
+            }
+        }
+
         private void OnRightBarClickCommand() {
             ShowPLCRightBar = !ShowPLCRightBar;
         }
@@ -1418,11 +1434,20 @@ namespace RollsMary.Place.ViewModel {
                 SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";
                 string _LeaveRemarkTraceID = Func.GenTraceID() + "LeaveRemark";
+                bool _isAddCapital = false;
+
                 if (_rp.msg == "" || _rp.msg == "OK") {
 
                     if (_rp != null && _rp.wCustWinLossRowID > 0) {
                         if (__capitalRemarkChangeList.Count() > 0) {
                             __capitalRemarkChangeList.ForEach(e => e.wCustWinLossTranRID = _rp.wCustWinLossRowID);
+                            wCapitalRemarkChange = true;
+
+                            foreach (GetRemark_PLACEResult changeDate in __capitalRemarkChangeList) {
+                                if (changeDate.RecordState == "I" && changeDate.wIsAddCapital == 'Y')
+                                    _isAddCapital = true;
+
+                            }
 
                             if (SaveCapitalRemarkChanges(__capitalRemarkChangeList.Where(s => s.wRemarkType == "CAPITAL").ToList(), _CapitalRemarkTraceID))
                                 __capitalRemarkChangeList.Clear();
@@ -1430,6 +1455,7 @@ namespace RollsMary.Place.ViewModel {
 
                         if (__leaveRemarkChangeList.Count() > 0) {
                             __leaveRemarkChangeList.ForEach(e => e.wCustWinLossTranRID = _rp.wCustWinLossRowID);
+                            wLeaveRemarkChange = true;
 
                             if (SaveLeaveRemarkChanges(__leaveRemarkChangeList.Where(s => s.wRemarkType == "LEAVE").ToList(), _LeaveRemarkTraceID))
                                 __leaveRemarkChangeList.Clear();
@@ -1456,15 +1482,17 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    if ((pSPActionType == 'I' || CustWinLossData.wStatus == 'C' || (pSPActionType == 'U' && (_isPotentialSMS || _isGamblersFollow))) && pSPActionType != 'D') {
-                        GetCustWinLossDataDiff();
-
-                        if ((IsUpdateDiffWithSMS() && PrevStatus == 'C') || PrevStatus != 'C' || CustWinLossData.wStatus != 'C') {
-                            var _diffStr = await GetCustWinLossSMSDiff();
-
-                            //if (pSPActionType != 'U' || (pSPActionType == 'U' && IsUpdateDiffWithSMS())) //OP#9140, R#31577
-                            ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr);
+                    if ((pSPActionType == 'I' || CustWinLossData.wStatus == 'C' || (pSPActionType == 'U' && (_isPotentialSMS || _isGamblersFollow)) || (pSPActionType == 'U' && _isAddCapital)) && pSPActionType != 'D') {
+                        string _diffStr = "";
+                        if (PrevStatus == 'C') {
+                            GetCustWinLossDataDiff();
+                            if (IsUpdateDiffWithSMS()) {
+                                GetCustWinLossSMSDiff();
+                            }
                         }
+
+                        //if (pSPActionType != 'U' || (pSPActionType == 'U' && IsUpdateDiffWithSMS())) //OP#9140, R#31577
+                        ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr);
                     }
 
                     if ((CustWinLossData.wStatus == 'C' || pSPActionType != 'D') && IsCalAgentTypeV2 == "Y")
@@ -1600,7 +1628,7 @@ namespace RollsMary.Place.ViewModel {
                 var _custWinLossRelatedRp = await __repository.GetCustWinLossRelated(CustWinLossData.RowID);
                 var _seq = _custWinLossRelatedRp.wLst.Count();
 
-                if (__capitalRemarkChangeList.Count() > 0 || __leaveRemarkChangeList.Count() > 0) {
+                if (wCapitalRemarkChange || wLeaveRemarkChange) {
                     var _rtn = "";
                     string wCapitalRemark = "";
                     string wLeaveRemark = "";
