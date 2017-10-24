@@ -279,7 +279,7 @@ namespace RollsMary.TeleBet.ViewModel {
             IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
             HideColumns = (IsEastBetNewFlow == "Y" ? "0,1,2,18" : "3,4,11,19");
             if (((ModelBase)ParamIn).bRefNo == "MAINPAGE") {
-                _spvm.UcList1VM.SelectedItem = _spvm.UcList1VM.ItemList.Where(x => x.Key == "208").FirstOrDefault();
+                _spvm.UcList1VM.SelectedItem = _spvm.UcList1VM.ItemList.Where(x => x.Key == (IsEastBetNewFlow == "Y" ? "208" : "8")).FirstOrDefault();
                 _spvm.wCheckBox1 = "Y";
             }
 
