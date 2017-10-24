@@ -1299,7 +1299,19 @@ namespace CRM.Data.Infos.Inventory {
                                         }
                                     }
                                 }
+
+                                // Recal Stock Invenotry
+                                List<GetStockSalesResult> _hdr = _dc.GetStockSales(_hdrRid).ToList();
+                                if (_hdr!=null && _hdr.Count() > 0) {
+                                    _hdr.ForEach(fe => fe.wUpdDt = DateTime.Now);
+                                    _hdr.ForEach(fe => fe.RecordState = "U");
+                                    _pXMLStr = Transform.ToXML(_hdr).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+
+                                    var _hdrRtn = _dc.SetStockSales(pXML, pRt.bMainCompNo, pRt.pCompNo, 0, "", ref pErrCode, ref pMsg).ToList();
+                                }
                             }
+
                             _ts.Complete();
                         }
 

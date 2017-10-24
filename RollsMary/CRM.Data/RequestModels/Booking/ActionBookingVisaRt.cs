@@ -26,7 +26,7 @@ namespace CRM.Data.RequestModels.Booking {
         public List<SeteVoucherResult> pVoucherResult { get; set; }
 
         [DataMember]
-        public AdditionalExpensesServiceCounter pAdditionalExpenseServiceCounter { get; set; }
+        public AdditionalExpensesServiceCounterRt pAdditionalExpenseServiceCounter { get; set; }
 
         [DataMember]
         public SetVisaCollectionResult pVisaCollectionResult { get; set; }

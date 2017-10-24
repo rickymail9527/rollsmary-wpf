@@ -85,7 +85,6 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         public async void LoadData() {
-            IsInitState = true;
             if (BookingRid <= 0) {
                 BookingRelatedExpTranData = new DataList<GetBookingRelatedExpTranLstResult>();
             }
@@ -99,7 +98,6 @@ namespace CRM.Share.ViewModel.UserControls {
                     pStatus = Status
                 };
                 GetBookingRelatedExpTranLstRp _u = await __repository.GetBookingRelatedExpTranLstAsync(_rt);
-
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         GetBookingRelatedExpTranLstResult[] _lst = _u.wLst;
@@ -116,7 +114,6 @@ namespace CRM.Share.ViewModel.UserControls {
                 throw _ex;
             } finally {
                 IsBusy = false;
-                IsInitState = false;
             }
         }
 

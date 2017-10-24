@@ -31,9 +31,7 @@
                 DataContext="{Binding UcPagerVM}" />
         </StackPanel>
         <DockPanel>
-            <DockPanel.Resources>
-                
-            </DockPanel.Resources>
+            <DockPanel.Resources />
             <b:ListViewEx
                 x:Name="lvHotelChangeCheckIn"
                 HorizontalAlignment="Stretch"
@@ -80,7 +78,7 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wReqStaff}" Header="{x:Static lang:Lang.wRequestedStaff}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAction, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_ACTION'}" Header="{x:Static lang:Lang.wAction}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAllotmentName}" Header="{x:Static lang:Lang.wAllotmentName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCurrencyName, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.wCurrency}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.wCurrency}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wTotalAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAmountChange, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmountChange}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wDayOfStay}" Header="{x:Static lang:Lang.wDayOfStay}" />
@@ -88,7 +86,7 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wNewEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCheckOutDate}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNo}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE_HOTEL'}" Header="{x:Static lang:Lang.wPaymentMethod}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wRequestedDepartment, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='DEPARTMENT'}" Header="{x:Static lang:Lang.wRequestedDepartment}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wRequestDeptCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='DEPARTMENT'}" Header="{x:Static lang:Lang.wRequestedDepartment}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdBy}" Header="{x:Static lang:Lang.wUpdBy}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />

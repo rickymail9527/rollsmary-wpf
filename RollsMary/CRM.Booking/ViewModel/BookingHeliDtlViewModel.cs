@@ -1040,7 +1040,7 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingHelicopterResultData = new ActionBookingHeliRt();
                 ActionBookingHelicopterResultData.pBookingResult = new SetBookingResult();
                 ActionBookingHelicopterResultData.pBookingHeliResult = new GetBookingHeliResult();
-                ActionBookingHelicopterResultData.pAdditionalExpenseServiceCounter = new AdditionalExpensesServiceCounter();
+                ActionBookingHelicopterResultData.pAdditionalExpenseServiceCounter = new AdditionalExpensesServiceCounterRt();
                 RemoveVoucherLstData = new ObservableCollection<SeteVoucherResult>();
 
                 IsVisAddMode = Visibility.Collapsed;
@@ -1148,8 +1148,12 @@ namespace CRM.Booking.ViewModel {
                         }
 
                         LoadHeliBookingDetailData(BookingHeliResultData);
-                        LoadPersonDetails(BookingHeliResultData.wBookingRid);
-                        LoadAdditionalExpenseDetails(BookingHeliResultData.wBookingRid);
+                        List<Task> _taskList = new List<Task>();
+                        _taskList.Add(Task.Factory.StartNew(() => LoadPersonDetails(BookingHeliResultData.wBookingRid)));
+                        _taskList.Add(Task.Factory.StartNew(() => LoadAdditionalExpenseDetails(BookingHeliResultData.wBookingRid)));
+                        Task.WaitAll(_taskList.ToArray());
+                        //LoadPersonDetails(BookingHeliResultData.wBookingRid);
+                        //LoadAdditionalExpenseDetails(BookingHeliResultData.wBookingRid);
 
                         //Related Document & Booking Related Expenses Transaction
                         if (BookingHeliResultData.wBookingRid > 0) {
@@ -1601,7 +1605,7 @@ namespace CRM.Booking.ViewModel {
 
                         tmpAdditionalExpenseInfo.RowID = result.RowID;
 
-                        tmpAdditionalExpenseInfo.wDebitDate = DateTime.Now;
+                        tmpAdditionalExpenseInfo.wDebitDate = result.wDebitDate; //DateTime.Now;
                         tmpAdditionalExpenseInfo.wDebitServiceCounter = result.wDebitServiceCounter;
                         tmpAdditionalExpenseInfo.wDebitAccount = result.wDebitAccount;
                         tmpAdditionalExpenseInfo.wDebitClient = result.wDebitClient;
@@ -1660,18 +1664,17 @@ namespace CRM.Booking.ViewModel {
                         ucAdditionalExpensesLstVM.AdditionalExpensesList = tmpAdditionalExpenseLst;
                     }
                 }
-                IsInitState = true;
+
                 SetAdditionalFee();
                 ShowAddionalExpInProgressMsg();
                 ShowAddionalExpInProgressMsg(true);
-                IsInitState = false;
             }
         }
 
         private async void LoadPersonDetails(long wBookingRid) {
             if (wBookingRid > 0) {
                 var response = await __repository.GetPassengerDetailsIdAsync(new GetPassengerDetailsByBookingIdRt() { pBookingRid = wBookingRid, pwType = "HELI", pwLangCd = LoginInfo.wUsrSysLang });
-                IsInitState = true;
+
                 List<SetPassengerDetailsResult> _setPassengerDetailsLst = new List<SetPassengerDetailsResult>();
                 if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                     GetPassengerDetailsByBookingIdResult = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(response.wLst);
@@ -1718,7 +1721,7 @@ namespace CRM.Booking.ViewModel {
                 } else {
                     OriginalGetPassengerDetailsByBookingIdResult = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>();
                 }
-                IsInitState = false;
+
             }
         }
 
@@ -1865,8 +1868,10 @@ namespace CRM.Booking.ViewModel {
                             VoucherLstData = new ObservableCollection<SeteVoucherResult>();
                             OldVoucherLstData = new ObservableCollection<SeteVoucherResult>();
                         }
-                        LoadPersonDetails(ActionBookingHelicopterResultData.pBookingHeliResult.wBookingRid);
-                        IsInitState = true;
+                        //LoadPersonDetails(ActionBookingHelicopterResultData.pBookingHeliResult.wBookingRid);
+                        List<Task> __task = new List<Task>();
+                        __task.Add(Task.Factory.StartNew(() => LoadPersonDetails(ActionBookingHelicopterResultData.pBookingHeliResult.wBookingRid)));
+                        Task.WaitAll(__task.ToArray());
                         LoadBookingDetailData();
                         PaymentMethod = ActionBookingHelicopterResultData.pBookingHeliResult.wPaymentMethod;
                         RemoveVoucherLstData.Clear();

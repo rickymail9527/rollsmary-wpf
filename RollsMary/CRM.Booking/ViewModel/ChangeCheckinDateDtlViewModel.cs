@@ -1344,12 +1344,17 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.txtMsgEditCheckOutDate);
                 return false;
             }
-
+            //只有新增的时候才可以修改入住和退房时间并且是提前入住和续房，才需要check房号
+            if (CheckRoomNumber() && ParamIn.bActionType == ActionType.INSERT && (wAction == "ECI" || wAction == "EX")) {
+                ShowMessage(DialogType.Caution, Lang.wRoomNumber);
+                return false;
+            }
             if (MessageBox.Show(Lang.msg_ConfirmChangeCheckIn, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
                 return true;
             } else {
                 return false;
             }
+
         }
 
         public override async void Run_SaveCommand() {
@@ -1482,10 +1487,12 @@ namespace CRM.Booking.ViewModel {
                                                 __chargeGuid = "";
                                                 decimal _chargAmount = 0;
                                                 if ((wAction == "ECI" || wAction == "EX") &&
+                                                    !UseAgencyAllotment &&
                                                     (HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "DC" || HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "CASH")) {
                                                     if (MessageBox.Show(Lang.Msg_AddAdditionExpConfForDC, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK))
                                                         await SetAdditionalExpensesServiceCounterAsync(10000000010012);
                                                 } else if ((wAction == "ECO" || wAction == "LC") &&
+                                                    !UseAgencyAllotment &&
                                                     (HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "DC" || HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "CASH")) {
                                                     bool _isRefund = IsHandlingFeeExisted(10011, 10000000010012);
                                                     int _tmp = 0;
@@ -1854,6 +1861,29 @@ namespace CRM.Booking.ViewModel {
 
             if (response.msg == "OK" && response.wLst?.Any() == true)
                 HotelCheckInLst = new ObservableCollection<GetHotelCheckInLstByHotelChangeRidResult>(response.wLst);
+        }
+        #endregion
+
+        #region Check  is RoomNumber existing within wStartDate and wEndtDate      
+        private bool CheckRoomNumber() {
+            try {
+                //房号，酒店，时间不为空
+                if (tempRoomBooking != null && !string.IsNullOrEmpty(tempRoomBooking.wRoomNo) && tempRoomBooking.wHotelRid > 0 && StartDate != null && EndDate != null) {
+                    GetRoomNoRt _rt = new GetRoomNoRt() {
+                        pFromDt = StartDate,
+                        pToDt = EndDate,
+                        pRoomNo = tempRoomBooking.wRoomNo,
+                        pHotelRid = tempRoomBooking.wHotelRid,
+                        pBookingRoomId = tempRoomBooking.RowID
+                    };
+                    GetRoomNoRp _u = __repository.CheckRoomNo(_rt);
+                    if (_u.wLst.Count() > 0 && _u.wLst[0].wCount > 0) {
+                        return true;
+                    }
+                }
+            } catch (Exception ex) {
+            }
+            return false;
         }
         #endregion
     }

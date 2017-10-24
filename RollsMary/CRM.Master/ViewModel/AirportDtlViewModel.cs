@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
@@ -258,9 +259,11 @@ namespace CRM.Master.ViewModel {
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 SetAirportRp _setAirportRp = __repository.SetAirport(rt, ParamIn.bActionType);
-                if (_setAirportRp.msg == "OK")
+                if (_setAirportRp.msg == "OK") {
+                    //机场更新 static AirportList 要重新Load 更新 AirportList
+                    Common.AirportList = null;
                     ShowMessage(DialogType.Information, string.Format("{0} {1} - {2}", "Airport ", ParamIn.bActionType.ToString(), Lang.Msg_SaveSuccess));
-                else
+                } else
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Airport ", ParamIn.bActionType.ToString(), _setAirportRp.msg));
 
             } catch (Exception ex) {

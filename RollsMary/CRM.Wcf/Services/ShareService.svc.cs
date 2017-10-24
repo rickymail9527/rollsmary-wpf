@@ -1178,6 +1178,23 @@ namespace CRM.Wcf.Services {
         }
         #endregion
 
+        #region get static AirportList
+        public GetAirportListForShareRp GetAirportList(GetAirportListForShareRt pRt) {
+            GetAirportListForShareRp _rp = new GetAirportListForShareRp();
+            string _msg = String.Empty;
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetAirportListForShare(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        #endregion
         private Tout Convert<Tin, Tout>(Tin obj) {
             return Newtonsoft.Json.JsonConvert.DeserializeObject<Tout>(Newtonsoft.Json.JsonConvert.SerializeObject(obj));
         }

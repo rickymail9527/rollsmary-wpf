@@ -21,7 +21,7 @@ namespace CRM.Data.RequestModels.Booking {
         public List<AdditionalExpensesResult> pAdditionalExpenses { get; set; }
 
         [DataMember]
-        public AdditionalExpensesServiceCounter pAdditionalExpenseServiceCounter { get; set; }
+        public AdditionalExpensesServiceCounterRt pAdditionalExpenseServiceCounter { get; set; }
 
         [DataMember]
         public List<GetShowTicketPriceByBookingShowIdResult> pShowTicketPriceLstResult { get; set; }

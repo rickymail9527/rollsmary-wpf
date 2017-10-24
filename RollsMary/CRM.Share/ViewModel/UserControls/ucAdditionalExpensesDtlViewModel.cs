@@ -1619,7 +1619,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 expenseSubTypeList.Add(new Option { Title = string.Empty, Key = "0" });
                 if (_expenseSubType.msg.Equals("OK") && _expenseSubType.wRecordCount > 0) {
                     ExpenseSubTypeResultLst = _expenseSubType.wLst.ToList();
-                    foreach (Share.ShareService.GetExpenseSubtypeResult result in ExpenseSubTypeResultLst)
+                    foreach (Share.ShareService.GetExpenseSubtypeResult result in ExpenseSubTypeResultLst.Where(obj => obj.wStatus == 'A'))
                         expenseSubTypeList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
                 }
                 ExpenseSubTypeLst = expenseSubTypeList;

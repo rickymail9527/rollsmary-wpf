@@ -90,7 +90,7 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}">
-                                <Run Text="{x:Static lang:Lang.wTicketType}" />
+                                <Run Text="{x:Static lang:Lang.wFerryTicketType}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
                             <ComboBox
@@ -255,13 +255,13 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}">
-                                <Run Text="{x:Static lang:Lang.wTicketType}" />
+                                <Run Text="{x:Static lang:Lang.wFerryTicketType}" />
                             </TextBlock>
                             <TextBlock
                                 Width="220"
                                 Margin="5,0,0,0"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding AllotmentsofFerryRecordResultData.wTicketType}" />
+                                Text="{Binding AllotmentsofFerryRecordResultData.wTicketTypeCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}">

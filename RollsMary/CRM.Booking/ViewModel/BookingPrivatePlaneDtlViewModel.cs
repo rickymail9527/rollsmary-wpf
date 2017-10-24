@@ -561,6 +561,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private List<PrivatePlaneRouteModel> __oldPrivatePlaneRouteList;
         private ObservableCollection<Option> __airportLst { get; set; }
 
         private ObservableCollection<Option> __bookingFlightTypeList;
@@ -676,6 +677,8 @@ namespace CRM.Booking.ViewModel {
                 Set(() => PrivatePlaneRouteList, ref __privatePlaneRouteList, value);
             }
         }
+
+        private List<SeteVoucherResult> __oldVoucherLstData;
 
         private ObservableCollection<SeteVoucherResult> __removeVoucherLstData;
         public ObservableCollection<SeteVoucherResult> RemoveVoucherLstData {
@@ -1233,6 +1236,14 @@ namespace CRM.Booking.ViewModel {
             get { return _isVisPaymentMethod_GC; }
             set { Set(() => IsVisPaymentMethod_GC, ref _isVisPaymentMethod_GC, value); }
         }
+
+        private UcPassengerInfoModel _ucPassengerInfoModelData;
+        public UcPassengerInfoModel UcPassengerInfoModelData {
+            get { return _ucPassengerInfoModelData; }
+            set {
+                Set(() => UcPassengerInfoModelData, ref _ucPassengerInfoModelData, value);
+            }
+        }
         #endregion PROPERTY
 
         #region CONSTRUCTOR
@@ -1279,6 +1290,23 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override bool Before_CloseCommand() {
+            if (!IsDirty) {
+                if (__setBookingPrivatePlaneOldData != null) {
+                    if (__setBookingPrivatePlaneOldData.wReceiptNo != ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wReceiptNo ||
+                       __setBookingPrivatePlaneOldData.wOrderNo != ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wOrderNo ||
+                       __setBookingPrivatePlaneOldData.wPlaneModel != ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPlaneModel ||
+                       __setBookingPrivatePlaneOldData.wHasWifi != ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wHasWifi ||
+                       __setBookingPrivatePlaneOldData.wIsSmoking != ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wIsSmoking ||
+                       __setBookingPrivatePlaneOldData.wNoOfServiceStaff != ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wNoOfServiceStaff ||
+                       __setBookingPrivatePlaneOldData.wTotalCost != ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wTotalCost ||
+                       __setBookingPrivatePlaneOldData.wRemark != ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wRemark ||
+                       __setBookingPrivatePlaneOldData.wIsUseBlackCard != ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wIsUseBlackCard ||
+                       __setBookingPrivatePlaneOldData.wBookingNo != ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingNo)
+                        IsDirty = true;
+                }
+            }
+            if (!IsDirty) IsDirty = ComparePrivatePlaneRouteLstChanges();
+            if (!IsDirty) IsDirty = CompareVoucherChanges();
             if (IsDirty && PrivatePlaneBookingStatus == "CO") {
                 Run_Ext4Command();
                 if (PrivatePlaneBookingStatus == "C") {
@@ -1403,7 +1431,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingPrivatePlaneResultData = new ActionBookingPrivatePlaneRt();
             ActionBookingPrivatePlaneResultData.pBookingResult = new BookingService.SetBookingResult();
             ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult = new GetBookingPrivatePlaneResult();
-            ActionBookingPrivatePlaneResultData.pAdditionalExpenseServiceCounter = new AdditionalExpensesServiceCounter();
+            ActionBookingPrivatePlaneResultData.pAdditionalExpenseServiceCounter = new AdditionalExpensesServiceCounterRt();
 
             // Default value set.
             ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wChangeOrderCount = 0;
@@ -1974,6 +2002,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgBookingDetailsCaption, ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
                 } else {
+                    IsInitState = true;
                     RemoveVoucherLstData = new ObservableCollection<BookingService.SeteVoucherResult>();
                     ShowMessage(DialogType.Information, Lang.booking_Show_Save_Success);
                     IsVisAddMode = Visibility.Visible;
@@ -2008,7 +2037,7 @@ namespace CRM.Booking.ViewModel {
                     _taskList.Add(Task.Factory.StartNew(() => LoadPersonDetails(_rp.pBookingRid.GetValueOrDefault())));
                     _taskList.Add(Task.Factory.StartNew(() => LoadPrivatePlaneRouteViewModel(BookingPrivatePlaneResultData.RowID)));
                     Task.WaitAll(_taskList.ToArray());
-
+                    IsInitState = true;
                     if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                         StatusText = GetStatusTextFromCode(PrivatePlaneBookingStatus);
                         ParamIn.bActionType = ActionType.UPDATE;
@@ -2065,6 +2094,7 @@ namespace CRM.Booking.ViewModel {
                         }
                         //Run_CloseCommand();   //关闭SMS窗口的时候不需要关闭大单
                     }
+                    IsInitState = false;
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgBookingDetailsCaption, ParamIn.bActionType.ToString(), ex.Message));
@@ -2219,7 +2249,7 @@ namespace CRM.Booking.ViewModel {
             if (ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult != null && ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult.Length > 0)
                 result = ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult.ToList();
             if (pRtn != null && pRtn.bData != null) {
-                UcPassengerInfoModel UcPassengerInfoModelData = pRtn.bData as UcPassengerInfoModel;
+                UcPassengerInfoModelData = pRtn.bData as UcPassengerInfoModel;
 
                 if (UcPassengerInfoModelData != null) {
                     SetPassengerDetailsResult _setPassengerDetailsResult = new SetPassengerDetailsResult();
@@ -2302,6 +2332,39 @@ namespace CRM.Booking.ViewModel {
                     return false;
             }
 
+            return false;
+        }
+
+        private bool ComparePrivatePlaneRouteLstChanges() {
+            if (PrivatePlaneRouteList == null && __oldPrivatePlaneRouteList != null && __oldPrivatePlaneRouteList.Count > 0)
+                return true;
+            if (__oldPrivatePlaneRouteList == null && PrivatePlaneRouteList != null && PrivatePlaneRouteList.Count > 0)
+                return true;
+            if (PrivatePlaneRouteList != null && __oldPrivatePlaneRouteList != null) {
+                if (PrivatePlaneRouteList.Count != __oldPrivatePlaneRouteList.Count) {
+                    return true;
+                } else {
+                    for (int i = 0; i < __oldPrivatePlaneRouteList.Count(); i++) {
+                        if (__oldPrivatePlaneRouteList[i].DepartureAirport != PrivatePlaneRouteList[i].DepartureAirport ||
+                            __oldPrivatePlaneRouteList[i].DepartureDateTime != PrivatePlaneRouteList[i].DepartureDateTime ||
+                            __oldPrivatePlaneRouteList[i].ArrivalAirport != PrivatePlaneRouteList[i].ArrivalAirport ||
+                            __oldPrivatePlaneRouteList[i].ArrivalDateTime != PrivatePlaneRouteList[i].ArrivalDateTime ||
+                            __oldPrivatePlaneRouteList[i].PrivatePlaneRoute.wIsReturn != PrivatePlaneRouteList[i].PrivatePlaneRoute.wIsReturn)
+                            return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        private bool CompareVoucherChanges() {
+            // Voucher check
+            if (VoucherLstData != null && __oldVoucherLstData != null && __oldVoucherLstData.Count != VoucherLstData.Count)
+                return true;
+            else {
+                if (RemoveVoucherLstData.Count > 0)
+                    return true;
+            }
             return false;
         }
 
@@ -2910,7 +2973,7 @@ namespace CRM.Booking.ViewModel {
                     foreach (GetAdditionalExpensesByBookingIdResult result in _additionalExpenseList.wLst) {
                         tmpAdditionalExpenseInfo = new AdditionalExpensesDetails();
                         tmpAdditionalExpenseInfo.RowID = result.RowID;
-                        tmpAdditionalExpenseInfo.wDebitDate = DateTime.Now;
+                        tmpAdditionalExpenseInfo.wDebitDate = result.wDebitDate; //DateTime.Now;
                         tmpAdditionalExpenseInfo.wDebitServiceCounter = result.wDebitServiceCounter;
                         tmpAdditionalExpenseInfo.wDebitAccount = result.wDebitAccount;
                         tmpAdditionalExpenseInfo.wDebitClient = result.wDebitClient;
@@ -2991,7 +3054,7 @@ namespace CRM.Booking.ViewModel {
 
                         tmpAdditionalExpenseInfo.RowID = result.RowID;
 
-                        tmpAdditionalExpenseInfo.wDebitDate = DateTime.Now;
+                        tmpAdditionalExpenseInfo.wDebitDate = result.wDebitDate; //DateTime.Now;
                         //tmpAdditionalExpenseInfo.wDebitServiceCounter = UcStrCounterAndAccountVM.wDebitStrCounter;
                         //tmpAdditionalExpenseInfo.wDebitAccount = UcStrCounterAndAccountVM.wDebitAccountName;
                         //tmpAdditionalExpenseInfo.wDebitClient = UcStrCounterAndAccountVM.wDebitClientAccountName;
@@ -3469,6 +3532,12 @@ namespace CRM.Booking.ViewModel {
                     CreateRouteList(_resp.wLst.ToList());
             } else
                 CreaNewPrivatePlaneRoutes();
+
+            __oldPrivatePlaneRouteList = PrivatePlaneRouteList.Select(x => {
+                var item = new PrivatePlaneRouteModel();
+                RollsMary.Share.Utils.CopyClassProperties(x, ref item);
+                return item;
+            }).ToList();
         }
 
         private void LoadPrivatePlaneRouteViewModelCopy(long pBookingPrivatePlaneRid) {
@@ -3537,6 +3606,12 @@ namespace CRM.Booking.ViewModel {
             } else {
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             }
+
+            __oldVoucherLstData = VoucherLstData.Select(x => {
+                var item = new SeteVoucherResult();
+                RollsMary.Share.Utils.CopyClassProperties(x, ref item);
+                return item;
+            }).ToList();
         }
 
         private void LockUnLockFields(string status) {

@@ -5,6 +5,6 @@ namespace CRM.Data.RequestModels.Master {
     [DataContract]
     public class ActionStrCounterRt : BaseRt {
         [DataMember]
-        public ActionStrCounterResult pResult { get; set; }       
+        public ActionStrCounterSubRt pResult { get; set; }       
     }
 }

@@ -108,7 +108,7 @@
                         <!--  到期日  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wValidDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryValidDate}" />
                         <!--  門票  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wTicketTypeCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}" Header="{x:Static lang:Lang.txtQueryTicketTypeCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wTicketTypeCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}" Header="{x:Static lang:Lang.wFerryTicketType}" />
                         <!--  航線  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.txtQueryRoute}" />
                         <!--  船票艙等  -->

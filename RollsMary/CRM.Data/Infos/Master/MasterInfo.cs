@@ -362,13 +362,13 @@ namespace CRM.Data.Infos.Master {
             }
         }
 
-        public static XmlDocument ToXMLForStrCounter(ActionStrCounterResult pTransferModel) {
+        public static XmlDocument ToXMLForStrCounter(ActionStrCounterSubRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionStrCounterResult>(pTransferModel, "ActionStrCounterResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionStrCounterSubRt>(pTransferModel, "ActionStrCounterResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {
@@ -839,13 +839,13 @@ namespace CRM.Data.Infos.Master {
             }
         }
 
-        public static XmlDocument ToXMLForClientSettings(ActionClientSettingResult pTransferModel) {
+        public static XmlDocument ToXMLForClientSettings(ActionClientSettingSubRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionClientSettingResult>(pTransferModel, "ActionClientSettingResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionClientSettingSubRt>(pTransferModel, "ActionClientSettingResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {
@@ -1314,13 +1314,13 @@ namespace CRM.Data.Infos.Master {
             }
         }
 
-        public static XmlDocument ToXML(ActionRoomAllotResult pTransferModel) {
+        public static XmlDocument ToXML(ActionRoomAllotSubRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionRoomAllotResult>(pTransferModel, "ActionRoomAllotResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionRoomAllotSubRt>(pTransferModel, "ActionRoomAllotResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {
@@ -1388,13 +1388,13 @@ namespace CRM.Data.Infos.Master {
         }
         #endregion
 
-        public static XmlDocument ToXMLForAllotmentHotel(ActionAllotHotelResult pTransferModel) {
+        public static XmlDocument ToXMLForAllotmentHotel(ActionAllotmentHotelSubRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionAllotHotelResult>(pTransferModel, "ActionAllotmentHotelResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionAllotmentHotelSubRt>(pTransferModel, "ActionAllotmentHotelResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {

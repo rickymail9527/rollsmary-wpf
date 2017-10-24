@@ -1155,6 +1155,20 @@ namespace CRM.Share.Service {
             }
         }
         #endregion
+
+        #region get static AirportList
+        public GetAirportListForShareRp GetAirportList(GetAirportListForShareRt pRt) {
+            GetAirportListForShareRp _rtn = new GetAirportListForShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAirportList(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
     }
 }
 

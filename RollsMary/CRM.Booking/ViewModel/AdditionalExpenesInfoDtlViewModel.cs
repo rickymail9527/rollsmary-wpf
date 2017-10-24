@@ -2328,8 +2328,8 @@ namespace CRM.Booking.ViewModel {
 
             actionBooking.pAdditionalExpenses = new GetAdditionalExpenseResult {
                 RowID = -1,
-                wBookingRid = -1,
-                wRoomBookingRid = -1,
+                wBookingRid = ucAdditionalExpensesDtlVM?.AdditionalExpensesModel?.pAdditionalExpensesDetails?.wBookingId ?? -1,
+                wRoomBookingRid = ucAdditionalExpensesDtlVM?.AdditionalExpensesModel?.pAdditionalExpensesDetails?.wRoomBookingRid ?? -1,
                 wBookingRefRid = -1,
                 wUnqualifiedRid = ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wUnqualifiedRid,
                 wStatus = ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wStatus,
@@ -2347,7 +2347,7 @@ namespace CRM.Booking.ViewModel {
                 wSeqNo = ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wSeqNo,
                 wTotalAmt = ucAdditionalExpensesDtlVM.TotalAmoumt,
                 wBookingStatus = "",
-                wRefNo = ""
+                wRefNo = "",
             };
 
             if (ucAdditionalExpensesDtlVM.IsShowExpenseTypeSetting) {

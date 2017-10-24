@@ -1539,7 +1539,7 @@ namespace CRM.Booking.ViewModel {
                     if (CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT)) {
                         string serviceCounterId = SysInfo.mSysTable.FirstOrDefault(p => p.wItemCode.Equals("CENTRAL_COUNTER")).wValue;
                         ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt() {
-                            pResult = new ActionHotelRequestResult()
+                            pResult = new ActionHotelRequestRt()
                         };
                         rt.pResult.pSetHotelBookingRequestResult = new SetHotelBookingRequestResult() {
                             RowID = 0,

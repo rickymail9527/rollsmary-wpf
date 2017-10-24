@@ -117,13 +117,13 @@ namespace CRM.Data.Infos.Agent {
             }
         }
 
-        private static XmlDocument ToXML(ActionAccountRelationshipsAnalysis pTransferModel) {
+        private static XmlDocument ToXML(ActionAccountRelationshipsAnalysisSubRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionAccountRelationshipsAnalysis>(pTransferModel, "ActionAccountRelationshipsAnalysisResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionAccountRelationshipsAnalysisSubRt>(pTransferModel, "ActionAccountRelationshipsAnalysisResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {

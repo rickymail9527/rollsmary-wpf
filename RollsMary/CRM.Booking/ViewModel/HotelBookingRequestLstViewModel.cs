@@ -675,7 +675,7 @@ namespace CRM.Booking.ViewModel {
                             StringBuilder _hotelRids = new StringBuilder();
 
                             ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt();
-                            rt.pResult = new ActionHotelRequestResult();
+                            rt.pResult = new ActionHotelRequestRt();
                             List<SetHotelBookingRequestDtlResult> setHotelBookingRequestDtlResultList = new List<SetHotelBookingRequestDtlResult>();
                             List<string> requestRefNoLst = new List<string>();
                             foreach (var hotelRequestDtl in GetHotelBookingRequestLst.Where(x => x.wIsSelected == true && x.wIsEligibleForReject == true)) {
@@ -809,7 +809,7 @@ namespace CRM.Booking.ViewModel {
                     if (GetHotelBookingRequestLst.Count > 0) {
                         StringBuilder _hotelRids = new StringBuilder();
                         ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt();
-                        rt.pResult = new ActionHotelRequestResult();
+                        rt.pResult = new ActionHotelRequestRt();
                         List<SetHotelBookingRequestDtlResult> setHotelBookingRequestDtlResultList = new List<SetHotelBookingRequestDtlResult>();
                         List<string> requestRefNoLst = new List<string>();
                         foreach (var hotelRequestDtl in GetHotelBookingRequestLst.Where(x => x.wIsSelected == true && x.wIsEligibleForReject == true)) {

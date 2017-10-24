@@ -117,6 +117,7 @@ namespace CRM.Booking.ViewModel {
                             IsType1 = true;
                             IsType5 = false;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                         case "T":
                             IsShow = false;
@@ -128,6 +129,7 @@ namespace CRM.Booking.ViewModel {
                             wRate = 0;
                             wTax = 0;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                         case "SC":
                             IsShow = true;
@@ -139,6 +141,7 @@ namespace CRM.Booking.ViewModel {
                             wRate = 0;
                             wTax = 0;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                         case "L":
                             IsShow = true;
@@ -150,6 +153,7 @@ namespace CRM.Booking.ViewModel {
                             wRate = 0;
                             wTax = 0;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                         case "CO":
                             IsShow = false;
@@ -158,6 +162,19 @@ namespace CRM.Booking.ViewModel {
                             IsType3AND4 = true;
                             IsType1 = false;
                             IsType5 = true;
+                            wRate = 0;
+                            wTax = 0;
+                            wRebatePrice = 0;
+                            break;
+                        case "CT":
+                            IsShow = false;
+                            IsStartEndDate = true;
+                            IsShowMsg = false;
+                            IsType3AND4 = false;
+                            IsType1 = false;
+                            IsType5 = false;
+                            IsTypeCT = true;
+                            wSellPrice = 0;
                             wRate = 0;
                             wTax = 0;
                             break;
@@ -171,6 +188,7 @@ namespace CRM.Booking.ViewModel {
                             wRate = 0;
                             wTax = 0;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                         default:
                             IsShow = false;
@@ -181,6 +199,7 @@ namespace CRM.Booking.ViewModel {
                             wRate = 0;
                             wTax = 0;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                     }
                 } else {
@@ -216,6 +235,15 @@ namespace CRM.Booking.ViewModel {
                 Set(() => IsType5, ref __isType5, value);
             }
         }
+
+        private bool __isTypeCT = false;
+        public bool IsTypeCT {
+            get { return this.__isTypeCT; }
+            set {
+                Set(() => IsTypeCT, ref __isTypeCT, value);
+            }
+        }
+
         private bool _IsShow;
         public bool IsShow {
             get { return this._IsShow; }
@@ -266,6 +294,14 @@ namespace CRM.Booking.ViewModel {
             get { return this.__wSellPrice; }
             set {
                 Set(() => wSellPrice, ref __wSellPrice, value);
+            }
+        }
+
+        private decimal __wRebatePrice;
+        public decimal wRebatePrice {
+            get { return this.__wRebatePrice; }
+            set {
+                Set(() => wRebatePrice, ref __wRebatePrice, value);
             }
         }
 
@@ -429,6 +465,7 @@ namespace CRM.Booking.ViewModel {
                 wRate = _paramInData.wRate;
                 wTax = _paramInData.wTax;
                 wSellPrice = _paramInData.wPrice;
+                wRebatePrice = _paramInData.wRebatePrice;
                 wCurrCode = _paramInData.wCurrCode;
                 UcUpdatedbyVM.wUpdByCName = _paramInData.wUpdByCName;
                 UcUpdatedbyVM.wUpdDt = _paramInData.wUpdDt;
@@ -495,7 +532,7 @@ namespace CRM.Booking.ViewModel {
                 } else if (IsType3AND4 && wSellAmt <= 0 && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wCost)));
                     return false;
-                } else if ((string.IsNullOrEmpty(UpdateFerryHelicopterTicketsCostResultData.wFerryClass) || UpdateFerryHelicopterTicketsCostResultData.wFerryClass.Trim() == "") && !IsType5 && !IsShowMsg) {
+                } else if ((string.IsNullOrEmpty(UpdateFerryHelicopterTicketsCostResultData.wFerryClass) || UpdateFerryHelicopterTicketsCostResultData.wFerryClass.Trim() == "") && !IsType5 && !IsShowMsg && !IsTypeCT) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wTravalClass)));
                     return false;
                 } else if (string.IsNullOrEmpty(wCurrCode) || wCurrCode.Trim() == "" && !IsShowMsg) {
@@ -503,6 +540,9 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if (TicketType == "CO" && wSellPrice < 1 && IsType5 && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wPrice)));
+                    return false;
+                } else if (IsTypeCT && wRebatePrice < 0) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRebatePrice)));
                     return false;
                 } else if (TicketType == "T" && IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.wMsgNoCal, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " ")));
@@ -550,6 +590,7 @@ namespace CRM.Booking.ViewModel {
                                 wTax = wTax,
                                 wRate = wRate,
                                 wPrice = wSellPrice,
+                                wRebatePrice = wRebatePrice,
                                 wStatus = UpdateFerryHelicopterTicketsCostResultData.wStatus,
                                 wCurrCode = wCurrCode,
                                 //wUpdBy = (long)LoginInfo.wUserRid,

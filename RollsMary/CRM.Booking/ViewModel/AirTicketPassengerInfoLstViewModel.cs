@@ -346,7 +346,7 @@ namespace CRM.Booking.ViewModel {
                 wOtherReason = string.Empty
             };
 
-            ActionPassengerResult _actionPassengerResult = new ActionPassengerResult();
+            ActionPassengerRt _actionPassengerResult = new ActionPassengerRt();
             _actionPassengerResult.pPassengerDetailsResult = _result;
             ActionPassengerDetailsRt _rt = new ActionPassengerDetailsRt();
             _rt.pResult = _actionPassengerResult;

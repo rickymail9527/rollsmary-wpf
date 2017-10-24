@@ -1422,7 +1422,7 @@ namespace CRM.Booking.ViewModel {
                 //long.TryParse(UcStrCounterAndAccountVM.wDebitClientAccount, out _wDebitClientName);
                 #region
                 ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt();
-                rt.pResult = new ActionHotelRequestResult();
+                rt.pResult = new ActionHotelRequestRt();
 
                 List<SetHotelBookingRequestDtlResult> setHotelBookingRequestDtlResultList = new List<SetHotelBookingRequestDtlResult>();
                 var createdByCounterRid = LoginInfo.wServiceCounterRid;

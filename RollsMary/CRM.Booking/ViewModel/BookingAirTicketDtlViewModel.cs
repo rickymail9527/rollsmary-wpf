@@ -398,7 +398,7 @@ namespace CRM.Booking.ViewModel {
         //Note : __originalSetPassengerTravelDocList is used to revert change in route when edit passenger info data again
         private List<GetAirTicketRouteLstResult> __originalPassengerRouteList { get; set; }
 
-        private List<GetAirTicketRouteLstResult> __passengerRouteList { get; set; }        
+        private List<GetAirTicketRouteLstResult> __passengerRouteList { get; set; }
 
         private List<long> __editedPassInfoLst;
         public List<long> EditedPassInfoLst {
@@ -919,6 +919,14 @@ namespace CRM.Booking.ViewModel {
         public Visibility IsVisPaymentMethod_GC {
             get { return _isVisPaymentMethod_GC; }
             set { Set(() => IsVisPaymentMethod_GC, ref _isVisPaymentMethod_GC, value); }
+        }
+
+        private GetPassengerDetailsByBookingId_BookingResult _passengerInfoData;
+        public GetPassengerDetailsByBookingId_BookingResult PassengerInfoData {
+            get { return _passengerInfoData; }
+            set {
+                Set(() => PassengerInfoData, ref _passengerInfoData, value);
+            }
         }
         #endregion PROPERTY
 
@@ -1641,7 +1649,7 @@ namespace CRM.Booking.ViewModel {
                             tmpAdditionalExpenseInfo = new AdditionalExpensesDetails();
 
                             tmpAdditionalExpenseInfo.RowID = result.RowID;
-
+                            tmpAdditionalExpenseInfo.wDebitDate = result.wDebitDate;
                             tmpAdditionalExpenseInfo.wDebitServiceCounter = result.wDebitServiceCounter;
                             tmpAdditionalExpenseInfo.wDebitAccount = result.wDebitAccount;
                             tmpAdditionalExpenseInfo.wDebitClient = result.wDebitClient;
@@ -2301,28 +2309,28 @@ namespace CRM.Booking.ViewModel {
 
             __editPassInfo = null;
             if (pPassengerInfoModelData != null) {
-                GetPassengerDetailsByBookingId_BookingResult _passInfo = new GetPassengerDetailsByBookingId_BookingResult();
-                _passInfo = pPassengerInfoModelData.GetPassengerDetailsResult;
-                if (_passInfo.wCrtDt == DateTime.MinValue) {
-                    _passInfo.wCrtDt = DateTime.Now;
-                    _passInfo.wCrtBy = LoginInfo.wUserRid.GetValueOrDefault();
+                PassengerInfoData = new GetPassengerDetailsByBookingId_BookingResult();
+                PassengerInfoData = pPassengerInfoModelData.GetPassengerDetailsResult;
+                if (PassengerInfoData.wCrtDt == DateTime.MinValue) {
+                    PassengerInfoData.wCrtDt = DateTime.Now;
+                    PassengerInfoData.wCrtBy = LoginInfo.wUserRid.GetValueOrDefault();
                 }
-                _passInfo.wBookingRid = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingRid;
-                _passInfo.wRefNo = ActionBookingAirTicketResultData.pBookingResult.wRefNo;
+                PassengerInfoData.wBookingRid = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingRid;
+                PassengerInfoData.wRefNo = ActionBookingAirTicketResultData.pBookingResult.wRefNo;
 
-                CheckPassengerRouteChanges(pPassengerInfoModelData.AirTicketRoutesResultList, _passInfo.wPassengerSeqNo.GetValueOrDefault(0));
+                CheckPassengerRouteChanges(pPassengerInfoModelData.AirTicketRoutesResultList, PassengerInfoData.wPassengerSeqNo.GetValueOrDefault(0));
 
                 // add route details
                 if (__airportList != null && __airportList.Count > 0) {
-                    List<GetAirTicketRouteLstResult> _passRoutes = __passengerRouteList.FindAll(x => x.wTypeRid == _passInfo.wPassengerSeqNo);
+                    List<GetAirTicketRouteLstResult> _passRoutes = __passengerRouteList.FindAll(x => x.wTypeRid == PassengerInfoData.wPassengerSeqNo);
                     if (_passRoutes != null && _passRoutes.Count > 0) {
                         GetAirTicketRouteLstResult _departureRoute = _passRoutes.Find(y => y.wLine == 1);
                         GetAirportListForBookingResult _departure = __airportList.Find(x => x.RowID == _departureRoute.wDepartureAirportRid);
                         if (_departure != null) {
-                            _passInfo.wDepartureAirport = _departure.wCode + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? _departure.wCName : _departure.wEName) + ", " + _departure.wCity;
+                            PassengerInfoData.wDepartureAirport = _departure.wCode + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? _departure.wCName : _departure.wEName) + ", " + _departure.wCity;
                             Option _class = TravelClassLst.Where(x => x.Key == _departureRoute.wClassCd).FirstOrDefault();
                             if (_class != null)
-                                _passInfo.wAirportTravelClass = _class.Title;
+                                PassengerInfoData.wAirportTravelClass = _class.Title;
                         }
                         // last arrival / first return details
                         int _minReturnWline = _passRoutes.Where(y => y.wIsReturn == 'Y').Select(x => x.wLine).DefaultIfEmpty(0).Min();
@@ -2333,21 +2341,21 @@ namespace CRM.Booking.ViewModel {
                         long __arrivalRid = _passRoutes.Where(y => y.wLine == _wLine).Select(y => y.wArrivalAirportRid).FirstOrDefault();
                         GetAirportListForBookingResult _arrival = __airportList.Find(x => x.RowID == __arrivalRid);
                         if (_arrival != null)
-                            _passInfo.wArrivalAirport = _arrival.wCode + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? _arrival.wCName : _arrival.wEName) + ", " + _arrival.wCity;
+                            PassengerInfoData.wArrivalAirport = _arrival.wCode + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? _arrival.wCName : _arrival.wEName) + ", " + _arrival.wCity;
 
                         //Date
                         GetAirTicketRouteLstResult _returnArrival = _passRoutes.Find(y => y.wLine == _wLine);
                         if (_returnArrival != null)
-                            _passInfo.wReturnDepartureTime = _returnArrival.wTakeOffDt;
+                            PassengerInfoData.wReturnDepartureTime = _returnArrival.wTakeOffDt;
                     } else {
                         UcAirTicketRouteModel _departureRoute = UcRouteDetailsVM.AirRouteLst.ToList().Find(y => y.wLine == 1);
                         long _departureRid = _departureRoute.wDepartureAirportRid;
                         GetAirportListForBookingResult _departure = __airportList.Find(x => x.RowID == _departureRid);
                         if (_departure != null) {
-                            _passInfo.wDepartureAirport = _departure.wCode + ", " + _departure.wCName + ", " + _departure.wCity;
+                            PassengerInfoData.wDepartureAirport = _departure.wCode + ", " + _departure.wCName + ", " + _departure.wCity;
                             Option _class = TravelClassLst.Where(x => x.Key == _departureRoute.wClassCd).FirstOrDefault();
                             if (_class != null)
-                                _passInfo.wAirportTravelClass = _class.Title;
+                                PassengerInfoData.wAirportTravelClass = _class.Title;
                         }
                         // last arrival / first return details
                         int _minReturnWline = UcRouteDetailsVM.AirRouteLst.Where(y => y.wIsReturn == 'Y').Select(x => x.wLine).DefaultIfEmpty(0).Min();
@@ -2358,27 +2366,27 @@ namespace CRM.Booking.ViewModel {
                         long __arrivalRid = UcRouteDetailsVM.AirRouteLst.Where(y => y.wLine == _wLine).Select(q => q.wArrivalAirportRid).FirstOrDefault();
                         GetAirportListForBookingResult _arrival = __airportList.Find(x => x.RowID == __arrivalRid);
                         if (_arrival != null)
-                            _passInfo.wArrivalAirport = _arrival.wCode + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? _arrival.wCName : _arrival.wEName) + ", " + _arrival.wCity;
+                            PassengerInfoData.wArrivalAirport = _arrival.wCode + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? _arrival.wCName : _arrival.wEName) + ", " + _arrival.wCity;
 
                         //Date
                         UcAirTicketRouteModel _returnArrival = UcRouteDetailsVM.AirRouteLst.ToList().Find(y => y.wLine == _wLine);
                         if (_returnArrival != null)
-                            _passInfo.wReturnDepartureTime = _returnArrival.wTakeOffDt;
+                            PassengerInfoData.wReturnDepartureTime = _returnArrival.wTakeOffDt;
                     }
 
-                    PassengerInfoListData.Add(_passInfo);
+                    PassengerInfoListData.Add(PassengerInfoData);
 
                     __isPassengerInfoCO = PassengerInfoListData.Any(q => q.wPassengerBookingStatus == "CO" && EditedPassInfoLst.Contains(q.RowID));
                     __isPassengerInfoRF = PassengerInfoListData.Any(q => q.wPassengerBookingStatus == "RF" && EditedPassInfoLst.Contains(q.RowID));
                     __isPassengerInfoWT = PassengerInfoListData.Any(q => q.wPassengerBookingStatus == "WT" && EditedPassInfoLst.Contains(q.RowID));
 
                     //Note : OriginalPassengerInfoListData is used to revert change when edit passenger info data again
-                    if (!OriginalPassengerInfoListData?.Any(obj => obj.RowID == _passInfo.RowID) ?? false)
-                        OriginalPassengerInfoListData.Add(_passInfo);
+                    if (!OriginalPassengerInfoListData?.Any(obj => obj.RowID == PassengerInfoData.RowID) ?? false)
+                        OriginalPassengerInfoListData.Add(PassengerInfoData);
 
                     if (__setPassengerTravelDocList != null && __setPassengerTravelDocList.Count > 0) {
-                        __setPassengerTravelDocList.RemoveAll(x => x.wPassengerDetailsRid == _passInfo.wPassengerSeqNo);
-                        __setPassengerTravelDocList.RemoveAll(x => x.wPassengerDetailsRid == _passInfo.RowID);
+                        __setPassengerTravelDocList.RemoveAll(x => x.wPassengerDetailsRid == PassengerInfoData.wPassengerSeqNo);
+                        __setPassengerTravelDocList.RemoveAll(x => x.wPassengerDetailsRid == PassengerInfoData.RowID);
                     } else
                         __setPassengerTravelDocList = new List<BookingService.SetPassengerTravelDocResult>();
                     if (pPassengerInfoModelData.SetPassengerTravelDocResult != null && pPassengerInfoModelData.SetPassengerTravelDocResult.Count > 0)
@@ -3644,7 +3652,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SetAdditionalExpenseServiceCounter() {
-            ActionBookingAirTicketResultData.pAdditionalExpenseServiceCounterResult = new AdditionalExpensesServiceCounter();
+            ActionBookingAirTicketResultData.pAdditionalExpenseServiceCounterResult = new AdditionalExpensesServiceCounterRt();
             ActionBookingAirTicketResultData.pAdditionalExpenseServiceCounterResult.wAccountRequested = UcStrCounterAndAccountVM.wAccountRequested;
             ActionBookingAirTicketResultData.pAdditionalExpenseServiceCounterResult.wAssistantBooker = UcStrCounterAndAccountVM.ComboText;
             ActionBookingAirTicketResultData.pAdditionalExpenseServiceCounterResult.wAssistantBookerPhn = UcStrCounterAndAccountVM.wAssistantBookerPhn;

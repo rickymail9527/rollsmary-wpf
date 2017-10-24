@@ -94,6 +94,10 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
+            __spvm.UcDateVM.wDate = DateTime.Now.Date;
+            __spvm.UcDate2VM.wDate = DateTime.Now.Date;
+            __roomEndDateKey = DateTime.Now.Date;
+            __roomStartDateKey = DateTime.Now.Date;
             LoadData();
             base.Preload();
         }
@@ -115,7 +119,10 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
-
+            __spvm.UcDateVM.wDate = DateTime.Now.Date;
+            __spvm.UcDate2VM.wDate = DateTime.Now.Date;
+            __roomEndDateKey = DateTime.Now.Date;
+            __roomStartDateKey = DateTime.Now.Date;
             LoadData();
             base.Run_ResetCommand();
         }

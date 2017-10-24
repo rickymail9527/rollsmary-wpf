@@ -279,14 +279,14 @@ namespace CRM.Booking.ViewModel {
                         case "ST-CC": //Sun Travel-Credit Card
                             BookingFerryResultData.wExpAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
                             break;
-
                         default:
                             BookingFerryResultData.wExpAmt = 0;
                             break;
                     }
-                    if (TicketType != null && TicketType != "CO" && TicketType != "T")
+                    if (TicketType != null && TicketType != "CO" && TicketType != "T" && this.Cost == 0) {
                         UpdateCost();
-                    if (TicketType != null && TicketType == "T")
+                    }
+                    if (TicketType == "T" && this.Cost == 0)
                         this.Cost = this.TotalAmount.GetValueOrDefault();
                 }
             }
@@ -297,7 +297,7 @@ namespace CRM.Booking.ViewModel {
             get { return this.__unitPrice; }
             set {
                 Set(() => UnitPrice, ref __unitPrice, value);
-                if (TicketType != null && TicketType == "CO") {
+                if (TicketType == "CO") {
                     UpdateCostforTickettype5();
                 }
                 CalculateTotalAmt();
@@ -457,8 +457,12 @@ namespace CRM.Booking.ViewModel {
         public int? Quantity {
             get { return this.__quantity; }
             set {
+                decimal oldQuantity = __quantity.HasValue && __quantity.Value > 0 ? __quantity.Value : 1;
                 Set(() => Quantity, ref __quantity, value);
                 CalculateTotalAmt();
+                if (!__isInitState) {
+                    this.Cost = this.Cost / oldQuantity * (__quantity.HasValue ? __quantity.Value : 1);
+                }
             }
         }
 
@@ -467,12 +471,14 @@ namespace CRM.Booking.ViewModel {
             get { return __routeRID; }
             set {
                 Set(() => RouteRID, ref __routeRID, value);
-                if (TicketType != null && TicketType != "CO" && TicketType != "T") {
-                    UpdateUnitPrice();
-                    UpdateCost();
-                } else {
-                    this.UnitPrice = 0;
-                    this.Cost = 0;
+                if (!__isInitState) {
+                    if (TicketType != "CO" && TicketType != "T") {
+                        UpdateUnitPrice();
+                        UpdateCost();
+                    } else {
+                        this.UnitPrice = 0;
+                        this.Cost = 0;
+                    }
                 }
             }
         }
@@ -700,13 +706,13 @@ namespace CRM.Booking.ViewModel {
                     if (TicketType != null && TicketType != "CO" && TicketType != "T") {
                         UpdateUnitPrice();
                         UpdateCost();
-                    } else if (TicketType != null && TicketType == "CO") {
+                    } else if (TicketType == "CO") {
                         UpdateCostforTickettype5();
                     } else {
                         this.UnitPrice = 0;
                         this.Cost = 0;
                     }
-                    if (TicketType != null && TicketType == "T")
+                    if (TicketType == "T")
                         this.Cost = this.TotalAmount.GetValueOrDefault();
                 }
             }
@@ -782,6 +788,14 @@ namespace CRM.Booking.ViewModel {
             get { return _passengerInfoModelData; }
             set {
                 Set(() => PassengerInfoModelData, ref _passengerInfoModelData, value);
+            }
+        }
+
+        private string _passengerStatus;
+        public string PassengerStatus {
+            get { return _passengerStatus; }
+            set {
+                Set(() => PassengerStatus, ref _passengerStatus, value);
             }
         }
 
@@ -1441,7 +1455,7 @@ namespace CRM.Booking.ViewModel {
                     if (TicketType != null && TicketType != "CO" && TicketType != "T") {
                         UpdateUnitPrice();
                         UpdateCost();
-                    } else if (TicketType != null && TicketType == "CO") {
+                    } else if (TicketType == "CO") {
                         UpdateCostforTickettype5();
                     }
                     break;
@@ -1569,7 +1583,7 @@ namespace CRM.Booking.ViewModel {
                         foreach (GetAdditionalExpensesByBookingIdResult result in _additionalExpenseList.wLst) {
                             tmpAdditionalExpenseInfo = new AdditionalExpensesDetails();
                             tmpAdditionalExpenseInfo.RowID = result.RowID;
-                            tmpAdditionalExpenseInfo.wDebitDate = DateTime.Now;
+                            tmpAdditionalExpenseInfo.wDebitDate = result.wDebitDate; //DateTime.Now;
                             tmpAdditionalExpenseInfo.wDebitServiceCounter = result.wDebitServiceCounter;
                             tmpAdditionalExpenseInfo.wDebitAccount = result.wDebitAccount;
                             tmpAdditionalExpenseInfo.wDebitClient = result.wDebitClient;
@@ -2096,7 +2110,7 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 if (result != null) {
-                    this.Cost = result.wSellingAmt;
+                    this.Cost = Quantity.HasValue && Quantity.Value > 0 ? (result.wSellingAmt * Quantity.Value) : 0;
                 } else {
                     this.Cost = 0;
                 }
@@ -2594,6 +2608,7 @@ namespace CRM.Booking.ViewModel {
 
         private void DeletePassengerInfo(object pRecord) {
             Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "BOOKINGCHECKINPASSENGERLST");
+            PassengerStatus = "T";
         }
 
         private UcPassengerInfoModel DoSetupPassengerInfoDetails(UcPassengerInfoModel pUcPassengerInfoModel,

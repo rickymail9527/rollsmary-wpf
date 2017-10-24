@@ -13,7 +13,7 @@ namespace CRM.Booking.Provider {
         public FerryTicketTypeSuggestionProvider() {
             RouteTicketTypeLst = Helper.Utils.GetLookupList("FERRY_TICKET_TYPE");
             if (RouteTicketTypeLst != null && RouteTicketTypeLst.ToList().Count > 0) {
-                RouteTicketTypeLst = new ObservableCollection<Option>(RouteTicketTypeLst.Where(obj => obj.Key != "CO"));
+                RouteTicketTypeLst = new ObservableCollection<Option>(RouteTicketTypeLst.Where(obj => obj.Key != "CO" && obj.Key != "CT"));
             }
         }
 

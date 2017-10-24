@@ -59,8 +59,8 @@ namespace CRM.Booking.ViewModel {
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY    
-        private ActionBookingRestaurant __actionBookingRestaurantData;
-        public ActionBookingRestaurant ActionBookingRestaurantData {
+        private ActionBookingRestaurantSubRt __actionBookingRestaurantData;
+        public ActionBookingRestaurantSubRt ActionBookingRestaurantData {
             get { return __actionBookingRestaurantData; }
             set {
                 Set(() => ActionBookingRestaurantData, ref __actionBookingRestaurantData, value);
@@ -636,7 +636,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 GetBookingRestaurantLstResult result = pRecord;
                 ActionBookingRestaurantRt _rt = new ActionBookingRestaurantRt();
-                ActionBookingRestaurantData = new ActionBookingRestaurant();
+                ActionBookingRestaurantData = new ActionBookingRestaurantSubRt();
                 ActionBookingRestaurantData.pBookingResult = new SetBookingResult();
                 ActionBookingRestaurantData.pSetBookingRestaurantResult = new GetBookingRestaurantResult();
 

@@ -5,6 +5,6 @@ namespace CRM.Data.RequestModels.Master {
     [DataContract]
     public class ActionRoomAllotRt : BaseRt {
         [DataMember]
-        public ActionRoomAllotResult pResult { get; set; }       
+        public ActionRoomAllotSubRt pResult { get; set; }       
     }
 }

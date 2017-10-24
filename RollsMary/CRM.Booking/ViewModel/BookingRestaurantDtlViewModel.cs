@@ -75,8 +75,8 @@ namespace CRM.Booking.ViewModel {
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
-        private ActionBookingRestaurant __actionBookingRestaurantResultData;
-        public ActionBookingRestaurant ActionBookingRestaurantResultData {
+        private ActionBookingRestaurantSubRt __actionBookingRestaurantResultData;
+        public ActionBookingRestaurantSubRt ActionBookingRestaurantResultData {
             get { return __actionBookingRestaurantResultData; }
             set {
                 Set(() => ActionBookingRestaurantResultData, ref __actionBookingRestaurantResultData, value);
@@ -607,7 +607,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             //Set_CommandEnable(CommandLst.SaveCommand, true);
-            ActionBookingRestaurantResultData = new ActionBookingRestaurant();
+            ActionBookingRestaurantResultData = new ActionBookingRestaurantSubRt();
             ActionBookingRestaurantResultData.pBookingResult = new SetBookingResult();
             ActionBookingRestaurantResultData.pSetBookingRestaurantResult = new GetBookingRestaurantResult();
 
@@ -755,7 +755,7 @@ namespace CRM.Booking.ViewModel {
                     IsBookingRestDetails = true;
                     IsNotCancelled = true;
                     BookingResultData = new GetBookingResult();
-                    ActionBookingRestaurant tempActionBookingRestaurantResultDataCopy = (ParamIn.bData as ActionBookingRestaurant);
+                    ActionBookingRestaurantSubRt tempActionBookingRestaurantResultDataCopy = (ParamIn.bData as ActionBookingRestaurantSubRt);
                     if (tempActionBookingRestaurantResultDataCopy != null) {
                         //Load 场馆及户口
                         LoadBookingDetailDataCopy(tempActionBookingRestaurantResultDataCopy);
@@ -866,7 +866,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 GetBookingRestaurantResult result = __oldSetBookingRestaurantResult;
                 ActionBookingRestaurantRt _rt = new ActionBookingRestaurantRt();
-                ActionBookingRestaurantResultData = new ActionBookingRestaurant();
+                ActionBookingRestaurantResultData = new ActionBookingRestaurantSubRt();
                 ActionBookingRestaurantResultData.pBookingResult = new SetBookingResult();
                 ActionBookingRestaurantResultData.pSetBookingRestaurantResult = new GetBookingRestaurantResult();
 
@@ -1100,7 +1100,7 @@ namespace CRM.Booking.ViewModel {
 
                             tmpAdditionalExpenseInfo.RowID = result.RowID;
 
-                            tmpAdditionalExpenseInfo.wDebitDate = DateTime.Now;
+                            tmpAdditionalExpenseInfo.wDebitDate = result.wDebitDate; //DateTime.Now;
 
                             tmpAdditionalExpenseInfo.wDebitServiceCounter = result.wDebitServiceCounter;
                             tmpAdditionalExpenseInfo.wDebitAccount = result.wDebitAccount;
@@ -1452,7 +1452,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void LoadBookingDetailDataCopy(ActionBookingRestaurant tempActionBookingRestaurantResultDataCopy) {
+        private void LoadBookingDetailDataCopy(ActionBookingRestaurantSubRt tempActionBookingRestaurantResultDataCopy) {
             if (tempActionBookingRestaurantResultDataCopy.pBookingResult != null) {
                 UcStrCounterAndAccountVM.IsEditMode = true;
                 // assign values to service counter user control

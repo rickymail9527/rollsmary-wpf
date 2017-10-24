@@ -315,14 +315,11 @@
                                         Width="220"
                                         Margin="5,0,0,0"
                                         DisplayMemberPath="Title"
-                                        IsEditable="True"
                                         IsEnabled="{Binding IsEnableOrderNo}"
-                                        IsTextSearchEnabled="True"
                                         ItemsSource="{Binding WifiLst}"
                                         SelectedIndex="0"
                                         SelectedValue="{Binding ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wHasWifi}"
-                                        SelectedValuePath="Key"
-                                        Text="{Binding WifiNameText, Mode=TwoWay}" />
+                                        SelectedValuePath="Key" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSmokingNonSmok}" />
@@ -330,13 +327,10 @@
                                         Width="220"
                                         Margin="5,0,0,0"
                                         DisplayMemberPath="Title"
-                                        IsEditable="True"
                                         IsEnabled="{Binding IsEnableOrderNo}"
-                                        IsTextSearchEnabled="True"
                                         ItemsSource="{Binding SmokingNoSmokingList}"
                                         SelectedValue="{Binding ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wIsSmoking, Mode=TwoWay}"
-                                        SelectedValuePath="Key"
-                                        Text="{Binding SmokingNameText, Mode=TwoWay}" />
+                                        SelectedValuePath="Key" />
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNoOfCustServRep}" />
                                     <TextBox
                                         Width="220"
@@ -422,7 +416,7 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseBlackCard}" />
-                                            <CheckBox Margin="5,0,200,0" IsChecked="{Binding ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wIsUseBlackCardActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wIsUseBlackCard, Converter={convert:BoolYNConverter}, Mode=TwoWay}" />
+                                            <CheckBox Margin="5,0,200,0" IsChecked="{Binding ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wIsUseBlackCard, Converter={convert:BoolYNConverter}, Mode=TwoWay}" />
                                         </StackPanel>
                                     </StackPanel>
                                 </StackPanel>

@@ -408,5 +408,12 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestByRid")]
         GetHotelRequestByRid_ShareRp GetHotelRequestByRid(GetHotelRequestByRid_ShareRt prt);
         #endregion
+
+        #region get static AirportList
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAirportList")]
+        GetAirportListForShareRp GetAirportList(GetAirportListForShareRt pRt);
+        #endregion
     }
 }

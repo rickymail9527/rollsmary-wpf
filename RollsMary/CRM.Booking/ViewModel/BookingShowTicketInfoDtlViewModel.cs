@@ -1712,7 +1712,7 @@ namespace CRM.Booking.ViewModel {
 
                         tmpAdditionalExpenseInfo.RowID = result.RowID;
 
-                        tmpAdditionalExpenseInfo.wDebitDate = DateTime.Now;
+                        tmpAdditionalExpenseInfo.wDebitDate = result.wDebitDate; //DateTime.Now;
                         //tmpAdditionalExpenseInfo.wDebitServiceCounter = UcStrCounterAndAccountVM.wDebitStrCounter;
                         //tmpAdditionalExpenseInfo.wDebitAccount = UcStrCounterAndAccountVM.wDebitAccountName;
                         //tmpAdditionalExpenseInfo.wDebitClient = UcStrCounterAndAccountVM.wDebitClientAccountName;

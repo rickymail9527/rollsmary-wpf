@@ -8,7 +8,6 @@ using System.Linq;
 
 namespace CRM.Share.Global {
     public static class Common {
-
         private static List<RouteModel> _mCRMRouteList;
         public static List<RouteModel> mCRMRouteList {
             get {
@@ -30,6 +29,23 @@ namespace CRM.Share.Global {
             set { _mCRMRouteList = value; }
         }
 
-        //private static 
+        private static GetAirportListForShareRp _airportList;
+        public static GetAirportListForShareRp AirportList {
+            get {
+                if (_airportList == null) {
+                    _airportList = new GetAirportListForShareRp();
+                    IShareRepository _shareRepository = new ShareRepository();
+                    GetAirportListForShareRp _u = _shareRepository.GetAirportList(new GetAirportListForShareRt());
+                    if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
+                        _airportList = _u;
+                    } else {
+                        _airportList = null;
+                    }
+                }
+                return _airportList;
+            }
+            set { _airportList = value; }
+        }
+
     }
 }
