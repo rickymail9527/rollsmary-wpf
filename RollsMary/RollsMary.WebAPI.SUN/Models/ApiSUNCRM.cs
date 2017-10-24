@@ -1,0 +1,988 @@
+﻿using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Xml.Serialization;
+
+namespace RollsMary.WebAPI.SUN.Models {
+
+    [Serializable]
+    [XmlRoot("ResultSet")]
+    public class SUNApiResponseBase {
+
+        //[JsonProperty(PropertyName = "ResponseCode")]
+        //public string ResponseCode { get; set; }
+
+        //[JsonProperty(PropertyName = "ErrorCode")]
+        //public string ErrorCode { get; set; }
+
+        [JsonProperty(PropertyName = "code")]
+        public string Code { get; set; }
+
+        [JsonProperty(PropertyName = "message")]
+        public string Message { get; set; }
+    }
+
+    public class AgentcodeInLstModel : SUNApiResponseBase {
+        public List<AgentcodeInLst> agent_list { get; set; }
+        public AgentcodeInLstModel() {
+            agent_list = new List<AgentcodeInLst>();
+            Code = "";
+            Message = "";
+        }
+
+    }
+
+    public class AgentcodeInLst {
+
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "agent_code")]
+
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "agent_name")]
+        public string wCName { get; set; }
+
+    }
+
+    #region GetAgentProfile
+
+    public class GetAgentProfileModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agent_code")]
+        public string wAgentcode_display { get; set; }
+
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "agent_name")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "agent_nickname")]
+        public string wNickName { get; set; }
+
+        [JsonProperty(PropertyName = "agent_level")]
+        public string wAccountType { get; set; }
+
+        [JsonProperty(PropertyName = "agent_level_name_tag")]
+        public agent_level_name_tag wagent_level_name_tag { get; set; }
+
+        [JsonProperty(PropertyName = "agent_identity_tag")]
+        public agent_identity_tag wagent_identity_tag { get; set; }
+
+        [JsonProperty(PropertyName = "agent_identity_detail_tag")]
+        public agent_identity_detail_tag wagent_identity_detail_tag { get; set; }
+
+        [JsonProperty(PropertyName = "agent_type_AP")]
+        public string wAgentTypeAp { get; set; }
+
+        [JsonProperty(PropertyName = "agent_type_tag")]
+        public List<agent_type_tag> wagent_type_tag { get; set; }
+
+        [JsonProperty(PropertyName = "has_direct_credit")]
+        public char? wIsDirectCreditAcc { get; set; }
+
+        [JsonProperty(PropertyName = "gender")]
+        public char wSex { get; set; }
+
+        [JsonProperty(PropertyName = "language")]
+        public string wlang1 { get; set; }
+
+        [JsonProperty(PropertyName = "nationality")]
+        public string wNationality { get; set; }
+
+        [JsonProperty(PropertyName = "dob")]
+        public DateTime? wBirthDate { get; set; }
+
+        [JsonProperty(PropertyName = "account_registration_date")]
+        public DateTime wCreateDate { get; set; }
+
+        [JsonProperty(PropertyName = "is_new_registered")]
+        public string wIsNewRegistered { get; set; }
+
+        [JsonProperty(PropertyName = "related_accounts")]
+        public string wRelationAc { get; set; }
+
+        [JsonProperty(PropertyName = "last_HL_checkin_date")]
+        public DateTime? wLastHLDate { get; set; }
+
+        [JsonProperty(PropertyName = "agent_representative_list")]
+        public List<agent_representative_list> wagent_representative_list { get; set; }
+
+        [JsonProperty(PropertyName = "uplevel_agent_code")]
+        public string wUpAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "uplevel_agent_name")]
+        public string wUpCName { get; set; }
+        //
+        [JsonProperty(PropertyName = "agent_hidden_boss")]
+        public string wHiddenBoss { get; set; }
+
+        [JsonProperty(PropertyName = "agent_hidden_boss_photo")]
+        public byte[] wHiddenBossPhoto { get; set; }
+        public GetAgentProfileModel() {
+            //agent_profile = new GetAgentProfileLst();
+            Code = "";
+            Message = "";
+        }
+
+    }
+
+    public class agent_level_name_tag {
+        [JsonProperty(PropertyName = "name")]
+        public string wAccountTypeName { get; set; }
+
+        [JsonProperty(PropertyName = "bg_color")]
+        public string wbg_color { get; set; }
+
+        [JsonProperty(PropertyName = "txt_color")]
+        public string wtxt_color { get; set; }
+
+    }
+
+    public class agent_identity_tag {
+        [JsonProperty(PropertyName = "name")]
+        public string wAccountTypeName { get; set; }
+
+        [JsonProperty(PropertyName = "bg_color")]
+        public string wbg_color { get; set; }
+
+        [JsonProperty(PropertyName = "txt_color")]
+        public string wtxt_color { get; set; }
+
+    }
+
+    public class agent_identity_detail_tag {
+        [JsonProperty(PropertyName = "name")]
+        public string wAccountTypeName { get; set; }
+
+        [JsonProperty(PropertyName = "bg_color")]
+        public string wbg_color { get; set; }
+
+        [JsonProperty(PropertyName = "txt_color")]
+        public string wtxt_color { get; set; }
+
+    }
+
+    public class agent_type_tag {
+        [JsonProperty(PropertyName = "name")]
+        public string wTitle { get; set; }
+
+        [JsonProperty(PropertyName = "bg_color")]
+        public string wbg_color { get; set; }
+
+        [JsonProperty(PropertyName = "txt_color")]
+        public string wtxt_color { get; set; }
+
+    }
+
+
+
+    public class agent_representative_list {
+        [JsonProperty(PropertyName = "team")]
+        public string wTeamName { get; set; }
+
+        [JsonProperty(PropertyName = "department")]
+        public string wDeptName { get; set; }
+
+        [JsonProperty(PropertyName = "members")]
+        public List<members> wMembers { get; set; }
+
+    }
+
+    public class members {
+        [JsonProperty(PropertyName = "name")]
+        public string wUsrCName { get; set; }
+
+        [JsonProperty(PropertyName = "phone")]
+        public string wPhone { get; set; }
+
+        [JsonProperty(PropertyName = "is_main_in_charge")]
+        public char wIsMainInCharge { get; set; }
+
+    }
+
+
+
+    #endregion
+
+    public class AgentImageModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "DocType")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "DocName")]
+        public string wDocName { get; set; }
+
+        [JsonProperty(PropertyName = "DocExtension")]
+        public string wwDocExt { get; set; }
+
+        [JsonProperty(PropertyName = "ImageBytes")]
+        public System.Data.Linq.Binary wFileData { get; set; }
+
+        public AgentImageModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentPerformanceModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "agent_type_AP")]
+        public string wAgentTypeAp { get; set; }
+
+        [JsonProperty(PropertyName = "monthly_rolling_list")]
+        public List<monthly_rolling_list> wmonthly_rolling_list { get; set; }
+
+        [JsonProperty(PropertyName = "highest_rolling_HKD")]
+        public decimal wHighestRollgHKD { get; set; }
+
+        [JsonProperty(PropertyName = "avg_rolling_HKD")]
+        public decimal wAvgRollingHKD { get; set; }
+
+        [JsonProperty(PropertyName = "credit_rolling_ratio")]
+        public decimal wCreditRollingRatio { get; set; }
+
+        [JsonProperty(PropertyName = "active_period_in_days")]
+        public decimal wActivePeriodInDays { get; set; }
+
+        [JsonProperty(PropertyName = "winloss_ratio_all")]
+        public decimal wWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "winloss_ratio_last_month")]
+        public decimal wWinLossRatioLastMth { get; set; }
+
+        [JsonProperty(PropertyName = "is_high_deposit_credit")]
+        public string wIsHighDepositCredit { get; set; }
+
+        [JsonProperty(PropertyName = "is_senior_account")]
+        public string wIsSeniorAc { get; set; }
+
+        [JsonProperty(PropertyName = "is_special_approved_credit")]
+        public string wIsSPappCredit { get; set; }
+
+        public AgentPerformanceModel() {
+            Code = "";
+            Message = "";
+        }
+
+    }
+
+    public class monthly_rolling_list {
+
+        [JsonProperty(PropertyName = "period")]
+        public string wYearMth { get; set; }
+
+        [JsonProperty(PropertyName = "rolling_amount_HKD")]
+        public decimal wRollingHKD { get; set; }
+
+
+    }
+
+    public class AgentCreditModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "is_large_deposit")]
+        public string wIsHighDeposit { get; set; }
+
+        [JsonProperty(PropertyName = "commission_condition_tags")]
+        public commission_condition_tags wcommission_condition_tags { get; set; }
+
+        [JsonProperty(PropertyName = "credit_amount_HKD")]
+        public decimal wTtlRealOutStanding { get; set; }
+
+        [JsonProperty(PropertyName = "expired_credit_amount_HKD")]
+        public decimal wTtlRealOutStanding_OD { get; set; }
+
+        [JsonProperty(PropertyName = "non_expired_credit_amount_HKD")]
+        public decimal wTtlRealOutStanding_N { get; set; }
+
+        [JsonProperty(PropertyName = "credit_tags")]
+        public List<credit_tags> wcredit_tags { get; set; }
+
+        public AgentCreditModel() {
+            Code = "";
+            Message = "";
+        }
+
+    }
+
+    public class commission_condition_tags {
+        [JsonProperty(PropertyName = "name")]
+        public string wCommCondition { get; set; }
+
+        [JsonProperty(PropertyName = "bg_color")]
+        public string wbg_color { get; set; }
+
+        [JsonProperty(PropertyName = "txt_color")]
+        public string wtxt_color { get; set; }
+
+    }
+
+    public class credit_tags {
+
+        [JsonProperty(PropertyName = "name")]
+        public string wTitle { get; set; }
+
+        [JsonProperty(PropertyName = "bg_color")]
+        public string wbg_color { get; set; }
+
+        [JsonProperty(PropertyName = "txt_color")]
+        public string wtxt_color { get; set; }
+    }
+
+    public class AgentCheckinModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "active_period_in_days")]
+        public int wActivePeriodInDays { get; set; }
+
+        [JsonProperty(PropertyName = "avg_checkin_stay_in_days")]
+        public int wAvgCheckinStayInDays { get; set; }
+
+        [JsonProperty(PropertyName = "avg_checkin_amount_HKD")]
+        public decimal wAvgCheckinAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "total_checkin_times")]
+        public int wCheckinCnt { get; set; }
+
+        [JsonProperty(PropertyName = "checkin_status_tags")]
+        public List<checkin_status_tags> wcheckin_status_tags { get; set; }
+
+
+        public AgentCheckinModel() {
+            Code = "";
+            Message = "";
+        }
+
+    }
+
+    public class checkin_status_tags {
+        [JsonProperty(PropertyName = "name")]
+        public string wTitle { get; set; }
+
+        [JsonProperty(PropertyName = "bg_color")]
+        public string wBGColor { get; set; }
+
+        [JsonProperty(PropertyName = "txt_color")]
+        public string wTextColor { get; set; }
+
+    }
+
+
+    #region GetAgentGamingProducts
+    public class GetAgentGamingProductsModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "product_dataset")]
+        public List<product_dataset> wproduct_dataset { get; set; }
+
+        [JsonProperty(PropertyName = "product_detail_dataset")]
+        public List<product_detail_dataset> wproduct_detail_dataset { get; set; }
+
+    }
+
+    public class product_dataset {
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "has_location")]
+        public char wHasLocation { get; set; }
+
+        [JsonProperty(PropertyName = "has_CNY")]
+        public char wHasCNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "has_APlay")]
+        public char wHasAPlay { get; set; }
+
+        [JsonProperty(PropertyName = "has_BPlay")]
+        public char wHasBPlay { get; set; }
+
+
+        [JsonProperty(PropertyName = "has_Operate")]
+        public char wHasOperate { get; set; }
+
+
+        [JsonProperty(PropertyName = "has_Telebet")]
+        public char wHasTelb { get; set; }
+
+    }
+
+    public class product_detail_dataset {
+
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "curr_code")]
+        public string wCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "type")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "winloss_ratio")]
+        public decimal wWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "winloss_ratio_last_mth")]
+        public decimal wWinLossRatio_LastMth { get; set; }
+
+    }
+    #endregion GetAgentGamingProducts
+
+    public class AgentExpensesModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "avg_expense_HKD")]
+        public decimal wAvgExpAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "eat_amount_HKD")]
+        public decimal wAmountHKD_eat { get; set; }
+
+        [JsonProperty(PropertyName = "stay_amount_HKD")]
+        public decimal wAmountHKD_stay { get; set; }
+
+        [JsonProperty(PropertyName = "transport_amount_HKD")]
+        public decimal wAmountHKD_tran { get; set; }
+
+        [JsonProperty(PropertyName = "shop_amount_HKD")]
+        public decimal wAmountHKD_shop { get; set; }
+
+        [JsonProperty(PropertyName = "entertain_amount_HKD")]
+        public decimal wAmountHKD_entertain { get; set; }
+
+        [JsonProperty(PropertyName = "suggest_comp_amount_HKD")]
+        public decimal wSuggestRefuneAmtHKD { get; set; }
+
+        public AgentExpensesModel() {
+            Code = "";
+            Message = "";
+        }
+
+    }
+
+    public class AgentLastActivityModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "last_transaction_datetime")]
+        public DateTime? wLastTranDt { get; set; }
+
+        [JsonProperty(PropertyName = "last_transaction_action_tag")]
+        public last_transaction_action_tag wlast_transaction_action_tag { get; set; }
+
+        [JsonProperty(PropertyName = "last_checkin_datetime")]
+        public DateTime? wLastCheckinDt { get; set; }
+
+        [JsonProperty(PropertyName = "last_checkin_days")]
+        public int wLastCheckinDays { get; set; }
+
+        [JsonProperty(PropertyName = "last_checkin_amount_HKD")]
+        public decimal wLastCheckinAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "last_checkin_winloss_HKD")]
+        public decimal wwLastCheckinWinLossHKD { get; set; }
+
+        [JsonProperty(PropertyName = "last_checkin_rolling_HKD")]
+        public decimal wLastCheckinWinLossHKD { get; set; }
+
+        [JsonProperty(PropertyName = "comp_times")]
+        public int wCRMCompTimes { get; set; }
+
+        [JsonProperty(PropertyName = "comp_amount_HKD")]
+        public decimal wCRMCompAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "deposit_withdraw_times_last_year")]
+        public int wDWTimesLastYear { get; set; }
+
+        [JsonProperty(PropertyName = "checkin_times_last_year")]
+        public int wCheckinTimesLastYear { get; set; }
+
+        [JsonProperty(PropertyName = "checkin_times_all")]
+        public int wCheckinTimesAll { get; set; }
+
+        [JsonProperty(PropertyName = "rolling_amount_HKD_last_year")]
+        public decimal wRollingHKDLastYear { get; set; }
+
+        [JsonProperty(PropertyName = "rolling_amount_HKD_all")]
+        public decimal wRollingHKDAll { get; set; }
+
+        [JsonProperty(PropertyName = "winloss_amount_HKD_last_year")]
+        public decimal wWinLossHKDLastYear { get; set; }
+
+        [JsonProperty(PropertyName = "winloss_amount_HKD_all")]
+        public decimal wWinLossHKDAll { get; set; }
+
+        public AgentLastActivityModel() {
+            Code = "";
+            Message = "";
+        }
+
+
+    }
+
+    public class last_transaction_action_tag {
+
+        [JsonProperty(PropertyName = "name")]
+        public string wLastTranAction_Title { get; set; }
+
+        [JsonProperty(PropertyName = "bg_color")]
+        public string wLastTranAction_TextColor { get; set; }
+
+        [JsonProperty(PropertyName = "txt_color")]
+        public string wLastTranAction_BGColor { get; set; }
+    }
+
+
+    public class AgentCheckinActivitiesModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "activities")]
+        public List<activitiestag> wactivities { get; set; }
+
+        public AgentCheckinActivitiesModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class activitiestag {
+
+        [JsonProperty(PropertyName = "company_no")]
+        public int wCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "company_name")]
+        public string wCompCName { get; set; }
+
+        [JsonProperty(PropertyName = "agent_code")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "agent_name")]
+        public string wAgentCName { get; set; }
+
+        [JsonProperty(PropertyName = "customer_name")]
+        public string wCustCName { get; set; }
+
+        [JsonProperty(PropertyName = "currency_code")]
+        public string wCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "currency_name")]
+        public string wCurrCodeCName { get; set; }
+
+        [JsonProperty(PropertyName = "type_AP")]
+        public string wAgentType { get; set; }
+
+        [JsonProperty(PropertyName = "rolling_amount")]
+        public decimal wRolling { get; set; }
+
+        [JsonProperty(PropertyName = "winloss")]
+        public decimal wWinLoss { get; set; }
+
+        [JsonProperty(PropertyName = "capital_amount")]
+        public decimal wCapitalAmt { get; set; }
+
+
+        [JsonProperty(PropertyName = "checkin_datetime")]
+        public DateTime? wStartTime { get; set; }
+
+        [JsonProperty(PropertyName = "checkout_datetime")]
+        public DateTime? wEndTime { get; set; }
+
+        [JsonProperty(PropertyName = "is_BPlay")]
+        public string wIsBPlay { get; set; }
+
+        [JsonProperty(PropertyName = "is_Telebet")]
+        public string wIsTelb { get; set; }
+
+        [JsonProperty(PropertyName = "is_Operation")]
+        public string wIsOperate { get; set; }
+
+        [JsonProperty(PropertyName = "customer_count")]
+        public int wCustCnt { get; set; }
+
+        [JsonProperty(PropertyName = "capital_remark")]
+        public List<capital_remark> wcapital_remark { get; set; }
+
+    }
+
+    public class capital_remark {
+        [JsonProperty(PropertyName = "date")]
+        public DateTime? wDate { get; set; }
+
+        [JsonProperty(PropertyName = "time")]
+        public string wTime { get; set; }
+
+        [JsonProperty(PropertyName = "io")]
+        public string wAction { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+
+    }
+
+    public class AgentFavoriteVIPHotelModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "VIP_rank1_name")]
+        public string wCName_R1 { get; set; }
+
+        [JsonProperty(PropertyName = "VIP_rank1_times")]
+        public int wCheckin_R1 { get; set; }
+
+        [JsonProperty(PropertyName = "VIP_rank2_name")]
+        public string wCName_R2 { get; set; }
+
+        [JsonProperty(PropertyName = "VIP_rank2_times")]
+        public int wCheckin_R2 { get; set; }
+
+        [JsonProperty(PropertyName = "VIP_rank3_name")]
+        public string wCName_R3 { get; set; }
+
+        [JsonProperty(PropertyName = "VIP_rank3_times")]
+        public int wCheckin_R3 { get; set; }
+
+        [JsonProperty(PropertyName = "VIP_rank4_name")]
+        public string wCName_R4 { get; set; }
+
+        [JsonProperty(PropertyName = "VIP_rank4_times")]
+        public int wCheckin_R4 { get; set; }
+
+        [JsonProperty(PropertyName = "VIP_rank5_name")]
+        public string wCName_R5 { get; set; }
+
+        [JsonProperty(PropertyName = "VIP_rank5_times")]
+        public int wCheckin_R5 { get; set; }
+
+        [JsonProperty(PropertyName = "hotel_rank1_name")]
+        public string wHotelName_R1 { get; set; }
+
+        [JsonProperty(PropertyName = "hotel_rank1_times")]
+        public int wHotelCheckin_R1 { get; set; }
+
+        [JsonProperty(PropertyName = "hotel_rank2_name")]
+        public string wHotelName_R2 { get; set; }
+
+        [JsonProperty(PropertyName = "hotel_rank2_times")]
+        public int wHotelCheckin_R2 { get; set; }
+
+        [JsonProperty(PropertyName = "hotel_rank3_name")]
+        public string wHotelName_R3 { get; set; }
+
+        [JsonProperty(PropertyName = "hotel_rank3_times")]
+        public int wHotelCheckin_R3 { get; set; }
+
+        [JsonProperty(PropertyName = "hotel_rank4_name")]
+        public string wHotelName_R4 { get; set; }
+
+        [JsonProperty(PropertyName = "hotel_rank4_times")]
+        public int wHotelCheckin_R4 { get; set; }
+
+        [JsonProperty(PropertyName = "hotel_rank5_name")]
+        public string wHotelName_R5 { get; set; }
+
+        [JsonProperty(PropertyName = "hotel_rank5_times")]
+        public int wHotelCheckin_R5 { get; set; }
+
+        public AgentFavoriteVIPHotelModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentTreeViewModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "sub_agent_list")]
+        public List<sub_agent_list> wsub_agent_list { get; set; }
+
+        public AgentTreeViewModel() {
+            Code = "";
+            Message = "";
+        }
+
+    }
+
+    public class sub_agent_list {
+        [JsonProperty(PropertyName = "sub_agent_level")]
+        public int wAgentLevel { get; set; }
+
+        [JsonProperty(PropertyName = "sub_agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "sub_agent_code")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "sub_agent_name")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "sub_agent_type_AP")]
+        public string wAgentType { get; set; }
+
+        [JsonProperty(PropertyName = "number_of_agent")]
+        public int wSubAgentCnt_Agent { get; set; }
+
+        [JsonProperty(PropertyName = "number_of_player")]
+        public int wSubAgentCnt_Player { get; set; }
+
+        [JsonProperty(PropertyName = "up_agent_codein")]
+        public string wUpAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "up_agent_code")]
+        public string wUpAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "up_agent_name")]
+        public string wUpCName { get; set; }
+
+
+    }
+
+
+    public class AgentScheduleModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "task_list")]
+        public List<task_list> wtask_list { get; set; }
+
+        public AgentScheduleModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class task_list {
+        [JsonProperty(PropertyName = "set")]
+        public string wSet { get; set; }
+
+        [JsonProperty(PropertyName = "datetime")]
+        public DateTime? wDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "end_datetime")]
+        public DateTime? wEndDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "category_type")]
+        public string wCategory { get; set; }
+
+        [JsonProperty(PropertyName = "category_name")]
+        public string wCategoryName { get; set; }
+
+        [JsonProperty(PropertyName = "location_name")]
+        public string wLocationName { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
+
+    }
+
+    public class AgentCommentModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "comment_list")]
+        public List<comment_list> comment_list { get; set; }
+
+        public AgentCommentModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class comment_list {
+        [JsonProperty(PropertyName = "type")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "rowId")]
+        public long rowId { get; set; }
+
+        [JsonProperty(PropertyName = "create_datetime")]
+        public DateTime? wCrtDt { get; set; }
+
+        [JsonProperty(PropertyName = "create_by")]
+        public long wCrtBy { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_datetime")]
+        public long wUpdBy { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_by")]
+        public string wUpdCName { get; set; }
+
+        [JsonProperty(PropertyName = "subject")]
+        public string wSubject { get; set; }
+
+        [JsonProperty(PropertyName = "comment")]
+        public string wContent { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string wComplaintStatus { get; set; }
+
+    }
+
+    public class AgentMeetUpModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "dataset")]
+        public List<MeetUpComment> wdataset { get; set; }
+
+        public AgentMeetUpModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class MeetUpComment {
+        [JsonProperty(PropertyName = "type")]
+        public string wCategory { get; set; }
+
+        [JsonProperty(PropertyName = "create_datetime")]
+        public DateTime? wCrtDt { get; set; }
+
+        [JsonProperty(PropertyName = "create_by")]
+        public string wCrtByName { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_datetime")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_by")]
+        public string wUpdByName { get; set; }
+
+        [JsonProperty(PropertyName = "subject")]
+        public string wSubject { get; set; }
+
+        [JsonProperty(PropertyName = "follow_list")]
+        public List<MeetUpCommentFollow> wfollow_list { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
+
+    }
+
+    public class MeetUpCommentFollow {
+        [JsonProperty(PropertyName = "comment")]
+        public string wComment { get; set; }
+
+        [JsonProperty(PropertyName = "create_datetime")]
+        public DateTime? wCrtDt { get; set; }
+
+        [JsonProperty(PropertyName = "create_by")]
+        public string wCrtByName { get; set; }
+    }
+
+    public class AgentPreferenceAndInterestModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "dataset")]
+        public List<AgentPreferenceAndInterestdataset> wdataset { get; set; }
+
+        public AgentPreferenceAndInterestModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentPreferenceAndInterestdataset {
+        [JsonProperty(PropertyName = "code")]
+        public string wMainCat { get; set; }
+
+        [JsonProperty(PropertyName = "expType")]
+        public string wMainCatName { get; set; }
+
+        [JsonProperty(PropertyName = "type")]
+        public string wCatName { get; set; }
+
+        [JsonProperty(PropertyName = "typeId")]
+        public string wCat { get; set; }
+
+        [JsonProperty(PropertyName = "nagative")]
+        public char? wCatIsNagative { get; set; }
+
+        [JsonProperty(PropertyName = "catgorySet")]
+        public List<AgentPreferenceAndInterestcatgorySet> wcatgorySet { get; set; }
+
+    }
+
+    public class AgentPreferenceAndInterestcatgorySet {
+
+        [JsonProperty(PropertyName = "category")]
+        public string wSubCatName { get; set; }
+
+        [JsonProperty(PropertyName = "subcategorySet")]
+        public List<AgentPreferenceAndInterestsubcategorySet> wsubcategorySet { get; set; }
+    }
+    public class AgentPreferenceAndInterestsubcategorySet {
+
+        [JsonProperty(PropertyName = "subcategory")]
+        public string wItemName { get; set; }
+
+        [JsonProperty(PropertyName = "subcategoryId")]
+        public string wItemCode { get; set; }
+
+        [JsonProperty(PropertyName = "sorting")]
+        public int wSeqNo { get; set; }
+    }
+
+    public class AgentShoppingRecordModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "dataset")]
+        public List<AgentShoppingRecordDataset> wdataset { get; set; }
+
+        public AgentShoppingRecordModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentShoppingRecordDataset {
+        [JsonProperty(PropertyName = "order_datetime")]
+        public DateTime? wOrderDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "purchase_order_no")]
+        public string wPurchaseOrderNo { get; set; }
+
+        [JsonProperty(PropertyName = "warehouse_name")]
+        public string wWarehouseName { get; set; }
+
+        [JsonProperty(PropertyName = "item_list")]
+        public List<AgentShoppingRecordItemList> wItemList { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_datetime")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_by")]
+        public string wUpdByName { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
+    }
+
+    public class AgentShoppingRecordItemList {
+        [JsonProperty(PropertyName = "name")]
+        public string wItemName { get; set; }
+
+        [JsonProperty(PropertyName = "qty")]
+        public int? wQty { get; set; }
+    }
+}
+

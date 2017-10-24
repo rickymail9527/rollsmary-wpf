@@ -1,0 +1,17 @@
+﻿CREATE PROCEDURE [spq].[GetSysTable_ByItemCode_SMS]
+(
+	/*
+	版面: SMS
+	Remark:	根據wItemCode獲取 [dbo].[mSysTable]的wValue
+
+	EXEC [spq].[GetSysTable_ByItemCode_SMS] 'SMS_ELITE_CHECKIN'
+	*/
+	@pItemCode	varchar(50)
+)
+AS
+BEGIN
+	SELECT RowID, wItemCode, wDesc, wValue
+		FROM [dbo].[mSysTable]
+		WHERE wItemCode = @pItemCode;
+
+END

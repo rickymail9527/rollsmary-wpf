@@ -1,0 +1,232 @@
+﻿<local:BaseCore
+    x:Class="CRM.Master.View.PersonTravelDocDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:current="clr-namespace:CRM.Master.View"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <StackPanel Margin="10,0,0,10" DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typePERSONTRAVELDOCDTL_Core}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <ResourceDictionary>
+                        <ResourceDictionary.MergedDictionaries>
+                            <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                        </ResourceDictionary.MergedDictionaries>
+                        <convert:CRMDateConverter x:Key="DateConverterKey" />
+                        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+                    </ResourceDictionary>
+                </DockPanel.Resources>
+                <StackPanel>
+                    <StackPanel.Resources>
+                        <Style
+                            x:Key="CrossButtonForDyn"
+                            BasedOn="{StaticResource ButtonStyle_ListView_Del}"
+                            TargetType="Button">
+                            <Setter Property="Margin" Value="0,0,5,0" />
+                            <Setter Property="HorizontalAlignment" Value="Right" />
+                        </Style>
+                        <Style x:Key="LabelStyle" TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="16" />
+                            <Setter Property="VerticalAlignment" Value="Top" />
+                            <Setter Property="Padding" Value="5" />
+                            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                            <Setter Property="TextAlignment" Value="Right" />
+                            <Setter Property="Width" Value="170" />
+                            <Setter Property="TextWrapping" Value="Wrap" />
+                        </Style>
+                        <Style
+                            x:Key="TextBoxDerivedStyle"
+                            BasedOn="{StaticResource TextBoxStyle}"
+                            TargetType="TextBox">
+                            <Setter Property="Width" Value="220" />
+                            <Setter Property="Margin" Value="5,0,0,0" />
+                        </Style>
+                    </StackPanel.Resources>
+                    <DockPanel IsEnabled="{Binding IsActive}">
+                        <StackPanel Margin="10,10,0,10" Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wPerson}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <TextBox
+                                    IsEnabled="False"
+                                    Style="{StaticResource TextBoxDerivedStyle}"
+                                    Text="{Binding PersonTravelResultData.wCName,StringFormat='#,#'.}"
+                                    Visibility="{Binding IsClientSettingInfo, Converter={StaticResource VisiblityConverter}}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wEnglishNamePinyin}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding PersonTravelResultData.wEnglishPinyin}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wIDType}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding PersonTraveldType}"
+                                    SelectedValue="{Binding PersonTravelResultData.wIDType, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wIDNo}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding PersonTravelResultData.wIDNo,StringFormat='#,#'.}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wIssueAt}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding PersonTraveIssueAt}"
+                                    SelectedValue="{Binding PersonTravelResultData.wIssueAt, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wExpiryDate}" />
+                                </TextBlock>
+                                <DatePicker
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    SelectedDate="{Binding wExpiryDate, Mode=TwoWay, Converter={StaticResource DateConverterKey}}"
+                                    Style="{StaticResource DatePickerStyle}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wRemark}" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding PersonTravelResultData.wRemark,StringFormat='#,#'.}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wStatus}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding PersonTravelStatus}"
+                                    SelectedValue="{Binding PersonTravelResultData.wStatus, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                        </StackPanel>
+                        <DockPanel Margin="10,0,0,10">
+                            <TextBlock
+                                Margin="10,7,0,0"
+                                DockPanel.Dock="Top"
+                                FontWeight="Bold"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wUploadDoc}" />
+                            <Border
+                                Margin="10,3,0,0"
+                                BorderBrush="Black"
+                                BorderThickness="1"
+                                DockPanel.Dock="Top" />
+                            <StackPanel
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                DockPanel.Dock="Top"
+                                Orientation="Horizontal">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.wSelectFile}" />
+                                <Button
+                                    VerticalAlignment="Center"
+                                    Command="{Binding AddFile}"
+                                    Style="{StaticResource GridAddButton}" />
+                                <Button
+                                    Margin="2,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Command="{Binding DeleteFile}"
+                                    Style="{StaticResource CrossButtonForDyn}"
+                                    Visibility="{Binding IsImageAvailable, Converter={StaticResource VisiblityConverter}}" />
+                            </StackPanel>
+                            <StackPanel
+                                Margin="10,0,0,0"
+                                AllowDrop="True"
+                                Background="Transparent"
+                                Orientation="Horizontal">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="Drop">
+                                        <ei:CallMethodAction MethodName="DropBox_Drop" TargetObject="{Binding}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="DragOver">
+                                        <ei:CallMethodAction MethodName="DropBox_DragOver" TargetObject="{Binding}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                                <Image
+                                    Width="{Binding ImageWidth}"
+                                    Height="{Binding ImageHeight}"
+                                    Cursor="Hand"
+                                    Source="{Binding Image}"
+                                    Stretch="Fill">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                                            <ei:CallMethodAction MethodName="TravelDocImage_MouseLeftButtonDown" TargetObject="{Binding}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </Image>
+                            </StackPanel>
+                        </DockPanel>
+                        <!--  Updated By User Control  -->
+                        <DockPanel Margin="10,0,0,10" DockPanel.Dock="Top">
+                            <TextBlock
+                                Margin="10,7,0,0"
+                                DockPanel.Dock="Top"
+                                FontWeight="Bold"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wCreateDate}" />
+                            <Border
+                                Width="auto"
+                                Margin="10,3,0,0"
+                                BorderBrush="Black"
+                                BorderThickness="1"
+                                DockPanel.Dock="Top" />
+                            <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" DockPanel.Dock="Top" />
+                        </DockPanel>
+                    </DockPanel>
+                </StackPanel>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

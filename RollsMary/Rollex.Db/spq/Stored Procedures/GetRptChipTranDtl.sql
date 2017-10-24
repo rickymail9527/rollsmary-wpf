@@ -1,0 +1,275 @@
+﻿/*
+	存碼細數報表
+*/
+CREATE PROCEDURE [spq].[GetRptChipTranDtl]
+(
+	--exec [spq].[GetRptChipTranDtl] 0, '1000010180', '10/28/2014', '06/3/2016', 'B', '', '', 'N', '', 0, 'zh-TW'
+	--exec [spq].[GetRptChipTranDtl] 0, '1000048718', '01/01/2017', '04/21/2017', 'G', '', '', 'N', '', 0, 'zh-TW'
+
+	@pCompNo		AS INT,
+	@pAgentCodeIn 	AS VARCHAR(14),
+	@pFDate			AS DATETIME,
+	@pTDate			AS DATETIME,
+	@pIBType		AS VARCHAR(5),
+	@pLineGrp 		AS NVARCHAR(10),
+	@pRefNo 		AS VARCHAR(15),
+	@pIsInternal	AS  VARCHAR(1) = 'N', --'Y' or 'N'
+	@pLocation		AS VARCHAR(50),
+	@pCustomerRID   AS INT = 0,
+	@pLang			AS	VARCHAR(5)='zh-TW'
+)
+AS
+BEGIN
+
+	SET NOCOUNT ON
+	DECLARE @sAmtUnit int = 10000
+    
+    CREATE TABLE #taChipTran
+    (
+    	wRowID				BIGINT IDENTITY (1, 1) NOT NULL,
+		wRptType			VARCHAR(1) NOT NULL,
+		wCompNo				INT NOT NULL,
+		wCageCodeIn			VARCHAR(14) NOT NULL,
+		wAgentCodeIn 		varchar(14) NOT NULL,
+		wTranDate			DATETIME NOT NULL DEFAULT GETDATE(),
+		wDepositor			NVARCHAR(50) NULL DEFAULT '',
+		wTranType 			varchar(2)	NULL DEFAULT '',
+		wType				VARCHAR(2)	NULL DEFAULT '',
+		wCSAmt				NUMERIC(18,4)	NULL,
+		wCRAmt				NUMERIC(18,4)	NULL,
+		wTranAmt			NUMERIC(18,4)	NOT NULL DEFAULT 0,
+		wBalAmt				NUMERIC(18,4)	NULL DEFAULT 0,
+		wRefNo 				varchar(15) NULL DEFAULT '',
+		wUpUserRid			BIGINT NULL DEFAULT '',
+		wRemark				NVARCHAR(MAX) NULL DEFAULT '',
+		wCnt				INT NOT NULL,
+		wCurrCode			VARCHAR(3),
+		wTelbCustomerID     VARCHAR(25)
+    )
+	
+
+	/*
+	-- For dbml
+	DECLARE @taChipTran TABLE
+    (
+    	wRowId				BIGINT IDENTITY (1, 1) NOT NULL,
+		wRptType			NVARCHAR(1) NOT NULL,
+		wCompName			NVARCHAR(10) NOT NULL,
+		wAgentCodeIn		varchar(14) NOT NULL,
+		wAgentCode          NVARCHAR(20) NOT NULL,
+		wAgentName			NVARCHAR(30) NOT NULL,
+		wTranDate			DATETIME NOT NULL DEFAULT GETDATE(),
+		wRefNo				varchar(15) NULL DEFAULT '',
+		wCSAmt				NUMERIC(18,4)	NULL,
+		wCRAmt				NUMERIC(18,4)	NULL,
+		wBalAmt				NUMERIC(18,4)	NULL DEFAULT 0,
+		wDepositor			NVARCHAR(50) NULL DEFAULT '',
+		wUpUserName			NVARCHAR(30) NOT NULL,
+		wUpUsrId			VARCHAR(15) NOT NULL,
+		wRemark				NVARCHAR(500) NULL DEFAULT '',
+		wCurrCode			VARCHAR(3),
+		wTelbCustomerID     VARCHAR(25)		
+    )
+
+	select * from @taChipTran					
+	return;
+	*/
+	--- temp getting CageCodeIn
+	DECLARE @sCageCodeIn VARCHAR(14)
+
+	SELECT TOP 1 @sCageCodeIn = mc.wCageCodeIn 
+	FROM dbo.mCage mc
+	WHERE mc.wCompNo = @pCompNo
+	--------------------------------
+
+
+	declare @sBFAmt NUMERIC(18,4)
+	declare @cuRowId bigint, @cuTranAmt NUMERIC(18,4), @cuBalAmt NUMERIC(18,4)
+
+	declare @exAgentList table (rAgentCodeIn varchar(14))
+	INSERT INTO @exAgentList(rAgentCodeIn)	SELECT rAgentCodeIn FROM dbo.fnCounterExcludeLineGrp(@pCompNo, @sCageCodeIn)
+
+	-- SHR_MODE ----------------------------------------------------------------
+    CREATE TABLE #sAgentCodeIn (
+    	wAgentCodeIn varchar(14)
+    )
+    
+    IF ISNULL(@pAgentCodeIn, '') != '' BEGIN
+	    DECLARE @sYearMth varchar(6)        
+        SELECT @sYearMth = CAST(YEAR(@pTDate) AS VARCHAR(4)) + CASE WHEN MONTH(@pTDate) < 10 THEN '0' ELSE '' END + CAST(MONTH(@pTDate) AS VARCHAR(2))     
+		IF dbo.fnSHRInterfaceOn(@pAgentCodeIn)  = 'Y' BEGIN
+    		INSERT INTO #sAgentCodeIn SELECT wAgentCodeIn FROM dbo.fnGetLevelListWithFilter(NULL, @sYearMth, 'N', 'N','',@pAgentCodeIn,'', 'Y')
+	   	END
+    END
+    --PRINT @sYearMth;
+    --SELECT * FROM #sAgentCodeIn;
+    --RETURN;
+    ----------------------------------------------------------------------------
+
+	IF (@pIBType = 'I' or @pIBType = 'B') BEGIN
+		INSERT INTO 
+			#taChipTran(wRptType,wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wDepositor, wTranType, wType, wCSAmt, wCRAmt, wTranAmt, wBalAmt, wRefNo, wUpUserRid, wRemark, wCnt,wCurrCode, wTelbCustomerID)
+		SELECT	'D', ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wCurDateTime,isnull(mc.wCustCName,'') as wDepositor, ct.wTranType, ct.wType, 
+					(CASE WHEN ct.wTranType = 'CS' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE NULL END) as wCSAmt, 
+					(CASE WHEN ct.wTranType = 'CR' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE NULL END) as wCRAmt, 
+					(CASE WHEN ct.wTranType = 'CS' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE isnull(ct.wCashChip + ct.wNNChip, 0) * -1 END) as wTranAmt, 
+					ct.wGrpTotAmt_Cash AS wBalAmt,
+					(CASE WHEN ct.wType = 'I' THEN isnull(wRefNo, '') ELSE '' END) as wRefNo, ct.wUpdBy, isnull(ct.wRemark,''), 1, ct.wCurrCode, ''
+				FROM eChipTran ct 
+						inner join mAgent a on ct.wAgentCodeIn = a.wAgentCodeIn
+						LEFT JOIN mCustomer mc on ct.wCustomerRid=mc.RowID
+				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
+					--AND a.wType IN ('AGENT','STORE','STOREC')
+					AND	ct.wCurDateTime between @pFDate and @pTDate
+					AND	ct.wType = @pIBType
+					AND (@pAgentCodeIn ='' OR ct.wAgentCodeIn = @pAgentCodeIn OR ct.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
+					AND	(@pLineGrp = '' OR a.wLineGrp = @pLineGrp
+							OR a.wViewGrp = @pLineGrp	--20170505  R#30577 加上wLineGrp處理
+						 )
+					AND (@pRefNo = '' OR ct.wRefNo = @pRefNo)
+					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn in (SELECT rAgentCodeIn FROM @exAgentList))
+					AND ct.wIsInternal = (case when @pIsInternal = 'Y' then ct.wIsInternal else @pIsInternal end)
+					
+	END
+	ELSE IF (@pIBType = 'TB') BEGIN
+		INSERT INTO 
+			#taChipTran(wRptType,wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wDepositor, wTranType, wType, wCSAmt, wCRAmt, wTranAmt, wBalAmt, wRefNo, wUpUserRid, wRemark, wCnt,wCurrCode, wTelbCustomerID)
+		SELECT	'D', ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wCurDateTime,isnull(mc.wCustCName,'') as wDepositor, ct.wTranType, ct.wType, 
+					(CASE WHEN ct.wTranType = 'CS' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE NULL END) as wCSAmt, 
+					(CASE WHEN ct.wTranType = 'CR' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE NULL END) as wCRAmt, 
+					(CASE WHEN ct.wTranType = 'CS' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE isnull(ct.wCashChip + ct.wNNChip, 0) * -1 END) as wTranAmt, 
+					ct.wGrpTotAmt_Cash AS wBalAmt,
+					(CASE WHEN ct.wType = 'I' THEN isnull(wRefNo, '') ELSE '' END) as wRefNo, ct.wUpdBy, isnull(ct.wRemark,''), 1, ct.wCurrCode, mc.wTelbCustomerID
+				FROM eCustomerChipTran ct 
+						inner join mAgent a on ct.wAgentCodeIn = a.wAgentCodeIn
+						LEFT JOIN mCustomer mc on ct.wCustomerRid=mc.RowID
+				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
+					--AND a.wType IN ('AGENT','STORE','STOREC')
+					AND	ct.wCurDateTime between @pFDate and @pTDate
+					AND	ct.wType = @pIBType
+					--AND (@pAgentCodeIn ='' OR ct.wAgentCodeIn = @pAgentCodeIn OR ct.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
+					AND (@pCustomerRID = 0 OR ct.wCustomerRid = @pCustomerRID)
+					AND	(@pLineGrp = '' OR a.wLineGrp = @pLineGrp 
+							OR a.wViewGrp = @pLineGrp	--20170505  R#30577 加上wLineGrp處理
+						)
+					AND (@pRefNo = '' OR ct.wRefNo = @pRefNo)
+					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn in (SELECT rAgentCodeIn FROM @exAgentList))
+					AND ct.wIsInternal = (case when @pIsInternal = 'Y' then ct.wIsInternal else @pIsInternal end)
+	END
+    ELSE IF (@pIBType = 'M' OR @pIBType = 'Y' OR @pIBType = 'S' OR @pIBType = 'F' OR @pIBType = 'O' OR @pIBType = 'H' OR @pIBType = 'G' ) BEGIN
+		INSERT INTO 
+			#taChipTran(wRptType,wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wDepositor, wTranType, wType, wCSAmt, wCRAmt, wTranAmt, wBalAmt, wRefNo, wUpUserRid, wRemark, wCnt, wCurrCode, wTelbCustomerID)
+		SELECT	'D', ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wCurDateTime,ISNULL(mc.wCustCName,'') AS wDepositor, ct.wTranType, ct.wType, 
+					(CASE WHEN ct.wTranType = 'CS' THEN ISNULL(ct.wAmount, 0) ELSE NULL END) AS wCSAmt, 
+					(CASE WHEN ct.wTranType = 'CR' THEN ISNULL(ct.wAmount, 0) ELSE NULL END) AS wCRAmt, 
+					(CASE WHEN ct.wTranType = 'CS' THEN ISNULL(ct.wAmount, 0) ELSE ISNULL(ct.wAmount, 0) * -1 END) AS wTranAmt, 
+					ct.wGrpTotAmt AS wBalAmt,
+					(CASE WHEN ct.wType = 'M' THEN ISNULL(wRefNo, '') 
+						  WHEN ct.wType = 'F' THEN ISNULL(wIOURefNo, '') ELSE '' END) AS wRefNo, ct.wUpdBy, ISNULL(ct.wRemark,''), 1, ct.wCurrCode, ''
+				FROM eCapitalTran ct 
+						INNER JOIN mAgent a ON ct.wAgentCodeIn = a.wAgentCodeIn
+						LEFT JOIN mCustomer mc ON ct.wCustomerRid=mc.RowID
+				WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)
+					--AND a.wType IN ('AGENT','STORE','STOREC')
+					AND	ct.wCurDateTime BETWEEN @pFDate AND @pTDate
+					AND	ct.wType = @pIBType
+					AND (@pAgentCodeIn ='' OR ct.wAgentCodeIn = @pAgentCodeIn OR ct.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
+					AND	(@pLineGrp = '' OR a.wLineGrp = @pLineGrp 
+							OR a.wViewGrp = @pLineGrp
+						)
+					AND (@pRefNo = '' OR ct.wRefNo = @pRefNo)
+					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn IN (SELECT rAgentCodeIn FROM @exAgentList))
+					AND ct.wIsInternal = (CASE WHEN @pIsInternal = 'Y' THEN ct.wIsInternal ELSE @pIsInternal END)
+    END
+	/* -- 計算前額, 每個交易既結餘, 已無需要
+	if @pRefNo = '' begin
+		INSERT INTO #taChipTran(wRptType, wCompNo, wAgentCodeIn, wTranDate, wTranAmt, wBalAmt, wUpUserRid, wCnt)
+		SELECT 'B', 0, ct.wAgentCodeIn, @pFDate,
+				SUM((CASE WHEN ct.wTranType = 'CS' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE isnull(ct.wCashChip + ct.wNNChip, 0) *-1 END)) as wTranAmt,
+				SUM((CASE WHEN ct.wTranType = 'CS' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE isnull(ct.wCashChip + ct.wNNChip, 0) *-1 END)) as wBalAmt,
+				1000000000 as wUpUserRid, 0
+			FROM eChipTran ct 
+				inner join mAgent a on ct.wAgentCodeIn = a.wAgentCodeIn
+			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
+				--AND a.wType IN ('AGENT','STORE','STOREC')
+				AND	ct.wCurDateTime < @pFDate
+				AND	ct.wType = @pIBType
+				AND (@pAgentCodeIn ='' OR ct.wAgentCodeIn = @pAgentCodeIn OR ct.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
+				AND	(@pLineGrp = '' OR a.wLineGrp = @pLineGrp)
+				AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn in (SELECT rAgentCodeIn FROM @exAgentList))
+				AND ct.wIsInternal = (case when @pIsInternal = 'Y' then ct.wIsInternal else @pIsInternal end)
+			GROUP BY ct.wAgentCodeIn
+
+		Set @cuBalAmt = isNUll((Select top 1 wBalAmt from #taChipTran where wRptType='B'),0)
+
+		DECLARE cuTran CURSOR local static read_only		
+		FOR 
+			SELECT wRowID, wTranAmt FROM #taChipTran where wRptType='D' order by wRefNo, wTranDate
+
+		OPEN cuTran
+		FETCH NEXT FROM cuTran INTO @cuRowId, @cuTranAmt
+		WHILE (@@FETCH_STATUS = 0)
+		BEGIN
+			set @cuBalAmt = @cuBalAmt + @cuTranAmt
+			Update #taChipTran set wBalAmt = @cuBalAmt where wRowId = @cuRowId
+
+			FETCH NEXT FROM cuTran INTO @cuRowId, @cuTranAmt
+		END
+		CLOSE cuTran
+		DEALLOCATE cuTran
+
+		INSERT INTO #taChipTran(wRptType, wCompNo, wAgentCodeIn, wTranDate, wBalAmt, wUpUserRid, wCnt)
+		SELECT 'S', 0, wAgentCodeIn, @pTDate, sum(wTranAmt), 1000000000 as wUpUserRid, sum(wCnt)
+			FROM #taChipTran
+			GROUP BY  wAgentCodeIn 
+	end
+*/
+	
+	if isnull(@pLang,'')=''
+		set @pLang='zh-TW'
+
+	CREATE TABLE #sCompanyList 
+	(
+		wCompNo			INT, 
+		wName			NVARCHAR(60),
+		wShortName		NVARCHAR(20), 
+		wCageCodeIn     VARCHAR(14),
+		wCageName       NVARCHAR(50),
+		wLocation		VARCHAR(50), 
+		wLocationName	NVARCHAR(60),
+		wLocationGrp	VARCHAR(15), 
+		wStatus			CHAR(1),
+		wLang			VARCHAR(15)
+	)
+
+
+	INSERT INTO #sCompanyList ( wCompNo, wName, wShortName, wCageCodeIn, wCageName, wLocation, wLocationName, wLocationGrp, wStatus, wLang)
+			EXEC spq.GetRptCompNameByLang  @pLang
+
+
+	SELECT 
+    	t.wRowId, t.wRptType, 
+		--isnull(comp.wShortName,'') as wCompName, 
+		ISNULL(c.wShortName,'') AS wCompName, 
+		t.wAgentCodeIn, a.wAgentCode, a.wCName AS wAgentName, t.wTranDate, t.wRefNo,
+		wCSAmt = (t.wCSAmt/@sAmtUnit), 
+        wCRAmt =-1 * (t.wCRAmt/@sAmtUnit), 
+        (t.wBalAmt/@sAmtUnit) AS wBalAmt, 
+		t.wDepositor, ISNULL(u.wCName,'') AS wUpUserName, ISNULL(u.wUsrId,'') AS wUpUsrId, t.wRemark,t.wCurrCode, t.wTelbCustomerID		
+	FROM #taChipTran t
+		INNER JOIN mAgent a ON t.wAgentCodeIn = a.wAgentCodeIn
+		--left join mCompany comp on t.wCompNo = comp.wCompNo 
+		LEFT JOIN mUsr u ON t.wUpUserRid = u.RowID
+		LEFT JOIN #sCompanyList c ON c.wCageCodeIn=t.wCageCodeIn 
+	--WHERE (@pRefNo <> '' or t.wAgentCodeIn IN (Select wAgentCodeIn from @taChipTran where wRptType='S' and wBalAmt<>0 and wCnt<>0))
+	WHERE (@pLocation='' OR c.wLocation=@pLocation)
+	ORDER BY a.wAgentCode, wRptType, wRefNo, wTranDate
+
+
+	IF OBJECT_ID('tempdb..#taChipTran') IS NOT NULL
+		DROP TABLE #taChipTran
+	IF OBJECT_ID('tempdb..#sAgentCodeIn') IS NOT NULL
+		DROP TABLE #sAgentCodeIn
+	IF OBJECT_ID('tempdb..#sCompanyList') IS NOT NULL
+		DROP TABLE #sCompanyList	  
+END

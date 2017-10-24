@@ -1,0 +1,106 @@
+﻿<local:BaseCore
+    x:Class="CRM.Master.View.VoucherLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries />
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.typeVOUCHERLST_Core}" />
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView
+                x:Name="pvVoucher"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <b:ListViewEx
+                    x:Name="lvVoucher"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
+                    b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
+                    b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
+                    b:GridViewSort.PagerObj="{Binding ElementName=lvVoucher}"
+                    ItemsSource="{Binding VoucherData}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single"
+                    Tag="VoucherData">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                Command="{Binding Path=DataContext.editVoucher, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <Button
+                                                Command="{Binding Path=DataContext.removeVoucher, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                CommandParameter="{Binding}"
+                                                IsEnabled="{Binding wVoucherStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='N'}"
+                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <!--  出票場館  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wVoucherCounterCName}" Header="{x:Static lang:Lang.txtQueryVoucherCounterCName}" />
+                            <!--  廳團  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wVoucherCorporateCName}" Header="{x:Static lang:Lang.txtQueryVoucherCorporateCName}" />
+                            <!--  消費券編號  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wVoucherRefNo}" Header="{x:Static lang:Lang.txtQueryVoucherRefNo}" />
+                            <!--  消費券種類  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wVoucherType, Converter={StaticResource CRMLookupConverter}, ConverterParameter='VOUCHER_TYPE'}" Header="{x:Static lang:Lang.txtQueryVoucherType}" />
+                            <!--  貨幣  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverter}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.txtQueryCurrCode}" />
+                            <!--  消費券價值  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wVoucherValue, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryVoucherValue}" />
+                            <!--  備註  -->
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wRemark}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <!--  消費券狀態  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wVoucherStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='VOUCHER_STATUS'}" Header="{x:Static lang:Lang.txtQueryVoucherStatus}" />
+                            <!--  經手人  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wUpdByCName"
+                                DisplayMemberBinding="{Binding wUpdByCName}"
+                                Header="{x:Static lang:Lang.wUpdBy}" />
+                            <!--  經手日期  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

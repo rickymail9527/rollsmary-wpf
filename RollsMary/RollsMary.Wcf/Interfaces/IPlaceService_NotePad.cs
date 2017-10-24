@@ -1,0 +1,259 @@
+﻿using RollsMary.Data.DataContext.PlaceContext;
+using RollsMary.Data.RequestModels.Base;
+using RollsMary.Data.RequestModels.Core;
+using RollsMary.Data.RequestModels.Place;
+using RollsMary.Wcf.Behaviors;
+using RollsMary.Wcf.ResponseModels.Base;
+using RollsMary.Wcf.ResponseModels.Core;
+using RollsMary.Wcf.ResponseModels.Place;
+using System.Collections.Generic;
+using System.ServiceModel;
+using System.ServiceModel.Web;
+
+namespace RollsMary.Wcf.Services {
+    // NOTE: You can use the "Rename" command on the "Refactor" menu to change the interface name "IPlaceService_NotePad" in both code and config file together.
+    [ServiceContract]
+    public interface IPlaceService_NotePad {
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetFloorPlan")]
+        GetFloorPlanRp GetFloorPlan(GetFloorPlanRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSysTable")]
+        GetSysTableRp GetSysTable();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLookUp")]
+        GetLookUpRp GetLookUp();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/UserLogin")]
+        LoginRp UserLogin(UserLoginRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByCategoryType")]
+        GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetFloorPlanSeat")]
+        SetFloorPlanSeatRp SetFloorPlanSeat(SetFloorPlanSeatRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLoss")]
+        GetCustWinLossRp GetCustWinLoss(GetCustWinLossRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLoss")]
+        GetLoginInfoRp GetLoginInfo(GetLoginInfoRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompTable")]
+        GetCompTableRp GetCompTable(GetCompTableRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCurrList")]
+        GetCurrListRp GetCurrList(GetCurrListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetChipList")]
+        GetChipListRp GetChipList(GetChipListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUByRollTranNo_PLACE")]
+        GetIOUByRollTranNo_PLACERp GetIOUByRollTranNo_PLACE(GetIOUByRollTranNo_PLACERt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranDtl")]
+        GetBPlayTranDtlRp GetBPlayTranDtl(GetBPlayTranDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranAgent")]
+        GetBPlayTranAgentRp GetBPlayTranAgent(GetBPlayTranAgentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerUC")]
+        GetCustomerUCRp GetCustomerUC(GetCustomerUCRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossRemark")]
+        GetCustWinLossRemarkRp GetCustWinLossRemark(GetCustWinLossRemarkRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomer")]
+        GetCustomerRp GetCustomer(GetCustomerRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustWinLoss")]
+        SetCustWinLossRp SetCustWinLoss(SetCustWinLossRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossStaff")]
+        GetCustWinLossStaffRp GetCustWinLossStaff(GetCustWinLossStaffRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustWinLossStaff")]
+        SetCustWinLossStaffRp SetCustWinLossStaff(SetCustWinLossStaffRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranInForPlaceByCage")]
+        GetRollTranInForPlaceByCageRp GetRollTranInForPlaceByCage(GetRollTranInForPlaceByCageRt pRt);
+
+        //[OperationInspectorBehavior]
+        //[OperationContract]
+        //[WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlByTran")]
+        //GetRollTranDtlByTranRp GetRollTranDtlByTran(GetRollTranDtlByTranRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompany_UserControl")]
+        GetCompany_UserControlRp GetCompany_UserControl();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustInfo_Place")]
+        GetCustInfo_PlaceRp GetCustInfo_Place(GetCustInfo_PlaceRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CalWinLossAmt")]
+        decimal CalWinLossAmt(long pRelateCustWLTranRID, long pCustWinLossRID, string pRollTranNo, GetRemarkRp pCapitalRemarkChangeList, GetRemarkRp pLeaveRemarkChangeList);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRemark")]
+        GetRemarkRp GetRemark(GetRemarkRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRemarkRp")]
+        SetRemarkRp SetRemark(SetRemarkRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTranByCustomer")]
+        GetCustWinLossTranByCustomerRp GetCustWinLossTranByCustomer(GetCustWinLossTranByCustomerRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCapitalLeaveAmt")]
+        GetCapitalLeaveAmtRp GetCapitalLeaveAmt(long pCustWinLossRID, List<GetRemark_PLACEResult> pCapitalRemarkChangeList, List<GetRemark_PLACEResult> pLeaveRemarkChangeList, decimal pCapitalRemarkAmt, decimal pLeaveRemarkAmt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTable_Maroon")]
+        GetTable_MaroonRp GetTable_Maroon(GetTable_MaroonRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossReadingInfo")]
+        GetCustWinLossReadingInfoRp GetCustWinLossReadingInfo(GetCustWinLossReadingInfoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossReading")]
+        GetCustWinLossReadingRp GetCustWinLossReading(GetCustWinLossReadingRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustWinLossReading")]
+        SetCustWinLossReadingRp SetCustWinLossReading(SetCustWinLossReadingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckCustWinLossSeat")]
+        CheckCustWinLossSeatRp CheckCustWinLossSeat(CheckCustWinLossSeatRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRemark_InReading_PLACE")]
+        GetRemark_InReading_PLACERp GetRemark_InReading_PLACE(GetRemark_InReading_PLACERt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentByAgentCodeUC")]
+        GetAgentByAgentCodeUCRp GetAgentByAgentCodeUC(GetAgentByAgentCodeUCRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentRelation_ByAgentCodeIn")]
+        GetAgentRelation_ByAgentCodeInRp GetAgentRelation_ByAgentCodeIn(GetAgentRelation_ByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustWinLossTranForTable")]
+        SetCustWinLossTranForTableRp SetCustWinLossTranForTable(SetCustWinLossTranForTableRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustWinLossTableStaff")]
+        SetCustWinLossTableStaffRp SetCustWinLossTableStaff(SetCustWinLossTableStaffRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustWinLossTableStaff_ShifCut")]
+        SetCustWinLossTableStaff_ShifCutRp SetCustWinLossTableStaff_ShifCut(SetCustWinLossTableStaff_ShifCutRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTableStaff_ShifCut")]
+        GetCustWinLossTableStaff_ShifCutRp GetCustWinLossTableStaff_ShifCut(GetCustWinLossTableStaff_ShifCutRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetQuickTranRequestByRowID")]
+        GetQuickTranRequestByRowIDRp GetQuickTranRequestByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetQuickTranRequestByStaff")]
+        GetQuickTranRequestByStaffRp GetQuickTranRequestByStaff(GetQuickTranRequestByStaffRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetQuickTranRequest")]
+        SetQuickTranRequestRp SetQuickTranRequest(SetQuickTranRequestRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNCRM_GetAgent")]
+        SUNCRM_AgentRp SUNCRM_GetAgent(SUNCRM_GetAgentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentBySPNameAndParam")]
+        SUNCRM_GetAgentRp GetAgentBySPNameAndParam(string spName, string[] param);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNCRM_GetAgentInRightBar")]
+        SUNCRM_GetAgentRp SUNCRM_GetAgentInRightBar(SUNCRM_GetAgentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetQuickTranRequestWithLoginUsr")]
+        SetQuickTranRequestWithLoginUsrRp SetQuickTranRequestWithLoginUsr(SetQuickTranRequestWithLoginUsrRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetUserEnquiryLog")]
+        SetUserEnquiryLogRp SetUserEnquiryLog(SetUserEnquiryLogRt pRt);
+
+    }
+}

@@ -1,0 +1,73 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.SearchPanelV2ControlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    mc:Ignorable="d ignore">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{Binding ControlText}" TextAlignment="Right" MinWidth="100" Margin="0,0,10,0"/>
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Visibility="{Binding VisText, Converter={StaticResource BoolToVisibilityConverter}}">
+                <ComboBox
+                    ItemsSource="{x:Static opt:SearchConditionLst.Options_Text}"
+                    SelectedValue="{Binding ValueCondition}"
+                    DisplayMemberPath="Title"
+                    SelectedValuePath="Key"
+                    Visibility="{Binding VisCondition, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,0"/>
+                <TextBox Text="{Binding ValueText}" Style="{StaticResource TextBoxStyle}" Margin="0,0,10,0"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Visibility="{Binding VisList, Converter={StaticResource BoolToVisibilityConverter}}">
+                <ComboBox
+                    ItemsSource="{x:Static opt:SearchConditionLst.Options_List}"
+                    SelectedValue="{Binding ValueCondition}"
+                    DisplayMemberPath="Title"
+                    SelectedValuePath="Key"
+                    Visibility="{Binding VisCondition, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,0"/>
+                <uc:UcListView DataContext="{Binding UcListVM}" Margin="0,0,10,0"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Visibility="{Binding VisDate, Converter={StaticResource BoolToVisibilityConverter}}">
+                <ComboBox
+                    ItemsSource="{x:Static opt:SearchConditionLst.Options_Date}"
+                    SelectedValue="{Binding ValueCondition}"
+                    DisplayMemberPath="Title"
+                    SelectedValuePath="Key"
+                    Visibility="{Binding VisCondition, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,0"/>
+                <uc:UcDateView DataContext="{Binding UcDateVM}" Margin="0,0,10,0"/>
+                <StackPanel Visibility="{Binding VisDate_Range, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <uc:UcDateView DataContext="{Binding UcDateVM_TO}" Margin="0,0,10,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Visibility="{Binding VisNum, Converter={StaticResource BoolToVisibilityConverter}}">
+                <ComboBox
+                    ItemsSource="{x:Static opt:SearchConditionLst.Options_Num}"
+                    SelectedValue="{Binding ValueCondition}"
+                    DisplayMemberPath="Title"
+                    SelectedValuePath="Key"
+                    Visibility="{Binding VisCondition, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,0"/>
+
+
+                <b:TextBoxEx Style="{StaticResource TextBoxStyle}" IsReadOnly="{Binding IsReadOnlywAmount}" Margin="0,0,10,0">
+                    <TextBox.Text>
+                        <Binding Path="ValueInt" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" TargetNullValue="" />
+                    </TextBox.Text>
+                </b:TextBoxEx>
+                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtTenk}" Visibility="{Binding VisTenk, Converter={StaticResource BoolToVisibilityConverter}}" TextAlignment="Left"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Visibility="{Binding VisUC_Agent, Converter={StaticResource BoolToVisibilityConverter}}">
+                <uc:UcAgentView DataContext="{Binding UcAgentVM}" Margin="0,0,10,0"/>
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</local:BaseCore>
