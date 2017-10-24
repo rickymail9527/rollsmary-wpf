@@ -1,0 +1,147 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+					xmlns:params="http://schemas.codeplex.com/elysium/params"
+					xmlns:theme="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero"
+					xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+					xmlns:local="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit">
+
+	<ResourceDictionary.MergedDictionaries>
+		<ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Brush.xaml" />
+		<ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Buttons.xaml" />
+		<ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/DatePicker.xaml" />
+		<ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/ComboBox.xaml" />
+	</ResourceDictionary.MergedDictionaries>
+
+
+	<Style TargetType="{x:Type local:TimePicker}" BasedOn="{StaticResource {x:Type local:TimePicker}}">
+		<!--<Setter Property="Format" Value="Custom" />-->
+		<Setter Property="FormatString" Value="HH:mm" />
+		<Setter Property="TimeInterval" Value="00:30:00.000" />
+		<!--<Setter Property="ShowButtonSpinner" Value="False" />
+		<Setter Property="MouseWheelActiveTrigger" Value="Disabled" />-->
+	</Style>
+
+	<Style x:Key="CRM_TimePickerStyle" TargetType="{x:Type local:TimePicker}">
+		<Setter Property="WatermarkTemplate">
+			<Setter.Value>
+				<DataTemplate>
+					<ContentControl Content="{Binding}" Foreground="Gray" Focusable="False"/>
+				</DataTemplate>
+			</Setter.Value>
+		</Setter>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="{x:Type local:TimePicker}">
+					<Border BorderBrush="LightGray" BorderThickness="0,1,1,1" CornerRadius="5,5,5,5">
+						<Grid>
+							<Grid>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="Auto"/>
+								</Grid.ColumnDefinitions>
+								<Grid>
+									<Border Margin="1,1,1,1" BorderThickness="0" BorderBrush="LightGray" CornerRadius="5,5,5,5">
+										<local:DateTimeUpDown x:Name="PART_TimeUpDown" 
+															AllowSpin="{TemplateBinding AllowSpin}"
+															FormatString="{TemplateBinding FormatString}" 
+															ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}" 
+															Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}}" 
+															WatermarkTemplate="{TemplateBinding WatermarkTemplate}" 
+															Watermark="{TemplateBinding Watermark}" 
+															Background="{TemplateBinding Background}"
+															Foreground="{TemplateBinding Foreground}" 
+															BorderThickness="0"
+															BorderBrush="LightGray"
+															Format="ShortTime">
+										</local:DateTimeUpDown>
+									</Border>
+								</Grid>
+								<ToggleButton x:Name="_timePickerToggleButton" Grid.Column="1" IsChecked="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}}" >
+									<ToggleButton.IsHitTestVisible>
+										<Binding Path="IsOpen" RelativeSource="{RelativeSource TemplatedParent}">
+											<Binding.Converter>
+												<converter:BoolYNConverter IsInverse="True"/>
+											</Binding.Converter>
+										</Binding>
+									</ToggleButton.IsHitTestVisible>
+									<ToggleButton.Style>
+										<Style TargetType="{x:Type ToggleButton}">
+											<Setter Property="Template">
+												<Setter.Value>
+													<ControlTemplate TargetType="{x:Type ToggleButton}">
+														<Border
+															x:Name="border"
+															Background="Transparent"
+															CornerRadius="2">
+															<ContentPresenter
+																Margin="5,5,5,5"
+																HorizontalAlignment="Center"
+																VerticalAlignment="Center"
+																TextElement.FontWeight="Light">
+																<ContentPresenter.Content>
+																	<TextBlock
+																		FontSize="16"
+																		Foreground="{StaticResource CRMBrush}"
+																		Style="{DynamicResource FontAwesome}"
+																		Text="&#xf017;" />
+																</ContentPresenter.Content>
+															</ContentPresenter>
+														</Border>
+														<ControlTemplate.Triggers>
+															<Trigger Property="IsMouseOver" Value="True">
+																<Setter Property="Cursor" Value="Hand" />
+															</Trigger>
+														</ControlTemplate.Triggers>
+													</ControlTemplate>
+												</Setter.Value>
+											</Setter>
+										</Style>
+									</ToggleButton.Style>
+								</ToggleButton>
+							</Grid>
+
+							<Popup IsOpen="{Binding IsChecked, ElementName=_timePickerToggleButton}" StaysOpen="False">
+								<Border Background="Transparent" BorderThickness="1" BorderBrush="LightGray">
+									<Grid>
+										<b:TimeItemListBox x:Name="PART_TimeListItems"
+												BorderThickness="0"
+												DisplayMemberPath="Display"
+												Height="130" 
+												Width="70" 
+												Foreground="Black">
+											<b:TimeItemListBox.ItemContainerStyle>
+												<Style TargetType="{x:Type ListBoxItem}">
+													<Setter Property="Template">
+														<Setter.Value>
+															<ControlTemplate TargetType="ListBoxItem">
+																<Border Name="Border" SnapsToDevicePixels="true">
+																	<ContentPresenter />
+																</Border>
+																<ControlTemplate.Triggers>
+																	<Trigger Property="IsMouseOver" Value="True">
+																		<Setter TargetName="Border" Property="Background" Value="#347bcc" />
+																	</Trigger>
+																	<Trigger Property="IsSelected" Value="True">
+																		<Setter TargetName="Border" Property="Background" Value="#1f497a" />
+																		<Setter Property="Foreground" Value="White" />
+																	</Trigger>
+																</ControlTemplate.Triggers>
+															</ControlTemplate>
+														</Setter.Value>
+													</Setter>
+												</Style>
+											</b:TimeItemListBox.ItemContainerStyle>
+										</b:TimeItemListBox>
+									</Grid>
+								</Border>
+							</Popup>
+
+						</Grid>
+					</Border>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+
+</ResourceDictionary>

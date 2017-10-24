@@ -1,0 +1,136 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.CRMDashboard.UCMDAgentTripListView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:base="clr-namespace:RollsMary.Base"
+    xmlns:bm="clr-namespace:RollsMary.Base.Model"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:Helpers="clr-namespace:RollsMary.Base.Helpers"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    d:DesignHeight="300"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    </local:BaseCore.Resources>
+    <StackPanel>
+        <DockPanel>
+            <StackPanel>
+                <Border Style="{StaticResource CRMDashboardBorderStyle_ListHeader}">
+                    <DockPanel LastChildFill="False">
+                        <TextBlock
+                            Margin="10,0,40,0"
+                            Style="{StaticResource TextStyle_CRMDashboardListHeader}"
+                            Text="{Binding TitleName}" />
+                    </DockPanel>
+                </Border>
+
+                <StackPanel
+                    Height="1"
+                    Margin="5,5,5,5"
+                    Background="#0C6ED3" />
+                <AdornerDecorator>
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                        <StackPanel Width="800">
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                                <Button Command="{Binding PreMonthCommand}" Style="{StaticResource ButtonStyle_Photo_Calendar_Previous}" />
+                                <DatePicker x:Name="dpDate" SelectedDate="{Binding SelectedDate}" IsDropDownOpen="{Binding IsShowSelectDate, Mode=TwoWay}" Helpers:DatePickerCalendar.IsMonthYear="True" BorderThickness="0" 
+                           >
+                                    <DatePicker.Resources>
+                                        <Style TargetType="{x:Type DatePickerTextBox}">
+                                            <Setter Property="Control.Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBox Width="90"  Margin="5" IsReadOnly="True"  TextAlignment="Left" x:Name="PART_TextBox" 
+                                     Text="{Binding Path=SelectedDate, StringFormat='yyyy', 
+                                     RelativeSource={RelativeSource AncestorType={x:Type DatePicker}},FallbackValue='-- --'}">
+                                                            </TextBox>
+                                                            <TextBox Width="90"  IsReadOnly="True"  Margin="5" TextAlignment="Left" x:Name="PART_TextBox2"
+                                     Text="{Binding Path=SelectedDate, StringFormat='MM', 
+                                     RelativeSource={RelativeSource AncestorType={x:Type DatePicker}},FallbackValue='-- --'}" >
+                                                            </TextBox>
+                                                        </StackPanel>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </DatePicker.Resources>
+                                </DatePicker>
+                                <!--<TextBox
+                                    Width="90"
+                                    Margin="5"
+                                    IsReadOnly="True"
+                                    Text="{Binding SelectedDate, StringFormat='yyyy'}">
+                                    <TextBox.InputBindings>
+                                        <MouseBinding Command="{Binding ShowSelectDateCommand}" MouseAction="LeftClick" />
+                                    </TextBox.InputBindings>
+                                </TextBox>
+                                <TextBox
+                                    Width="50"
+                                    Margin="5"
+                                    IsReadOnly="True"
+                                    Text="{Binding SelectedDate, StringFormat='MM'}">
+                                    <TextBox.InputBindings>
+                                        <MouseBinding Command="{Binding ShowSelectDateCommand}" MouseAction="LeftClick" />
+                                    </TextBox.InputBindings>
+                                </TextBox>
+                                -->
+                                <!--<DatePicker
+                                    MinWidth="120"
+                                    bm:DatePickerCalendarControl.IsMonthYear="True"
+                                    SelectedDate="{Binding SelectedDate}"
+                                    Style="{StaticResource DatePickerStyle}"
+                                    Visibility="{Binding IsShowSelectDate,Converter={StaticResource BoolToVisibilityConverter}}" />-->
+                                <!--
+
+                                <Popup
+                                    x:Name="ModalDialog"
+                                    IsOpen="{Binding IsShowSelectDate, Mode=TwoWay}"
+                                    Placement="Center"
+                                    StaysOpen="True"
+                                    VerticalOffset="101">
+                                    <StackPanel>
+                                        -->
+                                <!--  bm:CalendarControl.IsMonthYear="True"  -->
+                                <!--
+                                        <Calendar
+                                            DisplayMode="Year"
+                                            SelectedDate="{Binding SelectedDate}"
+                                            SelectionMode="SingleDate" />
+                                        -->
+                                <!--<DatePicker
+                                            MinWidth="120"
+                                            bm:DatePickerCalendarControl.IsMonthYear="True"
+                                            SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                                            Style="{StaticResource DatePickerStyle}"
+                                            Visibility="{Binding IsShowSelectDate, Converter={StaticResource BoolToVisibilityConverter}}" />-->
+                                <!--
+                                    </StackPanel>
+                                </Popup>-->
+
+                                <Button Command="{Binding NextMonthCommand}" Style="{StaticResource ButtonStyle_Photo_Calendar_Next}" />
+                            </StackPanel>
+                            <uc:UcMDMonthScheduleView
+                                Width="800"
+                                Height="500"
+                                DataContext="{Binding UcMDMonthScheduleVM}" />
+                        </StackPanel>
+                    </StackPanel>
+                </AdornerDecorator>
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</local:BaseCore>

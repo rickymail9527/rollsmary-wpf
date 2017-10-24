@@ -1,0 +1,96 @@
+﻿#InstallShield
+Express/
+#ignore NugetPackages
+NugetPackage*/
+.svn/
+NugetProjectInfo.txt
+VersionInfo.cs
+#App_Data/
+#ignore thumbnails created by windows
+Thumbs.db
+#Ignore files build by Visual Studio
+*.obj
+*.exe
+*.pdb
+*.user
+*.aps
+*.pch
+*.vspscc
+*_i.c
+*_p.c
+*.ncb
+*.suo
+*.tlb
+*.tlh
+*.bak
+*.cache
+*.ilk
+*.log
+*.disco
+*.svcinfo
+*.wsdl
+*.xsd
+*.svcmap
+*.datasource
+[Bb]in
+[Dd]ebug*/
+*.lib
+*.sbr
+*.sln
+obj/
+packages/
+[Rr]elease*/
+_ReSharper*/
+[Tt]est[Rr]esult*
+
+RollsMary/Rollex.Db/Rollex.Db.dbmdl
+RollsMary/RollsMary_Sync.Db/RollsMary_Sync.Db.dbmdl
+
+
+RollsMary.sln
+*.orig
+RollsMary/RollsMary.Wcf/Properties/PublishProfiles/RollsMary.WCF Publish.pubxml
+RollsMary/.vs/config/applicationhost.config
+RollsMary/RollsMary.Data/DBConfigForAllLive.config
+RollsMary/RollsMary.Queue/App - Copy.config
+RollsMary/RollsMary.Wcf/DBConfigForAll - Copy.config
+RollsMary/RollsMary.Wcf/DBConfigForAll - gz.config
+RollsMary/RollsMary.Wcf/DBConfigForAll - v2db01.config
+RollsMary/RollsMary.Wcf/__DBConfigForAll.config
+RollsMary/Rollex.Db/GZDev.scmp
+RollsMary/Rollex.Db/HKDev.scmp
+RollsMary/Rollex.Db/Rollex.Db.refactorlog
+RollsMary/RollsMary.Wcf/_DBConfigForAll.config
+RollsMary/RollsMary.Wcf/_1__DBConfigForAll.config
+RollsMary/RollsMary.Wcf/1___DBConfigForAll.config
+RollsMary/UpgradeLog.htm
+RollsMary/RollsMary.Queue/App.config
+RollsMary/RollsMary.Queue/DBConfigForAllQueue.config
+RollsMary/RollsMary.Queue/Properties/Settings.Designer.cs
+RollsMary/RollsMary.Queue/Properties/Settings.settings
+RollsMary/RollsMary.Queue/Service References/CRM.rar
+RollsMary/RollsMary.Queue/Service References/CRM/Reference.cs
+RollsMary/RollsMary.Wcf/DBConfigForAll.config___
+RollsMary/RollsMary.Wcf/DBConfigForAll.config____
+RollsMary/RollsMary.Report/1n3uyjos.tmp_proj
+RollsMary/RollsMary.Queue/DBConfigForAllQueue.config——
+RollsMary/RollsMary.Queue/Service References/CRM.rar
+RollsMary/RollsMary.Queue/Service References/CRM.rar
+RollsMary/RollsMary.Wcf/DBConfigForAll.config_
+RollsMary/RollsMary.WebAPI.CRM/DBConfigForAPICRM.config
+RollsMary/RollsMary.WebAPI.CRM/RollsMary.WebAPI.CRM.csproj
+RollsMary/RollsMary.WebAPI.SC/RollsMary.WebAPI.SC.csproj
+RollsMary/RollexAcct.Db/RollexAcct.Db.dbmdl
+RollsMary/RollsMary.Wcf/DBConfigForAll.config__
+RollsMary/UpdateSQL/20160125_INSERT_Thomas.sql
+RollsMary/UpdateSQL/20160128JayHaloWorld.txt
+RollsMary/UpgradeLog2.htm
+RollsMary/RollsMary.Web/RollsMary.Web/Properties/PublishProfiles/demo.pubxml
+RollsMary/RollsMary.Wcf/Api.UpdateMary/Api.UpdateMary.exe.config
+RollsMary/RollsMary.Wcf/UpdateRollsClient/UpdateRollsClient.exe.config
+RollsMary/RollsMary.Queue/__DBConfigForAllQueue.config
+RollsMary/RollsMary_Operate.Db/RollsMary_Operate.Db.dbmdl
+RollsMary/RollsMary.Data/DBConfigForAll.config__
+DBConfigForAll.config
+DBConfigForAllUAT.config
+DBConfigForAllLive.config

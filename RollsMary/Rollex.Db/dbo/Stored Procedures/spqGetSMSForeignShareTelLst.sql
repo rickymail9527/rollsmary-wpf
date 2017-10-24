@@ -1,0 +1,339 @@
+﻿CREATE PROCEDURE [dbo].[spqGetSMSForeignShareTelLst]
+(
+	/*
+		select * from eForeignTranDtl where wForeignTranRID In (select RowId from eForeignTran where wRefNo='FTA000007')
+		exec  [dbo].[spqGetSMSForeignShareTelLst] 12
+		exec  [dbo].[spqGetSMSForeignShareTelLst] 1
+		exec  [dbo].[spqGetSMSForeignShareTelLst] 173		
+		exec  [dbo].[spqGetSMSForeignShareTelLst] 22
+	*/
+	@pRowID AS	BIGINT --wForeignTranRID - RowID
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	declare @sForeignShareTelList Table (
+	   rowID bigint,
+	   wForeignTranRID bigint,
+	   wAgentCName nvarchar(30),
+	   wType varchar(5),  -- A-Agent, U-Upper Agent, S is Share (佔成)
+	   wAgentCodeIn varchar(14),
+	   wShareCName nvarchar(30),
+	   wTelSMS nvarchar(1000),
+	   wIsSMSShowAllRatio varchar(1),
+	   wIsSMSShowAgent varchar(1),
+	   wIsManagement varchar(1),
+	   wAgentPortionStr nvarchar(100),
+	   wForeignAgent nvarchar(100),
+	   wCustomerCName nvarchar(30),
+	   wForeignAgentEng varchar(100),
+	   wCustomerEName nvarchar(100)
+	)
+	/* For edmx
+		Select * from @sForeignShareTelList
+	*/
+
+	Declare @sForeignAgentPortion Table (
+	   wAgentCodeIn varchar(14),
+	   wType varchar(2),
+	   wParticipantName nvarchar(40),
+	   wParticipantType nvarchar(15),
+	   wAgentPortionStr nvarchar(300)
+	)
+
+	declare 
+    	@pForeignTranDtlCurDateTime datetime,		
+		@pForeignTranRID bigint,
+		@pForeignStatus varchar(5),
+		@pSeqNo int,
+        @sSendAgentSMS varchar(1),
+		@sForeignAgentCodeIn VARCHAR(14),
+		@sForeignAgentCode_Display nvarchar(30),
+		@sForeignAgentCode_Display_Eng nvarchar(50),
+		@sForeignAgentCName nvarchar(30),
+		@sForeignAgentEName nvarchar(100),
+		@sIntroAgentCodeIn VARCHAR(14),
+		@sIntroAgentCode_Display nvarchar(30),
+		@sIntroAgentCName nvarchar(30),
+		@sCustomerCName nvarchar(30),
+		@sCustomerEName nvarchar(100),
+		@sExternalAgentCodeName nvarchar(30),
+		@sForeignCompNo int,
+		@sForeignTranDate datetime,
+		@sSettlePeriod varchar(6)
+
+	select @pForeignStatus = d.wStatusForeign, @pSeqNo = d.wSeqNo, @pForeignTranDtlCurDateTime = d.wCurDateTime, 
+			@sForeignAgentCodeIn = isnull(d.wAgentCodeIn, ''),
+			@sForeignAgentCode_Display = isnull(m.wAgentCode_Display,''), 
+			@sForeignAgentCode_Display_Eng = '(' + m.wShareGrp + ') ' + m.wGroupNo + ' Group ' + m.wAgentNo,
+			@sForeignAgentCName = isnull(m.wCName, ''),
+			@sForeignAgentEName = isnull(m.wEName, isnull(m.wCName, '')),
+			@sCustomerCName = (CASE WHEN isnull(wCustomerRID, 0) =0 THEN wCustExtName ELSE isnull(c.wCustCName, '') END),
+			@sCustomerEName = (CASE WHEN isnull(wCustomerRID, 0) =0 THEN wCustExtName ELSE isnull(c.wCustEName, isnull(c.wCustCName, '')) END),
+			@sExternalAgentCodeName = isnull(d.wExternalAgentCodeName,''),
+			@sForeignCompNo = t.wCompNo,
+			@sForeignTranDate = t.wDate
+		From eForeignTranDtl d
+		Left Join eForeignTran t on t.RowID = d.wForeignTranRID
+		Left Join mCustomer c on c.RowID = t.wCustomerRID
+		Left Join mAgent m on m.wAgentCodeIn = d.wAgentCodeIn
+		where d.RowID = @pRowID
+	select @pForeignTranRID = wForeignTranRID, @sSendAgentSMS = wSendAgentSMS from eForeignTranDtl where RowID = @pRowID
+	select @sSettlePeriod = (Select wYear+wMonth from mSettlePeriod where wCompNo=@sForeignCompNo And @sForeignTranDate between wStartDate And wEndDate)
+
+	--print @pForeignTranRID
+	--print @pSeqNo
+	---------------------------------------------------------------------------------------------------------------------------------------------------------
+	declare @cuAgentCodeIn VARCHAR(14)
+	declare @cuAgentName nvarchar(100)
+	declare @cuRatio numeric(18,4), @cuParticipantName nvarchar(40), @cuParticipantType varchar(15), @cuAgentCode_Display nvarchar(30)
+	declare @sAgentPortionStr nvarchar(300), @sPrevRatio numeric(18,4), @sCompCount int, @sRecCount int
+	declare @sPrevAgentCodeIn VARCHAR(14), @cuAgentKey nvarchar(18)
+	---------------------------------------------------------------------------------------------------------------------------------------------------------
+	-- Create Company Rate Portion (include all agentCode)
+	SET @sCompCount = 0
+	SET @sRecCount = 0
+	DECLARE cuCompPortion CURSOR local static read_only		
+	FOR 
+		Select tc.wAgentCodeIn, m.wCName, wAgentCode_Display = CASE WHEN ISNULL(m.wAgentCode_Old,'') = '' THEN m.wAgentCode ELSE m.wAgentCode_Old END, tc.wParticipantName, tc.wParticipantType, wRatio 
+		From eForeignTranAgent tc 
+			left join mAgent m on tc.wAgentCodeIn = m.wAgentCodeIn
+		Where tc.wForeignTranRID = @pForeignTranRID and wRatio != 0
+		group by tc.wAgentCodeIn, m.wCName, m.wAgentCode_Display,m.wAgentCode_Old,m.wAgentCode, tc.wParticipantName, tc.wParticipantType, wRatio 
+		UNION ALL 
+		Select '9999999999', '', '', '', '', 999999
+		Order by wRatio, wCName	
+			
+	OPEN cuCompPortion
+	FETCH NEXT FROM cuCompPortion INTO @cuAgentCodeIn, @cuAgentName, @cuAgentCode_Display, @cuParticipantName, @cuParticipantType, @cuRatio
+	WHILE (@@FETCH_STATUS = 0)
+	BEGIN
+		IF (@sRecCount = 0) BEGIN	-- Start Record
+			SET @sAgentPortionStr = (CASE WHEN @cuAgentCodeIn = '' THEN @cuParticipantName ELSE @cuAgentCode_Display END)
+			SET @sPrevRatio = @cuRatio
+			SET @sCompCount = 1;
+		END
+		ELSE BEGIN	-- Process
+			IF (@sPrevRatio !=@cuRatio) BEGIN
+				SET @sAgentPortionStr = @sAgentPortionStr + (CASE WHEN @sCompCount > 1 THEN N' 各佔' + CAST(convert(int, @sPrevRatio) as varchar(10)) +'%'
+																WHEN @sCompCount = 1 THEN N' 佔 ' + CAST(convert(int, @sPrevRatio) as varchar(10)) +'%' END) +
+										(CASE WHEN @cuAgentCodeIn = '9999999999' THEN '' ELSE ', ' + 
+												(CASE WHEN @cuAgentCodeIn = '' THEN @cuParticipantName ELSE @cuAgentCode_Display END) END)
+				SET @sPrevRatio = @cuRatio;
+				SET @sCompCount = 1;
+			END
+			ELSE BEGIN
+				SET @sAgentPortionStr = @sAgentPortionStr + ', ' + (CASE WHEN @cuAgentCodeIn = '' THEN @cuParticipantName ELSE @cuAgentCode_Display END)
+				SET @sCompCount += 1;
+			END
+		END
+		SET @sRecCount += 1;
+		FETCH NEXT FROM cuCompPortion INTO @cuAgentCodeIn, @cuAgentName, @cuAgentCode_Display, @cuParticipantName, @cuParticipantType, @cuRatio
+	END
+	CLOSE cuCompPortion
+	DEALLOCATE cuCompPortion
+	---
+ --print @pAgentPortionStr
+
+	Insert into @sForeignAgentPortion 
+			(wAgentCodeIn, wType, wParticipantName, wParticipantType, wAgentPortionStr) 
+		Select '', '', N'管理層', 'MANAGE', @sAgentPortionStr
+	---------------------------------------------------------------------------------------------------------------------------------------------------------
+	-- Create Company Rate Portion By Comp Group (base on AgentCodeIn)
+	SET @sCompCount = 0
+	SET @sRecCount = 0
+	DECLARE cuCompPortion CURSOR local static read_only
+	FOR 
+		Select tc.wAgentCodeIn, m.wCName, wAgentCode_Display = CASE WHEN ISNULL(m.wAgentCode_Old,'') = '' THEN m.wAgentCode ELSE m.wAgentCode_Old END, tc.wParticipantName, tc.wParticipantType, wRatio 
+		From eForeignTranAgent tc 
+			 inner join mAgent m on tc.wAgentCodeIn = m.wAgentCodeIn
+		Where tc.wForeignTranRID = @pForeignTranRID
+		group by tc.wAgentCodeIn, tc.wForeignTranRID, m.wCName,m.wAgentCode_Display,m.wAgentCode_Old,m.wAgentCode, tc.wParticipantName, tc.wParticipantType, wRatio 
+		UNION ALL 
+		Select '9999999999', '', '', '', '', 999999
+		Order by wAgentCodeIn, wRatio, wCName	
+
+	OPEN cuCompPortion
+	FETCH NEXT FROM cuCompPortion INTO @cuAgentCodeIn, @cuAgentName, @cuAgentCode_Display, @cuParticipantName, @cuParticipantType, @cuRatio
+	WHILE (@@FETCH_STATUS = 0)
+	BEGIN
+		IF (@sRecCount = 0) BEGIN	-- Start Record
+			SET @sAgentPortionStr = @cuAgentCode_Display;
+			SET @sPrevAgentCodeIn = @cuAgentCodeIn;
+			SET @sPrevRatio = @cuRatio;			
+			SET @cuAgentKey = @cuAgentCodeIn;
+			SET @sCompCount = 1;
+		END
+		ELSE BEGIN	-- Process
+			IF (@cuAgentKey != @cuAgentCodeIn) BEGIN
+				-- Insert into company group table 
+				SET @sAgentPortionStr = @sAgentPortionStr + (CASE WHEN @sCompCount > 1 THEN N' 各佔 ' + CAST(convert(FLOAT, @sPrevRatio) as varchar(10)) +'%'
+																WHEN @sCompCount = 1 THEN N' 佔 ' + CAST(convert(FLOAT, @sPrevRatio) as varchar(10)) +'%' END) 
+				Insert into @sForeignAgentPortion 
+						(wAgentCodeIn, wType, wParticipantName, wParticipantType, wAgentPortionStr) 
+					Select @sPrevAgentCodeIn, 'S', @cuParticipantName, @cuParticipantType, @sAgentPortionStr
+				-- reset all key
+				SET @sAgentPortionStr = @cuAgentCode_Display;
+				SET @sPrevAgentCodeIn = @cuAgentCodeIn;
+				SET @sPrevRatio = @cuRatio;			
+				SET @cuAgentKey = @cuAgentCodeIn;
+				SET @sCompCount = 1;
+			END
+			ELSE BEGIN
+				IF (@sPrevRatio !=@cuRatio) BEGIN
+					SET @sAgentPortionStr = @sAgentPortionStr + (CASE WHEN @sCompCount > 1 THEN N' 各佔' + CAST(convert(FLOAT, @sPrevRatio) as varchar(10)) +'%'
+																	WHEN @sCompCount = 1 THEN N' 佔 ' + CAST(convert(FLOAT, @sPrevRatio) as varchar(10)) +'%' END) +
+											(CASE WHEN @cuAgentCodeIn = '9999999999' THEN '' ELSE ', ' + @cuAgentCode_Display END)
+					SET @sPrevAgentCodeIn = @cuAgentCodeIn;
+					SET @sPrevRatio = @cuRatio;	
+					SET @sCompCount = 1;
+				END
+				ELSE BEGIN
+				select @cuAgentCode_Display
+					SET @sAgentPortionStr = @sAgentPortionStr + ', ' + @cuAgentCode_Display
+					SET @sCompCount +=1;
+				END
+			END
+		END
+		SET @sRecCount += 1;
+		FETCH NEXT FROM cuCompPortion INTO @cuAgentCodeIn, @cuAgentName, @cuAgentCode_Display, @cuParticipantName, @cuParticipantType, @cuRatio
+	END
+	CLOSE cuCompPortion
+	DEALLOCATE cuCompPortion
+
+	---------------------------------------------------------------------------------------------------------------------------------------------------------
+	-- Create Company Rate Portion (base on AgentLevel)　（Play agent and upper agent)
+	Declare @cuLvlAgentCodeIn VARCHAR(14), @sAgentLevelCount int, @sAgentPortionStr_CurLevel nvarchar(300), @sAgentPortionStr_AccumLevel nvarchar(300)
+	Set @sAgentLevelCount = 0;
+	SET @sAgentPortionStr_AccumLevel ='';
+	DECLARE cuCompPortion CURSOR local static read_only		
+	FOR 
+		Select wLvlAgentCodeIn
+		From mAgentLevel
+		Where wAgentCodeIn = @sForeignAgentCodeIn And 
+			  (wEffectYearMth <= @sSettlePeriod And (wExpireYearMth = '' OR wExpireYearMth >= @sSettlePeriod))
+		Order by wAgentLevel desc
+
+	OPEN cuCompPortion
+	FETCH NEXT FROM cuCompPortion INTO @cuLvlAgentCodeIn
+	WHILE (@@FETCH_STATUS = 0)
+	BEGIN			
+		SET @sAgentPortionStr_CurLevel = isnull((Select wAgentPortionStr from @sForeignAgentPortion Where wAgentCodeIn = @cuLvlAgentCodeIn),'')
+		SET @sAgentPortionStr_AccumLevel = @sAgentPortionStr_AccumLevel + 
+										   (CASE WHEN @sAgentPortionStr_AccumLevel != '' And @sAgentPortionStr_CurLevel != '' THEN ',' ELSE '' END) + @sAgentPortionStr_CurLevel
+		---
+		Insert into @sForeignAgentPortion 
+				(wAgentCodeIn, wType, wParticipantName, wParticipantType, wAgentPortionStr) 
+			Select @cuLvlAgentCodeIn, (CASE WHEN @cuLvlAgentCodeIn = @sForeignAgentCodeIn THEN 'A' ELSE 'AU' END), '', '', @sAgentPortionStr_AccumLevel
+		---
+		SET @sAgentLevelCount = @sAgentLevelCount + 1;
+		FETCH NEXT FROM cuCompPortion INTO @cuLvlAgentCodeIn
+	END
+	CLOSE cuCompPortion
+	DEALLOCATE cuCompPortion
+
+	-- if the 佔成agent is Play Agent or Upper Agent, then  delete it
+	Delete s from @sForeignAgentPortion s
+		Where s.wType = 'S' And s.wAgentCodeIn In (Select wAgentCodeIn From @sForeignAgentPortion Where wType In ('A', 'AU'))
+
+	-- update empty agentportionstr to '-'
+	Update @sForeignAgentPortion Set wAgentPortionStr='---' Where wAgentPortionStr =''
+
+--select * from @sForeignAgentPortion; return;
+	---------------------------------------------------------------------------------------------------------------------------------------------------------
+	--- Add Share Record -----------
+	insert into @sForeignShareTelList
+		select  
+				mc.rowId, @pForeignTranRID as wForeignTranRID, mc.wCName, cpAll.wType, mc.wAgentCodeIn, mc.wCName,
+				(CASE WHEN (substring(mc.wTelSMS,1,1) != '+') THEN  '+' + mc.wTelSMS ELSE mc.wTelSMS END ) as wTelSMS,
+				'N', 'Y', 'N',
+				 cpAll.wAgentPortionStr  as wAgentPortionStr, 
+				 @sForeignAgentCode_Display + ' ' + @sForeignAgentCName  as wForeignAgent,
+				 @sCustomerCName as wCustomerCName,
+				 @sForeignAgentCode_Display_Eng + ' ' + @sForeignAgentEName as wForeignAgentEng,
+				 @sCustomerEName as wCustomerEName
+			From @sForeignAgentPortion cpAll
+				 Left Join eForeignTranAgent fta on fta.wAgentCodeIn = cpAll.wAgentCodeIn And fta.wParticipantType = cpAll.wParticipantType And fta.wForeignTranRID = @pForeignTranRID 
+				 LEFT JOIN mAgent mc on mc.wAgentCodeIn = cpAll.wAgentCodeIn
+			WHERE cpAll.wAgentCodeIn != @sForeignAgentCodeIn And cpAll.wType != ''
+				  -- And isnull(mc.wTelSMS,'') != ''
+		UNION ALL
+		select 
+				mc.rowId, @pForeignTranRID, mc.wCName, cpAll.wType, mc.wAgentCodeIn, mc.wCName,
+				(CASE WHEN isnull(wTelSMS_Foreign,'') != '' THEN (CASE WHEN (substring(wTelSMS_Foreign,1,1) != '+') THEN  '+' + wTelSMS_Foreign ELSE wTelSMS_Foreign END) ELSE 
+				(CASE WHEN (substring(wTelSMS,1,1) != '+') THEN  '+' + wTelSMS ELSE wTelSMS END ) END) as wTelSMS,
+				'N', 'Y', 'N',
+				 cpAll.wAgentPortionStr  as wAgentPortionStr, 
+				 @sForeignAgentCode_Display + ' ' + @sForeignAgentCName  as wForeignAgent,
+				 @sCustomerCName as wCustomerCName,
+				 @sForeignAgentCode_Display_Eng + ' ' + @sForeignAgentEName as wForeignAgentEng,
+				 @sCustomerEName as wCustomerEName
+			FROM mAgent mc
+				 inner JOIN @sForeignAgentPortion cpAll on cpAll.wAgentCodeIn = mc.wAgentCodeIn
+			WHERE mc.wAgentCodeIn = @sForeignAgentCodeIn
+
+	--- Add Management Record -----------  (all Tran need to send to Management Tel)
+	Declare @sManageTelNo nvarchar(1000)
+	SET @sManageTelNo = isnull((Select wValue From mSysTable Where wItemCode='OVERSEA_MANAGE_TOURSMS'), '')
+	insert into @sForeignShareTelList
+		select 
+			-1, @pForeignTranRID, cpAll.wParticipantName, 'S', '', cpAll.wParticipantName, @sManageTelNo as wTelSMS,
+			'Y', 'Y', 'Y',
+			cpAll.wAgentPortionStr  as wAgentPortionStr, 
+			@sForeignAgentCode_Display + ' ' + @sForeignAgentCName  as wForeignAgent,
+				 @sCustomerCName as wCustomerCName,
+				 @sForeignAgentCode_Display_Eng + ' ' + @sForeignAgentEName as wForeignAgentEng,
+				 @sCustomerEName as wCustomerEName
+		FROM @sForeignAgentPortion cpAll
+		WHERE cpAll.wParticipantType = 'MANAGE'
+
+--Select * from @sForeignShareTelList;return;
+				
+	-- if Share Record exist, add last record to End the loop (For PopupSMSPreview.xaml - AddOperateSMS())
+	IF (Select Count(*) From @sForeignShareTelList Where wType = 'S' or wType = 'A') > 0 BEGIN
+		insert into @sForeignShareTelList
+			select 9999999999 as rowID, 999999 as wOperateCompRID, '' as wCompCName, 'S' as wType, '9999999999' as wAgentCodeIn, '' as wShareCName, '' as wTelSMS,
+				'N' as wIsSMSShowAllRatio, 'N' as wIsSMSShowAgent, 'N' as wIsManagement, '' as wCompPortionStr, 
+				 @sForeignAgentCode_Display + ' ' + @sForeignAgentCName  as wForeignAgent,
+				 @sCustomerCName as wCustomerCName,
+				 @sForeignAgentCode_Display_Eng + ' ' + @sForeignAgentEName as wForeignAgentEng,
+				 @sCustomerEName as wCustomerEName
+	END 
+--Select * from @sOperateShareTelList
+
+	Declare @sMainOperateComp bigint
+	Declare @sIntrodOperateCompRID bigint
+	Declare @sIntroducer nvarchar(20)
+	SET @sMainOperateComp = (Select RowID From mOperateComp Where wMain=1);
+	SET @sIntrodOperateCompRID = 0;
+
+	select * from @sForeignShareTelList Order by wType, wForeignTranRID, wIsSMSShowAgent, wIsSMSShowAllRatio, wIsManagement
+	---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+/*
+-- use for edmx (wcf)
+Declare @sRtn Table
+	(
+	   rowID bigint,
+	   wForeignTranRID bigint,
+	   wAgentCName nvarchar(50),
+	   wType nvarchar(5),
+	   wAgentCodeIn varchar(18),
+	   wShareCName nvarchar(50),
+	   wTelSMS nvarchar(1000),
+	   wIsSMSShowAllRatio varchar(1),
+	   wIsSMSShowAgent varchar(1),
+	   wIsManagement varchar(1),
+	   wAgentPortionStr nvarchar(100),
+	   wForeignAgent nvarchar(100),
+	   wCustomerCName nvarchar(30),
+	   wForeignAgentEng varchar(100),
+	   wCustomerEName varchar(100)
+);
+ SELECT * from @sRtn;
+ */
+ 
+
+
+END

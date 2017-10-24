@@ -1,0 +1,67 @@
+﻿<Window x:Class="RollsMary.Base.View.Popup.PopupBaseCustomWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+        xmlns:ignore="http://www.ignore.com"
+        mc:Ignorable="d ignore"
+
+        Title="{Binding PageTitle}"
+        WindowStartupLocation="CenterOwner"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Top"
+        ResizeMode="NoResize"
+        WindowState="Normal"
+        ShowInTaskbar="False"
+        SizeToContent="WidthAndHeight"
+        MaxWidth="1360"
+        MaxHeight="{Binding PopupMaxHeight}"
+        WindowStyle="None"
+        AllowsTransparency="True">
+    <Window.Background>
+        <SolidColorBrush Color="White" Opacity="0"/>
+    </Window.Background>
+    <Window.InputBindings>
+        <KeyBinding Command="{Binding EscCommand}" Key="Esc" />
+        <KeyBinding Command="{Binding CoreResetCommand}" Key="F1" />
+        <KeyBinding Command="{Binding CoreSearchCommand}" Key="F2" />
+        <KeyBinding Command="{Binding CoreAddCommand}" Key="F3" />
+        <KeyBinding Command="{Binding CoreSaveCommand}" Key="F4" />
+        <KeyBinding Command="{Binding CoreSavePrintCommand}" Key="F5" />
+        <KeyBinding Command="{Binding CoreDelCommand}" Key="F6" />
+        <KeyBinding Command="{Binding CorePrintCommand}" Key="F7" />
+        <KeyBinding Command="{Binding CorePreviewCommand}" Key="F8" />
+        <KeyBinding Command="{Binding CoreExportCommand}" Key="F9" />
+        <KeyBinding Command="{Binding CoreApproveCommand}" Key="F10" />
+        <KeyBinding Command="{Binding CoreSMSCommand}" Key="F11" />
+        <KeyBinding Command="{Binding CoreCloseCommand}" Key="F12" />
+    </Window.InputBindings>
+    <Border BorderThickness="1" CornerRadius="7,7,0,0" >
+        <Border.BorderBrush>
+            <LinearGradientBrush StartPoint="1,1" EndPoint="1,0">
+                <GradientStop Color="LightGray" Offset="0.7" />
+                <GradientStop Color="#347bcc" Offset="1" />
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        <DockPanel x:Name="LayoutRoot">
+            <DockPanel x:Name="TitleBar" DockPanel.Dock="Top" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" MouseLeftButtonUp="TitleBar_MouseLeftButtonUp" MouseMove="TitleBar_MouseMove">
+                <Border CornerRadius="5,5,0,0" Visibility="{Binding ShowCelebrity, Converter={StaticResource BoolToVisibilityConverter}}" Padding="5,5,5,5">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#347bcc" Offset="0" />
+                            <GradientStop Color="#347bcc" Offset="0.5" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                        <TextBlock Text="{Binding PageTitle}" HorizontalAlignment="Center" Foreground="White" />
+                        <Button MaxWidth="25" x:Name="CloseButton" HorizontalAlignment="Right" Style="{StaticResource ButtonStyle_CRM_Close}" Command="{Binding CoreCloseCommand}"/>
+                    </Grid>
+                </Border>
+            </DockPanel>
+            <ContentControl VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Content="{Binding CurrentView}" />
+        </DockPanel>
+    </Border>
+</Window>

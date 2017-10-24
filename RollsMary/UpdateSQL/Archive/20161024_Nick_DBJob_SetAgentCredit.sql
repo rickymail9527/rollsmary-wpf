@@ -1,0 +1,1 @@
+EXEC [spa].[SetAgentCredit] NULL, 'Y'
