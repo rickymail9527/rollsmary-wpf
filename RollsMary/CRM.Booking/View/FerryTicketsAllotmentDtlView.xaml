@@ -1,0 +1,394 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.FerryTicketsAllotmentDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:providers="clr-namespace:CRM.Booking.Provider"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <providers:FerryTicketsServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
+                <providers:FerryRouteSuggestionProvider x:Key="FerryRouteSuggestionProvider" />
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <StackPanel Margin="10,0,0,0" DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeALLOTMENTOFFERRYRECORDDTL_Core}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <convert:CRMDateConverter x:Key="DateConverterKey" />
+                    <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+                    <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter" />
+                </DockPanel.Resources>
+                <DockPanel Margin="10,0,0,10" IsEnabled="{Binding IsDetailEnable}">
+                    <StackPanel Orientation="Vertical" Visibility="{Binding IsAddMode, Converter={StaticResource VisiblityConverter}}">
+                        <StackPanel.Resources>
+                            <Style x:Key="LabelStyle" TargetType="TextBlock">
+                                <Setter Property="FontSize" Value="16" />
+                                <Setter Property="VerticalAlignment" Value="Top" />
+                                <Setter Property="Padding" Value="5" />
+                                <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                                <Setter Property="TextAlignment" Value="Right" />
+                                <Setter Property="Width" Value="170" />
+                                <Setter Property="TextWrapping" Value="Wrap" />
+                            </Style>
+                            <Style
+                                x:Key="TextBoxDerivedStyle"
+                                BasedOn="{StaticResource TextBoxStyle}"
+                                TargetType="TextBox">
+                                <Setter Property="Width" Value="220" />
+                                <Setter Property="Margin" Value="5,0,0,0" />
+                            </Style>
+                        </StackPanel.Resources>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wServiceCounter}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <!--<ComboBox Margin="5,0,0,0" Width="220" ItemsSource="{Binding StrCounterLst}"
+                                      SelectedValue="{Binding AllotmentsofFerryRecordResultData.wSvCtrCode,Mode=TwoWay}"
+                                      SelectedValuePath="Key" DisplayMemberPath="Title" IsEditable="True" IsTextSearchEnabled="True" />-->
+                            <editors:AutoCompleteTextBox
+                                Width="220"
+                                Height="26"
+                                HorizontalAlignment="Left"
+                                CharacterCasing="Upper"
+                                DisplayMember="Title"
+                                ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                MaxLength="50"
+                                Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
+                                Text=""
+                                Watermark="">
+                                <editors:AutoCompleteTextBox.SelectedItem>
+                                    <Binding
+                                        Mode="TwoWay"
+                                        Path="SelectedServiceCounter"
+                                        UpdateSourceTrigger="PropertyChanged"
+                                        ValidatesOnDataErrors="True" />
+                                </editors:AutoCompleteTextBox.SelectedItem>
+                            </editors:AutoCompleteTextBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wTicketType}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <ComboBox
+                                Width="220"
+                                Margin="5,0,0,0"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding TicketTypeLst}"
+                                SelectedValue="{Binding AllotmentsofFerryRecordResultData.wTicketTypeCode, Mode=TwoWay}"
+                                SelectedValuePath="Key" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wFerryClass}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <ComboBox
+                                Width="220"
+                                Margin="5,0,0,0"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding FerryClassLst}"
+                                SelectedValue="{Binding AllotmentsofFerryRecordResultData.wFerryClassCode, Mode=TwoWay}"
+                                SelectedValuePath="Key" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wRoute}" />
+                            </TextBlock>
+                            <!--<ComboBox Margin="5,0,0,0" Width="220" ItemsSource="{Binding RouteLst}"
+                                      SelectedValue="{Binding AllotmentsofFerryRecordResultData.wRouteRid,Mode=TwoWay}"
+                                      SelectedValuePath="Key" DisplayMemberPath="Title"
+                                      IsEditable="True" IsTextSearchEnabled="True"  Text="{Binding RouteText, Mode=TwoWay}" />-->
+                            <editors:AutoCompleteTextBox
+                                Width="400"
+                                Height="26"
+                                HorizontalAlignment="Left"
+                                CharacterCasing="Upper"
+                                DisplayMember="Title"
+                                ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                MaxLength="50"
+                                Provider="{StaticResource ResourceKey=FerryRouteSuggestionProvider}"
+                                Text=""
+                                Watermark="">
+                                <editors:AutoCompleteTextBox.SelectedItem>
+                                    <Binding
+                                        Mode="TwoWay"
+                                        Path="SelectedRoute"
+                                        UpdateSourceTrigger="PropertyChanged"
+                                        ValidatesOnDataErrors="True" />
+                                </editors:AutoCompleteTextBox.SelectedItem>
+                            </editors:AutoCompleteTextBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wAmount}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding AllotmentsofFerryRecordResultData.wAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wFirstAlphabetoftheTktAllotment}" />
+                            </TextBlock>
+                            <b:TextBoxEx
+                                MaxLength="1"
+                                RegularText="[a-zA-z]"
+                                Style="{StaticResource TextBoxDerivedStyle}"
+                                Text="{Binding FirstAlphabetoftheTktAllotment}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wFirstTicketNo}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <b:TextBoxEx
+                                RegularText="[0-9]"
+                                Style="{StaticResource TextBoxDerivedStyle}"
+                                Text="{Binding FirstTicketNo,StringFormat='#,#'.}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wLastTicketNo}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <b:TextBoxEx
+                                RegularText="[0-9]"
+                                Style="{StaticResource TextBoxDerivedStyle}"
+                                Text="{Binding LastTicketNo,StringFormat='#,#'.}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Grid.Row="9" Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wValidTill}" />
+                            </TextBlock>
+                            <TextBox
+                                Width="220"
+                                Margin="5,0,0,0"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wValidDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                <i:Interaction.Behaviors>
+                                    <basebehav:ClickSelectAllBehavior />
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wCurrency}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <ComboBox
+                                Width="220"
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Left"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding CurrencyLst}"
+                                SelectedValue="{Binding AllotmentsofFerryRecordResultData.wCurrCode, Mode=TwoWay}"
+                                SelectedValuePath="Key" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wStatus}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <ComboBox
+                                Width="220"
+                                Margin="5,0,0,0"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding StatusLst}"
+                                SelectedValue="{Binding AllotmentsofFerryRecordResultData.wAllotmentStatusCode, Mode=TwoWay}"
+                                SelectedValuePath="Key" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wRemark}" />
+                            </TextBlock>
+                            <TextBox
+                                Width="220"
+                                Height="70"
+                                Style="{StaticResource TextBoxDerivedStyle}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wRemark, Mode=TwoWay}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel.Resources>
+                            <Style x:Key="LabelStyle" TargetType="TextBlock">
+                                <Setter Property="FontSize" Value="16" />
+                                <Setter Property="VerticalAlignment" Value="Top" />
+                                <Setter Property="Padding" Value="5" />
+                                <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                                <Setter Property="TextAlignment" Value="Right" />
+                                <Setter Property="Width" Value="170" />
+                            </Style>
+                        </StackPanel.Resources>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wServiceCounter}" />
+                            </TextBlock>
+                            <TextBlock
+                                Width="220"
+                                Margin="5,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding SelectedServiceCounter.Title}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wTicketType}" />
+                            </TextBlock>
+                            <TextBlock
+                                Width="220"
+                                Margin="5,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wTicketType}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wTicketClass}" />
+                            </TextBlock>
+                            <TextBlock
+                                Width="220"
+                                Margin="5,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wFerryClassCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_CLASS'}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wRoute}" />
+                            </TextBlock>
+                            <TextBlock
+                                Width="400"
+                                Margin="5,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wRoute}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wPrice}" />
+                            </TextBlock>
+                            <TextBlock
+                                Width="220"
+                                Margin="5,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wTicketNo}" />
+                            </TextBlock>
+                            <TextBlock
+                                Width="220"
+                                Margin="5,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wAllotmentTicketNo}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wValidDate}" />
+                            </TextBlock>
+                            <TextBox
+                                Width="220"
+                                Margin="5,0,0,0"
+                                IsEnabled="{Binding IsEnable}"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wValidDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                <i:Interaction.Behaviors>
+                                    <basebehav:ClickSelectAllBehavior />
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wCurrency}" />
+                            </TextBlock>
+                            <TextBlock
+                                Width="220"
+                                Margin="5,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wCurrCode}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wStatus}" />
+                            </TextBlock>
+                            <TextBlock
+                                Width="220"
+                                Margin="5,0,0,0"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wAllotmentStatusCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_STATUS', Mode=TwoWay}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsRemarkVisible, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wRemark}" />
+                            </TextBlock>
+                            <TextBox
+                                Width="220"
+                                Height="70"
+                                Margin="5,0,0,0"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding AllotmentsofFerryRecordResultData.wRemark, Mode=TwoWay}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
+                            <TextBlock Style="{StaticResource LabelStyle}" Visibility="{Binding isShowRefNo}">
+                                <Run Text="{x:Static lang:Lang.wRelatedBooking}" />
+                            </TextBlock>
+                            <!--<TextBlock Visibility="{Binding isShowRefNo}" Margin="5,0,0,0" Width="220" Style="{StaticResource TextStyle_Data}"
+                                                   Text="{Binding AllotmentsofFerryRecordResultData.wRefNo,Mode=TwoWay}" />-->
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="16"
+                                Visibility="{Binding isShowRefNo}">
+                                <Hyperlink>
+                                    <Run Text="{Binding AllotmentsofFerryRecordResultData.wRefNo}" />
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="Click">
+                                            <ei:CallMethodAction MethodName="ShowRelatedBooking" TargetObject="{Binding}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </Hyperlink>
+                            </TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                    <!--  Updated By User Control  -->
+                    <DockPanel Margin="10,0,0,10" DockPanel.Dock="Top">
+                        <TextBlock
+                            Margin="10,6,0,0"
+                            DockPanel.Dock="Top"
+                            FontWeight="Bold"
+                            Style="{StaticResource TextStyle_Data}"
+                            Text="{x:Static lang:Lang.wCreateDate}" />
+                        <Border
+                            Width="auto"
+                            Margin="10,2,0,0"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            DockPanel.Dock="Top" />
+                        <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" DockPanel.Dock="Top" />
+                    </DockPanel>
+                </DockPanel>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

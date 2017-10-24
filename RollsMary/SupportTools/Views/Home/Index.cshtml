@@ -1,0 +1,32 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="jumbotron">
+    <h1>@RollexSupportTools.Resources.Lang.txtRollexInternalTool</h1>
+    <p class="lead">
+
+    </p>
+    @if (Session["User"] == null) {
+        <p><a href="~/Account/Login" class="btn btn-primary btn-lg">@RollexSupportTools.Resources.Lang.txtFnLogin &raquo;</a></p>
+    }
+    else {
+        if (Session["UserType"] == "MASTER") {
+            <p><a href="~/Account/Register" class="btn btn-primary btn-lg">@RollexSupportTools.Resources.Lang.txtFnRegister &raquo;</a></p>
+        }
+        <p><a href="~/Rollex/AgentChangeLine" class="btn btn-primary btn-lg">@RollexSupportTools.Resources.Lang.txtFnAgentChangeLine &raquo;</a></p>
+        <p><a href="~/Rollex/ReCalAgentBal" class="btn btn-primary btn-lg">@RollexSupportTools.Resources.Lang.txtFnRecalAgentBalance &raquo;</a></p>
+        <p><a href="~/Rollex/RollingCheckIn" class="btn btn-primary btn-lg">@RollexSupportTools.Resources.Lang.txtFnAgentRollCheckIn &raquo;</a></p>
+    }
+</div>
+
+@*<div class="row">
+        <div class="col-md-4">
+            <h2>Wellcome Rollex internal Tool</h2>
+            <p>
+                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
+                enables a clean separation of concerns and gives you full control over markup
+                for enjoyable, agile development.
+            </p>
+        </div>
+    </div>*@

@@ -1,0 +1,153 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcAmountView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:local="clr-namespace:RollsMary.Base.View"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:basebehav="clr-namespace:RollsMary.Base"
+             xmlns:sc="clr-namespace:RollsMary.Base.SystemClass"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             mc:Ignorable="d"
+             d:DesignHeight="180" d:DesignWidth="600">
+    <local:BaseCore.Resources>
+        <converter:AmountConvertor x:Key="AmountConvertor" />
+    </local:BaseCore.Resources>
+    <Grid>
+        <Border BorderThickness="1" BorderBrush="#EEEEEE" Background="#F3F3F3" Margin="0,3,0,6" Width="500">
+            <StackPanel>
+
+                <StackPanel Orientation="Horizontal" Visibility="{Binding VisLocationGrp,Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Text="{x:Static lang:Lang.wLocation}" Style="{StaticResource LabelStyle}"/>
+                    <ComboBox SelectedValue="{Binding wLocationGrp}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:LocationGrpLst.Options}" />
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Visibility="{Binding VisCompNo,Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Text="{x:Static lang:Lang.wComp}" Style="{StaticResource LabelStyle}"/>
+                    <ComboBox SelectedValue="{Binding wCageCodeIn}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{Binding CageCodeInResult}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal" Width="220" Visibility="{Binding VisCurrCode}">
+                        <TextBlock Text="{Binding wTxtCurrCode}" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox SelectedValue="{Binding wCurrCode}" SelectedValuePath="wCurrCode" DisplayMemberPath="wCName" ItemsSource="{Binding CurrCodeResult}" IsEnabled="{Binding IsEnabledwCurrCode}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding VisFxRate,Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="{Binding wTxtFxRate}" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding wFxRate, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" Style="{StaticResource TextBoxStyle}" PreviewTextInput="NumberValidationTextBox" IsReadOnly="{Binding IsReadOnlywFxRate}"></TextBox>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Visibility="{Binding IsShowStore,Converter={StaticResource BoolToVisibilityConverter}}">
+                    
+                    <!--Is Tenk-->
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsTenk,Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal" Width="220">
+                            <TextBlock  Text="{Binding wTxtAmount}" Style="{StaticResource LabelStyle}"/>
+
+                            <b:TextBoxEx Style="{StaticResource TextBoxStyle}" IsReadOnly="{Binding IsReadOnlywAmount}">
+
+                                <!--sc:TextBoxMaskBehavior.MaximumValue="{Binding MaxAmount}"
+                                 sc:TextBoxMaskBehavior.MinimumValue="{Binding MinAmount}">-->
+                                <!--sc:TextBoxMaskBehavior.Mask="Decimal"-->
+                                <!--2015-10-10: fix新增海外/營運貸款 当类型为“暂存”和“客人未取”时，必須限制爲負數。沒有sc:TextBoxMaskBehavior.Mask="Decimal" Max Min驗證就沒有-->
+                                <TextBox.Text>
+                                    <Binding Path="wAmount" Converter="{StaticResource AmountConvertor}" ConverterParameter="K0" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" TargetNullValue=""/>
+                                </TextBox.Text>
+                            </b:TextBoxEx>
+                            <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource FooterStyle}"/>
+                        </StackPanel>
+
+                        <!--HKD-->
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding VisAmountHKD,Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{Binding wTxtAmountHKD}" Style="{StaticResource LabelStyle}"/>
+                            <TextBox Text="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" PreviewTextInput="NumberValidationTextBox" IsReadOnly="True"/>
+                            <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource FooterStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--Real Amount-->
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsTenk,Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+                        <StackPanel Orientation="Horizontal" Width="220">
+                            <TextBlock  Text="{Binding wTxtAmount}" Style="{StaticResource LabelStyle}"/>
+
+                            <b:TextBoxEx Style="{StaticResource TextBoxStyle}" IsReadOnly="{Binding IsReadOnlywAmount}">
+                                <!--sc:TextBoxMaskBehavior.Mask="Decimal"
+                                 sc:TextBoxMaskBehavior.MaximumValue="{Binding MaxAmount}"
+                                 sc:TextBoxMaskBehavior.MinimumValue="{Binding MinAmount}">-->
+                                <!--2015-10-10: fix新增海外/營運貸款 当类型为“暂存”和“客人未取”时，必須限制爲負數。沒有sc:TextBoxMaskBehavior.Mask="Decimal" Max Min驗證就沒有-->
+                                <TextBox.Text>
+                                    <Binding Path="wAmount" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" TargetNullValue=""/>
+                                </TextBox.Text>
+                            </b:TextBoxEx>
+                        </StackPanel>
+
+                        <!--HKD-->
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding VisAmountHKD,Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{Binding wTxtAmountHKD}" Style="{StaticResource LabelStyle}"/>
+                            <TextBox Text="{Binding wAmountHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" PreviewTextInput="NumberValidationTextBox" IsReadOnly="True"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Visibility="{Binding IsShowWin,Converter={StaticResource BoolToVisibilityConverter}}">
+
+                    <!--Is Tenk-->
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsTenk,Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal" Width="220">
+                            <TextBlock  Text="{Binding wTxtAmount_Win}" Style="{StaticResource LabelStyle}"/>
+
+                            <b:TextBoxEx Style="{StaticResource TextBoxStyle}" IsReadOnly="{Binding IsReadOnlywAmount}">
+                                <!--sc:TextBoxMaskBehavior.Mask="Decimal"
+                                 sc:TextBoxMaskBehavior.MaximumValue="{Binding MaxAmount}"
+                                 sc:TextBoxMaskBehavior.MinimumValue="{Binding MinAmount}">-->
+                                <!--2015-10-10: fix新增海外/營運貸款 当类型为“暂存”和“客人未取”时，必須限制爲負數。沒有sc:TextBoxMaskBehavior.Mask="Decimal" Max Min驗證就沒有-->
+                                <TextBox.Text>
+                                    <Binding Path="wAmount_Win" Converter="{StaticResource AmountConvertor}" ConverterParameter="K0" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" TargetNullValue=""/>
+                                </TextBox.Text>
+                            </b:TextBoxEx>
+                            <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource FooterStyle}"/>
+                        </StackPanel>
+
+                        <!--HKD-->
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding VisAmountHKD,Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{Binding wTxtAmountHKD}" Style="{StaticResource LabelStyle}"/>
+                            <TextBox Text="{Binding wAmountHKD_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" PreviewTextInput="NumberValidationTextBox" IsReadOnly="True"/>
+                            <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource FooterStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--Real Amount-->
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsTenk,Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+                        <StackPanel Orientation="Horizontal" Width="220">
+                            <TextBlock  Text="{Binding wTxtAmount_Win}" Style="{StaticResource LabelStyle}"/>
+
+                            <b:TextBoxEx Style="{StaticResource TextBoxStyle}" IsReadOnly="{Binding IsReadOnlywAmount}">
+                                <!--sc:TextBoxMaskBehavior.Mask="Decimal"
+                                 sc:TextBoxMaskBehavior.MaximumValue="{Binding MaxAmount}"
+                                 sc:TextBoxMaskBehavior.MinimumValue="{Binding MinAmount}">-->
+                                <!--2015-10-10: fix新增海外/營運貸款 当类型为“暂存”和“客人未取”时，必須限制爲負數。沒有sc:TextBoxMaskBehavior.Mask="Decimal" Max Min驗證就沒有-->
+                                <TextBox.Text>
+                                    <Binding Path="wAmount_Win" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" TargetNullValue=""/>
+                                </TextBox.Text>
+                            </b:TextBoxEx>
+                        </StackPanel>
+
+                        <!--HKD-->
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding VisAmountHKD,Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{Binding wTxtAmountHKD}" Style="{StaticResource LabelStyle}"/>
+                            <TextBox Text="{Binding wAmountHKD_Win, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" PreviewTextInput="NumberValidationTextBox" IsReadOnly="True"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</local:BaseCore>

@@ -1,0 +1,2265 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{08859A77-55AD-494B-83E9-3D7FE359FC3E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Base</RootNamespace>
+    <AssemblyName>RollsMary.Base</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Charts.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Charts.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Data.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Mvvm.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Mvvm.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Printing.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Charts.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Charts.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Controls.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Controls.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Core.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v15.2.Extensions, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Core.v15.2.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2.Extensions, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Elysium, Version=2.0.1042.4, Culture=neutral, PublicKeyToken=afa220db249e5b15, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Elysium.Theme\Elysium.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="FontAwesome.WPF, Version=4.5.0.37524, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Ribbon.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Ribbon.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Scheduler.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Scheduler.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.XtraScheduler.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight, Version=4.0.23.35518, Culture=neutral, PublicKeyToken=3e875cdb3903c512, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras, Version=4.0.23.35517, Culture=neutral, PublicKeyToken=48c5515dce1bf64d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.QualityTools.Testing.Fakes, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=3.1.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="QRCoder">
+      <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Printing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaseService\BaseCommandService.cs" />
+    <Compile Include="BaseService\BaseDialogService.cs" />
+    <Compile Include="BaseService\BaseDisposeService.cs" />
+    <Compile Include="BaseService\BaseFunctionService.cs" />
+    <Compile Include="BaseService\BaseOperateDbService.cs" />
+    <Compile Include="BaseService\BasePrintSlipService.cs" />
+    <Compile Include="BaseService\BaseFileService.cs" />
+    <Compile Include="BaseService\BaseBehaviorService.cs" />
+    <Compile Include="BaseService\BaseSearchControlService.cs" />
+    <Compile Include="BaseService\BaseKeyService.cs" />
+    <Compile Include="BaseService\BasePopupService.cs" />
+    <Compile Include="BaseService\BaseRoutedEventService.cs" />
+    <Compile Include="BaseService\BaseSettingService.cs" />
+    <Compile Include="BaseService\BaseSMSOperateDbService.cs" />
+    <Compile Include="BaseService\BaseSMSService.cs" />
+    <Compile Include="BaseService\BaseSMSCentreService.cs" />
+    <Compile Include="BaseService\BaseTransferService.cs" />
+    <Compile Include="Helpers\BindingEvaluator.cs" />
+    <Compile Include="Helpers\ChartDbUtil.cs" />
+    <Compile Include="Helpers\DatePickerCalendar.cs" />
+    <Compile Include="Helpers\DatePickerDateFormat.cs" />
+    <Compile Include="Helpers\PwdBoxHelper.cs" />
+    <Compile Include="Helpers\ShortSearchPanelDataTemplateSelector.cs" />
+    <Compile Include="Helpers\WaterMarkTextHelper.cs" />
+    <Compile Include="Model\CalendarControl.cs" />
+    <Compile Include="Model\CRMUploadFileModel.cs" />
+    <Compile Include="Model\Extend\GetFunctionSearchPanelResult.cs" />
+    <Compile Include="Model\Extend\GetIVRAuthPersonResult.cs" />
+    <Compile Include="Model\Extend\GetCalendarInfoListResult.cs" />
+    <Compile Include="Model\Flow\FlowChipModel.cs" />
+    <Compile Include="Model\DatePickerCalendarControl.cs" />
+    <Compile Include="Model\Messages\AuthorizedMessage.cs" />
+    <Compile Include="Model\Messages\ChartDisplayModelMessage.cs" />
+    <Compile Include="Model\Messages\ChartPieDisplayModelMessage.cs" />
+    <Compile Include="Model\Messages\MthSchedulerStartTimeChangedMessage.cs" />
+    <Compile Include="Model\Messages\PopupScheduleInfoMessage.cs" />
+    <Compile Include="Model\Messages\DaySchedulerDblClickSelectedMessage.cs" />
+    <Compile Include="Model\Messages\DaySchedulerSelectionChangedMessage.cs" />
+    <Compile Include="Model\Messages\MthSchedulerSelectionChangedMessage.cs" />
+    <Compile Include="Model\Messages\UcMDMonthScheduleStartTimeChangedMessage.cs" />
+    <Compile Include="Model\Messages\WeekSchedulerSelectionChangedMessage.cs" />
+    <Compile Include="Model\Messages\WeekSchedulerDblClickSelectedMessage.cs" />
+    <Compile Include="Model\Messages\MthSchedulerDblClickSelectedMessage.cs" />
+    <Compile Include="Model\Flow\FlowFinancialCentreModel.cs" />
+    <Compile Include="Model\Flow\FlowCustExtRollModel.cs" />
+    <Compile Include="Model\MessageModel.cs" />
+    <Compile Include="Model\Extend\GetFlowSetResult.cs" />
+    <Compile Include="Model\Flow\FlowTeleBetModel.cs" />
+    <Compile Include="Model\Flow\FlowRollingModel.cs" />
+    <Compile Include="Model\Flow\FlowMarkerModel.cs" />
+    <Compile Include="Model\Flow\FlowCapitalModel.cs" />
+    <Compile Include="Model\Flow\FlowBPlayModel.cs" />
+    <Compile Include="Model\Interfaces\IDragableContainer.cs" />
+    <Compile Include="Model\Interfaces\IShortItem.cs" />
+    <Compile Include="Model\Interfaces\IShortItemList.cs" />
+    <Compile Include="Model\Messages\BtnVisibleMessage.cs" />
+    <Compile Include="Model\Messages\ReinitializeCommandStateMessage.cs" />
+    <Compile Include="Model\Messages\TelebetDataMessage.cs" />
+    <Compile Include="Model\Messages\CiscoStatusMessage.cs" />
+    <Compile Include="Model\Messages\CountDownCloseMessage.cs" />
+    <Compile Include="Model\Messages\CounterCardReadMessage.cs" />
+    <Compile Include="Model\Messages\CountDownMessage.cs" />
+    <Compile Include="Model\Messages\OpSelectCustMessage.cs" />
+    <Compile Include="Model\Messages\RemoveDynamicTypeMessage.cs" />
+    <Compile Include="Model\Messages\UpdateRowIDMessage.cs" />
+    <Compile Include="Model\Messages\UpdateTelebetV2CountMessage.cs" />
+    <Compile Include="Model\Messages\UpdateTelebetCountMessage.cs" />
+    <Compile Include="Model\Messages\UpdateCustExtRollRequestMessage.cs" />
+    <Compile Include="Model\Messages\UpdateCustomerTelebetLogMessage.cs" />
+    <Compile Include="Model\Messages\UpdateDeptNotificationMessage.cs" />
+    <Compile Include="Model\Messages\UpdateUserSettingsMessage.cs" />
+    <Compile Include="Model\Messages\UpdateSysTableMessage.cs" />
+    <Compile Include="Model\Messages\UpdateCurrencyPeriodMessage.cs" />
+    <Compile Include="Model\Messages\SignalRMessage.cs" />
+    <Compile Include="Model\Messages\QNDataMessage.cs" />
+    <Compile Include="Model\Messages\UpdateFunctionMessage.cs" />
+    <Compile Include="Model\Messages\CiscoDataMessage.cs" />
+    <Compile Include="Model\Messages\UpdateVersionMessage.cs" />
+    <Compile Include="Model\Messages\FlowMessage.cs" />
+    <Compile Include="Model\Messages\AgentNavigateHistoryRefreshMessage.cs" />
+    <Compile Include="Model\Messages\SelectAgentNavigateHistoryMessage.cs" />
+    <Compile Include="Model\Messages\SelectNavigateHistoryMessage.cs" />
+    <Compile Include="Model\Messages\TypeKeyTaskMessage.cs" />
+    <Compile Include="Model\Messages\PopupUpdateTitleMessage.cs" />
+    <Compile Include="Model\Messages\PrintMessageBase.cs" />
+    <Compile Include="Model\Messages\PrintPreviewMarkerMessage.cs" />
+    <Compile Include="Model\Messages\PrintPreviewMarker_AustMessage.cs" />
+    <Compile Include="Model\Messages\ProfileReturnMessage.cs" />
+    <Compile Include="Model\FlowModel.cs" />
+    <Compile Include="Model\Messages\BottomSearchMessage.cs" />
+    <Compile Include="Model\PopupAddressModel.cs" />
+    <Compile Include="Model\PopupDevGridModel.cs" />
+    <Compile Include="Model\ScheduleModel.cs" />
+    <Compile Include="Model\WeekScheduleModel.cs" />
+    <Compile Include="Model\ShortSearchPanelItemModel.cs" />
+    <Compile Include="Model\SMSTelModel.cs" />
+    <Compile Include="Model\SearchPanelConfigModel.cs" />
+    <Compile Include="Model\DragDropModelBase.cs" />
+    <Compile Include="Model\Messages\PlaceShiftCutMessage.cs" />
+    <Compile Include="Model\Messages\UpdateCountMessage.cs" />
+    <Compile Include="Model\PopupListModel.cs" />
+    <Compile Include="Model\AmountRuleModel.cs" />
+    <Compile Include="Model\FinancialCentreModel.cs" />
+    <Compile Include="Model\Messages\PreviewEnlargedImageMessage.cs" />
+    <Compile Include="Model\RadioButtonControl.cs" />
+    <Compile Include="Model\RollingTranModel.cs" />
+    <Compile Include="Model\SMSPreviewModel.cs" />
+    <Compile Include="Model\CentroidPersonCheckModel.cs" />
+    <Compile Include="Model\TelebetGroupMarkerModel.cs" />
+    <Compile Include="Model\TelebetRollingRequestModel.cs" />
+    <Compile Include="Model\UploadFileModel.cs" />
+    <Compile Include="Service References\BaseService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\IVRService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IIVRRepository.cs" />
+    <Compile Include="Service\IVRRepository.cs" />
+    <Compile Include="Model\Interfaces\IDragable.cs" />
+    <Compile Include="Model\Interfaces\IDropable.cs" />
+    <Compile Include="SystemClass\AllowableCharactersTextBoxBehavior.cs" />
+    <Compile Include="SystemClass\DesignerCanvas.cs" />
+    <Compile Include="SystemClass\DragThumb.cs" />
+    <Compile Include="SystemClass\FocusExtension.cs" />
+    <Compile Include="SystemClass\FrameworkElementAdorner.cs" />
+    <Compile Include="SystemClass\FrameworkElementDragBehavior.cs" />
+    <Compile Include="SystemClass\FrameworkElementDropBehavior.cs" />
+    <Compile Include="SystemClass\InputBehavior.cs" />
+    <Compile Include="SystemClass\KeyFocusBehavior.cs" />
+    <Compile Include="SystemClass\KeyForwardBehavior.cs" />
+    <Compile Include="SystemClass\ListBoxAdorner.cs" />
+    <Compile Include="SystemClass\ListBoxAdornerManager.cs" />
+    <Compile Include="SystemClass\ListBoxDropBehavior.cs" />
+    <Compile Include="SystemClass\IgnoreMouseWheelBehavior.cs" />
+    <Compile Include="SystemClass\GridViewSort.cs" />
+    <Compile Include="SystemClass\TextBoxEx.cs" />
+    <Compile Include="SystemClass\ListBoxEx.cs" />
+    <Compile Include="SystemClass\ListViewEx.cs" />
+    <Compile Include="SystemClass\MoveableControlBehavior.cs" />
+    <Compile Include="SystemClass\RubberbandAdorner.cs" />
+    <Compile Include="SystemClass\TextBlockMoveable.cs" />
+    <Compile Include="SystemClass\ControlAdorner.cs" />
+    <Compile Include="Design\SearchPanelViewModel.cs" />
+    <Compile Include="Helpers\OptionLstBase.cs" />
+    <Compile Include="Model\Messages\BtnEnableMessage.cs" />
+    <Compile Include="Model\Messages\ActionMessage.cs" />
+    <Compile Include="Model\Messages\ShiftCutMessage.cs" />
+    <Compile Include="Model\NavigationItemModel.cs" />
+    <Compile Include="Model\SearchPanelModel.cs" />
+    <Compile Include="Model\AuthorizedModel.cs" />
+    <Compile Include="Model\Messages\DialogMessage.cs" />
+    <Compile Include="Model\Messages\NavigateMessage.cs" />
+    <Compile Include="Model\Messages\PopupBindingMessage.cs" />
+    <Compile Include="Model\ActionByModel.cs" />
+    <Compile Include="Model\Messages\PopupReturnMessage.cs" />
+    <Compile Include="Model\Messages\FunctionMessage.cs" />
+    <Compile Include="Model\SelectionItem.cs" />
+    <Compile Include="Model\SelectionList.cs" />
+    <Compile Include="Model\TransferCentreModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Service\IBaseRepository.cs" />
+    <Compile Include="Service\BaseRepository.cs" />
+    <Compile Include="SystemClass\GridViewColumnVisibilityManager.cs" />
+    <Compile Include="SystemClass\TextblockMoveableEx.cs" />
+    <Compile Include="SystemClass\TextBoxTouchBehavior.cs" />
+    <Compile Include="SystemClass\TextBoxMaskBehavior.cs" />
+    <Compile Include="SystemClass\AutoScroll.cs" />
+    <Compile Include="SystemClass\TimeItemListBox.cs" />
+    <Compile Include="SystemClass\WebBrowserBehavior.cs" />
+    <Compile Include="SystemClass\ZoomBox.cs" />
+    <Compile Include="ViewModel\ElementViewModel.cs" />
+    <Compile Include="ViewModel\MvvmObserver.cs" />
+    <Compile Include="ViewModel\Popup\CountDownViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopCustomerRemarkViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAddressViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupCRMUploadFileViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupDeviceSelectorViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupIVRStatusViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupMessageViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentRelateViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupFlowWindowViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupDevGridViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupListViewModel.cs" />
+    <Compile Include="ViewModel\Popup\NotifyMessageViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupActionByViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupBaseWindowViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupIVRViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupCentroidPersonCheckViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupNameCardViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupRemarkViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupScheduleInfoViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupSMSPreviewViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupTeamMemberListViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupTransferAllTranViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupTransferCentreViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupUploadFileViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PrintLayoutViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupSMSOperationViewModel.cs" />
+    <Compile Include="ViewModel\SearchPanelConfigViewModel.cs" />
+    <Compile Include="ViewModel\SearchPanelV2ControlViewModel.cs" />
+    <Compile Include="ViewModel\SearchPanelV2ViewModel.cs" />
+    <Compile Include="ViewModel\SearchPanelViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UcMDChartTopInfoViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UcChartPieViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UcChartXYBarViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UcChartXYRankBarViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedBarViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCommentViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentExpensesRecordViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentFavoriteVIPHotelViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCheckinActivitiesViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCheckInViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCreditViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentExpensesViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentFollowViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentInfoViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentLastActivityViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentLastCheckInViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentMeetUpViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentPerformanceViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentPreferenceAndInterestViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentProfileViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentScheduleViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentTypeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentWinLossViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarCreateDateViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarBirthdayViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarRecentTradeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarSubHeaderViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMTopBarViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentTripListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDNewAssignListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDTransferListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRM\UcDateRangeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Schedule\UcDayScheduleViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Schedule\UcDaySumScheduleViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Schedule\UcFullWeekScheduleViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Schedule\UcMDMonthScheduleViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Schedule\UcMonthScheduleViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Schedule\UcWeekSumScheduleViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentAuthViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentCreditLabelViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentLabelMDViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentLabelViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentCRMListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentLabelListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcComboCheckBoxViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMCreditDescViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcListV2ViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMDataSummaryByPeriodViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMPhotoViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcNameCardViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcNationViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcPhotoUploadViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCreditDescViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMAgentActivityViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMAgentAnalyzeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMAgentFollowListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMCustWLResultViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMAgentCreditInfoViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMAgentTypeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCRMRollingResultViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcDataSummaryByPeriodViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcDepartmentViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcDeptCommunicationViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcFlowViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentRollingInfoViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAmountViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupUserCardReaderViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCardReadViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcColorIndicatorViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCompanyViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCustomerIDViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCustomerViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCustomerLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcIntRangeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcDateTimePeriodViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcDateShiftViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcDepositSearchViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcLevelSetViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMthEndFxRateViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcPagerViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcPhotoEnlargeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcPhotoViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcQuestionnaireViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcStaffViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcTelViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcRoleViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcDateViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcUserViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcWriteTempCardViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcYearMthViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelBase.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="ViewModel\ViewModelPrintoutBase.cs" />
+    <Compile Include="View\BaseCore.cs" />
+    <Compile Include="View\Popup\CountDownView.xaml.cs">
+      <DependentUpon>CountDownView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAddressView.xaml.cs">
+      <DependentUpon>PopupAddressView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupBaseCustomWindow.xaml.cs">
+      <DependentUpon>PopupBaseCustomWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupCRMUploadFileView.xaml.cs">
+      <DependentUpon>PopupCRMUploadFileView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupCustomerRemarkView.xaml.cs">
+      <DependentUpon>PopupCustomerRemarkView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupDeviceSelectorView.xaml.cs">
+      <DependentUpon>PopupDeviceSelectorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupIVRStatusView.xaml.cs">
+      <DependentUpon>PopupIVRStatusView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupIVRViewV2.xaml.cs">
+      <DependentUpon>PopupIVRViewV2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupMessageView.xaml.cs">
+      <DependentUpon>PopupMessageView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentRelateView.xaml.cs">
+      <DependentUpon>PopupAgentRelateView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupDevTreeListView.xaml.cs">
+      <DependentUpon>PopupDevTreeListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupFlowWindowView.xaml.cs">
+      <DependentUpon>PopupFlowWindowView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupDevGridView.xaml.cs">
+      <DependentUpon>PopupDevGridView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupListView.xaml.cs">
+      <DependentUpon>PopupListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\NotifyMessageView.xaml.cs">
+      <DependentUpon>NotifyMessageView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupActionByView.xaml.cs">
+      <DependentUpon>PopupActionByView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupBaseWindow_Manual.xaml.cs">
+      <DependentUpon>PopupBaseWindow_Manual.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupBaseWindow.xaml.cs">
+      <DependentUpon>PopupBaseWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupIVRView.xaml.cs">
+      <DependentUpon>PopupIVRView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupCentroidPersonCheckView.xaml.cs">
+      <DependentUpon>PopupCentroidPersonCheckView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupNameCardView.xaml.cs">
+      <DependentUpon>PopupNameCardView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupRemarkView.xaml.cs">
+      <DependentUpon>PopupRemarkView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupSMSOperationView.xaml.cs">
+      <DependentUpon>PopupSMSOperationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupSMSPreviewView.xaml.cs">
+      <DependentUpon>PopupSMSPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupTeamMemberListView.xaml.cs">
+      <DependentUpon>PopupTeamMemberListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupTransferAllTranView.xaml.cs">
+      <DependentUpon>PopupTransferAllTranView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupTransferCentre.xaml.cs">
+      <DependentUpon>PopupTransferCentre.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupUploadFileView.xaml.cs">
+      <DependentUpon>PopupUploadFileView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PrintLayoutView.xaml.cs">
+      <DependentUpon>PrintLayoutView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupScheduleInfoView.xaml.cs">
+      <DependentUpon>PopupScheduleInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SearchPanelConfigView.xaml.cs">
+      <DependentUpon>SearchPanelConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SearchPanelV2ControlView.xaml.cs">
+      <DependentUpon>SearchPanelV2ControlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SearchPanelV2View.xaml.cs">
+      <DependentUpon>SearchPanelV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SearchPanelView.xaml.cs">
+      <DependentUpon>SearchPanelView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Chart\UcMDChartTopInfoView.xaml.cs">
+      <DependentUpon>UcMDChartTopInfoView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupTeamMemberListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\Chart\UcMDChartTopInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="View\UserControls\Chart\UcChartPieView.xaml.cs">
+      <DependentUpon>UcChartPieView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Chart\UcChartXYBarView.xaml.cs">
+      <DependentUpon>UcChartXYBarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Chart\UcChartXYRankBarView.xaml.cs">
+      <DependentUpon>UcChartXYRankBarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Chart\UcChartXYStackedBarView.xaml.cs">
+      <DependentUpon>UcChartXYStackedBarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentCheckinActivitiesView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentCheckinActivitiesView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentCheckInView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentCheckInView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentCommentView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentCommentView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentCreditView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentExpensesRecordView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentExpensesRecordView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentExpensesView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentExpensesView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentFavoriteVIPHotelView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentFavoriteVIPHotelView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentFollowView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentFollowView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentInfoView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentLastActivityView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentLastActivityView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentLastCheckInView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentLastCheckInView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentMeetUpView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentMeetUpView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentPerformanceView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentPerformanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentPreferenceAndInterestView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentPreferenceAndInterestView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentProfileView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentProfileView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentScheduleView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentScheduleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentTypeView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentTypeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentWinLossView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentWinLossView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarBirthdayView.xaml.cs">
+      <DependentUpon>UcCRMBarBirthdayView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarCreateDateView.xaml.cs">
+      <DependentUpon>UcCRMBarCreateDateView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarRecentTradeView.xaml.cs">
+      <DependentUpon>UcCRMBarRecentTradeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarSubHeaderView.xaml.cs">
+      <DependentUpon>UcCRMBarSubHeaderView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMRightBarView.xaml.cs">
+      <DependentUpon>UcCRMRightBarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMTopBarView.xaml.cs">
+      <DependentUpon>UcCRMTopBarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMDashboard\UCMDAgentListView.xaml.cs">
+      <DependentUpon>UCMDAgentListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMDashboard\UCMDAgentTripListView.xaml.cs">
+      <DependentUpon>UCMDAgentTripListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMDashboard\UCMDNewAssignListView.xaml.cs">
+      <DependentUpon>UCMDNewAssignListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMDashboard\UCMDTransferListView.xaml.cs">
+      <DependentUpon>UCMDTransferListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRM\UcDateRangeView.xaml.cs">
+      <DependentUpon>UcDateRangeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Schedule\UcDayScheduleView.xaml.cs">
+      <DependentUpon>UcDayScheduleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Schedule\UcDaySumScheduleView.xaml.cs">
+      <DependentUpon>UcDaySumScheduleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Schedule\UcFullWeekScheduleView.xaml.cs">
+      <DependentUpon>UcFullWeekScheduleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Schedule\UcMDMonthScheduleView.xaml.cs">
+      <DependentUpon>UcMDMonthScheduleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Schedule\UcMonthScheduleView.xaml.cs">
+      <DependentUpon>UcMonthScheduleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Schedule\UcWeekSumScheduleView.xaml.cs">
+      <DependentUpon>UcWeekSumScheduleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentCreditLabelView.xaml.cs">
+      <DependentUpon>UcAgentCreditLabelView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentCRMListView.xaml.cs">
+      <DependentUpon>UcAgentCRMListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentLabelMDView.xaml.cs">
+      <DependentUpon>UcAgentLabelMDView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentListView.xaml.cs">
+      <DependentUpon>UcAgentListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentRollingInfoView.xaml.cs">
+      <DependentUpon>UcAgentRollingInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentSummaryCustPhoto.xaml.cs">
+      <DependentUpon>UcAgentSummaryCustPhoto.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentView.xaml.cs">
+      <DependentUpon>UcAgentView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentLabelView.xaml.cs">
+      <DependentUpon>UcAgentLabelView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcBusyCtrl.xaml.cs">
+      <DependentUpon>UcBusyCtrl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentLabelListView.xaml.cs">
+      <DependentUpon>UcAgentLabelListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcComboCheckBoxView.xaml.cs">
+      <DependentUpon>UcComboCheckBoxView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMCreditDescView.xaml.cs">
+      <DependentUpon>UcCRMCreditDescView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDateViewV2.xaml.cs">
+      <DependentUpon>UcDateViewV2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcListV2View.xaml.cs">
+      <DependentUpon>UcListV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMDataSummaryByPeriodView.xaml.cs">
+      <DependentUpon>UcCRMDataSummaryByPeriodView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMPhotoView.xaml.cs">
+      <DependentUpon>UcCRMPhotoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcNameCardView.xaml.cs">
+      <DependentUpon>UcNameCardView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="View\Popup\PopupScheduleInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="View\UserControls\UcNationView.xaml.cs">
+      <DependentUpon>UcNationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcPhotoUploadView.xaml.cs">
+      <DependentUpon>UcPhotoUploadView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCreditDescView.xaml.cs">
+      <DependentUpon>UcCreditDescView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMAgentCreditView.xaml.cs">
+      <DependentUpon>UcCRMAgentCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMAgentCreditInfoView.xaml.cs">
+      <DependentUpon>UcCRMAgentCreditInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMAgentActivityView.xaml.cs">
+      <DependentUpon>UcCRMAgentActivityView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMAgentAnalyzeView.xaml.cs">
+      <DependentUpon>UcCRMAgentAnalyzeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMAgentFollowListView.xaml.cs">
+      <DependentUpon>UcCRMAgentFollowListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMAgentTypeView.xaml.cs">
+      <DependentUpon>UcCRMAgentTypeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMRollingResultView.xaml.cs">
+      <DependentUpon>UcCRMRollingResultView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentAuthView.xaml.cs">
+      <DependentUpon>UcAgentAuthView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDataSummaryByPeriodView.xaml.cs">
+      <DependentUpon>UcDataSummaryByPeriodView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDebitDateView.xaml.cs">
+      <DependentUpon>UcDebitDateView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDepartmentView.xaml.cs">
+      <DependentUpon>UcDepartmentView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDeptCommunicationView.xaml.cs">
+      <DependentUpon>UcDeptCommunicationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcFlowView.xaml.cs">
+      <DependentUpon>UcFlowView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupUserCardReaderView.xaml.cs">
+      <DependentUpon>PopupUserCardReaderView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCardReadView.xaml.cs">
+      <DependentUpon>UcCardReadView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcColorIndicatorView.xaml.cs">
+      <DependentUpon>UcColorIndicatorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCompanyView.xaml.cs">
+      <DependentUpon>UcCompanyView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCustomerIDView.xaml.cs">
+      <DependentUpon>UcCustomerIDView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCustomerView.xaml.cs">
+      <DependentUpon>UcCustomerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCustomerListView.xaml.cs">
+      <DependentUpon>UcCustomerListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDateShiftView.xaml.cs">
+      <DependentUpon>UcDateShiftView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDepositSearchView.xaml.cs">
+      <DependentUpon>UcDepositSearchView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcIntRangeView.xaml.cs">
+      <DependentUpon>UcIntRangeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDateTimePeriodView.xaml.cs">
+      <DependentUpon>UcDateTimePeriodView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcLevelSetView.xaml.cs">
+      <DependentUpon>UcLevelSetView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAmountView.xaml.cs">
+      <DependentUpon>UcAmountView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcListView.xaml.cs">
+      <DependentUpon>UcListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMthEndFxRateView.xaml.cs">
+      <DependentUpon>UcMthEndFxRateView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcPhotoEnlargeView.xaml.cs">
+      <DependentUpon>UcPhotoEnlargeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcPhotoView.xaml.cs">
+      <DependentUpon>UcPhotoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcPagerView.xaml.cs">
+      <DependentUpon>UcPagerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcCRMCustWLResultView.xaml.cs">
+      <DependentUpon>UcCRMCustWLResultView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcQuestionnaireView.xaml.cs">
+      <DependentUpon>UcQuestionnaireView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcStaffView.xaml.cs">
+      <DependentUpon>UcStaffView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcTelView.xaml.cs">
+      <DependentUpon>UcTelView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcRoleView.xaml.cs">
+      <DependentUpon>UcRoleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcDateView.xaml.cs">
+      <DependentUpon>UcDateView.xaml</DependentUpon>
+    </Compile>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="View\UserControls\UcUserView.xaml.cs">
+      <DependentUpon>UcUserView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcWriteTempCardView.xaml.cs">
+      <DependentUpon>UcWriteTempCardView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcYearMthView.xaml.cs">
+      <DependentUpon>UcYearMthView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
+      <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
+      <Name>RollsMary.SMS</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Skins\Brush.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Border.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Buttons.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Calendar.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\CheckBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Skins\Color.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Devexpress\DevGridControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Devexpress\Mask.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Devexpress\Template.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\DragDrop.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\ComboBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Converter.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\DataGrid.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\DatePicker.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Icons.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\LightColor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\List.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Flow_Template.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Agent\CreditSummaryTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\ListView_Template.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\ListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\MainSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Menu.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\NavigateHistorySkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Popup.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Skins\ScrollBar.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\ScrollViewer.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\SearchPanel.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\TimePicker.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Skins\ToggleButton.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\Text.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\TextBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\CountDownView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAddressView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupBaseCustomWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupCRMUploadFileView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupCustomerRemarkView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupDeviceSelectorView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupIVRStatusView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupIVRViewV2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupMessageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAgentRelateView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\ZoomBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupDevTreeListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupFlowWindowView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupDevGridView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\NotifyMessageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupActionByView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupBaseWindow_Manual.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupBaseWindow.xaml">
+      <SubType>Form</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupIVRView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupCentroidPersonCheckView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupNameCardView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupRemarkView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\Chart\UcChartPieView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\Chart\UcChartXYBarView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\Chart\UcChartXYRankBarView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\Chart\UcChartXYStackedBarView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMDashboard\UCMDAgentTripListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\Schedule\UcDayScheduleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="View\UserControls\Schedule\UcDaySumScheduleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="View\UserControls\Schedule\UcFullWeekScheduleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="View\UserControls\Schedule\UcMDMonthScheduleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="View\UserControls\Schedule\UcMonthScheduleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="View\UserControls\Schedule\UcWeekSumScheduleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcComboCheckBoxView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCRMCreditDescView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcDateViewV2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcListV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupSMSOperationView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupSMSPreviewView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupTransferAllTranView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupTransferCentre.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupUploadFileView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PrintLayoutView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SearchPanelConfigView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SearchPanelV2ControlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SearchPanelV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SearchPanelView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentCheckinActivitiesView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentCheckInView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentCommentView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentCreditView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentExpensesRecordView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentExpensesView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentFavoriteVIPHotelView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentFollowView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentInfoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentLastActivityView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentLastCheckInView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentMeetUpView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentPerformanceView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentPreferenceAndInterestView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentProfileView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentScheduleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentTypeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentWinLossView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarBirthdayView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarCreateDateView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarRecentTradeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarSubHeaderView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMRightBarView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMTopBarView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CRM\UcDateRangeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAgentCreditLabelView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAgentCRMListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAgentLabelMDView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAgentListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcAgentRollingInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAgentSummaryCustPhoto.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcAgentView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcAgentLabelView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcBusyCtrl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAgentLabelListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCRMDataSummaryByPeriodView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCRMPhotoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcNameCardView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcNationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcPhotoUploadView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCreditDescView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcCRMAgentCreditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCRMAgentCreditInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCRMAgentActivityView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCRMAgentAnalyzeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCRMAgentFollowListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCRMAgentTypeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCRMRollingResultView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAgentAuthView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcDataSummaryByPeriodView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcDebitDateView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcDepartmentView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcDeptCommunicationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcFlowView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupUserCardReaderView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCardReadView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcColorIndicatorView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCompanyView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCustomerIDView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcCustomerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCustomerListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcDateShiftView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcDepositSearchView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcIntRangeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcDateTimePeriodView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcLevelSetView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcAmountView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMthEndFxRateView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcPhotoEnlargeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcPhotoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcPagerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcCRMCustWLResultView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcQuestionnaireView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcStaffView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcTelView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcRoleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcDateView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcUserView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcWriteTempCardView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcYearMthView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMDashboard\UCMDAgentListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CRMDashboard\UCMDNewAssignListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CRMDashboard\UCMDTransferListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <Fakes Include="Fakes\RollsMary.SMS.fakes" />
+    <None Include="Service References\BaseService\BaseService.wsdl" />
+    <None Include="Service References\BaseService\BaseService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1010.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1011.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1012.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1013.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1014.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService104.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService105.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService106.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService107.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService108.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService109.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService121.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1210.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1211.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1212.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1213.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1214.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1215.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1216.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1217.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1218.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1219.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService122.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1220.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1221.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1222.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService123.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService124.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService125.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService126.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService127.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService128.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService129.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService14.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService51.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService52.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService53.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService54.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService55.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService56.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService57.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService58.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GenBaseAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GenStaffCardActCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAccountingSummaryValuesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAddressListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuthList_AgentCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuthList_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuthList_ByCNameRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuth_UserControlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentByAgentCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCheckinActivitiesDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCheckinActivitiesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCheckInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCheckIn_tagsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCommentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCreditLabelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCreditRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCredit_SUNCRMRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCredit_tagsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCustomerList_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentCustWLSettleInstantRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentExpensesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentFavoriteVIPHotelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentFollowRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentGamingProductsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentIdentityLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentInfoForRollingUCRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentIOURp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLabelMDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLabelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLastActivityRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLock_ByAgentActionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentLock_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPerformanceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPerformance_RollingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPointAndCommByYearMthRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRelationRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRelation_DisplayRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRemarkHistoryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRollingFlowRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRollRankRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentScheduleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentShoppingRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSubLevelList_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_Dtl_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_FreezeDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_IOUPenalty_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_OverdueCntRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryPhotoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummary_RollingMonthLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentTreeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentTreeViewRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentTripListByRollInTimeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentTypeCRMDashRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentType_tagsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentWinLossDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgent_ByKeyRp_Base.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBaseExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBFPointSummary_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCalendarInfoByDateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCalendarInfoByDateRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCalendarInfoListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCalendarInfoListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCalendarInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCalendarInfoRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCapitalTran_Base_ByRowIDResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCardCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCentroidPersonCheckHTMLRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCheckActionAuthorityRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetChipTran_Base_ByGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetChipTran_Base_ByRowIDResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCustomerByTelbCustIdOrRIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCustomerRemarkRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCustomerUCRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDataTableRp_Base.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDeptCommunicationListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFlowSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFoodDrinkBalSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFoodDrinkBalSummary_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFunctionFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetFunctionSearchPanelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetHtmlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_ByRowIDResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_GroupIOURp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_PrintDataResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_RptAustResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIVRAuthPersonRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentList_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentList_MDDRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentTransferList_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentTransferList_MDDRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMDAgentTripList_MonthSchedule_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMD_AgentDataAnalysis_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMthEndCurrListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMthEndFxRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetMUserByUsrIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetNameCardLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetNameCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetPrintoutAlignLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSettlePeriodListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSettleTranCommSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSettleTranDtlSumDeduct_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSettleTranDtlSumPointExpDtl_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSpecialIOUTran_Base_ByRowIDResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSpecialIOUTran_Base_PrintDataResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTeamList_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTeamMemberList_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTeamMemberList_MDDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetTransferAllTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUserRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUser_UserControlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_BASERp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.OnlyMsgRp_Base.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetAgentLockRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetAgentRelationRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetAgentRp_Base.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetDeptCommunicationRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetDocumentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetDocumentWithAgentContractRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetFunctionFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetMthEndFxRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetNameCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetPrintoutAlignRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetTransferCentreRollBackRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetTransferCentreRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetUserEnquiryLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetUserRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\IVRService.wsdl" />
+    <None Include="Service References\IVRService\IVRService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\IVRService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\IVRService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\IVRService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\IVRService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\IVRService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\IVRService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetAppsLatestStatusRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetPasswordByTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetPasswordByToken_QueueRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetQueueMessageByTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.PostAgentPasswordActionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetApiAuthDoneRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetCiscoAPIRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.Setdb_ivr1_bufferRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.Setdb_ivr_queueRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\BaseService\" />
+    <WCFMetadataStorage Include="Service References\IVRService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
+      <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
+      <Name>RollsMary.SMS</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\IVRService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\BaseService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

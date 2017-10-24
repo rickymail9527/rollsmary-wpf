@@ -1,0 +1,280 @@
+﻿using RollsMary.Base.BaseService;
+using System.Threading.Tasks;
+
+namespace RollsMary.Base.Service {
+
+    public interface IBaseRepository {
+
+        GetCheckActionAuthorityRp GetCheckActionAuthority(GetCheckActionAuthorityRt pRt);
+
+        Task<GetCheckActionAuthorityRp> GetCheckActionAuthorityAsync(GetCheckActionAuthorityRt pRt);
+
+        GetAgentByAgentCodeUCRp GetAgentByAgentCodeUC(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt);
+
+        Task<GetAgentByAgentCodeUCRp> GetAgentByAgentCodeUCAsync(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt);
+        GetTeamList_BaseRp GetTeamList_Base(GetTeamList_BaseRt pRt);
+        Task<GetCustomerUCRp> GetCustomerUCAsync(GetCustomerUCRt pGetCustomerUCRy);
+        GetTeamMemberList_BaseRp GetTeamMemberList_Base(GetTeamMemberList_BaseRt pRt);
+        Task<GetDocumentByRowIDRp> GetDocumentByRowIDAsync(GetDocumentByRowIDRt pGetDocumentRt);
+        GetUserRp GetUser_Base(GetUserRt pRt);
+
+        Task<GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeAsync(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
+
+        GetDocumentByRowIDRp GetDocumentByRowID(GetDocumentByRowIDRt pGetDocumentRt);
+
+        GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
+
+        GetAgentInfoForRollingUCRp GetAgentInfoForRollingUC(GetAgentInfoForRollingUCRt pGetAgentInfoForRollingUCRt);
+
+        Task<GetAgentInfoForRollingUCRp> GetAgentInfoForRollingUCAsync(GetAgentInfoForRollingUCRt pGetAgentInfoForRollingUCRt);
+
+        Task<SetTransferCentreRp> SetTransferCentreAsync(SetTransferCentreRt pSetTransferCentreRt);
+
+        Task<SetDocumentRp> SetDocumentAsync(SetDocumentRt pSetDocumentRt);
+        Task<SetDocumentWithAgentContractRp> SetDocumentWithAgentContractAsync(SetDocumentWithAgentContractRt pSetDocumentWithAgentContractRt);
+
+        Task<GetAgentByAgentCodeRp> GetAgentByAgentCode(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt);
+
+        GetAgentLock_ByRowIDRp GetAgentLock_ByRowID(GetByRowIdRt_Base pRt);
+
+        GetIVRAuthPersonRp GetIVRAuthPerson(GetByAgentCodeIn_Base pRt);
+
+        SetAgentLockRp SetAgentLock(SetAgentLockRt pSetAgentLockRt);
+
+        SetAgentRp_Base SetAgent(SetAgentRt_Base pSetAgentRt);
+
+        GetAgent_ByKeyRp_Base GetAgent_ByKey(GetByAgentCodeIn_Base pRt);
+
+        Task<GetAgentTreeRp> GetAgentTreeAsync(GetAgentTreeRt_Base pRt);
+
+        Task<GetPrintoutAlignLstRp> GetPrintoutAlignLst(GetPrintoutAlignLstRt pRt);
+
+        Task<SetPrintoutAlignRp> SetPrintoutAlign(SetPrintoutAlignRt pRt);
+
+        //Task<string> SetProcessSMS(SetProcessSMSRt pRt);
+
+        Task<OnlyMsgRp_Base> SetUsr(SetUsrRt pRt);
+
+        Task<GenStaffCardActCodeRp> GenStaffCardActCode(GenStaffCardActCodeRt pRt);
+
+        Task<GetMUserByUsrIdRp> GetMUserByUsrId(GetMUserByUsrIdRt pRt);
+
+        Task<GetUserRp> GetUser(GetUserRt pRt);
+
+        Task<SetUserRp> SetUser(SetUserRt pRt);
+
+        Task<GetSettlePeriodListRp> GetSettlePeriodList(GetSettlePeriodListRt pRt);
+
+        Task<GetCustomerByTelbCustIdOrRIdRp> GetCustomerByTelbCustIdOrRId(GetCustomerByTelbCustIdOrRIdRt pRt);
+
+        Task<GetFunctionFilterRp> GetFunctionFilter(GetFunctionFilterRt pRt);
+
+        SetFunctionFilterRp SetFunctionFilter(SetFunctionFilterRt pRt);
+
+        Task<SetUserEnquiryLogRp> SetUserEnquiryLogAsync(SetUserEnquiryLogRt pRt);
+
+        Task<GetAgentRelationRp> GetAgentRelationAsync(GetAgentRelationRt pRt);
+
+        Task<GetAgentRelation_DisplayRp> GetAgentRelation_DisplayAsync(GetAgentRelationRt pRt);
+
+        SetAgentRelationRp SetAgentRelation(SetAgentRelationRt pRt);
+
+        Task<GetAgentLabelRp> GetAgentLabelAsync(GetByAgentCodeIn_Base pRt);
+
+        GetAgentLabelRp GetAgentLabel(GetByAgentCodeIn_Base pRt);
+
+        Task<GetAgentRemarkHistoryRp> GetAgentRemarkHistoryList(GetAgentRemarkHistoryRt pRt);
+
+        Task<GetFlowSetRp> GetFlowSetAsync(GetFlowSetRt pRt);
+
+        Task<GetDataTableRp_Base> GetFlowDataAsync(GetFlowDataRt pRt);
+
+        GetDataTableRp_Base GetFlowData(GetFlowDataRt pRt);
+
+        Task<GetCardCodeRp> GetCardCodeAsync(GetCardCodeRt pRt);
+
+        Task<GetIOUTran_Base_ByRowIDResultRp> GetIOUTran_Base_ByRowID(long RowId);
+
+        Task<GetChipTran_Base_ByRowIDResultRp> GetChipTran_Base_ByRowID(long RowId);
+
+        Task<GetChipTran_Base_ByGuidRp> GetChipTran_Base_ByGuid(GetChipTran_Base_ByGuidRt pRt);
+
+        Task<GetCapitalTran_Base_ByRowIDResultRp> GetCapitalTran_Base_ByRowID(long RowId);
+
+        Task<GetSpecialIOUTran_Base_ByRowIDResultRp> GetSpecialIOUTran_Base_ByRowIDAsync(long RowId);
+
+        GetSpecialIOUTran_Base_ByRowIDResultRp GetSpecialIOUTran_Base_ByRowID(long RowId);
+
+        Task<GetIOUTran_Base_RptAustResultRp> GetIOUTran_Base_RptAust(GetIOUTran_Base_RptAustRt pRt);
+
+        Task<GetIOUTran_Base_PrintDataResultRp> GetIOUTran_Base_PrintData(GetIOUTran_Base_PrintDataRt pRt);
+
+        Task<GetSpecialIOUTran_Base_PrintDataResultRp> GetSpecialIOUTran_Base_PrintData(GetIOUTran_Base_PrintDataRt pRt);
+
+        Task<GetFoodDrinkBalSummaryRp> GetFoodDrinkBalSummaryAsync(GetFoodDrinkBalSummaryRt pRt);
+
+        Task<GetFoodDrinkBalSummary_V2Rp> GetFoodDrinkBalSummary_V2Async(GetFoodDrinkBalSummary_V2Rt pRt);
+
+        Task<GetSettleTranDtlSumDeduct_BaseRp> GetSettleTranDtlSumDeduct_BaseAsync(GetSettleTranDtlSumDeduct_BaseRt pRt);
+
+        Task<GetSettleTranDtlSumPointExpDtl_BaseRp> GetSettleTranDtlSumPointExpDtl_BaseAsync(GetSettleTranDtlSumPointExpDtl_BaseRt pRt);
+
+        GetUsrSMSTel_BASERp GetUsrSMSTel_BASE(GetUsrSMSTel_BASERt pRt);
+
+        Task<GetTransferAllTranRp> GetTransferAllTranAsync(GetByGUIDRt pRt);
+
+        Task<GetSettleTranCommSummaryRp> GetSettleTranCommSummaryAsync(GetSettleTranCommSummaryRt pRt);
+
+        Task<GetAgentPointAndCommByYearMthRp> GetAgentPointAndCommByYearMthAsync(GetAgentPointAndCommByYearMthRt pRt);
+
+        SetTransferCentreRollBackRp SetTransferCentreRollBack(SetTransferCentreRollBackRt pRt);
+
+        Task<SetTransferCentreRollBackRp> SetTransferCentreRollBackAsync(SetTransferCentreRollBackRt pRt);
+
+        Task<GetAccountingSummaryValuesRp> GetAccountingSummaryValues(GetAccountingSummaryValuesRt pRt);
+
+        Task<GetBaseExcelExportRp> GetBaseExcelExport(string pToken);
+
+        Task<GenBaseAccessTokenRp> GenBaseAccessToken(string pParam);
+
+        Task<GetAgentAuthList_ByAgentCodeInRp> GetAgentAuthList_ByAgentCodeInAsync(GetByAgentCodeIn_Base pRt);
+
+        Task<GetAgentSubLevelList_ByAgentCodeInRp> GetAgentSubLevelList_ByAgentCodeInAsync(GetByAgentCodeIn_Base pRt);
+
+        Task<GetAgentCustomerList_ByAgentCodeInRp> GetAgentCustomerList_ByAgentCodeInAsync(GetByAgentCodeIn_Base pRt);
+
+        Task<GetAgentRollRankRp> GetAgentRollRankAsync(GetAgentRollRankRt pRt);
+
+        Task<GetAgentRollingFlowRp> GetAgentRollingFlowAsync(GetAgentRollingFlowRt pRt);
+
+        Task<GetAgentCustWLSettleInstantRp> GetAgentCustWLSettleInstantAsync(GetAgentCustWLSettleInstantRt pRt);
+
+        Task<GetAgentIOURp> GetAgentIOUAsync(GetAgentIOURt pRt);
+
+        Task<GetAgentCreditRp> GetAgentCreditAsync(GetAgentCreditRt pRt);
+
+        Task<GetAgentTypeCRMDashRp> GetAgentTypeCRMDashAsync(GetAgentTypeCRMDashRt pRt);
+
+        Task<GetAgentSummaryCredit_UpLvl_V2Rp> GetAgentSummaryCredit_UpLvl_V2Async(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt);
+
+        GetAgentSummaryCredit_UpLvl_Dtl_V2Rp GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt);
+
+        GetAgentSummaryCredit_Dtl_V2Rp GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt);
+
+        GetAgentSummaryCredit_FreezeDtlRp GetAgentSummaryCredit_FreezeDtl(GetAgentSummaryCredit_FreezeDtlRt pRt);
+
+        GetAgentSummaryCredit_IOUPenalty_V2Rp GetAgentSummaryCredit_IOUPenalty_V2(GetAgentSummaryCredit_IOUPenalty_V2Rt pRt);
+
+        Task<GetHtmlRp> GetHtml(GetHtmlRt pRt);
+
+        Task<GetMthEndFxRateRp> GetMthEndFxRate(GetMthEndFxRateRt pRt);
+
+        SetMthEndFxRateRp SetMthEndFxRate(SetMthEndFxRateRt pRt);
+
+        GetCentroidPersonCheckHTMLRp GetCentroidPersonCheckHTML(GetCentroidPersonCheckHTMLRt pRt);
+
+        Task<GetCentroidPersonCheckHTMLRp> GetCentroidPersonCheckHTMLAsync(GetCentroidPersonCheckHTMLRt pRt);
+
+        GetIOUTran_Base_GroupIOURp GetIOUTran_Base_GroupIOU(GetIOUTran_Base_GroupIOURt pRt);
+
+        Task<GetAgentCreditLabelRp> GetAgentCreditLabelAsync(GetAgentCreditLabelRt pRt);
+
+        GetAgentLock_ByAgentActionRp GetAgentLock_ByAgentAction(GetAgentLock_ByAgentActionRt pRt);
+
+        Task<GetDeptCommunicationListRp> GetDeptCommunicationListAsync(GetDeptCommunicationListRt pRt);
+
+        Task<SetDeptCommunicationRp> SetDeptCommunicationAsync(SetDeptCommunicationRt pRt);
+
+        Task<GetAgentAuth_UserControlRp> GetAgentAuth_UserControlAsync(GetByAgentCodeIn_Base pRt);
+
+        Task<GetUser_UserControlRp> GetUser_UserControlAsync();
+        GetUser_UserControlRp GetUser_UserControl();
+
+        GetAgentAuthList_AgentCodeRp GetAgentAuthList_AgentCode(GetAgentAuthList_AgentCodeRt pRt);
+
+        GetAgentAuthList_ByCNameRp GetAgentAuthList_ByCName(GetAgentAuthList_ByCNameRt pRt);
+
+        #region 查數易-->戶口過期次數&累計轉碼月份顯示
+
+        Task<GetAgentSummaryCredit_OverdueCntRp> GetAgentSummaryCredit_OverdueCnt(GetAgentSummaryCredit_OverdueCntRt pRt);
+
+        Task<GetAgentSummary_RollingMonthLstRp> GetAgentSummary_RollingMonthLst(GetAgentSummary_RollingMonthLstRt pRt);
+
+        #endregion 查數易-->戶口過期次數&累計轉碼月份顯示
+
+        Task<GetBFPointSummary_ByAgentCodeInRp> GetBFPointSummary_ByAgentCodeIn(GetBFPointSummary_ByAgentCodeInRt pRt);
+
+        Task<GetMthEndCurrListRp> GetMthEndCurrList(GetMthEndCurrListRt pRt);
+
+        GetAgentProfileRp GetAgentProfile(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetAgentProfileRp> GetAgentProfileAsync(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetAgentType_tagsRp> GetAgentType_tagsAsync(GetAgentCRMBarByKeyRt pRt);
+
+
+        Task<GetAgentFollowRp> GetAgentFollowAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentPerformanceRp> GetAgentPerformanceAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentPerformance_RollingRp> GetAgentPerformance_RollingAsync(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetAgentCredit_SUNCRMRp> GetAgentCredit_SUNCRMAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentCheckInRp> GetAgentCheckInAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentCheckIn_tagsRp> GetAgentCheckIn_tagsAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentGamingProductsRp> GetAgentGamingProductsAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentWinLossDtlRp> GetAgentWinLossDtlAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentExpensesRp> GetAgentExpensesAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentLastActivityRp> GetAgentLastActivityAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentCheckinActivitiesRp> GetAgentCheckinActivitiesAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentCheckinActivitiesDtlRp> GetAgentCheckinActivitiesDtlAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentFavoriteVIPHotelRp> GetAgentFavoriteVIPHotelAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentTreeViewRp> GetAgentTreeViewAsync(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetAgentScheduleRp> GetAgentScheduleAsync(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetAgentCommentRp> GetAgentCommentAsync(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetAgentMeetUpRp> GetAgentMeetUpAsync(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetAgentMeetUpDtlRp> GetAgentMeetUpDtlAsync(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetAgentPreferenceAndInterestRp> GetAgentPreferenceAndInterestAsync(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetAgentShoppingRecordRp> GetAgentShoppingRecordAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<OnlyMsgRp_Base> PostIpad3BoAsync(PostIpad3BORt pRt);
+        Task<GetAddressListRp> GetAddressListAsync(GetAddressListRt pRt);
+
+        Task<GetAgentLabelMDRp> GetAgentLabelMDAsync(GetAgentLabelMDRt pRt);
+
+        Task<GetNameCardRp> GetNameCardAsync(GetNameCardRt pRt);
+        Task<GetNameCardLstRp> GetNameCardLstAsync(GetNameCardLstRt pRt);
+        Task<SetNameCardRp> SetNameCardAsync(SetNameCardRt pRt);
+
+        Task<GetCustomerRemarkRp> GetCustomerRemarkAsync(GetCustomerRemarkRt pRt);
+
+        Task<GetAgentIdentityLstRp> GetAgentIdentityLst(GetAgentIdentityLstRt pRt);
+        Task<GetCalendarInfoByDateRp> GetCalendarInfoByDate(GetCalendarInfoByDateRt pRt);
+
+        Task<GetCalendarInfoListRp> GetCalendarInfoList(GetCalendarInfoListRt pRt);
+
+        Task<GetCalendarInfoRp> GetCalendarInfo(GetCalendarInfoRt pRt);
+        Task<OnlyMsgRp_Base> SetCalendarInfo(SetCalendarInfoRt pRt);
+
+        Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetByRowIdRt_Base pRt);
+
+        GetFunctionSearchPanelRp GetFunctionSearchPanel(GetFunctionSearchPanelRt pRt);
+
+        Task<GetMD_AgentDataAnalysis_BaseRp> GetMD_AgentDataAnalysis_Base(GetMD_AgentDataAnalysis_BaseRt pRt);
+
+        Task<string> GetAgentMobileStatus(string apiName, string pAgentCodeIn);
+
+        Task<GetMDAgentList_MDDRp> GetMDAgentList_MDD(GetMDAgentSearchRt pRt);
+
+        Task<GetMDAgentNewAssignList_MDDRp> GetMDAgentNewAssignList_MDD(GetMDAgentSearchRt pRt);
+
+        Task<GetMDAgentTransferList_MDDRp> GetMDAgentTransferList_MDD(GetMDAgentSearchRt pRt);
+        Task<GetAgentTripListByRollInTimeRp> GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt);
+        Task<GetMDAgentTripList_MonthSchedule_MDDRp> GetMDAgentTripList_MonthSchedule_MDD(GetMDAgentTripList_MonthSchedule_MDDRt pRt);
+		
+		Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt);
+    }
+}
