@@ -1982,20 +1982,21 @@ namespace RollsMary.Place.ViewModel {
             });
 
             // Task #38387 場面app修改ver3_場面管理->客人詳細 複製後,點擊需要重新load 20171018
-            // if (__capitalRemarkChangeList == null || __capitalRemarkChangeList.Count() == 0) {
-            IsBusy = true;
-            try {
-                List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
-                GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "CAPITAL", string.Empty, 99999, 1);
+            if (__capitalRemarkChangeList == null || __capitalRemarkChangeList.Count() == 0) {
+                //IsBusy = true;
+                //try {
+                //    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                //    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "CAPITAL", string.Empty, 99999, 1);
 
-                if (_rp != null && _rp.msg == "OK")
-                    _lst = _rp.wLst.ToList();
+                //    if (_rp != null && _rp.msg == "OK")
+                //        _lst = _rp.wLst.ToList();
 
-                __capitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
-            } finally {
-                IsBusy = false;
+                //    __capitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                //} finally {
+                //    IsBusy = false;
+                //}
+                LoadRemark("CAPITAL", string.Empty);
             }
-            //}
 
             CreatePopup(typeof(PlaceRemarkView), TypeKey + "_CAPITAL", new RemarkDataModel() { pType = "CAPITAL", pInputType = string.Empty, pCustWinLossRID = CustWinLossData.RowID, bData = __capitalRemarkChangeList }, true, ActionType.EDIT, true);
         }
@@ -2014,23 +2015,48 @@ namespace RollsMary.Place.ViewModel {
             });
 
             // Task #38387 場面app修改ver3_場面管理->客人詳細 複製後,點擊需要重新load 20171018
-            //if (__leaveRemarkChangeList == null || __leaveRemarkChangeList.Count() == 0) {
-            IsBusy = true;
-            try {
-                List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
-                GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "LEAVE", string.Empty, 99999, 1);
+            if (__leaveRemarkChangeList == null || __leaveRemarkChangeList.Count() == 0) {
+                //IsBusy = true;
+                //try {
+                //    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                //    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "LEAVE", string.Empty, 99999, 1);
 
-                if (_rp != null && _rp.msg == "OK")
-                    _lst = _rp.wLst.ToList();
+                //    if (_rp != null && _rp.msg == "OK")
+                //        _lst = _rp.wLst.ToList();
 
-                __leaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
-            } finally {
-                IsBusy = false;
+                //    __leaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                //} finally {
+                //    IsBusy = false;
+                //}
+                LoadRemark("LEAVE", string.Empty);
             }
-            //}
 
             CreatePopup(typeof(PlaceRemarkView), TypeKey + "_LEAVE", new RemarkDataModel() { pType = "LEAVE", pInputType = string.Empty, pCustWinLossRID = CustWinLossData.RowID, bData = __leaveRemarkChangeList }, true, ActionType.EDIT, true);
             //CreatePopup(typeof(PlaceRemarkView), TypeKey + "_LEAVE", new RemarkDataModel() { pType = "LEAVE", pCustWinLossRID = CustWinLossData.RowID }, true, ActionType.EDIT, true);
+        }
+
+        private void LoadRemark(string pRemarkType, string pInputType) {
+            IsBusy = true;
+            try {
+                List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                GetRemarkRp _rp = __repository.GetRemark(CustWinLossData.RowID, pRemarkType, pInputType, 99999, 1);
+
+                if (_rp != null && _rp.msg == "OK")
+                    _lst = _rp.wLst.ToList();
+                if (string.IsNullOrEmpty(pInputType)) {
+                    if (pRemarkType == "CAPITAL")
+                        __capitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                    else
+                        __leaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                } else if (pInputType == "IPAD") {
+                    if (pRemarkType == "CAPITAL")
+                        __IpadCapitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                    else
+                        __IpadLeaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                }
+            } finally {
+                IsBusy = false;
+            }
         }
 
         private async void OnIpadCapitalRemarkCommand() {
@@ -2047,19 +2073,20 @@ namespace RollsMary.Place.ViewModel {
             //});
 
             if (__IpadCapitalRemarkChangeList == null || __IpadCapitalRemarkChangeList.Count() == 0) {
-                IsBusy = true;
-                try {
-                    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
-                    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "CAPITAL", "IPAD", 99999, 1);
+                //IsBusy = true;
+                //try {
+                //    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                //    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "CAPITAL", "IPAD", 99999, 1);
 
-                    if (_rp != null && _rp.msg == "OK")
-                        _lst = _rp.wLst.ToList();
+                //    if (_rp != null && _rp.msg == "OK")
+                //        _lst = _rp.wLst.ToList();
 
-                    __IpadCapitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                //    __IpadCapitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
 
-                } finally {
-                    IsBusy = false;
-                }
+                //} finally {
+                //    IsBusy = false;
+                //}
+                LoadRemark("CAPITAL", "IPAD");
             }
 
             CreatePopup(typeof(PlaceRemarkView), TypeKey + "_IPADCAPITAL", new RemarkDataModel() { pType = "CAPITAL", pInputType = "IPAD", pCustWinLossRID = CustWinLossData.RowID, bData = __IpadCapitalRemarkChangeList, pCapitalPrefix = CapitalPrefix }, true, ActionType.EDIT, true);
@@ -2079,19 +2106,20 @@ namespace RollsMary.Place.ViewModel {
             //});
 
             if (__IpadLeaveRemarkChangeList == null || __IpadLeaveRemarkChangeList.Count() == 0) {
-                IsBusy = true;
-                try {
-                    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
-                    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "LEAVE", "IPAD", 99999, 1);
+                //IsBusy = true;
+                //try {
+                //    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                //    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "LEAVE", "IPAD", 99999, 1);
 
-                    if (_rp != null && _rp.msg == "OK")
-                        _lst = _rp.wLst.ToList();
+                //    if (_rp != null && _rp.msg == "OK")
+                //        _lst = _rp.wLst.ToList();
 
-                    __IpadLeaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                //    __IpadLeaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
 
-                } finally {
-                    IsBusy = false;
-                }
+                //} finally {
+                //    IsBusy = false;
+                //}
+                LoadRemark("LEAVE", "IPAD");
             }
 
             CreatePopup(typeof(PlaceRemarkView), TypeKey + "_IPADLEAVE", new RemarkDataModel() { pType = "LEAVE", pInputType = "IPAD", pCustWinLossRID = CustWinLossData.RowID, pCapitalPrefix = CapitalPrefix, bData = __IpadLeaveRemarkChangeList }, true, ActionType.EDIT, true);
@@ -2327,6 +2355,8 @@ namespace RollsMary.Place.ViewModel {
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     LoadCustWinLoss(CustWinLossData.RowID);
+                    LoadRemark("LEAVE", string.Empty);
+                    LoadRemark("CAPITAL", string.Empty);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + ":" + _rp.msg);
                 }

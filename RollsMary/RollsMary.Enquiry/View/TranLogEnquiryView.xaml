@@ -18,6 +18,7 @@
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:LogDescConverter x:Key="LogDescConverter"/>
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Text="{x:Static lang:Lang.typeTRANLOGENQUIRY_Core}" Style="{StaticResource Header1Style}"></TextBlock>

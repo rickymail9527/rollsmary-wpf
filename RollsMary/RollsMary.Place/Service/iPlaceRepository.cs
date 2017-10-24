@@ -57,7 +57,7 @@ namespace RollsMary.Place.Service {
 
         Task<GetRemarkRp> GetRemarkAsync(long? pCustWinLossTranRID, string pRemarkType, string pInputType, int pPageSize, int pPageNum);
 
-        GetRemarkRp GetRemark(long? pCustWinLossTranRID, string pRemarkType, int pPageSize, int pPageNum);
+        GetRemarkRp GetRemark(long? pCustWinLossTranRID, string pRemarkType, string pInputType, int pPageSize, int pPageNum);
 
         Task<GetCustomerByAgentCodeInRp> GetCustomerByAgentCodeIn(string pAgentCodeIn, string pRollTranNo, string pGroup, int pPageSize, int pPageNum);
 

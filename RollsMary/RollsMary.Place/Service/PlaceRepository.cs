@@ -621,13 +621,14 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
-        public GetRemarkRp GetRemark(long? pCustWinLossTranRID, string pRemarkType, int pPageSize, int pPageNum) {
+        public GetRemarkRp GetRemark(long? pCustWinLossTranRID, string pRemarkType, string pInputType, int pPageSize, int pPageNum) {
             GetRemarkRp _rtn = new GetRemarkRp();
             using (var _client = CreateClient()) {
                 try {
                     GetRemarkRt _rt = new GetRemarkRt() {
                         pCustWinLossTranRID = pCustWinLossTranRID,
                         pRemarkType = pRemarkType,
+                        pInputType = pInputType,
                         bPageSize = pPageSize,
                         bPageNum = pPageNum
                     };

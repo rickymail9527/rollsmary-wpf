@@ -275,11 +275,15 @@ namespace CRM.Share.ViewModel.Popup {
                 //------------------------------------------------------
                 LoadTemplateType(__SmsTemplateMainTypeKey);
                 if (ParamIn.bRefNo == "SMS_CRM_HOTELCHANGE") {
-                    _templateType = ((RollsMary.Share.Models.SMS.SetSMSPreviewModel)ParamIn.bData).pExtNo;
-                    __ReferData = ((RollsMary.Share.Models.SMS.SetSMSPreviewModel)ParamIn.bData).pTelNo;
+                    if (ParamIn.bData != null) {
+                        _templateType = ((RollsMary.Share.Models.SMS.SetSMSPreviewModel)ParamIn.bData).pExtNo;
+                        __ReferData = ((RollsMary.Share.Models.SMS.SetSMSPreviewModel)ParamIn.bData).pTelNo;
+                    }
                     SelectedTemplateType = _templateType;
                 } else if (ParamIn.bRefNo == "SMS_CRM_ROOMBOOKING") {
-                    __ReferData = ((RollsMary.Share.Models.SMS.SetSMSPreviewModel)ParamIn.bData).pTelNo;
+                    if (ParamIn.bData != null) {
+                        __ReferData = ((RollsMary.Share.Models.SMS.SetSMSPreviewModel)ParamIn.bData).pTelNo;
+                    }
                     SelectedTemplateType = __SmsTemplateType.ToString();
                 } else {
                     SelectedTemplateType = __SmsTemplateType.ToString();

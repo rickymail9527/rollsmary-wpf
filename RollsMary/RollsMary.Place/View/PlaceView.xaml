@@ -550,7 +550,7 @@
                                                     </Border.Background>
                                                     <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeNew}" />
                                                 </Border>
-                                                <Border Visibility="{Binding wStoreCashChip, Converter={converter:ComparisonConverter CompareType=GE, IsInverse=True}, ConverterParameter=5000000}">
+                                                <Border Visibility="{Binding wStoreCashChip, Converter={converter:ComparisonConverter CompareType=GE, IsInverse=False}, ConverterParameter=5000000}">
                                                     <Border.Background>
                                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                             <GradientStop Offset="0" Color="#F09F00" />
