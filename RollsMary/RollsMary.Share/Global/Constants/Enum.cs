@@ -1391,7 +1391,11 @@ namespace RollsMary.Share.Global.Constants {
         Post_Profile,
         Post_Rolling,
         Post_CardAction,
-        Post_PasswordAction
+        Post_PasswordAction,
+        SC_Post_Profile,
+        SC_Post_Rolling,
+        SC_Post_CardAction,
+        SC_Post_PasswordAction
     }
 
     public enum AddressType {

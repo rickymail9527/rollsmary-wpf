@@ -748,18 +748,41 @@ namespace RollsMary.Base.ViewModel {
         public async void PostIPad3Bo(IPAD3BOType pType, Ipad3BoModel pRt) {
 
             if (!string.IsNullOrEmpty(pRt.pdevice) && (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_IPAD3BO_APP_AUTH" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") {
+
+                if (((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") ||
+                        ((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == LoginInfo.wCompNo && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y")) {
+                    switch (pType) {
+                        case IPAD3BOType.Post_Profile:
+                            pType = IPAD3BOType.SC_Post_Profile;
+                            break;
+                        case IPAD3BOType.Post_Rolling:
+                            pType = IPAD3BOType.SC_Post_Rolling;
+                            break;
+                        case IPAD3BOType.Post_CardAction:
+                            pType = IPAD3BOType.SC_Post_CardAction;
+                            break;
+                        case IPAD3BOType.Post_PasswordAction:
+                            pType = IPAD3BOType.SC_Post_PasswordAction;
+                            break;
+                    }
+                }
+
                 PostIpad3BORt _rt = new PostIpad3BORt() { pType = pType };
                 switch (pType) {
                     case IPAD3BOType.Post_Profile:
+                    case IPAD3BOType.SC_Post_Profile:
                         _rt.pPostAgentProfileActionModel = (Ipad3Bo_PostAgentProfileActionModel)pRt;
                         break;
                     case IPAD3BOType.Post_Rolling:
+                    case IPAD3BOType.SC_Post_Rolling:
                         _rt.pPostAgentRollingActionModel = (Ipad3Bo_PostAgentRollingActionModel)pRt;
                         break;
                     case IPAD3BOType.Post_CardAction:
+                    case IPAD3BOType.SC_Post_CardAction:
                         _rt.pPostAgentCardActionModel = (Ipad3Bo_PostAgentCardActionModel)pRt;
                         break;
                     case IPAD3BOType.Post_PasswordAction:
+                    case IPAD3BOType.SC_Post_PasswordAction:
                         _rt.pPostAgentPasswordActionModel = (Ipad3Bo_PostAgentPasswordActionModel)pRt;
                         break;
                 }
@@ -767,7 +790,9 @@ namespace RollsMary.Base.ViewModel {
                 OnlyMsgRp_Base _Rtn = await _repository.PostIpad3BoAsync(_rt);
 
                 if (_Rtn.ErrCode != 0) {
-                    ShowMessage(DialogType.Error, _Rtn.msg);
+                    if (_Rtn.msg != null) {
+                        ShowMessage(DialogType.Error, _Rtn.msg);
+                    }
                 }
             }
 

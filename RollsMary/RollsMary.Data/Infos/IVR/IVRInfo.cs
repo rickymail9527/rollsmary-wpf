@@ -916,7 +916,12 @@ namespace RollsMary.Data.Infos.IVR {
                         _postAgentPassword.wAccountType = pRt.pAccountType;
                         _postAgentPassword.wLanguage = pRt.pLanguage;
 
-                        _ipadUtils.Ipad3Bo_PostAgentPasswordAction(_postAgentPassword, ref __errNo, ref __errMsg);
+                        if (pRt.pSC_ON_OFF) {
+                            _ipadUtils.SC_Ipad3Bo_PostAgentPasswordAction(_postAgentPassword, ref __errNo, ref __errMsg);
+                        } else {
+                            _ipadUtils.Ipad3Bo_PostAgentPasswordAction(_postAgentPassword, ref __errNo, ref __errMsg);
+                        }
+
                         if (__errNo != 0) {
                             pMsg = __errMsg;
                             return "T";

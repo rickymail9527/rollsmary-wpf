@@ -1715,6 +1715,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
 
                 PostAgentPasswordActionRt _rt = new PostAgentPasswordActionRt();
+                _rt.pSC_ON_OFF = false;
                 _rt.pAgentCodeIn = __PageAgentType == "AGENT" || string.IsNullOrEmpty(__PageAgentType) ? __PageAgentCodeIn : IVRAuthPerson.wUpLvlAgentCodeIn;
                 _rt.pAgentCodeIn_Auth = _rt.pAgentCodeIn == IVRAuthPerson.wAgentCodeIn ? "" : IVRAuthPerson.wAgentCodeIn;
                 _rt.pRequestAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
@@ -1738,6 +1739,11 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                 PostAgentPasswordActionRp _rp = new PostAgentPasswordActionRp();
                 SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
+
+                if (((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") ||
+                    ((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == LoginInfo.wCompNo && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y")) {
+                    _rt.pSC_ON_OFF = true;
+                }
 
                 _rp = __IVRrepository.PostAgentPasswordAction(_rt);
 

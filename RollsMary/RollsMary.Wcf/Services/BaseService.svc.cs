@@ -2053,6 +2053,18 @@ namespace RollsMary.Wcf.Services {
                     case IPAD3BOType.Post_PasswordAction:
                         _ipadUtils.Ipad3Bo_PostAgentPasswordAction((Ipad3Bo_PostAgentPasswordActionModel)pRt.pPostAgentPasswordActionModel, ref _ErrCode, ref _msg);
                         break;
+                    case IPAD3BOType.SC_Post_Profile:
+                        _ipadUtils.SC_Ipad3Bo_PostAgentProfileAction((Ipad3Bo_PostAgentProfileActionModel)pRt.pPostAgentProfileActionModel, ref _ErrCode, ref _msg);
+                        break;
+                    case IPAD3BOType.SC_Post_Rolling:
+                        _ipadUtils.SC_Ipad3Bo_PostAgentRollingAction((Ipad3Bo_PostAgentRollingActionModel)pRt.pPostAgentRollingActionModel, ref _ErrCode, ref _msg);
+                        break;
+                    case IPAD3BOType.SC_Post_CardAction:
+                        _ipadUtils.SC_Ipad3Bo_PostAgentCardAction((Ipad3Bo_PostAgentCardActionModel)pRt.pPostAgentCardActionModel, ref _ErrCode, ref _msg);
+                        break;
+                    case IPAD3BOType.SC_Post_PasswordAction:
+                        _ipadUtils.SC_Ipad3Bo_PostAgentPasswordAction((Ipad3Bo_PostAgentPasswordActionModel)pRt.pPostAgentPasswordActionModel, ref _ErrCode, ref _msg);
+                        break;
                     default:
                         _msg = "Type Not Support";
                         break;
@@ -2409,7 +2421,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-		public GetTeamMemberList_MDDRp GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt) {
+        public GetTeamMemberList_MDDRp GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt) {
             GetTeamMemberList_MDDRp _rp = new GetTeamMemberList_MDDRp();
             string _msg = string.Empty;
             try {
