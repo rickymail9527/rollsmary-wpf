@@ -18,7 +18,8 @@ namespace RollsMary.Agent.Service {
         GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt);
         GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt);
         GetCapitalTranDtlRp GetCapitalTranDtl(GetCapitalTranDtlRt pRt);
-
+        Task<GetAgentAccountTypeTranListRp> GetAgentAccountTypeTranList(GetAgentAccountTypeTranListRt pRt);
+        Task<GetExpenseTotalAmountRp> GetExpenseTotalAmount(GetByAgentCodeIn pRt);
 
         GetAgentSummary_ExistRp GetAgentSummary_Exist(GetAgentSummaryRt pRt);
         Task<GetAgentSummaryRp> GetAgentSummary(GetAgentSummaryRt pRt);
@@ -27,10 +28,20 @@ namespace RollsMary.Agent.Service {
         Task<GetAgentAuthByCodeInRp> GetAgentAuthByCodeIn(GetAgentAuthByCodeInRt pRt);
         Task<GetAgentRemarkHistoryRp> GetAgentRemarkHistoryListAsync(GetAgentRemarkHistoryRt pRt);
         GetAgentRemarkHistoryRp GetAgentRemarkHistoryList(GetAgentRemarkHistoryRt pRt);
+
+        Task<GetAgentRemarkHisForAgentSummay_MDDRp> GetAgentRemarkHisForAgentSummay_MDD(GetAgentRemarkHisForAgentSummay_MDDRt pRt);
         Task<GetCustWinLossTranListRp> GetCustWinLossTranList(GetCustWinLossTranListRt pRt);
+        Task<GetCustWinLossTranList_MDDRp> GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt);
+
         Task<GetAgentCardInfoListRp> GetAgentCardInfoList(GetAgentCardInfoListRt pRt);
+
+        Task<GetAgentCardInfo_MDDListRp> GetAgentCardInfo_MDDList(GetAgentCardInfo_MDDRt pRt);
+
+
         Task<GetAgentSummary_AmountByCageRp> GetAgentSummary_AmountByCage(GetAgentSummary_AmountByCageRt pRt);
         Task<GetAgentSummary_ALLIOUTraceRp> GetAgentSummary_ALLIOUTrace(GetAgentSummary_ALLIOUTraceRt pRt);
+        Task<GetAgentSummary_AllIOUTrace_MDDRp> GetAgentSummary_AllIOUTrace_MDD(GetAgentSummary_AllIOUTrace_MDDRt pRt);
+        Task<GetAgentCreditTran_MDDRp> GetAgentCreditTran_MDDList(GetAgentCreditTran_MDDRt pRt);
         Task<GetAgentSummary_RollingAmtRp> GetAgentSummary_RollingAmt(GetAgentSummary_RollingAmtRt pRt);
         Task<GetAgentSummary_RollingAmtDtlRp> GetAgentSummary_RollingAmtDtlAsync(GetAgentSummary_RollingAmtDtlRt pRt);
         GetAgentSummary_RollingAmtDtlRp GetAgentSummary_RollingAmtDtl(GetAgentSummary_RollingAmtDtlRt pRt);
@@ -42,6 +53,8 @@ namespace RollsMary.Agent.Service {
         Task<SetActionUpdateTelRequestAgentRp> SetActionUpdateTelRequestAgent(SetActionUpdateTelRequestAgentRt pRt);
         Task<SetBaseRp> SetCustomer(SetCustomerRt pRt);
         Task<GetCustomerAgentCodeInRp> GetCustomerAgentCodeIn(GetCustomerAgentCodeInRt pRt);
+        Task<GetCustomerAgentCodeIn_MDDRp> GetCustomerAgentCodeIn_MDD(GetCustomerAgentCodeIn_MDDRt pRt);
+
         Task<SetCustomerMergerRp> SetCustomerMerger(SetCustomerMergerRt pRt);
         Task<GetChkDuplicateCustomerRp> GetChkDuplicateCustomer(GetChkDuplicateCustomerRt pRt);
         Task<GetCheckAllCustomerRp> GetCheckAllCustomer(GetCheckAllCustomerRt pRt);
@@ -143,6 +156,7 @@ namespace RollsMary.Agent.Service {
         Task<SetBaseRp> SetAgentJunketSales(SetAgentJunketSalesRt pRt);
 
         Task<GetAgentSummary_CustomerByAgentCodeRp> GetAgentSummary_CustomerByAgentCode(GetAgentSummary_CustomerByAgentCodeRt pRt);
+        Task<GetAgentSummary_PaymentSolutionRp> GetAgentSummary_PaymentSolutionPopUp(GetAgentSummary_PaymentSolutionRt pRt);
         GetAgentSummary_PaymentSolutionRp GetAgentSummary_PaymentSolution(GetAgentSummary_PaymentSolutionRt pRt);
         GetAgentSummary_PaymentSolutionDtlRp GetAgentSummary_PaymentSolutionDtl(GetAgentSummary_PaymentSolutionDtlRt pRt);
         Task<GetExpTranByAgentCageRp> GetExpTranByAgentCageTask(GetExpTranByAgentCageRt pRt);
@@ -191,11 +205,12 @@ namespace RollsMary.Agent.Service {
         Task<SetBaseRp> SetCustBlackList(System.Collections.Generic.List<GetCustBlackList_ByRowIDResult> pAgentRoveData, char pActionType);
         Task<GetCustBlackListListRp> GetCustBlackListLst(GetCustBlackListListRt pRt);
         Task<GetRoveListRp> GetRoveListAsync(GetRoveListRt pRt);
-        GetRoveListRp GetRoveList(GetRoveListRt pRt);
 
+        GetRoveListRp GetRoveList(GetRoveListRt pRt);
         Task<GetRoveDtlListRp> GetRoveDtlListAsync(GetRoveDtlListRt pRt);
         Task<GetRoveIdentity_ByTranNoRp> GetRoveIdentity_ByTranNoAsync(GetRoveIdentity_ByTranNoRt pRt);
         Task<GetRoveIdentity_ByRefRIDRp> GetRoveIdentity_ByRefRIDAsync(GetRoveIdentity_ByRefRIDRt pRt);
+
         GetAgentFollowRp GetAgentFollow(GetAgentFollowRt pRt);
         GetAgentFollowDtlRp GetAgentFollowDtl(GetAgentFollowDtlRt pRt);
         Task<GetAgentFollowRp> GetAgentFollowAsync(GetAgentFollowRt pRt);
@@ -235,6 +250,7 @@ namespace RollsMary.Agent.Service {
 
         GetAgentCommentRp GetAgentComment(GetAgentCommentRt pRt);
         Task<SUNCRM_GetAgentPerformance_RollingRp> SUNCRM_GetAgentPerformance_RollingAsync(GetAgentCRMDashboardByKeyRt pRt);
+        Task<SUNCRM_GetAgentLastActivityRp> SUNCRM_GetAgentLastActivityAsync(GetAgentCRMDashboardByKeyRt pRt);
 
         Task<SUNCRM_GetAgentPerformanceRp> SUNCRM_GetAgentPerformanceAsync(GetAgentCRMDashboardByKeyRt pRt);
 
@@ -254,5 +270,42 @@ namespace RollsMary.Agent.Service {
 
         Task<GetAgentContractLstRp> GetAgentContractLst(GetAgentContractLstRt pRt);
         Task<GetAgentFollowDtl_ByAgentCodeInRp> GetAgentFollowDtl_ByAgentCodeIn(GetAgentFollowDtl_ByAgentCodeInRt pRt);
+
+        Task<GetMDAgentList_MDDRp> GetMDAgentList_MDD(GetMDAgentSearchRt pRt);
+
+        Task<GetMDAgentNewAssignList_MDDRp> GetMDAgentNewAssignList_MDD(GetMDAgentSearchRt pRt);
+
+        Task<GetMDAgentTransferList_MDDRp> GetMDAgentTransferList_MDD(GetMDAgentSearchRt pRt);
+
+        Task<GetAgentSummary_CheckInDetailRp> GetAgentSummary_CheckInDetail(GetByAgentCodeIn pRt);
+
+        Task<GetAgentPreferenceByAgentRp> GetAgentPreferenceByAgent(GetByAgentCodeIn pRt);
+
+        Task<GetAgentContactSituationByAgentRp> GetAgentContactSituationByAgent(GetByAgentCodeIn pRt);
+
+        Task<GetAgentContactLstRp> GetAgentContactLst(GetAgentContactLstRt pRt);
+
+        Task<GetAgentContactByAgentRp> GetAgentContactByAgent(GetAgentContactByAgentRt pRt);
+
+        Task<GetAgentCommentSituationByAgentRp> GetAgentCommentSituationByAgent(GetByAgentCodeIn pRt);
+
+        Task<GetComplaintLstRp> GetComplaintLst(GetComplaintLstRt pRt);
+
+        Task<GetComplaintByAgentRp> GetComplaintByAgent(GetComplaintByAgentRt pRt);
+
+        Task<GetAdviceLstRp> GetAdviceLst(GetAdviceLstRt pRt);
+
+        Task<GetAdviceByAgentRp> GetAdviceByAgent(GetAdviceByAgentRt pRt);
+
+        Task<GetDocumentByRefRid_MDDRp> GetDocumentByRefRid_MDD(GetDocumentByRefRid_MDDRt pRt);
+
+        Task<GetMDWinLossMthDtl_MDDRp> GetMDWinLossMthDtl_MDD(GetMDWinLossMthDtl_MDDRt pRt);
+        Task<GetAgentCreditLabelRp> GetAgentCreditLabel(GetByAgentCodeIn pRt);
+
+        Task<GetAgentContactByAgentCodeInRp> GetAgentContactByAgentCodeIn(GetByAgentCodeIn pRt);
+
+        Task<GetCRMAgentSMSPreferenceRp> GetCRMAgentSMSPreferenceAsync(GetCRMAgentSMSPreferenceRt pRt);
+
+        Task<SetCRMAgentSMSPreferenceRp> SetCRMAgentSMSPreferenceAsync(SetCRMAgentSMSPreferenceRt pRt);
     }
 }

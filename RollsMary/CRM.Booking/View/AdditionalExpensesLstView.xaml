@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
@@ -14,9 +14,10 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <converter:CRMLookupConverter x:Key="CRMLookupConverterKey" />
             </ResourceDictionary>
         </DockPanel.Resources>
+
         <TextBlock
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
@@ -30,11 +31,6 @@
         </StackPanel>
         <AdornerDecorator>
             <DockPanel>
-                <DockPanel.Resources>
-                    <convert:CRMStatusConverter x:Key="StatusConverterKey" />
-                    <convert:CRMDateConverter x:Key="DateConverterKey" />
-                    <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
-                </DockPanel.Resources>
                 <b:ListViewEx
                     x:Name="lvBookingAirTicket"
                     HorizontalAlignment="Stretch"
@@ -69,7 +65,7 @@
                                             <Button
                                                 Command="{Binding Path=DataContext.sendSMS, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                 CommandParameter="{Binding}"
-                                                IsEnabled="{Binding wExpenseTypeName, Converter={StaticResource IsStrNotEmptyConverter}}"
+                                                IsEnabled="{Binding wExpenseTypeName, Converter={converter:ComparisonConverter CompareType=NullOrEmpty, IsInverse=True}}"
                                                 Style="{StaticResource ButtonStyle_ListView_SMS}" />
                                         </StackPanel>
                                     </DataTemplate>
@@ -78,7 +74,7 @@
                             <!--  預訂編號  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtQueryRefNo}" />
                             <!--  扣數日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
                             <!--  扣數櫃台  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounter}" Header="{x:Static lang:Lang.txtQueryDebitServiceCounter}" />
                             <!--  扣數戶口  -->
@@ -104,16 +100,26 @@
                             <!--  付款方式  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
                             <!--  備註  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wRemark}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--  相關消費  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wParentRefNo}" Header="{x:Static lang:Lang.txtQueryParentRefNo}" />
                             <!--  本館房間消費  -->
                             <!--  要求部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
                             <!--  要求同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
                             <!--  跟進部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
                             <!--  跟進同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                             <!--  經手人  -->
@@ -124,7 +130,7 @@
                             <!--  經手日期  -->
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdDt"
-                                DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
+                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
                                 Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                             <!--  狀態  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />

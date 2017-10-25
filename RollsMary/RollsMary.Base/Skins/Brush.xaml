@@ -41,6 +41,17 @@
         <GradientStop Color="#313131" Offset="0"/>
         <GradientStop Color="#262626" Offset="0.5"/>
     </LinearGradientBrush>
+    
+    <!--CRM Button-->
+    <SolidColorBrush x:Key="Brush_Blue_CRM_Button" options:Freeze="True" Color="#347bcc" />
+    <SolidColorBrush x:Key="Brush_LakeGreen_CRM_Button" options:Freeze="True" Color="#17b498" />
+    <SolidColorBrush x:Key="Brush_Red_CRM_Button" options:Freeze="True" Color="#e56464" />
+    
+    <!--Color Brush-->
+    <SolidColorBrush x:Key="GreenColorBrush" Color="Green"/>
+    <SolidColorBrush x:Key="RedColorBrush" Color="Red"/>
+    <SolidColorBrush x:Key="BlackColorBrush" Color="Black"/>
+    <SolidColorBrush x:Key="BlueColorBrush" Color="Blue"/>
 
     <!--***********************************************************************************-->
     <!--LIVE-->
@@ -100,6 +111,8 @@
     <SolidColorBrush x:Key="Brush_AgentSummary_4_Text" options:Freeze="True" Color="#ff6633" />
     <SolidColorBrush x:Key="Brush_AgentSummary_5_Text" options:Freeze="True" Color="#9900CC" />
     <SolidColorBrush x:Key="Brush_AgentSummary_6_Text" options:Freeze="True" Color="#e600ac" />
+    <SolidColorBrush x:Key="Brush_AgentSummary_7_Text" options:Freeze="True" Color="#b77f43" />
+
 
     <!--ListView-->
     <SolidColorBrush x:Key="Brush_Background_ListView" options:Freeze="True" Color="#EAEAEA" />
@@ -187,4 +200,8 @@
         <GradientStop Offset=".3" Color="{Binding Path=Color, Source={StaticResource AccentBrush}}" />
         <GradientStop Offset="1" Color="Transparent" />
     </LinearGradientBrush>
+    
+    <!--CRM Color-->
+    <SolidColorBrush x:Key="CRMBrush" Color="#347bcc" />
+
 </ResourceDictionary>

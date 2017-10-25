@@ -96,10 +96,10 @@ namespace RollsMary.Base.ViewModel {
             return _rtnResult;
         }
 
-        public bool CreatePopupDetail(Type pViewType, string pRtnToken, ModelBase pParam, bool IsPopupButton = false, ActionType pActionType = ActionType.NONE, bool IsPopupAutoLocation = true, bool IsPassAuthorized = true) {
+        public bool CreatePopupCustom(Type pViewType, string pRtnToken, ModelBase pParam, bool IsPopupButton = false, ActionType pActionType = ActionType.NONE,
+                bool IsPopupAutoLocation = true, bool IsPassAuthorized = true, bool IsPopupFullScreen = false, ScrollBarVisibility pScrollBarVisibility = ScrollBarVisibility.Auto,
+                string pTitleBarText = "") {
             bool _rtnResult = true;
-
-            this._parentPopup = this;
 
             if (pViewType != typeof(View.Popup.PopupActionByView) && pViewType != typeof(View.Popup.PopupUserCardReaderView)) {
                 Messenger.Default.Register<Model.PopupReturnMessage>(this, pRtnToken, m => {
@@ -110,8 +110,8 @@ namespace RollsMary.Base.ViewModel {
                     } else {
                         _rtnResult = false;
                     }
-                    OnChild_Closed(m.pFunctionCd, m.pResult, m.pResultModel);
 
+                    OnChild_Closed(m.pFunctionCd, m.pResult, m.pResultModel);
                 });
             }
 
@@ -123,12 +123,16 @@ namespace RollsMary.Base.ViewModel {
                 pParentTypeKey = TypeKey,
                 pCallMethod = CallMethod.Popup,
                 IsPopupButton = IsPopupButton,
+                // Create Window with Custom TitleBar
+                IsPopupCustomTitleBar = true,
+                pTitleBarText = pTitleBarText,
+
                 pActionType = pActionType,
                 IsPopupAutoLocation = IsPopupAutoLocation,
+                IsPopupFullScreen = IsPopupFullScreen,
+                pScrollBarVisibility = pScrollBarVisibility,
                 pPassBackKey = ParentTypeKey
-
             });
-
 
             //clear after send
             if (pViewType != typeof(View.Popup.PopupActionByView) && pViewType != typeof(View.Popup.PopupUserCardReaderView)) {
@@ -172,6 +176,48 @@ namespace RollsMary.Base.ViewModel {
             Authorized = null;
 
             return _RtnResult;
+        }
+
+        public bool CreatePopupDetail(Type pViewType, string pRtnToken, ModelBase pParam, bool IsPopupButton = false, ActionType pActionType = ActionType.NONE, bool IsPopupAutoLocation = true, bool IsPassAuthorized = true) {
+            bool _rtnResult = true;
+
+            this._parentPopup = this;
+
+            if (pViewType != typeof(View.Popup.PopupActionByView) && pViewType != typeof(View.Popup.PopupUserCardReaderView)) {
+                Messenger.Default.Register<Model.PopupReturnMessage>(this, pRtnToken, m => {
+                    Messenger.Default.Unregister<Model.PopupReturnMessage>(this, pRtnToken);
+
+                    if (m.pResult == PopupResultType.Success) {
+                        _rtnResult = true;
+                    } else {
+                        _rtnResult = false;
+                    }
+                    OnChild_Closed(m.pFunctionCd, m.pResult, m.pResultModel);
+
+                });
+            }
+
+            Messenger.Default.Send(new Model.FunctionMessage {
+                pViewType = pViewType,
+                pRtnToken = pRtnToken,
+                pParam = pParam,
+                pAuthorized = IsPassAuthorized ? Authorized : null,
+                pParentTypeKey = TypeKey,
+                pCallMethod = CallMethod.Popup,
+                IsPopupButton = IsPopupButton,
+                pActionType = pActionType,
+                IsPopupAutoLocation = IsPopupAutoLocation,
+                pPassBackKey = ParentTypeKey
+
+            });
+
+
+            //clear after send
+            if (pViewType != typeof(View.Popup.PopupActionByView) && pViewType != typeof(View.Popup.PopupUserCardReaderView)) {
+                Authorized = null;
+            }
+
+            return _rtnResult;
         }
 
         public void CreatePage(string pLibraryName, string pNamespace, string pMenuFunctionCd, ModelBase pParam, ActionType pActionType = ActionType.NONE, bool IsPassAuthorized = true) {
@@ -347,6 +393,24 @@ namespace RollsMary.Base.ViewModel {
             });
         }
 
+        public void CreatePopup_AgentContact(string pAgentCodeIn) {
+            Messenger.Default.Send(new Model.FunctionMessage {
+                pLibraryName = "RollsMary.Agent.dll",
+                pNamespace = "RollsMary.Agent.View.Popup.PopupAgentContactListView",
+                pRtnToken = "",
+                pAuthorized = null,
+                pParentTypeKey = TypeKey,
+                pCallMethod = CallMethod.Popup,
+                IsPopupButton = true,
+                pActionType = ActionType.NONE,
+                IsPopupAutoLocation = false,
+                pScrollBarVisibility = ScrollBarVisibility.Disabled,
+                IsPopupFullScreen = false,
+                pParam = new ModelBase() { bAgentCodeIn = pAgentCodeIn}
+            });
+
+        }
+
         public void CreatePopup_List(PopupListModel pListModel) {
             Messenger.Default.Send(new Model.FunctionMessage {
                 pViewType = typeof(View.Popup.PopupListView),
@@ -381,10 +445,10 @@ namespace RollsMary.Base.ViewModel {
 
                 //GridViewColumn _Col_wCurDateTime = new GridViewColumn { Header = Lang.wCurDateTime, DisplayMemberBinding = new Binding("wCurDateTime") { StringFormat = ConstantString.STR_DATETIME } };
 
-                //GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+                //GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
 
-                //GridViewColumn _Col_wTranType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wTranType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.TranTypeLst.Options } };
-                //GridViewColumn _Col_wStoreType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wSubType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.ChipStoreTypeLst.Options_ALL } };
+                //GridViewColumn _Col_wTranType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wTranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.TranTypeLst.Options } };
+                //GridViewColumn _Col_wStoreType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wSubType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipStoreTypeLst.Options_ALL } };
 
                 //GridViewColumn _Col_wAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
                 //GridViewColumn _Col_wPenalty = new GridViewColumn { Header = Lang.global_txtPenaltyAmt10K, DisplayMemberBinding = new Binding("wPenalty") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };

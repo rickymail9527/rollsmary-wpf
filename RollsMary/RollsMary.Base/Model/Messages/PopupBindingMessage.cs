@@ -29,17 +29,15 @@ namespace RollsMary.Base.Model {
         [DefaultValue(false)]
         public bool IsFullScreen { get; set; }
 
+        public string pTitleBarText { get; set; } = "";
 
         private ScrollBarVisibility __pScrollBarVisibility = ScrollBarVisibility.Auto;
         //[DefaultValue(ScrollBarVisibility.Auto)]
-        public ScrollBarVisibility pScrollBarVisibility
-        {
-            get
-            {
+        public ScrollBarVisibility pScrollBarVisibility {
+            get {
                 return __pScrollBarVisibility;
             }
-            set
-            {
+            set {
                 __pScrollBarVisibility = value;
             }
         }

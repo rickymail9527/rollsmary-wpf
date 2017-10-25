@@ -65,30 +65,17 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn
-                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry}"
-                                DisplayMemberBinding="{Binding wTicType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}"
-                                Header="{x:Static lang:Lang.wFerryTicketType}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wTicType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}" Header="{x:Static lang:Lang.wFerryTicketType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtStartdate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtEnddate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrency}" />
-                            <GridViewColumn
-                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry}"
-                                DisplayMemberBinding="{Binding wRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                Header="{x:Static lang:Lang.txtRate}" />
-                            <GridViewColumn
-                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry}"
-                                DisplayMemberBinding="{Binding wTax, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                Header="{x:Static lang:Lang.txtTax}" />
-                            <GridViewColumn
-                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry}"
-                                DisplayMemberBinding="{Binding wSellingAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                Header="{x:Static lang:Lang.wCost}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtRate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wTax, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTax}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wSellingPrice}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRebatePrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRebatePrice}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wSellingAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCost}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.wRoute}" />
-                            <GridViewColumn
-                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry}"
-                                DisplayMemberBinding="{Binding wFerryClass, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_CLASS'}"
-                                Header="{x:Static lang:Lang.txtTravelClass}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wFerryClass, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_CLASS'}" Header="{x:Static lang:Lang.txtTravelClass}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wCrtDt"
                                 DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"

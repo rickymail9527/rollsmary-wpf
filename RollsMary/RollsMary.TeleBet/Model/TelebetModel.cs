@@ -28,5 +28,7 @@ namespace RollsMary.TeleBet.Model {
         public string wCustomerID { get; set; }
 
         public long wTelebetTranDtlRid { get; set; }
+
+        public decimal wRatio { get; set; }
     }
 }

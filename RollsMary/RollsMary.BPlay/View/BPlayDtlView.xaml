@@ -13,13 +13,14 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:vm="clr-namespace:RollsMary.BPlay.ViewModel"  
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
         xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-
         <vm:IsEnabledConverter x:Key="IsEnabledConverter" />
-
     </local:BaseCore.Resources>
 
     <DockPanel>
@@ -388,7 +389,8 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="11" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCapitalFxRate, TargetNullValue='', Converter={StaticResource StringToZeroEmptyConverter}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCapitalFxRate, TargetNullValue='', 
+                                            Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wCapitalFxRate'}"/>
                                     </Border>
                                 </Border>
@@ -399,7 +401,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="11" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCapitalFxRateDiv, TargetNullValue='', Converter={StaticResource StringToZeroEmptyConverter}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCapitalFxRateDiv, TargetNullValue='', Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wCapitalFxRateDiv'}"/>
                                     </Border>
                                 </Border>
@@ -423,7 +425,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="12">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCustFxRate, TargetNullValue='', Converter={StaticResource StringToZeroEmptyConverter}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCustFxRate, TargetNullValue='', Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wCustFxRate'}"/>
                                     </Border>
                                 </Border>
@@ -434,7 +436,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="12">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCustFxRateDiv, TargetNullValue='', Converter={StaticResource StringToZeroEmptyConverter}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCustFxRateDiv, TargetNullValue='', Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wCustFxRateDiv'}"/>
                                     </Border>
                                 </Border>
@@ -448,7 +450,7 @@
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="13">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch">
-                                            <TextBlock Text="{Binding BPlayTranDtlData.wSettleCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
+                                            <TextBlock Text="{Binding BPlayTranDtlData.wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
                                             <TextBlock Margin="5,0" Text="{Binding BPlayTranDtlData.wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" />
                                         </StackPanel>
                                     </Border>
@@ -460,7 +462,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="13">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <b:TextBoxEx Text="{Binding BPlayTranDtlData.wLocalFxRate, TargetNullValue='', Converter={StaticResource StringToZeroEmptyConverter}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding BPlayTranDtlData.wLocalFxRate, TargetNullValue='', Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wLocalFxRate'}"/>
                                     </Border>
                                 </Border>
@@ -573,7 +575,7 @@
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="19" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                                         <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCapitalTemp, Converter={StaticResource Amount10kConvertor}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
-                                                     IsEnabled="{Binding BPlayTranDtlData.wIsMaxIOU, Converter={StaticResource MatchedStrToTrueConverter}, ConverterParameter='N'}"/>
+                                                     IsEnabled="{Binding BPlayTranDtlData.wIsMaxIOU, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="19" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -584,7 +586,7 @@
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="19" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                                         <b:TextBoxEx Text="{Binding BPlayTranDtlData.wMaxIOUHoldAmtTemp, Converter={StaticResource Amount10kConvertor}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
-                                                     IsEnabled="{Binding BPlayTranDtlData.wIsMaxIOU, Converter={StaticResource MatchedStrToTrueConverter}, ConverterParameter='Y'}"/>
+                                                     IsEnabled="{Binding BPlayTranDtlData.wIsMaxIOU, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="19" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -645,7 +647,7 @@
                                                     <GridViewColumn Width="150" Header="{x:Static lang:Lang.wBPlayRatio}" >
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <b:TextBoxEx Text="{Binding wRatio, TargetNullValue='', Converter={StaticResource StringToZeroEmptyConverter}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                <b:TextBoxEx Text="{Binding wRatio, TargetNullValue='', Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                                                      IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wRatio'}"/>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
@@ -653,7 +655,7 @@
                                                     <GridViewColumn Width="150" Header="{x:Static lang:Lang.wBPlayShareRatio}" >
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <b:TextBoxEx Text="{Binding wShareRatio, TargetNullValue='', Converter={StaticResource StringToZeroEmptyConverter}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                <b:TextBoxEx Text="{Binding wShareRatio, TargetNullValue='', Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                                                      IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wShareRatio'}"/>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
@@ -681,7 +683,7 @@
                                     </Border>
                                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="1">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCommRate, TargetNullValue='', Converter={StaticResource StringToZeroEmptyConverter}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                            <b:TextBoxEx Text="{Binding BPlayTranDtlData.wCommRate, TargetNullValue='', Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wCommRate'}"/>
                                         </Border>
                                     </Border>
@@ -755,8 +757,8 @@
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wInOutType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optBPlay:BPlayInOutLst.Options}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wInOutType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optBPlay:BPlayInOutLst.Options}}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" >
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
@@ -1018,7 +1020,7 @@
                                     </Border>
                                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="1">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <TextBlock Text="{Binding BPlayTranDtlData.wCustCurrCode,Converter={StaticResource StatusToStrConverter} , ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
+                                            <TextBlock Text="{Binding BPlayTranDtlData.wCustCurrCode,Converter={StaticResource OptionConverter} , ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
                                         </Border>
                                     </Border>
                                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="1">
@@ -1086,13 +1088,13 @@
                                             <GridView>
                                                 <GridView.Columns>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtGameSeq}" DisplayMemberBinding="{Binding wSeqNo}"/>
-                                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.wCapital}" DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.wTableCheckOutAmt}" DisplayMemberBinding="{Binding wTableCheckOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtGrpPlace_10k}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.wRollingAmt}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.wTIPS}" DisplayMemberBinding="{Binding wTips, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
-                                                    <GridViewColumn Width="100" Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatusBPlay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optBPlay:BPlayStatusLst.Options}}"/>
+                                                    <GridViewColumn Width="100" Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatusBPlay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optBPlay:BPlayStatusLst.Options}}"/>
                                                 </GridView.Columns>
                                             </GridView>
                                         </b:ListViewEx.View>

@@ -14,10 +14,7 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:CRMDateConverter x:Key="DateConverterKey" />
-                <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:StatusToStrConverter x:Key="StatusToStrConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -92,7 +89,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryDebitDt}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wDebitDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                        <TextBlock Text="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
@@ -336,7 +333,10 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wRemark}">
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wRemark}"
+                                            TextWrapping="Wrap">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
@@ -396,7 +396,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryReqDepartment}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}">
+                                        <TextBlock Text="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
@@ -426,7 +426,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wDeptFollwedCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}">
+                                        <TextBlock Text="{Binding wDeptFollwedCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
@@ -479,6 +479,21 @@
                                                     Gesture="LeftDoubleClick" />
                                             </TextBlock.InputBindings>
                                         </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <!--  申請豁免  -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryWaived}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding wWaived, Converter={convert:BoolYNConverter}}" IsEnabled="False">
+                                            <CheckBox.InputBindings>
+                                                <MouseBinding
+                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}"
+                                                    Gesture="LeftDoubleClick" />
+                                            </CheckBox.InputBindings>
+                                        </CheckBox>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

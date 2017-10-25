@@ -5,7 +5,7 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class ActionHotelBookingRequestRt : BaseRt {
         [DataMember]
-        public ActionHotelRequestResult pResult { get; set; }
+        public ActionHotelRequestRt pResult { get; set; }
 
     }
 }

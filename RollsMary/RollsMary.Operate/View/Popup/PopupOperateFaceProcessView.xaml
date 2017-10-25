@@ -1,24 +1,24 @@
 ﻿<local:BaseCore x:Class="RollsMary.Operate.View.Popup.PopupOperateFaceProcessView"
-               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-             xmlns:ucOp="clr-namespace:RollsMary.Operate.View.UserControls"
-             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-             xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-             xmlns:vm="clr-namespace:RollsMary.Operate.ViewModel"
-             mc:Ignorable="d" 
-             d:DesignWidth="500">
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+            xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+            xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+            xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+            xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+            xmlns:ucOp="clr-namespace:RollsMary.Operate.View.UserControls"
+            xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+            xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+            xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+            xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+            xmlns:vm="clr-namespace:RollsMary.Operate.ViewModel"
+            mc:Ignorable="d" 
+            d:DesignWidth="500">
     <local:BaseCore.Resources>
-
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <uc:UcBusyCtrl x:Key="UcBusy" />
         <uc:UcBusyCtrl x:Key="UcOpBusy" />
         <uc:UcBusyCtrl x:Key="UcSaveBusy" />
@@ -202,7 +202,7 @@
                                                                     <Button Content="{x:Static lang:Lang.global_btnSet}" 
                                                             Command="{Binding Path=DataContext.SelectCustCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" 
                                                             CommandParameter="{Binding}"
-                                                            Visibility="{Binding wShowBtnSelectCust, ConverterParameter='Y', Converter={StaticResource ShowMatchedStrConverter}}" HorizontalAlignment="Center" MinWidth="70"/>
+                                                            Visibility="{Binding wShowBtnSelectCust, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}" HorizontalAlignment="Center" MinWidth="70"/>
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>-->
@@ -277,7 +277,7 @@
                                     <b:ListViewEx.View>
                                         <GridView>
                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCustName}"  DisplayMemberBinding="{Binding wCustCName}" />
-                                            <GridViewColumn Header="{x:Static lang:DbLang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" b:GridViewSort.PropertyName="wDeptCode"/>
+                                            <GridViewColumn Header="{x:Static lang:DbLang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" b:GridViewSort.PropertyName="wDeptCode"/>
                                             <GridViewColumn Header="{x:Static lang:Lang.txtSite}"  DisplayMemberBinding="{Binding wGameSiteName}" b:GridViewSort.PropertyName="wDeptCode"/>
                                             <GridViewColumn Header="{x:Static lang:Lang.txtGameSeq}"  DisplayMemberBinding="{Binding wSeqNo}" b:GridViewSort.PropertyName="wDeptCode"/>
                                             <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
@@ -288,7 +288,8 @@
                                             <GridViewColumn Header="{x:Static lang:Lang.wTranNo}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <TextBlock Text="{Binding wRefNo}" Foreground="{Binding wRefNoOutside, Converter={StaticResource EmptyBlackElseRedConverter}}" Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                        <TextBlock Text="{Binding wRefNo}" Foreground="{Binding wRefNoOutside, 
+                                                            Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={StaticResource BlackColorBrush}, FalseValue={StaticResource RedColorBrush}}}" Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
@@ -304,12 +305,14 @@
                                             <GridViewColumn Header="{x:Static lang:Lang.wCapital}"  DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" b:GridViewSort.PropertyName="wCapital"/>
                                             <GridViewColumn Header="{x:Static lang:Lang.wRollingAmt}"  DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" b:GridViewSort.PropertyName="wRolling"/>
                                             <GridViewColumn Header="{x:Static lang:Lang.txtGrpPlace_10k}"  DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" b:GridViewSort.PropertyName="wWinLoss"/>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wStatusOperate}"  DisplayMemberBinding="{Binding wStatusOperate, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:OperateStatusLst.OptionsAll}}" b:GridViewSort.PropertyName="wStatusOperate"/>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wStatusPlace}"  DisplayMemberBinding="{Binding wStatusPlace, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.OptionsAll}}" b:GridViewSort.PropertyName="wStatusPlace"/>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wStatusOperate}"  DisplayMemberBinding="{Binding wStatusOperate, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateStatusLst.OptionsAll}}" b:GridViewSort.PropertyName="wStatusOperate"/>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wStatusPlace}"  DisplayMemberBinding="{Binding wStatusPlace, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.OptionsAll}}" b:GridViewSort.PropertyName="wStatusPlace"/>
                                             <GridViewColumn Header="{x:Static lang:Lang.wGameStatus}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <TextBlock Text="{Binding wGameStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:OperateGameStatusLst.Options}}" Foreground="{Binding wGameStatus, Converter={StaticResource MatchedInGreenElseRedConverter}, ConverterParameter='1'}" Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                        <TextBlock Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateGameStatusLst.Options}}" Foreground="{Binding wGameStatus, 
+                                                            Converter={converter:ComparisonToValueConverter CompareType=Equals, 
+                                                    TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource RedColorBrush}}, ConverterParameter='1'}" Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>

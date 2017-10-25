@@ -102,6 +102,7 @@ AS
                                 LEFT JOIN dbo.mTaskSheetType tstSub ON ts.wSubTaskType = tstSub.wCode
                                                               AND tstSub.wParentCode = ts.wTaskType
                                                               AND ts.wDeptCd = tst.wDepartmentCode
+															  AND ts.wDeptCd = tstSub.wDepartmentCode
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] rAgent ON rAgent.wAgentCodeIn = ts.wRelateAgentCodeIn
                                 LEFT JOIN @vData_CounterRid v ON v.SelectionItem = ts.wCounterRid
                                 LEFT JOIN @vData_TaskSheetStatus vs ON vs.SelectionItem = ts.wTaskSheetStatus

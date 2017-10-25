@@ -4,6 +4,8 @@ namespace RollsMary.Data.RequestModels.IVR {
 
     [DataContract]
     public class PostAgentPasswordActionRt {
+        [DataMember]
+        public bool pSC_ON_OFF { get; set; }
 
         [DataMember]
         public string pAgentCode { get; set; }

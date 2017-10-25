@@ -67,7 +67,7 @@
                                 </GridViewColumn.HeaderTemplate>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="cbStopExpCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wStopExp, Mode=TwoWay, Converter={StaticResource CharYOrNToBoolConverter}}">
+                                        <CheckBox x:Name="cbStopExpCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wStopExp, Mode=TwoWay, Converter={convert:BoolYNConverter}}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="Click">
                                                     <i:InvokeCommandAction Command="{Binding Path=DataContext.ChkStopExpCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
@@ -90,7 +90,7 @@
                                 </GridViewColumn.HeaderTemplate>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="cbExpAutoPayCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wExpAutoPay, Mode=TwoWay, Converter={StaticResource CharYOrNToBoolConverter}}">
+                                        <CheckBox x:Name="cbExpAutoPayCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wExpAutoPay, Mode=TwoWay, Converter={convert:BoolYNConverter}}">
 
                                         </CheckBox>
                                     </DataTemplate>

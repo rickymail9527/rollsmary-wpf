@@ -271,4 +271,21 @@
       <Column Name="record_count" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SC_GetCallerInfo" Method="SC_GetCallerInfo">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SC_GetCallerInfoResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgent_identity" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wLang" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentIdentityRemark" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

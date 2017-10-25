@@ -34,8 +34,7 @@ namespace RollsMary.Base.SystemClass {
         }
 
         public static readonly DependencyProperty ScrollToTopProperty =
-            DependencyProperty.RegisterAttached("ScrollToTop", typeof(bool), typeof(AutoScroll), new PropertyMetadata(false, (o, e) =>
-            {
+            DependencyProperty.RegisterAttached("ScrollToTop", typeof(bool), typeof(AutoScroll), new PropertyMetadata(false, (o, e) => {
                 var scrollViewer = o as ScrollViewer;
                 if (scrollViewer == null) {
                     return;
@@ -43,5 +42,27 @@ namespace RollsMary.Base.SystemClass {
                 scrollViewer.ScrollToTop();
             }));
 
+
+        //===============ScrollToPosition=========
+        public static int GetScrollToPosition(DependencyObject obj) {
+            return (int)obj.GetValue(ScrollToPositionProperty);
+        }
+
+        public static void SetScrollToPosition(DependencyObject obj, int value) {
+            obj.SetValue(ScrollToPositionProperty, value);
+        }
+
+        public static readonly DependencyProperty ScrollToPositionProperty =
+            DependencyProperty.RegisterAttached("ScrollToPosition", typeof(int), typeof(AutoScroll), new PropertyMetadata(-1, ScrollToPositionPropertyChanged));
+
+
+        private static void ScrollToPositionPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) {
+            var scrollViewer = d as ScrollViewer;
+            int _position = (int)e.NewValue;
+            double _extentHeight = scrollViewer.ExtentHeight;
+
+
+            scrollViewer.ScrollToVerticalOffset((_extentHeight / 4) * _position);
+        }
     }
 }

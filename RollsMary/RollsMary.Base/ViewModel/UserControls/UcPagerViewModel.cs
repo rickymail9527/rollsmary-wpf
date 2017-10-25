@@ -127,6 +127,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private bool __useNewStyle = false;
+        public bool UseNewStyle {
+            get { return __useNewStyle; }
+            set { Set(() => UseNewStyle, ref __useNewStyle, value); }
+        }
+
         #endregion Binding
 
         #region Command

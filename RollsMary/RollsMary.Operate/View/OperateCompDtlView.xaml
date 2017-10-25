@@ -4,7 +4,7 @@
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-            xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
             xmlns:opts="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share" 
             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
@@ -14,6 +14,7 @@
             Width="auto" Height="auto" >
     <DockPanel>
         <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="UcBusy"/>
         </DockPanel.Resources>
 
@@ -33,7 +34,7 @@
                 <uc:UcListView DataContext="{Binding UcListVM}"></uc:UcListView>
                 <StackPanel x:Name="spStatusTerminateDate" VerticalAlignment="Center" Orientation="Horizontal" Visibility="{Binding VisStatusTerminateDate}">
                     <TextBlock Text="{x:Static lang:Lang.txtStatusTerminateDate}" Style="{StaticResource LabelStyle}" />
-                    <TextBlock x:Name="tbStatusTerminateDate" Text="{Binding CompEntry.wTerminatedDateTime, Mode=TwoWay, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Width="150" />
+                    <TextBlock x:Name="tbStatusTerminateDate" Text="{Binding CompEntry.wTerminatedDateTime, Mode=TwoWay, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Width="150" />
                 </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="Collapsed">
@@ -144,11 +145,11 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn  Header="{x:Static lang:DbLang.wStatus}" DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opts:ActiveStatusLst.Options}}">
+                        <GridViewColumn  Header="{x:Static lang:DbLang.wStatus}" DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opts:ActiveStatusLst.Options}}">
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:DbLang.wUpdBy}" DisplayMemberBinding="{Binding wUpdCName}">
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:DbLang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
+                        <GridViewColumn Header="{x:Static lang:DbLang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
                         </GridViewColumn>
                     </GridView>
                 </b:ListViewEx.View>

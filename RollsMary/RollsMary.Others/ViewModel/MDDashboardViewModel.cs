@@ -1,5 +1,4 @@
 ﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Others.OthersService;
 using RollsMary.Others.Service;
 using RollsMary.Others.View;
@@ -7,6 +6,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
@@ -17,14 +17,14 @@ namespace RollsMary.Others.ViewModel {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
-            if (_UcPagerVM != null) {
-                _UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
-                _UcPagerVM.Cleanup();
-            }
-            if (_UcPagerVM2 != null) {
-                _UcPagerVM2.PropertyChanged -= _UcPagerVM2_PropertyChanged;
-                _UcPagerVM2.Cleanup();
-            }
+            //if (_UcPagerVM != null) {
+            //    _UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
+            //    _UcPagerVM.Cleanup();
+            //}
+            //if (_UcPagerVM2 != null) {
+            //    _UcPagerVM2.PropertyChanged -= _UcPagerVM2_PropertyChanged;
+            //    _UcPagerVM2.Cleanup();
+            //}
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<MDDashboardViewModel>(TypeKey);
@@ -121,31 +121,33 @@ namespace RollsMary.Others.ViewModel {
         private GetMDTeamTargetInfoResult __MDTeamTargetInfo_Ratio;
         public GetMDTeamTargetInfoResult MDTeamTargetInfo_Ratio { get { return __MDTeamTargetInfo_Ratio; } set { Set(() => MDTeamTargetInfo_Ratio, ref __MDTeamTargetInfo_Ratio, value); } }
 
-        private UcPagerViewModel _UcPagerVM;
-        public UcPagerViewModel UcPagerVM {
-            get {
-                if (_UcPagerVM == null) {
-                    _UcPagerVM = new UcPagerViewModel();
-                    _UcPagerVM.PageSize = 20;
-                    _UcPagerVM.PageNum = 1;
-                    _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
-                }
-                return _UcPagerVM;
-            }
-        }
+        //不需要分頁 20170905  Task #37040 市場部代理管理
+        //private UcPagerViewModel _UcPagerVM;
+        //public UcPagerViewModel UcPagerVM {
+        //    get {
+        //        if (_UcPagerVM == null) {
+        //            _UcPagerVM = new UcPagerViewModel();
+        //            _UcPagerVM.PageSize = 20;
+        //            _UcPagerVM.PageNum = 1;
+        //            _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+        //        }
+        //        return _UcPagerVM;
+        //    }
+        //}
 
-        private UcPagerViewModel _UcPagerVM2;
-        public UcPagerViewModel UcPagerVM2 {
-            get {
-                if (_UcPagerVM2 == null) {
-                    _UcPagerVM2 = new UcPagerViewModel();
-                    _UcPagerVM2.PageSize = 20;
-                    _UcPagerVM2.PageNum = 1;
-                    _UcPagerVM2.PropertyChanged += _UcPagerVM2_PropertyChanged;
-                }
-                return _UcPagerVM2;
-            }
-        }
+        //不需要分頁 20170905  Task #37040 市場部代理管理
+        //private UcPagerViewModel _UcPagerVM2;
+        //public UcPagerViewModel UcPagerVM2 {
+        //    get {
+        //        if (_UcPagerVM2 == null) {
+        //            _UcPagerVM2 = new UcPagerViewModel();
+        //            _UcPagerVM2.PageSize = 20;
+        //            _UcPagerVM2.PageNum = 1;
+        //            _UcPagerVM2.PropertyChanged += _UcPagerVM2_PropertyChanged;
+        //        }
+        //        return _UcPagerVM2;
+        //    }
+        //}
 
         bool __isPagerLoading = false;
         #endregion
@@ -209,18 +211,18 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            IsBusy = true;
 
             //if (Vis_CreditAgentInfo) {
             LoadCreditAgentInfo();
-            _UcPagerVM.PageNum = 1;
+            //_UcPagerVM.PageNum = 1;
 
             //} else if (Vis_CashAgentInfo) {
             LoadCashAgentInfo();
-            _UcPagerVM2.PageNum = 1;
+            // _UcPagerVM2.PageNum = 1;
 
             //}
             LoadTeamTargetInfo();
+
             base.Run_SearchCommand();
         }
 
@@ -231,7 +233,7 @@ namespace RollsMary.Others.ViewModel {
         private async void LoadCreditAgentInfo() {
             try {
 
-
+                IsBusy = true;
                 GetMDCreditAgentInfoRt _creditRt = new GetMDCreditAgentInfoRt() {
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bMainCageCodeIn = LoginInfo.wCageCodeIn,
@@ -241,9 +243,9 @@ namespace RollsMary.Others.ViewModel {
                     pUsrRid = LoginInfo.wUserRid ?? 0,
                     pIsCurMth = (LoginInfo.wYearMth == YearMth) ? 'Y' : 'N',
                     pLineGrp = LoginInfo.wLineGrp,//2017-05-17 R#30577 加上wLineGrp處理
-                    bSort = UcPagerVM.SortParam,
-                    bPageNum = UcPagerVM.PageNum,
-                    bPageSize = UcPagerVM.PageSize
+                    //bSort = UcPagerVM.SortParam,
+                    //bPageNum = UcPagerVM.PageNum,
+                    //bPageSize = UcPagerVM.PageSize
                 };
 
 
@@ -251,25 +253,27 @@ namespace RollsMary.Others.ViewModel {
                 if (_creditrp.msg == "OK") {
                     if (_creditrp.wRecordCount > 0) {
                         MDCreditAgentInfoResult = new ObservableCollection<GetMDCreditAgentInfoResult>(_creditrp.wLst);
-                        _UcPagerVM.RecordCount = MDCreditAgentInfoResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                        //   _UcPagerVM.RecordCount = MDCreditAgentInfoResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                         RaisePropertyChanged("RespAgentCount");
                         RaisePropertyChanged("NotContactCount");
 
                     } else {
-                        _UcPagerVM.RecordCount = 0;
+                        //_UcPagerVM.RecordCount = 0;
                         if (MDCreditAgentInfoResult != null)
                             MDCreditAgentInfoResult.Clear();
 
-                        _UcPagerVM.RecordCount = 0;
+                        //   _UcPagerVM.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _creditrp.msg);
                 }
+            } catch (Exception ex) {
+                IsBusy = false;
             } finally {
-                if (__isPagerLoading) {
-                    IsBusy = false;
-                }
+                //if (__isPagerLoading) {
+                //    IsBusy = false;
+                //}
             }
 
         }
@@ -281,15 +285,15 @@ namespace RollsMary.Others.ViewModel {
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bMainCageCodeIn = LoginInfo.wCageCodeIn,
                     bCageCodeIn = LoginInfo.wCageCodeIn,
-                    pYearMth = LoginInfo.wYearMth,
+                    pYearMth = YearMth,
                     pDeptRid = LoginInfo.wDeptRid ?? 0,
                     pTeamRid = LoginInfo.wTeamRid,
                     pUsrRid = LoginInfo.wUserRid ?? 0,
                     pIsCurMth = (LoginInfo.wYearMth == YearMth) ? 'Y' : 'N',
                     pLineGrp = LoginInfo.wLineGrp,//2017-05-17 R#30577 加上wLineGrp處理
-                    bSort = UcPagerVM2.SortParam,
-                    bPageNum = UcPagerVM2.PageNum,
-                    bPageSize = UcPagerVM2.PageSize
+                    //bSort = UcPagerVM2.SortParam,
+                    //bPageNum = UcPagerVM2.PageNum,
+                    //bPageSize = UcPagerVM2.PageSize
                 };
 
 
@@ -297,24 +301,26 @@ namespace RollsMary.Others.ViewModel {
                 if (_cashRp.msg == "OK") {
                     if (_cashRp.wRecordCount > 0) {
                         MDCashAgentInfoResult = new ObservableCollection<GetMDCashAgentInfoResult>(_cashRp.wLst);
-                        _UcPagerVM2.RecordCount = MDCashAgentInfoResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                        //_UcPagerVM2.RecordCount = MDCashAgentInfoResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                         RaisePropertyChanged("RespAgentCount");
                         RaisePropertyChanged("NotContactCount");
                     } else {
-                        _UcPagerVM2.RecordCount = 0;
+                        // _UcPagerVM2.RecordCount = 0;
                         if (MDCashAgentInfoResult != null)
                             MDCashAgentInfoResult.Clear();
 
-                        _UcPagerVM2.RecordCount = 0;
+                        // _UcPagerVM2.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _cashRp.msg);
                 }
+            } catch (Exception ex) {
+                IsBusy = false;
             } finally {
-                if (__isPagerLoading) {
-                    IsBusy = false;
-                }
+                //if (__isPagerLoading) {
+                //    IsBusy = false;
+                //}
             }
         }
 
@@ -329,6 +335,7 @@ namespace RollsMary.Others.ViewModel {
                     pIsCurMth = (LoginInfo.wYearMth == YearMth) ? 'Y' : 'N',
                     pLineGrp = LoginInfo.wLineGrp//2017-05-17 R#30577 加上wLineGrp處理
                 };
+
                 GetMDTeamTargetInfoRp _targetRp = await _repository.GetMDTeamTargetInfo(_targetRt);
                 if (_targetRp.msg == "OK") {
                     if (_targetRp.wRecordCount > 0) {
@@ -338,7 +345,7 @@ namespace RollsMary.Others.ViewModel {
                         MDTeamTargetInfo_Ratio = MDTeamTargetInfoResult.Where(w => w.wRecordType == "COMPRATIO").FirstOrDefault();
 
                     } else {
-                        _UcPagerVM2.RecordCount = 0;
+                        //   _UcPagerVM2.RecordCount = 0;
                         if (MDCashAgentInfoResult != null)
                             MDCashAgentInfoResult.Clear();
 
@@ -361,31 +368,31 @@ namespace RollsMary.Others.ViewModel {
 
         }
 
-        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    if (!IsBusy) {
-                        __isPagerLoading = IsBusy = true;
-                    }
-                    LoadCreditAgentInfo();
-                    break;
-            }
-        }
+        //void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "PageNum":
+        //        case "PageSize":
+        //        case "SortParam":
+        //            if (!IsBusy) {
+        //                __isPagerLoading = IsBusy = true;
+        //            }
+        //            LoadCreditAgentInfo();
+        //            break;
+        //    }
+        //}
 
-        void _UcPagerVM2_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    if (!IsBusy) {
-                        __isPagerLoading = IsBusy = true;
-                    }
-                    LoadCashAgentInfo();
-                    break;
-            }
-        }
+        //void _UcPagerVM2_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    switch (e.PropertyName) {
+        //        case "PageNum":
+        //        case "PageSize":
+        //        case "SortParam":
+        //            if (!IsBusy) {
+        //                __isPagerLoading = IsBusy = true;
+        //            }
+        //            LoadCashAgentInfo();
+        //            break;
+        //    }
+        //}
 
         private void OnGiftRedemptionCommand(object pData) {
             string _sAgentCodeIn = "";

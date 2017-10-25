@@ -12,7 +12,7 @@ namespace CRM.Share.Provider {
 
     public class RestaurantOptionProvider : ISuggestionProvider {
 
-        static RestaurantOptionProvider() {
+        public RestaurantOptionProvider() {
             List<Option> _restaurantList = new List<Option>();
 
             IShareRepository _shareRepository = new ShareRepository();
@@ -39,6 +39,6 @@ namespace CRM.Share.Provider {
                     .ToList();
         }
 
-        public static IEnumerable<Option> RestaurantTypeList { get; set; }
+        public IEnumerable<Option> RestaurantTypeList { get; set; }
     }
 }

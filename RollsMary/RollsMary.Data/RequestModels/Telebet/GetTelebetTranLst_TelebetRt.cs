@@ -23,8 +23,11 @@ namespace RollsMary.Data.RequestModels.Telebet {
         [DataMember]
         public string pAgentCodeIn { get; set; }
         [DataMember]
-        public Char pSysStage { get; set; }
+        public string pSysStage { get; set; }
         [DataMember]
         public string pStatus { get; set; }
+
+        [DataMember]
+        public string pShowWithDraw { get; set; }
     }
 }

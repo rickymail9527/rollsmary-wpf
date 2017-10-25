@@ -19,5 +19,7 @@ namespace RollsMary.Base.Model.Flow {
         public string wRollTypeCode { get; set; }
 
         public decimal wTelbBPlayRatio { get; set; }
+
+        public decimal wRatio { get; set; }
     }
 }

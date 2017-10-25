@@ -89,6 +89,7 @@
     <Compile Include="Model\Messages\EditInterestRateMessage.cs" />
     <Compile Include="Model\Messages\EditRoleMessage.cs" />
     <Compile Include="Model\Messages\EditUsrMessage.cs" />
+    <Compile Include="Model\CompMemberClubMappingModel.cs" />
     <Compile Include="Service References\MasterService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -510,6 +511,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompany_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompVIPMembershipClubRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompWinLossCompLstRp.datasource">

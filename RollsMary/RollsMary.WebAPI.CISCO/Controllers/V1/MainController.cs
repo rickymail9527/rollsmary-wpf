@@ -1,6 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using RollsMary.Share;
 using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.CISCO.DataContext;
@@ -11,7 +12,6 @@ using System.Configuration;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading;
 using System.Web.Http;
 using System.Web.Http.Results;
@@ -22,6 +22,15 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
 
     public class MainController : ApiController {
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+
+        [HttpPost]
+        public string GetVersion() {
+
+            return "v1";
+
+        }
+
+
 
         [ActionName("device_notice")]
         [HttpPost]
@@ -449,6 +458,8 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
             return Json(_rslt);
         }
 
+
+
         private void SetPushData(UpdateStatusModel model, GetTelRequestResult pTelRequest, CoreDataContext pDc) {
             XElement _XML = null;
             string _XMLStr = "";
@@ -472,6 +483,179 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
             long? _rsltRID = -1;
 
             pDc.SetPushData(_XML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
-        }               
+        }
+
+        [ActionName("get_caller_info")]
+        [HttpPost]
+        public JsonResult<GetCallerInfoResultModel> GetCallerInfo([FromBody] GetCallerInfoModel model) {
+            GetCallerInfoResultModel _rtn = new GetCallerInfoResultModel();
+            bool _isValid = true;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(__cs)) {
+                    string _ciscoKey = _dc.GetSysTable_ByItemCode("CISCO_LICENSE_KEY").Select(s => s.wValue).FirstOrDefault() ?? "";
+                    //Data.RequestModels.WebApi.SC_GetCallerInfoRt _rp = JsonConvert.DeserializeObject<Data.RequestModels.WebApi.SC_GetCallerInfoRt>(pData);
+
+                    //checking parameters
+                    if (model != null) {
+                        //if (string.IsNullOrEmpty(_rp.pDialCode)) {
+                        //    _rtn.wCode = "50001";
+                        //    _rtn.wMsg += "Missing parameter: DialCode";
+                        //    _isValid = false;
+                        //}
+                        if (string.IsNullOrEmpty(model.wTel)) {
+                            _rtn.wCode = "50001";
+                            _rtn.wMsg += "Missing parameter: Tel";
+                            _isValid = false;
+                        }
+
+                        if (string.IsNullOrEmpty(model.wLicenseKey)) {
+                            _rtn.wCode = "50001";
+                            _rtn.wMsg += "Missing parameter: license_key";
+                            _isValid = false;
+                        } else if (model.wLicenseKey != _ciscoKey) {
+                            _rtn.wCode = "50001";
+                            _rtn.wMsg += "license_key not match";
+                            _isValid = false;
+                        }
+                    } else if (model == null) {
+                        _rtn.wCode = "50001";
+                        _rtn.wMsg += "Missing All parameters;";
+                        _isValid = false;
+                    }
+                    if (_isValid) {
+
+                        List<SC_GetCallerInfoResult> _resultLst = _dc.SC_GetCallerInfo(model.wDialCode, model.wTel).ToList();
+
+                        //data_list
+                        List<CallerInfoDataLst> rtnLst = new List<CallerInfoDataLst>();
+
+                        if (_resultLst != null && _resultLst.Count() > 0) {
+
+                            SC_GetCallerInfoResult _result = _resultLst.FirstOrDefault();
+
+                            rtnLst.Add(new CallerInfoDataLst {
+
+                                wType = _result.wType,
+                                wTel = _result.wTel,
+                                wAgentCode = _result.wAgentCode,
+                                wCName = _result.wCName,
+                                wAgent_identity = Share.Global.OptionLst.AgentIdentifyLst.Options.Where(p => p.Key.Equals(_result.wAgent_identity)).Select(x => x.Title).FirstOrDefault().ToString(),
+                                wAgentIdentityRemark = _result.wAgentIdentityRemark,
+                                wStaffCName = "",
+                                wStaffExtNo = "",
+                                wStaffTitle = "",
+                                wStaffDept = "",
+                                wLang = _result.wLang,
+                                wSex = _result.wSex.ToString(),
+                                wRecordCount = 1
+                            });
+
+
+                            //result
+                            _rtn.GetCallerInfoDataLst = rtnLst;
+
+
+                        } else {
+                            int? _errCode = 0;
+                            string _errMsg = "";
+
+                            GetCallerInfo_StaffResultModel _result = GetCallerStaffInfo(new GetCallerInfo_StaffModel { pNumber = model.wDialCode + model.wTel }, ref _errCode, ref _errMsg).FirstOrDefault();
+
+
+
+
+                            if (_result != null) {
+                                rtnLst.Add(new CallerInfoDataLst {
+
+                                    wType = "staff",
+                                    wTel = _result.Number,
+                                    wAgentCode = "",
+                                    wCName = "",
+                                    wAgent_identity = "",
+                                    wAgentIdentityRemark = "",
+                                    wStaffCName = _result.Name,
+                                    //wStaffExtNo = _rp.pDialCode,
+                                    wStaffTitle = _result.Title,
+                                    wStaffDept = _result.Department,
+                                    wLang = _result.Language,
+                                    wSex = _result.Gender,
+                                    wRecordCount = 1
+                                });
+
+                                _rtn.GetCallerInfoDataLst = rtnLst;
+
+                            }
+
+
+
+                        }
+
+
+                        if (_rtn.GetCallerInfoDataLst != null) {
+                            _rtn.wCode = "0";
+                            _rtn.wMsg = "Success";
+
+                        } else {
+                            _rtn.wCode = "51002";
+                            _rtn.wMsg += "No record found";
+                        }
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.wCode = "70001";
+                _rtn.wMsg += ex.Message;
+            }
+            return Json(_rtn);
+        }
+
+
+
+
+
+        public List<GetCallerInfo_StaffResultModel> GetCallerStaffInfo(GetCallerInfo_StaffModel _request, ref int? pErrCode, ref string pErrMsg) {
+            List<GetCallerInfo_StaffResultModel> _resObj = new List<GetCallerInfo_StaffResultModel>();
+
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            pErrCode = 0;
+            pErrMsg = "";
+
+
+            Dictionary<string, string> _dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(JsonConvert.SerializeObject(_request));
+
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(__cs)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode("STAFF_URL_GET_CALLER_INFO").Select(s => s.wValue).FirstOrDefault();
+
+                    _res = Utils.GetResponse(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+
+
+                    if (!_res.StartsWith("[Err]")) {
+
+                        _resObj = JsonConvert.DeserializeObject<List<GetCallerInfo_StaffResultModel>>(_res);
+                        if (_resObj != null) {
+                            pErrCode = 0;
+                            pErrMsg = "success";
+                        } else {
+                            pErrCode = 999;
+                            pErrMsg = _res;
+                        }
+                    } else {
+                        pErrCode = 999;
+
+                    }
+
+                    return _resObj;
+                }
+            } catch (System.Exception _ex) {
+
+                throw new Exception("Cannot connect to get staff info " + _syncURL);
+            }
+        }
+
+
+
+
     }
 }

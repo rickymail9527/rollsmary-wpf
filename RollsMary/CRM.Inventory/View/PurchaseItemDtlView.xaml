@@ -168,7 +168,7 @@
                                                 </Button.Content>
                                             </Button>
                                         </StackPanel>
-                                        <b:ListViewEx ItemsSource="{Binding PurchaseItemSerialLstByItemData}"                                              
+                                        <b:ListViewEx ItemsSource="{Binding PurchaseItemSerialLstByItemData}"  Margin="0,0,0,20"                                            
                                               SelectionMode="Single" Tag="ItemSerialListByItemData"  SelectedItem="{Binding ItemSerialLstByItemResult, Mode=TwoWay}"                              
                                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
@@ -184,10 +184,10 @@
                                                                 <StackPanel Orientation="Horizontal" Visibility="Collapsed">
                                                                     <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"
-                                                                            IsEnabled="{Binding wIsDeny, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='Y'}"/>
+                                                                            IsEnabled="{Binding wIsDeny, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='Y'}"/>
                                                                     <Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" 
-                                                                            IsEnabled="{Binding wIsDeny, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='Y'}"/>
+                                                                            IsEnabled="{Binding wIsDeny, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='Y'}"/>
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>

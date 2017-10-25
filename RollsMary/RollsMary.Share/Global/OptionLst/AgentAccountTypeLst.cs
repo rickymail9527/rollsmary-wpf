@@ -6,19 +6,28 @@ namespace RollsMary.Share.Global.OptionLst {
 
     public class AgentAccountTypeLst {
         private static List<Option> __lst = new List<Option>();
+        private static List<Option> __lstImage = new List<Option>();
 
         static AgentAccountTypeLst() {
-            __lst.Add(new Option() { Key = "1", Title = Lang.global_txtAgentAccountType1 });
-            __lst.Add(new Option() { Key = "2", Title = Lang.global_txtAgentAccountType2 });
-            __lst.Add(new Option() { Key = "3", Title = Lang.global_txtAgentAccountType3 });
-            __lst.Add(new Option() { Key = "4", Title = Lang.global_txtAgentAccountType4 });
-            __lst.Add(new Option() { Key = "5", Title = Lang.global_txtAgentAccountType5 });
-            __lst.Add(new Option() { Key = "6", Title = Lang.global_txtAgentAccountType6 });
-            __lst.Add(new Option() { Key = "7", Title = Lang.global_txtAgentAccountType7 });
+            __lst.Add(new Option() { Key = "1", Title = Lang.global_txtAgentAccountType1, Icon = "/RollsMary.Share;Component/Resources/images/Card_1-gradient_s.png" });
+            __lst.Add(new Option() { Key = "2", Title = Lang.global_txtAgentAccountType2, Icon = "/RollsMary.Share;Component/Resources/images/Card_2-gradient_s.png" });
+            __lst.Add(new Option() { Key = "3", Title = Lang.global_txtAgentAccountType3, Icon = "/RollsMary.Share;Component/Resources/images/Card_3-gradient_s.png" });
+            __lst.Add(new Option() { Key = "4", Title = Lang.global_txtAgentAccountType4, Icon = "/RollsMary.Share;Component/Resources/images/Card_4-gradient_s.png" });
+            __lst.Add(new Option() { Key = "5", Title = Lang.global_txtAgentAccountType5, Icon = "/RollsMary.Share;Component/Resources/images/Card_5-gradient_s.png" });
+            __lst.Add(new Option() { Key = "6", Title = Lang.global_txtAgentAccountType6, Icon = "/RollsMary.Share;Component/Resources/images/Card_6-gradient_s.png" });
+            __lst.Add(new Option() { Key = "7", Title = Lang.global_txtAgentAccountType7, Icon = "/RollsMary.Share;Component/Resources/images/Card_7-gradient_s.png" });
+
+            __lstImage.Add(new Option() { Key = "1", Title = "/RollsMary.Share;Component/Resources/images/Card_1-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "2", Title = "/RollsMary.Share;Component/Resources/images/Card_2-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "3", Title = "/RollsMary.Share;Component/Resources/images/Card_3-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "4", Title = "/RollsMary.Share;Component/Resources/images/Card_4-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "5", Title = "/RollsMary.Share;Component/Resources/images/Card_5-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "6", Title = "/RollsMary.Share;Component/Resources/images/Card_6-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "7", Title = "/RollsMary.Share;Component/Resources/images/Card_7-gradient_s.png" });
         }
 
         public static List<Option> Options { get { return __lst; } }
-
+        public static List<Option> ImageOptions { get { return __lstImage; } }
 
         /*
 

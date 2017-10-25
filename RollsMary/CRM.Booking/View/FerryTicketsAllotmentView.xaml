@@ -11,12 +11,11 @@
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                </ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:CRMFerryTicketIsDisableStatusConverter x:Key="CRMFerryTicketIsDisableStatusConverterKey" />
-                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <TextBlock
@@ -25,7 +24,6 @@
             Text="{Binding wHeaderTitle}" />
 
         <local:SearchPanelView
-            
             DataContext="{Binding SearchPanelVM}"
             DockPanel.Dock="Top"
             Visibility="{Binding IsHiddenCnt, Converter={StaticResource VisiblityConverter}}" />
@@ -34,7 +32,7 @@
                 <convert:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
             </StackPanel.Resources>
             <StackPanel>
-                <StackPanel Height="28" Visibility="{Binding IsVisibleCnt, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                <StackPanel Height="28" Visibility="{Binding IsVisibleCnt, Converter={convert:ValueToVisibilityConverter IsInverse=True}}" />
                 <uc:UcPagerView
                     x:Name="pvAllotmentofFerryRecord"
                     Margin="0,-28,0,0"
@@ -49,7 +47,9 @@
                 VerticalAlignment="Stretch"
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                b:GridViewSort.DataSort="True"
+                b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
+                b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
+                b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
                 b:GridViewSort.PagerObj="{Binding ElementName=lvAllotmentofFerryRecord}"
                 ContextMenu="{StaticResource Template_ContextMenu_All}"
                 ItemsSource="{Binding lvData}"
@@ -59,7 +59,7 @@
                 Tag="AllotmentsofFerryRecordData">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsVisibleCnt, Converter={StaticResource InverseBoolConverter}}" Header="">
+                        <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsVisibleCnt, Converter={convert:BoolYNConverter IsInverse=True}}" Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
@@ -101,25 +101,38 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn DisplayMemberBinding="{Binding wCounterCName}" Header="{x:Static lang:Lang.wSvCtrCode}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wTicketNo}" Header="{x:Static lang:Lang.wTicketNo}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wValidDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wValidDate}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wTicketType}" Header="{x:Static lang:Lang.wTicketType}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.wRoute}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wFerryClass}" Header="{x:Static lang:Lang.wFerryClass}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrency}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPrice}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wAllotmentStatus}" Header="{x:Static lang:Lang.wStatus}" />
+                        <!--  場館  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wCounterCName}" Header="{x:Static lang:Lang.txtQueryCounterCName}" />
+                        <!--  票編號  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wAllotmentTicketNo}" Header="{x:Static lang:Lang.txtQueryAllotmentTicketNo}" />
+                        <!--  到期日  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wValidDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryValidDate}" />
+                        <!--  門票  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wTicketTypeCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}" Header="{x:Static lang:Lang.wFerryTicketType}" />
+                        <!--  航線  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.txtQueryRoute}" />
+                        <!--  船票艙等  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wFerryClassCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_CLASS'}" Header="{x:Static lang:Lang.txtQueryFerryClassCode}" />
+                        <!--  貨幣  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.txtQueryCurrCode}" />
+                        <!--  單價  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryAmount}" />
+                        <!--  備註  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
+                        <!--  狀態  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wAllotmentStatusCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_STATUS'}" Header="{x:Static lang:Lang.txtQueryAllotmentStatusCode}" />
+                        <!--  建立日期  -->
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wCrtDt"
                             DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
-                            Header="{x:Static lang:Lang.wCrtDt}" />
+                            Header="{x:Static lang:Lang.txtQueryCrtDt}" />
+                        <!--  經手人  -->
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wUpdByCName"
                             DisplayMemberBinding="{Binding wUpdByCName}"
-                            Header="{x:Static lang:Lang.wUpdBy}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                            Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <!--  經手日期  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

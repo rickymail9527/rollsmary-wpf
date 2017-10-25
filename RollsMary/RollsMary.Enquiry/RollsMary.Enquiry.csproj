@@ -189,16 +189,13 @@
     <None Include="Service References\EnquiryService\EnquiryService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\EnquiryService\EnquiryService71.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\EnquiryService\RollsMary.Enquiry.EnquiryService.GetApiAuthTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\EnquiryService\RollsMary.Enquiry.EnquiryService.GetApiAuthTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\EnquiryService\RollsMary.Enquiry.EnquiryService.GetCiscoActionHistoryDtl_EnquiryRp1.datasource">
+    <None Include="Service References\EnquiryService\RollsMary.Enquiry.EnquiryService.GetCiscoActionHistoryDtl_EnquiryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\EnquiryService\RollsMary.Enquiry.EnquiryService.GetCiscoActionHistory_EnquiryRp.datasource">

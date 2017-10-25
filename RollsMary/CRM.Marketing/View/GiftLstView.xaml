@@ -17,6 +17,7 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -70,15 +71,23 @@
                             <!--<GridViewColumn DisplayMemberBinding="{Binding wCompName}" Header="{x:Static lang:Lang.txtCompany}" />-->
                             <GridViewColumn DisplayMemberBinding="{Binding wServiceCounterName}" Header="{x:Static lang:Lang.global_txtServiceCounter}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAgentCodeIn}" />                            
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqDeptCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.wDepartment}" />
+                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAgentCodeIn}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDeptCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.wDepartment}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wStaffName}" Header="{x:Static lang:Lang.txtStaff}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wRecipient}" Header="{x:Static lang:Lang.wRecipient}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GIFT_TYPE'}" Header="{x:Static lang:Lang.wType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wSubType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GIFT_SUB_TYPE'}" Header="{x:Static lang:Lang.wSubType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wReasonCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GIFT_REASON'}" Header="{x:Static lang:Lang.txtGiftReason}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wIsReceived}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding wIsReceived, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />                            
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wModifiedDate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdByName}" Header="{x:Static lang:Lang.wUpdBy}" />
                         </GridView>

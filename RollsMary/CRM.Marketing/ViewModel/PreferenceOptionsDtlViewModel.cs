@@ -23,18 +23,19 @@ namespace CRM.Marketing.ViewModel {
 
         #region private properties
 
-        private IMarketingRepository __repository;
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
         private bool __acceptMultiple;
+        private bool __isActive = true;
+        private bool __isNegative;
         private bool __isOthers;
         private bool __isTextInput;
-        private DataList<Option> __parentCdLstData;
-        private GetPreferenceOptionsResult __preferenceOptionsData;
         private char __status;
+        private DataList<Option> __parentCdLstData;
         private DataList<Option> __statusLst;
+        private GetPreferenceOptionsResult __preferenceOptionsData;
+        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
+        private IMarketingRepository __repository;
         private string __wParentCd;
-        private bool __isActive = true;
+        private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
 
         #endregion private properties
 
@@ -53,6 +54,11 @@ namespace CRM.Marketing.ViewModel {
         public bool IsTextInput {
             get { return __isTextInput; }
             set { Set(() => IsTextInput, ref __isTextInput, value); }
+        }
+
+        public bool IsNegative {
+            get { return __isNegative; }
+            set { Set(() => IsNegative, ref __isNegative, value); }
         }
 
         public DataList<Option> ParentCdLstData {
@@ -121,7 +127,8 @@ namespace CRM.Marketing.ViewModel {
                 wIsTextInput = 'N',
                 wAcceptMultiple = 'N',
                 wSeqNo = 0,
-                wIsOthers = 'N'
+                wIsOthers = 'N',
+                wIsNegative = 'N'
             };
 
             if (ParamIn != null)
@@ -189,6 +196,7 @@ namespace CRM.Marketing.ViewModel {
                     IsTextInput = PreferenceOptionsData.wIsTextInput == 'Y' ? true : false;
                     AcceptMultiple = PreferenceOptionsData.wAcceptMultiple == 'Y' ? true : false;
                     IsOthers = PreferenceOptionsData.wIsOthers == 'Y' ? true : false;
+                    IsNegative = PreferenceOptionsData.wIsNegative == 'Y' ? true : false;
                     Status = PreferenceOptionsData.wStatus;
                     if (Status == 'T') {
                         IsActive = false;
@@ -266,6 +274,7 @@ namespace CRM.Marketing.ViewModel {
                 PreferenceOptionsData.wIsTextInput = IsTextInput ? 'Y' : 'N';
                 PreferenceOptionsData.wAcceptMultiple = AcceptMultiple ? 'Y' : 'N';
                 PreferenceOptionsData.wIsOthers = IsOthers ? 'Y' : 'N';
+                PreferenceOptionsData.wIsNegative = IsNegative ? 'Y' : 'N';
                 PreferenceOptionsData.wStatus = Status;
                 PreferenceOptionsData.RecordState = Utils.ParseActionType(PageActionType).ToString();
                 PreferenceOptionsData.wCrtBy = (long)LoginInfo.wUserRid;

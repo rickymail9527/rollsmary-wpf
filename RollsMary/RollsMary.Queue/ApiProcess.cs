@@ -264,7 +264,7 @@ namespace RollsMary.Queue {
                         } else if (spParam.StartsWith("@pBookingRoomRidXML")) {
                             string _spParam = "";
                             _spParam = spParam.Replace("wRoomBookingRid", " wRoomBookingRid ");
-                            _spParam = _spParam.Replace("wBookingDate", " wBookingDate ");
+                            _spParam = _spParam.Replace("wCheckInDate", " wCheckInDate ");
                             _spParam = _spParam.Replace("@pBookingRoomRidXML=N'<DataSet>", "<DataSet>");
                             _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
                             pBookingRoomRidXML = _spParam;
@@ -287,6 +287,8 @@ namespace RollsMary.Queue {
                             pAgRoomApprovalAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                         } else if (spParam.StartsWith("@pBookingRoomRidXML")) {
                             string _spParam = spParam.Replace("Record", "Record ");
+                            _spParam = spParam.Replace("wRoomBookingRid", " wRoomBookingRid ");
+                            _spParam = _spParam.Replace("wCheckInDate", " wCheckInDate ");
                             _spParam = _spParam.Replace("@pBookingRoomRidXML=N'<DataSet>", "<DataSet>");
                             _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
                             @pAgBookingRoomRidXML = _spParam;
@@ -454,6 +456,39 @@ namespace RollsMary.Queue {
                     }
                     ProcessPickupDropOffBookingSMSCRM(pBookingRid, pGuid, pLangCd);
                     break;
+
+                case "TRAVELPACKAGEBOOKINGSMSCRM":
+                    pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                    spParamLst = pData.wSpParam.Split(',');
+
+                    foreach (string spParam in spParamLst) {
+                        if (spParam.StartsWith("@pBookingRid")) {
+                            pBookingRid = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
+                        } else if (spParam.StartsWith("@pGuid")) {
+                            pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                        } else if (spParam.StartsWith("@pLangCd")) {
+                            pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                        }
+                    }
+                    ProcessTravelPackageBookingSMSCRM(pBookingRid, pGuid, pLangCd);
+                    break;
+
+                case "TOURGUIDEBOOKINGSMSCRM":
+                    pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                    spParamLst = pData.wSpParam.Split(',');
+
+                    foreach (string spParam in spParamLst) {
+                        if (spParam.StartsWith("@pBookingRid")) {
+                            pBookingRid = long.Parse(spParam.Substring(spParam.Replace("'", "").IndexOf("=") + 1));
+                        } else if (spParam.StartsWith("@pGuid")) {
+                            pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                        } else if (spParam.StartsWith("@pLangCd")) {
+                            pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                        }
+                    }
+                    ProcessTourGuideBookingSMSCRM(pBookingRid, pGuid, pLangCd);
+                    break;
+
                 case "SETMTHENDINFO":
                     pData.wSpParam = pData.wSpParam.Replace(" ", "");
                     spParamLst = pData.wSpParam.Split(',');

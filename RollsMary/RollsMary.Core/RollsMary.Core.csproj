@@ -350,16 +350,10 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
-    <Resource Include="Resources\fontawesome-webfont.ttf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <None Include="RollsMary.Core_TemporaryKey.pfx" />
-    <EmbeddedResource Include="RollsMaryCore.pfx" />
     <None Include="Service References\CoreService\CoreService.wsdl" />
     <None Include="Service References\CoreService\CoreService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\CoreService\CoreService1.wsdl" />
     <None Include="Service References\CoreService\CoreService1.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -369,43 +363,7 @@
     <None Include="Service References\CoreService\CoreService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\CoreService\CoreService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService1110.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\CoreService\CoreService1111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService1113.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService1114.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService113.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService114.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService115.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService116.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService117.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService118.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CoreService\CoreService119.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\CoreService\CoreService2.xsd">
@@ -579,6 +537,11 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.WriteApiLog_CoreRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <Resource Include="Resources\fontawesome-webfont.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <None Include="RollsMary.Core_TemporaryKey.pfx" />
+    <EmbeddedResource Include="RollsMaryCore.pfx" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">
@@ -671,9 +634,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CoreService\CoreService1.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

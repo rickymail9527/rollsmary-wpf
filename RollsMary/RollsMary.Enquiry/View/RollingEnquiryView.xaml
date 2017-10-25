@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:ignore="http://www.ignore.com"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
@@ -45,7 +45,7 @@
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" DisplayMemberBinding="{Binding wDnAgentCode}" />-->
                             <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_DnAgentCode}" />
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCName}" DisplayMemberBinding="{Binding wDnAgentCName}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wDate,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurCode}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wCashAmt}" DisplayMemberBinding="{Binding wCashRollC, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wCapitalAmt}" DisplayMemberBinding="{Binding wCashRollS, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />

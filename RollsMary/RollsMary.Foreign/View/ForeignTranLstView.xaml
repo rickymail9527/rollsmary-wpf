@@ -11,10 +11,12 @@
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:optForeign="clr-namespace:RollsMary.Share.Global.OptionLst.Foreign;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
 
     <DockPanel>
         <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10" HorizontalAlignment="Stretch" >
@@ -112,7 +114,7 @@
                                     <Button Content="{x:Static lang:Lang.global_txtContinue}" 
                                             Command="{Binding DataContext.ContinueCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" 
                                             CommandParameter="{Binding}"
-                                            Visibility="{Binding wShowBtnContinue, ConverterParameter='Y', Converter={StaticResource ShowMatchedStrConverter}}"/>
+                                            Visibility="{Binding wShowBtnContinue, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -134,7 +136,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}"
-                                                    DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                                    DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtSite}"
                                                     DisplayMemberBinding="{Binding wGameSiteName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtGameSeq}"
@@ -158,23 +160,23 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtForeignCashOut}"
                                                     DisplayMemberBinding="{Binding wTotalCash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtStatusForeign}"
-                                                    DisplayMemberBinding="{Binding wStatusForeign, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optForeign:ForeignStatusLst.Options}}"/>
+                                                    DisplayMemberBinding="{Binding wStatusForeign, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignStatusLst.Options}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wGameStatus}" >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wGameStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" 
-                                            Foreground="{Binding wGameStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" />
+                                    <TextBlock Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" 
+                                            Foreground="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--<GridViewColumn Header="{x:Static lang:Lang.txtStatusSMS}"
-                                                    DisplayMemberBinding="{Binding wStatusSMS, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optForeign:ForeignSMSTypeLst.Options}}"/>-->
+                                                    DisplayMemberBinding="{Binding wStatusSMS, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignSMSTypeLst.Options}}"/>-->
                         <GridViewColumn Header="{x:Static lang:Lang.txtSettlementDate}"
-                                                    DisplayMemberBinding="{Binding wEndDate,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                                    DisplayMemberBinding="{Binding wEndDate,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
                                                     DisplayMemberBinding="{Binding wUpdCName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}"
-                                                    DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                                    DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

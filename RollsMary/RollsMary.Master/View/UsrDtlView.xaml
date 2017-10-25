@@ -16,10 +16,12 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     mc:Ignorable="d ignore">
     <!--  系統>用戶管理 dtl  -->
     <DockPanel>
         <DockPanel.Resources>
+            <converter:StatusConverter x:Key="StatusConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
         <TextBlock
@@ -60,7 +62,7 @@
                             Padding="5"
                             Command="{Binding Path=DataContext.GenActCodeCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                             Content="{x:Static lang:Lang.btnGenActCode}"
-                            Visibility="{Binding DataContext.IsAddNew, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                            Visibility="{Binding DataContext.IsAddNew, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
                         <Button
                             MinWidth="120"
                             Margin="5,0,0,0"
@@ -134,19 +136,19 @@
                             VerticalAlignment="Center"
                             Content="{x:Static lang:Lang.txtActionCodeChecking_Input}"
                             GroupName="SELF_ROLE"
-                            IsChecked="{Binding wCheckActionMode, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='1'}" />
+                            IsChecked="{Binding wCheckActionMode, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter='1'}" />
                         <RadioButton
                             Margin="5,0,0,0"
                             VerticalAlignment="Center"
                             Content="{x:Static lang:Lang.txtActionCodeChecking_Card}"
                             GroupName="SELF_ROLE"
-                            IsChecked="{Binding wCheckActionMode, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='2'}" />
+                            IsChecked="{Binding wCheckActionMode, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter='2'}" />
                         <RadioButton
                             Margin="5,0,0,0"
                             VerticalAlignment="Center"
                             Content="{x:Static lang:Lang.txtActionCodeChecking_RoleSettings}"
                             GroupName="SELF_ROLE"
-                            IsChecked="{Binding wCheckActionMode, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='3'}" />
+                            IsChecked="{Binding wCheckActionMode, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter='3'}" />
                     </StackPanel>
 
                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -289,7 +291,7 @@
                         <TextBlock
                             MinWidth="130"
                             VerticalAlignment="Center"
-                            Text="{Binding wLstLogin, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                            Text="{Binding wLstLogin, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                     </StackPanel>
                     <!--  最後登入錯誤時間  -->
                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -297,7 +299,7 @@
                         <TextBlock
                             MinWidth="130"
                             VerticalAlignment="Center"
-                            Text="{Binding wLstFailed, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                            Text="{Binding wLstFailed, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                     </StackPanel>
                     <!--  最新日期  -->
                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -305,7 +307,7 @@
                         <TextBlock
                             MinWidth="130"
                             VerticalAlignment="Center"
-                            Text="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                            Text="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                         <!--<PasswordBox x:Name="password" Width="200" Margin="0,5,0,5" Style="{StaticResource WaterMarkPasswordBox}"
                                  helper:PasswordBoxAssistant.BindPassword="true"
                                  helper:PasswordBoxAssistant.Enter="{Binding DataContext.GetActionPCommand}"

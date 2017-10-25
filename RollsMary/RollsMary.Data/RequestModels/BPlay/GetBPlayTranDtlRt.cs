@@ -35,7 +35,6 @@ namespace RollsMary.Data.RequestModels.BPlay {
 
         [DataMember]
         public string pLineGrp { get; set; }
-
         [DataMember]
         public string pCageCodeIn { get; set; }
     }

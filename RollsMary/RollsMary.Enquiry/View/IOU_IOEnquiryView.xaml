@@ -1,5 +1,5 @@
 ﻿<local:BaseCore x:Class="RollsMary.Enquiry.View.IOU_IOEnquiryView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:cmd="clr-namespace:GalaSoft.MvvmLight.Command;assembly=GalaSoft.MvvmLight.Platform"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
@@ -17,6 +17,7 @@
         mc:Ignorable="d">
     <DockPanel>
         <DockPanel.Resources>
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <Style x:Key="RightAlignStyle" TargetType="TextBlock">
                 <Setter Property="TextAlignment" Value="Right" />
@@ -112,7 +113,7 @@
                         <DataGrid x:Name="dgIOUDtlList" Width="610"  HorizontalAlignment="Left" IsReadOnly="True" Grid.Row="1" ItemsSource="{Binding  Path=DataContext.IOEnquiryDtlResult, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
                                                     AutoGenerateColumns="False" >
                             <DataGrid.Columns>
-                                <DataGridTextColumn Binding="{Binding rDate,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}"
+                                <DataGridTextColumn Binding="{Binding rDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}"
                                                 Header="{x:Static lang:Lang.wDate}"/>
 
                                 <!--<DataGridTextColumn Binding="{Binding rCompCName}"-->

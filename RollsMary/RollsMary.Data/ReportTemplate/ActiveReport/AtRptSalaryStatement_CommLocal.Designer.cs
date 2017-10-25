@@ -1813,7 +1813,7 @@
             this.txtMacau.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtMacau.Text = "澳門";
-            this.txtMacau.Top = 0.83F;
+            this.txtMacau.Top = 0.8700001F;
             this.txtMacau.Width = 1.271F;
             // 
             // txtPhilippines
@@ -1825,7 +1825,7 @@
             this.txtPhilippines.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtPhilippines.Text = "菲律賓";
-            this.txtPhilippines.Top = 0.83F;
+            this.txtPhilippines.Top = 0.8700001F;
             this.txtPhilippines.Width = 1.271F;
             // 
             // txtAustralia
@@ -1837,7 +1837,7 @@
             this.txtAustralia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtAustralia.Text = "澳洲";
-            this.txtAustralia.Top = 0.83F;
+            this.txtAustralia.Top = 0.8700001F;
             this.txtAustralia.Width = 1.271F;
             // 
             // txtKorea
@@ -1849,7 +1849,7 @@
             this.txtKorea.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtKorea.Text = "韓國";
-            this.txtKorea.Top = 0.83F;
+            this.txtKorea.Top = 0.8700001F;
             this.txtKorea.Width = 1.271F;
             // 
             // txtUnitedStates
@@ -1861,7 +1861,7 @@
             this.txtUnitedStates.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtUnitedStates.Text = "美國";
-            this.txtUnitedStates.Top = 0.83F;
+            this.txtUnitedStates.Top = 0.8700001F;
             this.txtUnitedStates.Width = 1.271F;
             // 
             // txtItaly
@@ -1873,7 +1873,7 @@
             this.txtItaly.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtItaly.Text = "意大利";
-            this.txtItaly.Top = 0.83F;
+            this.txtItaly.Top = 0.8700001F;
             this.txtItaly.Width = 1.271F;
             // 
             // txtCambodia
@@ -1885,7 +1885,7 @@
             this.txtCambodia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtCambodia.Text = "柬埔寨";
-            this.txtCambodia.Top = 0.83F;
+            this.txtCambodia.Top = 0.8700001F;
             this.txtCambodia.Width = 1.271F;
             // 
             // txtVietnam
@@ -1897,7 +1897,7 @@
             this.txtVietnam.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtVietnam.Text = "越南";
-            this.txtVietnam.Top = 0.83F;
+            this.txtVietnam.Top = 0.8700001F;
             this.txtVietnam.Width = 1.271F;
             // 
             // txtMalaysia
@@ -1909,7 +1909,7 @@
             this.txtMalaysia.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtMalaysia.Text = "馬來西亞";
-            this.txtMalaysia.Top = 0.83F;
+            this.txtMalaysia.Top = 0.8700001F;
             this.txtMalaysia.Width = 1.271F;
             // 
             // txtSingapore
@@ -1921,7 +1921,7 @@
             this.txtSingapore.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtSingapore.Text = "新加坡";
-            this.txtSingapore.Top = 0.83F;
+            this.txtSingapore.Top = 0.8700001F;
             this.txtSingapore.Width = 1.271F;
             // 
             // txtCzechRepublic
@@ -1933,7 +1933,7 @@
             this.txtCzechRepublic.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.txtCzechRepublic.Text = "捷克";
-            this.txtCzechRepublic.Top = 0.83F;
+            this.txtCzechRepublic.Top = 0.8700001F;
             this.txtCzechRepublic.Width = 1.271F;
             // 
             // label9
@@ -1945,7 +1945,7 @@
             this.label9.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.label9.Text = "。";
-            this.label9.Top = 0.83F;
+            this.label9.Top = 0.8700001F;
             this.label9.Width = 0.15F;
             // 
             // label10
@@ -1957,7 +1957,7 @@
             this.label10.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.label10.Text = "。";
-            this.label10.Top = 0.83F;
+            this.label10.Top = 0.8700001F;
             this.label10.Width = 0.15F;
             // 
             // label11
@@ -1969,7 +1969,7 @@
             this.label11.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.label11.Text = "。";
-            this.label11.Top = 0.83F;
+            this.label11.Top = 0.8700001F;
             this.label11.Width = 0.15F;
             // 
             // label2
@@ -1981,7 +1981,7 @@
             this.label2.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.label2.Text = "。";
-            this.label2.Top = 0.83F;
+            this.label2.Top = 0.8700001F;
             this.label2.Width = 0.15F;
             // 
             // label4
@@ -1993,7 +1993,7 @@
             this.label4.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.label4.Text = "。";
-            this.label4.Top = 0.83F;
+            this.label4.Top = 0.8700001F;
             this.label4.Width = 0.15F;
             // 
             // label5
@@ -2005,7 +2005,7 @@
             this.label5.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.label5.Text = "。";
-            this.label5.Top = 0.83F;
+            this.label5.Top = 0.8700001F;
             this.label5.Width = 0.15F;
             // 
             // label6
@@ -2017,7 +2017,7 @@
             this.label6.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.label6.Text = "。";
-            this.label6.Top = 0.83F;
+            this.label6.Top = 0.8700001F;
             this.label6.Width = 0.15F;
             // 
             // label7
@@ -2029,7 +2029,7 @@
             this.label7.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.label7.Text = "。";
-            this.label7.Top = 0.83F;
+            this.label7.Top = 0.8700001F;
             this.label7.Width = 0.15F;
             // 
             // label8
@@ -2041,7 +2041,7 @@
             this.label8.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.label8.Text = "。";
-            this.label8.Top = 0.83F;
+            this.label8.Top = 0.8700001F;
             this.label8.Width = 0.15F;
             // 
             // label35
@@ -2053,7 +2053,7 @@
             this.label35.Style = "background-color: #C4BD97; color: White; font-family: 微軟正黑體; font-size: 13pt; fon" +
     "t-weight: bold; text-align: center; vertical-align: middle; ddo-char-set: 1";
             this.label35.Text = "。";
-            this.label35.Top = 0.83F;
+            this.label35.Top = 0.8700001F;
             this.label35.Width = 0.15F;
             // 
             // label17

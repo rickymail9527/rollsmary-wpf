@@ -1477,7 +1477,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsAG.wCreateDate = _agent.wCreateDate;
                                 _smsAG.wCompCName = _compLineGrp.Where(m => m.wCompNo == _agent.wCompNo && (string.IsNullOrEmpty(m.wLineGrp) || m.wLineGrp == _agent.wLineGrp) && string.IsNullOrEmpty(m.wExpireYearMth) && m.wHaveCounter == 1).OrderByDescending(o => o.wLineGrp).Select(s => s.wLineGrpCompCName).FirstOrDefault() ?? "";
                                 _smsAG.wCompEName = _compLineGrp.Where(m => m.wCompNo == _agent.wCompNo && (string.IsNullOrEmpty(m.wLineGrp) || m.wLineGrp == _agent.wLineGrp) && string.IsNullOrEmpty(m.wExpireYearMth) && m.wHaveCounter == 1).OrderByDescending(o => o.wLineGrp).Select(s => s.wLineGrpCompEName).FirstOrDefault() ?? "";
-
+                                _smsAG.wSex = _agent.wSex;
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "UPAGENT";
                                 _smsEbolaTemplateType = TemplateType.SMS_WELCOME_UPAGENT_NOTICE;
@@ -3968,6 +3968,12 @@ namespace RollsMary.Data.Infos.SMS {
                                     pLangCd = pRt.bLang
                                 });
                                 if (_smsRoomBookingDataSet != null) {
+
+                                    if (!string.IsNullOrEmpty(pRt.pRefNoBPlay)) {
+                                        if (Convert.ToDecimal(pRt.pRefNoBPlay) > 0) {
+                                            _smsRoomBookingDataSet.wChargeAmount = Convert.ToDecimal(pRt.pRefNoBPlay);
+                                        }
+                                    }
                                     _agent = _dc.GetAgent_ByKey(_smsRoomBookingDataSet.wReqAgentCodeIn).FirstOrDefault();
                                     _lang = !string.IsNullOrEmpty(pRt.bLang) ? pRt.bLang : LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
 
@@ -4020,6 +4026,12 @@ namespace RollsMary.Data.Infos.SMS {
                                     }
                                     _smsHotelChangeDataSet.wQuantity = _noOfClient;
                                     */
+
+                                    if (!string.IsNullOrEmpty(pRt.pRefNoBPlay)) {
+                                        if (Convert.ToDecimal(pRt.pRefNoBPlay) > 0) {
+                                            _smsHotelChangeDataSet.wChargeAmount = Convert.ToDecimal(pRt.pRefNoBPlay);
+                                        }
+                                    }
                                     _smsHotelChangeDataSet.wQuantity = 1;
 
                                     _smsHotelChangeDataSet.wCheckInOutType = _typeLst[1];
@@ -5070,6 +5082,10 @@ namespace RollsMary.Data.Infos.SMS {
                                 break;
                         }
 
+                        // May be SP return null 
+                        if (string.IsNullOrEmpty(_smsTemplateType.ToString())) {
+                            throw new Exception("CRM SMS Error by Template" + pRt.pSMSType + ":" + pRt.pRowID.ToString());
+                        }
                         GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)_smsRecipientType, _lang, ref _l1List, ref _l2List, ref _l3List);
                         _se.SetRules(_l1List, _l2List, _l3List);
                         #region Global

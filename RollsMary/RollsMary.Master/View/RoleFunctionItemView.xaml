@@ -15,6 +15,7 @@
     <DockPanel Margin="0,0,0,10">
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:ActionTypeWidthConverter x:Key="ActionTypeWidthConverter" />
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Text="{Binding TitleName}"  Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>

@@ -248,8 +248,7 @@ namespace RollsMary.Base.SystemClass {
                     }
 
                     pListView.Items.SortDescriptions.Clear();
-                }
-                else {
+                } else {
                     List<string> _defaultFieldList = _defaultSortingStr.Split('|').Where(w => !string.IsNullOrEmpty(w)).ToList();
 
                     if (pListView.Items != null && pListView.Items.SortDescriptions != null) {
@@ -346,8 +345,7 @@ namespace RollsMary.Base.SystemClass {
                             if (command.CanExecute(_propertyName)) {
                                 command.Execute(_propertyName);
                             }
-                        }
-                        else if (GetDataSort(_listView)) {
+                        } else if (GetDataSort(_listView)) {
                             bool _isAcending = true;
                             List<string> _orderList = new List<string>();
 
@@ -430,8 +428,7 @@ namespace RollsMary.Base.SystemClass {
                         string _defaultSortingStr = GetDataDetails(pListView, EnumSortType.DEFAULT_SORT) ?? "";
                         pOrderList = _defaultSortingStr.Split('|').Where(w => !string.IsNullOrEmpty(w)).ToList();//_pagerVM.SortParamList;
                     }
-                }
-                else {
+                } else {
                     ListSortDirection _direction = ListSortDirection.Ascending;
 
                     if (pListView.Items.SortDescriptions.Count > 0) {
@@ -463,8 +460,7 @@ namespace RollsMary.Base.SystemClass {
                     pIsAcending = _direction == ListSortDirection.Ascending;
                 }
                 return true;
-            }
-            else
+            } else
                 return false;
         }
 
@@ -473,7 +469,7 @@ namespace RollsMary.Base.SystemClass {
 
             if (_headerName != "" && _headerName != null) {
                 ListView _listView = d as ListView;
-                if (_listView != null) {
+                if (_listView != null && _listView.View != null) {
                     foreach (GridViewColumn _c in ((GridView)_listView.View).Columns) {
                         if (_c.Header as string != null && (_c.Header.ToString().Contains("▼") || _c.Header.ToString().Contains("▲"))) {
                             string _oriStr = _c.Header.ToString();

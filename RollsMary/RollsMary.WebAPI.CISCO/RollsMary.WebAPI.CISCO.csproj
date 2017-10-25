@@ -101,6 +101,8 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\GetCallerInfoResultModel.cs" />
+    <Compile Include="Models\GetCallerInfoModel.cs" />
     <Compile Include="Models\GetCiscoActionHistoryModel.cs" />
     <Compile Include="Models\GetCiscoActionHistoryResultModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -114,6 +116,7 @@
       <SubType>Designer</SubType>
     </None>
     <Content Include="NLog.config" />
+    <None Include="Properties\PublishProfiles\WebAPI.CISCO.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -136,6 +139,10 @@
     <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
       <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
       <Name>AcsFabric.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{A3AD43AE-44FC-4FFD-949C-0DD2B51C7CF5}</Project>
+      <Name>RollsMary.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

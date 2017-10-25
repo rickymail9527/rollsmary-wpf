@@ -7,6 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
@@ -16,11 +17,11 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
-        
-                
         mc:Ignorable="d ignore">
+    
     <DockPanel>
         <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem">
                 <Setter Property="Margin" Value="0,3,3,3" />
                 <Setter Property="BorderBrush" Value="DarkGray" />
@@ -107,7 +108,8 @@
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <ComboBox DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding wPriority, Converter={StaticResource StringToZeroEmptyConverter}}" 
+                                                            <ComboBox DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding wPriority, 
+                                                                Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}}" 
                                                                       ItemsSource="{x:Static opt:CRMPriorityLst.Options}" IsEnabled="{Binding IsShowSaveBtn}"/>
                                                         </StackPanel>
                                                     </DataTemplate>
@@ -141,10 +143,10 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.wCreateDate}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.wCreateCName}" DisplayMemberBinding="{Binding wCreatedByCName}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.txtUpdt}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.wUpdByCName}" DisplayMemberBinding="{Binding wUpdByCName}" />
                                         </GridView>

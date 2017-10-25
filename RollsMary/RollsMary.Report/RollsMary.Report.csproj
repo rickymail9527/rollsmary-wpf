@@ -95,6 +95,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helpers\CRMRptOptionLst\AirTicketSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\BookingTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ExpenseTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryRouteLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryTicketTypeLst.cs" />
@@ -107,8 +108,14 @@
     <Compile Include="Helpers\CRMRptOptionLst\Utils.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
     <Compile Include="Helpers\RptOptionLst\EasyBetStatusOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CustWinLossTranStatusOpLst.cs" />
     <Compile Include="Model\GetCRMReportLstResult.cs" />
     <Compile Include="Service References\CRMReportService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ReportService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -201,11 +208,6 @@
     <Compile Include="Model\Extend\GetReportGrpListResult.cs" />
     <Compile Include="Model\Extend\GetReportListResult.cs" />
     <Compile Include="Model\ReportSysGroupModel.cs" />
-    <Compile Include="Service References\ReportService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service\IReportRepository.cs" />
     <Compile Include="Service\ReportRepository.cs" />
     <Compile Include="Helpers\GroupItemDescConverter.cs" />

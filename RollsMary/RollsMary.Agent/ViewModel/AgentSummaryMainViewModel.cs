@@ -305,14 +305,13 @@ namespace RollsMary.Agent.ViewModel {
             ShowAgentSummary = true;
             txtSwitchPageBtn = Lang.global_txtAgentCRMDashboard;
             Set_CommandEnable(CommandLst.SaveCommand, true);
-            
             if (base.IsPopup) {
                 this.AgentSummaryViewModel.IsDashboardPopUp = true;
             }
             if (!IsLoadedSummary) {
-                AgentSummaryViewModel.__PageAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
                 this.AgentSummaryViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
                 this.AgentSummaryViewModel.Load_AgentSummary();
+                __PageAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
                 IsLoadedSummary = true;
             }
 
@@ -330,6 +329,7 @@ namespace RollsMary.Agent.ViewModel {
             if (!IsLoadedCRM) {
                 this.CRMDashboardViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
                 this.CRMDashboardViewModel.LoadCRMashboard();
+                __PageAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
                 IsLoadedCRM = true;
             }
 

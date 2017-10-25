@@ -975,6 +975,44 @@ namespace RollsMary.Data.Infos.Master {
             }
         }
 
+        public List<GetCompVIPMembershipClubResult> GetCompVIPMembershipClub(GetCompVIPMembershipClubRt pRt, ref string pMsg) {
+            List<GetCompVIPMembershipClubResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetCompVIPMembershipClub(pRt.pCompNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetCompVIPMembershipClub(SetCompVIPMembershipClubRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetCompVIPMembershipClub(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, 'N');
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetDepartmentLstResult> GetDepartmentLst(GetDepartmentLstRt pRt, ref string pMsg) {
             List<GetDepartmentLstResult> _rtnList = null;
             try {

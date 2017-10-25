@@ -38,13 +38,19 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region private properties
-        private IMasterRepository __repository;
-        private UcPagerViewModel __UcPagerVM;
-        private ObservableCollection<Option> __statusLst;
-        private SearchPanelViewModel __spvm;
-        private ObservableCollection<GetEventCodeResult> __eventCodeResultData;
+        private char? __statusKey;
+        private DataList<Option> __regionLst;
+        private DateTime? __startDtKey;
         private ICommand __removeEventCode;
         private ICommand _editEventCode;
+        private IMasterRepository __repository;
+        private ObservableCollection<GetEventCodeResult> __eventCodeResultData;
+        private ObservableCollection<Option> __statusLst;
+        private SearchPanelViewModel __spvm;
+        private string __cNameKey;
+        private string __eventCodeKey;
+        private string __regionKey;
+        private UcPagerViewModel __UcPagerVM;
         #endregion private properties
 
         #region Public properties
@@ -84,7 +90,12 @@ namespace CRM.Master.ViewModel {
             get { return __eventCodeResultData; }
             set { Set(() => EventCodeResultData, ref __eventCodeResultData, value); }
         }
-
+        public DataList<Option> RegionLst {
+            get { return __regionLst; }
+            set {
+                Set(() => RegionLst, ref __regionLst, value);
+            }
+        }
         #endregion
 
         #region public function
@@ -101,6 +112,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
+
+            GetFilterResult(true);
             LoadEventCodeData();
             base.Preload();
         }
@@ -110,18 +123,24 @@ namespace CRM.Master.ViewModel {
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS"); ;
+                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
+                StatusLst.Insert(0, new Option() { Title = string.Empty, Key = " " });
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
                 IsBusy = false;
             }
         }
+
         private async void LoadEventCodeData() {
             IsBusy = true;
             try {
                 GetEventCodeRt _rt = new GetEventCodeRt() {
-                    pwStatus = Convert.ToChar((string.IsNullOrEmpty(__spvm.UcList1VM.Key) ? " " : __spvm.UcList1VM.Key)),
+                    pEventCode = __eventCodeKey,
+                    pCName = __cNameKey,
+                    pRegion = __regionKey,
+                    pStartDt = __startDtKey,
+                    pStatus = __statusKey,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
                     pwLangcd = LoginInfo.wUsrSysLang
@@ -159,15 +178,40 @@ namespace CRM.Master.ViewModel {
             }
 
         }
+
+        private void LoadRegion() {
+            try {
+                DataList<Option> _regionLst = new DataList<Option>(Helper.Utils.GetLookupList("REGION"));
+                RegionLst = _regionLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private void GetFilterResult(bool pIsInit) {
+            __cNameKey = null;
+            __eventCodeKey = null;
+            __regionKey = null;
+            __startDtKey = null;
+            __statusKey = null;
+            if (!pIsInit) {
+                __cNameKey = __spvm.wText2;
+                __eventCodeKey = __spvm.wText1;
+                __regionKey = __spvm.UcList1VM.Key;
+                __statusKey = char.Parse(__spvm.UcList2VM.Key);
+
+                if (__spvm.UcDateVM.wDate != null)
+                    __startDtKey = __spvm.UcDateVM.wDate.Value.Date;
+            }
+        }
         #endregion
 
         #region Commands
 
         #region search
-        public override bool Before_SearchCommand() {
-            return base.Before_SearchCommand();
-        }
         public override void Run_SearchCommand() {
+            GetFilterResult(false);
+
             __UcPagerVM.PageNum = 1;
             //LoadEventCodeData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -212,8 +256,8 @@ namespace CRM.Master.ViewModel {
                         wCName = result.wCName,
                         wEName = result.wEName,
                         wRegion = result.wRegion,
-                        wStartDt = result.wStartDt,
-                        wEndDt = result.wEndDt,
+                        wStartDt = (DateTime)result.wStartDt,
+                        wEndDt = (DateTime)result.wEndDt,
                         wRemark = result.wRemark,
                         wYear = result.wYear,
                         wStatus = 'A',
@@ -247,8 +291,9 @@ namespace CRM.Master.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
+
+            GetFilterResult(true);
             LoadEventCodeData();
-            LoadStatus();
             base.Run_ResetCommand();
         }
         #endregion
@@ -261,19 +306,61 @@ namespace CRM.Master.ViewModel {
                 if (__spvm == null) {
                     __spvm = new SearchPanelViewModel(this.FunctionCd);
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
-                    LoadStatus();
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList1,
-                           pUcList_ItemListName = Lang.wStatus,
-                           pVisibility = true,
-                           pSeq = 1,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = StatusLst.ToList(),
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
 
+                    LoadRegion();
+                    LoadStatus();
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.Text1,
+                            pSeq = 1,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.wEventCode
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.Text2,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.wChineseEventName
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.UcList1,
+                            pUcList_ItemListName = Lang.wRegion,
+                            pVisibility = true,
+                            pSeq = 3,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = RegionLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.Date,
+                            pSeq = 4,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pDate_DateText = Lang.wStartDate,
+                            pDateIsShowDate = true
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.UcList2,
+                            pUcList_ItemListName = Lang.wStatus,
+                            pVisibility = true,
+                            pSeq = 5,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = StatusLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
                 }
                 return __spvm;
             }

@@ -1,7 +1,9 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -21,7 +23,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region private properties
 
         private Service.BaseRepository __repository = new Service.BaseRepository();
-
+        private AuthorizedModel __Authorized = null;
         public RelayCommand<object> ShowDtl_Command { get; private set; }
         public RelayCommand<object> SwitchFilter_Command { get; private set; }
 
@@ -89,18 +91,48 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             //Set ViewModel Setting
             FunctionCd = "UCAGENTAUTH";
         }
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pFunctionCd) {
+                default:
+                    __Authorized = Authorized;
+                    GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    Show_Detail(pFunctionCd);
+                    break;
+            }
+        }
 
+        /// <summary>
+        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+        /// </summary>
+        /// <param name="pAuthorized"></param>
+        public void UpdateAuthorized(AuthorizedModel pAuthorized) {
+            __Authorized = pAuthorized;
+        }
         #endregion public functions
 
         #region private functions
-
-
         private void Check_Detail(string DetailTitle) {
+            switch (DetailTitle) {
+                // 
+                case "SHOWTAB":
+                    AuthorizedModel _Authorized = __Authorized;
+                    string _crmBarFunctionCd = "CRMBAR_MEETUP";
+                    Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, _Authorized);
+                    break;
+                default:
+                    Show_Detail(DetailTitle);
+                    break;
+            }
+        }
+
+        private void Show_Detail(string DetailTitle) {
 
 
             switch (DetailTitle) {
 
                 case "SHOWTAB":
+                case "CRMBAR_MEETUP":
                     IsShowTab = !IsShowTab;
 
                     break;

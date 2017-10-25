@@ -18,7 +18,6 @@
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:CRMStatusConverter x:Key="StatusConverterKey" />
                 <convert:CRMStatusIsDisable x:Key="StatusIsDisable" />
-                <convert:ZeroOneToBoolConverter x:Key="ZeroOneToBoolConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <TextBlock
@@ -87,7 +86,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsBase}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wIsBase, Converter={StaticResource ZeroOneToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wIsBase, 
+                                            Converter={convert:ComparisonToValueConverter CompareType=Equals, TrueValue=true, FalseValue=false}, ConverterParameter=1}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -112,15 +112,35 @@
                                 DisplayMemberBinding="{Binding wSeqNo}"
                                 Header="{x:Static lang:Lang.txtQuerySeqNo}" />
                             <!--  備註  -->
-                            <GridViewColumn
+                            <!--<GridViewColumn
                                 b:GridViewSort.PropertyName="wRemark"
                                 DisplayMemberBinding="{Binding wRemark}"
-                                Header="{x:Static lang:Lang.txtQueryRemark}" />
+                                Header="{x:Static lang:Lang.txtQueryRemark}" />-->
+                            <GridViewColumn b:GridViewSort.PropertyName="wRemark" Header="{x:Static lang:Lang.txtQueryRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wRemark}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--  SMS備註  -->
-                            <GridViewColumn
+                            <!--<GridViewColumn
                                 b:GridViewSort.PropertyName="wSMSRemark"
                                 DisplayMemberBinding="{Binding wSMSRemark}"
-                                Header="{x:Static lang:Lang.txtQuerySMSRemark}" />
+                                Header="{x:Static lang:Lang.txtQuerySMSRemark}" />-->
+                            <GridViewColumn b:GridViewSort.PropertyName="wSMSRemark" Header="{x:Static lang:Lang.txtQuerySMSRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wSMSRemark}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--  建立日期  -->
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wCrtDt"

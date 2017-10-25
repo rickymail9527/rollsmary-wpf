@@ -11,7 +11,7 @@ namespace CRM.Share.Provider {
 
     public class SpaOptionProvider : ISuggestionProvider {
 
-        static SpaOptionProvider() {
+        public SpaOptionProvider() {
             List<Option> _spaOptList = new List<Option>();
             IShareRepository _shareRepository = new ShareRepository();
 
@@ -36,6 +36,6 @@ namespace CRM.Share.Provider {
                     .ToList();
         }
 
-        public static IEnumerable<Option> SpaTypeList { get; set; }
+        public IEnumerable<Option> SpaTypeList { get; set; }
     }
 }

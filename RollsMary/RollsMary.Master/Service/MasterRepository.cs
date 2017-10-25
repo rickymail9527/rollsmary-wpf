@@ -577,6 +577,31 @@ namespace RollsMary.Master.Service {
             }
             return _msg;
         }
+
+        public async Task<GetCompVIPMembershipClubRp> GetCompVIPMembershipClub(GetCompVIPMembershipClubRt pRt) {
+            GetCompVIPMembershipClubRp _rp = new GetCompVIPMembershipClubRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetCompVIPMembershipClubAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<string> SetCompVIPMembershipClub(SetCompVIPMembershipClubRt pRt) {
+            string _msg = String.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _msg = await _client.SetCompVIPMembershipClubAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _msg;
+        }
+
         public async Task<GetTeamTargetSetRp> GetTeamTargetSetAsync(GetTeamTargetSetRt pRt) {
             GetTeamTargetSetRp _rtn = new GetTeamTargetSetRp();
             using (var _client = CreateClient()) {

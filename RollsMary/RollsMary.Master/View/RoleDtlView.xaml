@@ -9,6 +9,7 @@
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"        
         xmlns:vm="clr-namespace:RollsMary.Master.ViewModel"
         xmlns:pp="clr-namespace:RollsMary.Master.View"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -16,6 +17,7 @@
         mc:Ignorable="d ignore" ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False" MinWidth="600">
     <DockPanel>
         <DockPanel.Resources>
+            <converter:LangKeyToCultureStrConverter x:Key="LangKeyToCultureStrConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <BitmapImage x:Key="Icon_FolderOpen"   UriSource="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoCollapse_small.png"   />
             <BitmapImage x:Key="Icon_FolderClosed" UriSource="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoExpand_small.png" />
@@ -31,7 +33,7 @@
         <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}" />
 
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-            <StackPanel  Visibility="{Binding IsAddNew, Converter={StaticResource InverseBoolToVisibilityConverter}}" >
+            <StackPanel  Visibility="{Binding IsAddNew, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" >
                 <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
             </StackPanel>
             <StackPanel>
@@ -64,7 +66,7 @@
                 </StackPanel>
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.wUpdDt}" Style="{StaticResource LabelStyle}" Visibility="Hidden"/>
-                    <TextBlock Text="{Binding RoleResult.wUpdDt, Mode=TwoWay,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Style="{StaticResource LabelStyle}"></TextBlock>
+                    <TextBlock Text="{Binding RoleResult.wUpdDt, Mode=TwoWay,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Style="{StaticResource LabelStyle}"></TextBlock>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
@@ -140,7 +142,7 @@
                             </ItemsControl.ContextMenu>
                         </ItemsControl>
                         <!--Data-->
-                        <ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={StaticResource NumberAdjustmentConverter},ConverterParameter='-50'}" ScrollViewer.CanContentScroll="True">
+                        <ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=50}" ScrollViewer.CanContentScroll="True">
                             <ItemsControl ItemsSource="{Binding FilterFunctionItemList}" AlternationCount="2" 
                                         b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                
@@ -166,7 +168,7 @@
                                                                 </Image.Style>
                                                             </Image>
                                                             <!--InverseBoolToVisibilityConverter-->
-                                                            <TextBlock Width="15" Foreground="{StaticResource Brush_Data_Text}" Visibility="{Binding IsShowExpend,Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                                                            <TextBlock Width="15" Foreground="{StaticResource Brush_Data_Text}" Visibility="{Binding IsShowExpend,Converter={converter:ValueToVisibilityConverter IsInverse=True}}"/>
                                                             <TextBlock Text="{Binding wFullTitle}" Foreground="{StaticResource Brush_Data_Text}" Margin="2,2,0,0" MaxWidth="240" TextWrapping="Wrap" VerticalAlignment="Center" MinWidth="20"/>
                                                         </StackPanel>
                                                     </Button>

@@ -16,6 +16,8 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"  
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <converter:SumValue10KConverter x:Key="SumValue10KConverter" />
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <buc:UcBusyCtrl x:Key="BusyCtrl" />
     </local:BaseCore.Resources>
     <AdornerDecorator>
@@ -121,15 +123,15 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wMType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUTypeLst.Options}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wTranType}" DisplayMemberBinding="{Binding wTranType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUTranTypeLst.Options_All}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wMType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:IOUTypeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wTranType}" DisplayMemberBinding="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:IOUTranTypeLst.Options_All}}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />-->
                             <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCageCName}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime, StringFormat='yy-MM-dd HH:mm'}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wRefNo}" CellTemplate="{StaticResource Template_IOURefNo}" />
                             <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wBorrower}" DisplayMemberBinding="{Binding wCustCName}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                             <GridViewColumn Width="80" Header="{x:Static lang:Lang.wAmount}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             <GridViewColumn Width="80" Header="{x:Static lang:Lang.wPenalty}" DisplayMemberBinding="{Binding wPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             <GridViewColumn Width="80" Header="{x:Static lang:Lang.wOutStanding}" DisplayMemberBinding="{Binding wOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />

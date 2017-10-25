@@ -267,7 +267,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetExpenseType_Master(pRt.pwExpenseCategory, pRt.pwCode, pRt.pName, pRt.pStatus, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetExpenseType_Master(pRt.pwExpenseCategory, pRt.pwCode, pRt.pwName, pRt.pwStatus, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -362,13 +362,13 @@ namespace CRM.Data.Infos.Master {
             }
         }
 
-        public static XmlDocument ToXMLForStrCounter(ActionStrCounterResult pTransferModel) {
+        public static XmlDocument ToXMLForStrCounter(ActionStrCounterSubRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionStrCounterResult>(pTransferModel, "ActionStrCounterResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionStrCounterSubRt>(pTransferModel, "ActionStrCounterResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {
@@ -407,7 +407,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRoute_Master(pRt.pwRouteFrom, pRt.pwRouteTo, pRt.pwVehicle, pRt.pwStatus, pRt.bPageSize, pRt.bPageNum, pRt.pwLangCd).ToList();
+                    _rtnList = _dc.GetRoute_Master(pRt.pwRouteFrom, pRt.pwRouteTo, pRt.pwVehicle, pRt.pwStatus, pRt.pSort, pRt.bPageSize, pRt.bPageNum, pRt.pwLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -641,7 +641,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetExpenseSubtype_Master(pRt.wExpenseTypeId.ToString(), pRt.pCode, pRt.pName, pRt.pStatus, pRt.pLangcd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetExpenseSubtype_Master(pRt.pwExpenseTypeId, pRt.pwCode, pRt.pwName, pRt.pwStatus, pRt.pSort, pRt.pLangcd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -700,7 +700,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAirport(pRt.pwName, pRt.pwCode, pRt.pwCity, pRt.pwStatus, pRt.pLangcd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetAirport(pRt.pCode, pRt.pCName, pRt.pEName, pRt.pCity, pRt.pStatus, pRt.pLangcd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -839,13 +839,13 @@ namespace CRM.Data.Infos.Master {
             }
         }
 
-        public static XmlDocument ToXMLForClientSettings(ActionClientSettingResult pTransferModel) {
+        public static XmlDocument ToXMLForClientSettings(ActionClientSettingSubRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionClientSettingResult>(pTransferModel, "ActionClientSettingResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionClientSettingSubRt>(pTransferModel, "ActionClientSettingResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {
@@ -904,7 +904,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetShow_Master(pRt.pwName, pRt.pwStatus, pRt.bPageSize, pRt.bPageNum, pRt.pLangcd).ToList();
+                    _rtnList = _dc.GetShow_Master(pRt.pName, pRt.pVenue, pRt.pStartDate, pRt.pEndDate, pRt.pIsFullDay, pRt.pContent, pRt.pStatus, pRt.pSort, pRt.bPageSize, pRt.bPageNum, pRt.pLangcd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -923,7 +923,15 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetSpaDetail(pRt.pwStatus, pRt.pwLangcd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    string _pXMLStr;
+
+                    XElement _hotelRidXML = null;
+                    if (pRt.pHotelRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pHotelRidXML).InnerXml;
+                        _hotelRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetSpaDetail(pRt.pName, _hotelRidXML, pRt.pwStatus, pRt.pwLangcd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -933,6 +941,7 @@ namespace CRM.Data.Infos.Master {
                 throw new Exception(_ex.Message);
             }
         }
+
         public List<SetSpaDetailResult> SetSpaDetail(SetSpaDetailRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
             List<SetSpaDetailResult> _rtnLst = null;
             try {
@@ -1236,7 +1245,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotelRoomPricing(pRt.pHotelRid, pRt.pStatus, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetHotelRoomPricing(pRt.pHotelRid, pRt.pHotelRoomRid, pRt.pIsSpecialDate, pRt.pCurrCode, pRt.pStartDate, pRt.pEndDate, pRt.pwStatus, pRt.pCrtDt, pRt.pSort, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1246,12 +1255,13 @@ namespace CRM.Data.Infos.Master {
                 throw new Exception(_ex.Message);
             }
         }
+
         public List<GetHotelRoom_MasterResult> GetHotelRoom(GetHotelRoomRt pRt, ref string pMsg) {
             List<GetHotelRoom_MasterResult> _rtnList = null;
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotelRoom_Master(pRt.pHotelName, pRt.pHotelEName, pRt.pCode, pRt.pName, pRt.pHotelRid, pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetHotelRoom_Master(pRt.pHotelName, pRt.pHotelEName, pRt.pCode, pRt.pName, pRt.pStatus, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1268,7 +1278,7 @@ namespace CRM.Data.Infos.Master {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetHotel_Master(pRt.pName, pRt.pEName, pRt.pRegion, pRt.pDistrictCd, pRt.pIsBase, pRt.pCode, pRt.pCurrCode, pRt.pStatus,
-                                                   pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                                                   pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1304,13 +1314,13 @@ namespace CRM.Data.Infos.Master {
             }
         }
 
-        public static XmlDocument ToXML(ActionRoomAllotResult pTransferModel) {
+        public static XmlDocument ToXML(ActionRoomAllotSubRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionRoomAllotResult>(pTransferModel, "ActionRoomAllotResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionRoomAllotSubRt>(pTransferModel, "ActionRoomAllotResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {
@@ -1358,7 +1368,15 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAllotmentHotel(pRt.pHotelRid, pRt.pRoomRid, pRt.pAllotmentGroupRid, pRt.pIsSpecialDate, pRt.pStartDate, pRt.pStatus, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    string _pXMLStr;
+
+                    XElement _counterRidXML = null;
+                    if (pRt.pCounterRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pCounterRidXML).InnerXml;
+                        _counterRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetAllotmentHotel(pRt.pHotelRid, pRt.pRoomRid, pRt.pAllotmentGroupRid, _counterRidXML, pRt.pIsSpecialDate, pRt.pStartDate, pRt.pStatus, pRt.pSort, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1370,13 +1388,13 @@ namespace CRM.Data.Infos.Master {
         }
         #endregion
 
-        public static XmlDocument ToXMLForAllotmentHotel(ActionAllotHotelResult pTransferModel) {
+        public static XmlDocument ToXMLForAllotmentHotel(ActionAllotmentHotelSubRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionAllotHotelResult>(pTransferModel, "ActionAllotmentHotelResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionAllotmentHotelSubRt>(pTransferModel, "ActionAllotmentHotelResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {
@@ -1529,7 +1547,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetEventCode(pRt.pwStatus, pRt.pwLangcd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetEventCode(pRt.pEventCode, pRt.pCName, pRt.pRegion, pRt.pStartDt, pRt.pStatus, pRt.pwLangcd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1786,7 +1804,15 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRestaurantSettings_Master(pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    string _pXMLStr;
+
+                    XElement _hotelRidXML = null;
+                    if (pRt.pHotelRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pHotelRidXML).InnerXml;
+                        _hotelRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetRestaurantSettings_Master(pRt.pRegion, pRt.pName, _hotelRidXML, pRt.pStatus, pRt.pLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1822,7 +1848,7 @@ namespace CRM.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetVoucher_Master(pRt.pCounterRID, pRt.pCorpordateRID, pRt.pVoucherRefNo, pRt.pVoucherType, pRt.pStatus, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd, pRt.pFromVoucherRefNo, pRt.pToVoucherRefNo).ToList();
+                    _rtnList = _dc.GetVoucher_Master(pRt.pCounterRID, pRt.pCorpordateRID, pRt.pVoucherRefNo, pRt.pVoucherType, pRt.pStatus, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd, pRt.pFromVoucherRefNo, pRt.pToVoucherRefNo, pRt.pSort).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1860,7 +1886,7 @@ namespace CRM.Data.Infos.Master {
         public List<GetCompanyLineGrp_MasterResult> GetCmpyLineGrp(ref string pMsg) {
             List<GetCompanyLineGrp_MasterResult> _rtnList = null;
             try {
-                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
                     _rtnList = _dc.GetCompanyLineGrp_Master().ToList();
                 }

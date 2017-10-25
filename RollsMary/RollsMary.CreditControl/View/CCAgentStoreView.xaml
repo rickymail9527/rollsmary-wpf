@@ -16,6 +16,7 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"  
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <converter:SumValue10KConverter x:Key="SumValue10KConverter" />
         <buc:UcBusyCtrl x:Key="BusyCtrl" />
     </local:BaseCore.Resources>
     <AdornerDecorator>
@@ -103,10 +104,10 @@
 
                     <b:ListViewEx.View>
                         <GridView>
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wMType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ChipTypeLst.Options}}" />-->
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wMType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipTypeLst.Options}}" />-->
                             <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
-                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                             <GridViewColumn Width="80" Header="{x:Static lang:Lang.wAmount}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>

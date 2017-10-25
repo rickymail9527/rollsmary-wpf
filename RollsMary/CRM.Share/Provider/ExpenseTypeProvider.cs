@@ -19,7 +19,7 @@ namespace CRM.Share.Provider {
             List<GetExpenseType_ShareResult> _expenseTypeList = _expenseType.wLst.ToList();
 
             if (_expenseTypeList != null && _expenseTypeList.Count > 0) {
-                foreach (GetExpenseType_ShareResult _result in _expenseTypeList)
+                foreach (GetExpenseType_ShareResult _result in _expenseTypeList.Where(obj => obj.wStatus == 'A'))
                     _expenseList.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.wCode.ToString() });
             }
             ExpenseTypeList = _expenseList.OrderBy(ob => ob.Key);

@@ -2,15 +2,20 @@
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.ViewModel.UserControls;
 using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Base.ViewModel.UserControls.Chart;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst.Marketing;
 using RollsMary.Share.Models;
+using RollsMary.Share.Models.Chart;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel.CRMDashboard {
@@ -44,7 +49,21 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private Service.IAgentRepository __repository;
         private ModelBase __checkActionCodeParam;
 
+        private bool __firstload = true;
+
+        private bool __IsShowAgentGamblingFilter = false;
+        public bool IsShowAgentGamblingFilter { get { return __IsShowAgentGamblingFilter; } set { Set(() => IsShowAgentGamblingFilter, ref __IsShowAgentGamblingFilter, value); } }
+
         public RelayCommand<object> ShowAgentAchievePanel_Command { get; private set; }
+
+        public RelayCommand ShowGamblingFilterCommand { get; private set; }
+
+        public RelayCommand SearchAgentGamblingCommand { get; private set; }
+
+        private ICommand _ShowDetailCommand;
+        public ICommand ShowDetailCommand {
+            get { return _ShowDetailCommand ?? (_ShowDetailCommand = new RelayCommand<AgentGamblingByYearMthResult>(OnShowDetailData)); }
+        }
 
         //Popup
         private ObservableCollection<GetAgentSummaryCredit_UpLvlResult> __PopCredit_Summary = new ObservableCollection<GetAgentSummaryCredit_UpLvlResult>();
@@ -83,6 +102,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
 
             ShowAgentAchievePanel_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
+            ShowGamblingFilterCommand = new RelayCommand(ShowGamblingFilter);
+            SearchAgentGamblingCommand = new RelayCommand(Load_Agent_Gambling);
             //PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
 
         }
@@ -99,10 +120,46 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
 
 
+        private ICommand _searchCompCommand;
+
+        public ICommand SearchCompCommand {
+            get {
+                if (_searchCompCommand == null) {
+                    _searchCompCommand = new RelayCommand(() => Load_AgentSummary_CompAll());
+                }
+                return _searchCompCommand;
+            }
+        }
+
+
+        private ICommand _ShowCompFilterCommand;
+
+        public ICommand ShowCompFilterCommand {
+            get {
+                if (_ShowCompFilterCommand == null) {
+                    _ShowCompFilterCommand = new RelayCommand(() => OnShowCompFilterCommand());
+                }
+                return _ShowCompFilterCommand;
+            }
+        }
+
+
+
+
         #endregion
 
 
         #region getters and setters
+        //private SearchPanelV2ViewModel __spvmV2;
+        //public SearchPanelV2ViewModel SearchPanelV2VM {
+        //    get {
+        //        if (__spvmV2 == null) {
+        //            __spvmV2 = new SearchPanelV2ViewModel("Test");
+        //        }
+        //        return __spvmV2;
+        //    }
+        //}
+
 
         //Pass from CRMDashboardViewModel
         private GetAgentSummaryRt __getAgentSummaryRt = new GetAgentSummaryRt();
@@ -144,6 +201,9 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private bool __IsShowAgentCompAllStatus = false;
         public bool IsShowAgentCompAllStatus { get { return __IsShowAgentCompAllStatus; } set { Set(() => IsShowAgentCompAllStatus, ref __IsShowAgentCompAllStatus, value); } }
 
+        private bool __IsShowCompFilter = false;
+        public bool IsShowCompFilter { get { return __IsShowCompFilter; } set { Set(() => IsShowCompFilter, ref __IsShowCompFilter, value); } }
+
         private bool __IsShowAgentAchieve = false;
         public bool IsShowAgentAchieve { get { return __IsShowAgentAchieve; } set { Set(() => IsShowAgentAchieve, ref __IsShowAgentAchieve, value); } }
 
@@ -151,7 +211,6 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public bool IsShowRollingAmtDtl { get { return __IsShowRollingAmtDtl; } set { Set(() => IsShowRollingAmtDtl, ref __IsShowRollingAmtDtl, value); } }
 
         private bool __IsAchieveBusy;
-
         public bool IsAchieveBusy {
             get {
                 return __IsAchieveBusy;
@@ -163,6 +222,21 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 Variable.OnGlobalPropertyChanged(Variable.Type.TypeKeyIsBusy.ToString());
             }
         }
+
+        private bool __IsAgentPerformanceBusy;
+        public bool IsAgentPerformanceBusy {
+            get {
+                return __IsAgentPerformanceBusy;
+            }
+            set {
+                Set(() => IsAgentPerformanceBusy, ref __IsAgentPerformanceBusy, value);
+                Variable.TypeKeyIsBusyDict[this.TypeKey] = value;
+                TypeKey = TypeKey;
+                Variable.OnGlobalPropertyChanged(Variable.Type.TypeKeyIsBusy.ToString());
+            }
+        }
+
+
 
         //UC Control
         private UcCompanyViewModel _UcCompAllStatusVM;
@@ -186,8 +260,20 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             switch (e.PropertyName) {
                 case "SelectedCompany":
                 case "SelectedLocation":
-                    Load_AgentSummary_CompAll();
+                    if (!__firstload) {
+                        Load_AgentSummary_CompAll();
+                    }
                     break;
+            }
+        }
+
+        private SearchPanelV2ViewModel _GamblingSearchPanelV2VM;
+        public SearchPanelV2ViewModel GamblingSearchPanelV2VM {
+            get {
+                if (_GamblingSearchPanelV2VM == null) {
+                    _GamblingSearchPanelV2VM = new SearchPanelV2ViewModel("GetMDWinLossMthDtl_MDD");
+                }
+                return _GamblingSearchPanelV2VM;
             }
         }
 
@@ -701,12 +787,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         #region private function
 
-        private UcDataSummaryByPeriodViewModel _UcDataSummaryByPeriodVM_Rolling;
-
-        public UcDataSummaryByPeriodViewModel UcDataSummaryByPeriodVM_Rolling {
+        private UcCRMDataSummaryByPeriodViewModel _UcDataSummaryByPeriodVM_Rolling;
+        public UcCRMDataSummaryByPeriodViewModel UcDataSummaryByPeriodVM_Rolling {
             get {
                 if (_UcDataSummaryByPeriodVM_Rolling == null) {
-                    _UcDataSummaryByPeriodVM_Rolling = new UcDataSummaryByPeriodViewModel();
+                    _UcDataSummaryByPeriodVM_Rolling = new UcCRMDataSummaryByPeriodViewModel();
                     _UcDataSummaryByPeriodVM_Rolling.Type = "ROLLING";
                 }
                 return _UcDataSummaryByPeriodVM_Rolling;
@@ -714,7 +799,6 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
 
         private UcCompanyViewModel __UcCompanyVM;
-
         public UcCompanyViewModel UcCompanyVM {
             get {
                 if (__UcCompanyVM == null) {
@@ -727,7 +811,6 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 return __UcCompanyVM;
             }
         }
-
         private void __UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wCompNo":
@@ -742,8 +825,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-        private UcDateViewModel __UcTopDateVM;
 
+        private UcDateViewModel __UcTopDateVM;
         public UcDateViewModel UcTopDateVM {
             get {
                 if (__UcTopDateVM == null) {
@@ -765,6 +848,38 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private UcChartPieViewModel _UcChartPieAgentGamblingByTypeVM;
+        public UcChartPieViewModel UcChartPieAgentGamblingByTypeVM {
+            get {
+                if (_UcChartPieAgentGamblingByTypeVM == null) {
+                    _UcChartPieAgentGamblingByTypeVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.wItemName,
+                        ColorOptList = MDChartAchieveColorOptLst.OptionsColor,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+
+                }
+                return _UcChartPieAgentGamblingByTypeVM;
+
+            }
+        }
+
+        private UcChartPieViewModel _UcChartPieAgentGamblingByLocationVM;
+        public UcChartPieViewModel UcChartPieAgentGamblingByLocationVM {
+            get {
+                if (_UcChartPieAgentGamblingByLocationVM == null) {
+                    _UcChartPieAgentGamblingByLocationVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtArea,
+                        ColorOptList = MDChartAchieveColorOptLst.OptionsColor,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+
+                }
+                return _UcChartPieAgentGamblingByLocationVM;
+
+            }
+        }
+
         private void __UcTopDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wYear":
@@ -776,6 +891,49 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     break;
             }
         }
+
+
+        #region gamnling
+        //Pass from CRMDashboardViewModel
+        //private string __AgentCodeIn;
+        //public string AgentCodeIn { get { return __AgentCodeIn; } set { Set(() => AgentCodeIn, ref __AgentCodeIn, value); } }
+
+        //Visablilty 
+        private bool __IsShowAgentGambling = true;
+        public bool IsShowAgentGambling { get { return __IsShowAgentGambling; } set { Set(() => IsShowAgentGambling, ref __IsShowAgentGambling, value); } }
+
+        //Busy
+        private bool __IsAgentGamblingBusy;
+
+        private string _PanelHeight = "250";
+        public string PanelHeight { get { return _PanelHeight; } set { Set(() => PanelHeight, ref _PanelHeight, value); } }
+
+        public bool IsAgentGamblingBusy {
+            get { return __IsAgentGamblingBusy; }
+            set { Set(() => IsAgentGamblingBusy, ref __IsAgentGamblingBusy, value); }
+        }
+
+        private ObservableCollection<AgentGamblingByYearMthResult> __agentGamblingByYearMthLst;
+        public ObservableCollection<AgentGamblingByYearMthResult> AgentGamblingByYearMthDisplayLst {
+            get { return __agentGamblingByYearMthLst; }
+            private set {
+                Set(() => AgentGamblingByYearMthDisplayLst, ref __agentGamblingByYearMthLst, value);
+            }
+        }
+
+        private ObservableCollection<AgentGamblingByYearMthResult> AgentGamblingByYearMthLstResult = new ObservableCollection<AgentGamblingByYearMthResult>();
+
+        private string __FilterAgentGamingProductsLocation = "macau";
+
+        public string FilterAgentGamingProductsLocation {
+            get { return __FilterAgentGamingProductsLocation; }
+            set {
+                Set(() => FilterAgentGamingProductsLocation, ref __FilterAgentGamingProductsLocation, value);
+                Load_Agent_Gambling();
+            }
+        }
+        #endregion
+
 
         private UcAgentLabelMDViewModel __UcAgentLabelMDViewModel;
         public UcAgentLabelMDViewModel UcAgentLabelMDViewModel {
@@ -792,6 +950,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public async void Load_AgentSummary_CompAll() {
             try {
                 IsAchieveBusy = true;
+
+                Load_AgentRollingAmt();
+                Load_UcDataSummaryByPeriodVM_Rolling();
+
                 UcCompAllStatusVM.wLocation = "";
                 GetAgentSummary_AmountByCurrCodeRt _compAllRt = new GetAgentSummary_AmountByCurrCodeRt() {
                     pAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn,
@@ -799,13 +961,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     pMonth = UcTopDateVM.wMonth,
                     pCardCodeIn = "",
                     pShowCommDrink = "N",
-                    pLocation = UcCompAllStatusVM.SelectedLocation == null ? "" : UcCompAllStatusVM.SelectedLocation.wLocation,
-                    pCompNo = UcCompAllStatusVM.SelectedCompany == null ? 0 : UcCompAllStatusVM.SelectedCompany.wCompNo,
-                    pCageCodeIn = UcCompAllStatusVM.SelectedCompany == null ? "" : UcCompAllStatusVM.SelectedCompany.wCageCodeIn
-
+                    pLocation = _UcCompAllStatusVM == null ? "" : UcCompAllStatusVM.SelectedLocation.wLocation,
+                    pCompNo = _UcCompAllStatusVM == null ? 0 : UcCompAllStatusVM.SelectedCompany.wCompNo,
+                    pCageCodeIn = _UcCompAllStatusVM == null ? "" : UcCompAllStatusVM.SelectedCompany.wCageCodeIn,
 
                 };
                 _compAllRp = await __repository.GetAgentSummary_AmountByCurrCodeAsync(_compAllRt);
+
                 if (_compAllRp.msg == "OK") {
                     AgentSummaryCompAll_Summary = new ObservableCollection<GetAgentSummary_AmountByCurrCodeResult>(_compAllRp.wLst);
                     AgentSummaryCompAll_Penalty = new ObservableCollection<GetAgentSummary_AmountByCurrCodeResult>(_compAllRp.wLst.Where(c => c.wIOUPenalty > 0 && !string.IsNullOrEmpty(c.wCurrCode)));
@@ -815,6 +977,9 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _compAllRp.msg);
                 }
+
+                __firstload = false;
+
             } catch (Exception _ex) {
                 IsAchieveBusy = false;
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
@@ -833,97 +998,98 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
 
         //轉碼概況
-        private async void Load_AgentRollingAmt() {
+        public async void Load_AgentRollingAmt() {
             //string _year = PeriodDateTime.ToString("yyyy");
             //string _month = PeriodDateTime.ToString("MM");
             try {
                 IsBusy = true;
-                GetAgentSummary_RollingAmtRp _agentRollingAmtListRp = await __repository.GetAgentSummary_RollingAmt(new GetAgentSummary_RollingAmtRt() {
+
+                var _task_RollingAmt = __repository.GetAgentSummary_RollingAmt(new GetAgentSummary_RollingAmtRt() {
                     pAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn,
-                    pCompNo = __UcCompanyVM.wCompNo,
-                    pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp,
-                    pYearMth = __UcDateVM.wYearMth,
+                    pCompNo = UcCompanyVM.wCompNo,
+                    pLocationGrp = UcCompanyVM.SelectedLocation.wLocationGrp,
+                    pYearMth = UcDateVM.wYearMth,
                     pPlayMethod = PlayMethod
                 });
 
-                AgentSummary_RollingAmtDataList = new ObservableCollection<GetAgentSummary_RollingAmtResult>(_agentRollingAmtListRp.wLst);
-
-                GetAgentSummary_CreditRollRatioRp _agentSummary_CreditRollRatioRp = await __repository.GetAgentSummary_CreditRollRatioAsync(new GetAgentSummary_CreditRollRatioRt() {
+                var _task_CreditRollRatio = __repository.GetAgentSummary_CreditRollRatioAsync(new GetAgentSummary_CreditRollRatioRt() {
                     pAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn,
                     pYear = __UcDateVM.wYear,
                     pMonth = __UcDateVM.wMonth
                 });
 
-                if (_agentSummary_CreditRollRatioRp.wLst != null)
+                await Task.WhenAll(_task_RollingAmt, _task_CreditRollRatio);
+
+                GetAgentSummary_RollingAmtRp _agentRollingAmtListRp = await _task_RollingAmt;
+
+                GetAgentSummary_CreditRollRatioRp _agentSummary_CreditRollRatioRp = await _task_CreditRollRatio;
+
+                if (_agentRollingAmtListRp.wLst != null) {
+                    AgentSummary_RollingAmtDataList = new ObservableCollection<GetAgentSummary_RollingAmtResult>(_agentRollingAmtListRp.wLst);
+                }
+
+                if (_agentSummary_CreditRollRatioRp.wLst != null) {
                     wCreditRollRatio = _agentSummary_CreditRollRatioRp.wLst.FirstOrDefault().wCreditRatio ?? 0;
+                }
+
             } finally {
                 IsBusy = false;
             }
         }
 
-        private async void Load_AgentPerformance() {
+        public async void Load_AgentPerformance() {
 
             try {
-                IsAchieveBusy = true;
+                IsAgentPerformanceBusy = true;
 
-                SUNCRM_GetAgentPerformanceRp _SUNCRM_GetAgentPerformanceRp = await __repository.SUNCRM_GetAgentPerformanceAsync(new GetAgentCRMDashboardByKeyRt() {
+                var _task_GetAgentPerformance = __repository.SUNCRM_GetAgentPerformanceAsync(new GetAgentCRMDashboardByKeyRt() {
                     pAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn
-
                 });
+
+                var _task_GetAgentPerformance_Rolling = __repository.SUNCRM_GetAgentPerformance_RollingAsync(new GetAgentCRMDashboardByKeyRt() {
+                    pAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn,
+                    pAgentTypeAP = this.AgentType
+                });
+
+                await Task.WhenAll(_task_GetAgentPerformance, _task_GetAgentPerformance_Rolling);
+
+                SUNCRM_GetAgentPerformanceRp _SUNCRM_GetAgentPerformanceRp = await _task_GetAgentPerformance;
                 if (_SUNCRM_GetAgentPerformanceRp != null) {
                     AgentPerformanceList = new ObservableCollection<SUNCRM_GetAgentPerformanceResult>(_SUNCRM_GetAgentPerformanceRp.wLst);
 
 
-                    SUNCRM_GetAgentPerformance_RollingRp _SUNCRM_GetAgentPerformance_RollingRp = await __repository.SUNCRM_GetAgentPerformance_RollingAsync(new GetAgentCRMDashboardByKeyRt() {
-                        pAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn,
-                        pAgentTypeAP = this.AgentType
-                    });
+                    SUNCRM_GetAgentPerformance_RollingRp _SUNCRM_GetAgentPerformance_RollingRp = await _task_GetAgentPerformance_Rolling;
 
                     string _ActiveMth = "";
+                    string _wHeightestRollgHKD = "0" + " (" + Lang.tenk + ")";
                     if (_SUNCRM_GetAgentPerformance_RollingRp != null) {
 
-                        if (this.AgentType == "GAMBLE") {
-                            AgentPerformance_RollingList = new ObservableCollection<SUNCRM_GetAgentPerformance_RollingResult>(_SUNCRM_GetAgentPerformance_RollingRp.wLst);
 
-                            var RollingList = (from list in AgentPerformance_RollingList
-                                               select list
-                                              ).OrderBy(x => x.wRank).Take(3);
+                        _ActiveMth = _SUNCRM_GetAgentPerformance_RollingRp.wLst.Where(x => x.wRank.Equals(Convert.ToInt64(1))).FirstOrDefault().wYearMth;
+                        _ActiveMth = _ActiveMth.Substring(0, 4) + _ActiveMth.Substring(4, 2);
 
-
-
-                            foreach (var item in RollingList) {
-                                _ActiveMth = _ActiveMth + item.wYearMth.Substring(0, 4) + "/" +
-                                    item.wYearMth.Substring(4, 2) + " (" +
-                                    (item.wRollingHKD / 10000 ?? 0).ToString(ConstantString.STR_AMT_FORMAT_NoZero_TWO) +
-                                    Lang.txt10kHKD + ")";
-
-                                if (item.wRank < 3) _ActiveMth = _ActiveMth + ", ";
-                            }
-                        }
-
-
-                        string _month = this.AgentType == "GAMBLE" ? "12" : "6";
-                        string _avgrollmthtext = this.AgentType == "GAMBLE" ? Lang.txtActiveMonth : Lang.txtMonthly;
-                        string _agentTypetext = this.AgentType == "GAMBLE" ? Lang.txtPlayer : Lang.wAgent;
-                        this.PerformanceItem = new PerformanceItem() {
-                            VisActiveMonth = this.AgentType == "GAMBLE" ? true : false,
-                            wTypeTitle = Lang.txtAchievements + " (" + _agentTypetext + ")",
-                            wActiveMonthTitle = Lang.txtNear + " 12 " + Lang.txtActiveMth,
-                            wActiveMonth = _ActiveMth,
-                            wHeightestRollgHKDTitle = Lang.txtNear + " " + _month + " " + Lang.txtMthHighestRolling,
-                            wHeightestRollgHKD = AgentPerformanceList.FirstOrDefault().wHighestRollgHKD ?? 0,
-                            wAvgRollingHKDTitle = Lang.txtwAvgExpAmt + " (" + _avgrollmthtext + ")",
-                            wAvgRollingHKD = AgentPerformanceList.FirstOrDefault().wAvgRollingHKD ?? 0,
-                            wCreditRollingRatio = AgentPerformanceList.FirstOrDefault().wCreditRollingRatio ?? 0,
-                            wActivePeriodInDays = AgentPerformanceList.FirstOrDefault().wActivePeriodInDays ?? 0,
-                            wWinLossRatio = AgentPerformanceList.FirstOrDefault().wWinLossRatio ?? 0,
-                            wWinLossRatioLastMth = AgentPerformanceList.FirstOrDefault().wWinLossRatioLastMth ?? 0,
-                            wIsHighDepositCredit = AgentPerformanceList.FirstOrDefault().wIsHighDepositCredit == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
-                            wIsSeniorAc = AgentPerformanceList.FirstOrDefault().wIsSeniorAc == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
-                            wIsSPappCredit = AgentPerformanceList.FirstOrDefault().wIsSPappCredit == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo
-                        };
+                        _wHeightestRollgHKD = (_SUNCRM_GetAgentPerformance_RollingRp.wLst.Where(x => x.wRank.Equals(Convert.ToInt64(1))).FirstOrDefault().wRollingHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " (" + Lang.tenk + ")";
 
                     }
+
+                    this.PerformanceItem = new PerformanceItem() {
+                        wActiveMth = _ActiveMth,
+                        wActivePeriodInDays = (AgentPerformanceList.FirstOrDefault().wActivePeriodInDays ?? 0).ToString() + Lang.txtday,
+                        wAvgRollingHKD = (AgentPerformanceList.FirstOrDefault().wAvgRollingHKD / 10000 ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " (" + Lang.tenk + ")",
+                        wCreditRollingRatio = (AgentPerformanceList.FirstOrDefault().wCreditRollingRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT),
+                        wHeightestRollgHKD = _wHeightestRollgHKD,
+                        wIsHighDepositCredit = AgentPerformanceList.FirstOrDefault().wIsHighDepositCredit == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
+                        wIsSeniorAc = AgentPerformanceList.FirstOrDefault().wIsSeniorAc == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
+                        wIsSPappCredit = AgentPerformanceList.FirstOrDefault().wIsSPappCredit == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
+                        wWinloss = (AgentPerformanceList.FirstOrDefault().wWinLossHKDYear ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | "
+                                    + (AgentPerformanceList.FirstOrDefault().wWinLossHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk,
+                        wWinLossRatio = (AgentPerformanceList.FirstOrDefault().wWinLossRatioLastMth ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT) + " / "
+                                    + (AgentPerformanceList.FirstOrDefault().wWinLossRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT),
+
+                    };
+
+
+
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgNoRecord);
                 }
@@ -931,18 +1097,48 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
             } finally {
-                IsAchieveBusy = false;
+                IsAgentPerformanceBusy = false;
             }
         }
 
 
-        private void Load_UcDataSummaryByPeriodVM_Rolling() {
+        public void Load_UcDataSummaryByPeriodVM_Rolling() {
             UcDataSummaryByPeriodVM_Rolling.UcDateVM.wYear = __UcDateVM.wYear;
             UcDataSummaryByPeriodVM_Rolling.AgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
             UcDataSummaryByPeriodVM_Rolling.CompNo = __UcCompanyVM.wCompNo;
             UcDataSummaryByPeriodVM_Rolling.wCageCodeIn = __UcCompanyVM.wCageCodeIn;
             UcDataSummaryByPeriodVM_Rolling.LocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp;
-            UcDataSummaryByPeriodVM_Rolling.IsShow = true;
+            UcDataSummaryByPeriodVM_Rolling.Init();
+        }
+
+        public async void Load_Agent_Gambling() {
+            try {
+                IsAgentGamblingBusy = true;
+
+                GetMDWinLossMthDtl_MDDRp _rp = await __repository.GetMDWinLossMthDtl_MDD(new GetMDWinLossMthDtl_MDDRt() {
+                    pAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn,
+                    pShowSubLevel = "Y",
+                    pConditionXML = GamblingSearchPanelV2VM.GetSearchXML()
+                });
+
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        SetGamblingData(_rp.wLst.ToList());
+                        SetGamblingLocationData(_rp.wLst.ToList());
+                    } else {
+                        AgentGamblingByYearMthDisplayLst = new ObservableCollection<AgentGamblingByYearMthResult>();
+                        UcChartPieAgentGamblingByTypeVM.PieDataList = new List<Share.Models.Chart.ChartPieModel>();
+                    }
+
+                } else {
+                    ShowMessage(Share.Global.Constants.DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+            } finally {
+                IsAgentGamblingBusy = false;
+            }
         }
 
         private void Check_Detail(string DetailTitle) {
@@ -985,32 +1181,368 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             IsShowRollingAmtDtl = DetailTitle == "SHOWAGENTROLLINGAMT" ? IsShowRollingAmtDtl : false;
         }
 
+        private void OnShowCompFilterCommand() {
+
+            IsShowCompFilter = !IsShowCompFilter;
+        }
+
+        private void SetGamblingData(List<GetMDWinLossMthDtl_MDDResult> pData) {
+            //Gridview
+            foreach (GetMDWinLossMthDtl_MDDResult d in pData) {
+                //Header Year
+                if (AgentGamblingByYearMthLstResult.Any(r => r.wYear == d.wYear && r.wIsYear == "Y")) {
+                    AgentGamblingByYearMthResult _tmp = AgentGamblingByYearMthLstResult.Where(r => r.wYear == d.wYear && r.wIsYear == "Y").FirstOrDefault();
+                    switch (d.wShowType) {
+                        case "A":
+                            _tmp.wARollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wAWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            break;
+                        case "B":
+                            _tmp.wBRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wBWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            break;
+                        case "C":
+                            _tmp.wCRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wCWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            break;
+                        case "T":
+                            _tmp.wTRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wTWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            break;
+                        case "Y":
+                            _tmp.wORollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wOWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            break;
+                    }
+                } else {
+                    switch (d.wShowType) {
+                        case "A":
+                            AgentGamblingByYearMthLstResult.Add(new AgentGamblingByYearMthResult {
+                                wYear = d.wYear,
+                                wYearMth = d.wYear + "99",
+                                wYearMthDisplay = d.wYear + "年",
+                                wIsYear = "Y",
+                                wIsShow = "N",
+                                wButtonStr = "+",
+                                wARollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0,
+                                wAWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0
+                            });
+                            break;
+                        case "B":
+                            AgentGamblingByYearMthLstResult.Add(new AgentGamblingByYearMthResult {
+                                wYear = d.wYear,
+                                wYearMth = d.wYear + "99",
+                                wYearMthDisplay = d.wYear + "年",
+                                wIsYear = "Y",
+                                wIsShow = "N",
+                                wButtonStr = "+",
+                                wBRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0,
+                                wBWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0
+                            });
+                            break;
+                        case "C":
+                            AgentGamblingByYearMthLstResult.Add(new AgentGamblingByYearMthResult {
+                                wYear = d.wYear,
+                                wYearMth = d.wYear + "99",
+                                wYearMthDisplay = d.wYear + "年",
+                                wIsYear = "Y",
+                                wIsShow = "N",
+                                wButtonStr = "+",
+                                wCRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0,
+                                wCWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0
+                            });
+                            break;
+                        case "T":
+                            AgentGamblingByYearMthLstResult.Add(new AgentGamblingByYearMthResult {
+                                wYear = d.wYear,
+                                wYearMth = d.wYear + "99",
+                                wYearMthDisplay = d.wYear + "年",
+                                wIsYear = "Y",
+                                wIsShow = "N",
+                                wButtonStr = "+",
+                                wTRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0,
+                                wTWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0
+                            });
+                            break;
+                        case "Y":
+                            AgentGamblingByYearMthLstResult.Add(new AgentGamblingByYearMthResult {
+                                wYear = d.wYear,
+                                wYearMth = d.wYear + "99",
+                                wYearMthDisplay = d.wYear + "年",
+                                wIsYear = "Y",
+                                wIsShow = "N",
+                                wButtonStr = "+",
+                                wORollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0,
+                                wOWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0
+                            });
+                            break;
+                    }
+                }
+
+                //Detail YearMth
+                if (AgentGamblingByYearMthLstResult.Any(r => r.wYearMth == d.wYearMth)) {
+                    AgentGamblingByYearMthResult _tmp = AgentGamblingByYearMthLstResult.Where(r => r.wYearMth == d.wYearMth).FirstOrDefault();
+                    switch (d.wShowType) {
+                        case "A":
+                            _tmp.wARollingSum += d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wAWinLossSum += d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            break;
+                        case "B":
+                            _tmp.wBRollingSum += d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wBWinLossSum += d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            break;
+                        case "C":
+                            _tmp.wCRollingSum += d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wCWinLossSum += d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            break;
+                        case "T":
+                            _tmp.wTRollingSum += d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wTWinLossSum += d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            break;
+                        case "Y":
+                            _tmp.wORollingSum += d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wOWinLossSum += d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            break;
+                    }
+                } else {
+                    switch (d.wShowType) {
+                        case "A":
+                            AgentGamblingByYearMthLstResult.Add(new AgentGamblingByYearMthResult {
+                                wYear = d.wYear,
+                                wYearMth = d.wYearMth,
+                                wYearMthDisplay = d.wYearMth.Substring(4, 2) + "月",
+                                wARollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0,
+                                wAWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0
+                            });
+                            break;
+                        case "B":
+                            AgentGamblingByYearMthLstResult.Add(new AgentGamblingByYearMthResult {
+                                wYear = d.wYear,
+                                wYearMth = d.wYearMth,
+                                wYearMthDisplay = d.wYearMth.Substring(4, 2) + "月",
+                                wBRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0,
+                                wBWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0
+                            });
+                            break;
+                        case "C":
+                            AgentGamblingByYearMthLstResult.Add(new AgentGamblingByYearMthResult {
+                                wYear = d.wYear,
+                                wYearMth = d.wYearMth,
+                                wYearMthDisplay = d.wYearMth.Substring(4, 2) + "月",
+                                wCRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0,
+                                wCWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0
+                            });
+                            break;
+                        case "T":
+                            AgentGamblingByYearMthLstResult.Add(new AgentGamblingByYearMthResult {
+                                wYear = d.wYear,
+                                wYearMth = d.wYearMth,
+                                wYearMthDisplay = d.wYearMth.Substring(4, 2) + "月",
+                                wTRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0,
+                                wTWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0
+                            });
+                            break;
+                        case "Y":
+                            AgentGamblingByYearMthLstResult.Add(new AgentGamblingByYearMthResult {
+                                wYear = d.wYear,
+                                wYearMth = d.wYearMth,
+                                wYearMthDisplay = d.wYearMth.Substring(4, 2) + "月",
+                                wORollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0,
+                                wOWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0
+                            });
+                            break;
+                    }
+                }
+            }
+
+            foreach (AgentGamblingByYearMthResult r in AgentGamblingByYearMthLstResult) {
+                if (r.wARollingSum != 0) {
+                    r.wAWinLossRatio = (r.wAWinLossSum / r.wARollingSum) * -100;
+                }
+                if (r.wBRollingSum != 0) {
+                    r.wBWinLossRatio = (r.wBWinLossSum / r.wBRollingSum) * -100;
+                }
+                if (r.wCRollingSum != 0) {
+                    r.wCWinLossRatio = (r.wCWinLossSum / r.wCRollingSum) * -100;
+                }
+                if (r.wTRollingSum != 0) {
+                    r.wTWinLossRatio = (r.wTWinLossSum / r.wTRollingSum) * -100;
+                }
+                if (r.wORollingSum != 0) {
+                    r.wOWinLossRatio = (r.wOWinLossSum / r.wORollingSum) * -100;
+                }
+            }
+            AgentGamblingByYearMthDisplayLst = new ObservableCollection<AgentGamblingByYearMthResult>(AgentGamblingByYearMthLstResult.Where(w => w.wIsYear == "Y" || w.wIsShow == "Y").OrderByDescending(o => o.wYearMth));
+
+
+
+            //ShowType Chart
+            List<ChartPieModel> _agentGamblingList = new List<ChartPieModel>();
+
+            decimal _totalASum = AgentGamblingByYearMthLstResult.Where(s => s.wIsYear != "Y").Sum(r => r.wARollingSum);
+            decimal _totalBSum = AgentGamblingByYearMthLstResult.Where(s => s.wIsYear != "Y").Sum(r => r.wBRollingSum);
+            decimal _totalCSum = AgentGamblingByYearMthLstResult.Where(s => s.wIsYear != "Y").Sum(r => r.wCRollingSum);
+            decimal _totalTSum = AgentGamblingByYearMthLstResult.Where(s => s.wIsYear != "Y").Sum(r => r.wTRollingSum);
+            decimal _totalOSum = AgentGamblingByYearMthLstResult.Where(s => s.wIsYear != "Y").Sum(r => r.wORollingSum);
+            decimal _totalSum = _totalASum + _totalBSum + _totalCSum + _totalTSum + _totalOSum;
+
+            if (_totalSum > 0) {
+                if (_totalASum != 0)
+                    _agentGamblingList.Add(new ChartPieModel {
+                        wPercent = _totalASum / _totalSum,
+                        wPointName = Lang.txtChipTypeA,
+                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalASum / _totalSum)),
+                        wLastDesc = string.Format("{0:F0}{1}", _totalASum / 10000, Lang.global_txt10k)
+                    });
+                if (_totalBSum != 0)
+                    _agentGamblingList.Add(new ChartPieModel {
+                        wPercent = _totalBSum / _totalSum,
+                        wPointName = Lang.txtChipTypeB,
+                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalBSum / _totalSum)),
+                        wLastDesc = string.Format("{0:F0}{1}", _totalBSum / 10000, Lang.global_txt10k)
+                    });
+                if (_totalCSum != 0)
+                    _agentGamblingList.Add(new ChartPieModel {
+                        wPercent = _totalCSum / _totalSum,
+                        wPointName = Lang.txtCNY,
+                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalCSum / _totalSum)),
+                        wLastDesc = string.Format("{0:F0}{1}", _totalCSum / 10000, Lang.global_txt10k)
+                    });
+                if (_totalOSum != 0)
+                    _agentGamblingList.Add(new ChartPieModel {
+                        wPercent = _totalOSum / _totalSum,
+                        wPointName = Lang.global_txtCustomerGroup_OP,
+                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalOSum / _totalSum)),
+                        wLastDesc = string.Format("{0:F0}{1}", _totalOSum / 10000, Lang.global_txt10k)
+                    });
+                if (_totalTSum != 0)
+                    _agentGamblingList.Add(new ChartPieModel {
+                        wPercent = _totalTSum / _totalSum,
+                        wPointName = Lang.txtTelbDetail,
+                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalTSum / _totalSum)),
+                        wLastDesc = string.Format("{0:F0}{1}", _totalTSum / 10000, Lang.global_txt10k)
+                    });
+            }
+
+            UcChartPieAgentGamblingByTypeVM.PieDataList = _agentGamblingList;
+        }
+
+        private void OnShowDetailData(AgentGamblingByYearMthResult pData) {
+            foreach (AgentGamblingByYearMthResult r in AgentGamblingByYearMthLstResult) {
+                if (pData.wYear == r.wYear) {
+                    r.wIsShow = r.wIsShow == "Y" ? "N" : "Y";
+                    r.wButtonStr = r.wIsShow == "Y" ? "-" : "+";
+                }
+            }
+            AgentGamblingByYearMthDisplayLst = new ObservableCollection<AgentGamblingByYearMthResult>(AgentGamblingByYearMthLstResult.Where(w => w.wIsYear == "Y" || w.wIsShow == "Y").OrderByDescending(o => o.wYearMth));
+        }
+
+        private void SetGamblingLocationData(List<GetMDWinLossMthDtl_MDDResult> pData) {
+            //Gridview
+            ObservableCollection<AgentGamblingByYearMthResult> _result = new ObservableCollection<AgentGamblingByYearMthResult>();
+
+            decimal _totalAustralia = (decimal)pData.Where(w => w.wLocation == "australia" && w.wAmountType == "Rolling").Sum(s => s.wValue);
+            decimal _totalKorea = (decimal)pData.Where(w => w.wLocation == "korea" && w.wAmountType == "Rolling").Sum(s => s.wValue);
+            decimal _totalMacau = (decimal)pData.Where(w => w.wLocation == "macau" && w.wAmountType == "Rolling").Sum(s => s.wValue);
+            decimal _totalPhilippines = (decimal)pData.Where(w => (w.wLocation == "philippines" || w.wLocation == "manila") && w.wAmountType == "Rolling").Sum(s => s.wValue);
+            decimal _totalVietnam = (decimal)pData.Where(w => w.wLocation == "vietnam" && w.wAmountType == "Rolling").Sum(s => s.wValue);
+
+            //ShowType Chart
+            List<ChartPieModel> _agentGamblingLocationList = new List<ChartPieModel>();
+
+            decimal _totalSum = _totalAustralia + _totalKorea + _totalMacau + _totalPhilippines + _totalVietnam;
+
+            if (_totalSum > 0) {
+                if (_totalAustralia != 0) {
+                    _agentGamblingLocationList.Add(new ChartPieModel {
+                        wPercent = _totalAustralia / _totalSum,
+                        wPointName = Lang.txtAustralia,
+                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalAustralia / _totalSum)),
+                        wLastDesc = string.Format("{0:F0}{1}", _totalAustralia / 10000, Lang.global_txt10k)
+                    });
+                }
+                if (_totalKorea != 0) {
+                    _agentGamblingLocationList.Add(new ChartPieModel {
+                        wPercent = _totalKorea / _totalSum,
+                        wPointName = Lang.txtKorea,
+                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalKorea / _totalSum)),
+                        wLastDesc = string.Format("{0:F0}{1}", _totalKorea / 10000, Lang.global_txt10k)
+                    });
+                }
+                if (_totalMacau != 0) {
+                    _agentGamblingLocationList.Add(new ChartPieModel {
+                        wPercent = _totalMacau / _totalSum,
+                        wPointName = Lang.txtMacau,
+                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalMacau / _totalSum)),
+                        wLastDesc = string.Format("{0:F0}{1}", _totalMacau / 10000, Lang.global_txt10k)
+                    });
+                }
+                if (_totalPhilippines != 0) {
+                    _agentGamblingLocationList.Add(new ChartPieModel {
+                        wPercent = _totalPhilippines / _totalSum,
+                        wPointName = Lang.txtPhilippines,
+                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalPhilippines / _totalSum)),
+                        wLastDesc = string.Format("{0:F0}{1}", _totalPhilippines / 10000, Lang.global_txt10k)
+                    });
+                }
+                if (_totalVietnam != 0) {
+                    _agentGamblingLocationList.Add(new ChartPieModel {
+                        wPercent = _totalVietnam / _totalSum,
+                        wPointName = Lang.txtVietnam,
+                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalVietnam / _totalSum)),
+                        wLastDesc = string.Format("{0:F0}{1}", _totalVietnam / 10000, Lang.global_txt10k)
+                    });
+                }
+            }
+
+            UcChartPieAgentGamblingByLocationVM.PieDataList = _agentGamblingLocationList;
+        }
+
+        private void ShowGamblingFilter() {
+            IsShowAgentGamblingFilter = !IsShowAgentGamblingFilter;
+        }
 
         #endregion
 
     }
 
     public class PerformanceItem {
-
-
-        public string wTypeTitle { get; set; }
-        public bool VisActiveMonth { get; set; }
-        public string wActiveMonthTitle { get; set; }
-        public string wActiveMonth { get; set; }
-        public string wHeightestRollgHKDTitle { get; set; }
-        public decimal wHeightestRollgHKD { get; set; }
-        public string wAvgRollingHKDTitle { get; set; }
-        public decimal wAvgRollingHKD { get; set; }
-        public decimal wCreditRollingRatio { get; set; }
-        public decimal wActivePeriodInDays { get; set; }
-        public decimal wWinLossRatio { get; set; }
-        public decimal wWinLossRatioLastMth { get; set; }
+        public string wActiveMth { get; set; }
+        public string wHeightestRollgHKD { get; set; }
+        public string wAvgRollingHKD { get; set; }
+        public string wCreditRollingRatio { get; set; }
+        public string wActivePeriodInDays { get; set; }
+        public string wWinLossRatio { get; set; }
         public string wIsHighDepositCredit { get; set; }
-        public string wIsSeniorAc { get; set; }
+        public string wWinloss { get; set; }
         public string wIsSPappCredit { get; set; }
-
-
+        public string wIsSeniorAc { get; set; }
 
 
     }
+
+    public class AgentGamblingByYearMthResult {
+        public string wButtonStr { get; set; }
+        public string wYear { get; set; }
+        public string wYearMth { get; set; }
+        public string wYearMthDisplay { get; set; }
+        public decimal wARollingSum { get; set; }
+        public decimal wAWinLossSum { get; set; }
+        public decimal wAWinLossRatio { get; set; }
+        public decimal wBRollingSum { get; set; }
+        public decimal wBWinLossSum { get; set; }
+        public decimal wBWinLossRatio { get; set; }
+        public decimal wCRollingSum { get; set; }
+        public decimal wCWinLossSum { get; set; }
+        public decimal wCWinLossRatio { get; set; }
+        public decimal wTRollingSum { get; set; }
+        public decimal wTWinLossSum { get; set; }
+        public decimal wTWinLossRatio { get; set; }
+        public decimal wORollingSum { get; set; }
+        public decimal wOWinLossSum { get; set; }
+        public decimal wOWinLossRatio { get; set; }
+        public string wIsYear { get; set; }
+        public string wIsShow { get; set; }
+    }
+
 }

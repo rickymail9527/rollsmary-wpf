@@ -247,7 +247,7 @@ AS
                                                                             END * tmp.wTotalAmt ,
                                                         wCardNo_CRM = '' ,
                                                         wAuthorizer_CRM = aAuth.wCName ,
-                                                        wExpCategory = N'' ,
+                                                        wExpCategory = N'ENTERTAINMENT' ,
                                                         wGuid = '' ,
                                                         wRequestAgentCodeIn = b.wReqAgentCodeIn ,
                                                         wIsDeposit = 'N' ,
@@ -342,7 +342,11 @@ AS
                                                           --AND ISNULL(g.wRefTableRid, 0) <= 0 
                                                           THEN 'I'
                                                      ELSE 'U'
-                                                END AS RecordState
+                                                END AS RecordState ,
+												b.wGiftReasonCd AS wReasonCd ,
+                                                CASE WHEN ( g.RowID IS NOT NULL ) THEN g.wIsReceived
+                                                     ELSE 'N'
+                                                END AS wIsReceived
                                        FROM     #sDataSet_SetBookingTravelPackage tmp
                                                 INNER JOIN dbo.eBookingTravelPackage btg ON tmp.wBookingRid = btg.wBookingRid
                                                                                             AND btg.wStatus = 'A'

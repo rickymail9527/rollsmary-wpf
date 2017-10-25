@@ -114,7 +114,7 @@ namespace RollsMary.Share.Helper.Converters {
                     case "wCreditBlackList":
                     case "wStopExp":
                     case "wExpAutoPay":
-                    //mAgentExt end
+                        //mAgentExt end
                         _converCName = ((Share.Models.Option)(new StatusConverter().Convert(pSubValue, null, Share.Global.OptionLst.DoubleIdentityOptLst.Options, null))).Title;
                         break;
                     case "wAccountType":

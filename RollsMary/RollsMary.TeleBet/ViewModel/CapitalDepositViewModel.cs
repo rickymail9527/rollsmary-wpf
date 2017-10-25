@@ -43,16 +43,69 @@ namespace RollsMary.TeleBet.ViewModel {
         public string wTelbBplayRatioStr { get { return (TelbBPlayRatioOptLst.Options.Where(w => w.KeyID == (long)wTelbBplayRatio).Select(s => s.Title).FirstOrDefault() ?? ""); } }
 
         private decimal _wRollingAmt = 0;
-        public decimal wRollingAmt { get { return _wRollingAmt; } set { Set(() => wRollingAmt, ref _wRollingAmt, value); } }
+        public decimal wRollingAmt {
+            get { return _wRollingAmt; }
+            set {
+                Set(() => wRollingAmt, ref _wRollingAmt, value);
+                decimal _tmpMaxIOUHoldAmt = (wRollingAmt * (100 - wRatio)) / 100;
+                if (wMaxIOUHoldAmt != _tmpMaxIOUHoldAmt)
+                    wMaxIOUHoldAmt = _tmpMaxIOUHoldAmt;
+            }
+        }
+
+        private decimal _wMaxIOUHoldAmt = 0;
+        public decimal wMaxIOUHoldAmt {
+            get { return _wMaxIOUHoldAmt; }
+            set {
+                Set(() => wMaxIOUHoldAmt, ref _wMaxIOUHoldAmt, value);
+                decimal _tmpRollingAmt = (wMaxIOUHoldAmt / (100 - wRatio)) * 100;
+                if (wRollingAmt != _tmpRollingAmt)
+                    wRollingAmt = _tmpRollingAmt;
+            }
+        }
+
+        private decimal _wRatio = 0;
+        public decimal wRatio {
+            get { return _wRatio; }
+            set {
+                Set(() => wRatio, ref _wRatio, value);
+                if (wRatio > 0)
+                    Type = "B";
+                else
+                    Type = "A";
+
+                decimal _tmpMaxIOUHoldAmt = (wRollingAmt * (100 - wRatio)) / 100;
+                if (wMaxIOUHoldAmt != _tmpMaxIOUHoldAmt)
+                    wMaxIOUHoldAmt = _tmpMaxIOUHoldAmt;
+
+            }
+
+        }
 
         private long _wSessionID = 0;
-        public long wSessionID { get { return _wSessionID; } set { Set(() => wSessionID, ref _wSessionID, value); } }
+        public long wSessionID {
+            get { return _wSessionID; }
+            set {
+                Set(() => wSessionID, ref _wSessionID, value);
+                if (wSessionID > 0)
+                    wIsEnabledBPlay = false;
+                else
+                    wIsEnabledBPlay = true;
+            }
+
+        }
 
         private long _wTelebetTranDtlRid = 0;
         public long wTelebetTranDtlRid { get { return _wTelebetTranDtlRid; } set { Set(() => wTelebetTranDtlRid, ref _wTelebetTranDtlRid, value); } }
 
         private string _wChipCode;
         public string wChipCode { get { return _wChipCode; } set { Set(() => wChipCode, ref _wChipCode, value); } }
+
+        private string _wCapitalType = "IOU";
+        public string wCapitalType {
+            get { return _wCapitalType; }
+            set { Set(() => wCapitalType, ref _wCapitalType, value); }
+        }
 
         private string _wRollTypeCode = "C";
         public string wRollTypeCode { get { return _wRollTypeCode; } set { Set(() => wRollTypeCode, ref _wRollTypeCode, value); } }
@@ -62,6 +115,15 @@ namespace RollsMary.TeleBet.ViewModel {
             get { return _wEnableRollAmount; }
             set { Set(() => wEnbleRollAmount, ref _wEnableRollAmount, value); }
         }
+
+        private bool _wIsEnabledBPlay = true;
+        public bool wIsEnabledBPlay {
+            get { return _wIsEnabledBPlay; }
+            set { Set(() => wIsEnabledBPlay, ref _wIsEnabledBPlay, value); }
+        }
+
+        private string __isEasyBetNewFlow;
+        public string IsEastBetNewFlow { get { return __isEasyBetNewFlow; } set { Set(() => IsEastBetNewFlow, ref __isEasyBetNewFlow, value); } }
 
         //private bool _wEnableChipCode = true;
         //public bool wEnableChipCode { get { return _wEnableChipCode; } set { Set(() => wEnableChipCode, ref _wEnableChipCode, value); } }
@@ -83,6 +145,7 @@ namespace RollsMary.TeleBet.ViewModel {
             set {
                 Set(() => Type, ref __Type, value);
                 RaisePropertyChanged("ChipTypeLst");
+                wChipCode = ChipTypeLst.FirstOrDefault().Key;
             }
         }
 
@@ -91,6 +154,10 @@ namespace RollsMary.TeleBet.ViewModel {
                 return Type == "B" ? CounterBalChipCodeTypeOptLst.Options_B.Where(w => w.Key.Contains(CustomerTelbV2Result.wTelbCurrCode ?? "HKD")).ToList() :
                   CounterBalChipCodeTypeOptLst.Options_A.Where(w => w.Key.Contains(CustomerTelbV2Result.wTelbCurrCode ?? "HKD")).ToList();
             }
+        }
+
+        public List<Option> CapitalTypeLst {
+            get { return EasyBetCapitalTypeOptLst.Options.ToList(); }
         }
 
         public override void Set_ViewModel() {
@@ -103,6 +170,7 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override void Preload() {
+            IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
             LoadData();
             base.Preload();
         }
@@ -131,6 +199,9 @@ namespace RollsMary.TeleBet.ViewModel {
                 //wEnableChipCode = (((Model.TelebetModel)ParamIn).wIsAddCapital == "Y") ? false : true;
                 wRollingAmt = ((Model.TelebetModel)ParamIn).wAmount;
                 wTelebetTranDtlRid = ((Model.TelebetModel)ParamIn).wTelebetTranDtlRid;
+                if (IsEastBetNewFlow == "Y") {
+                    wRatio = ((Model.TelebetModel)ParamIn).wRatio;
+                }
                 if (wTelebetTranDtlRid != null)
                     LoadDetail();
             }
@@ -142,14 +213,56 @@ namespace RollsMary.TeleBet.ViewModel {
             GetTelebetTranDtlRp _rp = await _repository.GetTelebetTranDtl(_rt);
             if (_rp.wLst.Count() > 0) {
                 TelebetTranDtlResult = _rp.wLst.FirstOrDefault();
-                if (!string.IsNullOrEmpty(TelebetTranDtlResult.wHoldRefNo) || !string.IsNullOrEmpty(TelebetTranDtlResult.wIOURefNo) ||
-                    !string.IsNullOrEmpty(TelebetTranDtlResult.wGuid) || !string.IsNullOrEmpty(TelebetTranDtlResult.wBPlayRefNo))
-                    wEnbleRollAmount = false;
-                else
-                    wEnbleRollAmount = true;
+                if (IsEastBetNewFlow == "Y") {
+                    if (!string.IsNullOrEmpty(TelebetTranDtlResult.wIOURefNo) ||
+                    !string.IsNullOrEmpty(TelebetTranDtlResult.wGuid))
+                        wEnbleRollAmount = false;
+                    else
+                        wEnbleRollAmount = true;
+
+                    if (TelebetTranDtlResult.wTelebetTranRid > 0)
+                        wIsEnabledBPlay = false;
+                    else
+                        wIsEnabledBPlay = true;
+
+                } else {
+                    if (!string.IsNullOrEmpty(TelebetTranDtlResult.wHoldRefNo) || !string.IsNullOrEmpty(TelebetTranDtlResult.wIOURefNo) ||
+                        !string.IsNullOrEmpty(TelebetTranDtlResult.wGuid) || !string.IsNullOrEmpty(TelebetTranDtlResult.wBPlayRefNo))
+                        wEnbleRollAmount = false;
+                    else
+                        wEnbleRollAmount = true;
+                }
             }
         }
 
+        //private async void Cal_Commission() {
+        //    if (string.IsNullOrEmpty(TelebetTranDtlResult.wIOURefNo) &&
+        //            string.IsNullOrEmpty(TelebetTranDtlResult.wGuid) && wSessionID == 0) {
+
+        //        GetBPlayCommRp _u = await _repository.GetBPlayCommAsync(new GetBPlayCommRt() {
+        //            pCompNo = LoginInfo.wCompNo,
+        //            bCageCodeIn = LoginInfo.wCageCodeIn,
+        //            pCapitalType = BPlayTranDtlData.wCapitalType,
+        //            pCustType = BPlayTranDtlData.wCustType ?? 'N',
+        //            pAgentRatio = BPlayTranRatioData.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).Select(s => s.wRatio).FirstOrDefault(),
+        //            pCurDateTime = BPlayTranDtlData.wCurDateTime,
+        //            pChipCode = BPlayTranDtlData.wChipCode,
+        //            pCurrCode = BPlayTranDtlData.wCustCurrCode,
+        //            pPlayType = BPlayTranDtlData.wPlayType,
+        //            pAgentCodeIn = UcAgentVM.wAgentCodeIn,
+        //            pIsSecretPlay = BPlayTranDtlData.wIsSecretPlay
+        //        });
+
+
+        //        if (_u.wRecordCount > 0) {
+        //            wCommRate = _u.wLst.FirstOrDefault().wCommRate;
+        //            wDrinkRate = _u.wLst.FirstOrDefault().wConsumeRate;
+        //        } else {
+        //            wCommRate = 0;
+        //            wDrinkRate = 0;
+        //        }
+        //    }
+        //}
 
         public override bool Before_SaveCommand() {
             if (wChipCode == null) {
@@ -186,7 +299,8 @@ namespace RollsMary.TeleBet.ViewModel {
             SetTelebetTranDtlRp _setRp = await _repository.SetProcessTelebetTranDtl(new SetProcessTelebetTranDtlRt() {
                 pData = TelebetTranDtlResult,
                 pSessionID = wSessionID,
-                bActionType = 'U'
+                bActionType = 'U',
+                pIsEastBetNewFlow = IsEastBetNewFlow
             }, 'U');
 
             if (_setRp.msg == "OK") {
@@ -220,11 +334,16 @@ namespace RollsMary.TeleBet.ViewModel {
             GetTelebetTranInfo.wTelbTranVer = 2;
             GetTelebetTranInfo.wTelebetTranDtlRid = 0;
             GetTelebetTranInfo.wTelebetTranRid = 0;
-            GetTelebetTranInfo.wSysStage = '1';
+            if (IsEastBetNewFlow == "Y") {
+                GetTelebetTranInfo.wSysStage = "201";
+                GetTelebetTranInfo.wRatio = wRatio;
+            } else {
+                GetTelebetTranInfo.wSysStage = "1";
+            }
             GetTelebetTranInfo.wType = "FUND_IN";
             GetTelebetTranInfo.wUpdBy = base.UpdateUserRid ?? 0;
 
-            SetProcessTelebetTranRp _rp = await _repository.SetProcessTelebetTran(GetTelebetTranInfo, 'I');
+            SetProcessTelebetTranRp _rp = await _repository.SetProcessTelebetTran(GetTelebetTranInfo, IsEastBetNewFlow, 'I');
 
 
             if (_rp.msg == "OK") {
@@ -238,12 +357,17 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void CallFlow() {
+            int _SpNextSeq = 3;
+            if (IsEastBetNewFlow == "Y") {
+                if (wCapitalType == "CASH")
+                    _SpNextSeq = 4;
+            }
             if (IsFlow) {
                 Set_FlowPage(new FlowModel() {
                     bFunctionCd = FunctionCd,
                     bFlowCd = FlowCd,
                     bActionType = ActionType.EDIT
-                }, !(PageActionType == ActionType.INSERT));
+                }, !(PageActionType == ActionType.INSERT), _SpNextSeq);
             }
         }
     }

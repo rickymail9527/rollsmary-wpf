@@ -55,7 +55,7 @@
                                                     Header="{x:Static lang:Lang.global_txtAuthActionCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, StringFormat={x:Static const:ConstantString.STR_DATE}}"
                                                     Header="{x:Static lang:Lang.wDate}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:SUNAPPTranStatusList.Options}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SUNAPPTranStatusList.Options}}" 
                                                     Header="{x:Static lang:Lang.wStatus }"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wFailCnt}" 
                                                     Header="{x:Static lang:Lang.wFailCnt}"/>
@@ -73,7 +73,7 @@
             </StackPanel>
             <StackPanel DockPanel.Dock="Bottom">
                 <uc:UcPagerView DataContext="{Binding UcDtlPagerVM}" HorizontalAlignment="Right"  
-                                        Visibility="{Binding Path=SelectedIndex, ElementName=TranDtl, Converter={StaticResource SmallerThanHiddenConverter}, ConverterParameter=0, FallbackValue=Collapsed}"></uc:UcPagerView>
+                                        Visibility="{Binding Path=SelectedIndex, ElementName=TranDtl, Converter={converters:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0, FallbackValue=Collapsed}"></uc:UcPagerView>
             </StackPanel>
             <AdornerDecorator>
                 <!--sub-->

@@ -90,7 +90,17 @@
                             <!--  服務櫃臺  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wServiceCounterName}" Header="{x:Static lang:Lang.txtQueryServiceCounterName}" />
                             <!--  備註  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wRemark}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--  狀態  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}" Header="{x:Static lang:Lang.txtQueryStatus}" />
                             <!--  經手人  -->

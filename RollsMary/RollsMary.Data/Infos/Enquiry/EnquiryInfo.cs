@@ -49,6 +49,9 @@ namespace RollsMary.Data.Infos.Enquiry {
                     } else if (pRt.pSMSType == "telb") {
                         pRt.pSMSType = "%SMS_TELB_%";
                         _isSpecial = "Y";
+                    } else if (pRt.pSMSType == "crm") {
+                        pRt.pSMSType = "%CRM%";
+                        _isSpecial = "Y";
                     } else {
                         pRt.pSMSType = "";
                         _isSpecial = "N";
@@ -108,7 +111,7 @@ namespace RollsMary.Data.Infos.Enquiry {
                         pRt.pYearMth = String.Empty;
                     }
                     _dc.CommandTimeout = 180;
-                    _rtnList = _dc.GetRollEnq(pRt.pAgentCodeIn, pRt.pCompNoLst, pRt.pFromDate, pRt.pToDate, pRt.pYearMth,
+                    _rtnList = _dc.GetRollEnq(pRt.pAgentCodeIn, pRt.pCompNoLst, pRt.pCageLst, pRt.pFromDate, pRt.pToDate, pRt.pYearMth,
                         pRt.pRollingAmt, pRt.pLineGrp, pRt.pRtnCur, pRt.pLocationGrp, pRt.pChipCode, pRt.pCurrCode,
                         pRt.pPlayType, pRt.pCustType, pRt.pChipType).ToList();
                 }
@@ -127,7 +130,7 @@ namespace RollsMary.Data.Infos.Enquiry {
                 using (EnquiryDataContext _dc = new EnquiryDataContext(connectionString)) {
 
                     _dc.CommandTimeout = 180;
-                    _rtnList = _dc.GetRollEnq_Grp(pRt.pAgentCodeIn, pRt.pCompNoLst, pRt.pFromDate, pRt.pToDate, pRt.pYearMth,
+                    _rtnList = _dc.GetRollEnq_Grp(pRt.pAgentCodeIn, pRt.pCompNoLst, pRt.pCageLst, pRt.pFromDate, pRt.pToDate, pRt.pYearMth,
                         pRt.pRollingAmt, pRt.pShowLevel, pRt.pLineGrp, pRt.pRtnCur, pRt.pLocationGrp, pRt.pChipCode, pRt.pCurrCode,
                         pRt.pPlayType, pRt.pCustType, pRt.pChipType, pRt.pAgentCodeIn_CompRelate).ToList();
                 }

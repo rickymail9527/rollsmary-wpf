@@ -1,4 +1,6 @@
-﻿namespace RollsMary.Share.Models {
+﻿using System;
+
+namespace RollsMary.Share.Models {
 
     public class CustWinLossModel {
         public long RowID { get; set; }
@@ -154,5 +156,13 @@
         public char wShowSMSRemark { get; set; }
 
         public string wSMSRemark { get; set; }
+
+        public System.Nullable<decimal> wIpadWinLoss { get; set; }
+        public System.Nullable<char> wIpadStatus { get; set; }
+        public System.Nullable<DateTime> wIpadEndTime { get; set; }
+        public string wIpadRemark { get; set; }
+
+        public string wIpadCapitalRemark { get; set; }
+        public string wIpadLeaveRemark { get; set; }
     }
 }

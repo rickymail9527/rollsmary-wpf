@@ -51,10 +51,6 @@
         </DockPanel.Resources>
 
         <StackPanel DockPanel.Dock="Top">
-            <StackPanel.Resources>
-                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
-            </StackPanel.Resources>
-
             <StackPanel Orientation="Horizontal">
                 <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
                     <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
@@ -73,7 +69,7 @@
                 DataContext="{Binding UcPagerVM}" />
         </StackPanel>
         <AdornerDecorator>
-            <DockPanel IsEnabled="{Binding StockAdjustmentResultData.wStatus, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='A'}">
+            <DockPanel IsEnabled="{Binding StockAdjustmentResultData.wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}">
                 <DockPanel.Resources>
                     <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
                 </DockPanel.Resources>

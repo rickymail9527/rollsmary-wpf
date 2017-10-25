@@ -500,7 +500,7 @@ namespace RollsMary.Data.Infos.OperateDb {
             try {
                 using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetOperateTranLst(pRt.pAgentCodeIn, pRt.pIntroducer, pRt.pRefNo, pRt.pEndDate, pRt.pStatusOperate, pRt.pStatusPlace, pRt.pFromDateTime, pRt.pToDateTime, pRt.bPageNum, pRt.bPageSize, pRt.bSort).ToList();
+                    _rtnList = _dc.GetOperateTranLst(pRt.pAgentCodeIn, pRt.pIntroducer, pRt.pNickName, pRt.pRefNo, pRt.pEndDate, pRt.pStatusOperate, pRt.pStatusPlace, pRt.pFromDateTime, pRt.pToDateTime, pRt.bPageNum, pRt.bPageSize, pRt.bSort).ToList();
                     if (_rtnList != null) {
                         List<WS_OP.OpTableCodeKeyModel> _keyList = new List<WS_OP.OpTableCodeKeyModel>();
 
@@ -3265,7 +3265,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                     XElement _pXml;
                     string _pXmlStr = Transform.ToXML<Share.Models.OpKeyModel>(pRt.pCustomerList).InnerXml;
                     _pXml = XElement.Parse(_pXmlStr);
-                    _rtnList = _dc.GetOperateTranDtl_ByCustomerList(_pXml, pRt.pRefNo, pRt.bPageNum, pRt.bPageSize, pRt.bSort).ToList();
+                    _rtnList = _dc.GetOperateTranDtl_ByCustomerList(_pXml, pRt.pNickName, pRt.pRefNo, pRt.bPageNum, pRt.bPageSize, pRt.bSort).ToList();
                     if (_rtnList != null) {
                         List<WS_OP.OpTableCodeKeyModel> _keyList = new List<WS_OP.OpTableCodeKeyModel>();
 
@@ -3679,8 +3679,8 @@ namespace RollsMary.Data.Infos.OperateDb {
                             wBirthNationality="",
                             wIDType="",
                             wIDNationality="",
-                            wEliteCodeIn=""
-
+                            wEliteCodeIn="",
+                            wIsBlackList='N'
                         } };
 
                         _pXMLStr = Transform.ToXML<GetCustomerResult>(_customer).InnerXml;
@@ -3774,7 +3774,7 @@ namespace RollsMary.Data.Infos.OperateDb {
             try {
                 using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetCustomerFilter(pRt.pCustRowID, pRt.pAgentCodeIn, pRt.pCustCName, pRt.pStatus, pRt.pIDNo, pRt.pGroup, pRt.bPageNum, pRt.bPageSize, ref pMsg).ToList();
+                    _rtnList = _dc.GetCustomerFilter(pRt.pCustRowID, pRt.pAgentCodeIn, pRt.pCustCName, pRt.pNickName, pRt.pStatus, pRt.pIDNo, pRt.pGroup, pRt.bPageNum, pRt.bPageSize).ToList();
                     if (_rtnList != null && _rtnList.Count > 0) {
 
                         List<WS_OP.OpTableCodeKeyModel> _keyList = new List<WS_OP.OpTableCodeKeyModel>();
@@ -3999,6 +3999,8 @@ namespace RollsMary.Data.Infos.OperateDb {
                 throw new Exception(_ex.Message);
             }
         }
+
+
 
 
 

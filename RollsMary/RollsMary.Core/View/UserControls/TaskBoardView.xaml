@@ -11,9 +11,14 @@
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:ignore="http://www.ignore.com"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"         
         mc:Ignorable="d ignore"
         d:DesignWidth="150" d:DesignHeight="100">
+    
     <DockPanel x:Name="dockPanel">
+        <DockPanel.Resources>
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+        </DockPanel.Resources>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Background="Transparent" sc:AutoScroll.LastUpdate="{Binding TaskLastUpdate}" >
             <ScrollViewer.Triggers>
                 <EventTrigger RoutedEvent="ScrollViewer.ScrollChanged">
@@ -56,8 +61,8 @@
                                         </Style>
                                     </StackPanel.Style>
                                     <TextBlock Text="{Binding TaskName}" Width="160" />
-                                    <TextBlock Text="{Binding IsInProgress, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:TaskStatusTypeLst.Options}}" Width="60" Margin="3,0,0,0"/>
-                                    <TextBlock Text="{Binding LastUpdateDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_MONTH_DATETIME}}" Margin="3,0,0,0"/>
+                                    <TextBlock Text="{Binding IsInProgress, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TaskStatusTypeLst.Options}}" Width="60" Margin="3,0,0,0"/>
+                                    <TextBlock Text="{Binding LastUpdateDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_MONTH_DATETIME}}" Margin="3,0,0,0"/>
                                 </StackPanel>
                             </StackPanel>
                         </DataTemplate>

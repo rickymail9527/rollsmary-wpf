@@ -6,6 +6,7 @@
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:vm="clr-namespace:RollsMary.Master.ViewModel"
@@ -51,7 +52,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                             IsEnabled="{Binding wCanModify,Converter={StaticResource TrueFalseFullNameConverter}}"   
+                                                             IsEnabled="{Binding wCanModify,Converter={converter:BoolYNConverter}}"   
                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
@@ -65,7 +66,7 @@
                                                     Header="{x:Static lang:Lang.wCurrCodeName}" b:GridViewSort.PropertyName="wCurrCodeName"/>
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wInterestRate}"
                                                     Header="{x:Static lang:Lang.wInterestRate}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.wUpdDt}" />
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wUpdCName}" 
                                                     Header="{x:Static lang:Lang.wUpdBy}" />

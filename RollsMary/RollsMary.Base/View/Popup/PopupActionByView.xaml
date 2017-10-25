@@ -6,9 +6,13 @@
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore"  Width="230" Loaded="BaseCore_Loaded">
 
     <Grid>
+        <Grid.Resources>
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+        </Grid.Resources>
         <Border BorderThickness="2" BorderBrush="{Binding ActionColor}">
             <StackPanel Orientation="Vertical" FocusManager.FocusedElement="{Binding ElementName=tbActionCode1st}">
                 <StackPanel Margin="5,5,5,5">

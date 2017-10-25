@@ -86,10 +86,20 @@
                                 b:GridViewSort.PropertyName="wCode"
                                 DisplayMemberBinding="{Binding wCode}"
                                 Header="{x:Static lang:Lang.wCode}" />
-                            <GridViewColumn
+                            <!--<GridViewColumn
                                 b:GridViewSort.PropertyName="wRemarks"
                                 DisplayMemberBinding="{Binding wRemarks}"
-                                Header="{x:Static lang:Lang.wRemarks}" />
+                                Header="{x:Static lang:Lang.wRemarks}" />-->
+                            <GridViewColumn b:GridViewSort.PropertyName="wRemarks" Header="{x:Static lang:Lang.wRemarks}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wRemarks}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wSeqNo"
                                 DisplayMemberBinding="{Binding wSeqNo}"

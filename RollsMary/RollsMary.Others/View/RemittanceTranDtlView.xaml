@@ -13,6 +13,7 @@
                 xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
                 xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
                 xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+                xmlns:system="clr-namespace:System;assembly=mscorlib"
                 xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
                 xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
                 xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
@@ -100,7 +101,7 @@
 
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
                         <TextBlock Text="{x:Static lang:Lang.wFromFxRate}" Style="{StaticResource LabelStyle}" />
-                        <TextBox Text="{Binding RemittanceTranResult.wFromFxRate,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_ZEROFOUR},NotifyOnValidationError=True, ValidatesOnExceptions=True,Converter={StaticResource ZeroToStringEmptyConverter}}" x:Name="tbFxRate" PreviewTextInput="NumberValidationTextBox" Width="100">
+                        <TextBox Text="{Binding RemittanceTranResult.wFromFxRate,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_ZEROFOUR},NotifyOnValidationError=True, ValidatesOnExceptions=True,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0}" x:Name="tbFxRate" PreviewTextInput="NumberValidationTextBox" Width="100">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">
                                     <i:InvokeCommandAction Command="{Binding txtBoxFxRate_LostFocusCommmand}" />
@@ -109,7 +110,7 @@
                         </TextBox>
 
                         <TextBlock Text="{x:Static lang:Lang.wFromFxRateDiv}" Style="{StaticResource LabelStyle}" />
-                        <TextBox Text="{Binding RemittanceTranResult.wFromFxRateDiv,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_ZEROFOUR}, NotifyOnValidationError=True, ValidatesOnExceptions=True,Converter={StaticResource ZeroToStringEmptyConverter}}" x:Name="tbFxRateDiv" PreviewTextInput="NumberValidationTextBox" Width="100">
+                        <TextBox Text="{Binding RemittanceTranResult.wFromFxRateDiv,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_ZEROFOUR}, NotifyOnValidationError=True, ValidatesOnExceptions=True,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0}" x:Name="tbFxRateDiv" PreviewTextInput="NumberValidationTextBox" Width="100">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">
                                     <i:InvokeCommandAction Command="{Binding txtBoxFxDivRate_LostFocusCommmand}" />
@@ -141,7 +142,7 @@
 
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                         <TextBlock Text="{x:Static lang:Lang.wHandlingRate}" Style="{StaticResource LabelStyle}" />
-                        <TextBox Text="{Binding RemittanceTranResult.wHandlingRate,Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True,Converter={StaticResource ZeroToStringEmptyConverter}}" x:Name="tbHandlingRate" PreviewTextInput="NumberValidationTextBox" Width="100" IsEnabled="{Binding HandlingFeeEnable}">
+                        <TextBox Text="{Binding RemittanceTranResult.wHandlingRate,Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0}" x:Name="tbHandlingRate" PreviewTextInput="NumberValidationTextBox" Width="100" IsEnabled="{Binding HandlingFeeEnable}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">
                                     <i:InvokeCommandAction Command="{Binding txtBoxHandlingRate_LostFocusCommmand}" />
@@ -150,7 +151,7 @@
                         </TextBox>
                         <TextBlock Text="%" VerticalAlignment="Center" Margin="3,0,0,0" />
                         <TextBlock Text="{x:Static lang:Lang.wHandlingAmt}" Style="{StaticResource LabelStyle}" Margin="0,0,0,0" />
-                        <b:TextBoxEx x:Name="tbHandlingAmt" Text="{Binding HandlingAmt, Mode=TwoWay, TargetNullValue='', Converter={StaticResource ZeroToStringEmptyConverter},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT }}" PreviewTextInput="NumberValidationTextBox" Width="100" IsEnabled="{Binding HandlingFeeEnable}">
+                        <b:TextBoxEx x:Name="tbHandlingAmt" Text="{Binding HandlingAmt, Mode=TwoWay, TargetNullValue='', Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT }}" PreviewTextInput="NumberValidationTextBox" Width="100" IsEnabled="{Binding HandlingFeeEnable}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">
                                     <i:InvokeCommandAction Command="{Binding txtBox_LostFocusCommmand}" />

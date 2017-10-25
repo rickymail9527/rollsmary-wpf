@@ -94,6 +94,14 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("txtSelectAll", _info.GetRptTranslatedCode(__langList, pLangCode, "txtSelectAll", Lang.global_txtSelectAll));
                 AddLangDict("txtSuffix10K", _info.GetRptTranslatedCode(__langList, pLangCode, "txtSuffix10K", Lang.global_txtTenk));            // 10K
 
+                List<GetLookUpLangResult> _lookupLangList = _info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMP" ||
+                                                                                                                q.wType == "TT_CAGE" ||
+                                                                                                                q.wType == "TT_LOCATION" ||
+                                                                                                                q.wType == "TT_LINEGRP" ||
+                                                                                                                q.wType == "TT_COMPANY_GRP" ||
+                                                                                                                q.wType == "GLOBAL").ToList();
+
+
                 string _prevAgentCode = "";
                 string _prevAgentName = "";
 
@@ -128,7 +136,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 __excel.LoadXlsx(_Path, XlsxOptions.None);
                 ExcelWorksheet _sheet = __excel.Worksheets[0];
                 //存碼細數表
-
+                __compGroupName = _lookupLangList.Where(q => q.wType == "TT_COMPANY_GRP").Select(s => s.wTitle).FirstOrDefault() ?? __compGroupName;
                 _sheet.Cells["A1"].Value = __compGroupName + langDict["txtTitle"]; //Lang.typeCHIPSTORE1RPT_Report;
                 _sheet.Cells["A2"].Value = langDict["txtLocation"] + ":";
                 _sheet.Cells["A3"].Value = langDict["txtDate"] + ":";
@@ -152,7 +160,9 @@ namespace RollsMary.Data.Infos.Report.Store {
 
                 //_sheet.Cells["B2"].Value = pLocationName;
                 _sheet.Cells["B2"].Value = _info.GetLookUpLang("TT_LOCATION", pLocation, pLangCode).FirstOrDefault().wTitle;
-                _sheet.Cells["B3"].Value = Lang.txtFr + " " + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE)) + " " + Lang.global_txtTo + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
+                //_sheet.Cells["B3"].Value = Lang.txtFr + " " + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE)) + " " + Lang.global_txtTo + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
+
+                _sheet.Cells["B3"].Value = langDict["txtFrom"] + " " + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE)) + " " + langDict["txtTo"] + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
                 //_sheet.Cells["B4"].Value = pSearchType == "I" ? Lang.global_txtChipTranTypeI :
                 //                           (pSearchType == "B" ? Lang.txtChipTranTypeB :
                 //                           (pSearchType == "M" ? Lang.txtMSOrder :
@@ -174,7 +184,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                                            (pSearchType == "G" ? langDict["CapitalTranTypeG"] : langDict["CapitalTranTypeF"]))))))));
 
                 if (pSearchType == "B" || pSearchType == "TB") {
-                    _sheet.Cells["A5"].Value = Lang.wAgent + ": ";
+                    _sheet.Cells["A5"].Value = langDict["txtAgent"] + ": ";
                     //_sheet.Cells["B5"].Value += _TranDataLstMain.FirstOrDefault().wAgentName + "(" + _TranDataLstMain.FirstOrDefault().wAgentCode + ")";
                     _sheet.Cells["A6"].Value = "";
                     _sheet.Cells["B6"].Value = "";
@@ -244,7 +254,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                         _sheet.Cells["A" + _startRow.ToString()].Value = item.wTranDate.ToString(ConstantString.STR_DATE);
                         _sheet.Cells["B" + _startRow.ToString()].Value = item.wTranDate.ToString("HH:mm");
                         if (pSearchType == "B" || pSearchType == "TB") {
-                            _sheet.Cells["C" + _startRow.ToString()].Value = item.wCompName;
+                            _sheet.Cells["C" + _startRow.ToString()].Value = (_lookupLangList.Where(q => q.wType == "TT_COMP" && q.wCode == item.wCompNo.ToString()).Select(s => s.wTitle).FirstOrDefault() ?? item.wCompName);
                             _sheet.Cells["D" + _startRow.ToString()].Value = item.wCSAmt == null ? "" : (item.wCSAmt ?? 0).ToString(ConstantString.STR_AMT_FORMAT_Zero);
                             _sheet.Cells["E" + _startRow.ToString()].Value = item.wCRAmt == null ? "" : (item.wCRAmt ?? 0).ToString(ConstantString.STR_AMT_FORMAT_Zero);
                             _sheet.Cells["E" + _startRow.ToString()].Style.Font.Color = System.Drawing.Color.Red;

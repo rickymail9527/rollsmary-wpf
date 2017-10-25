@@ -54,13 +54,13 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}"/>
 
-                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranStatusLst.Options}}"
+                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranStatusLst.Options}}"
                                                 Header="{x:Static lang:Lang.wStatus}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                 Header="{x:Static lang:Lang.wCurrCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                 Header="{x:Static lang:Lang.wCreditAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wURemark, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}, Converter={StaticResource StatusToStrConverter}}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wURemark, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}, Converter={StaticResource OptionConverter}}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                 Header="{x:Static lang:Lang.wCreditCapitalAmt}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 

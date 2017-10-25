@@ -201,7 +201,8 @@ namespace RollsMary.Data.Infos.Report {
                 //}
 
                 if (pCages.IndexOf(',') >= 0) {
-                    pCompaniesStr = _info.GetRptFnCagesStr(String.Empty, String.Empty, pCages, StatusType.ALL);
+                    //pCompaniesStr = _info.GetRptFnCagesStr(String.Empty, String.Empty, pCages, StatusType.ALL);
+                    pCompaniesStr = _info.GetRptFnCageStrByCageCodeInByLang(String.Empty, String.Empty, pCages, pLangCode);
                 } else {
                     if (string.IsNullOrEmpty(pCages)) {
                         pCompaniesStr = string.Empty;
@@ -495,6 +496,7 @@ namespace RollsMary.Data.Infos.Report {
                     List<GetRptMarkerResult> _lst = _recDefaultLstMain.Where(q => q.wCurrCode == _currCode).ToList();
                     AtRptMarker rptMarker = new AtRptMarker();
                     rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompGroupName", Value = (pLangCode == "en-GB" ? __compGroupEName : __compGroupName) + " " + langDict["txtTitle"], PromptUser = false });
+
                     List<GetRptLangResult> __langList = _info.GetRptLang(pLangCode, "rMarkerReport").ToList();
                     //rptMarker.SetParam(_markerDataLst.Where(q => q.wCurrCode == _currCode).ToList(), __langList, pLangCode);
                     rptMarker.SetParam(_markerDataLst.Where(q => q.wCurrCode == _currCode).ToList(), langDict, pLangCode);

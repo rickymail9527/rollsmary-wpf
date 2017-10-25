@@ -17,6 +17,7 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <TextBlock
@@ -99,7 +100,7 @@
                             <TextBlock Style="{StaticResource LabelStyle}">
                                 <Run Text="{x:Static lang:Lang.wStatus}" />
                                 <Run Text=":" />
-                                <Run Text="{Binding RoomAllotmentDailyRecordResult.wStatus, Converter={StaticResource StatusConverterKey}}" />
+                                <Run Text="{Binding RoomAllotmentDailyRecordResult.wAllotmentStatus, Converter={StaticResource CRMLookupConverterKey},ConverterParameter='ROOM_BOOKING_STATUS'}" />
                             </TextBlock>
                         </StackPanel>
                     </StackPanel>

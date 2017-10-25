@@ -960,7 +960,11 @@ AS
                                                           --AND ISNULL(g.wRefTableRid, 0) <= 0 
 														  THEN 'I'
                                                      ELSE 'U'
-                                                END AS RecordState
+                                                END AS RecordState ,
+												b.wGiftReasonCd AS wReasonCd ,
+                                                CASE WHEN ( g.RowID IS NOT NULL ) THEN g.wIsReceived
+                                                     ELSE 'N'
+                                                END AS wIsReceived
                                        FROM     #sDataSet_SetPassengerDetails tmp
                                                 INNER JOIN dbo.eBookingAirTicket bat ON tmp.wBookingRid = bat.wBookingRid
                                                                                         AND bat.wStatus = 'A'

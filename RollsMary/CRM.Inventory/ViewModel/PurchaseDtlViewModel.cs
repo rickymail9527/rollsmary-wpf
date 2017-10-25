@@ -11,6 +11,7 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -24,11 +25,12 @@ namespace CRM.Inventory.ViewModel {
         #region Clean up
         //Cleanup Action
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
-            //if (__UcPagerVM != null) {
-            //    __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
-            //    __UcPagerVM.Cleanup();
-            //}
+            //Clean all the vm which u use in this vm            
+            if (_UcAgentVM != null) {
+                _UcAgentVM.PropertyChanged -= _UcAgentVM_PropertyChanged;
+                _UcAgentVM.Reset();
+                _UcAgentVM = null;
+            }
             if (__ucAmountVM != null) {
                 __ucAmountVM.PropertyChanged -= __ucAmountVM_PropertyChanged;
                 __ucAmountVM.Cleanup();
@@ -72,6 +74,7 @@ namespace CRM.Inventory.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
                 }
                 return _UcAgentVM;
             }
@@ -196,7 +199,7 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => IsEnableLotNo, ref _IsEnableLotNo, value);
             }
         }
-        
+
         private string _SelectedVendor;
         public string SelectedVendor {
             get { return this._SelectedVendor; }
@@ -602,11 +605,13 @@ namespace CRM.Inventory.ViewModel {
                             Ext1ActionType = "COMPLETE";
                             Set_CommandVisibilty(CommandLst.Ext1Command);
                             Set_CommandEnable(CommandLst.Ext1Command, true);
+                            Set_CommandEnable(CommandLst.AddCommand, true);
 
                         } else {
                             IsVisItem = Visibility.Collapsed;
                             IsEnable = false;
                             Set_CommandEnable(CommandLst.SaveCommand, false);
+                            Set_CommandEnable(CommandLst.AddCommand, false);
                         }
 
 
@@ -811,6 +816,7 @@ namespace CRM.Inventory.ViewModel {
                     if (ParamIn.bActionType == ActionType.INSERT) {
                         ParamIn.bActionType = ActionType.UPDATE;
                         IsVisEditMode = Visibility.Visible;
+                        Set_CommandEnable(CommandLst.AddCommand, true);
                         LoadPurchaseStatus();
                         LoadData(CurrentRid);
                         LoadDtlLstData(CurrentRid);
@@ -920,7 +926,7 @@ namespace CRM.Inventory.ViewModel {
                         LastFxRate = PurchaseResultData.wCurrRate;
                         OrgPurchaseStatus = PurchaseResultData.wPurchaseStatus;
                         OrgCurrCode = PurchaseResultData.wCurrCode;
-                        OrgFxRate = PurchaseResultData.wCurrRate;                       
+                        OrgFxRate = PurchaseResultData.wCurrRate;
                     }
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
@@ -959,7 +965,10 @@ namespace CRM.Inventory.ViewModel {
                 IsBusy = false;
             }
         }
-
+        public override void Run_AddCommand() {
+            NewItemDtl();
+            base.Run_AddCommand();
+        }
         public override void Run_DelCommand() {
             try {
                 PurchaseResultData.wUpdBy = (long)base.UpdateUserRid;
@@ -1193,6 +1202,19 @@ namespace CRM.Inventory.ViewModel {
             }
             return _rtn;
         }
+        #region private function
+        private void _UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wAgentCodeIn":
+                    if (IsCustomerOrder == false && PurchaseResultData.wPurchaseStatus == "OPEN") {
+                        IsCustomerOrder = true;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        #endregion
     }
 
 }

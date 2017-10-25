@@ -11,21 +11,19 @@
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                </ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:CRMFerryTicketIsDisableStatusConverter x:Key="CRMFerryTicketIsDisableStatusConverterKey" />
                 <convert:YNToVisibilityConverter x:Key="VisiblityConverter" />
-                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
+                
             </ResourceDictionary>
         </DockPanel.Resources>
         <TextBlock
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{Binding wHeaderTitle}" />
-        <local:SearchPanelView
-            DataContext="{Binding SearchPanelVM}"
-            DockPanel.Dock="Top" />
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView
                 x:Name="pvTicketPricing"
@@ -40,7 +38,9 @@
                     VerticalAlignment="Stretch"
                     b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    b:GridViewSort.DataSort="True"
+                    b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
+                    b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
+                    b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
                     b:GridViewSort.PagerObj="{Binding ElementName=lvAllotmentofFerryRecord}"
                     ContextMenu="{StaticResource Template_ContextMenu_All}"
                     ItemsSource="{Binding lvData}"
@@ -67,50 +67,74 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wStartDate}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wEndDate}">
+                            <!--  開始日期  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wStartDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryStartDt}" />
+                            <!--  結束日期  -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryEndDt}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Visibility="{Binding wIsSpecialPeriod, Converter={StaticResource VisiblityConverter}}" />
+                                        <TextBlock Text="{Binding wEndDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Visibility="{Binding wIsSpecialPeriod, Converter={StaticResource VisiblityConverter}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.wRoute}" />
+                            <!--  航線  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.txtQueryRoute}" />
+                            <!--  船票艙等  -->
                             <GridViewColumn
                                 Width="200"
                                 b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry}"
-                                DisplayMemberBinding="{Binding wClassCd}"
-                                Header="{x:Static lang:Lang.wFerryClass}" />
+                                DisplayMemberBinding="{Binding wClassCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_CLASS'}"
+                                Header="{x:Static lang:Lang.txtQueryClassCd}" />
+                            <!--  門票類別  -->
                             <GridViewColumn
                                 Width="200"
                                 b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry}"
-                                DisplayMemberBinding="{Binding wTicketType}"
-                                Header="{x:Static lang:Lang.wTicketType}" />
-                            <GridViewColumn
-                                b:GridViewColumnVisibilityManager.IsVisible="False"
-                                DisplayMemberBinding="{Binding wHandlingFee, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                Header="{x:Static lang:Lang.wCost}" />
+                                DisplayMemberBinding="{Binding wTicketType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}"
+                                Header="{x:Static lang:Lang.txtQueryTicketType}" />
+                            <!--  貨幣  -->
                             <GridViewColumn
                                 Width="120"
-                                DisplayMemberBinding="{Binding wCurrCode}"
-                                Header="{x:Static lang:Lang.wCurrency}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPrice}" />
+                                DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}"
+                                Header="{x:Static lang:Lang.txtQueryCurrCode}" />
+                            <!--  單價  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryAmount}" />
+                            <!--  成本  -->
                             <GridViewColumn
-                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry, Converter={StaticResource InverseBoolConverter}}"
+                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry, Converter={convert:BoolYNConverter IsInverse=True}}"
                                 DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                Header="{x:Static lang:Lang.wCost}" />
-                            <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry, Converter={StaticResource InverseBoolConverter}}" DisplayMemberBinding="{Binding wCharteredAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCharteredAmount}" />
-                            <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry, Converter={StaticResource InverseBoolConverter}}" DisplayMemberBinding="{Binding wCharteredCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCharteredCost}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatusName}" Header="{x:Static lang:Lang.wStatus}" />
+                                Header="{x:Static lang:Lang.txtQueryCost}" />
+                            <!--  包機金額  -->
+                            <GridViewColumn
+                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry, Converter={convert:BoolYNConverter IsInverse=True}}"
+                                DisplayMemberBinding="{Binding wCharteredAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                Header="{x:Static lang:Lang.txtQueryCharteredAmount}" />
+                            <!--  包機成本  -->
+                            <GridViewColumn
+                                b:GridViewColumnVisibilityManager.IsVisible="{Binding IsFerry, Converter={convert:BoolYNConverter IsInverse=True}}"
+                                DisplayMemberBinding="{Binding wCharteredCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                Header="{x:Static lang:Lang.txtQueryCharteredCost}" />
+                            <!--  狀態  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMMON_STATUS'}" Header="{x:Static lang:Lang.txtQueryStatus}" />
+                            <!--  特別日子  -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsSpecialPeriod}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding wIsSpecialPeriod, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <!--  建立日子  -->
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wCrtDt"
                                 DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
-                                Header="{x:Static lang:Lang.wCrtDt}" />
+                                Header="{x:Static lang:Lang.txtQueryCrtDt}" />
+                            <!--  經手人  -->
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdByCName"
                                 DisplayMemberBinding="{Binding wUpdByCName}"
-                                Header="{x:Static lang:Lang.wUpdBy}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                                Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                            <!--  經手日期  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

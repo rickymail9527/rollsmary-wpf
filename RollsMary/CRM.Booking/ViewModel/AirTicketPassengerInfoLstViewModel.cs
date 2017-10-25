@@ -346,7 +346,7 @@ namespace CRM.Booking.ViewModel {
                 wOtherReason = string.Empty
             };
 
-            ActionPassengerResult _actionPassengerResult = new ActionPassengerResult();
+            ActionPassengerRt _actionPassengerResult = new ActionPassengerRt();
             _actionPassengerResult.pPassengerDetailsResult = _result;
             ActionPassengerDetailsRt _rt = new ActionPassengerDetailsRt();
             _rt.pResult = _actionPassengerResult;
@@ -617,7 +617,7 @@ namespace CRM.Booking.ViewModel {
                 pClassCd = __classCdKey,
                 pIsCompAcc = __isCompAccKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = null,
+                pSort = SortedCustomQueryColumn,
                 bPageSize = pageSize,
                 bPageNum = pageNum,
                 bLangCd = LoginInfo.wUsrSysLang
@@ -629,6 +629,14 @@ namespace CRM.Booking.ViewModel {
                 if (response.msg == "OK") {
                     if (response.wRecordCount > 0) {
                         var list = response.wLst;
+                        ObservableCollection<Option> _cityLst = Helper.Utils.GetLookupList("CITY", true, false);
+                        list.Foreach(x => {
+                            x.wDepartureAirportAndCity = x.wDepartureAirport + _cityLst.Where(m => m.Key == x.wDepartAirportCityCd).Select(s => s.Title).FirstOrDefault();
+                            x.wArrivalAirportAndCity = x.wArrivalAirport + _cityLst.Where(m => m.Key == x.wArrivalAirportCityCd).Select(s => s.Title).FirstOrDefault();
+                            x.wFirstDepartureAirportAndCity = x.wFirstDepartureAirport + _cityLst.Where(m => m.Key == x.wFirstDepartAirportCityCd).Select(s => s.Title).FirstOrDefault();
+                            x.wLastAirportAndCity = x.wLastAirport + _cityLst.Where(m => m.Key == x.wLastCityCd).Select(s => s.Title).FirstOrDefault();
+                            x.wRefNoAndSeqNo = x.wRefNo + "-" + x.wSeqNo.Value.ToString("D3");
+                        });
 
                         string _sort = __ucPagerVM.SortParam ?? "";
                         if (!string.IsNullOrEmpty(_sort)) {

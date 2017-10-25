@@ -73,7 +73,9 @@ AS
 	 wCost NUMERIC(18,4),
 	 wAdditionalExp NUMERIC(18,4),
 	 wRemark NVARCHAR(500),
-	 wUseBlackCard CHAR(1)
+	 wUseBlackCard CHAR(1),
+	 wReasonCd VARCHAR(30),
+	 wIsReceived CHAR(1)
         );                        
 		-- Aloha bad method, say need to update here
         UPDATE  #sDataSet_SetBookingVisa
@@ -370,13 +372,17 @@ AS
                                                                )
                                                           )
                                                           --AND ISNULL(g.wRefTableRid, 0) <= 0 
-														  THEN 'I'
+                                                          THEN 'I'
                                                      ELSE 'U'
-                                                END AS RecordState
+                                                END AS RecordState ,
+                                                b.wGiftReasonCd AS wReasonCd ,
+                                                CASE WHEN ( g.RowID IS NOT NULL ) THEN g.wIsReceived
+                                                     ELSE 'N'
+                                                END AS wIsReceived
                                        FROM     #sDataSet_SetBookingVisa tmp
                                                 INNER JOIN dbo.eBookingVisa bv ON tmp.wBookingRid = bv.wBookingRid
-                                                                                   AND bv.wStatus = 'A'
-                                                                                   AND tmp.wPaymentMethod = 'GC'
+                                                                                  AND bv.wStatus = 'A'
+                                                                                  AND tmp.wPaymentMethod = 'GC'
                                                 INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid
                                                 INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
                                                 LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRid

@@ -723,6 +723,10 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                //case "ROVEREPORT":
+                //    _rpt = new ExRoveReport(__valCollect);
+                //    break;
+
                 #region NoUse
 
                 #region GrpReport_Store

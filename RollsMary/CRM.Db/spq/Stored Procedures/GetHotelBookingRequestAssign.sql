@@ -47,7 +47,6 @@ AS
                                 INNER JOIN dbo.mPerson p ON p.RowID = ehr.wReqCustomerRid
                                 INNER JOIN RollsMary.dbo.mAgent cstmr ON cstmr.wAgentCodeIn = p.wAgentCodeIn
                                 INNER JOIN RollsMary.dbo.mAgent agnt ON agnt.wAgentCodeIn = ehr.wReqAgentCodeIn
-                                                              AND agnt.wType = 'AGENT'
                                 INNER JOIN dbo.eHotelRequestDtl ehrdtl ON ehrdtl.wHotelRequestRid = ehr.RowID
                                 INNER JOIN dbo.mHotel mh ON mh.wCode = ehrdtl.wHotelCode
                                 INNER JOIN dbo.mLookUp lr ON lr.wCode = ehr.wRegion

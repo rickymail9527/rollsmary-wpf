@@ -11,6 +11,7 @@
         xmlns:cmd="clr-namespace:GalaSoft.MvvmLight.Command;assembly=GalaSoft.MvvmLight.Platform"
         xmlns:ignore="http://www.ignore.com"
         xmlns:cc="clr-namespace:RollsMary.CreditControl.Design"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"               
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:c="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -20,7 +21,8 @@
         d:DesignWidth="1070" d:DesignHeight="300"
         d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type={x:Type cc:AgentViewViewModel}}"
         >
-    <base:BaseCore.Resources>  
+    <base:BaseCore.Resources>
+        <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
         <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
             <Setter Property="Width" Value="1070" />
             <Setter Property="Height" Value="Auto" />
@@ -264,7 +266,7 @@
                         <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
                             <!-- 個人 / 下線 用 -->
                             <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
-                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='D'}">
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='D'}">
                                 <TextBlock.ToolTip>
                                     <ToolTip>
                                         <StackPanel Orientation="Horizontal">
@@ -290,7 +292,7 @@
                             </TextBlock>
                             <!-- 直接信貸用, 因為tooltip入面binding 唔到 SubsidiaryMode, 所以要重覆兩次 -->
                             <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
-                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='D'}">
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='D'}">
                                 <TextBlock.ToolTip>
                                     <ToolTip>
                                         <StackPanel Orientation="Horizontal">

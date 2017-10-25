@@ -84,7 +84,7 @@ namespace RollsMary.SMS.ViewModel {
         /// </summary>
         /// <param name="setSMSList"></param>
         /// <returns></returns>
-        public List<object> SetTransferSMSOperate(List<Share.Models.SMS.SetSMSModel> setSMSList, List<long> ratioChgCompIDLst = null, List<long> delCompRIDLst = null, bool pIsResend = false) {
+        public List<object> SetTransferSMSOperate(List<Share.Models.SMS.SetSMSModel> setSMSList, List<long> ratioChgCompIDLst = null, List<long> delCompRIDLst = null, bool pIsResend = false, bool pIsSMSPreview = false) {
             List<object> _smsList = new List<object>();
             foreach (Share.Models.SMS.SetSMSModel _result in setSMSList) {
                 string _SMSType = _result.SMSType;
@@ -127,7 +127,66 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pIsUpdateRatio = _result.pIsUpdateRatio;
                 if (_result.pRowIDList != null)
                     _smsRt.pRowIDList = _result.pRowIDList.ToArray();
-                SMSOperateDbService.SetTransferSMSRp _sms = __opDbRepository.SetTransferSMS(_smsRt, pIsResend);
+                SMSOperateDbService.SetTransferSMSRp _sms = __opDbRepository.SetTransferSMS(_smsRt, pIsResend, pIsSMSPreview);
+                if (string.IsNullOrEmpty(_sms.msg) || _sms.msg == "OK") {
+                    _smsList.AddRange(_sms.wData);
+                } else {
+                    throw new Exception(_sms.msg);
+                }
+            }
+
+            return _smsList;
+        }
+
+        /// <summary>
+        /// 營運Db用到
+        /// </summary>
+        /// <param name="setSMSList"></param>
+        /// <returns></returns>
+        public async Task<List<object>> SetTransferSMSOperateAsync(List<Share.Models.SMS.SetSMSModel> setSMSList, List<long> ratioChgCompIDLst = null, List<long> delCompRIDLst = null, bool pIsResend = false, bool pIsSMSPreview = false) {
+            List<object> _smsList = new List<object>();
+            foreach (Share.Models.SMS.SetSMSModel _result in setSMSList) {
+                string _SMSType = _result.SMSType;
+                long _RowIDForSetSMS = (long)_result.RowID;
+                SMSOperateDbService.SetTransferSMSRt _smsRt = new SMSOperateDbService.SetTransferSMSRt();
+                _smsRt.pRowID = _RowIDForSetSMS;
+                _smsRt.pSMSType = _result.SMSType;
+                _smsRt.pSMSDb = _result.pSMSDb;
+                _smsRt.bMainCompNo = LoginInfo.wCompMainNo;
+                _smsRt.bActionType = 'I';
+                _smsRt.pAgentCodeIn = _result.wAgentCodeIn;
+                _smsRt.pDate = _result.pDate;
+                _smsRt.pTelNo = _result.pTelNo;
+                _smsRt.pCurrCode = _result.wCurrCode;
+                _smsRt.pData = _result.pData;
+                _smsRt.pAgentUpdateModel = _result.pAgnetUpdateModel;
+                _smsRt.pOperateCustStatusModel = _result.pOperateCustStatusModel;
+                _smsRt.pCompNo = LoginInfo.wCompNo;
+                _smsRt.pCageCodeIn = LoginInfo.wCageCodeIn;
+                _smsRt.pCageCName = LoginInfo.wLineGrpCompCName;
+                _smsRt.pCageEName = LoginInfo.wLineGrpCompEName;
+                _smsRt.pLineGrp = LoginInfo.wLineGrp;
+                _smsRt.pUpdBy = _result.pUpdBy;
+                // _smsRt.pSMSSettleTranModel = _result.pSMSSettleTranModel;
+                _smsRt.pSettleTranNo = _result.pSettleTranNo;
+                _smsRt.pSendUpAgent = _result.pSendUpAgent;
+                _smsRt.pRollTranID = _result.pRollTranID;
+                _smsRt.pRefNoBPlay = _result.pRefNoBPlay;
+                _smsRt.pIOUCompNo = _result.pIOUCompNo;
+                _smsRt.pGuid = _result.pGuid;
+                _smsRt.pRolling = _result.pRolling;
+                _smsRt.pExtNo = _result.pExtNo;
+                _smsRt.pPreviewMode = _result.pPreviewMode;
+                _smsRt.pNotSendMode = _result.pNotSendSMS;
+                _smsRt.wShift = LoginInfo.wInputShift;
+                _smsRt.wIsVoid = _result.pIsVoid ?? "N";
+                _smsRt.pRatioChgCompIDLst = ratioChgCompIDLst == null ? null : ratioChgCompIDLst.ToArray();
+                _smsRt.pDelCompRIDLst = delCompRIDLst == null ? null : delCompRIDLst.ToArray();
+                _smsRt.pSectionNo = _result.pSectionNo;
+                _smsRt.pIsUpdateRatio = _result.pIsUpdateRatio;
+                if (_result.pRowIDList != null)
+                    _smsRt.pRowIDList = _result.pRowIDList.ToArray();
+                SMSOperateDbService.SetTransferSMSRp _sms = await __opDbRepository.SetTransferSMSAsync(_smsRt, pIsResend, pIsSMSPreview);
                 if (string.IsNullOrEmpty(_sms.msg) || _sms.msg == "OK") {
                     _smsList.AddRange(_sms.wData);
                 } else {

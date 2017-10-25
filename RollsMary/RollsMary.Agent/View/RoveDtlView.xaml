@@ -12,7 +12,7 @@
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-                xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore" >
     <local:BaseCore.Resources>
         <ResourceDictionary>
@@ -31,7 +31,7 @@
 
         <!--<Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
             <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=IsSelected}"/>
-        </Style>-->
+        </Style>-->        
     </local:BaseCore.Resources>
     <DockPanel>
         <DockPanel.Resources>
@@ -39,6 +39,7 @@
             <Style x:Key="BorderStyle_Header_Summary" TargetType="Border" BasedOn="{StaticResource BorderStyle_Header}">
                 <Setter Property="Cursor" Value="Hand" />
             </Style>
+            <converter:AmountConvertor x:Key="AmountConvertor" />
         </DockPanel.Resources>
 
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
@@ -80,11 +81,11 @@
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                                         <StackPanel Orientation="Horizontal">
                                             <!--Visibility="{Binding Path=IsEdit,Converter={StaticResource BoolToVisibilityConverter}}" />-->
-                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Rove.wCompNo, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" Visibility="{Binding IsEdit,Converter={StaticResource BoolToVisibilityConverter}}" />
-                                            <StackPanel Visibility="{Binding IsEdit,Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Rove.wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" Visibility="{Binding IsEdit,Converter={StaticResource BoolToVisibilityConverter}}" />
+                                            <StackPanel Visibility="{Binding IsEdit,Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                                                 <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" />
                                             </StackPanel>
-                                            <!--<ComboBox ItemsSource="{x:Static opt:CompanyLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding Rove.wCompNo, Mode=TwoWay}" Visibility="{Binding IsEdit,Converter={StaticResource InverseBoolToVisibilityConverter}}" />-->
+                                            <!--<ComboBox ItemsSource="{x:Static opt:CompanyLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding Rove.wCompNo, Mode=TwoWay}" Visibility="{Binding IsEdit,Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />-->
                                         </StackPanel>
                                     </Border>
                                 </Border>
@@ -180,7 +181,7 @@
                                 <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                                         <!--<TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding Rove.wReviewDate}" />-->
-                                        <DatePicker Style="{StaticResource DatePickerStyle}" Text="{Binding Rove.wDate,Mode=TwoWay}" SelectedDateFormat="Short" IsEnabled="{Binding IsEdit,Converter={StaticResource InverseBoolConverter}}" />
+                                        <DatePicker Style="{StaticResource DatePickerStyle}" Text="{Binding Rove.wDate,Mode=TwoWay}" SelectedDateFormat="Short" IsEnabled="{Binding IsEdit,Converter={converter:BoolYNConverter IsInverse=True}}" />
                                     </Border>
                                 </Border>
                             </Grid>
@@ -219,7 +220,7 @@
                                 <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,10,0,0" Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                                         <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsAgentEditable}">
-                                            <uc:UcAgentView x:Name="UcAgentView" DataContext="{Binding UcAgentCodeVM}" IsEnabled="{Binding IsEdit,Converter={StaticResource InverseBoolConverter}}"  />
+                                            <uc:UcAgentView x:Name="UcAgentView" DataContext="{Binding UcAgentCodeVM}" IsEnabled="{Binding IsEdit,Converter={converter:BoolYNConverter IsInverse=True}}"  />
                                             <!--<CheckBox IsChecked="{Binding wIsSamePerson,Mode=TwoWay}" Margin="20,0,0,0"  />
                                     <TextBlock Text="{x:Static lang:Lang.wAgentAndCustSamePerson}" Margin="10,0,0,0" VerticalAlignment="Center" />-->
                                             <!--global_btnMerger-->
@@ -234,7 +235,7 @@
                         </Border>-->
                                 <Border Grid.Row="0" Grid.Column="6"  Style="{StaticResource BorderStyle_LeftTop}" Margin="0,10,0,0" Grid.ColumnSpan="2">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <CheckBox Style="{StaticResource CheckBoxTextStyle}" IsChecked="{Binding Rove.wHasThirdParty,Converter={StaticResource InverseCharYOrNToBoolConverter}}" IsEnabled="True">
+                                        <CheckBox Style="{StaticResource CheckBoxTextStyle}" IsChecked="{Binding Rove.wHasThirdParty,Converter={converter:BoolYNConverter IsInverse=True}}" IsEnabled="True">
                                             <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wAgentAndCustSamePerson}" />
                                         </CheckBox>
                                     </Border>
@@ -290,7 +291,7 @@
                         <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,10,0,0" Style="{StaticResource BorderStyle_LeftTop}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <StackPanel Orientation="Horizontal">
-                                    <uc:UcAgentView x:Name="UcAgentView" DataContext="{Binding UcAgentCodeVM}" IsEnabled="{Binding IsEdit,Converter={StaticResource InverseBoolConverter}}"  />
+                                    <uc:UcAgentView x:Name="UcAgentView" DataContext="{Binding UcAgentCodeVM}" IsEnabled="{Binding IsEdit,Converter={converter:BoolYNConverter IsInverse=True}}"  />
                                     -->
                                 <!--<CheckBox IsChecked="{Binding wIsSamePerson,Mode=TwoWay}" Margin="20,0,0,0"  />
                                     <TextBlock Text="{x:Static lang:Lang.wAgentAndCustSamePerson}" Margin="10,0,0,0" VerticalAlignment="Center" />-->
@@ -379,7 +380,7 @@
                                 </Border>
                                 <!-- Row 4 -->
                                 <!--
-                        <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" HorizontalAlignment="Stretch" Margin="0,6,6,6" Width="150">
                                 <Run Text="{x:Static lang:Lang.txtCustomer}"/>
@@ -387,7 +388,7 @@
                                 </TextBlock>
                             </Border>
                         </Border>
-                        <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <StackPanel Orientation="Horizontal">
                                     -->
@@ -397,7 +398,7 @@
                                 </StackPanel>
                             </Border>
                         </Border>
-                        <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}"   Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}"   Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_Label}" >
                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" HorizontalAlignment="Stretch" Margin="0,6,6,6" Width="150">
                                 <Run Text="{x:Static lang:Lang.txtCustomer}"/>
@@ -405,29 +406,29 @@
                                 </TextBlock>
                             </Border>
                         </Border>
-                        <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <TextBox Text="{Binding RoveAgent.wCustEName, Mode=TwoWay}" Style="{StaticResource TextBoxStyle}" />
                             </Border>
                         </Border>
-                        <Border Grid.Row="2" Grid.Column="4" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="4" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wEName_Last}" />
                             </Border>
                         </Border>
-                        <Border Grid.Row="2" Grid.Column="5" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="5" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding RoveAgent.wCustLastName,Mode=TwoWay}" />
                             </Border>
                         </Border>
 
-                        <Border Grid.Row="2" Grid.Column="6" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="6" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wEName}" />
                             </Border>
                         </Border>
 
-                        <Border Grid.Row="2" Grid.Column="7" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="7" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding RoveAgent.wCustFirstName,Mode=TwoWay}" />
                             </Border>
@@ -733,7 +734,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}"
-                                                        DisplayMemberBinding="{Binding wType,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:FileTypeLst.Options}}" Width="100" />
+                                                        DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:FileTypeLst.Options}}" Width="100" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="200">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -792,7 +793,7 @@
                                     <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,10,0,0" Style="{StaticResource BorderStyle_LeftTop}">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                                             <StackPanel Orientation="Horizontal">
-                                                <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" IsEnabled="{Binding IsEdit,Converter={StaticResource InverseBoolConverter}}"/>
+                                                <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" IsEnabled="{Binding IsEdit,Converter={converter:BoolYNConverter IsInverse=True}}"/>
                                             </StackPanel>
                                         </Border>
                                     </Border>
@@ -875,7 +876,7 @@
                                     </Border>
                                     <!-- Row 4 -->
                                     <!--
-                        <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" HorizontalAlignment="Stretch" Margin="0,6,6,6" Width="150">
                                 <Run Text="{x:Static lang:Lang.txtCustomer}"/>
@@ -883,7 +884,7 @@
                                 </TextBlock>
                             </Border>
                         </Border>
-                        <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <StackPanel Orientation="Horizontal">
                                     -->
@@ -893,7 +894,7 @@
                                 </StackPanel>
                             </Border>
                         </Border>
-                        <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}"   Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}"   Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_Label}" >
                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" HorizontalAlignment="Stretch" Margin="0,6,6,6" Width="150">
                                 <Run Text="{x:Static lang:Lang.txtCustomer}"/>
@@ -901,29 +902,29 @@
                                 </TextBlock>
                             </Border>
                         </Border>
-                        <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <TextBox Text="{Binding RovePlayer.wCustEName, Mode=TwoWay}" Style="{StaticResource TextBoxStyle}" />
                             </Border>
                         </Border>
-                        <Border Grid.Row="2" Grid.Column="4" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="4" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wEName_Last}" />
                             </Border>
                         </Border>
-                        <Border Grid.Row="2" Grid.Column="5" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="5" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding RovePlayer.wCustLastName,Mode=TwoWay}" />
                             </Border>
                         </Border>
 
-                        <Border Grid.Row="2" Grid.Column="6" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="6" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wEName}" />
                             </Border>
                         </Border>
 
-                        <Border Grid.Row="2" Grid.Column="7" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <Border Grid.Row="2" Grid.Column="7" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding wIsSamePerson, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding RovePlayer.wCustFirstName,Mode=TwoWay}" />
                             </Border>
@@ -1225,7 +1226,7 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}"
-                                                        DisplayMemberBinding="{Binding wType,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:FileTypeLst.Options}}" Width="100" />
+                                                        DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:FileTypeLst.Options}}" Width="100" />
                                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="200">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
@@ -1378,14 +1379,14 @@
                                             <GridViewColumn Header="{x:Static lang:Lang.txtTranAmt10k}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <TextBox Text="{Binding wAmount,Converter={StaticResource Amount10kConvertorNoShowZero},Mode=TwoWay,StringFormat={}{0:F4}}" Style="{StaticResource TextBoxStyle}" />
+                                                        <TextBox Text="{Binding wAmount,Converter={StaticResource AmountConvertor}, ConverterParameter='K0',Mode=TwoWay,StringFormat={}{0:F4}}" Style="{StaticResource TextBoxStyle}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtAmountHKD10K}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <TextBox Text="{Binding wAmountHKD,Converter={StaticResource Amount10kConvertorNoShowZero},Mode=TwoWay,StringFormat={}{0:F4}}" Style="{StaticResource TextBoxStyle}" />
+                                                        <TextBox Text="{Binding wAmountHKD,Converter={StaticResource AmountConvertor}, ConverterParameter='K0',Mode=TwoWay,StringFormat={}{0:F4}}" Style="{StaticResource TextBoxStyle}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
@@ -1414,7 +1415,7 @@
                                             <GridViewColumn Header="XBR">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <CheckBox  HorizontalAlignment="Center" IsChecked="{Binding wXBR,Converter={StaticResource CharYOrNToBoolConverter},Mode=TwoWay}" />
+                                                        <CheckBox  HorizontalAlignment="Center" IsChecked="{Binding wXBR,Converter={converter:BoolYNConverter},Mode=TwoWay}" />
 
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>

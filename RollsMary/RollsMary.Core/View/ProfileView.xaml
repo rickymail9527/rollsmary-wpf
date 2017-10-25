@@ -6,6 +6,7 @@
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:glb="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
@@ -37,7 +38,7 @@
                     <!--權限-->
                     <TextBlock Text="{x:Static lang:Lang.wRoleCd}" Style="{StaticResource LabelStyle}" />
                     <TextBox x:Name="tbRole" IsEnabled="False" Text="{Binding Path=wRoleCd, Mode=TwoWay,
-                    Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:RoleOptLst.Options}}" MinWidth="120" />
+                    Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleOptLst.Options}}" MinWidth="120" />
                 </StackPanel>
                 <!--中文名字-->
                 <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
@@ -93,17 +94,17 @@
                 <!--最後登入時間 -->
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.wDtLastLogin}" Style="{StaticResource LabelStyle}" />
-                    <TextBlock VerticalAlignment="Center" Text="{Binding wLstLogin, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding wLstLogin, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                 </StackPanel>
                 <!--最後登入錯誤時間-->
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.wDtLastFailed}" Style="{StaticResource LabelStyle}" />
-                    <TextBlock VerticalAlignment="Center" Text="{Binding wLstFailed, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding wLstFailed, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                 </StackPanel>
                 <!--最新日期 -->
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.txtUpdt}" Style="{StaticResource LabelStyle}" />
-                    <TextBlock VerticalAlignment="Center" Text="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                 </StackPanel>
             </StackPanel>
             <!--重設行動碼-->

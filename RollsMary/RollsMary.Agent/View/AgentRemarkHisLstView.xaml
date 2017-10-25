@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
@@ -16,6 +17,8 @@
         mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
+            <converter:LocationCodeToTitleConverter x:Key="LocationCodeToTitleConverter" />
+            <converter:StatusListToStrConverter x:Key="StatusListToStrConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
         <!--戶口資料 > 戶口備註管理-->
@@ -78,19 +81,19 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Rectangle HorizontalAlignment="Center" Width="5" Fill="{Binding wImportance, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" Margin="0,0,5,0" />
+                                        <Rectangle HorizontalAlignment="Center" Width="5" Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" Margin="0,0,5,0" />
                                         <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap"  MaxWidth="700" MinWidth="600" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDatetime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDatetime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.wEffectYearMth}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.wCrtDt}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCrtByCName}" 
                                                     Header="{x:Static lang:Lang.wCrtBy}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.txtUpdt}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" 
                                                     Header="{x:Static lang:Lang.wUpdByLastCName}" />

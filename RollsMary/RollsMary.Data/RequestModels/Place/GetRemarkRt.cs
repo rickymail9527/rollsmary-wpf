@@ -10,5 +10,7 @@ namespace RollsMary.Data.RequestModels.Place {
 
         [DataMember]
         public string pRemarkType { get; set; }
+        [DataMember]
+        public string pInputType { get; set; }
     }
 }

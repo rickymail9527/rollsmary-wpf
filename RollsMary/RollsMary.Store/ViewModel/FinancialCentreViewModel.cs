@@ -128,6 +128,8 @@ namespace RollsMary.Store.ViewModel {
         }
 
         public override void Preload() {
+            IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
+
             GenTransferGuid();
             if (ParamIn != null) {
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
@@ -770,7 +772,8 @@ namespace RollsMary.Store.ViewModel {
         #endregion
 
         #region Binding
-
+        private string __isEasyBetNewFlow;
+        public string IsEastBetNewFlow { get { return __isEasyBetNewFlow; } set { Set(() => IsEastBetNewFlow, ref __isEasyBetNewFlow, value); } }
         //================================================================================
 
         //服務",Lang.global_txtTypeCode,"
@@ -1832,9 +1835,9 @@ namespace RollsMary.Store.ViewModel {
                             IsBusy3 = false;
                         }
                     }
-
-                    UcAgentVM_Transfer.Reset();
                 }
+            } else if (e.PropertyName == "wAgentCodeIn") {
+                UcAgentVM_Transfer.Reset();
             }
         }
 
@@ -3827,6 +3830,7 @@ namespace RollsMary.Store.ViewModel {
                             break;
                         case "Telebet_V2":
                         case "TelebetB_V2":
+                        case "EasyBet":
                             UpdateTelebetTranDtl(pTCM.pGUID);
 
                             break;
@@ -5536,7 +5540,7 @@ namespace RollsMary.Store.ViewModel {
                 GetTelebetTranDtlResult _tranDtldata = _u.wLst.FirstOrDefault();
                 _tranDtldata.wGuid = pGuid;
 
-                SetTelebetTranDtlRp _setTranDtlRp = await __repository.SetTelebetTranDtl(_tranDtldata, this.FunctionCd, 'U');
+                SetTelebetTranDtlRp _setTranDtlRp = await __repository.SetTelebetTranDtl(_tranDtldata, this.FunctionCd, IsEastBetNewFlow, 'U');
             }
         }
         #endregion

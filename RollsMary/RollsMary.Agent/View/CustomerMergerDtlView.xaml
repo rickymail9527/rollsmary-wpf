@@ -16,6 +16,7 @@
         mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
                 <Setter Property="OverridesDefaultStyle" Value="true" />
                 <Setter Property="Height" Value="auto" />

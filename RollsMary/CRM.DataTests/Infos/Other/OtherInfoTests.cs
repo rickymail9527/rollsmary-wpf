@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace CRM.Data.Infos.Other.Tests {
     [TestFixture()]
-    public class CRM_OtherInfoTests {
+    public class OtherInfoTests {
         private List<TestCaseModel> __testCaseList = null;
         private OtherInfo __info = null;
 

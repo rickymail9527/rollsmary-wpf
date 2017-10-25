@@ -19,6 +19,12 @@ namespace CRM.Data.RequestModels.Marketing {
         public string pDeptCd { get; set; } = string.Empty;
 
         [DataMember]
+        public string pReasonCd { get; set; } = string.Empty;
+
+        [DataMember]
+        public char pIsReceived { get; set; } = ' ';
+
+        [DataMember]
         public char pStatus { get; set; } = ' ';
     }
 }

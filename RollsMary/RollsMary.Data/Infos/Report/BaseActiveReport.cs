@@ -1,5 +1,6 @@
 ﻿using DataDynamics.ActiveReports.Document;
 using DataDynamics.ActiveReports.Export.Pdf;
+using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
@@ -29,6 +30,7 @@ namespace RollsMary.Data.Infos.Report {
         protected int pCompMainNo = 10;
         protected string __currDirectory;
         protected Dictionary<string, string> langDict;
+        protected List<GetLookUpLangResult> __lookupLangList = new List<GetLookUpLangResult>();
 
         public NameValueCollection ValCollect {
             get {
@@ -125,22 +127,35 @@ namespace RollsMary.Data.Infos.Report {
                 ReportInfo _info = new ReportInfo();
                 var _qLookup = _info.GetRptLookUpList((pLineGrp ?? ""), "LineGrpName", "", "Y");
                 if (__valCollect["pCompMainNo"] is string) if (!Int32.TryParse(__valCollect["pCompMainNo"].ToString(), out pCompMainNo)) pCompMainNo = 10;
+                if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
+
+                __lookupLangList = _info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMPANY" ||
+                                                                                    q.wType == "TT_LOCATION" ||
+                                                                                    q.wType == "TT_LINEGRP" ||
+                                                                                    q.wType == "TT_COMPANY_GRP" ||
+                                                                                    q.wType == "TT_TRAN_TYPE" ||
+                                                                                    q.wType == "TT_ROLLSOURCE").ToList();
+
                 if (_qLookup.Any()) {
                     __compGroupName = _qLookup.FirstOrDefault().wTitle;
                 }
                 var _compMain = _info.GetCompany(pCompMainNo);
                 if (_compMain != null) {
                     __timeZoneId = _compMain.wTimeZoneId;
-                    __compMainShortName = _compMain.wCName;
-                    __compMainShortEName = _compMain.wEName;
+                    //__compMainShortName = _compMain.wCName;
+                    //__compMainShortEName = _compMain.wEName;
                     __timeZoneDiff = (short)TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).BaseUtcOffset.Hours;
                     __localDateTimeNow = DateTime.UtcNow.AddHours(__timeZoneDiff);
                     __isMacauTime = __timeZoneDiff == 8 ? true : false;
                 }
+                if (__lookupLangList != null) {
+                    __compMainShortName = __lookupLangList.Where(q => q.wType == "TT_COMPANY" && q.wCode == pCompMainNo.ToString()).Select(s => s.wTitle).FirstOrDefault() ?? "";
+                    __compGroupName += __lookupLangList.Where(q => q.wType == "TT_COMPANY_GRP").Select(s => s.wTitle).FirstOrDefault() ?? __compGroupName;
+                }
 
                 //__compGroupName += _info.GetMSysTableByItemCode("COMPANY_GROUP").FirstOrDefault().wValue;
-                __compGroupName += _info.GetSysValueByItemCode("COMPANY_GROUP");
-                __compGroupEName += _info.GetSysValueByItemCode("COMPANY_GROUP_ENG");
+                //__compGroupName += _info.GetSysValueByItemCode("COMPANY_GROUP");
+                //__compGroupEName += _info.GetSysValueByItemCode("COMPANY_GROUP_ENG");
             } catch (Exception ex) {
                 AcsUtils.WriteEvtLog(ex.Message, ex);
                 throw new Exception(ex.Message);

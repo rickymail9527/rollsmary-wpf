@@ -22,22 +22,17 @@ namespace RollsMary.Share.Helper.Converters {
                 string _keyValue = string.Format(",{0},", value.ToString());
                 if (_wide5Str.IndexOf(_keyValue) > 0) {
                     _step = 5;
-                }
-                else if (_wide4Str.IndexOf(_keyValue) > 0) {
+                } else if (_wide4Str.IndexOf(_keyValue) > 0) {
                     _step = 4;
-                }
-                else if (_wide3Str.IndexOf(_keyValue) > 0) {
+                } else if (_wide3Str.IndexOf(_keyValue) > 0) {
                     _step = 4;
-                }
-                else if (_wide2Str.IndexOf(_keyValue) > 0) {
+                } else if (_wide2Str.IndexOf(_keyValue) > 0) {
                     _step = 2;
-                }
-                else {
+                } else {
                     _step = 3;
                 }
                 return (_step - _keyStep) * _stepMoreWidth + _keyWidth;
-            }
-            catch (Exception) {
+            } catch (Exception) {
             }
             return _keyWidth;
         }

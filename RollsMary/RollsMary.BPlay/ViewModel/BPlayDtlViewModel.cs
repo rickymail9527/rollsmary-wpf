@@ -1011,7 +1011,7 @@ namespace RollsMary.BPlay.ViewModel {
             if (_u.wRecordCount > 0) {
 
 
-                txtSettleTitle = String.Format("{0}({1})", Lang.txtSettle, new Share.Helper.Converters.StatusToStrConverter().Convert(_u.wLst.FirstOrDefault().wCustCurrCode, null, Share.Global.OptionLst.CurrCodeLst.Options, null));
+                txtSettleTitle = String.Format("{0}({1})", Lang.txtSettle, new Share.Helper.Converters.OptionConverter().Convert(_u.wLst.FirstOrDefault().wCustCurrCode, null, Share.Global.OptionLst.CurrCodeLst.Options, null));
 
                 // 暫時唔要.....
                 //var _CalQuery = from item in _u.wLst
@@ -1162,6 +1162,11 @@ namespace RollsMary.BPlay.ViewModel {
                     ShowMessage(DialogType.Caution, Lang.msgBPlayEasyBetCannotSecretPlay);
                     return false;
                 }
+            }
+
+            if (BPlayTranDtlData.wIsMaxIOU == 'Y' && BPlayTranDtlData.wCompNo > 0 && BPlayTranRatioData.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).Select(s => s.wRatio).FirstOrDefault() > 99) {
+                ShowMessage(DialogType.Caution, string.Concat(Lang.msgRatioLargerThan, 99));
+                return false;
             }
 
             return true;
@@ -1441,7 +1446,9 @@ namespace RollsMary.BPlay.ViewModel {
 
                     decimal pAgentRatio = BPlayTranRatioData.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault().wRatio;
 
-                    if (pAgentRatio > 0) {
+                    if (pAgentRatio > 99) {
+                        ShowMessage(DialogType.Caution, string.Concat(Lang.msgRatioLargerThan, 99));
+                    } else if (pAgentRatio > 0) {
                         decimal Maxiou = (BPlayTranDtlData.wMaxIOUHoldAmt * 10000) / ((100 - pAgentRatio) / 100);
                         Maxiou = Share.Global.Func.MathExt.Round(Maxiou / 10000, 1);
                         // 帳房要求轉至百位..
@@ -1470,7 +1477,9 @@ namespace RollsMary.BPlay.ViewModel {
 
                 decimal pAgentRatio = BPlayTranRatioData.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault().wRatio;
 
-                if (pAgentRatio > 0) {
+                if (pAgentRatio > 99) {
+                    ShowMessage(DialogType.Caution, string.Concat(Lang.msgRatioLargerThan, 99));
+                } else if (pAgentRatio > 0) {
                     decimal Maxiou = (BPlayTranDtlData.wMaxIOUHoldAmtTemp * 10000) / ((100 - pAgentRatio) / 100);
                     Maxiou = Share.Global.Func.MathExt.Round(Maxiou / 10000, 1);
                     // 帳房要求轉至百位..
@@ -1495,7 +1504,9 @@ namespace RollsMary.BPlay.ViewModel {
 
                 decimal pAgentRatio = BPlayTranRatioData.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault().wRatio;
 
-                if (pAgentRatio > 0) {
+                if (pAgentRatio > 99) {
+                    ShowMessage(DialogType.Caution, string.Concat(Lang.msgRatioLargerThan, 99));
+                } else if (pAgentRatio > 0) {
                     decimal CapitalIOU = ((BPlayTranDtlData.wCapitalTemp ?? 0) * 10000) * ((100 - pAgentRatio) / 100);
                     CapitalIOU = CapitalIOU / 10000;
                     BPlayTranDtlData.wMaxIOUHoldAmtTemp = Share.Global.Func.MathExt.Round(CapitalIOU, 1);

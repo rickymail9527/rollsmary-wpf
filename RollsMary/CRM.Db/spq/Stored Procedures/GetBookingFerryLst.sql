@@ -32,6 +32,7 @@ CREATE PROCEDURE [spq].[GetBookingFerryLst]
       @pClassCd AS VARCHAR(30) ,
       @pTicketCollectionCdXML AS XML ,
       @pIsTicketCollected AS VARCHAR(10) ,
+	 @pWaived AS CHAR(1) ,
       @pRefNo AS VARCHAR(30) ,
       @pReqAgentCodeIn AS VARCHAR(14) ,
       @pTravelAgencyRid AS BIGINT ,
@@ -134,6 +135,7 @@ AS
         SET @pFollowUpDeptCode = ISNULL(@pFollowUpDeptCode, '');
         SET @pClassCd = ISNULL(@pClassCd, '');
         SET @pIsTicketCollected = ISNULL(@pIsTicketCollected, '');
+	   SET @pWaived = ISNULL(@pWaived, ' ');
         SET @pRefNo = ISNULL(@pRefNo, '');
         SET @pReqAgentCodeIn = ISNULL(@pReqAgentCodeIn, '');
         SET @pTravelAgencyRid = ISNULL(@pTravelAgencyRid, 0);
@@ -284,6 +286,9 @@ AS
                                            AND tc.wIsCollected IS NULL
                                          )
                                     )
+						  AND ( @pWaived = ' '
+							   OR @pWaived = ebf.wWaived
+							 )
                                 AND ( @pRefNo = ''
                                       OR @pRefNo = eb.wRefNo
                                     )
@@ -311,21 +316,7 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY CASE WHEN CHARINDEX('|wCrtDt|', @pSort) = 1 THEN tResult.wCrtDt
-                     END DESC ,
-                    CASE WHEN CHARINDEX('|wRefNo_DESC|', @pSort) = 1 THEN tResult.wRefNo
-                    END DESC ,
-                    CASE WHEN CHARINDEX('|wRefNo|', @pSort) = 1 THEN tResult.wRefNo
-                    END ,
-                    CASE WHEN CHARINDEX('|wDebitDt_DESC|', @pSort) = 1 THEN tResult.wDebitDt
-                    END DESC ,
-                    CASE WHEN CHARINDEX('|wDebitDt|', @pSort) = 1 THEN tResult.wDebitDt
-                    END ,
-                    CASE WHEN CHARINDEX('|wDepartDt_DESC|', @pSort) = 1 THEN tResult.wDepartDt
-                    END DESC ,
-                    CASE WHEN CHARINDEX('|wDepartDt|', @pSort) = 1 THEN tResult.wDepartDt
-                    END ,
-                    CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wDebitDt
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wDebitDt
                     END DESC ,
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
                     END DESC

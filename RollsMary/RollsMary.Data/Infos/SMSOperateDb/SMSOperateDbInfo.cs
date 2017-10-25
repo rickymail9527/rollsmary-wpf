@@ -31,7 +31,7 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
 
         //SMS Operate營運
         #region "SMS Operate 營運"
-        public List<RollsMary.Share.Models.SMS.SMSResultModel> SetTransferSMS_Operate(SetTransferSMSRt pRt, ref string pMsg, bool pIsSMSResend = false) {
+        public List<RollsMary.Share.Models.SMS.SMSResultModel> SetTransferSMS_Operate(SetTransferSMSRt pRt, ref string pMsg, bool pIsSMSResend = false, bool pIsSMSPreview = false) {
             List<string> _rtnStrList = new List<string>();
             List<RollsMary.Share.Models.SMS.SMSResultModel> _rtnSMSList = new List<RollsMary.Share.Models.SMS.SMSResultModel>();
             RollsMary.Share.Models.SMS.SMSResultModel _SMSResultModel = new Share.Models.SMS.SMSResultModel();
@@ -66,6 +66,7 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                         Share.Models.SMS.SMSOperateCustStatusModel _OperateCustAdminStatus = new SMSOperateCustStatusModel();
                         Share.Models.SMS.SMSOperateCustStatusModel _OperateCustIntroduceStatus = new SMSOperateCustStatusModel();
                         List<Share.Models.SMS.SMSOperateShareTelModel> _OperateShareTelLst = new List<SMSOperateShareTelModel>();
+                        List<GetOpSMSShareTotalAmtResult> _OpSMSShareTotalAmtList = new List<GetOpSMSShareTotalAmtResult>();
                         List<string> ManageSMSTypeList = new List<string>();
                         string _custWrittenLang = "zh-TW";
                         string _telStr = "";
@@ -86,6 +87,7 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                                     _operateCustStatusList = _dc.GetSMSOperateCustStatus(pRt.pSMSType.ToString(), pRt.pRowID, pRt.pSectionNo, pRt.pIsUpdateRatio).ToList();
                                 }
 
+                                _OpSMSShareTotalAmtList = _dc.GetOpSMSShareTotalAmt(pRt.pSMSType.ToString(), pRt.pRowID, pRt.pSectionNo, pRt.pIsUpdateRatio).ToList();
 
                                 _checkStep = "1";
                                 _OperateCustAdminStatus = _operateCustStatusList.Where(s => s.wRecipientType == (int)RecipientType.MANAGEMENT).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSOperateCustStatusModel>()).FirstOrDefault();
@@ -231,8 +233,20 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                                                     _telStr += ", \r\n";
                                                 _telStr += _operateTel;
                                             }
+                                            if (!pIsSMSPreview) {       //Task #35272 營運重發 增加預覽功能 20170816
+                                                SetBeforeProcessSMS_Operate(new WS_OP.OP_GetAgent_ByKeyResult(), _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
+                                            } else {
+                                                //2017-08-17 預覽需要顯示到
+                                                _SMSResultModel = new Share.Models.SMS.SMSResultModel();
+                                                _SMSResultModel.wAgentCName = _agent.wCName;
+                                                _SMSResultModel.wAgentCodeIn = _agent.wAgentCodeIn;
+                                                _SMSResultModel.wAgentCode = _agent.wAgentCode;
+                                                _SMSResultModel.wAgentEName = _agent.wEName;
+                                                _SMSResultModel.wTelNo = _telStr;
+                                                _SMSResultModel.wMessage = _rtnStrList[0];
+                                                _rtnSMSList.Add(_SMSResultModel);
+                                            }
 
-                                            SetBeforeProcessSMS_Operate(new WS_OP.OP_GetAgent_ByKeyResult(), _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
                                             //string _a = _esms.DebugStageList.Last().Str.ToString();
                                         }
                                     }
@@ -271,6 +285,14 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                                 if (_telRec.wType == "S") {
                                     _recipientType = RecipientType.SHARE;
                                     _OperateCustShareStatus.wIsNewOpen = _opTel.wIsNewOpen;
+                                    if (_OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Count() > 0) {//R#38527 2017-10-13佔成公司的股東總轉碼和總上下數需要跟單個公司修改佔成開始算
+                                        _OperateCustShareStatus.wTotalRolling = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalRolling ?? 0).FirstOrDefault();
+                                        _OperateCustShareStatus.wTotalRollingHKD = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalRollingHKD ?? 0).FirstOrDefault();
+                                        _OperateCustShareStatus.wTotalRollingHKD_Comp = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalRollingHKD_Comp ?? 0).FirstOrDefault();
+                                        _OperateCustShareStatus.wTotalWinLoss = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalWinLoss ?? 0).FirstOrDefault();
+                                        _OperateCustShareStatus.wTotalWinLossHKD = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalWinLossHKD ?? 0).FirstOrDefault();
+                                        _OperateCustShareStatus.wTotalWinLossHKD_Comp = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalWinLossHKD_Comp ?? 0).FirstOrDefault();
+                                    }
                                     _smsDataObj = _OperateCustShareStatus;
                                     //先Check是否需要發送
                                     if (!_OperateCustShareStatus.wIsNeedSend) {
@@ -400,7 +422,10 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                                 #endregion check send sms
                                 _checkStep = "10";
                                 if (smsSend) {
-                                    SetBeforeProcessSMS_Operate(_agent, _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
+                                    if (!pIsSMSPreview) {
+                                        SetBeforeProcessSMS_Operate(_agent, _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
+                                    }
+
                                     _SMSResultModel = new Share.Models.SMS.SMSResultModel();
                                     _SMSResultModel.wAgentCName = _agent.wCName;
                                     _SMSResultModel.wAgentCodeIn = _agent.wAgentCodeIn;
@@ -468,7 +493,21 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                                             }
                                             _smsMessage = new List<SMSMessage>();
                                             _smsMessage.Add(new SMSMessage { wLang = "HKG", wMessage = _rtnStrList[0] });
-                                            SetBeforeProcessSMS_Operate(new WS_OP.OP_GetAgent_ByKeyResult(), _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
+
+                                            if (!pIsSMSPreview) {
+                                                SetBeforeProcessSMS_Operate(new WS_OP.OP_GetAgent_ByKeyResult(), _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
+                                            } else {
+                                                //2017-08-17 預覽需要顯示到
+                                                _SMSResultModel = new Share.Models.SMS.SMSResultModel();
+                                                _SMSResultModel.wAgentCName = _agent.wCName;
+                                                _SMSResultModel.wAgentCodeIn = _agent.wAgentCodeIn;
+                                                _SMSResultModel.wAgentCode = _agent.wAgentCode;
+                                                _SMSResultModel.wAgentEName = _agent.wEName;
+                                                _SMSResultModel.wTelNo = _telStr;
+                                                _SMSResultModel.wMessage = _rtnStrList[0];
+                                                _rtnSMSList.Add(_SMSResultModel);
+                                            }
+
                                         }
                                     }
                                 }

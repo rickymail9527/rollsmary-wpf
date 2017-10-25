@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -65,7 +65,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn DisplayMemberBinding="{Binding  wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE} }" 
+                        <GridViewColumn DisplayMemberBinding="{Binding  wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE} }" 
                                                     Header="{x:Static lang:Lang.global_txtCurDateTime}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" 
                                                     Header="{x:Static lang:Lang.wCompNo}"/>
@@ -86,9 +86,9 @@
                                                     Header="{x:Static lang:Lang.global_txtAgent}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Width="0" 
                                                     Header="{x:Static lang:Lang.wRefNo}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wTranType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.wTranType}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.wCurrCode}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                     Header="{x:Static lang:Lang.wCashChip_Tenk}"/>
@@ -96,10 +96,10 @@
                                                     Header="{x:Static lang:Lang.wCashChip_ToNew_Tenk}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wStoreType}" Width="0" 
                                                     Header="{x:Static lang:Lang.txtBChipStoreType}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" Width="0"
+                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" Width="0"
                                                     Header="{x:Static lang:Lang.wType}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding  wDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE} }" 
+                        <GridViewColumn DisplayMemberBinding="{Binding  wDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE} }" 
                                                     Header="{x:Static lang:Lang.wInputDate}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUserName}" 
                                                     Header="{x:Static lang:Lang.wUpdBy}"/>

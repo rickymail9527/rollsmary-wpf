@@ -37,6 +37,7 @@ AS
                 g_t.wType ,
                 g_t.wSubType ,
                 g_t.wReasonCd ,
+                g_t.wIsReceived ,
                 g_t.wRemark ,
                 g_t.wEventCodeRid ,
                 g_t.wStatus ,

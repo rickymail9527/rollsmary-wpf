@@ -222,6 +222,11 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetStockSalesItemLstByAgent")]
+        GetStockSalesItemLstByAgentRp GetStockSalesItemLstByAgent(GetStockSalesItemLstByAgentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetStockSalesLst")]
         GetStockSalesLstRp GetStockSalesLst(GetStockSalesLstRt pRt);
 
@@ -229,6 +234,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetStockSales")]
         SetStockSalesRp SetStockSales(SetStockSalesRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ActionInventoryStockSales")]
+        ActionInventoryStockSalesRp ActionInventoryStockSales(ActionInventoryStockSalesRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

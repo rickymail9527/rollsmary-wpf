@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[eTaskSheet] (
+CREATE TABLE [dbo].[eTaskSheet] (
     [RowID]              BIGINT          NOT NULL,
     [wCompNo]            INT             NOT NULL,
     [wDeptCd]            VARCHAR (30)    NOT NULL,
@@ -40,12 +40,6 @@
 
 
 
-GO
-
-
-
-GO
-
 
 
 GO
@@ -82,4 +76,13 @@ GO
 
 GO
 
+
+
+GO
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eTaskSheet_01]
+    ON [dbo].[eTaskSheet]([wRelatedType] ASC, [wRelatedRid] ASC, [wStatus] ASC);
 

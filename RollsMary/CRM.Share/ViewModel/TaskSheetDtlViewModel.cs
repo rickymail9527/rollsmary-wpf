@@ -244,6 +244,7 @@ namespace CRM.Share.ViewModel {
             }
         }
 
+        private GetTaskSheetResult __oldTaskSheetResultData;
         #endregion Data
 
         #region override functions
@@ -601,6 +602,9 @@ namespace CRM.Share.ViewModel {
                 if (response.msg == "OK") {
                     if (response.wLst != null) {
                         TaskSheetResultData = response.wLst;
+                        GetTaskSheetResult temp = new GetTaskSheetResult();
+                        RollsMary.Share.Utils.CopyClassProperties(TaskSheetResultData, ref temp);
+                        __oldTaskSheetResultData = temp;
                         UcUserVM.SetUsrData(__TaskSheetResultData.wUsrRid);
                         UcAgentVM.wAgentCodeIn = TaskSheetResultData.wRelateAgentCodeIn;
                         if (!string.IsNullOrEmpty(TaskSheetResultData.wCounterRid.ToString())) {
@@ -734,6 +738,39 @@ namespace CRM.Share.ViewModel {
             set {
                 Set(() => IsShow, ref __isShow, value);
             }
+        }
+        #endregion
+
+        #region Close Command
+        public override bool Before_CloseCommand() {
+            IsDirty = CompareChanges();
+            return base.Before_CloseCommand();
+        }
+        private bool CompareChanges() {
+            if (__oldTaskSheetResultData == null)
+                return true;
+            if (__oldTaskSheetResultData.wDate != TaskSheetResultData.wDate)
+                return true;
+            if (__oldTaskSheetResultData.wTaskType != TaskSheetResultData.wTaskType)
+                return true;
+            if (__oldTaskSheetResultData.wSubTaskType != TaskSheetResultData.wSubTaskType)
+                return true;
+            if (__oldTaskSheetResultData.wIsInhouse != TaskSheetResultData.wIsInhouse)
+                return true;
+            if (__oldTaskSheetResultData.wContent != TaskSheetResultData.wContent)
+                return true;
+            if (__oldTaskSheetResultData.wRemark != TaskSheetResultData.wRemark)
+                return true;
+            if (__oldTaskSheetResultData.wTaskSheetStatus != TaskSheetResultData.wTaskSheetStatus)
+                return true;
+            if (__oldTaskSheetResultData.wStatus != TaskSheetResultData.wStatus)
+                return true;
+            if (__oldTaskSheetResultData.wRelateAgentCodeIn != TaskSheetResultData.wRelateAgentCodeIn)
+                return true;
+            if (__oldTaskSheetResultData.wUsrRid != TaskSheetResultData.wUsrRid)
+                return true;
+
+            return false;
         }
         #endregion
     }

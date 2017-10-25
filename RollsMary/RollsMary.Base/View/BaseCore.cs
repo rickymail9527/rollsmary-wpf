@@ -8,10 +8,7 @@ namespace RollsMary.Base.View {
 
         public BaseCore() {
             this.Loaded += BaseCore_Loaded;
-
         }
-
-
 
         private void BaseCore_Loaded(object sender, System.Windows.RoutedEventArgs e) {
             var _viewModel = (ViewModel.ViewModelBase)DataContext;
@@ -22,7 +19,6 @@ namespace RollsMary.Base.View {
                 // _viewModel.IsLoaded = true;
             }
         }
-
 
         public void NumberValidationTextBox(object sender, TextCompositionEventArgs e) {
             Regex regex = new Regex(@"/^[-+]?[0-9]*\.?[0-9]+$/");

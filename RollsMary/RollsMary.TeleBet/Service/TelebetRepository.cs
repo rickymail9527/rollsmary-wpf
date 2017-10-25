@@ -103,6 +103,18 @@ namespace RollsMary.TeleBet.Service {
             return _rtn;
         }
 
+        public async Task<GetCustomerTelbInfoRp> GetCustomerTelbInfo(GetCustomerTelbInfoRt pRt) {
+            GetCustomerTelbInfoRp _rtn = new GetCustomerTelbInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCustomerTelbInfoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetCustomerTelbV2Rp> GetCustomerTelbV2(GetCustomerTelbV2Rt pRt) {
             GetCustomerTelbV2Rp _rtn = new GetCustomerTelbV2Rp();
             using (var _client = CreateClient()) {
@@ -222,7 +234,7 @@ namespace RollsMary.TeleBet.Service {
         }
 
 
-        public async Task<SetProcessTelebetTranRp> SetProcessTelebetTran(GetTelebetTranInfoResult pData, char pActionType) {
+        public async Task<SetProcessTelebetTranRp> SetProcessTelebetTran(GetTelebetTranInfoResult pData, string pIsEasyBetFlow, char pActionType) {
             SetProcessTelebetTranRp _rtn = new SetProcessTelebetTranRp();
             using (var _client = CreateClient()) {
                 try {
@@ -232,8 +244,8 @@ namespace RollsMary.TeleBet.Service {
                             pUpdateUserRid = pData.wUpdBy,
                             bActionType = pActionType,
                             bMainCompNo = LoginInfo.wCompMainNo,
-                            bCageCodeIn = LoginInfo.wCageCodeIn
-
+                            bCageCodeIn = LoginInfo.wCageCodeIn,
+                            pIsEastBetNewFlow = pIsEasyBetFlow
                         }
                         );
                 } catch (Exception ex) {
@@ -620,6 +632,66 @@ namespace RollsMary.TeleBet.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetTelebetExchangeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SCMv2APIRespModel> CallPreFundInUpdate(long pTelebetTranDtlRowID, decimal pAmount) {
+            SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.CallPreFundInUpdateAsync(pTelebetTranDtlRowID, pAmount);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetBPlayCommRp GetBPlayComm(GetBPlayCommRt pRt) {
+            GetBPlayCommRp _rtn = new GetBPlayCommRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBPlayComm(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetBPlayCommRp> GetBPlayCommAsync(GetBPlayCommRt pRt) {
+            GetBPlayCommRp _rtn = new GetBPlayCommRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayCommAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetTelebetFundOutRp> SetTelebetFundOutAsync(SetTelebetFundOutRt pRt) {
+            SetTelebetFundOutRp _rtn = new SetTelebetFundOutRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTelebetFundOutAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SCMv2APIRespModel> PreFundOutCompleteAsync(PreFundOutCompleteRt pRt) {
+            SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.PreFundOutCompleteAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

@@ -100,7 +100,7 @@
                                             <TextBlock   Style="{StaticResource LabelStyle}" MinWidth="100" TextAlignment ="Left" Height="31" Width="200">
                                                     <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtItemSerialNo}"/>
                                             </TextBlock>
-                                            <Button HorizontalAlignment="Right" Margin="0,0,0,0"
+                                           <!-- <Button HorizontalAlignment="Right" Margin="0,0,0,0"
                                                     Command="{Binding NewDtlCmd}"  
                                                     Background="Transparent" BorderBrush="Transparent"
                                                     ToolTip="{x:Static lang:Lang.global_btnAdd}"
@@ -108,15 +108,15 @@
                                                 <Button.Content>
                                                     <fa:ImageAwesome Icon="PlusCircle" Foreground="Gray" Height="20"/>
                                                 </Button.Content>
-                                            </Button>
+                                            </Button>-->
                                         </StackPanel>
-                                        <b:ListViewEx  x:Name="lvCompleted"  ItemsSource="{Binding PurchaseItemSerialLstByItemData}"                                              
+                                        <b:ListViewEx  x:Name="lvCompleted" Margin="0,10,0,20" ItemsSource="{Binding PurchaseItemSerialLstByItemData}"                                              
                                               SelectionMode="Single" Tag="ItemSerialLstByItemData"  SelectedItem="{Binding ItemSerialLstByItemResult, Mode=TwoWay}"                              
                                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                                               ScrollViewer.HorizontalScrollBarVisibility="Auto"                                             
                                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                                              VerticalAlignment="Top" HorizontalAlignment="Left" MinHeight="150" MaxHeight="200">
+                                              VerticalAlignment="Top" HorizontalAlignment="Left" MinHeight="200" MaxHeight="200">
                                             <b:ListViewEx.View>
                                                 <GridView>
                                                     <GridViewColumn Header="">

@@ -110,7 +110,7 @@
                                                 </Style.Triggers>
                                             </Style>
                                         </TextBox.Style>
-                                        <!--Background="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:StatusToColorLst.__lst_Amount}}"-->
+                                        <!--Background="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:StatusToColorLst.__lst_Amount}}"-->
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="LostFocus">
                                                 <i:InvokeCommandAction Command="{Binding DataContext.WinLossAmt,RelativeSource={RelativeSource FindAncestor,

@@ -55,9 +55,9 @@ namespace RollsMary.Place.Service {
 
         Task<string> SetTableTran(GetTableDtl_ByRowIdResult pData, ActionType pActionType);
 
-        Task<GetRemarkRp> GetRemarkAsync(long? pCustWinLossTranRID, string pRemarkType, int pPageSize, int pPageNum);
+        Task<GetRemarkRp> GetRemarkAsync(long? pCustWinLossTranRID, string pRemarkType, string pInputType, int pPageSize, int pPageNum);
 
-        GetRemarkRp GetRemark(long? pCustWinLossTranRID, string pRemarkType, int pPageSize, int pPageNum);
+        GetRemarkRp GetRemark(long? pCustWinLossTranRID, string pRemarkType, string pInputType, int pPageSize, int pPageNum);
 
         Task<GetCustomerByAgentCodeInRp> GetCustomerByAgentCodeIn(string pAgentCodeIn, string pRollTranNo, string pGroup, int pPageSize, int pPageNum);
 
@@ -148,5 +148,14 @@ namespace RollsMary.Place.Service {
         Task<GetMDContactNotesDtlLstRp> GetMDContactNotesDtlLstAsync(GetMDContactNotesDtlLstRt pRt);
         Task<SetBaseRp> SetMDContactNotesAsync(SetMDContactNotesRt pRt);
         Task<SetQuickTranRequestWithLoginUsrRp> SetQuickTranRequestWithLoginUsrAsync(SetQuickTranRequestWithLoginUsrRt pRt);
+        Task<GetCustomerMemberClub_CompanyRp> GetCustomerMemberClub_CompanyAsync(GetCustomerMemberClub_CompanyRt pRt);
+        Task<GetCustWinLossTableStaffLstRp> GetCustWinLossTableStaffLstAsync(GetCustWinLossTableStaffLstRt pRt);
+        Task<SetCustWinLossTableStaffRp> SetCustWinLossTableStaff(SetCustWinLossTableStaffRt pRt);
+        Task<SetBaseRp> UpdateCustWinLossRemark_CopyAll(UpdateCustWinLossRemark_CopyAllRt pRt);
+        Task<SetBaseRp> SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt);
+
+        Task<GetRollTranInForPlaceByCageV2Rp> GetRollTranInForPlaceByCageV2(GetRollTranInForPlaceByCageV2Rt pRt);
+        Task<GetCustWinLossTranByCompV2Rp> GetCustWinLossTranByCompV2(GetCustWinLossTranByCompV2Rt pRt);
+
     }
 }

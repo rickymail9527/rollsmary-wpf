@@ -453,9 +453,9 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     GetTelebetTranInfoResult _tranInfo = new GetTelebetTranInfoResult();
                     _tranInfo.wSessionID = pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault();
                     _tranInfo.wWinLossAmt = pRt.pDataList.Sum(s => s.wWinLoss);
-                    _tranInfo.wSysStage = '8';
+                    _tranInfo.wSysStage = "208";
                     _tranInfo.wSysStatus = 'O';
-                    _tranInfo.wAgentTotCustCurTableBal = pRt.pDataList.Select(s => s.wAgentTotCustCurTableBal).FirstOrDefault();
+                    _tranInfo.wAgentTotCustCurTableBal = pRt.wAgentTotCustCurTableBal;
                     _lst.Add(_tranInfo);
 
                     XElement pXML = null;
@@ -469,7 +469,8 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
                     _dc.SetProcessTelebetTran(pXML, pXMLCheckOutData, 'E', 1000000000, 10, "", ref _errCode, ref _errMsg, ref _rtnRowId, ref _rtnDtlRowId);
                     if (_errCode == 0) {
-                        _dc.SetTelebetRolling(10, "1000000001", "1", "", pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault(), 1000000000, ref _errCode, ref _errMsg);
+                        _dc.SetQueProcsTelebetExit(10, "1000000001", "1", "", pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault(), 1000000000, ref _errCode, ref _errMsg);
+                        //_dc.SetTelebetRolling(10, "1000000001", "1", "", pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault(), 1000000000, ref _errCode, ref _errMsg);
                     }
 
                     SCM_GetTelebetTranLstResult _telebetTranLstResult = new SCM_GetTelebetTranLstResult();
@@ -488,6 +489,88 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                         _rp.msg = _errMsg;
                         _rp.wData.wFxRate = _telebetTranLstResult.wFxRate;
                         _rp.wData.wFxRateDiv = _telebetTranLstResult.wFxRateDivide;
+                    }
+                }
+
+                return Json(_rp);
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+
+        [ActionName("cust_fundout")]
+        [HttpPost]
+        public JsonResult<CustFundOutRp> CustFundOut([FromBody] CustFundOutRt pRt) {
+            CustFundOutRp _rp = new CustFundOutRp();
+            long? _rtnRowId = -1;
+            long? _rtnDtlRowId = -1;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 90;
+                    SCM_GetTelebetTranLstResult _telebetTranLstResult = new SCM_GetTelebetTranLstResult();
+
+                    //TelebetTranTranInfo
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCustFundOutDataModel>(pRt.pDataList).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _dc.SetProcessTelebetTran(pXML, null, 'O', 1000000000, 10, "", ref _errCode, ref _errMsg, ref _rtnRowId, ref _rtnDtlRowId);
+
+                    if (pRt.pDataList.Count > 0) {
+                        List<SCM_GetTelebetTranLstResult> _telebetTranLstResultLst = _dc.SCM_GetTelebetTranLst(pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault()).ToList();
+                        if (_telebetTranLstResultLst.Count > 0)
+                            _telebetTranLstResult = _telebetTranLstResultLst.FirstOrDefault();
+                    }
+                    if (_errCode == 0) {
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = "999";
+                        _rp.msg = _errMsg;
+                    }
+                    _rp.wData.wFxRate = _telebetTranLstResult.wFxRate;
+                    _rp.wData.wFxRateDiv = _telebetTranLstResult.wFxRateDivide;
+                }
+
+                return Json(_rp);
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [ActionName("sync_easybet_gameHist")]
+        [HttpPost]
+        public JsonResult<EasyBetGameHistRp> SetEasyBetGameHist([FromBody] EasyBetGameHistRt pRt) {
+            EasyBetGameHistRp _rp = new EasyBetGameHistRp();
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 90;
+                    SCM_GetTelebetTranLstResult _telebetTranLstResult = new SCM_GetTelebetTranLstResult();
+
+                    //EasyBetGameHist
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetEasyBetGameHistDataModel>(pRt.pDataList).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _dc.SetEasyBetGameHist(pXML, "", ref _errCode, ref _errMsg);
+
+                    if (_errCode == 0) {
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = "999";
+                        _rp.msg = _errMsg;
                     }
                 }
 

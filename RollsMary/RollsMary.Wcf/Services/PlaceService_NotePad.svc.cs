@@ -25,8 +25,11 @@ namespace RollsMary.Wcf.Services {
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class PlaceService_NotePad : IPlaceService_NotePad {
         /// <summary>
-        /// 
+        /// 版面:Ipad客人詳細
+        /// Remark:20171010 客人詳細 新修改 增加wIpadWinLoss,wIpadStatus,wIpadEndTime ,wIpadRemark 
         /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         public GetFloorPlanRp GetFloorPlan(GetFloorPlanRt pRt) {
             GetFloorPlanRp _rp = new GetFloorPlanRp();
             string _msg = String.Empty;
@@ -177,6 +180,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        /// <summary>
+        /// 版面:Ipad拖動客人入枱
+        /// Remark:Task #38389 場面app修改ver3_修改sp(增加移到企位的功能)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         public SetFloorPlanSeatRp SetFloorPlanSeat(SetFloorPlanSeatRt pRt) {
             SetFloorPlanSeatRp _rp = new SetFloorPlanSeatRp();
             int? _errCode = 0;
@@ -194,6 +203,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        /// <summary>
+        /// 版面:ipad 客人詳細
+        /// Remar:20171010 客人詳細 新修改,增加wIpadRemark, wIpadWinLoss, wIpadStatus, wIpadEndTime, wIpadCapitalRemark, wIpadLeaveRemark
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         public GetCustWinLossRp GetCustWinLoss(GetCustWinLossRt pRt) {
             GetCustWinLossRp _rp = new GetCustWinLossRp();
             string _msg = String.Empty;
@@ -363,6 +378,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        /// <summary>
+        /// 版面:ipad 客人詳細
+        /// Remar:20171010 客人詳細 新修改,增加wInputType
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         public GetCustWinLossRemarkRp GetCustWinLossRemark(GetCustWinLossRemarkRt pRt) {
             GetCustWinLossRemarkRp _rp = new GetCustWinLossRemarkRp();
             string _msg = String.Empty;
@@ -397,6 +418,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        /// <summary>
+        /// 版面:Ipad客人詳細
+        /// Remark:20171010 客人詳細 新修改 增加wIpadWinLoss,wIpadStatus,wIpadEndTime ,wIpadRemark,wIpadCapitalRemark,wIpadLeaveRemark
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         public SetCustWinLossRp SetCustWinLoss(SetCustWinLossRt pRt) {
             SetCustWinLossRp _rp = new SetCustWinLossRp();
             string _msg = String.Empty;
@@ -523,6 +550,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        /// <summary>
+        /// 版面:ipad 客人詳細
+        /// Remar:20171010 客人詳細 新修改,增加wInputType的參數
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         public GetRemarkRp GetRemark(GetRemarkRt pRt) {
             GetRemarkRp _rp = new GetRemarkRp();
             string _msg = String.Empty;
@@ -540,6 +573,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        /// <summary>
+        /// 版面:ipad 客人詳細
+        /// Remar:20171010 客人詳細 新修改,增加wInputType
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         public SetRemarkRp SetRemark(SetRemarkRt pRt) {
             SetRemarkRp _rp = new SetRemarkRp();
             int? _errCode = 0;
@@ -711,6 +750,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        /// <summary>
+        /// 版面: Ipad 拖動客人入枱
+        /// Remark:Task #38389 場面app修改ver3_修改sp(增加移到企位的功能)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         public SetCustWinLossTranForTableRp SetCustWinLossTranForTable(SetCustWinLossTranForTableRt pRt) {
             SetCustWinLossTranForTableRp _rp = new SetCustWinLossTranForTableRp();
             string _msg = string.Empty;
@@ -949,5 +994,6 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
     }
 }

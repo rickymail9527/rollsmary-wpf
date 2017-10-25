@@ -14,12 +14,14 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:c="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"               
         mc:Ignorable="d ignore"
         x:Name="controlRoot" MinWidth="10"
         d:DesignWidth="500" d:DesignHeight="300"
         d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type={x:Type cc:AgentViewViewModel}}"
         >
     <base:BaseCore.Resources>
+        <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
         <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
             <Setter Property="Width" Value="490" />
             <Setter Property="Height" Value="Auto" />
@@ -90,12 +92,12 @@
                             </TextBlock>
                         </StackPanel>
                         <StackPanel Grid.Row="0" Grid.Column="3" Orientation="Horizontal">
-                            <TextBlock Text="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
-                                       Foreground="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
+                            <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
+                                       Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
                                        Style="{StaticResource TextStyle_Data}" 
                                        Visibility="{Binding DataContext.VisStatus, RelativeSource={RelativeSource AncestorType=base:BaseCore}}"/>
                             <TextBlock Text="{Binding wLatestContactDT, StringFormat='(dd/MM)'}" Margin="5,0"
-                                       Foreground="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"/>
+                                       Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"/>
                         </StackPanel>
                         
                         <!--總借貸-->
@@ -170,7 +172,7 @@
                         <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
                             <!-- 個人 / 下線 用 -->
                             <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
-                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='D'}">
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='D'}">
                                 <TextBlock.ToolTip>
                                     <ToolTip>
                                         <StackPanel Orientation="Horizontal">
@@ -196,7 +198,7 @@
                             </TextBlock>
                             <!-- 直接信貸用, 因為tooltip入面binding 唔到 SubsidiaryMode, 所以要重覆兩次 -->
                             <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
-                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='D'}">
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='D'}">
                                 <TextBlock.ToolTip>
                                     <ToolTip>
                                         <StackPanel Orientation="Horizontal">

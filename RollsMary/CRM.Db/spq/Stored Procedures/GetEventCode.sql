@@ -1,12 +1,25 @@
 ﻿CREATE PROCEDURE [spq].[GetEventCode]
     (
-      @pwStatus CHAR(1) ,
-      @pwLangCd VARCHAR(10) = 'en-GB' ,
-      @pPageSize INT = 999 ,
-      @pPageNum INT = 1  
+      @pEventCode NVARCHAR(30) ,
+      @pCName NVARCHAR(500) ,
+      @pRegion VARCHAR(10) ,
+      @pStartDt DATE ,
+      @pStatus CHAR(1) ,
+      @pwLangCd VARCHAR(10) ,
+      @pPageSize INT ,
+      @pPageNum INT
     )
 AS
     BEGIN  
+        SET @pEventCode = ISNULL(@pEventCode, '');
+        SET @pCName = ISNULL(@pCName, '');
+        SET @pRegion = ISNULL(@pRegion, '');
+        SET @pStartDt = ISNULL(@pStartDt, '0001-01-01');
+        SET @pStatus = ISNULL(@pStatus, ' ');
+        SET @pwLangCd = ISNULL(@pwLangCd, 'en-gb');
+        SET @pPageSize = ISNULL(@pPageSize, 9999);
+        SET @pPageNum = ISNULL(@pPageNum, 1);
+
         SET NOCOUNT ON;  
         WITH    tResult
                   AS ( SELECT   mec.RowID ,
@@ -23,7 +36,6 @@ AS
                                 mec.wUpdDt ,
                                 mec.wCrtBy ,
                                 mec.wUpdBy ,
-                                look.wTitle AS wRegionName ,
                                 CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
                                      ELSE usr.wCName
                                 END AS wUpdByCName ,
@@ -31,16 +43,23 @@ AS
                                      ELSE crusr.wCName
                                 END AS wCreatedByCName
                        FROM     mEventCode AS mec
-                                LEFT JOIN [CRM].[dbo].[mLookUp] look ON look.wCode = mec.wRegion
-                                                              AND look.wLangCd = @pwLangCd
-                                                              AND look.wType = 'REGION'
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mec.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mec.wCrtBy
-                       WHERE    ( @pwStatus = ''
-                                  OR @pwStatus = '\0'
-                                  OR @pwStatus IS NULL
-                                  OR @pwStatus = mec.wStatus
+                       WHERE    ( @pEventCode = ''
+                                  OR @pEventCode = mec.wEventCode
                                 )
+                                AND ( @pCName = ''
+                                      OR mec.wCName LIKE '%' + @pCName + '%'
+                                    )
+                                AND ( @pRegion = ''
+                                      OR @pRegion = mec.wRegion
+                                    )
+                                AND ( @pStartDt = '0001-01-01'
+                                      OR @pStartDt = mec.wStartDt
+                                    )
+                                AND ( @pStatus = ' '
+                                      OR @pStatus = mec.wStatus
+                                    )
                      ),
                 tCount
                   AS ( SELECT   wRecordCount = COUNT(*)
@@ -50,7 +69,7 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY wUpdDt DESC
+            ORDER BY tResult.wCrtDt DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS  
    FETCH NEXT @pPageSize ROWS ONLY;  
     END;

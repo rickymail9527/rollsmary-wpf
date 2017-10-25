@@ -169,14 +169,14 @@
                                             <TextBlock DockPanel.Dock="Right"  Style="{StaticResource LabelStyle}" MinWidth="100" TextAlignment ="Left" Height="31" Width="500">
                                                     <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtPurchaseItem}"/>
                                             </TextBlock>
-                                            <Button DockPanel.Dock="Left" HorizontalAlignment="Right" Margin="0,0,0,0" Visibility="{Binding IsVisItem}"
+                                            <!--<Button DockPanel.Dock="Left" HorizontalAlignment="Right" Margin="0,0,0,0" Visibility="{Binding IsVisItem}"
                                                     Command="{Binding NewDtlCmd}"  
                                                     Background="Transparent" BorderBrush="Transparent"
                                                     ToolTip="{x:Static lang:Lang.global_btnAdd}">
                                                 <Button.Content>
                                                     <fa:ImageAwesome Icon="PlusCircle" Foreground="Gray" Height="20"/>
                                                 </Button.Content>
-                                            </Button>
+                                            </Button>-->
                                         </StackPanel>
                                         <b:ListViewEx  DockPanel.Dock="Bottom"  ItemsSource="{Binding PurchaseDtlLstData}"                                              
                                               SelectionMode="Single" Tag="ItemLstData"  SelectedItem="{Binding PurchaseDtlLstResult, Mode=TwoWay}"                              
@@ -184,7 +184,7 @@
                                               ScrollViewer.HorizontalScrollBarVisibility="Auto" 
                                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                                              VerticalAlignment="Top" HorizontalAlignment="Left" MinHeight="150" MaxHeight="200"  Margin="0,0,0,5">
+                                              VerticalAlignment="Top" HorizontalAlignment="Left" MinHeight="250" MaxHeight="350"  Margin="0,0,0,5">
                                             <b:ListViewEx.View>
                                                 <GridView>
                                                     <GridViewColumn Header="">
@@ -195,7 +195,7 @@
                                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                                     <Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}"
-                                                                            IsEnabled="{Binding wIsDenyDel, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='Y'}" />
+                                                                            IsEnabled="{Binding wIsDenyDel, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='Y'}" />
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
@@ -205,7 +205,7 @@
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                                    <CheckBox IsChecked="{Binding wIsSerialItem, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False"></CheckBox>
+                                                                    <CheckBox IsChecked="{Binding wIsSerialItem, Converter={convert:BoolYNConverter}}" IsEnabled="False"></CheckBox>
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
@@ -237,7 +237,7 @@
                                                                     <Button Command="{Binding Path=DataContext.editSerialGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_EditPopUp}" HorizontalAlignment="Center"
                                                                             Visibility ="{Binding wIsSerialItem, Converter={StaticResource YesNoToVisibilityConverter}}"
-                                                                            IsEnabled="{Binding wIsDenyDel, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='Y'}"/>
+                                                                            IsEnabled="{Binding wIsDenyDel, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='Y'}"/>
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>

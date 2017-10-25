@@ -145,6 +145,8 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\RequestModels\CustDailyInfoRt.cs" />
+    <Compile Include="Models\RequestModels\EasyBetGameHistRt.cs" />
+    <Compile Include="Models\RequestModels\CustFundOutRt.cs" />
     <Compile Include="Models\RequestModels\GetAgent_ByKeyRt.cs" />
     <Compile Include="Models\RequestModels\GetCustSummaryRt.cs" />
     <Compile Include="Models\RequestModels\NewTelebetRollingRequestRt.cs" />
@@ -155,6 +157,8 @@
     <Compile Include="Models\RequestModels\NewTelebetCustomerRt.cs" />
     <Compile Include="Models\RequestModels\SetCustomerRt.cs" />
     <Compile Include="Models\ResponseModels\CustDailyInfoRp.cs" />
+    <Compile Include="Models\ResponseModels\CustFundOutRp.cs" />
+    <Compile Include="Models\ResponseModels\EasyBetGameHistRp.cs" />
     <Compile Include="Models\ResponseModels\CustPlayExitRp.cs" />
     <Compile Include="Models\ResponseModels\NewTelebetRollingRequestRp.cs" />
     <Compile Include="Models\ResponseModels\UpdateTelebetCustomerRp.cs" />

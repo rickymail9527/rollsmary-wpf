@@ -33,6 +33,7 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 

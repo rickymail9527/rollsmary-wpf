@@ -10,11 +10,13 @@
              xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"   
              xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
              xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
              mc:Ignorable="d" Height="500">
     <local:BaseCore.Resources>
+        <converter:SumValue10KConverter x:Key="SumValue10KConverter" />
         <buc:UcBusyCtrl x:Key="UcBusy"/>
         <Style x:Key="RightAlignStyle" TargetType="TextBlock">
             <Setter Property="TextAlignment" Value="Right" />
@@ -89,9 +91,9 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtBettingMethod}"
                                         DisplayMemberBinding="{Binding wPlayType_Display}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" 
-                                        DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+                                        DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtChip}"
-                                        DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ChipCodeOptLst.Options}}"/>
+                                        DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipCodeOptLst.Options}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}"
                                         DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wCommRate}"

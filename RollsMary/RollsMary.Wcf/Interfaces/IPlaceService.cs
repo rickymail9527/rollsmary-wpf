@@ -355,5 +355,42 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetQuickTranRequestWithLoginUsr")]
         SetQuickTranRequestWithLoginUsrRp SetQuickTranRequestWithLoginUsr(SetQuickTranRequestWithLoginUsrRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTableStaffLst")]
+        GetCustWinLossTableStaffLstRp GetCustWinLossTableStaffLst(GetCustWinLossTableStaffLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTranByCompV2")]
+        GetCustWinLossTranByCompV2Rp GetCustWinLossTranByCompV2(GetCustWinLossTranByCompV2Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranInForPlaceByCageV2")]
+        GetRollTranInForPlaceByCageV2Rp GetRollTranInForPlaceByCageV2(GetRollTranInForPlaceByCageV2Rt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerMemberClub_Company")]
+        GetCustomerMemberClub_CompanyRp GetCustomerMemberClub_Company(GetCustomerMemberClub_CompanyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustWinLossTableStaff")]
+        SetCustWinLossTableStaffRp SetCustWinLossTableStaff(SetCustWinLossTableStaffRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/UpdateCustWinLossRemark_CopyAll")]
+        ResponseModels.SetBaseRp UpdateCustWinLossRemark_CopyAll(UpdateCustWinLossRemark_CopyAllRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessMDContactNotes")]
+        ResponseModels.SetBaseRp SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt);
+
     }
 }

@@ -16,6 +16,8 @@
         mc:Ignorable="d ignore">
     <DockPanel x:Name="spRoot" HorizontalAlignment="Stretch">
         <DockPanel.Resources>
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
         <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtURollingDaily}" Style="{StaticResource Header1Style}" />
@@ -37,7 +39,8 @@
                 </Border>
             </StackPanel>
         </StackPanel>
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding Path=DataView.TotalItemCount, ElementName=ddsRollingDaily, Converter={StaticResource SmallerThanHiddenConverter}, ConverterParameter=0}" >
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding Path=DataView.TotalItemCount, ElementName=ddsRollingDaily, 
+                Converter={converter:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0}" >
             <TextBlock Text="{x:Static lang:Lang.txtRecordCount}" Style="{StaticResource LabelStyle}"/>
             <TextBlock x:Name="txtTotalRecordCount" VerticalAlignment="Center" Text="{Binding wDataRecord}" Margin="0,0,10,0" />
         </StackPanel>

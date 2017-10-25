@@ -16,12 +16,14 @@
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
+    
     <local:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-
         <vm:IsEnabledConverter x:Key="IsEnabledConverter" />
-
+        <converter:AmountConvertor x:Key="AmountConvertor" />
     </local:BaseCore.Resources>
 
     <DockPanel>
@@ -299,7 +301,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="8">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCapital, Converter={StaticResource Amount10kConvertorNoShowZero},TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCapital, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wCapital'}">
                                         </b:TextBoxEx>
                                     </Border>
@@ -311,7 +313,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="8">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wOnTableCapitalAmt, Converter={StaticResource Amount10kConvertorNoShowZero},TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wOnTableCapitalAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wOnTableCapitalAmt'}">
                                         </b:TextBoxEx>
                                     </Border>
@@ -422,8 +424,8 @@
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="13">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch">
-                                            <TextBlock Text="{Binding ForeignTranDtlData.wSettleCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
-                                            <!--<b:TextBoxEx Text="{Binding ForeignTranDtlData.wAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                            <TextBlock Text="{Binding ForeignTranDtlData.wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
+                                            <!--<b:TextBoxEx Text="{Binding ForeignTranDtlData.wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                                  IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wAmount'}">
                                             </b:TextBoxEx>-->
                                             <TextBlock Margin="5,0" Text="{Binding ForeignTranDtlData.wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" />
@@ -519,7 +521,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="17">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <TextBox Text="{Binding ForeignTranDtlData.wCapitalThisGame, Converter={StaticResource Amount10kConvertorNoShowZero},TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <TextBox Text="{Binding ForeignTranDtlData.wCapitalThisGame, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              ToolTip="{x:Static lang:Lang.msgInfoCapitalThisGame}"
                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wCurrentCapital'}"/>
                                     </Border>
@@ -582,7 +584,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="20" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCapitalTemp, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCapitalTemp, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}">
                                         </b:TextBoxEx>
                                     </Border>
                                 </Border>
@@ -840,8 +842,8 @@
                                                     <GridViewColumn Header="{x:Static lang:Lang.wGameStatus}">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <TextBlock Text="{Binding wGameStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" 
-                                                                    Foreground="{Binding wGameStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" />
+                                                                <TextBlock Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" 
+                                                                    Foreground="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" />
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
@@ -927,7 +929,7 @@
                                     </Border>
                                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="1">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <TextBlock Text="{Binding ForeignTranDtlData.wCustCurrCode,Converter={StaticResource StatusToStrConverter} , ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
+                                            <TextBlock Text="{Binding ForeignTranDtlData.wCustCurrCode,Converter={StaticResource OptionConverter} , ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
                                         </Border>
                                     </Border>
                                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="1">
@@ -993,7 +995,7 @@
                                             <GridView>
                                                 <GridView.Columns>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtGameSeq}" DisplayMemberBinding="{Binding wSeqNo}"/>
-                                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.wCapital}" DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtGrpPlace_10k}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.wRollingAmt}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
@@ -1044,7 +1046,7 @@
                                     </Border>
                                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="0">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wRolling, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wRolling, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                                  IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wRolling'}">
                                             </b:TextBoxEx>
                                         </Border>
@@ -1056,7 +1058,7 @@
                                     </Border>
                                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="0">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <TextBox Text="{Binding ForeignTranDtlData.wWinLoss, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                            <TextBox Text="{Binding ForeignTranDtlData.wWinLoss, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                                  IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wWinLoss'}">
                                             </TextBox>
                                         </Border>
@@ -1068,7 +1070,7 @@
                                     </Border>
                                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="0">
                                         <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wPoint, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wPoint, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                                  IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wPoint'}">
                                             </b:TextBoxEx>
                                         </Border>
@@ -1115,7 +1117,7 @@
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
@@ -1127,7 +1129,7 @@
                                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" >
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <b:TextBoxEx Text="{Binding wAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                <b:TextBoxEx Text="{Binding wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                                                      IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledConverter}, ConverterParameter='InOutCash_wAmount'}">
                                                                 </b:TextBoxEx>
                                                             </DataTemplate>
@@ -1235,8 +1237,8 @@
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wInOutType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optForeign:ForeignInOutLst.Options_Exp}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wInOutType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignInOutLst.Options_Exp}}"/>
 
                                                     <GridViewColumn Header="{x:Static lang:Lang.wExpTypeCode}">
                                                         <GridViewColumn.CellTemplate>
@@ -1251,7 +1253,7 @@
                                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" >
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <b:TextBoxEx Text="{Binding wAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                <b:TextBoxEx Text="{Binding wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                                                      IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledConverter}, ConverterParameter='InOutExp_wAmount'}">
                                                                 </b:TextBoxEx>
                                                             </DataTemplate>

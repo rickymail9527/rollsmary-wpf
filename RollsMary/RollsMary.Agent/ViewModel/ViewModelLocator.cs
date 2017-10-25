@@ -79,6 +79,10 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<GroupMarkerSetLstViewModel>();
 
                 SimpleIoc.Default.Register<AgentIdentityLstViewModel>();
+
+                SimpleIoc.Default.Register<MDAccountDataTrackingViewModel>();
+
+                SimpleIoc.Default.Register<Popup.PopupAgentContactListViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
                 SimpleIoc.Default.Register<AgentDtlViewModel>();
@@ -131,6 +135,10 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<GroupMarkerSetLstViewModel>();
 
                 SimpleIoc.Default.Register<AgentIdentityLstViewModel>();
+
+                SimpleIoc.Default.Register<MDAccountDataTrackingViewModel>();
+
+                SimpleIoc.Default.Register<Popup.PopupAgentContactListViewModel>();
             }
 
 
@@ -412,6 +420,21 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+
+        public static MDAccountDataTrackingViewModel MDAccountDataTracking(string pKey) {
+            string _key = Func.Get_RealKey<MDAccountDataTrackingViewModel>(pKey);
+            MDAccountDataTrackingViewModel _vm = ServiceLocator.Current.GetInstance<MDAccountDataTrackingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupAgentContactListViewModel PopupAgentContactList(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupAgentContactListViewModel>(pKey);
+            Popup.PopupAgentContactListViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupAgentContactListViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
             SimpleIoc.Default.Unregister<AgentDtlViewModel>();
@@ -465,6 +488,9 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<GroupMarkerSetLstViewModel>();
 
             SimpleIoc.Default.Unregister<AgentIdentityLstViewModel>();
+
+            SimpleIoc.Default.Unregister<MDAccountDataTrackingViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupAgentContactListViewModel>();
         }
     }
 }

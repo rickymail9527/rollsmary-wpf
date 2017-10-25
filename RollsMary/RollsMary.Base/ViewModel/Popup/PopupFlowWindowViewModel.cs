@@ -634,8 +634,8 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             GridViewColumn _Col_wRefNo = new GridViewColumn { Header = Lang.wRefNo, CellTemplate = Application.Current.FindResource("Flow_Template_RefNo") as DataTemplate };
 
-            GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
-            GridViewColumn _Col_wStatusBPlay = new GridViewColumn { Header = Lang.txtBPlayStatus, DisplayMemberBinding = new Binding("wStatusBPlay") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.BPlay.BPlayStatusLst.Options } };
+            GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wStatusBPlay = new GridViewColumn { Header = Lang.txtBPlayStatus, DisplayMemberBinding = new Binding("wStatusBPlay") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.BPlay.BPlayStatusLst.Options } };
             GridViewColumn _Col_wIOUAmount = new GridViewColumn { Header = Lang.txtIOU10k, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
             GridViewColumn _Col_wAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
             GridViewColumn _Col_wCapitalDepositAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, CellTemplate = Application.Current.FindResource("Flow_Template_CapitalDepositAmt") as DataTemplate };
@@ -643,15 +643,15 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             GridViewColumn _Col_wAgentCode = new GridViewColumn { Header = Lang.global_txtAgent, DisplayMemberBinding = new Binding("wAgentCode_Display") };
             GridViewColumn _Col_wAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wCName") };
-            GridViewColumn _Col_wChipCode = new GridViewColumn { Header = Lang.wChipCode, DisplayMemberBinding = new Binding("wChipCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.ChipCodeTypeLst.Options } };
+            GridViewColumn _Col_wChipCode = new GridViewColumn { Header = Lang.wChipCode, DisplayMemberBinding = new Binding("wChipCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipCodeTypeLst.Options } };
             GridViewColumn _Col_wRolling = new GridViewColumn { Header = Lang.wRollingAmt, DisplayMemberBinding = new Binding("wRolling") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
 
             GridViewColumn _Col_wCustomerID = new GridViewColumn { Header = Lang.wTelbCustomerID, DisplayMemberBinding = new Binding("wCustomerID") };
             GridViewColumn _Col_wCustomerCName = new GridViewColumn { Header = Lang.global_txtCustName, DisplayMemberBinding = new Binding("wCustomerCName") };
 
-            GridViewColumn _Col_wTranType_Chip = new GridViewColumn { Header = Lang.wType, DisplayMemberBinding = new Binding("wTranType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.ChipTranTypeLst.Options } };
+            GridViewColumn _Col_wTranType_Chip = new GridViewColumn { Header = Lang.wType, DisplayMemberBinding = new Binding("wTranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipTranTypeLst.Options } };
             GridViewColumn _Col_wCashChip = new GridViewColumn { Header = Lang.global_txtAmount10k, DisplayMemberBinding = new Binding("wCashChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
-            GridViewColumn _Col_wRollTypeCode = new GridViewColumn { Header = Lang.txtCapitalType, DisplayMemberBinding = new Binding("wRollTypeCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.RollTypeCodeLst.Options } };
+            GridViewColumn _Col_wRollTypeCode = new GridViewColumn { Header = Lang.txtCapitalType, DisplayMemberBinding = new Binding("wRollTypeCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.RollTypeCodeLst.Options } };
             switch (pFunctionCd) {
                 case "BPLAY_DTL":
                     _GridView.Columns.Add(_Col_wRefNo);

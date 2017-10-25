@@ -60,7 +60,7 @@
                                                     Header="{x:Static lang:Lang.wCName}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wGiftName}" 
                                                     Header="{x:Static lang:Lang.txtGift}" />
-                        <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" 
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.global_txtTypeCode}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding wValue, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                     Header="{x:Static lang:Lang.wValue}" />

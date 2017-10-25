@@ -31,6 +31,14 @@
         public const string APPLICATIONFORM = "APPLICATIONFORM";
         public const string AGENTEXTMEMBERSHIPDTL = "AGENTEXTMEMBERSHIPDTL";
 
+
+        public const string UCMDAGENTLIST = "UCMDAGENTLIST";
+        public const string UCMDNEWASSIGNLIST = "UCMDNEWASSIGNLIST";
+        public const string UCMDTRANSFERLIST = "UCMDTRANSFERLIST";
+        public const string POPUPAGENTCONTACTLIST = "POPUPAGENTCONTACTLIST";
+        public const string UCMDAGENTTRIPLIST = "UCMDAGENTTRIPLIST";
+        public const string POPUPTEAMMEMBERLIST = "POPUPTEAMMEMBERLIST";
+
         //Place
         public const string PLACE = "PLACE";
         public const string PLACE_CUST = "PLACE_CUST";
@@ -41,6 +49,10 @@
         public const string PLACE_FLOOR_PLAN = "PLACE_FLOOR_PLAN";
         public const string OPERATINGAPPROVAL = "OPERATINGAPPROVAL";
         public const string PLACE_NOTIFYAPPROVAL = "PLACE_NOTIFYAPPROVAL";
+        public const string POP_CUSTOMERTRAVEL = "POP_CUSTOMERTRAVEL";
+        public const string POP_CUSTOMERADDTRAVEL = "POP_CUSTOMERADDTRAVEL";
+        public const string PLACEMANAGEMENT = "PLACEMANAGEMENT";
+        public const string POP_CUSTOMERINFO = "POP_CUSTOMERINFO";
         public const string PLACE_FOLLOWSTAFF = "PLACE_FOLLOWSTAFF";
         public const string PLACE_MDCONTACTNOTES = "PLACE_MDCONTACTNOTES";
 
@@ -165,6 +177,7 @@
         public const string POPUPCUSTOMERREMARK = "POPUPCUSTOMERREMARK";
         public const string COMPWINLOSSTRANDTL = "COMPWINLOSSTRANDTL";
         public const string COMPWINLOSSTRANLST = "COMPWINLOSSTRANLST";
+        public const string CUSTWINLOSSTABLESTAFF = "CUSTWINLOSSTABLESTAFF";
 
         public const string EVOUCHERLST = "EVOUCHERLST";
         //Master
@@ -537,6 +550,9 @@
         //SMS查詢(電投)-add
         public const string TELBSMSENQUIRY = "TELBSMSENQUIRY";
 
+        //SMS查詢(CRM)
+        public const string CRMSMSENQUIRY = "CRMSMSENQUIRY";
+
         //
 
         // Operate
@@ -884,6 +900,8 @@
         public const string MDMTHREPORT = "MDMTHREPORT";
         public const string MDWINLOSS = "MDWINLOSS";
         public const string AGENTMDLST = "AGENTMDLST";
+        public const string MD_ACCOUNTDATAANALYSIS = "MD_ACCOUNTDATAANALYSIS";
+        public const string MD_ACCOUNTDATATRACKING = "MD_ACCOUNTDATATRACKING";
 
         // Show Ticket Booking
         public const string BOOKINGSHOWTICKETLST = "BOOKINGSHOWTICKETLST";

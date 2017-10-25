@@ -37,15 +37,9 @@ namespace RollsMary.Agent.ViewModel.UserControls {
         public UcPopUpControlObject UcPopUpControlObject = new UcPopUpControlObject();
 
         public virtual void Pop_Page(object pValue) {
-
-
-
             UcPopUpControlObject.pPage = (pValue as object[])[0].ToString();
             UcPopUpControlObject.pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
             UcPopUpControlObject.pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
-
-            #region Grid Template
-            #endregion
         }
 
 
@@ -103,7 +97,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             GridViewColumn _Col_wExpDesc = new GridViewColumn { Header = Lang.wExpDesc, DisplayMemberBinding = new Binding("wExpDesc") };
             GridViewColumn _Col_wUnit = new GridViewColumn { Header = Lang.wUnit, DisplayMemberBinding = new Binding("wUnit") };
             GridViewColumn _Col_wRoomCfmCode = new GridViewColumn { Header = Lang.wRoomCfmCode, DisplayMemberBinding = new Binding("wRoomCfmCode") };
-            GridViewColumn _Col_wChipCode = new GridViewColumn { Header = Lang.global_txtChip, DisplayMemberBinding = new Binding("wChipCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.ChipCodeOptLst.Options } };
+            GridViewColumn _Col_wChipCode = new GridViewColumn { Header = Lang.global_txtChip, DisplayMemberBinding = new Binding("wChipCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipCodeOptLst.Options } };
             GridViewColumn _Col_wYearMth = new GridViewColumn { Header = Lang.txtYearMth, DisplayMemberBinding = new Binding("wYearMth") };
             GridViewColumn _Col_wSettleAmt_CurMthEnd_Inst = new GridViewColumn { Header = Lang.txtCurrentSettleAmt_MthEnd_Inst, DisplayMemberBinding = new Binding("wSettleAmt_CurMthEnd_Inst") { Converter = new ProperDecimalConverter(), ConverterParameter = "N2" } };
             GridViewColumn _Col_wExpirePeriod = new GridViewColumn { Header = Lang.wExpirePeriod, DisplayMemberBinding = new Binding("wExpirePeriod") };
@@ -180,12 +174,12 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             GridViewColumn _Col_wHoldIOUOutstandingDiff = new GridViewColumn { Header = Lang.wHoldIOUOutstandingDiff_10K, DisplayMemberBinding = new Binding("wHoldIOUOutstandingDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             //Type
-            GridViewColumn _Col_wIOUType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wIOUType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.IOUTypeLst.Options } };
-            GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
-            GridViewColumn _Col_wCurCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
-            GridViewColumn _Col_wTranType_Chip = new GridViewColumn { Header = Lang.wType, DisplayMemberBinding = new Binding("wTranType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.ChipTranTypeLst.Options } };
-            GridViewColumn _Col_wTranType_IOU = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wTranType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.IOUTranTypeLst.Options_IOU } };
-            GridViewColumn _Col_wMType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wMType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.AgentSummaryMTypeLst.Options } };
+            GridViewColumn _Col_wIOUType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wIOUType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.IOUTypeLst.Options } };
+            GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wCurCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wTranType_Chip = new GridViewColumn { Header = Lang.wType, DisplayMemberBinding = new Binding("wTranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipTranTypeLst.Options } };
+            GridViewColumn _Col_wTranType_IOU = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wTranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.IOUTranTypeLst.Options_IOU } };
+            GridViewColumn _Col_wMType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wMType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentSummaryMTypeLst.Options } };
 
             //集團
             GridViewColumn _Col_wBAmount = new GridViewColumn { Header = Lang.wBAmount_10k, DisplayMemberBinding = new Binding("wBAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -301,7 +295,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             GridColumn _Dev_Col_wExpDesc = new GridColumn { Header = Lang.wExpDesc, Binding = new Binding("wExpDesc") };
             GridColumn _Dev_Col_wUnit = new GridColumn { Header = Lang.wUnit, Binding = new Binding("wUnit") };
             GridColumn _Dev_Col_wRoomCfmCode = new GridColumn { Header = Lang.wRoomCfmCode, Binding = new Binding("wRoomCfmCode") };
-            GridColumn _Dev_Col_wChipCode = new GridColumn { Header = Lang.global_txtChip, Binding = new Binding("wChipCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.ChipCodeOptLst.Options } };
+            GridColumn _Dev_Col_wChipCode = new GridColumn { Header = Lang.global_txtChip, Binding = new Binding("wChipCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipCodeOptLst.Options } };
             GridColumn _Dev_Col_wYearMth = new GridColumn { Header = Lang.txtYearMth, Binding = new Binding("wYearMth") };
             GridColumn _Dev_Col_wSettleAmt_CurMthEnd_Inst = new GridColumn { Header = Lang.txtCurrentSettleAmt_MthEnd_Inst, Binding = new Binding("wSettleAmt_CurMthEnd_Inst") { Converter = new ProperDecimalConverter(), ConverterParameter = "N2" } };
             GridColumn _Dev_Col_wExpirePeriod = new GridColumn { Header = Lang.wExpirePeriod, Binding = new Binding("wExpirePeriod") };
@@ -373,12 +367,12 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             GridColumn _Dev_Col_wOutstanding_V2_Store = new GridColumn { Header = Lang.wPendingAmount, Binding = new Binding("wOutstanding_Store") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
 
             //Type
-            GridColumn _Dev_Col_wIOUType = new GridColumn { Header = Lang.global_txtTypeCode, Binding = new Binding("wIOUType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.IOUTypeLst.Options } };
-            GridColumn _Dev_Col_wCurrCode = new GridColumn { Header = Lang.global_txtCurrCode, Binding = new Binding("wCurrCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
-            GridColumn _Dev_Col_wCurCode = new GridColumn { Header = Lang.global_txtCurrCode, Binding = new Binding("wCurCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
-            GridColumn _Dev_Col_wTranType_Chip = new GridColumn { Header = Lang.wType, Binding = new Binding("wTranType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.ChipTranTypeLst.Options } };
-            GridColumn _Dev_Col_wTranType_IOU = new GridColumn { Header = Lang.global_txtTypeCode, Binding = new Binding("wTranType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.IOUTranTypeLst.Options_IOU } };
-            GridColumn _Dev_Col_wMType = new GridColumn { Header = Lang.global_txtTypeCode, Binding = new Binding("wMType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.AgentSummaryMTypeLst.Options } };
+            GridColumn _Dev_Col_wIOUType = new GridColumn { Header = Lang.global_txtTypeCode, Binding = new Binding("wIOUType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.IOUTypeLst.Options } };
+            GridColumn _Dev_Col_wCurrCode = new GridColumn { Header = Lang.global_txtCurrCode, Binding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridColumn _Dev_Col_wCurCode = new GridColumn { Header = Lang.global_txtCurrCode, Binding = new Binding("wCurCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridColumn _Dev_Col_wTranType_Chip = new GridColumn { Header = Lang.wType, Binding = new Binding("wTranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipTranTypeLst.Options } };
+            GridColumn _Dev_Col_wTranType_IOU = new GridColumn { Header = Lang.global_txtTypeCode, Binding = new Binding("wTranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.IOUTranTypeLst.Options_IOU } };
+            GridColumn _Dev_Col_wMType = new GridColumn { Header = Lang.global_txtTypeCode, Binding = new Binding("wMType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentSummaryMTypeLst.Options } };
 
             //集團
             GridColumn _Dev_Col_wBAmount = new GridColumn { Header = Lang.wBAmount_10k, Binding = new Binding("wBAmount") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
@@ -396,6 +390,16 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             GridColumn _Dev_Col_wForeignNonOutstandingExpire = new GridColumn { Header = Lang.wForeignNonOutstandingExpire, Binding = new Binding("wForeignNonOutstandingExpire") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
             GridColumn _Dev_Col_wForeignOutstandingExpire = new GridColumn { Header = Lang.wForeignOutstandingExpire, Binding = new Binding("wForeignOutstandingExpire") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
             GridColumn _Dev_Col_wLastContactDate = new GridColumn { Header = "", CellTemplate = Application.Current.FindResource("Template_PaymentSolution_Date") as DataTemplate };
+
+            //還款方案Dtl
+            GridViewColumn _Col_wIOUOverdue = new GridViewColumn { Header = Lang.wIOUOutstandingExpire, DisplayMemberBinding = new Binding("wIOUOverdue") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wPenalty = new GridViewColumn { Header = Lang.wPenalty, DisplayMemberBinding = new Binding("wPenalty") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wIOUOutstanding = new GridViewColumn { Header = Lang.wIOUOutstanding, DisplayMemberBinding = new Binding("wIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wIOUOutstandingF = new GridViewColumn { Header = Lang.wIOUOutstandingF, DisplayMemberBinding = new Binding("wIOUOutstandingF") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wIOUOutstandingY = new GridViewColumn { Header = Lang.wIOUOutstandingY, DisplayMemberBinding = new Binding("wIOUOutstandingY") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wIOUOutstadningTTL = new GridViewColumn { Header = Lang.wTotMarkerOutstandingAmt, DisplayMemberBinding = new Binding("wIOUOutstadningTTL") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wSolution = new GridViewColumn { Header = Lang.wSolution, CellTemplate = Application.Current.FindResource("Template_PaymentSolution_wSolution") as DataTemplate };
+            GridViewColumn _Col_wLabel = new GridViewColumn { Header = Lang.wLabel, CellTemplate = Application.Current.FindResource("Template_PaymentSolution_wLabel") as DataTemplate };
 
             //PopCS_CA_Rolling
             GridColumn _Dev_Col_wRollAmt = new GridColumn { Header = Lang.wRollingAmt, Binding = new Binding("wRolling") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
@@ -553,6 +557,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wDrinkNonShareOrg);
                     _GridView.Columns.Add(_Col_wDrinkGrpStr);
                     break;
+
                 case "PopPaymentMethod":
                     _GridView.Columns.Add(_Col_wAgentCode);
                     _GridView.Columns.Add(_Col_wAgentCName);
@@ -567,6 +572,21 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wLastContactDate);
 
                     break;
+
+                case "PopPaymentMethodDtl":
+                    _GridView.Columns.Add(_Col_wDate);
+                    _GridView.Columns.Add(_Col_wIOUOverdue);
+                    _GridView.Columns.Add(_Col_wPenalty);
+                    _GridView.Columns.Add(_Col_wIOUOutstanding);
+                    _GridView.Columns.Add(_Col_wIOUOutstandingF);
+                    _GridView.Columns.Add(_Col_wIOUOutstandingY);
+                    _GridView.Columns.Add(_Col_wIOUOutstadningTTL);
+                    _GridView.Columns.Add(_Col_wSolution);
+                    _GridView.Columns.Add(_Col_wLabel);
+                    _GridView.Columns.Add(_Col_wUpdByCName);
+
+                    break;
+
                 case "PopCS_CI_SO_Amount":
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCapitalAmt);
@@ -810,14 +830,14 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                     pValueObj.pRecord.ToString();
                     CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
                                         "",
-                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = pValueObj.pValue, pCardCodeIn = ((GetAgentCardInfoResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "I" },
+                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = pValueObj.pValue, pCardCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "I" },
                                         true,
                                         ActionType.NONE);
                     break;
                 case "PopGetExpTranByAgentCage_Ext":
                     CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
                                         "",
-                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = pValueObj.pValue, pCardCodeIn = ((GetAgentCardInfoResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "E" },
+                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = pValueObj.pValue, pCardCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "E" },
                                         true,
                                         ActionType.NONE);
                     break;
@@ -1007,6 +1027,14 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                                         new ModelBase() { bAgentCodeIn = pValueObj.pValue, bData = (List<GetAgentSummary_PaymentSolutionResult>)pValueObj.pObject },
                                         true,
                                         ActionType.NONE);
+                    break;
+
+                case "PopPaymentMethodDtl":
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>((List<GetAgentSummary_PaymentSolutionDtlResult>)pValueObj.pObject),
+                        pTitle = Lang.txtDetailInfo
+                    });
                     break;
 
                 case "PopCS_CI_SO_Amount":

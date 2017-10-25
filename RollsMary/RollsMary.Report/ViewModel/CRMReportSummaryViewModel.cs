@@ -416,6 +416,8 @@ namespace RollsMary.Report.ViewModel {
                             //建議在mParam表添加一個字段：wSelectAll（是否全部選中）
                             if (list.wTextBlock == Lang.wStrCntRequestedForBooking)
                                 list.wListBoxOption.ForEach(item => item.IsSelected = true);
+                            else if (list.wTextBlock == Lang.txtBookingType)//全選預訂類型
+                                list.wListBoxOption.ForEach(item => item.IsSelected = true);
 
                             this.InsertMutiListBoxs.Add(list);
                             this.IsMutiListBoxVisible = true;

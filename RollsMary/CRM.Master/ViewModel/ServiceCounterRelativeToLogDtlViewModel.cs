@@ -212,7 +212,7 @@ namespace CRM.Master.ViewModel {
                 GetCounterLogLstResult result = ParamIn.bData as GetCounterLogLstResult;
                 ServiceCounter = result.wCounterName;
                 ServiceCounterNo = result.wCounterCode;
-                WStatusName = ParamIn.bFlowCd;
+                WStatusName = result.wLogStatus.ToString();
                 ServiceDate = ParamIn.bGuid; //DateTime.Now.ToString("yyyy-MM-dd");
                 ServiceCounterNo = result.wCompNo.ToString();
                 wTime = result.wEventDateTime.ToString("HH:mm:ss");

@@ -39,7 +39,6 @@
                     <convert:CRMLocationConverter x:Key="LocationConverterKey" />
                     <convert:CRMDateConverter x:Key="DateConverterKey" />
                     <convert:CRMLineGrpUsrConverter x:Key="CRMLineGrpUsrConverterKey" />
-                    <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
                     <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
                     <convert:CRMVoucherStatusIsDisableConverter x:Key="VoucherStatusIsDisableConverter" />
                 </DockPanel.Resources>

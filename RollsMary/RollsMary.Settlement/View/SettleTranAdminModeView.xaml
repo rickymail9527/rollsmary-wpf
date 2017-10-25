@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -144,7 +144,7 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wPaidShift}" 
                                                     Header="{x:Static lang:Lang.wShift}"/>
 
-                        <GridViewColumn DisplayMemberBinding="{Binding wPaidDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE} }" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wPaidDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE} }" 
                                                     Header="{x:Static lang:Lang.wPaidDt}"/>
 
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCustomerGroup_ST}">
@@ -176,7 +176,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                        <CheckBox IsEnabled="False" IsChecked="{Binding Path=wAuthBy, Converter={StaticResource IsStrNotEmptyConverter}}"/>
+                                        <CheckBox IsEnabled="False" IsChecked="{Binding Path=wAuthBy, Converter={converter:ComparisonConverter CompareType=NullOrEmpty, IsInverse=True}}"/>
                                         <TextBlock Text="{Binding wAuthByCName}" />
                                     </StackPanel>
                                 </DataTemplate>
@@ -187,14 +187,14 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                        <CheckBox IsEnabled="False" IsChecked="{Binding Path=wIVRAuthBy, Converter={StaticResource IsStrNotEmptyConverter}}"/>
+                                        <CheckBox IsEnabled="False" IsChecked="{Binding Path=wIVRAuthBy, Converter={converter:ComparisonConverter CompareType=NullOrEmpty, IsInverse=True}}"/>
                                         <TextBlock Text="{Binding wIVRAuthByCName}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn DisplayMemberBinding="{Binding wIVRAuthDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wIVRAuthDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.wIVRAuthDt}"/>
                     </GridView>
                 </b:ListViewEx.View>

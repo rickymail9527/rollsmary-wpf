@@ -9,6 +9,7 @@
             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base" 
             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
             xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
             mc:Ignorable="d" 
@@ -18,6 +19,7 @@
         <Style x:Key="RightAlignStyle" TargetType="TextBlock">
             <Setter Property="TextAlignment" Value="Right" />
         </Style>
+        <converter:ByteToBitmapImageConverter x:Key="ByteToBitmapImageConverter" />
     </local:BaseCore.Resources>
     <DockPanel>
         <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
@@ -266,7 +268,8 @@
                                                     <GridViewColumn Header="{x:Static lang:Lang.txtVouDebitAmt}" >
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <inputTookkit:LongUpDown Minimum="-99999999999" Maximum="99999999999" FormatString="{x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}" Value="{Binding wDebitAmt,Mode=TwoWay,UpdateSourceTrigger=LostFocus,Converter={StaticResource ZeroToNullConverter}}" MinWidth="40" Width="110">
+                                                                <inputTookkit:LongUpDown Minimum="-99999999999" Maximum="99999999999" FormatString="{x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}" 
+                                                                            Value="{Binding wDebitAmt,Mode=TwoWay,UpdateSourceTrigger=LostFocus,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Null}}, ConverterParameter=0}" MinWidth="40" Width="110">
                                                                     <i:Interaction.Triggers>
                                                                         <!--<i:EventTrigger EventName="ValueChanged">
                                                                             <i:InvokeCommandAction Command="{Binding Path=DataContext.DebitAmtValueChangedCommand,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
@@ -295,7 +298,8 @@
                                                     <GridViewColumn Header="{x:Static lang:Lang.txtVouCreditAmt}" >
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <inputTookkit:LongUpDown Minimum="-99999999999" Maximum="99999999999" FormatString="{x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}" Value="{Binding wCreditAmt,Mode=TwoWay,UpdateSourceTrigger=LostFocus,Converter={StaticResource ZeroToNullConverter}}" MinWidth="40" Width="110">
+                                                                <inputTookkit:LongUpDown Minimum="-99999999999" Maximum="99999999999" FormatString="{x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}" 
+                                                                            Value="{Binding wCreditAmt,Mode=TwoWay,UpdateSourceTrigger=LostFocus,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Null}}, ConverterParameter=0}" MinWidth="40" Width="110">
                                                                     <i:Interaction.Triggers>
                                                                         <!--<i:EventTrigger EventName="ValueChanged">
                                                                             <i:InvokeCommandAction Command="{Binding Path=DataContext.CreditAmtValueChangedCommand,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
@@ -364,7 +368,7 @@
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="3">
-                                                                    <TextBlock MinWidth="60" Text="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                                                    <TextBlock MinWidth="60" Text="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>

@@ -1077,10 +1077,10 @@ namespace RollsMary.SMS.SMSOperateDbService {
         System.Threading.Tasks.Task<string> SetProcessSMSAsync(RollsMary.Share.Models.SMS.SetProcessSMSModel pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISMSOperateDbService/SetTransferSMS", ReplyAction="http://tempuri.org/ISMSOperateDbService/SetTransferSMSResponse")]
-        RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp SetTransferSMS(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRt pRt, bool pIsResend);
+        RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp SetTransferSMS(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRt pRt, bool pIsResend, bool pIsSMSPreview);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISMSOperateDbService/SetTransferSMS", ReplyAction="http://tempuri.org/ISMSOperateDbService/SetTransferSMSResponse")]
-        System.Threading.Tasks.Task<RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp> SetTransferSMSAsync(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRt pRt, bool pIsResend);
+        System.Threading.Tasks.Task<RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp> SetTransferSMSAsync(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRt pRt, bool pIsResend, bool pIsSMSPreview);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1118,12 +1118,12 @@ namespace RollsMary.SMS.SMSOperateDbService {
             return base.Channel.SetProcessSMSAsync(pRt);
         }
         
-        public RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp SetTransferSMS(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRt pRt, bool pIsResend) {
-            return base.Channel.SetTransferSMS(pRt, pIsResend);
+        public RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp SetTransferSMS(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRt pRt, bool pIsResend, bool pIsSMSPreview) {
+            return base.Channel.SetTransferSMS(pRt, pIsResend, pIsSMSPreview);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp> SetTransferSMSAsync(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRt pRt, bool pIsResend) {
-            return base.Channel.SetTransferSMSAsync(pRt, pIsResend);
+        public System.Threading.Tasks.Task<RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp> SetTransferSMSAsync(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRt pRt, bool pIsResend, bool pIsSMSPreview) {
+            return base.Channel.SetTransferSMSAsync(pRt, pIsResend, pIsSMSPreview);
         }
     }
 }

@@ -64,19 +64,13 @@ namespace CRM.Master.ViewModel {
         private ObservableCollection<Option> __hotelLst;
         public ObservableCollection<Option> HotelLst {
             get { return this.__hotelLst; }
-            set {
-                Set(() => HotelLst, ref __hotelLst, value);
-                RaisePropertyChanged("HotelLst");
-            }
+            set { Set(() => HotelLst, ref __hotelLst, value); }
         }
 
         private GetHotelRoom_MasterResult __HotelRoomResultData;
         public GetHotelRoom_MasterResult HotelRoomResultData {
             get { return __HotelRoomResultData; }
-            set {
-                Set(() => HotelRoomResultData, ref __HotelRoomResultData, value);
-                RaisePropertyChanged("HotelRoomResultData");
-            }
+            set { Set(() => HotelRoomResultData, ref __HotelRoomResultData, value); }
         }
 
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
@@ -158,7 +152,7 @@ namespace CRM.Master.ViewModel {
                     HotelRoomResultData.wJname = _hotelRoomResult.wJname;
                     HotelRoomResultData.wThname = _hotelRoomResult.wThname;
                     HotelRoomResultData.wKname = _hotelRoomResult.wKname;
-
+                    HotelRoomResultData.wRoomCode = _hotelRoomResult.wRoomCode;
                     HotelRoomResultData.wRemarks = _hotelRoomResult.wRemarks;
                     HotelRoomResultData.wSeqNo = _hotelRoomResult.wSeqNo;
                     HotelRoomResultData.wStatus = _hotelRoomResult.wStatus;
@@ -209,10 +203,10 @@ namespace CRM.Master.ViewModel {
             if (HotelRoomResultData.wHotelRid.Equals(0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.msgHotelNameError)));
                 return false;
-            } else if (string.IsNullOrEmpty(HotelRoomResultData.wRoomCode) || HotelRoomResultData.wRoomCode.Trim() == "") {
+            } else if (string.IsNullOrWhiteSpace(HotelRoomResultData.wRoomCode)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wCode)));
                 return false;
-            } else if (string.IsNullOrEmpty(HotelRoomResultData.wName) || HotelRoomResultData.wName.Trim() == "") {
+            } else if (string.IsNullOrWhiteSpace(HotelRoomResultData.wName)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wName)));
                 return false;
             } else if (SequenceNo == null) {

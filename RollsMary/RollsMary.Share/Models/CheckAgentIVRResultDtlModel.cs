@@ -4,5 +4,7 @@
         public string tel_code { get; set; }
         public string tel { get; set; }
         public string status { get; set; }
+        public string wCName { get; set; }
+        public string wType { get; set; }
     }
 }

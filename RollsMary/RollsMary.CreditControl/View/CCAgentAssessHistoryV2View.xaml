@@ -48,7 +48,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
 
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.wDept}" DisplayMemberBinding="{Binding wDept, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" />-->
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.wDept}" DisplayMemberBinding="{Binding wDept, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" />-->
                             <GridViewColumn Header="{x:Static lang:Lang.txtAgentAssess}" CellTemplate="{StaticResource Template_Remark}"/>
                         </GridView>
                     </b:ListViewEx.View>

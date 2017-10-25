@@ -143,7 +143,7 @@
                                         <b:ListViewEx.View>
                                             <GridView>
                                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" CellTemplate="{StaticResource Template_AgentCardCodeDisplay}"/>
-                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
                                                 <GridViewColumn Header="{x:Static lang:Lang.Capital}" DisplayMemberBinding="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                 <GridViewColumn Header="{x:Static lang:Lang.wRolling}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                             </GridView>

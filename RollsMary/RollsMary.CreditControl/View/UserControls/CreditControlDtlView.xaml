@@ -19,6 +19,7 @@
         xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
         xmlns:ccctl="clr-namespace:RollsMary.CreditControl.View.UserControls"
         xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
 	    mc:Ignorable="d ignore"
         d:DesignWidth="2000" d:DesignHeight="2500">
     <base:BaseCore.Resources>
@@ -26,6 +27,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl1"/>
             <uc:UcBusyCtrl x:Key="BusyCtrl2"/>
             <uc:UcBusyCtrl x:Key="BusyCtrl3"/>
@@ -34,7 +37,7 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl6"/>
             <uc:UcBusyCtrl x:Key="BusyCtrl7"/>
             <uc:UcBusyCtrl x:Key="BusyCtrl8"/>
-
+            <converter:AreValuesAllEqualConverter x:Key="AreValuesAllEqualConverter" />
             <Style x:Key="BorderStyle_BookMark" TargetType="Border">
                 <Setter Property="Width" Value="36" />
                 <Setter Property="BorderThickness" Value="2" />
@@ -557,7 +560,7 @@
                                                 <StackPanel Orientation="Horizontal">
                                                     <Button x:Name="btnPopupFollowGroup1" Content="{Binding CreditControlAgent.wMainResponseStaff}" Style="{StaticResource FlatButtonStyle}"
                                                 HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding CreditControlAgent.wMainResponseStaff,Converter={StaticResource HideEmptyStrConverter}}">
+                                                Visibility="{Binding CreditControlAgent.wMainResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
                                                         <Button.Triggers>
                                                             <EventTrigger RoutedEvent="Button.Click">
                                                                 <BeginStoryboard>
@@ -589,10 +592,10 @@
                                                             </StackPanel>
                                                         </Border>
                                                     </Popup>
-                                                    <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding CreditControlAgent.wBdGroup,Converter={StaticResource HideEmptyStrConverter}}" />
+                                                    <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding CreditControlAgent.wBdGroup,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
                                                     <Button x:Name="btnPopupFollowGroup2" Content="{Binding CreditControlAgent.wBdGroup}" Style="{StaticResource FlatButtonStyle}"
                                                 HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding CreditControlAgent.wBdGroup,Converter={StaticResource HideEmptyStrConverter}}">
+                                                Visibility="{Binding CreditControlAgent.wBdGroup,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
                                                         <Button.Triggers>
                                                             <EventTrigger RoutedEvent="Button.Click">
                                                                 <BeginStoryboard>
@@ -624,10 +627,10 @@
                                                             </StackPanel>
                                                         </Border>
                                                     </Popup>
-                                                    <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding CreditControlAgent.wMarketResponseStaff,Converter={StaticResource HideEmptyStrConverter}}" />
+                                                    <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding CreditControlAgent.wMarketResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
                                                     <Button x:Name="btnPopupFollowGroup3" Content="{Binding CreditControlAgent.wMarketResponseStaff}" Style="{StaticResource FlatButtonStyle}"
                                                 HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding CreditControlAgent.wMarketResponseStaff,Converter={StaticResource HideEmptyStrConverter}}">
+                                                Visibility="{Binding CreditControlAgent.wMarketResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
                                                         <Button.Triggers>
                                                             <EventTrigger RoutedEvent="Button.Click">
                                                                 <BeginStoryboard>
@@ -659,10 +662,10 @@
                                                             </StackPanel>
                                                         </Border>
                                                     </Popup>
-                                                    <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding CreditControlAgent.wOverseaResponseStaff,Converter={StaticResource HideEmptyStrConverter}}" />
+                                                    <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding CreditControlAgent.wOverseaResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
                                                     <Button x:Name="btnPopupFollowGroup4" Content="{Binding CreditControlAgent.wOverseaResponseStaff}" Style="{StaticResource FlatButtonStyle}"
                                                 HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding CreditControlAgent.wOverseaResponseStaff,Converter={StaticResource HideEmptyStrConverter}}">
+                                                Visibility="{Binding CreditControlAgent.wOverseaResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
                                                         <Button.Triggers>
                                                             <EventTrigger RoutedEvent="Button.Click">
                                                                 <BeginStoryboard>
@@ -1034,7 +1037,7 @@
                                                                         <TextBlock Text="{Binding RowData.Row.wAgentCode_Display}" />
                                                                     </Border>
                                                                     <DataTemplate.Triggers>
-                                                                        <DataTrigger Binding="{Binding RowData.Row.wIsDirectCreditAcc, Converter={StaticResource CharYOrNToBoolConverter}}" Value="True">
+                                                                        <DataTrigger Binding="{Binding RowData.Row.wIsDirectCreditAcc, Converter={converter:BoolYNConverter}}" Value="True">
                                                                             <Setter TargetName="grid" Property="Background" Value="LightGreen"/>
                                                                         </DataTrigger>
                                                                     </DataTemplate.Triggers>
@@ -1305,7 +1308,7 @@
                                                                     </GridViewColumn.CellTemplate>
                                                                 </GridViewColumn>
                                                                 <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
-                                                                <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wType,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DocumentTypeLst.Options}}" />
+                                                                <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DocumentTypeLst.Options}}" />
                                                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="300">
                                                                     <GridViewColumn.CellTemplate>
                                                                         <DataTemplate>
@@ -1356,7 +1359,7 @@
                                                                 </GridViewColumn>
 
                                                                 <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtCreditAppointmentStatus}" DisplayMemberBinding="{Binding wType,Converter={StaticResource StatusToStrConverter}, 
+                                                                <GridViewColumn Header="{x:Static lang:Lang.txtCreditAppointmentStatus}" DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter}, 
                                                                                     ConverterParameter={x:Static opt:CreidtControlAppointmentTypeLst.Options}}" />
                                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtAmount}">
                                                                     <GridViewColumn.CellTemplate>
@@ -1516,7 +1519,7 @@
                                                         <TextBlock Style="{StaticResource LabelStyle}">
                                                             <Run Text="{x:Static lang:Lang.txtLastNoticeDate}"/>
                                                             <Run Text=": "/>
-                                                            <Run Text="{Binding wLastNoticeDate,Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                                            <Run Text="{Binding wLastNoticeDate,Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
                                                         </TextBlock>
                                                     </StackPanel>
                                                 </StackPanel>
@@ -1584,7 +1587,7 @@
                                                 <!--wTitle-->
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtArea}" DisplayMemberBinding="{Binding wTitle}" />
                                                 <!--wCurrCName-->
-                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                                                 <!--wBAmount  存卡-->
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.wRolling}">
                                                     <GridViewColumn.CellTemplate>
@@ -1647,7 +1650,7 @@
                                           b:GridViewSort.PagerObj="{Binding ElementName=pvAllIOUTrace}">
                                                     <b:ListViewEx.View>
                                                         <GridView>
-                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtComp}" DisplayMemberBinding="{Binding wCompCName}" />
                                                             <!--<GridViewColumn Header="{x:Static lang:Lang.global_txtComp}" DisplayMemberBinding="{Binding wCageCName}" />-->
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtRefNo}" CellTemplate="{StaticResource Template_IOURefNo}" />
@@ -1657,7 +1660,7 @@
                                                             <GridViewColumn Header="" DisplayMemberBinding="{Binding wTypeDesc}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtHKAmount10k}" DisplayMemberBinding="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtIOUAmount_10K}" DisplayMemberBinding="{Binding wGroupAllTotal_Real, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}" CellTemplate="{StaticResource Template_Remark}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtUpdBy}" DisplayMemberBinding="{Binding wUserCName}" />
@@ -1705,12 +1708,12 @@
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCapitalRemark}" CellTemplate="{StaticResource Template_CapitalRemark}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtLeaveRemark}" CellTemplate="{StaticResource Template_LeaveRemark}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}" CellTemplate="{StaticResource Template_Remark}" />
-                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wStartTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
-                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wEndTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wStartTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wEndTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wWinLossHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}" DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PlayTypeLst.Options}}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}" DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeLst.Options}}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtBPlayRefNo2}" DisplayMemberBinding="{Binding wRefNoBPlay}" />
-                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCustWinLoss}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                         </GridView>
                                                     </b:ListViewEx.View>
@@ -2266,7 +2269,7 @@
                                                 <TextBlock Text="{x:Static lang:Lang.wDate}" Style="{StaticResource LabelStyle}" />
                                                 <TextBox Text="{Binding MarkerAnalysis.wLstMarkerDate, StringFormat='yyyy-MM-dd'}" Style="{StaticResource TextBoxStyle}" IsEnabled="False"/>
                                                 <TextBlock Text="{x:Static lang:Lang.wCurrCodeName}" Style="{StaticResource LabelStyle}" />
-                                                <TextBox Text="{Binding MarkerAnalysis.wLstMarkerCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextBoxStyle}"  IsEnabled="False"/>
+                                                <TextBox Text="{Binding MarkerAnalysis.wLstMarkerCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextBoxStyle}"  IsEnabled="False"/>
                                                 <TextBlock Text="{x:Static lang:Lang.Amount}" Style="{StaticResource LabelStyle}" />
                                                 <TextBox Text="{Binding MarkerAnalysis.wLstMarkerAmt , Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextBoxStyle}" IsEnabled="False"/>
                                             </StackPanel>

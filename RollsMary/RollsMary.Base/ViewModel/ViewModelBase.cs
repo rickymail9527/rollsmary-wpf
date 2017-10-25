@@ -1,19 +1,17 @@
 ﻿using GalaSoft.MvvmLight.Messaging;
-
-using System;
-using System.Linq;
-using System.Data;
-using System.Collections.Generic;
-
-using RollsMary.Base.Service;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
 using RollsMary.Share.Models;
-using System.Threading.Tasks;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace RollsMary.Base.ViewModel {
 
@@ -39,6 +37,7 @@ namespace RollsMary.Base.ViewModel {
         public string __PageAgentCodeIn = ""; // For AgentLock | IVR | eUserEnquiryLog AgentCodeIn, Please pass it before save
         public string __PageUpLvlAgentCodeIn = "";
         public string __PageAgentType = "";
+        public bool __PageIsV2 = false;
         private List<GetAgentLock_ByRowIDResult> __AgentLockData;
 
         public bool __storeOut_Limit_Check = false; //Checking for Store Out Limit - false popup auth | true Pass
@@ -148,7 +147,7 @@ namespace RollsMary.Base.ViewModel {
                 return __isError;
             }
             set {
-                __isError = value;                
+                __isError = value;
             }
         }
 

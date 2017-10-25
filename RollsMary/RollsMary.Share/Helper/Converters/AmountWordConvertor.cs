@@ -13,14 +13,11 @@ namespace RollsMary.Share.Helper.Converters {
             try {
                 if (value is double) {
                     return Func.ConvertSum(((double)value).ToString(ConstantString.STR_AMT_ZEROFOUR_FORMAT));
-                }
-                else if (value is decimal) {
+                } else if (value is decimal) {
                     return Func.ConvertSum(((decimal)value).ToString(ConstantString.STR_AMT_ZEROFOUR_FORMAT));
-                }
-                else return "";
+                } else return "";
                 //return AcsUtils.ConvertSum(((decimal)((double)value)).ToString(ConstantString.STR_AMT_ZEROFOUR_FORMAT));
-            }
-            catch { return ""; }
+            } catch { return ""; }
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {

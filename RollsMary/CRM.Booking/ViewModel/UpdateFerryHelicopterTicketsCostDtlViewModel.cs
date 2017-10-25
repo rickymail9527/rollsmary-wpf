@@ -117,6 +117,7 @@ namespace CRM.Booking.ViewModel {
                             IsType1 = true;
                             IsType5 = false;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                         case "T":
                             IsShow = false;
@@ -128,6 +129,7 @@ namespace CRM.Booking.ViewModel {
                             wRate = 0;
                             wTax = 0;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                         case "SC":
                             IsShow = true;
@@ -139,6 +141,7 @@ namespace CRM.Booking.ViewModel {
                             wRate = 0;
                             wTax = 0;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                         case "L":
                             IsShow = true;
@@ -150,6 +153,7 @@ namespace CRM.Booking.ViewModel {
                             wRate = 0;
                             wTax = 0;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                         case "CO":
                             IsShow = false;
@@ -158,6 +162,19 @@ namespace CRM.Booking.ViewModel {
                             IsType3AND4 = true;
                             IsType1 = false;
                             IsType5 = true;
+                            wRate = 0;
+                            wTax = 0;
+                            wRebatePrice = 0;
+                            break;
+                        case "CT":
+                            IsShow = false;
+                            IsStartEndDate = true;
+                            IsShowMsg = false;
+                            IsType3AND4 = false;
+                            IsType1 = false;
+                            IsType5 = false;
+                            IsTypeCT = true;
+                            wSellPrice = 0;
                             wRate = 0;
                             wTax = 0;
                             break;
@@ -171,6 +188,7 @@ namespace CRM.Booking.ViewModel {
                             wRate = 0;
                             wTax = 0;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                         default:
                             IsShow = false;
@@ -181,6 +199,7 @@ namespace CRM.Booking.ViewModel {
                             wRate = 0;
                             wTax = 0;
                             wSellPrice = 0;
+                            wRebatePrice = 0;
                             break;
                     }
                 } else {
@@ -216,6 +235,15 @@ namespace CRM.Booking.ViewModel {
                 Set(() => IsType5, ref __isType5, value);
             }
         }
+
+        private bool __isTypeCT = false;
+        public bool IsTypeCT {
+            get { return this.__isTypeCT; }
+            set {
+                Set(() => IsTypeCT, ref __isTypeCT, value);
+            }
+        }
+
         private bool _IsShow;
         public bool IsShow {
             get { return this._IsShow; }
@@ -266,6 +294,14 @@ namespace CRM.Booking.ViewModel {
             get { return this.__wSellPrice; }
             set {
                 Set(() => wSellPrice, ref __wSellPrice, value);
+            }
+        }
+
+        private decimal __wRebatePrice;
+        public decimal wRebatePrice {
+            get { return this.__wRebatePrice; }
+            set {
+                Set(() => wRebatePrice, ref __wRebatePrice, value);
             }
         }
 
@@ -422,13 +458,14 @@ namespace CRM.Booking.ViewModel {
                 if (TicketTypeLst != null && TicketTypeLst.Count > 0 && TicketType != null) {
                     SelectedTicketType = TicketTypeLst.Where(obj => obj.Key == TicketType).FirstOrDefault();
                 }
-                UpdateFerryHelicopterTicketsCostResultData.wRouteId = _paramInData.wRouteId;
+                UpdateFerryHelicopterTicketsCostResultData.wRouteID = _paramInData.wRouteID;
                 UpdateFerryHelicopterTicketsCostResultData.wVehicleType = _paramInData.wVehicleType;
                 UpdateFerryHelicopterTicketsCostResultData.wFerryClass = _paramInData.wFerryClass;
                 wSellAmt = _paramInData.wSellingAmt;
                 wRate = _paramInData.wRate;
                 wTax = _paramInData.wTax;
                 wSellPrice = _paramInData.wPrice;
+                wRebatePrice = _paramInData.wRebatePrice;
                 wCurrCode = _paramInData.wCurrCode;
                 UcUpdatedbyVM.wUpdByCName = _paramInData.wUpdByCName;
                 UcUpdatedbyVM.wUpdDt = _paramInData.wUpdDt;
@@ -486,16 +523,16 @@ namespace CRM.Booking.ViewModel {
                 } else if (!IsType3AND4 && wRate <= 0 && IsShow && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRate)));
                     return false;
-                } else if (!IsType3AND4 && wTax <= 0 && IsShow && !IsShowMsg) {
+                } else if (!IsType3AND4 && wTax < 0 && IsShow && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wTax)));
                     return false;
-                } else if (UpdateFerryHelicopterTicketsCostResultData.wRouteId <= 0 && IsType1 && !IsShowMsg) {
+                } else if (UpdateFerryHelicopterTicketsCostResultData.wRouteID <= 0 && IsType1 && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRoute)));
                     return false;
                 } else if (IsType3AND4 && wSellAmt <= 0 && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wCost)));
                     return false;
-                } else if ((string.IsNullOrEmpty(UpdateFerryHelicopterTicketsCostResultData.wFerryClass) || UpdateFerryHelicopterTicketsCostResultData.wFerryClass.Trim() == "") && !IsType5 && !IsShowMsg) {
+                } else if ((string.IsNullOrEmpty(UpdateFerryHelicopterTicketsCostResultData.wFerryClass) || UpdateFerryHelicopterTicketsCostResultData.wFerryClass.Trim() == "") && !IsType5 && !IsShowMsg && !IsTypeCT) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wTravalClass)));
                     return false;
                 } else if (string.IsNullOrEmpty(wCurrCode) || wCurrCode.Trim() == "" && !IsShowMsg) {
@@ -503,6 +540,9 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if (TicketType == "CO" && wSellPrice < 1 && IsType5 && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wPrice)));
+                    return false;
+                } else if (IsTypeCT && wRebatePrice < 0) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRebatePrice)));
                     return false;
                 } else if (TicketType == "T" && IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.wMsgNoCal, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " ")));
@@ -518,7 +558,7 @@ namespace CRM.Booking.ViewModel {
                 } else if (wEndDate != null && wStartDate > wEndDate) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInvalidInputData, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wEndDate)));
                     return false;
-                } else if (UpdateFerryHelicopterTicketsCostResultData.wRouteId <= 0) {
+                } else if (UpdateFerryHelicopterTicketsCostResultData.wRouteID <= 0) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRoute)));
                     return false;
                 } else if (wSellAmt <= 0) {
@@ -540,7 +580,7 @@ namespace CRM.Booking.ViewModel {
                     list.Add(
                             new SetUpdateFerryHelicopterTicketsCostResult {
                                 RowID = UpdateFerryHelicopterTicketsCostResultData.RowID,
-                                wRouteID = UpdateFerryHelicopterTicketsCostResultData.wRouteId,
+                                wRouteID = UpdateFerryHelicopterTicketsCostResultData.wRouteID,
                                 wVehicleType = "FERRY",
                                 wStartDate = (DateTime)wStartDate,
                                 wEndDate = wEndDate == null ? System.Data.SqlTypes.SqlDateTime.MaxValue.Value : (DateTime)wEndDate,
@@ -550,6 +590,7 @@ namespace CRM.Booking.ViewModel {
                                 wTax = wTax,
                                 wRate = wRate,
                                 wPrice = wSellPrice,
+                                wRebatePrice = wRebatePrice,
                                 wStatus = UpdateFerryHelicopterTicketsCostResultData.wStatus,
                                 wCurrCode = wCurrCode,
                                 //wUpdBy = (long)LoginInfo.wUserRid,
@@ -560,7 +601,7 @@ namespace CRM.Booking.ViewModel {
                     list.Add(
                             new SetUpdateFerryHelicopterTicketsCostResult {
                                 RowID = UpdateFerryHelicopterTicketsCostResultData.RowID,
-                                wRouteID = UpdateFerryHelicopterTicketsCostResultData.wRouteId,
+                                wRouteID = UpdateFerryHelicopterTicketsCostResultData.wRouteID,
                                 wVehicleType = "HELI",
                                 wStartDate = (DateTime)wStartDate,
                                 wEndDate = wEndDate == null ? System.Data.SqlTypes.SqlDateTime.MaxValue.Value : (DateTime)wEndDate,
@@ -621,7 +662,7 @@ namespace CRM.Booking.ViewModel {
                 return true;
             else if (wRate != _oldUpdateFerryHelicopterTicketsCostResultData.wRate)
                 return true;
-            else if (UpdateFerryHelicopterTicketsCostResultData.wRouteId != _oldUpdateFerryHelicopterTicketsCostResultData.wRouteId)
+            else if (UpdateFerryHelicopterTicketsCostResultData.wRouteID != _oldUpdateFerryHelicopterTicketsCostResultData.wRouteID)
                 return true;
             else if (wSellAmt != _oldUpdateFerryHelicopterTicketsCostResultData.wSellingAmt)
                 return true;

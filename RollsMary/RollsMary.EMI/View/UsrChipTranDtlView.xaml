@@ -51,7 +51,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Margin="6,0" Text="{Binding wRefNo}" Width="90" />
-                                            <TextBlock Margin="6,0" Text="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                            <TextBlock Margin="6,0" Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
                                             <TextBlock Margin="6,0" Text="{Binding wOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" />
                                         </StackPanel>

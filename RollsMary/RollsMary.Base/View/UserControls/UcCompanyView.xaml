@@ -47,7 +47,7 @@
                 <TextBlock Text="{x:Static lang:Lang.global_txtCurrency}" Style="{StaticResource LabelStyle}" />
                 <ComboBox x:Name="cbCurrCode" MinWidth="100" SelectedValue="{Binding wCurrCode,Mode=TwoWay}" IsEnabled="{Binding IsCurrCodeEnabled}"
                               ItemsSource="{Binding CurrCodeResult}" DisplayMemberPath="Title" SelectedValuePath="Key"/>
-                <!--<TextBlock Text="{Binding wCurrCodeText}" Visibility="{Binding IsCurrCodeReadOnly,Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource LabelStyle}"/>Visibility="{Binding IsCurrCodeReadOnly,Converter={StaticResource InverseBoolToVisibilityConverter}}" -->
+                <!--<TextBlock Text="{Binding wCurrCodeText}" Visibility="{Binding IsCurrCodeReadOnly,Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource LabelStyle}"/>Visibility="{Binding IsCurrCodeReadOnly,Converter={converter:ValueToVisibilityConverter IsInverse=True}}" -->
             </StackPanel>
         </StackPanel>
         

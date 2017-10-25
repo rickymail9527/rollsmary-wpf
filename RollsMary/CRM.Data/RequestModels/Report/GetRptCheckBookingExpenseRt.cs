@@ -12,6 +12,8 @@ namespace CRM.Data.RequestModels.Report {
         [DataMember]
         public string pRequestCounter { get; set; }
         [DataMember]
+        public string pBookingType { get; set; }
+        [DataMember]
         public DateTime pFDate { get; set; }
         [DataMember]
         public DateTime pTDate { get; set; }

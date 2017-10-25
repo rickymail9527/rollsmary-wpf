@@ -105,7 +105,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["J" + _startRowNum].Value = item.wRealStartTime;
                         _ws.Cells["K" + _startRowNum].Value = item.wRealEndTime;
                         //_ws.Cells["L" + _startRowNum].Value = item.wPlayType;
-                        _ws.Cells["L" + _startRowNum].Value = new Share.Helper.Converters.StatusToStrConverter().Convert(item.wPlayType, null, Share.Global.OptionLst.PlayTypeLst.Options, null);
+                        _ws.Cells["L" + _startRowNum].Value = new Share.Helper.Converters.OptionConverter().Convert(item.wPlayType, null, Share.Global.OptionLst.PlayTypeLst.Options, null);
                         _ws.Cells["M" + _startRowNum].Value = item.wWinLoss;
                         _ws.Cells["N" + _startRowNum].Value = item.wGameSite;
                         _ws.Cells["O" + _startRowNum].Value = item.wIntroducer;
@@ -124,7 +124,7 @@ namespace RollsMary.Data.Infos.Report {
                         }
 
                         _ws.Cells["S" + _startRowNum].Value = (item.wStartDt == DateTime.MinValue ? "" : _seqNo.ToString());
-                        _ws.Cells["T" + _startRowNum].Value = new Share.Helper.Converters.StatusToStrConverter().Convert(item.wStatus, null, Share.Global.OptionLst.FollowerStatusOptLst.Options, null);//item.wStatus;
+                        _ws.Cells["T" + _startRowNum].Value = new Share.Helper.Converters.OptionConverter().Convert(item.wStatus, null, Share.Global.OptionLst.FollowerStatusOptLst.Options, null);//item.wStatus;
                         _ws.Cells["U" + _startRowNum].Value = (item.wStartDt <= DateTime.MinValue) ? "" : item.wStartDt.ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["V" + _startRowNum].Value = item.wEndDt;
                         _ws.Cells["W" + _startRowNum].Value = item.wRemark;

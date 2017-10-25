@@ -5,6 +5,7 @@
                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                 xmlns:local="clr-namespace:RollsMary.Base.View"
                 xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+                xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
                 xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
                 xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
                 xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
@@ -36,7 +37,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" Width="100">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" TextWrapping="Wrap" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

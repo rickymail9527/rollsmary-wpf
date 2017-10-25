@@ -232,7 +232,6 @@ namespace CRM.Booking.ViewModel {
             IsDetailEnable = true;
             isShowRefNo = "Collapsed";
             LoadData();
-            AllotmentsofFerryRecordResultData.wAllotmentStatus = "N";
             AllotmentsofFerryRecordResultData.wAllotmentStatusCode = "N";
             AllotmentsofFerryRecordResultData.wStatus = 'A';
             AllotmentsofFerryRecordResultData.wCounterCName = SysInfo.mServiceCounter.Where(obj => obj.RowID == LoginInfo.wServiceCounterRid).Select(obj => obj.wName).FirstOrDefault();
@@ -241,7 +240,6 @@ namespace CRM.Booking.ViewModel {
                 AllotmentsofFerryRecordResultData.wCurrCode = "HKD";
             }
             AllotmentsofFerryRecordResultData.wValidDate = DateTime.Now;
-            _oldAllotmentsofFerryRecordResultData.wAllotmentStatus = AllotmentsofFerryRecordResultData.wAllotmentStatus;
             _oldAllotmentsofFerryRecordResultData.wAllotmentStatusCode = AllotmentsofFerryRecordResultData.wAllotmentStatusCode;
             _oldAllotmentsofFerryRecordResultData.wStatus = AllotmentsofFerryRecordResultData.wStatus;
             _oldAllotmentsofFerryRecordResultData.wCounterCName = AllotmentsofFerryRecordResultData.wCounterCName;
@@ -255,16 +253,15 @@ namespace CRM.Booking.ViewModel {
                 AllotmentsofFerryRecordResultData.RowID = _ParamInData.RowID;
                 AllotmentsofFerryRecordResultData.wRoute = _ParamInData.wRoute;
                 AllotmentsofFerryRecordResultData.wCounterCName = _ParamInData.wCounterCName;
-                AllotmentsofFerryRecordResultData.wTicketType = _ParamInData.wTicketType;
-                AllotmentsofFerryRecordResultData.wFerryClass = _ParamInData.wFerryClass;
+                AllotmentsofFerryRecordResultData.wTicketTypeCode = _ParamInData.wTicketTypeCode;
+                AllotmentsofFerryRecordResultData.wFerryClassCode = _ParamInData.wFerryClassCode;
                 AllotmentsofFerryRecordResultData.wValidDate = _ParamInData.wValidDate.Equals(DateTime.MinValue) ? null : _ParamInData.wValidDate;
                 AllotmentsofFerryRecordResultData.wAmount = _ParamInData.wAmount;
                 AllotmentsofFerryRecordResultData.wAllotmentStatusCode = _ParamInData.wAllotmentStatusCode;
-                AllotmentsofFerryRecordResultData.wTicketNo = _ParamInData.wTicketNo;
+                AllotmentsofFerryRecordResultData.wAllotmentTicketNo = _ParamInData.wAllotmentTicketNo;
                 AllotmentsofFerryRecordResultData.wCrtBy = _ParamInData.wCrtBy;
-                AllotmentsofFerryRecordResultData.wCurrency = _ParamInData.wCurrCode;
+                AllotmentsofFerryRecordResultData.wCurrCode = _ParamInData.wCurrCode;
                 AllotmentsofFerryRecordResultData.wRemark = _ParamInData.wRemark;
-                AllotmentsofFerryRecordResultData.wAllotmentStatus = _ParamInData.wAllotmentStatus;
                 AllotmentsofFerryRecordResultData.wStatus = _ParamInData.wStatus;
                 AllotmentsofFerryRecordResultData.wRefNo = _ParamInData.wRefNo;
                 _serviceCounterId = SysInfo.mServiceCounter.Where(q => q.wName == _ParamInData.wCounterCName).Select(q => q.RowID).FirstOrDefault().ToString();
@@ -309,10 +306,10 @@ namespace CRM.Booking.ViewModel {
                 if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wCounterCName) || AllotmentsofFerryRecordResultData.wCounterCName.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.msgServiceCounterError)));
                     return false;
-                } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wTicketType) || AllotmentsofFerryRecordResultData.wTicketType.Trim() == "") {
+                } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wTicketTypeCode) || AllotmentsofFerryRecordResultData.wTicketTypeCode.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.wTicketType)));
                     return false;
-                } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wFerryClass) || AllotmentsofFerryRecordResultData.wFerryClass.Trim() == "") {
+                } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wFerryClassCode) || AllotmentsofFerryRecordResultData.wFerryClassCode.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.wFerryClass)));
                     return false;
                 } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wCurrCode) || AllotmentsofFerryRecordResultData.wCurrCode.Trim() == "") {
@@ -327,7 +324,7 @@ namespace CRM.Booking.ViewModel {
                 } else if (FirstTicketNo >= LastTicketNo) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInvalidInputData, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.wLastTicketNo)));
                     return false;
-                } else if (AllotmentsofFerryRecordResultData.wAllotmentStatus == null) {
+                } else if (AllotmentsofFerryRecordResultData.wAllotmentStatusCode == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.wStatus)));
                     return false;
                 }
@@ -347,9 +344,9 @@ namespace CRM.Booking.ViewModel {
                              wTicketNo = string.IsNullOrEmpty(FirstAlphabetoftheTktAllotment) ? i.ToString() : FirstAlphabetoftheTktAllotment + i.ToString(),
                              wSvCtrCode = AllotmentsofFerryRecordResultData.wCounterCName,
                              wExpiryDate = AllotmentsofFerryRecordResultData.wValidDate == null ? DateTime.MinValue : AllotmentsofFerryRecordResultData.wValidDate,
-                             wTicketType = AllotmentsofFerryRecordResultData.wTicketType,
+                             wTicketType = AllotmentsofFerryRecordResultData.wTicketTypeCode,
                              wRouteRid = AllotmentsofFerryRecordResultData.wRouteRid == null ? -1 : AllotmentsofFerryRecordResultData.wRouteRid,
-                             wClassCd = AllotmentsofFerryRecordResultData.wFerryClass,
+                             wClassCd = AllotmentsofFerryRecordResultData.wFerryClassCode,
                              wAmount = AllotmentsofFerryRecordResultData.wAmount,
                              wAllotmentStatus = AllotmentsofFerryRecordResultData.wAllotmentStatusCode,
                              wStatus = AllotmentsofFerryRecordResultData.wStatus,
@@ -420,7 +417,7 @@ namespace CRM.Booking.ViewModel {
         #endregion
         #endregion
         private bool CompareFerryTicketAllotmentDtl() {
-            if (AllotmentsofFerryRecordResultData.wAllotmentStatus != _oldAllotmentsofFerryRecordResultData.wAllotmentStatus)
+            if (AllotmentsofFerryRecordResultData.wAllotmentStatusCode != _oldAllotmentsofFerryRecordResultData.wAllotmentStatusCode)
                 return true;
             else if (FirstAlphabetoftheTktAllotment != null && FirstAlphabetoftheTktAllotment != _oldAllotmentsofFerryRecordResultData.wAllotmentStatusCode)
                 return true;
@@ -428,7 +425,7 @@ namespace CRM.Booking.ViewModel {
                 return true;
             else if (AllotmentsofFerryRecordResultData.wCurrCode != _oldAllotmentsofFerryRecordResultData.wCurrCode)
                 return true;
-            else if (AllotmentsofFerryRecordResultData.wFerryClass != _oldAllotmentsofFerryRecordResultData.wFerryClass)
+            else if (AllotmentsofFerryRecordResultData.wFerryClassCode != _oldAllotmentsofFerryRecordResultData.wFerryClassCode)
                 return true;
             else if (AllotmentsofFerryRecordResultData.wRemark != _oldAllotmentsofFerryRecordResultData.wRemark)
                 return true;
@@ -438,9 +435,9 @@ namespace CRM.Booking.ViewModel {
                 return true;
             else if (AllotmentsofFerryRecordResultData.wCounterCName != _oldAllotmentsofFerryRecordResultData.wCounterCName)
                 return true;
-            else if (AllotmentsofFerryRecordResultData.wTicketNo != _oldAllotmentsofFerryRecordResultData.wTicketNo)
+            else if (AllotmentsofFerryRecordResultData.wAllotmentTicketNo != _oldAllotmentsofFerryRecordResultData.wAllotmentTicketNo)
                 return true;
-            else if (AllotmentsofFerryRecordResultData.wTicketType != _oldAllotmentsofFerryRecordResultData.wTicketType)
+            else if (AllotmentsofFerryRecordResultData.wTicketTypeCode != _oldAllotmentsofFerryRecordResultData.wTicketTypeCode)
                 return true;
             else if (AllotmentsofFerryRecordResultData.wValidDate != null && AllotmentsofFerryRecordResultData.wValidDate != _oldAllotmentsofFerryRecordResultData.wValidDate)
                 return true;

@@ -2053,6 +2053,18 @@ namespace RollsMary.Wcf.Services {
                     case IPAD3BOType.Post_PasswordAction:
                         _ipadUtils.Ipad3Bo_PostAgentPasswordAction((Ipad3Bo_PostAgentPasswordActionModel)pRt.pPostAgentPasswordActionModel, ref _ErrCode, ref _msg);
                         break;
+                    case IPAD3BOType.SC_Post_Profile:
+                        _ipadUtils.SC_Ipad3Bo_PostAgentProfileAction((Ipad3Bo_PostAgentProfileActionModel)pRt.pPostAgentProfileActionModel, ref _ErrCode, ref _msg);
+                        break;
+                    case IPAD3BOType.SC_Post_Rolling:
+                        _ipadUtils.SC_Ipad3Bo_PostAgentRollingAction((Ipad3Bo_PostAgentRollingActionModel)pRt.pPostAgentRollingActionModel, ref _ErrCode, ref _msg);
+                        break;
+                    case IPAD3BOType.SC_Post_CardAction:
+                        _ipadUtils.SC_Ipad3Bo_PostAgentCardAction((Ipad3Bo_PostAgentCardActionModel)pRt.pPostAgentCardActionModel, ref _ErrCode, ref _msg);
+                        break;
+                    case IPAD3BOType.SC_Post_PasswordAction:
+                        _ipadUtils.SC_Ipad3Bo_PostAgentPasswordAction((Ipad3Bo_PostAgentPasswordActionModel)pRt.pPostAgentPasswordActionModel, ref _ErrCode, ref _msg);
+                        break;
                     default:
                         _msg = "Type Not Support";
                         break;
@@ -2190,6 +2202,238 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = null;
             }
 
+            return _rp;
+        }
+
+        public GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetByRowIdRt_Base pRt) {
+            GetAgentSummaryPhotoRp _rp = new GetAgentSummaryPhotoRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentSummaryPhoto(pRt, ref _msg);
+
+
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
+                byte[] byteArray = null;
+                if (_rp.wLst.Count > 0) {
+                    foreach (GetAgentSummaryPhotoResult wResult in _rp.wLst) {
+                        Binary bin = wResult.wFileData;
+                        _rp.wByteFileLst.Add(bin.ToArray());
+                    }
+                }
+
+            } catch (Exception _ex) {
+
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+        public GetCalendarInfoByDateRp GetCalendarInfoByDate(GetCalendarInfoByDateRt pRt) {
+            GetCalendarInfoByDateRp _rp = new GetCalendarInfoByDateRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetCalendarInfoByDate(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetCalendarInfoListRp GetCalendarInfoList(GetCalendarInfoListRt pRt) {
+            GetCalendarInfoListRp _rp = new GetCalendarInfoListRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetCalendarInfoList(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetCalendarInfoRp GetCalendarInfo(GetCalendarInfoRt pRt) {
+            GetCalendarInfoRp _rp = new GetCalendarInfoRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetCalendarInfo(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public OnlyMsgRp_Base SetCalendarInfo(SetCalendarInfoRt pRt) {
+            OnlyMsgRp_Base _rp = new OnlyMsgRp_Base();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _info.SetCalendarInfo(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public GetFunctionSearchPanelRp GetFunctionSearchPanel(GetFunctionSearchPanelRt pRt) {
+            GetFunctionSearchPanelRp _rp = new GetFunctionSearchPanelRp();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetFunctionSearchPanel(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public GetMD_AgentDataAnalysis_BaseRp GetMD_AgentDataAnalysis_Base(GetMD_AgentDataAnalysis_BaseRt pRt) {
+            GetMD_AgentDataAnalysis_BaseRp _rp = new GetMD_AgentDataAnalysis_BaseRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetMD_AgentDataAnalysis_Base(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public string GetAgentMobileStatus(string apiName, string pAgentCodeIn) {
+            string _response = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _response = _info.GetAgentMobileStatus(apiName, pAgentCodeIn);
+            } catch (Exception ex) {
+                _response = ex.Message;
+            }
+            return _response;
+        }
+
+        public GetMDAgentList_MDDRp GetMDAgentList_MDD(GetMDAgentSearchRt pRt) {
+            GetMDAgentList_MDDRp _rp = new GetMDAgentList_MDDRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetMDAgentList_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetMDAgentNewAssignList_MDDRp GetMDAgentNewAssignList_MDD(GetMDAgentSearchRt pRt) {
+            GetMDAgentNewAssignList_MDDRp _rp = new GetMDAgentNewAssignList_MDDRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetMDAgentNewAssignList_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetMDAgentTransferList_MDDRp GetMDAgentTransferList_MDD(GetMDAgentSearchRt pRt) {
+            GetMDAgentTransferList_MDDRp _rp = new GetMDAgentTransferList_MDDRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetMDAgentTransferList_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetAgentTripListByRollInTimeRp GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt) {
+            GetAgentTripListByRollInTimeRp _rp = new GetAgentTripListByRollInTimeRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentTripListByRollInTime(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetMDAgentTripList_MonthSchedule_MDDRp GetMDAgentTripList_MonthSchedule_MDD(GetMDAgentTripList_MonthSchedule_MDDRt pRt) {
+            GetMDAgentTripList_MonthSchedule_MDDRp _rp = new GetMDAgentTripList_MonthSchedule_MDDRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetMDAgentTripList_MonthSchedule_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetTeamMemberList_MDDRp GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt) {
+            GetTeamMemberList_MDDRp _rp = new GetTeamMemberList_MDDRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetTeamMemberList_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
             return _rp;
         }
     }

@@ -23,8 +23,8 @@ AS
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;	
 
         DECLARE @vFromRoomStartDate DATETIME2 = '0001-01-01' ,
-            @vToRoomStartDate DATETIME2  = '9999-12-31',
-            @vFromRoomEndDate DATETIME2 = '0001-01-01' ,
+            @vToRoomStartDate DATETIME2  = '0001-01-01',
+            @vFromRoomEndDate DATETIME2 = '9999-12-31' ,
             @vToRoomEndDate DATETIME2 = '9999-12-31' ,
             @vDebitCounterRegionCount INT ,
             @vDebitCounterRidCount INT;
@@ -76,7 +76,7 @@ AS
         SET @pHotelRegion = ISNULL(@pHotelRegion, '');
         SET @pAgencyRoom = ISNULL(@pAgencyRoom, ' ');
 	   SET @pStatus = ISNULL(@pStatus, ' ');
-        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '|wCrtDt_DESC|'
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
                           ELSE @pSort
                      END;
         SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-GB'));
@@ -126,7 +126,8 @@ AS
                                 ebr.wStartDate AS wRoomStartDate ,
                                 ebr.wEndtDate AS wRoomEndDate ,
                                 ebr.wTotalAmount AS wTotalRoomPrice ,
-                                ebr.wTotalCost AS wTotalRoomCost
+                                ebr.wTotalCost AS wTotalRoomCost,
+								ebr.wUseMemberCard 
                        FROM     dbo.eHotelCheckIn ehci
                                 LEFT JOIN dbo.mHotel mh ON mh.RowID = ehci.wHotelRid
                                 LEFT JOIN dbo.mAllotmentGroup alt ON alt.RowID = ehci.wAllotmentGroupRid
@@ -136,7 +137,7 @@ AS
                                                                    AND ebh.wStatus = 'A'
                                 LEFT JOIN dbo.eBooking eb ON eb.RowID = ebr.wBookingRid
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ehci.wUpdBy
-                                LEFT JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
+                                INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] rqAgent ON rqAgent.wAgentCodeIn = eb.wReqAgentCodeIn
                                 LEFT JOIN dbo.mServiceCounter msc ON msc.RowID = eb.wDebitCounterRid
                                 LEFT JOIN @vData_DebitCounterRegion vr ON msc.wRegion = vr.SelectionItem
@@ -150,12 +151,15 @@ AS
                                 AND ( @pAllotmentGroupRid = 0
                                       OR @pAllotmentGroupRid = ehci.wAllotmentGroupRid
                                     )
-                                AND ( @vFromRoomStartDate <= ebr.wStartDate
-                                      AND @vToRoomStartDate >= ebr.wStartDate
-                                    )
-                                AND ( @vFromRoomEndDate <= ebr.wEndtDate
-                                      AND @vToRoomEndDate >= ebr.wEndtDate
-                                    )
+								AND (	--@pRoomStartDate IS NULL OR @pRoomEndDate IS NULL OR
+										ehci.wBookingDate BETWEEN @pRoomStartDate AND @pRoomEndDate
+									)
+                                --AND ( @vFromRoomStartDate <= ebr.wStartDate
+                                --      AND @vToRoomStartDate >= ebr.wStartDate
+                                --    )
+                                --AND ( @vFromRoomEndDate <= ebr.wEndtDate
+                                --      AND @vToRoomEndDate >= ebr.wEndtDate
+                                --    )
                                 AND ( @vDebitCounterRegionCount = 0
                                       OR vr.SelectionItem IS NOT NULL
                                     )

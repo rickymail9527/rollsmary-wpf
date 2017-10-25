@@ -15,7 +15,7 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <BooleanToVisibilityConverter x:Key="BoolToVis" />
-                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
             </ResourceDictionary>
         </DockPanel.Resources>
@@ -112,7 +112,7 @@
                                     <DataTemplate>
                                         <CheckBox
                                             HorizontalAlignment="Center"
-                                            IsChecked="{Binding wIsRejected, Converter={StaticResource CharYOrNToBoolConverter}}"
+                                            IsChecked="{Binding wIsRejected, Converter={convert:BoolYNConverter}}"
                                             IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -131,7 +131,7 @@
                                     <DataTemplate>
                                         <CheckBox
                                             HorizontalAlignment="Center"
-                                            IsChecked="{Binding wIsAgentHotel, Converter={StaticResource CharYOrNToBoolConverter}}"
+                                            IsChecked="{Binding wIsAgentHotel, Converter={convert:BoolYNConverter}}"
                                             IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -168,17 +168,37 @@
                                     <DataTemplate>
                                         <CheckBox
                                             HorizontalAlignment="Center"
-                                            IsChecked="{Binding wIsLock, Converter={StaticResource CharYOrNToBoolConverter}}"
+                                            IsChecked="{Binding wIsLock, Converter={convert:BoolYNConverter}}"
                                             IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  備註  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wRemark}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--  派房備註  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wResponseRemark}" Header="{x:Static lang:Lang.wAssignRemark}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wResponseRemark}" Header="{x:Static lang:Lang.wAssignRemark}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.wAssignRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wResponseRemark}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--  要求部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
                             <!--  要求同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
                             <!--  代訂人  -->

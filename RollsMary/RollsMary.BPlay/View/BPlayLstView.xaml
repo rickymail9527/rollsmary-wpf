@@ -8,13 +8,12 @@
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:optBPlay="clr-namespace:RollsMary.Share.Global.OptionLst.BPlay;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"                
 	    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:behav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
-
-
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
@@ -105,44 +104,44 @@
                                     <Button Content="{x:Static lang:Lang.global_txtContinue}" 
                                             Command="{Binding DataContext.ContinueCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" 
                                             CommandParameter="{Binding}"
-                                            Visibility="{Binding wShowBtnContinue, ConverterParameter='Y', Converter={StaticResource ShowMatchedStrConverter}}"/>
+                                            Visibility="{Binding wShowBtnContinue, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtSite}" DisplayMemberBinding="{Binding wGameSiteName}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCageCName}" DisplayMemberBinding="{Binding wCageCodeIn, Converter={StaticResource CageConverter}, ConverterParameter={x:Static opt:CageLst.Options}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCageCName}" DisplayMemberBinding="{Binding wCageCodeIn, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CageLst.Options}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.txtGameSeq}" DisplayMemberBinding="{Binding wSeqNo}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtAgent}" DisplayMemberBinding="{Binding wAgentCName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCustName}" DisplayMemberBinding="{Binding wCustomerName_Mix}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wRefNo}" DisplayMemberBinding="{Binding wRefNo}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCapital10k}" DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wRollingAmt}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtWinLoss10k}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wGameStatus}" >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wGameStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optBPlay:BPlayGameStatusLst.Options}}" 
-                                            Foreground="{Binding wGameStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static optBPlay:BPlayGameStatusLst.Options}}" />
+                                    <TextBlock Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optBPlay:BPlayGameStatusLst.Options}}" 
+                                            Foreground="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optBPlay:BPlayGameStatusLst.Options}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:Lang.txtBPlayStatus}" DisplayMemberBinding="{Binding wStatusBPlay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optBPlay:BPlayStatusLst.Options}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtBPlayStatus}" DisplayMemberBinding="{Binding wStatusBPlay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optBPlay:BPlayStatusLst.Options}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtBPlayExchangeStatus}" >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wExchangeStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optBPlay:BPlayExchangeStatusLst.Options}}" 
-                                            Foreground="{Binding wExchangeStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static optBPlay:BPlayExchangeStatusLst.Options}}" />
+                                    <TextBlock Text="{Binding wExchangeStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optBPlay:BPlayExchangeStatusLst.Options}}" 
+                                            Foreground="{Binding wExchangeStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optBPlay:BPlayExchangeStatusLst.Options}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:Lang.txtSMSStatus}" DisplayMemberBinding="{Binding wStatusSMS, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optBPlay:BPlaySMSTypeLst.Options}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtSMSStatus}" DisplayMemberBinding="{Binding wStatusSMS, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optBPlay:BPlaySMSTypeLst.Options}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtSettlementDate}" DisplayMemberBinding="{Binding wEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtRollTranYearMth}" DisplayMemberBinding="{Binding wRollTranYearMth}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

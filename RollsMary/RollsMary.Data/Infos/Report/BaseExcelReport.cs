@@ -298,6 +298,8 @@ namespace RollsMary.Data.Infos.Report {
 
             MemoryStream ms = new MemoryStream();
             excelFile.SaveXlsx(ms);
+
+
             //ms.WriteTo(Response.OutputStream);
             return ms.ToArray();
         }
@@ -480,8 +482,8 @@ namespace RollsMary.Data.Infos.Report {
         #region Export PDF
 
         protected byte[] ExportPDF(ExcelFile excelFile) {
+            string _fileName = __reportName ?? string.Empty + "Report.xlsx";
             MemoryStream ms = new MemoryStream();
-
             var saveOptions = new PdfSaveOptions();
             saveOptions.SelectionType = SelectionType.EntireFile;
 

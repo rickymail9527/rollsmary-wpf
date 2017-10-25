@@ -92,7 +92,7 @@
                             <!--  扣數戶口名稱  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryAgentCodeByName}" />
                             <!--  要求部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
                             <!--  要求同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
                             <!--  付款方式  -->
@@ -100,7 +100,8 @@
                             <!--  代訂人名稱  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wAsstBooker}" Header="{x:Static lang:Lang.txtQueryAsstBooker}" />
                             <!--  出發機場  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryDepartureAirport}">
+                            <GridViewColumn DisplayMemberBinding="{Binding wDepartureAirportAndCity}" Header="{x:Static lang:Lang.txtQueryDepartureAirport}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryDepartureAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -112,11 +113,12 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  出發日期/時間  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wTakeOffDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryTakeOffDt}" />
                             <!--  抵達機場  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryArrivalAirport}">
+                            <GridViewColumn DisplayMemberBinding="{Binding wArrivalAirportAndCity}" Header="{x:Static lang:Lang.txtQueryArrivalAirport}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryArrivalAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -128,7 +130,7 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  抵達日期/時間  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wArrivalDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryArrivalDt}" />
                             <!--  客人姓名  -->
@@ -140,7 +142,7 @@
                             <!--  要求場館  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRequestedServiceCounter}" Header="{x:Static lang:Lang.txtQueryRequestedServiceCounter}" />
                             <!--  跟進部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
                             <!--  跟進同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                             <!--  狀態  -->

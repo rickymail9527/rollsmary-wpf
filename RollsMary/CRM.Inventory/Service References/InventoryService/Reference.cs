@@ -3922,6 +3922,39 @@ namespace CRM.Inventory.InventoryService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesItemLstByAgentRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Inventory")]
+    [System.SerializableAttribute()]
+    public partial class GetStockSalesItemLstByAgentRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pWarehouseRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pWarehouseRid {
+            get {
+                return this.pWarehouseRidField;
+            }
+            set {
+                this.pWarehouseRidField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Inventory")]
     [System.SerializableAttribute()]
     public partial class GetStockSalesLstRt : CRM.Share.ShareService.BaseListRt {
@@ -4107,13 +4140,43 @@ namespace CRM.Inventory.InventoryService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCancelByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCancelDebitByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCancelDebitDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCancelDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCancelReasonCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCrtByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDebitAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wDebitCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wDebitDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wExpenseAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGiftReasonCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wOutWarehouseRidField;
@@ -4138,6 +4201,9 @@ namespace CRM.Inventory.InventoryService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wSalesTotalPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSalesTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wSalesmanRidField;
@@ -4188,6 +4254,71 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCancelBy {
+            get {
+                return this.wCancelByField;
+            }
+            set {
+                if ((this.wCancelByField.Equals(value) != true)) {
+                    this.wCancelByField = value;
+                    this.RaisePropertyChanged("wCancelBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCancelDebitBy {
+            get {
+                return this.wCancelDebitByField;
+            }
+            set {
+                if ((this.wCancelDebitByField.Equals(value) != true)) {
+                    this.wCancelDebitByField = value;
+                    this.RaisePropertyChanged("wCancelDebitBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCancelDebitDt {
+            get {
+                return this.wCancelDebitDtField;
+            }
+            set {
+                if ((this.wCancelDebitDtField.Equals(value) != true)) {
+                    this.wCancelDebitDtField = value;
+                    this.RaisePropertyChanged("wCancelDebitDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCancelDt {
+            get {
+                return this.wCancelDtField;
+            }
+            set {
+                if ((this.wCancelDtField.Equals(value) != true)) {
+                    this.wCancelDtField = value;
+                    this.RaisePropertyChanged("wCancelDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCancelReasonCd {
+            get {
+                return this.wCancelReasonCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCancelReasonCdField, value) != true)) {
+                    this.wCancelReasonCdField = value;
+                    this.RaisePropertyChanged("wCancelReasonCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wCrtBy {
             get {
                 return this.wCrtByField;
@@ -4214,6 +4345,19 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wDebitAgentCodeIn {
             get {
                 return this.wDebitAgentCodeInField;
@@ -4222,6 +4366,58 @@ namespace CRM.Inventory.InventoryService {
                 if ((object.ReferenceEquals(this.wDebitAgentCodeInField, value) != true)) {
                     this.wDebitAgentCodeInField = value;
                     this.RaisePropertyChanged("wDebitAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wDebitCompNo {
+            get {
+                return this.wDebitCompNoField;
+            }
+            set {
+                if ((this.wDebitCompNoField.Equals(value) != true)) {
+                    this.wDebitCompNoField = value;
+                    this.RaisePropertyChanged("wDebitCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wDebitDt {
+            get {
+                return this.wDebitDtField;
+            }
+            set {
+                if ((this.wDebitDtField.Equals(value) != true)) {
+                    this.wDebitDtField = value;
+                    this.RaisePropertyChanged("wDebitDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wExpenseAmount {
+            get {
+                return this.wExpenseAmountField;
+            }
+            set {
+                if ((this.wExpenseAmountField.Equals(value) != true)) {
+                    this.wExpenseAmountField = value;
+                    this.RaisePropertyChanged("wExpenseAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGiftReasonCd {
+            get {
+                return this.wGiftReasonCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGiftReasonCdField, value) != true)) {
+                    this.wGiftReasonCdField = value;
+                    this.RaisePropertyChanged("wGiftReasonCd");
                 }
             }
         }
@@ -4331,6 +4527,19 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSalesType {
+            get {
+                return this.wSalesTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSalesTypeField, value) != true)) {
+                    this.wSalesTypeField = value;
+                    this.RaisePropertyChanged("wSalesType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wSalesmanRid {
             get {
                 return this.wSalesmanRidField;
@@ -4365,6 +4574,621 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wUpdByField.Equals(value) != true)) {
                     this.wUpdByField = value;
                     this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ActionInventoryStockSalesRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Inventory")]
+    [System.SerializableAttribute()]
+    public partial class ActionInventoryStockSalesRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Inventory.InventoryService.GetStockSalesDtlLstResult[] pDtlLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Inventory.InventoryService.GetStockSalesItemLstResult[] pItemLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Inventory.InventoryService.GetStockSalesResult[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                this.pCompNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Inventory.InventoryService.GetStockSalesDtlLstResult[] pDtlLst {
+            get {
+                return this.pDtlLstField;
+            }
+            set {
+                this.pDtlLstField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Inventory.InventoryService.GetStockSalesItemLstResult[] pItemLst {
+            get {
+                return this.pItemLstField;
+            }
+            set {
+                this.pItemLstField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Inventory.InventoryService.GetStockSalesResult[] pLst {
+            get {
+                return this.pLstField;
+            }
+            set {
+                this.pLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesDtlLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.InventoryDataContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetStockSalesDtlLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long TempRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCrtByNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wCrtDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wItemRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wStockSalesRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotalCostHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotalPriceHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long TempRowID {
+            get {
+                return this.TempRowIDField;
+            }
+            set {
+                if ((this.TempRowIDField.Equals(value) != true)) {
+                    this.TempRowIDField = value;
+                    this.RaisePropertyChanged("TempRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCrtBy {
+            get {
+                return this.wCrtByField;
+            }
+            set {
+                if ((this.wCrtByField.Equals(value) != true)) {
+                    this.wCrtByField = value;
+                    this.RaisePropertyChanged("wCrtBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCrtByName {
+            get {
+                return this.wCrtByNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCrtByNameField, value) != true)) {
+                    this.wCrtByNameField = value;
+                    this.RaisePropertyChanged("wCrtByName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wCrtDt {
+            get {
+                return this.wCrtDtField;
+            }
+            set {
+                if ((this.wCrtDtField.Equals(value) != true)) {
+                    this.wCrtDtField = value;
+                    this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wItemRid {
+            get {
+                return this.wItemRidField;
+            }
+            set {
+                if ((this.wItemRidField.Equals(value) != true)) {
+                    this.wItemRidField = value;
+                    this.RaisePropertyChanged("wItemRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wQty {
+            get {
+                return this.wQtyField;
+            }
+            set {
+                if ((this.wQtyField.Equals(value) != true)) {
+                    this.wQtyField = value;
+                    this.RaisePropertyChanged("wQty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wStockSalesRid {
+            get {
+                return this.wStockSalesRidField;
+            }
+            set {
+                if ((this.wStockSalesRidField.Equals(value) != true)) {
+                    this.wStockSalesRidField = value;
+                    this.RaisePropertyChanged("wStockSalesRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotalCostHKD {
+            get {
+                return this.wTotalCostHKDField;
+            }
+            set {
+                if ((this.wTotalCostHKDField.Equals(value) != true)) {
+                    this.wTotalCostHKDField = value;
+                    this.RaisePropertyChanged("wTotalCostHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotalPriceHKD {
+            get {
+                return this.wTotalPriceHKDField;
+            }
+            set {
+                if ((this.wTotalPriceHKDField.Equals(value) != true)) {
+                    this.wTotalPriceHKDField = value;
+                    this.RaisePropertyChanged("wTotalPriceHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdByName {
+            get {
+                return this.wUpdByNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdByNameField, value) != true)) {
+                    this.wUpdByNameField = value;
+                    this.RaisePropertyChanged("wUpdByName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesItemLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.InventoryDataContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetStockSalesItemLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCrtByNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wCrtDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLotNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wPurchaseRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wStockSalesDtlRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wUnitCostHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCrtBy {
+            get {
+                return this.wCrtByField;
+            }
+            set {
+                if ((this.wCrtByField.Equals(value) != true)) {
+                    this.wCrtByField = value;
+                    this.RaisePropertyChanged("wCrtBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCrtByName {
+            get {
+                return this.wCrtByNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCrtByNameField, value) != true)) {
+                    this.wCrtByNameField = value;
+                    this.RaisePropertyChanged("wCrtByName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wCrtDt {
+            get {
+                return this.wCrtDtField;
+            }
+            set {
+                if ((this.wCrtDtField.Equals(value) != true)) {
+                    this.wCrtDtField = value;
+                    this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLotNo {
+            get {
+                return this.wLotNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLotNoField, value) != true)) {
+                    this.wLotNoField = value;
+                    this.RaisePropertyChanged("wLotNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wPurchaseRid {
+            get {
+                return this.wPurchaseRidField;
+            }
+            set {
+                if ((this.wPurchaseRidField.Equals(value) != true)) {
+                    this.wPurchaseRidField = value;
+                    this.RaisePropertyChanged("wPurchaseRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wQty {
+            get {
+                return this.wQtyField;
+            }
+            set {
+                if ((this.wQtyField.Equals(value) != true)) {
+                    this.wQtyField = value;
+                    this.RaisePropertyChanged("wQty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wStockSalesDtlRid {
+            get {
+                return this.wStockSalesDtlRidField;
+            }
+            set {
+                if ((this.wStockSalesDtlRidField.Equals(value) != true)) {
+                    this.wStockSalesDtlRidField = value;
+                    this.RaisePropertyChanged("wStockSalesDtlRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wUnitCostHKD {
+            get {
+                return this.wUnitCostHKDField;
+            }
+            set {
+                if ((this.wUnitCostHKDField.Equals(value) != true)) {
+                    this.wUnitCostHKDField = value;
+                    this.RaisePropertyChanged("wUnitCostHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdByName {
+            get {
+                return this.wUpdByNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdByNameField, value) != true)) {
+                    this.wUpdByNameField = value;
+                    this.RaisePropertyChanged("wUpdByName");
                 }
             }
         }
@@ -11011,276 +11835,6 @@ namespace CRM.Inventory.InventoryService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesDtlLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.InventoryDataContext" +
-        "")]
-    [System.SerializableAttribute()]
-    public partial class GetStockSalesDtlLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecordStateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wCrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCrtByNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCrtDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wItemRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wQtyField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRecordCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wStockSalesRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTotalCostHKDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTotalPriceHKDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wUpdByNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecordState {
-            get {
-                return this.RecordStateField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
-                    this.RecordStateField = value;
-                    this.RaisePropertyChanged("RecordState");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wCrtBy {
-            get {
-                return this.wCrtByField;
-            }
-            set {
-                if ((this.wCrtByField.Equals(value) != true)) {
-                    this.wCrtByField = value;
-                    this.RaisePropertyChanged("wCrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCrtByName {
-            get {
-                return this.wCrtByNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCrtByNameField, value) != true)) {
-                    this.wCrtByNameField = value;
-                    this.RaisePropertyChanged("wCrtByName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCrtDt {
-            get {
-                return this.wCrtDtField;
-            }
-            set {
-                if ((this.wCrtDtField.Equals(value) != true)) {
-                    this.wCrtDtField = value;
-                    this.RaisePropertyChanged("wCrtDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wItemRid {
-            get {
-                return this.wItemRidField;
-            }
-            set {
-                if ((this.wItemRidField.Equals(value) != true)) {
-                    this.wItemRidField = value;
-                    this.RaisePropertyChanged("wItemRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wQty {
-            get {
-                return this.wQtyField;
-            }
-            set {
-                if ((this.wQtyField.Equals(value) != true)) {
-                    this.wQtyField = value;
-                    this.RaisePropertyChanged("wQty");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRecordCount {
-            get {
-                return this.wRecordCountField;
-            }
-            set {
-                if ((this.wRecordCountField.Equals(value) != true)) {
-                    this.wRecordCountField = value;
-                    this.RaisePropertyChanged("wRecordCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus {
-            get {
-                return this.wStatusField;
-            }
-            set {
-                if ((this.wStatusField.Equals(value) != true)) {
-                    this.wStatusField = value;
-                    this.RaisePropertyChanged("wStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wStockSalesRid {
-            get {
-                return this.wStockSalesRidField;
-            }
-            set {
-                if ((this.wStockSalesRidField.Equals(value) != true)) {
-                    this.wStockSalesRidField = value;
-                    this.RaisePropertyChanged("wStockSalesRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTotalCostHKD {
-            get {
-                return this.wTotalCostHKDField;
-            }
-            set {
-                if ((this.wTotalCostHKDField.Equals(value) != true)) {
-                    this.wTotalCostHKDField = value;
-                    this.RaisePropertyChanged("wTotalCostHKD");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTotalPriceHKD {
-            get {
-                return this.wTotalPriceHKDField;
-            }
-            set {
-                if ((this.wTotalPriceHKDField.Equals(value) != true)) {
-                    this.wTotalPriceHKDField = value;
-                    this.RaisePropertyChanged("wTotalPriceHKD");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUpdBy {
-            get {
-                return this.wUpdByField;
-            }
-            set {
-                if ((this.wUpdByField.Equals(value) != true)) {
-                    this.wUpdByField = value;
-                    this.RaisePropertyChanged("wUpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wUpdByName {
-            get {
-                return this.wUpdByNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wUpdByNameField, value) != true)) {
-                    this.wUpdByNameField = value;
-                    this.RaisePropertyChanged("wUpdByName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
-            get {
-                return this.wUpdDtField;
-            }
-            set {
-                if ((this.wUpdDtField.Equals(value) != true)) {
-                    this.wUpdDtField = value;
-                    this.RaisePropertyChanged("wUpdDt");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesItemRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Inventory")]
     [System.SerializableAttribute()]
     public partial class GetStockSalesItemRp : CRM.Share.ShareService.BaseListRp {
@@ -11315,276 +11869,6 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.wLstField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesItemLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.InventoryDataContext" +
-        "")]
-    [System.SerializableAttribute()]
-    public partial class GetStockSalesItemLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecordStateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wCrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCrtByNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCrtDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wLotNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wPurchaseRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wQtyField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRecordCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wStockSalesDtlRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wUnitCostHKDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wUpdByNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecordState {
-            get {
-                return this.RecordStateField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
-                    this.RecordStateField = value;
-                    this.RaisePropertyChanged("RecordState");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wCrtBy {
-            get {
-                return this.wCrtByField;
-            }
-            set {
-                if ((this.wCrtByField.Equals(value) != true)) {
-                    this.wCrtByField = value;
-                    this.RaisePropertyChanged("wCrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCrtByName {
-            get {
-                return this.wCrtByNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCrtByNameField, value) != true)) {
-                    this.wCrtByNameField = value;
-                    this.RaisePropertyChanged("wCrtByName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCrtDt {
-            get {
-                return this.wCrtDtField;
-            }
-            set {
-                if ((this.wCrtDtField.Equals(value) != true)) {
-                    this.wCrtDtField = value;
-                    this.RaisePropertyChanged("wCrtDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wLotNo {
-            get {
-                return this.wLotNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wLotNoField, value) != true)) {
-                    this.wLotNoField = value;
-                    this.RaisePropertyChanged("wLotNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wPurchaseRid {
-            get {
-                return this.wPurchaseRidField;
-            }
-            set {
-                if ((this.wPurchaseRidField.Equals(value) != true)) {
-                    this.wPurchaseRidField = value;
-                    this.RaisePropertyChanged("wPurchaseRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wQty {
-            get {
-                return this.wQtyField;
-            }
-            set {
-                if ((this.wQtyField.Equals(value) != true)) {
-                    this.wQtyField = value;
-                    this.RaisePropertyChanged("wQty");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRecordCount {
-            get {
-                return this.wRecordCountField;
-            }
-            set {
-                if ((this.wRecordCountField.Equals(value) != true)) {
-                    this.wRecordCountField = value;
-                    this.RaisePropertyChanged("wRecordCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus {
-            get {
-                return this.wStatusField;
-            }
-            set {
-                if ((this.wStatusField.Equals(value) != true)) {
-                    this.wStatusField = value;
-                    this.RaisePropertyChanged("wStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wStockSalesDtlRid {
-            get {
-                return this.wStockSalesDtlRidField;
-            }
-            set {
-                if ((this.wStockSalesDtlRidField.Equals(value) != true)) {
-                    this.wStockSalesDtlRidField = value;
-                    this.RaisePropertyChanged("wStockSalesDtlRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wUnitCostHKD {
-            get {
-                return this.wUnitCostHKDField;
-            }
-            set {
-                if ((this.wUnitCostHKDField.Equals(value) != true)) {
-                    this.wUnitCostHKDField = value;
-                    this.RaisePropertyChanged("wUnitCostHKD");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUpdBy {
-            get {
-                return this.wUpdByField;
-            }
-            set {
-                if ((this.wUpdByField.Equals(value) != true)) {
-                    this.wUpdByField = value;
-                    this.RaisePropertyChanged("wUpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wUpdByName {
-            get {
-                return this.wUpdByNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wUpdByNameField, value) != true)) {
-                    this.wUpdByNameField = value;
-                    this.RaisePropertyChanged("wUpdByName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
-            get {
-                return this.wUpdDtField;
-            }
-            set {
-                if ((this.wUpdDtField.Equals(value) != true)) {
-                    this.wUpdDtField = value;
-                    this.RaisePropertyChanged("wUpdDt");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -11801,6 +12085,200 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesItemLstByAgentRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Inventory")]
+    [System.SerializableAttribute()]
+    public partial class GetStockSalesItemLstByAgentRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesItemLstByAgentResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.InventoryDataContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetStockSalesItemLstByAgentResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCostField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wItemRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLotNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wPurchaseRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wQtyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRunningQtyField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((this.RecordStateField.Equals(value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCost {
+            get {
+                return this.wCostField;
+            }
+            set {
+                if ((this.wCostField.Equals(value) != true)) {
+                    this.wCostField = value;
+                    this.RaisePropertyChanged("wCost");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wItemRid {
+            get {
+                return this.wItemRidField;
+            }
+            set {
+                if ((this.wItemRidField.Equals(value) != true)) {
+                    this.wItemRidField = value;
+                    this.RaisePropertyChanged("wItemRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLotNo {
+            get {
+                return this.wLotNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLotNoField, value) != true)) {
+                    this.wLotNoField = value;
+                    this.RaisePropertyChanged("wLotNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPrice {
+            get {
+                return this.wPriceField;
+            }
+            set {
+                if ((this.wPriceField.Equals(value) != true)) {
+                    this.wPriceField = value;
+                    this.RaisePropertyChanged("wPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wPurchaseRid {
+            get {
+                return this.wPurchaseRidField;
+            }
+            set {
+                if ((this.wPurchaseRidField.Equals(value) != true)) {
+                    this.wPurchaseRidField = value;
+                    this.RaisePropertyChanged("wPurchaseRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wQty {
+            get {
+                return this.wQtyField;
+            }
+            set {
+                if ((this.wQtyField.Equals(value) != true)) {
+                    this.wQtyField = value;
+                    this.RaisePropertyChanged("wQty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRunningQty {
+            get {
+                return this.wRunningQtyField;
+            }
+            set {
+                if ((this.wRunningQtyField.Equals(value) != true)) {
+                    this.wRunningQtyField = value;
+                    this.RaisePropertyChanged("wRunningQty");
                 }
             }
         }
@@ -12359,6 +12837,26 @@ namespace CRM.Inventory.InventoryService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ActionInventoryStockSalesRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Inventory")]
+    [System.SerializableAttribute()]
+    public partial class ActionInventoryStockSalesRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Inventory.InventoryService.SetStockSalesResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Inventory.InventoryService.SetStockSalesResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
             }
         }
     }
@@ -16273,6 +16771,12 @@ namespace CRM.Inventory.InventoryService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetStockSalesItemLstByItem", ReplyAction="http://tempuri.org/IInventoryService/GetStockSalesItemLstByItemResponse")]
         System.Threading.Tasks.Task<CRM.Inventory.InventoryService.GetStockSalesItemLstByItemRp> GetStockSalesItemLstByItemAsync(CRM.Inventory.InventoryService.GetStockSalesItemLstByItemRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetStockSalesItemLstByAgent", ReplyAction="http://tempuri.org/IInventoryService/GetStockSalesItemLstByAgentResponse")]
+        CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentRp GetStockSalesItemLstByAgent(CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetStockSalesItemLstByAgent", ReplyAction="http://tempuri.org/IInventoryService/GetStockSalesItemLstByAgentResponse")]
+        System.Threading.Tasks.Task<CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentRp> GetStockSalesItemLstByAgentAsync(CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetStockSalesLst", ReplyAction="http://tempuri.org/IInventoryService/GetStockSalesLstResponse")]
         CRM.Inventory.InventoryService.GetStockSalesLstRp GetStockSalesLst(CRM.Inventory.InventoryService.GetStockSalesLstRt pRt);
         
@@ -16284,6 +16788,12 @@ namespace CRM.Inventory.InventoryService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/SetStockSales", ReplyAction="http://tempuri.org/IInventoryService/SetStockSalesResponse")]
         System.Threading.Tasks.Task<CRM.Inventory.InventoryService.SetStockSalesRp> SetStockSalesAsync(CRM.Inventory.InventoryService.SetStockSalesRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/ActionInventoryStockSales", ReplyAction="http://tempuri.org/IInventoryService/ActionInventoryStockSalesResponse")]
+        CRM.Inventory.InventoryService.ActionInventoryStockSalesRp ActionInventoryStockSales(CRM.Inventory.InventoryService.ActionInventoryStockSalesRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/ActionInventoryStockSales", ReplyAction="http://tempuri.org/IInventoryService/ActionInventoryStockSalesResponse")]
+        System.Threading.Tasks.Task<CRM.Inventory.InventoryService.ActionInventoryStockSalesRp> ActionInventoryStockSalesAsync(CRM.Inventory.InventoryService.ActionInventoryStockSalesRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/SetStockSalesDtl", ReplyAction="http://tempuri.org/IInventoryService/SetStockSalesDtlResponse")]
         CRM.Inventory.InventoryService.SetStockSalesDtlRp SetStockSalesDtl(CRM.Inventory.InventoryService.SetStockSalesDtlRt pRt);
@@ -16727,6 +17237,14 @@ namespace CRM.Inventory.InventoryService {
             return base.Channel.GetStockSalesItemLstByItemAsync(pRt);
         }
         
+        public CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentRp GetStockSalesItemLstByAgent(CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentRt pRt) {
+            return base.Channel.GetStockSalesItemLstByAgent(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentRp> GetStockSalesItemLstByAgentAsync(CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentRt pRt) {
+            return base.Channel.GetStockSalesItemLstByAgentAsync(pRt);
+        }
+        
         public CRM.Inventory.InventoryService.GetStockSalesLstRp GetStockSalesLst(CRM.Inventory.InventoryService.GetStockSalesLstRt pRt) {
             return base.Channel.GetStockSalesLst(pRt);
         }
@@ -16741,6 +17259,14 @@ namespace CRM.Inventory.InventoryService {
         
         public System.Threading.Tasks.Task<CRM.Inventory.InventoryService.SetStockSalesRp> SetStockSalesAsync(CRM.Inventory.InventoryService.SetStockSalesRt pRt) {
             return base.Channel.SetStockSalesAsync(pRt);
+        }
+        
+        public CRM.Inventory.InventoryService.ActionInventoryStockSalesRp ActionInventoryStockSales(CRM.Inventory.InventoryService.ActionInventoryStockSalesRt pRt) {
+            return base.Channel.ActionInventoryStockSales(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Inventory.InventoryService.ActionInventoryStockSalesRp> ActionInventoryStockSalesAsync(CRM.Inventory.InventoryService.ActionInventoryStockSalesRt pRt) {
+            return base.Channel.ActionInventoryStockSalesAsync(pRt);
         }
         
         public CRM.Inventory.InventoryService.SetStockSalesDtlRp SetStockSalesDtl(CRM.Inventory.InventoryService.SetStockSalesDtlRt pRt) {

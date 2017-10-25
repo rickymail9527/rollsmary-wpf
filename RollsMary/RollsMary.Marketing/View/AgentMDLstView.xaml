@@ -11,11 +11,13 @@
 		xmlns:optBPlay="clr-namespace:RollsMary.Share.Global.OptionLst.BPlay;assembly=RollsMary.Share"
 		xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
 		xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
 		xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
 		mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
+            <converter:StatusConverter x:Key="StatusConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
         <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeAGENTMDLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}" />
@@ -52,9 +54,13 @@
                     </Style>
                     <Style x:Key="ButtonStyle_ListView_Del_ByRowID" TargetType="Button" BasedOn="{StaticResource ButtonStyle_ListView_Del}">
                         <Setter Property="IsEnabled" Value="False" />
+                        <Setter Property="Visibility" Value="Collapsed" />
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding RowID}" Value="0">
                                 <Setter Property="IsEnabled"  Value="True"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding RowID}" Value="0">
+                                <Setter Property="Visibility"  Value="Visible"/>
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
@@ -93,8 +99,17 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
+                        
+                        <GridViewColumn Header="{x:Static lang:Lang.wType}" >
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ComboBox ItemsSource="{x:Static opt:AgentMDTypeLst.Options}" SelectedValuePath="Key" DisplayMemberPath="Title"
+                                              SelectedItem="{Binding wType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True, Converter={StaticResource StatusConverter}, ConverterParameter={x:Static opt:AgentMDTypeLst.Options}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wCName}" DisplayMemberBinding="{Binding wCName}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wStatus}" >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
@@ -104,7 +119,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

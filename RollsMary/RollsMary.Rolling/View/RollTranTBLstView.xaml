@@ -5,7 +5,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
              xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
              xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -33,12 +32,12 @@
                           b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
                         <b:ListViewEx.View>
                             <GridView>
-                                <GridViewColumn DisplayMemberBinding="{Binding wZoneCageCodeIn, Converter={StaticResource CageConverter}, ConverterParameter={x:Static opt:CageLst.Options}}" Header="{x:Static lang:Lang.wComp}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wZoneCageCodeIn, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CageLst.Options}}" Header="{x:Static lang:Lang.wComp}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCodeIn_Display}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtCustName}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" Header="{x:Static lang:Lang.wTelbCustomerID}"/>
-                                <GridViewColumn DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ChipCodeOptLst.Options}}" Header="{x:Static lang:Lang.wChipCode}"/>
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipCodeOptLst.Options}}" Header="{x:Static lang:Lang.wChipCode}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRolling_10K}"/>
                             </GridView>
                         </b:ListViewEx.View>

@@ -12,7 +12,7 @@
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         mc:Ignorable="d ignore" >
     <!--<local:BaseCore.Resources>
@@ -23,6 +23,7 @@
     </local:BaseCore.Resources>-->
     <DockPanel>
         <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
@@ -94,10 +95,10 @@
                                             </GridViewColumn>
                                             <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" CellTemplate="{StaticResource Template_AgentCode}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.wName}" DisplayMemberBinding="{Binding wCName}"/>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" 
+                                            <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" 
                                                     Header="{x:Static lang:Lang.wStatus}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.txtMainInCharge}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>

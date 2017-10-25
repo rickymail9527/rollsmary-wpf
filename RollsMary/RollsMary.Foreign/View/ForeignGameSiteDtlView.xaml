@@ -12,11 +12,13 @@
              xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
              xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              mc:Ignorable="d"
              d:DesignHeight="600" d:DesignWidth="600">
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
             <TextBlock x:Name="tbHeader" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
@@ -69,7 +71,7 @@
                                             <TextBlock Text="{x:Static lang:Lang.txtForeignGameValue}" Style="{StaticResource LabelStyle}" Width="120"  Visibility="Visible"/>
                                             <b:TextBoxEx x:Name="numForeignValueFrom" Width="100" Visibility="Visible">
                                                 <TextBox.Text>
-                                                    <Binding Mode="TwoWay" TargetNullValue="" Path="wValueFrom" Converter="{StaticResource Amount10kConvertorNoShowZero}" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
+                                                    <Binding Mode="TwoWay" TargetNullValue="" Path="wValueFrom" Converter="{StaticResource AmountConvertor}" ConverterParameter="K0" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
                                                 </TextBox.Text>
                                             </b:TextBoxEx>
                                             <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" VerticalAlignment="Center" Margin="3,0" />
@@ -78,7 +80,7 @@
                                             <TextBlock  x:Name="titleValueTo"   Text="{x:Static lang:Lang.global_txtTo}"  Width="30" TextAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
                                             <b:TextBoxEx x:Name="numForeignValueTo" Width="100" Visibility="Visible">
                                                 <TextBox.Text>
-                                                    <Binding Mode="TwoWay" TargetNullValue="" Path="wValueTo" Converter="{StaticResource Amount10kConvertorNoShowZero}" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                                    <Binding Mode="TwoWay" TargetNullValue="" Path="wValueTo" Converter="{StaticResource AmountConvertor}" ConverterParameter="K0" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
                                                 </TextBox.Text>
                                             </b:TextBoxEx>
                                             <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" VerticalAlignment="Center" Margin="3,0" />
@@ -147,7 +149,7 @@
                                                     <TextBlock Text="{x:Static lang:Lang.txtForeignTotalLoss}" Style="{StaticResource LabelStyle}" Width="120" Visibility="Visible"/>
                                                     <b:TextBoxEx x:Name="numTotalLossFrom" Width="100"  Visibility="Visible">
                                                         <TextBox.Text>
-                                                            <Binding Mode="TwoWay" Path="wTotalLossFrom" TargetNullValue="" Converter="{StaticResource Amount10kConvertorNoShowZero}" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                                            <Binding Mode="TwoWay" Path="wTotalLossFrom" TargetNullValue="" Converter="{StaticResource AmountConvertor}" ConverterParameter="K0" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
                                                         </TextBox.Text>
                                                     </b:TextBoxEx>
                                                     <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" VerticalAlignment="Center" Margin="3,0" />
@@ -155,7 +157,7 @@
                                                     <TextBlock Text="{x:Static lang:Lang.global_txtTo}"  Width="30" TextAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
                                                     <b:TextBoxEx x:Name="numTotalLossTo" Width="100" Visibility="Visible">
                                                         <TextBox.Text>
-                                                            <Binding Mode="TwoWay" Path="wTotalLossTo" TargetNullValue="" Converter="{StaticResource Amount10kConvertorNoShowZero}" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                                            <Binding Mode="TwoWay" Path="wTotalLossTo" TargetNullValue="" Converter="{StaticResource AmountConvertor}" ConverterParameter="K0" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
                                                         </TextBox.Text>
                                                     </b:TextBoxEx>
                                                     <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" VerticalAlignment="Center" Margin="3,0" />
@@ -187,7 +189,7 @@
                                                             <TextBlock Text="{x:Static lang:Lang.txtForeignExtraCondLoss}" Style="{StaticResource LabelStyle}" Width="120" Visibility="Visible"/>
                                                             <b:TextBoxEx x:Name="numExtraCondLossFrom" Width="100" Visibility="Visible">
                                                                 <TextBox.Text>
-                                                                    <Binding Mode="TwoWay" Path="wExtraCond_TotalLossFrom" TargetNullValue="" Converter="{StaticResource Amount10kConvertorNoShowZero}" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                                                    <Binding Mode="TwoWay" Path="wExtraCond_TotalLossFrom" TargetNullValue="" Converter="{StaticResource AmountConvertor}" ConverterParameter="K0" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
                                                                 </TextBox.Text>
                                                             </b:TextBoxEx>
                                                             <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" VerticalAlignment="Center" Margin="3,0" />
@@ -195,7 +197,7 @@
                                                             <TextBlock Text="{x:Static lang:Lang.global_txtTo}"  Width="30" TextAlignment="Center" VerticalAlignment="Center" Visibility="Visible"/>
                                                             <b:TextBoxEx x:Name="numExtraCondLossTo" Width="100" Visibility="Visible">
                                                                 <TextBox.Text>
-                                                                    <Binding Mode="TwoWay" Path="wExtraCond_TotalLossTo" TargetNullValue="" Converter="{StaticResource Amount10kConvertorNoShowZero}" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                                                    <Binding Mode="TwoWay" Path="wExtraCond_TotalLossTo" TargetNullValue="" Converter="{StaticResource AmountConvertor}" ConverterParameter="K0" NotifyOnValidationError="True" ValidatesOnExceptions="True" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
                                                                 </TextBox.Text>
                                                             </b:TextBoxEx>
                                                         </StackPanel>
@@ -258,7 +260,7 @@
                                     <StackPanel x:Name="spStatusTerminateDate"  Orientation="Horizontal" Margin="0,0,0,5" Visibility="Collapsed">
                                         <TextBlock Text="{Binding Path=Str.txtStatusTerminateDate, Source={StaticResource Lang}, Converter={StaticResource valueToLabel}}" 
                                                 Style="{StaticResource LabelStyle}"/>
-                                        <TextBlock x:Name="tbStatusTerminateDate" Text="{Binding Mode=TwoWay,Path=DataView.wTerminatedDateTime, Converter={StaticResource DateTimeToLocalConverter}, ElementName=ddsVwForeignGameSiteDtl,
+                                        <TextBlock x:Name="tbStatusTerminateDate" Text="{Binding Mode=TwoWay,Path=DataView.wTerminatedDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ElementName=ddsVwForeignGameSiteDtl,
                                                     StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Width="150" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </StackPanel>-->

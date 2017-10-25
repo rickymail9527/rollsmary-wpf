@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:RollsMary.Base.View"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:ignore="http://www.ignore.com"
@@ -63,13 +64,13 @@
                                     <GridViewColumn Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <Image Source="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentTypeICOLst.Options}}"/>
+                                                <Image Source="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentTypeICOLst.Options}}"/>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtAgent}" DisplayMemberBinding="{Binding wCName}"/>
                                     <GridViewColumn Header="          " DisplayMemberBinding="{Binding wCount}"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, 
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, 
                                                     StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                                 </GridView>
                             </b:ListViewEx.View>
@@ -90,7 +91,7 @@
                                 <GridView>
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtAgent}" DisplayMemberBinding="{Binding wCName}"/>
                                     <GridViewColumn Header="          " DisplayMemberBinding="{Binding wCount}"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, 
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, 
                                                     StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                                 </GridView>
                             </b:ListViewEx.View>
@@ -111,7 +112,7 @@
                                 <GridView>
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtAgent}" DisplayMemberBinding="{Binding wCustCName}"/>
                                     <GridViewColumn Header="          " DisplayMemberBinding="{Binding wCount}"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, 
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, 
                                                     StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                                 </GridView>
                             </b:ListViewEx.View>

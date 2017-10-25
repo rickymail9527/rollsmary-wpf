@@ -79,9 +79,9 @@
 
                             <GridViewColumn DisplayMemberBinding="{Binding wChipCode}" 
                                                     Header="{x:Static lang:Lang.wChipCode}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.wCurrCode}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wPlayType,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.Options}}"
+                            <GridViewColumn DisplayMemberBinding="{Binding wPlayType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.Options}}"
                                                     Header="{x:Static lang:Lang.txtBettingMethod}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wRolling,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_Zero}}" 
                                                     Header="{x:Static lang:Lang.wRolling_10K}"/>

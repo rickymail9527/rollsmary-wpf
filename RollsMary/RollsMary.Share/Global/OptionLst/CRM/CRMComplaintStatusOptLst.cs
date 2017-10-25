@@ -9,7 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
         static CRMComplaintStatusOptLst() {
             List<Option> list = new List<Option>();
-            foreach (mCRMLookupModel m in SysInfo.mCRMDBLookup.Where(x => x.wType.Equals("COMPLAINT_STATUS") && x.wStatus == 'A'))
+            foreach (mCRMLookupModel m in SysInfo.mCRMDBLookup.Where(x => x.wType.Equals("OTHER_COMPLAINT") && x.wStatus == 'A'))
                 __lst.Add(new Option { Key = m.wCode, Title = m.wTitle });
 
             __lstAll = __lst;

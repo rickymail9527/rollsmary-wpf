@@ -97,25 +97,75 @@
     <Style x:Key="CRMBarBorderStyle_SubHeader" TargetType="Border">
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="0,0,0,0" />
-        <Setter Property="Height" Value="30" />
+        <Setter Property="MinHeight" Value="30" />
         <Setter Property="Background" Value="#ffffff" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 
     <Style x:Key="CRMDashboardBorderStyle_Header" TargetType="Border">
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
         <Setter Property="CornerRadius" Value="0,0,0,0" />
         <Setter Property="Height" Value="30" />
-        <Setter Property="Background" Value="#c3ccd4" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="#84aaff" />
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 
     <Style x:Key="CRMDashboardBorderStyle_SubHeader" TargetType="Border">
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="0,0,0,0" />
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="Background" Value="#B6C6D9" />
+        <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+    
+    <Style x:Key="CRMDashboardBorderStyle_SubHeader_Click" TargetType="Border">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="0,0,0,0" />
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="Background" Value="#B6C6D9" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style x:Key="CRMAgentRemarkListImport" TargetType="Border">
+        <Setter Property="CornerRadius" Value="50" />
+        <Setter Property="Width" Value="25" />
+        <Setter Property="Height" Value="25"/>
+    </Style>
+
+    <Style x:Key="CRMDashboardBorderStyle_Filter" TargetType="Border">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="0,0,0,0" />
         <Setter Property="Height" Value="30" />
-        <Setter Property="Background" Value="#ecf5fe" />
+        <Setter Property="Background" Value="#e3ebf7" />
+        <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+
+    <Style x:Key="CRMDashboardBorderStyle_Footer" TargetType="Border">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="0,0,0,0" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Background" Value="#E5E5E5" />
+    </Style>
+
+    <Style x:Key="CRMAgentChipMth" TargetType="Border">
+        <Setter Property="CornerRadius" Value="50" />
+        <Setter Property="Width" Value="80" />
+        <Setter Property="Height" Value="80"/>
+        <Setter Property="Margin" Value="10,5,10,5"/>
+    </Style>
+
+    <Style x:Key="CRMAgentPerference" TargetType="Border">
+        <Setter Property="CornerRadius" Value="100" />
+        <Setter Property="Width" Value="130" />
+        <Setter Property="Height" Value="130"/>
+    </Style>
+    <Style x:Key="CRMDashboardBorderStyle_ListHeader" TargetType="Border">        
+        <Setter Property="CornerRadius" Value="0,0,0,0" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="#0C6ED3" />
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 

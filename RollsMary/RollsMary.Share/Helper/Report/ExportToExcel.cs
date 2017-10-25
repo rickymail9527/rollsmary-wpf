@@ -92,7 +92,8 @@
                         continue;
 
                     //Header
-                    if (string.IsNullOrEmpty(_header.Trim())) {
+                    //當使用checkbox做title時會出現_header不為空，但此時并不想打印這列（e.g. CRM->預訂->酒店查詢）
+                    if (string.IsNullOrEmpty(_header.Trim()) || _header.Contains("CheckBox")) {
                         GridViewHeaderRowPresenter _gvhrp = _gvhrpList[0];
                         if (_gvhrp != null && _gvhrp.Columns[_colIdx] != null && _gvhrp.Columns[_colIdx].HeaderTemplate != null) {
                             object _do = _gvhrp.Columns[_colIdx].HeaderTemplate.LoadContent().GetVisualDescendants<TextBlock>().FirstOrDefault();
@@ -108,7 +109,7 @@
                             }
                         }
 
-                        if (string.IsNullOrEmpty(_header)) {
+                        if (string.IsNullOrEmpty(_header) || _header.Contains("CheckBox")) {
                             continue;
                         }
                     }
@@ -252,7 +253,7 @@
                                             //   if (_bList[_idx].GetBindingExpression(ComboBox.SelectedValuePathProperty) != null && _bList[_idx].GetBindingExpression(ComboBox.SelectedValuePathProperty).ParentBinding != null) {
                                             //  _converter = _bList[_idx].GetBindingExpression(ContentControl.ContentProperty).ParentBinding.Converter as IValueConverter;
                                             //  _converterParam = _bList[_idx].GetBindingExpression(ContentControl.ContentProperty).ParentBinding.ConverterParameter;
-                                            _converter = new Converters.StatusToStrConverter() as IValueConverter;
+                                            _converter = new Converters.OptionConverter() as IValueConverter;
                                             _converterParam = _bList[_idx].ItemsSource;
                                             //  }
 
@@ -647,7 +648,7 @@
                                     }
                                 }
 
-                                if (_converter is Converters.CharYOrNToBoolConverter || _converter is Converters.CheckBoxValConverter || _converter is Converters.CheckBoxEmptyStrConverter || (_converterParam != null && _converterParam.ToString() == "Flag_CheckBox_True_False")) {
+                                if (_converter is Converters.BoolYNConverter || _converter is Converters.CheckBoxValConverter || _converter is Converters.CheckBoxEmptyStrConverter || (_converterParam != null && _converterParam.ToString() == "Flag_CheckBox_True_False") || _converter is Converters.ComparisonToValueConverter) {
                                     if (_data != null) {
                                         if (_data.ToString().ToUpper().Trim() == "TRUE") {
                                             _data = "√";

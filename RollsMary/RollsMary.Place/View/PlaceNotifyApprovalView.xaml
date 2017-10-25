@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
              xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
              xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -42,7 +42,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Content="{x:Static lang:Lang.btnApprove}" Command="{Binding Path=DataContext.ApproveGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                        CommandParameter="{Binding}" Visibility="{Binding wStatusPlace, ConverterParameter='1', Converter={StaticResource ShowMatchedUnitStrConverter}}"/>
+                                        CommandParameter="{Binding}" Visibility="{Binding wStatusPlace, ConverterParameter='1', Converter={converter:ComparisonConverter CompareType=Equals}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -51,7 +51,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Content="{x:Static lang:Lang.txtMD_FLOOR}" Command="{Binding Path=DataContext.OnSiteContactGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-						                    CommandParameter="{Binding}" Visibility="{Binding wMDPlaceStatus, ConverterParameter='1', Converter={StaticResource ShowMatchedUnitStrConverter}}"/>
+						                    CommandParameter="{Binding}" Visibility="{Binding wMDPlaceStatus, ConverterParameter='1', Converter={converter:ComparisonConverter CompareType=Equals}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -60,7 +60,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Content="{x:Static lang:Lang.txtMD_REP}" Command="{Binding Path=DataContext.FollowContactGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-						                    CommandParameter="{Binding}" Visibility="{Binding wMDPlaceStatus, ConverterParameter='1', Converter={StaticResource ShowMatchedUnitStrConverter}}"/>
+						                    CommandParameter="{Binding}" Visibility="{Binding wMDPlaceStatus, ConverterParameter='1', Converter={converter:ComparisonConverter CompareType=Equals}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -68,13 +68,13 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_DataGrid_AgentCode	}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
                                                     Header="{x:Static lang:Lang.wAgentCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.PlaceOptions}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.PlaceOptions}}" 
                                                     Header="{x:Static lang:Lang.txtAPIdentity}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                     Header="{x:Static lang:Lang.wCashAmt}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                     Header="{x:Static lang:Lang.txtOpenAmount_10k}" />
-                        <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding wInDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding wInDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCreateCName}" 
                                                     Header="{x:Static lang:Lang.wUpdBy}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" 

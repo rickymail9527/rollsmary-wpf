@@ -267,13 +267,7 @@
     <None Include="Service References\ExpenseService\ExpenseService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExpenseService\ExpenseService71.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\ExpenseService\ExpenseService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExpenseService\ExpenseService81.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\ExpenseService\RollsMary.Expense.ExpenseService.GenAccessTokenRp.datasource">

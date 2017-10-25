@@ -71,18 +71,19 @@ namespace RollsMary.Base.Model {
         [DefaultValue(false)]
         public bool IsPopupFullScreen { get; set; }
 
+        public bool IsPopupCustomTitleBar { get; set; } = false;
+
+        public string pTitleBarText { get; set; } = "";
+
         public PopupReturnMessage pReturnMsg { get; set; }
 
         private ScrollBarVisibility __pScrollBarVisibility = ScrollBarVisibility.Auto;
         //[DefaultValue(ScrollBarVisibility.Auto)]
-        public ScrollBarVisibility pScrollBarVisibility
-        {
-            get
-            {
+        public ScrollBarVisibility pScrollBarVisibility {
+            get {
                 return __pScrollBarVisibility;
             }
-            set
-            {
+            set {
                 __pScrollBarVisibility = value;
             }
         }

@@ -5531,6 +5531,12 @@ namespace CRM.Marketing.MarketingService {
         private string pDeptCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsReceivedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pReasonCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pReqCounterRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5566,6 +5572,26 @@ namespace CRM.Marketing.MarketingService {
             }
             set {
                 this.pDeptCdField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsReceived {
+            get {
+                return this.pIsReceivedField;
+            }
+            set {
+                this.pIsReceivedField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pReasonCd {
+            get {
+                return this.pReasonCdField;
+            }
+            set {
+                this.pReasonCdField = value;
             }
         }
         
@@ -6126,6 +6152,9 @@ namespace CRM.Marketing.MarketingService {
         private long wEventCodeRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsReceivedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wItemCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6136,6 +6165,9 @@ namespace CRM.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wOriActionTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wReasonCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRecipientField;
@@ -6336,6 +6368,19 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsReceived {
+            get {
+                return this.wIsReceivedField;
+            }
+            set {
+                if ((this.wIsReceivedField.Equals(value) != true)) {
+                    this.wIsReceivedField = value;
+                    this.RaisePropertyChanged("wIsReceived");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wItemCName {
             get {
                 return this.wItemCNameField;
@@ -6383,6 +6428,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wOriActionTypeField, value) != true)) {
                     this.wOriActionTypeField = value;
                     this.RaisePropertyChanged("wOriActionType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wReasonCd {
+            get {
+                return this.wReasonCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wReasonCdField, value) != true)) {
+                    this.wReasonCdField = value;
+                    this.RaisePropertyChanged("wReasonCd");
                 }
             }
         }
@@ -6716,6 +6774,9 @@ namespace CRM.Marketing.MarketingService {
         private string wENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsNegativeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsOthersField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6836,6 +6897,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wENameField, value) != true)) {
                     this.wENameField = value;
                     this.RaisePropertyChanged("wEName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsNegative {
+            get {
+                return this.wIsNegativeField;
+            }
+            set {
+                if ((this.wIsNegativeField.Equals(value) != true)) {
+                    this.wIsNegativeField = value;
+                    this.RaisePropertyChanged("wIsNegative");
                 }
             }
         }
@@ -11974,7 +12048,13 @@ namespace CRM.Marketing.MarketingService {
         private long wEventCodeRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsReceivedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wOriActionTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wReasonCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRecipientField;
@@ -12213,6 +12293,19 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsReceived {
+            get {
+                return this.wIsReceivedField;
+            }
+            set {
+                if ((this.wIsReceivedField.Equals(value) != true)) {
+                    this.wIsReceivedField = value;
+                    this.RaisePropertyChanged("wIsReceived");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wOriActionType {
             get {
                 return this.wOriActionTypeField;
@@ -12221,6 +12314,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wOriActionTypeField, value) != true)) {
                     this.wOriActionTypeField = value;
                     this.RaisePropertyChanged("wOriActionType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wReasonCd {
+            get {
+                return this.wReasonCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wReasonCdField, value) != true)) {
+                    this.wReasonCdField = value;
+                    this.RaisePropertyChanged("wReasonCd");
                 }
             }
         }
@@ -14627,6 +14733,9 @@ namespace CRM.Marketing.MarketingService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsNegativeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsOthersField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14730,6 +14839,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsNegative {
+            get {
+                return this.wIsNegativeField;
+            }
+            set {
+                if ((this.wIsNegativeField.Equals(value) != true)) {
+                    this.wIsNegativeField = value;
+                    this.RaisePropertyChanged("wIsNegative");
                 }
             }
         }

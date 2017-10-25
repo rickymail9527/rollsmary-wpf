@@ -313,15 +313,15 @@ namespace RollsMary.Store.ViewModel {
                 }
 
                 GridViewColumn _Col_wAgentCardCodeDisplay = new GridViewColumn { Header = Lang.global_txtAgentCardCodeDisplay, CellTemplate = Application.Current.FindResource("Template_AgentCardCodeDisplay") as DataTemplate };
-                GridViewColumn _Col_wCompNo = new GridViewColumn { Header = Lang.txtCompany, DisplayMemberBinding = new Binding("wCompNo") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CompanyLst.Options } };
-                GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+                GridViewColumn _Col_wCompNo = new GridViewColumn { Header = Lang.txtCompany, DisplayMemberBinding = new Binding("wCompNo") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CompanyLst.Options } };
+                GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
                 GridViewColumn _Col_wRollAmt = new GridViewColumn { Header = Lang.wRollingAmt, DisplayMemberBinding = new Binding("wRolling") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
                 GridViewColumn _Col_wRollKeyAmt = new GridViewColumn { Header = Lang.global_txtCapital10k, DisplayMemberBinding = new Binding("wRollingKey") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
                 GridViewColumn _Col_wWinLossAmt = new GridViewColumn { Header = Lang.wWinLoss, DisplayMemberBinding = new Binding("wWinLoss") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
                 GridViewColumn _Col_wWinLossHKDAmt = new GridViewColumn { Header = "HKD" + Lang.wWinLoss, DisplayMemberBinding = new Binding("wWinLossHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
                 GridViewColumn _Col_wInDateTime = new GridViewColumn { Header = Lang.wInDateTime, DisplayMemberBinding = new Binding("wInDateTime") { StringFormat = ConstantString.STR_DATETIME } };
                 GridViewColumn _Col_wOutDateTime = new GridViewColumn { Header = Lang.wOutDateTime, DisplayMemberBinding = new Binding("wOutDateTime") { StringFormat = ConstantString.STR_DATETIME } };
-                GridViewColumn _Col_wStatus = new GridViewColumn { Header = Lang.txtStatus, DisplayMemberBinding = new Binding("wStatus") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.RollStatusOptLst.Options_Roll } };
+                GridViewColumn _Col_wStatus = new GridViewColumn { Header = Lang.txtStatus, DisplayMemberBinding = new Binding("wStatus") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.RollStatusOptLst.Options_Roll } };
 
                 var _GridView = new GridView();
 

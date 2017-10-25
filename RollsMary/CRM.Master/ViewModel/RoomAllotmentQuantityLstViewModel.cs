@@ -40,6 +40,7 @@ namespace CRM.Master.ViewModel {
         private char? __statusKey = ' ';
         private DateTime? __startDateKey;
         private IMasterRepository __repository;
+        private List<MultipleSelection<long>> __counterRidXMLKeys;
         private long? __allotmentGroupRidKey = 0;
         private long? __hotelRidKey = 0;
         private long? __roomRidKey = 0;
@@ -79,8 +80,8 @@ namespace CRM.Master.ViewModel {
 
             #region Custom Query
             CustomQueryData.VisibleColumn = new Option();
-            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList6VMItemPropertyChanged;
-            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList6VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList7VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList7VMItemPropertyChanged;
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetAllotmentHotelResult));
 
             //Avoid repeating property change after StartLoadingCustomQueryView
@@ -298,6 +299,14 @@ namespace CRM.Master.ViewModel {
             set { Set(() => IsSpecialDateLst, ref __isSpecialDateLst, value); }
         }
 
+        private DataList<Option> __counterLst;
+        public DataList<Option> CounterLst {
+            get { return __counterLst; }
+            set {
+                Set(() => CounterLst, ref __counterLst, value);
+            }
+        }
+
         #region Custom Query
         private CustomQueryView __customQueryData;
         public CustomQueryView CustomQueryData {
@@ -353,8 +362,10 @@ namespace CRM.Master.ViewModel {
                     pRoomRid = __roomRidKey,
                     pAllotmentGroupRid = __allotmentGroupRidKey,
                     pIsSpecialDate = __isSpecialDateKey,
+                    pCounterRidXML = __counterRidXMLKeys.ToArray(),
                     pStartDate = __startDateKey,
                     pStatus = __statusKey,
+                    pSort = SortedCustomQueryColumn,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
                     pwLangCd = LoginInfo.wUsrSysLang
@@ -492,6 +503,24 @@ namespace CRM.Master.ViewModel {
             }
         }
 
+        private void LoadCounter() {
+            IsBusy = true;
+            try {
+                DataList<Option> _counterLst = new DataList<Option>();
+
+                if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
+                    foreach (mServiceCounterModel _result in SysInfo.mServiceCounter.ToList())
+                        _counterLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() });
+                }
+
+                CounterLst = _counterLst;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
         private void LoadIsSpecialDate() {
             try {
                 DataList<Option> _isSpecialDateLst = new DataList<Option>();
@@ -566,9 +595,9 @@ namespace CRM.Master.ViewModel {
         /// </summary>
         private void AddPropertyChangedForColumnCheckBox() {
             try {
-                foreach (Option _item in __spvm.UcList6VM.ItemList.ToList()) {
-                    _item.PropertyChanged -= OnUcList6VMItemPropertyChanged;
-                    _item.PropertyChanged += OnUcList6VMItemPropertyChanged;
+                foreach (Option _item in __spvm.UcList7VM.ItemList.ToList()) {
+                    _item.PropertyChanged -= OnUcList7VMItemPropertyChanged;
+                    _item.PropertyChanged += OnUcList7VMItemPropertyChanged;
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -576,12 +605,12 @@ namespace CRM.Master.ViewModel {
         }
 
         /// <summary>
-        /// Event OnUcList6VMItemPropertyChanged will listen to all column check boxes
+        /// Event OnUcList7VMItemPropertyChanged will listen to all column check boxes
         /// It will also be useful when initialize the column check boxes list
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void OnUcList6VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+        private void OnUcList7VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
                 VisibleCustomColumn = null;
                 VisibleCustomColumn = sender as Option;
@@ -593,6 +622,7 @@ namespace CRM.Master.ViewModel {
 
         private void GetFilterResult(bool pIsInit) {
             __allotmentGroupRidKey = null;
+            __counterRidXMLKeys = new List<MultipleSelection<long>>();
             __hotelRidKey = null;
             __isSpecialDateKey = null;
             __roomRidKey = null;
@@ -602,12 +632,14 @@ namespace CRM.Master.ViewModel {
             if (!pIsInit) {
                 __allotmentGroupRidKey = long.Parse(__spvm.UcList3VM.Key);
                 __hotelRidKey = long.Parse(__spvm.UcList1VM.Key);
-                __isSpecialDateKey = char.Parse(__spvm.UcList4VM.Key);
+                __isSpecialDateKey = char.Parse(__spvm.UcList5VM.Key);
                 __roomRidKey = long.Parse(__spvm.UcList2VM.Key);
-                __statusKey = char.Parse(__spvm.UcList5VM.Key);
+                __statusKey = char.Parse(__spvm.UcList6VM.Key);
 
                 if (__spvm.UcDateVM.wDate != null)
                     __startDateKey = __spvm.UcDateVM.wDate.Value.Date;
+
+                __spvm.UcList4VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __counterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
             }
         }
 
@@ -631,6 +663,7 @@ namespace CRM.Master.ViewModel {
                     LoadHotel();
                     LoadRoom();
                     LoadAllotmentGroup();
+                    LoadCounter();
                     LoadIsSpecialDate();
                     LoadStatus();
 
@@ -675,9 +708,22 @@ namespace CRM.Master.ViewModel {
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
-                            pName = "pIsSepcialDate",
+                            pName = "pCounterRidXML",
                             pControl = SearchControl.UcList4,
                             pSeq = 4,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = CounterLst.ToList(),
+                            pUcList_ItemListName = Lang.txtQueryCounterRidByName,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.ListBox
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pIsSepcialDate",
+                            pControl = SearchControl.UcList5,
+                            pSeq = 5,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = IsSpecialDateLst.ToList(),
@@ -690,7 +736,7 @@ namespace CRM.Master.ViewModel {
                         new SearchPanelModel {
                             pName = "pStartDate",
                             pControl = SearchControl.Date,
-                            pSeq = 5,
+                            pSeq = 6,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
                             pDate_DateText = Lang.txtQueryStartDt,
@@ -700,8 +746,8 @@ namespace CRM.Master.ViewModel {
                     __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
                            pName = "pwStatus",
-                           pControl = SearchControl.UcList5,
-                           pSeq = 6,
+                           pControl = SearchControl.UcList6,
+                           pSeq = 7,
                            pVisibility = true,
                            pParentPanel = ParentPanel.NormalPanel,
                            pUcList_ItemList = StatusLst.ToList(),
@@ -715,10 +761,10 @@ namespace CRM.Master.ViewModel {
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
                             pName = "CustomQueryView",
-                            pControl = SearchControl.UcList6,
+                            pControl = SearchControl.UcList7,
                             pUcList_ItemListName = Lang.txtVisibleColumn,
                             pVisibility = true,
-                            pSeq = 7,
+                            pSeq = 8,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = new List<Option>(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
@@ -736,8 +782,6 @@ namespace CRM.Master.ViewModel {
             LoadRoom();
             __spvm.UcList2VM.ItemList = RoomLst.ToList();
         }
-
-
         #endregion
 
         #region UcPagerVM

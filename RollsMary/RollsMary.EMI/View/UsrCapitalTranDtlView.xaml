@@ -12,11 +12,13 @@
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:c="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
         </DockPanel.Resources>
 
         <Border BorderThickness="2" BorderBrush="{Binding ActionColor}">
@@ -68,7 +70,7 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="False" Visibility="{Binding IsWithdrawMode, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock Text="{x:Static lang:Lang.txtWithDrawAmt_10K}" Style="{StaticResource LabelStyle}" />
-                                <TextBox Text="{Binding wWithdrawAmt, Converter={StaticResource Amount10kConvertorNoShowZero}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" />
+                                <TextBox Text="{Binding wWithdrawAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsInsertMode}">
                                 <StackPanel Orientation="Horizontal" Width="220" Visibility="{Binding VisCapitalM}" IsEnabled="{Binding wRateEnable}">
@@ -115,10 +117,10 @@
                                     </i:Interaction.Triggers>
                                     <b:ListViewEx.View>
                                         <GridView>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wOrgDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" 
+                                            <GridViewColumn DisplayMemberBinding="{Binding wOrgDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" 
                                                     Header="{x:Static lang:Lang.wCapitalMOrgDate}" 
                                         b:GridViewSort.PropertyName="wOrgDate"/>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter},ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True},ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                                                     Header="{x:Static lang:Lang.wCurDateTime}" 
                                         b:GridViewSort.PropertyName="wCurDateTime"/>
                                             <GridViewColumn DisplayMemberBinding="{Binding wCageCName}"
@@ -126,9 +128,9 @@
 
                                             <GridViewColumn DisplayMemberBinding="{Binding wRequestUsrCName}"
                                                     Header="{x:Static lang:Lang.wDepositor}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wTranType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}"
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}"
                                                     Header="{x:Static lang:Lang.wType}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                     Header="{x:Static lang:Lang.wCurrCode}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wAmount , Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Header="{x:Static lang:Lang.wCashChip_Tenk}" 

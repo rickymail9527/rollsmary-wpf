@@ -25,8 +25,7 @@ namespace RollsMary.Share.Helper.Converters {
             if (_model != null) {
                 if (string.IsNullOrEmpty(_model.wLocation)) {
                     _titleStr = Lang.global_txtAll;
-                }
-                else {
+                } else {
                     var _lookupLst = SysInfo.mLookup.Where(x => x.wType == "DEPT" && x.wLang == SysInfo.LANGUAGE && (x.wUserLineGrp ?? string.Empty) == _model.wUserLineGrp).OrderBy(x => x.wSeqNo).Select(x => new Option() { Title = x.wTitle, Key = x.wCode }).ToList();
                     var _filter = _lookupLst.Where(s => (',' + _model.wLocation + ',').Contains("," + s.Key + ","));
                     foreach (var item in _filter) {

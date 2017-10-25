@@ -15,5 +15,14 @@ namespace RollsMary.Marketing.Service {
         Task<GetExcelExportRp> GetExcelExport(string pToken);
         Task<GetAgentMDRp> GetAgentMDAsync(GetAgentMDRt pRt);
         Task<SetAgentMDRp> SetAgentMDAsync(SetAgentMDRt pRt);
+        Task<GetTripListRp> GetTripList(GetTripListRt pRt);
+        Task<GetTrip_ByRowIDRp> GetTrip_ByRowID(GetByRowIdRt pRt);
+        Task<GetTripDtlLst_ByTripRidRp> GetTripDtlLst_ByTripRid(GetTripDtlLst_ByTripRidRt pRt);
+        Task<SetBaseRp> SetProcessTrip(SetProcessTripRt pRt);
+        Task<SetBaseRp> SetTripDtl(SetTripDtlRt pRt);
+        Task<GetTripDtlRp> GetTripDtl(GetTripDtlRt pRt);
+
+        Task<GetMD_AgentDataAnalysisRp> GetMD_AgentDataAnalysis(GetMD_AgentDataAnalysisRt pRt);
+        Task<GetMD_AgentRollingAndWinLossRankRp> GetMD_AgentRollingAndWinLossRank(GetMD_AgentRollingAndWinLossRankRt pRt);
     }
 }

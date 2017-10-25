@@ -18,6 +18,9 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
     <DockPanel x:Name="spRoot"  Margin="10" HorizontalAlignment="Left">
+        <DockPanel.Resources>
+            <converter:AmountConvertor x:Key="AmountConvertor" />
+        </DockPanel.Resources>
             <StackPanel DockPanel.Dock="Top">
                 <TextBlock Text="{Binding TitleName}"  Style="{StaticResource TextStyle_ModuleHeader}" />
             </StackPanel>
@@ -34,13 +37,13 @@
                 <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                     <TextBlock Text="{x:Static lang:Lang.wRolling_100M}" Style="{StaticResource LabelStyle}" />
                     <b:TextBoxEx PreviewTextInput="NumberValidationTextBox" Width="100" IsEnabled="False" MinTextValue="0"
-                                 Text="{Binding TxtLineRolling,Mode=TwoWay,Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT},NotifyOnValidationError=True, ValidatesOnExceptions=True }">
+                                 Text="{Binding TxtLineRolling,Mode=TwoWay,Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT},NotifyOnValidationError=True, ValidatesOnExceptions=True }">
                     </b:TextBoxEx>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                     <TextBlock Text="{x:Static lang:Lang.txtBonusPoints}" Style="{StaticResource LabelStyle}" />
                     <b:TextBoxEx PreviewTextInput="NumberValidationTextBox" Width="100"
-                                 Text="{Binding TxtPoints,Mode=TwoWay,Converter={StaticResource Amount10kConvertorNoShowZero},TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT},NotifyOnValidationError=True, ValidatesOnExceptions=True }" IsEnabled="{Binding IsEnabled}">
+                                 Text="{Binding TxtPoints,Mode=TwoWay,Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT},NotifyOnValidationError=True, ValidatesOnExceptions=True }" IsEnabled="{Binding IsEnabled}">
                         <!--sc:TextBoxMaskBehavior.Mask="Decimal"-->
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="LostFocus">

@@ -1,15 +1,16 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.Infos.Marketing;
+using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Marketing;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
+using RollsMary.Wcf.ResponseModels;
 using RollsMary.Wcf.ResponseModels.Marketing;
 using System;
 using System.Linq;
 using System.ServiceModel;
-
 
 namespace RollsMary.Wcf.Services {
 
@@ -216,5 +217,136 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtn;
         }
+
+
+        public GetTripListRp GetTripList(GetTripListRt pRt) {
+            GetTripListRp _rp = new GetTripListRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetTripList(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetTrip_ByRowIDRp GetTrip_ByRowID(GetByRowIdRt pRt) {
+            GetTrip_ByRowIDRp _rp = new GetTrip_ByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetTrip_ByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetTripDtlLst_ByTripRidRp GetTripDtlLst_ByTripRid(GetTripDtlLst_ByTripRidRt pRt) {
+            GetTripDtlLst_ByTripRidRp _rp = new GetTripDtlLst_ByTripRidRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetTripDtlLst_ByTripRid(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetBaseRp SetProcessTrip(SetProcessTripRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _info.SetProcessTrip(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _errCode;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public SetBaseRp SetTripDtl(SetTripDtlRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _info.SetTripDtl(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _errCode;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetTripDtlRp GetTripDtl(GetTripDtlRt pRt) {
+            GetTripDtlRp _rp = new GetTripDtlRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetTripDtl(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+
+        #region "MD 客戶數據分析"
+        public GetMD_AgentDataAnalysisRp GetMD_AgentDataAnalysis(GetMD_AgentDataAnalysisRt pRt) {
+            GetMD_AgentDataAnalysisRp _rp = new GetMD_AgentDataAnalysisRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMD_AgentDataAnalysis(pRt,ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetMD_AgentRollingAndWinLossRankRp GetMD_AgentRollingAndWinLossRank(GetMD_AgentRollingAndWinLossRankRt pRt) {
+            GetMD_AgentRollingAndWinLossRankRp _rp = new GetMD_AgentRollingAndWinLossRankRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMD_AgentRollingAndWinLossRank(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        #endregion "MD 客戶數據分析"
+
     }
 }

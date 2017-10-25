@@ -1579,6 +1579,119 @@ namespace RollsMary.WebAPI.SUN.Models {
 
 
     }
+
+    #region Get Agent Win Loss V2
+    //10.1 Get Agent Win Loss 
+    public class AgentWinLossLstV2 : WsMsg {
+
+        public List<DataSet_InfoV2> DataSet_InfoV2 { get; set; }
+        public List<DataSet_CreditV2> DataSet_CreditV2 { get; set; }
+        public List<DataSet_WinLossDtl> DataSet_WinLossDtl { get; set; }
+        public List<DataSet_CreditPreset> DataSet_CreditPreset { get; set; }
+        public List<DataSet_MDLabel> DataSet_MDLabel { get; set; }
+
+        public AgentWinLossLstV2() {
+            this.Reset();
+        }
+
+        public override void Reset() {
+            base.Reset();
+            DataSet_InfoV2 = new List<DataSet_InfoV2>();
+            DataSet_CreditV2 = new List<DataSet_CreditV2>();
+            DataSet_WinLossDtl = new List<DataSet_WinLossDtl>();
+            DataSet_CreditPreset = new List<DataSet_CreditPreset>();
+            DataSet_MDLabel = new List<DataSet_MDLabel>();
+        }
+    }
+
+    public class DataSet_InfoV2 {
+        public string wAgentCode { get; set; }
+        public string wAgentCode_Old { get; set; }
+        public string wCName { get; set; }
+        public string wProvince { get; set; }
+        public string wAgentType { get; set; }
+        public string wTeamFollow { get; set; }
+        public DateTime? wCreateDate { get; set; }
+        public decimal wBAmount { get; set; }
+        public decimal wCredit_SUM { get; set; }
+        public decimal wCapitalAmt { get; set; }
+        public decimal wMthInterestAmt { get; set; }
+        public decimal wFreezeAmt { get; set; }
+        public decimal wIOUPenalty { get; set; }
+        public decimal wOutstanding_SUM { get; set; }
+        public decimal wOutstanding_M { get; set; }
+        public decimal wOutstanding_F { get; set; }
+        public decimal wOutstanding_Y { get; set; }
+        public DateTime? wBackDate { get; set; }
+        public string wSolution { get; set; }
+        //public decimal wOutstanding_SUM_N { get; set; }
+        //public decimal wOutstanding_M_N { get; set; }
+        //public decimal wOutstanding_F_N { get; set; }
+        //public decimal wOutstanding_Y_N { get; set; }
+
+        public decimal wOutstanding_SUM_OD { get; set; }
+        public decimal wOutstanding_M_OD { get; set; }
+        public decimal wOutstanding_F_OD { get; set; }
+        public decimal wOutstanding_Y_OD { get; set; }
+        public DateTime? wBirthDate { get; set; }
+        public string wPlaceOfIssue { get; set; }
+        public decimal wULOutstanding_SUM { get; set; }
+        public decimal wULOutstanding_M { get; set; }
+        public decimal wULOutstanding_F { get; set; }
+        public decimal wULOutstanding_Y { get; set; }
+        //public decimal wULOutstanding_SUM_N { get; set; }
+        //public decimal wULOutstanding_M_N { get; set; }
+        //public decimal wULOutstanding_F_N { get; set; }
+        //public decimal wULOutstanding_Y_N { get; set; }
+        public decimal wULOutstanding_SUM_OD { get; set; }
+        public decimal wULOutstanding_M_OD { get; set; }
+        public decimal wULOutstanding_F_OD { get; set; }
+        public decimal wULOutstanding_Y_OD { get; set; }
+        public string wHiddenBoss { get; set; }
+        public byte[] wHiddenBossPhoto { get; set; }
+        public DateTime? wMDBossBirthDate { get; set; }
+        public int? wMDBossAge { get; set; }
+    }
+    public class DataSet_CreditV2 {
+        public string wCurrCode { get; set; }
+        public decimal? wCreditAmt { get; set; }
+        public string wURemark { get; set; }
+        public decimal? wCreditCapitalAmt { get; set; }
+        public decimal? wCapitalAmt { get; set; }
+        public decimal? wForeignCapitalAmt { get; set; }
+        public decimal? wMthInterestAmt { get; set; }
+        public decimal? wMasterCasinoCreditAmt { get; set; }
+        public decimal? wCashLoanAmt { get; set; }
+        public DateTime? wUpdDt { get; set; }
+    }
+
+    public class DataSet_CreditPreset {
+        public int wRowNum { get; set; }
+        public string wCurrCode { get; set; }
+        public DateTime? wCreditStartDate { get; set; }
+        public DateTime? wCreditEndDate { get; set; }
+        public string wRemark { get; set; }
+        public decimal? wCreditCaptialAmt { get; set; }
+
+    }
+
+    public class DataSet_MDLabel {
+        public string wLabel { get; set; }
+        public int? wSeq { get; set; }
+        public string wColorA { get; set; }
+        public string wColorB { get; set; }
+        public string wTitle { get; set; }
+        public string wTextColor { get; set; }
+
+
+    }
+
+
+
+
+    #endregion
+
+
     public class AgentDataLst : WsMsg {
 
         public List<DataSet_AgentDetail> DataSet_AgentDetail { get; set; }

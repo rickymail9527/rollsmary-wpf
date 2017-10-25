@@ -98,7 +98,6 @@ namespace CRM.Share.ViewModel.UserControls {
                     pStatus = Status
                 };
                 GetBookingRelatedExpTranLstRp _u = await __repository.GetBookingRelatedExpTranLstAsync(_rt);
-
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         GetBookingRelatedExpTranLstResult[] _lst = _u.wLst;

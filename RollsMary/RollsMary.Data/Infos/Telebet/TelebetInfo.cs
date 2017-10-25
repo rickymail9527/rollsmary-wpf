@@ -1026,7 +1026,7 @@ namespace RollsMary.Data.Infos.Telebet {
             }
         }
 
-        public SCMv2APIRespModel CallPreFundInComplete(GetTelebetTranInfoResult pData, long pTelebetTranDtlRid, ref GetTelebetTranDtl_ByRowIDResult _telebetTranDtl) {
+        public SCMv2APIRespModel CallPreFundInComplete(GetTelebetTranInfoResult pData, long pTelebetTranDtlRid, string pIsEasyBet, ref GetTelebetTranDtl_ByRowIDResult _telebetTranDtl) {
             SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
             XElement _dataXML = new XElement("X", "X");
             Dictionary<string, string> _dict = new Dictionary<string, string>();
@@ -1051,18 +1051,31 @@ namespace RollsMary.Data.Infos.Telebet {
                     _dict.Add("memberUserDesc", pData.wCustCName);
                     _dict.Add("zoneCd", _zoneCd);
                     _dict.Add("rollexFundIOLongRowId", pTelebetTranDtlRid.ToString());
+                    if (pIsEasyBet == "N")
+                        _dict.Add("rollingNRefCreditAmt", "0");
+                    else {
+                        _dict.Add("openBal_S", _telebetTranDtl.wAmount_S.ToString());
+                        _dict.Add("openBal_MI", _telebetTranDtl.wAmount_MI.ToString());
+                        _dict.Add("openBal_C", _telebetTranDtl.wAmount_C.ToString());
+                        _dict.Add("openBal_I", _telebetTranDtl.wAmount_I.ToString());
+                        _dict.Add("openBal_CI", _telebetTranDtl.wAmount_CI.ToString());
+                        _dict.Add("telbBPlayRatio", _telebetTranDtl.wTelbBPlayRatio.ToString());
+                        _dict.Add("bPlayRatio", _telebetTranDtl.wBPlayRatio.ToString());
+                        _dict.Add("bPlayRatioHold", _telebetTranDtl.wBPlayRatioHold.ToString());
+                    }
+
                     _dict.Add("memberSessionId", pData.wSessionID.ToString());
-                    _dict.Add("rollingCreditAmt", pData.wAmount.ToString());
-                    _dict.Add("rollingNRefCreditAmt", "0");
+                    _dict.Add("rollingCreditAmt", _telebetTranDtl.wAmount.ToString());
                     _dict.Add("currCode", pData.wCurrCode);
                     _dict.Add("chipCd", pData.wChipCode);
+
                     _dict.Add("customerRid", pData.wCustomerRid.ToString());
                     _dict.Add("agentLoginId", pData.wAgentCode_Old);
                     _dict.Add("agentCodeIn", pData.wAgentCodeIn);
                     //_dict.Add("rollTypeCD", pData.wRollTypeCode);
 
                     _res = Utils.PostDataToREST_SCMV2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
-                    if (!_res.StartsWith("[Err]")) {
+                    if (!_res.StartsWith("{\"errCd\"")) {
                         SCMv2APIRespModel _resObj = JsonConvert.DeserializeObject<SCMv2APIRespModel>(_res);
                         if (_resObj != null) {
                             _rtn = _resObj;
@@ -1071,6 +1084,7 @@ namespace RollsMary.Data.Infos.Telebet {
                         if (!_res.Contains("Bad Request.")) {
                             //AddRetrySCMRequestToApiLog("FUNDIN_V2", _syncURL, Utils.CreateFormattedPostRequest(_dict), pTelebetTranDtlRid);
                         }
+                        _rtn.errCd = 999;
                     }
                 } catch (Exception ex) {
                     AcsUtils.WriteEvtLog("PreFundInComplete", ex);
@@ -1085,10 +1099,59 @@ namespace RollsMary.Data.Infos.Telebet {
             }
         }
 
-        public SCMv2APIRespModel CallPreFundInUpdate(long pTelebetTranDtlRowID, decimal pAmount) {
+        public SCMv2APIRespModel CallPreFundOutComplete(long pSessionID, string pGuid, ref GetTelebetTranDtl_ByGuidResult _telebetTranDtl) {
             SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
             Dictionary<string, string> _dict = new Dictionary<string, string>();
-            GetTelebetTranDtl_ByRowIDResult _telebetTranDtl = new GetTelebetTranDtl_ByRowIDResult();
+            List<GetTelebetCompSet_TelebetResult> _telebetCompSetList = new List<GetTelebetCompSet_TelebetResult>();
+            List<GetTelebetTranDtl_ByGuidResult> _telebetTranDtlLst = new List<GetTelebetTranDtl_ByGuidResult>();
+            _telebetTranDtl = new GetTelebetTranDtl_ByGuidResult();
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            string _zoneCd = string.Empty;
+
+            using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                _telebetTranDtlLst = _dc.GetTelebetTranDtl_ByGuid(pGuid).ToList();
+                if (_telebetTranDtlLst.Where(s => s.wType == "FUND_OUT").Count() > 0) {
+                    _telebetTranDtl = _telebetTranDtlLst.Where(s => s.wType == "FUND_OUT").FirstOrDefault();
+                }
+                _syncURL = _dc.GetSysTable().Where(w => w.wItemCode == "Telebet_API_URL").Select(s => s.wValue).FirstOrDefault();
+
+                _syncURL += "/api/V2/Rollex/RollexFundOutComplete";
+
+                try {
+                    _dict.Add("memberSessionId", pSessionID.ToString());
+                    _dict.Add("fundIORowId", _telebetTranDtl.wRefRid.ToString());
+                    //_dict.Add("rollTypeCD", pData.wRollTypeCode);
+
+                    _res = Utils.PostDataToREST_SCMV2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+                    if (_res.StartsWith("{\"errCd\"")) {
+                        SCMv2APIRespModel _resObj = JsonConvert.DeserializeObject<SCMv2APIRespModel>(_res);
+                        if (_resObj != null) {
+                            _rtn = _resObj;
+                        }
+                    } else {
+                        if (!_res.Contains("Bad Request.")) {
+                            //AddRetrySCMRequestToApiLog("FUNDIN_V2", _syncURL, Utils.CreateFormattedPostRequest(_dict), pTelebetTranDtlRid);
+                        }
+                        _rtn.errCd = 999;
+                    }
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog("PreFundOutComplete", ex);
+                }
+
+                int? __errorCode = 0;
+                string __errMsg = "";
+                _dc.WriteApiLog(99, "PreFundOutComplete", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, _telebetTranDtl.wRefRid, "C", DateTime.UtcNow.AddHours(8), "", ref __errorCode, ref __errMsg);
+                //WriteApiLog(99, "PreFundIn", _syncURL, CreateFormattedPostRequest(_dict), "O", "Rollex", _res, pRowID, "C");
+                _telebetTranDtl = _telebetTranDtlLst.Where(s => s.wType == "FUND_OUT_PROCESS").FirstOrDefault();
+                return _rtn;
+            }
+        }
+
+        public SCMv2APIRespModel CallPreFundInUpdate(long pTelebetTranDtlRowID, decimal pAmount, ref GetTelebetTranDtl_ByRowIDResult _telebetTranDtl) {
+            SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
+            Dictionary<string, string> _dict = new Dictionary<string, string>();
+            _telebetTranDtl = new GetTelebetTranDtl_ByRowIDResult();
             string _res = string.Empty;
             string _syncURL = string.Empty;
             string _zoneCd = string.Empty;
@@ -1121,15 +1184,17 @@ namespace RollsMary.Data.Infos.Telebet {
                         AcsUtils.WriteEvtLog("PreFundInUpdate", ex);
                     }
                 }
-                if (!_res.StartsWith("[Err]")) {
+                if (!_res.StartsWith("{\"errCd\"")) {
                     SCMv2APIRespModel _resObj = JsonConvert.DeserializeObject<SCMv2APIRespModel>(_res);
                     if (_resObj != null) {
                         _rtn = _resObj;
+                        _rtn.errCd = 0;
                     }
                 } else {
                     if (!_res.Contains("Bad Request.")) {
                         //AddRetrySCMRequestToApiLog("FUNDIN_V2", _syncURL, Utils.CreateFormattedPostRequest(_dict), pTelebetTranDtlRid);
                     }
+                    _rtn.errCd = 999;
                 }
 
                 int? __errorCode = 0;
@@ -1467,6 +1532,22 @@ namespace RollsMary.Data.Infos.Telebet {
             }
         }
 
+        public List<GetCustomerTelbInfoResult> GetCustomerTelbInfo(GetCustomerTelbInfoRt pRt, ref string pMsg) {
+            List<GetCustomerTelbInfoResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCustomerTelbInfo(pRt.pCustomerRid).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCustomerTelbInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetCustomerTelbV2Result> GetCustomerTelbV2(GetCustomerTelbV2Rt pRt, ref string pMsg) {
             List<GetCustomerTelbV2Result> _rtnList = null;
             try {
@@ -1623,6 +1704,44 @@ namespace RollsMary.Data.Infos.Telebet {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetProcessTelebetTranDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public long SetTelebetTranDtl_FundOut(SetTelebetTranDtl_FundOutRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+
+            if (pRt == null || pRt.pData == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+
+            pRt.pData.wCageCodeIn = pRt.bCageCodeIn;
+
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    List<GetTelebetTranDtl_ByGuidResult> _lst = new List<GetTelebetTranDtl_ByGuidResult>();
+                    _lst.Add(pRt.pData);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTelebetTranDtl_ByGuidResult>(_lst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+
+                    _dc.SetTelebetTranDtl(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTelebetTranDtl_FundOut", _ex);
                 throw new Exception(_ex.Message);
             }
 
@@ -1812,7 +1931,7 @@ namespace RollsMary.Data.Infos.Telebet {
             try {
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTelebetTranLst_Telebet(pRt.pCustCName, pRt.pTelbCustomerID, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID, pRt.pFmDate, pRt.pToDate, pRt.pAgentCodeIn, pRt.pSysStage, pRt.pStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetTelebetTranLst_Telebet(pRt.pCustCName, pRt.pTelbCustomerID, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID, pRt.pFmDate, pRt.pToDate, pRt.pAgentCodeIn, pRt.pSysStage, pRt.pStatus, pRt.pShowWithDraw, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
                 }
                 return _rtnList;
@@ -1877,5 +1996,51 @@ namespace RollsMary.Data.Infos.Telebet {
             }
         }
 
+        public List<GetBPlayCommResult> GetBPlayComm(GetBPlayCommRt pRt, ref string pMsg) {
+            List<GetBPlayCommResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetBPlayComm(pRt.pCompNo,
+                        pRt.bCageCodeIn,
+                        pRt.pCapitalType,
+                        pRt.pCustType,
+                        pRt.pAgentRatio,
+                        pRt.pCurDateTime,
+                        pRt.pChipCode,
+                        pRt.pCurrCode,
+                        pRt.pPlayType,
+                        pRt.pAgentCodeIn,
+                        pRt.pIsSecretPlay
+                        ).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetTelebetFundOutResult> SetTelebetFundOut(SetTelebetFundOutRt pRt, ref int? pErrCode, ref string pMsg, ref string pGuid) {
+            List<SetTelebetFundOutResult> _rtn = null;
+
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.SetTelebetFundOut(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, "", pRt.pSession, pRt.pRefRid, pRt.pUpdateBy, pRt.pAuthBy, pRt.pTryRun, ref pGuid, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTelebetFundOut", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
     }
 }

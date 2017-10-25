@@ -20,8 +20,9 @@
     mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
-
-            <!--<converter:PageActionStrToEnable x:Key="pageActionStrToEnable" />-->
+            <converter:StatusConverter x:Key="StatusConverter" />
+            <converter:HideMismatchedStrConverter x:Key="HideMismatchedStrConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <!--  授權人 List  -->
             <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem">
                 <Setter Property="Margin" Value="0,3,3,3" />
@@ -104,7 +105,7 @@
                         <KeyBinding Key="Enter" Command="{Binding AdminActionCommand}" />
                     </TextBox.InputBindings>
                 </TextBox>
-                <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="Skip SMS" Foreground="Red" Visibility="{Binding IsSendSMS, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="Skip SMS" Foreground="Red" Visibility="{Binding IsSendSMS, Converter={converter:ValueToVisibilityConverter IsInverse=True}}"/>
             </StackPanel>
         </StackPanel>
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
@@ -580,7 +581,7 @@
                                     x:Name="spAgentTypeAndLevelType"
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='AUTH,STORE'}">
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentType}" />
                                     <ComboBox
                                         x:Name="cbAgentType_Agent"
@@ -643,7 +644,7 @@
                             <StackPanel
                                 Margin="0,0,0,5"
                                 Orientation="Horizontal"
-                                Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='AUTH,STORE'}">
+                                Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAcctType}" />
                                 <ComboBox
                                     MinWidth="120"
@@ -859,7 +860,7 @@
                             <StackPanel
                                 Margin="0,0,0,5"
                                 Orientation="Horizontal"
-                                Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMismatchedStrConverter}, ConverterParameter='AGENT'}">
+                                Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonToValueConverter CompareType=Contains, TrueValue={x:Static Visibility.Visible}, FalseValue={x:Static Visibility.Collapsed}, NullEmptyValue={x:Static Visibility.Visible}}, ConverterParameter='AGENT'}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTelOther}" />
                                 <TextBox
                                     x:Name="tbTelOther"
@@ -922,9 +923,9 @@
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel>
-                                <uc:UcNationView DataContext="{Binding UcNationVM}" Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='AUTH'}"/>
+                                <uc:UcNationView DataContext="{Binding UcNationVM}" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH'}"/>
                             </StackPanel>
-                            <StackPanel x:Name="spForSMS" Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='AUTH'}">
+                            <StackPanel x:Name="spForSMS" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH'}">
                                 <!--<StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNationality}" />
                                     <TextBox
@@ -1166,7 +1167,7 @@
                                     </TextBox.Text>
                                 </TextBox>
                             </StackPanel>
-                            <!--<StackPanel x:Name="spAgentRemarkHis" Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsNew,Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                            <!--<StackPanel x:Name="spAgentRemarkHis" Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsNew,Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                                 <StackPanel>
                                     <TextBlock Style="{StaticResource LabelStyle}"  Text="{x:Static lang:Lang.global_txtGroupRemark}" />
                                     <Button x:Name="btnAddNewAgentRemarkHis" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
@@ -1217,7 +1218,7 @@
                             <StackPanel
                                 x:Name="spForAgent"
                                 IsEnabled="{Binding IsEnabledForAgent}"
-                                Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='AUTH,STORE'}">
+                                Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                 <StackPanel Margin="10,0,0,5" Orientation="Horizontal">
                                     <uc:UcAgentView
                                         x:Name="ucRelatedAgent"
@@ -1484,12 +1485,12 @@
                                     Name="tbkAgentCreateAmt"
                                     Style="{StaticResource LabelStyle}"
                                     Text="{x:Static lang:Lang.wAgentCreateAmt}"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='AUTH,STORE'}" />
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}" />
                                 <TextBox
                                     x:Name="tbAgentCreateAmt"
                                     MaxLength="50"
                                     Style="{StaticResource TextBoxStyle}"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='AUTH,STORE'}">
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                     <TextBox.Text>
                                         <Binding
                                             Mode="TwoWay"
@@ -1779,7 +1780,7 @@
                                     Text="{x:Static lang:Lang.txtRelativesEmployedBySuncityGroup}" />
                                 <!--<RadioButton x:Name="rbYes" Content="{x:Static lang:Lang.txtStatusYes}" GroupName="RelativesEmployedBySuncityGroup" Margin="5,0,0,0" IsChecked="{Binding HasRelation,Mode=TwoWay}">
                                 </RadioButton>
-                                <RadioButton x:Name="rbNo" Content="{x:Static lang:Lang.txtStatusNo}" GroupName="RelativesEmployedBySuncityGroup" Margin="10,0,0,0" IsChecked="{Binding HasRelation,Mode=TwoWay,Converter={StaticResource InverseBoolConverter}}">
+                                <RadioButton x:Name="rbNo" Content="{x:Static lang:Lang.txtStatusNo}" GroupName="RelativesEmployedBySuncityGroup" Margin="10,0,0,0" IsChecked="{Binding HasRelation,Mode=TwoWay,Converter={converter:BoolYNConverter IsInverse=True}}">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="Checked">
                                             <i:InvokeCommandAction Command="{Binding SetEmptyStringCommand}" CommandParameter="{Binding ElementName=tbRelation}" />
@@ -1809,7 +1810,7 @@
                                     Name="spWebPassword"
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='AUTH,STORE'}">
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTelbWebPassword}" />
                                     <Button
                                         Margin="0,0,3,0"
@@ -1820,7 +1821,7 @@
                                     Name="spTelebetCurrCode"
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='AUTH,STORE'}">
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAgentTelbCurrency}" />
                                     <ComboBox
                                         x:Name="cbCurrCode"
@@ -1841,7 +1842,7 @@
                                     Name="spTelebetCashType"
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter='AUTH,STORE'}">
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCashType}" />
                                     <ComboBox
                                         x:Name="cbCashType"
@@ -1930,7 +1931,7 @@
                             <StackPanel
                                 x:Name="spForAuthorize"
                                 Margin="0,0,0,5"
-                                Visibility="{Binding AgentDtlResult.wType, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='AUTH'}">
+                                Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='AUTH'}">
                                 <Border Margin="0,5" Style="{StaticResource BorderStyle_Header}">
                                     <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.global_txtAuthorize}" />
                                 </Border>
@@ -2481,7 +2482,7 @@
                                                             Command="{Binding Path=DataContext.EditAgentRemarkHisCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}"
                                                             Style="{StaticResource ButtonStyle_ListView_List}"
-                                                            Visibility="{Binding Source={x:Static g:LoginInfo.RoleFunctionList}, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTREMARKHISLST}" />
+                                                            Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTREMARKHISLST}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.HeaderTemplate>
                                                 <GridViewColumn.CellTemplate>
@@ -2501,13 +2502,13 @@
                                                                 Width="5"
                                                                 Margin="0,0,5,0"
                                                                 HorizontalAlignment="Center"
-                                                                Fill="{Binding wImportance, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
+                                                                Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
                                                             <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCurDateTime}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCurDateTime}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                         </GridView>
                                     </b:ListViewEx.View>
@@ -2546,7 +2547,7 @@
                                                         <DataTemplate>
                                                             <Button  Command="{Binding Path=DataContext.EditAgentJunketCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                      CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_List}"
-                                                                     Visibility="{Binding Source={x:Static g:LoginInfo.RoleFunctionList}, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTJUNKETDTL}" />
+                                                                     Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTJUNKETDTL}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.HeaderTemplate>-->
                                                 <GridViewColumn.CellTemplate>
@@ -2559,11 +2560,11 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
                                             <GridViewColumn DisplayMemberBinding="{Binding wJunketCName}" Header="{x:Static lang:Lang.wJunketCName}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wJoinDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wJoinDate}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wJoinDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wJoinDate}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCreditAmt}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCapitalAmt}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wMthInterest, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wMthInterestAmt}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wTerminateDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wTerminateDate}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTerminateDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wTerminateDate}" />
                                         </GridView>
                                     </b:ListViewEx.View>
                                 </b:ListViewEx>
@@ -2601,7 +2602,7 @@
                                                         <DataTemplate>
                                                             <Button  Command="{Binding Path=DataContext.EditAgentJunketCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                      CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_List}"
-                                                                     Visibility="{Binding Source={x:Static g:LoginInfo.RoleFunctionList}, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTJUNKETDTL}" />
+                                                                     Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTJUNKETDTL}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.HeaderTemplate>-->
                                                 <GridViewColumn.CellTemplate>
@@ -2640,7 +2641,7 @@
                         <!--</toolkit:BusyIndicator>-->
                     </StackPanel>
                     <!--  相似戶口begin  -->
-                    <StackPanel x:Name="spAgentExists" Visibility="{Binding AgentExistsList.Count, Converter={StaticResource SmallerThanHiddenConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                    <StackPanel x:Name="spAgentExists" Visibility="{Binding AgentExistsList.Count, Converter={converter:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0, FallbackValue=Collapsed}">
                         <TextBlock
                             FontSize="16"
                             Style="{StaticResource LabelStyle}"
@@ -2742,7 +2743,7 @@
                                         </Style>
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
-                                <DataGridTextColumn Binding="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentStatusLst.Options}}">
+                                <DataGridTextColumn Binding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentStatusLst.Options}}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style TargetType="DataGridColumnHeader">
                                             <Setter Property="ContentTemplate">

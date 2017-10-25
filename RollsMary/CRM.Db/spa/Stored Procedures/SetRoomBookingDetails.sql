@@ -130,18 +130,28 @@ AS
                 @updateBy = wUpdBy
         FROM    #DataSet_SetRoomBookingDetails;
 
+		--- 确保房间金额货币是跟随扣数场馆的默认货币
+		UPDATE tmp SET tmp.wCurrCode = sc.wCurrCode 
+			FROM #DataSet_SetRoomBookingDetails AS tmp 
+				 INNER JOIN dbo.eBooking AS b ON tmp.wBookingRid = b.RowID 
+				 INNER JOIN dbo.mServiceCounter AS sc ON sc.RowID = b.wDebitCounterRid;
+
         BEGIN TRY
 			-- Try to make the transaction scope as small as possible to reduce locking	
             IF EXISTS(SELECT 1 FROM #DataSet_SetRoomBookingDetails WHERE ISNULL(wBookingStatus, 'P') != 'P'AND ISNULL(wBookingStatus, 'P') != 'CL'
-			AND ISNULL(wBookingStatus, 'P') != 'UQ' AND wHotelRoomRid <= 0 AND ISNULL(wUseAgencyAllotment, 'N') = 'N')
-                BEGIN
-                    DECLARE @eXml AS NVARCHAR(MAX) ,
-                        @eErrCode AS INT ,
-                        @eErrMsg NVARCHAR(200);
-                    SET @eXml = CONVERT(NVARCHAR(MAX), @pXML);
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'spa.SetRoomBookingDetails', @eXml, @eErrCode OUTPUT, @eErrMsg OUTPUT;
-                    THROW 50001, N'無法保存, 不正確的酒店資料, 請把詳細的輸入步驟發給 IT 部, Terry. 謝謝', 1;
-                END
+				AND ISNULL(wBookingStatus, 'P') != 'UQ' AND wHotelRoomRid <= 0 AND ISNULL(wUseAgencyAllotment, 'N') = 'N')
+            BEGIN
+                DECLARE @eXml AS NVARCHAR(MAX) ,
+                    @eErrCode AS INT ,
+                    @eErrMsg NVARCHAR(200);
+                SET @eXml = CONVERT(NVARCHAR(MAX), @pXML);
+                EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'spa.SetRoomBookingDetails', @eXml, @eErrCode OUTPUT, @eErrMsg OUTPUT;
+                THROW 50001, N'無法保存, 不正確的酒店資料, 請把詳細的輸入步驟發給 IT 部, Terry. 謝謝', 1;
+            END
+
+			IF @pActionType = 'U' AND EXISTS(SELECT 1 FROM dbo.eBookingRoom WHERE RowID = @roomBookingRowId AND wStatus = 'A' AND wBookingStatus != 'P') 
+				AND EXISTS(SELECT 1 FROM #DataSet_SetRoomBookingDetails WHERE RowID = @roomBookingRowId AND wBookingStatus = 'P')
+				THROW 50001, N'無法保存, 不是處理中狀態的訂單不能再修改為處理中, 請退出後再操作.', 1;
 
             IF @sBeginTranCount = 0
                 BEGIN
@@ -378,7 +388,13 @@ AS
                                     INNER JOIN #DataSet_SetRoomBookingDetails tmp ON ehr.RowID = tmp.RowID
                             WHERE   ehr.RowID = tmp.RowID;
                         END
-                    EXEC spa.GenrateChangeCheckInRecord @roomBookingRowId, @updateBy, @pMainCompNo, @roomBookingStatus, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+                    
+					DECLARE @pHotelChangeRid BIGINT = -1;
+					EXEC spa.GenrateChangeCheckInRecord @roomBookingRowId, @updateBy, @pMainCompNo, @roomBookingStatus, @pNonceToken, @pHotelChangeRid OUT,  @pErrCode OUTPUT, @pErrMsg OUTPUT;
+					--當C、RF狀態下， 【房間入住記錄】 關聯到 【更改入住日期】
+					IF @pHotelChangeRid > 0 BEGIN
+						UPDATE dbo.eHotelCheckIn SET wHotelChangeRid = @pHotelChangeRid WHERE   wRoomBookingRid = @roomBookingRowId AND wStatus = 'A';
+					END
 
                     UPDATE  ehr
                     SET     ehr.wHotelRid = tmp.wHotelRid ,
@@ -526,19 +542,19 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
+			PRINT '[spa].[SetRoomBookingDetails]'
             SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
             PRINT @pErrMsg;
-            IF @sBeginTranCount = 0
-                AND ( @xstate = 1
-                      OR @xstate = -1
-                    )
+			IF @sBeginTranCount = 0
                 BEGIN
-			-- transaction created within this sp
-                    ROLLBACK;
+                    IF @xstate = 1 OR @xstate = -1
+                        ROLLBACK;
+
+					-- Write Log
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
-			
-			-- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            ELSE
+                THROW;
         END CATCH;
 
         EXEC sp_xml_removedocument @sDocHandle;

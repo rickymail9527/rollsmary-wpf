@@ -374,16 +374,16 @@ namespace CRM.Master.ViewModel {
                     __spvm = new SearchPanelViewModel(this.FunctionCd);
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
 
-                    __spvm.SearchPanelModel.Add(
-                   new SearchPanelModel {
-                       pControl = SearchControl.Text1,
-                       pSeq = 1,
-                       pVisibility = true,
-                       pParentPanel = ParentPanel.NormalPanel,
-                       pText_Text = Lang.txtCRMPlace,
-                       pIsEnable = false
+                    // __spvm.SearchPanelModel.Add(
+                    //new SearchPanelModel {
+                    //    pControl = SearchControl.Text1,
+                    //    pSeq = 1,
+                    //    pVisibility = true,
+                    //    pParentPanel = ParentPanel.NormalPanel,
+                    //    pText_Text = Lang.txtCRMPlace,
+                    //    pIsEnable = false
 
-                   });
+                    //});
                     //date
                     __spvm.SearchPanelModel.Add(
                     new SearchPanelModel {

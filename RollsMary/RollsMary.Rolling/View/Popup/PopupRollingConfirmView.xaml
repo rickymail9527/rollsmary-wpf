@@ -7,6 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore" 
         >
 
@@ -45,10 +46,10 @@
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding wRolling, Converter ={StaticResource IsNonZeroValueConverter}}"  Value="False">
+                                            <DataTrigger Binding="{Binding wRolling, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}"  Value="False">
                                                 <Setter Property="Foreground" Value="Red"/>
                                             </DataTrigger>
-                                            <DataTrigger Binding="{Binding wRolling, Converter ={StaticResource IsNonZeroValueConverter}}"  Value="True">
+                                            <DataTrigger Binding="{Binding wRolling,  Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}"  Value="True">
                                                 <Setter Property="Foreground" Value="Blue"/>
                                             </DataTrigger>
                                         </Style.Triggers>
@@ -62,10 +63,10 @@
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding wRolling, Converter ={StaticResource IsNonZeroValueConverter}}"  Value="False">
+                                            <DataTrigger Binding="{Binding wRolling,  Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}"  Value="False">
                                                 <Setter Property="Foreground" Value="Red"/>
                                             </DataTrigger>
-                                            <DataTrigger Binding="{Binding wRolling, Converter ={StaticResource IsNonZeroValueConverter}}"  Value="True">
+                                            <DataTrigger Binding="{Binding wRolling,  Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}"  Value="True">
                                                 <Setter Property="Foreground" Value="Blue"/>
                                             </DataTrigger>
                                         </Style.Triggers>
@@ -76,10 +77,10 @@
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding wRolling, Converter ={StaticResource IsNonZeroValueConverter}}"  Value="False">
+                                            <DataTrigger Binding="{Binding wRolling,  Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}"  Value="False">
                                                 <Setter Property="Foreground" Value="Red"/>
                                             </DataTrigger>
-                                            <DataTrigger Binding="{Binding wRolling, Converter ={StaticResource IsNonZeroValueConverter}}"  Value="True">
+                                            <DataTrigger Binding="{Binding wRolling,  Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}"  Value="True">
                                                 <Setter Property="Foreground" Value="Blue"/>
                                             </DataTrigger>
                                         </Style.Triggers>

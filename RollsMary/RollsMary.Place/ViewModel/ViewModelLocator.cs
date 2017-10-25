@@ -12,6 +12,7 @@
 using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
+using RollsMary.Place.ViewModel.PopUp;
 using RollsMary.Share.Global;
 
 namespace RollsMary.Place.ViewModel {
@@ -51,7 +52,13 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<CompWinLossTranRatioLstViewModel>();
                 SimpleIoc.Default.Register<CompWinLossTranRatioDtlViewModel>();
                 SimpleIoc.Default.Register<MDContactNotesViewModel>();
-            } else {
+                SimpleIoc.Default.Register<CustWinLossTableStaffLstViewModel>();
+                SimpleIoc.Default.Register<PopUpCustomerTravelMeetUpViewModel>();
+                SimpleIoc.Default.Register<PlaceCustDtlViewModelV2>();
+                SimpleIoc.Default.Register<PopUpCustomerAddTravelModel>();
+                SimpleIoc.Default.Register<PlaceManagementViewModel>();
+            }
+            else {
                 SimpleIoc.Default.Register<Service.IPlaceRepository, Service.PlaceRepository>();
                 SimpleIoc.Default.Register<LookupCustomerViewModel>();
                 SimpleIoc.Default.Register<PlaceCheckoutViewModel>();
@@ -73,6 +80,12 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<CompWinLossTranRatioLstViewModel>();
                 SimpleIoc.Default.Register<CompWinLossTranRatioDtlViewModel>();
                 SimpleIoc.Default.Register<MDContactNotesViewModel>();
+                SimpleIoc.Default.Register<CustWinLossTableStaffLstViewModel>();
+                SimpleIoc.Default.Register<PopUpCustomerTravelMeetUpViewModel>();
+                SimpleIoc.Default.Register<PlaceCustDtlViewModelV2>();
+                SimpleIoc.Default.Register<PopUpCustomerAddTravelModel>();
+                SimpleIoc.Default.Register<PlaceManagementViewModel>();
+
             }
         }
 
@@ -212,6 +225,41 @@ namespace RollsMary.Place.ViewModel {
             return _vm;
         }
 
+        public static CustWinLossTableStaffLstViewModel CustWinLossTableStaffLst(string pKey) {
+            string _key = Func.Get_RealKey<CustWinLossTableStaffLstViewModel>(pKey);
+            CustWinLossTableStaffLstViewModel _vm = ServiceLocator.Current.GetInstance<CustWinLossTableStaffLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PopUpCustomerTravelMeetUpViewModel PopUpCustomerTravelMeetUp(string pKey) {
+            string _key = Func.Get_RealKey<PopUpCustomerTravelMeetUpViewModel>(pKey);
+            PopUpCustomerTravelMeetUpViewModel _vm = ServiceLocator.Current.GetInstance<PopUpCustomerTravelMeetUpViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PlaceManagementViewModel PlaceManagement(string pKey) {
+            string _key = Func.Get_RealKey<PlaceManagementViewModel>(pKey);
+            PlaceManagementViewModel _vm = ServiceLocator.Current.GetInstance<PlaceManagementViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PopUpCustomerAddTravelModel PopUpCustomerAddTravel(string pKey) {
+            string _key = Func.Get_RealKey<PopUpCustomerAddTravelModel>(pKey);
+            PopUpCustomerAddTravelModel _vm = ServiceLocator.Current.GetInstance<PopUpCustomerAddTravelModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+        public static PlaceCustDtlViewModelV2 PlaceCustDtlV2(string pKey) {
+            string _key = Func.Get_RealKey<PlaceCustDtlViewModelV2>(pKey);
+            PlaceCustDtlViewModelV2 _vm = ServiceLocator.Current.GetInstance<PlaceCustDtlViewModelV2>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IPlaceRepository>();
@@ -234,6 +282,11 @@ namespace RollsMary.Place.ViewModel {
             SimpleIoc.Default.Unregister<CompWinLossTranRatioLstViewModel>();
             SimpleIoc.Default.Unregister<CompWinLossTranRatioDtlViewModel>();
             SimpleIoc.Default.Unregister<MDContactNotesViewModel>();
+            SimpleIoc.Default.Unregister<CustWinLossTableStaffLstViewModel>();
+            SimpleIoc.Default.Unregister<PopUpCustomerTravelMeetUpViewModel>();
+            SimpleIoc.Default.Unregister<PlaceCustDtlViewModelV2>();
+            SimpleIoc.Default.Unregister<PopUpCustomerAddTravelModel>();
+            SimpleIoc.Default.Unregister<PlaceManagementViewModel>();
         }
     }
 }

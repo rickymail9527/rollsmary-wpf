@@ -8,7 +8,7 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
@@ -17,9 +17,10 @@
         mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
-
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyCtrl1" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10" HorizontalAlignment="Stretch">
             <TextBlock x:Name="txtHeader" Text="{Binding wHeaderTitle}" Style="{StaticResource TextStyle_ModuleHeader}" Margin="0,0,0,5"  />
@@ -49,7 +50,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtIOUReturn_10K}"
                                                             DisplayMemberBinding="{Binding wAmountHKD,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wInputDate}"
-                                                            DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                                            DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
                                                             DisplayMemberBinding="{Binding wUserName}"/>
@@ -90,8 +91,8 @@
                                         <StackPanel Orientation="Horizontal" Margin="3" VerticalAlignment="Center" HorizontalAlignment="Left">
                                             <Button x:Name="btnReturn" ToolTipService.ToolTip="{x:Static lang:Lang.typeChipAction_REPAYMENT}" Width="24" Height="24"
                                     						Command="{Binding DataContext.ReturnGridCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" 
-                                    						CommandParameter="{Binding}"  IsEnabled="{Binding wStatus, ConverterParameter=O, Converter={StaticResource MatchedStrToTrueConverter}}" 
-                                    						Visibility="{Binding wTranType, ConverterParameter=|SO|IO|CIO|TSO|CWO|, Converter={StaticResource ShowMatchedStrConverter}}" Style="{StaticResource GridReturnButton}" />
+                                    						CommandParameter="{Binding}"  IsEnabled="{Binding wStatus, ConverterParameter=O, Converter={converter:ComparisonConverter CompareType=Contains}}" 
+                                    						Visibility="{Binding wTranType, ConverterParameter=|SO|IO|CIO|TSO|CWO|, Converter={converter:ComparisonConverter CompareType=Contains}}" Style="{StaticResource GridReturnButton}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -173,24 +174,24 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtHoldChipCurrCode}"
                                     		DisplayMemberBinding="{Binding wHoldChipCurrName}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtHoldChipAmt10K}"
-                                    		DisplayMemberBinding="{Binding wHoldChipAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    		DisplayMemberBinding="{Binding wHoldChipAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtHoldChipAmt10K_HKD}"
-                                    		DisplayMemberBinding="{Binding wHoldChipAmountHKD, Converter={StaticResource Amount10kConvertorNoShowZero}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    		DisplayMemberBinding="{Binding wHoldChipAmountHKD, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wTranType}"
-                                    		DisplayMemberBinding="{Binding wTranType, ConverterParameter={x:Static opt:TranTypeLst.Options}, Converter={StaticResource StatusToStrConverter}}"/>
+                                    		DisplayMemberBinding="{Binding wTranType, ConverterParameter={x:Static opt:TranTypeLst.Options}, Converter={StaticResource OptionConverter}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtNumOfDay}"
                                     		DisplayMemberBinding="{Binding wCreditDay}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wDaysPassed}"
                                     		DisplayMemberBinding="{Binding wDaysPassed}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtIOUDate}"
-                                    		DisplayMemberBinding="{Binding wLoanDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                    		DisplayMemberBinding="{Binding wLoanDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtFromDate}"
-                                    		DisplayMemberBinding="{Binding wBorrowDatetime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                    		DisplayMemberBinding="{Binding wBorrowDatetime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtReturnDateTime}"
-                                    		DisplayMemberBinding="{Binding wReturnDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                    		DisplayMemberBinding="{Binding wReturnDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wOrgDate}"
-                                    		DisplayMemberBinding="{Binding wOrgDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                    		DisplayMemberBinding="{Binding wOrgDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
                                     		DisplayMemberBinding="{Binding wUserName}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtSystemRemark}" CellTemplate="{StaticResource Template_SysRemark}"/>

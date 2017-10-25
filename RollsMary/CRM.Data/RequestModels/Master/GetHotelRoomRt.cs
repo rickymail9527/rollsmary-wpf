@@ -16,9 +16,9 @@ namespace CRM.Data.RequestModels.Master {
         public string pName { get; set; }
 
         [DataMember]
-        public long? pHotelRid { get; set; }
+        public char? pStatus { get; set; }
 
         [DataMember]
-        public char? pStatus { get; set; }
+        public string pSort { get; set; }
     }
 }

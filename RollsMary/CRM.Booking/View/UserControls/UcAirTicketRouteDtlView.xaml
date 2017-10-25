@@ -34,7 +34,7 @@
                     </Grid>
                 </DataTemplate>
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <Style
@@ -283,7 +283,7 @@
                                         </TextBlock>
                                         <CheckBox
                                             Width="220"
-                                            IsChecked="{Binding wIsReturn, Mode=TwoWay, Converter={StaticResource CharYOrNToBoolConverter}}"
+                                            IsChecked="{Binding wIsReturn, Mode=TwoWay, Converter={convert:BoolYNConverter}}"
                                             IsEnabled="{Binding IsEnableReturnBtn, Mode=TwoWay}" />
                                     </StackPanel>
                                 </StackPanel>

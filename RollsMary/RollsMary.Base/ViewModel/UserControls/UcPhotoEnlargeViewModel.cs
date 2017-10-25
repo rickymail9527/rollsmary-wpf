@@ -55,6 +55,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             if (((UploadFileModel)ParamIn).wDocumentByCategoryTypeLst != null) {
                 VisPhotoLst = Visibility.Visible;
                 ImageLst = ((UploadFileModel)ParamIn).wDocumentByCategoryTypeLst;
+
                 foreach (var item in ImageLst) {
                     if (item.wFileDataByte.Length > 0) {
                         var _image = new BitmapImage();

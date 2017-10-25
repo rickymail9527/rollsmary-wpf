@@ -635,6 +635,21 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        public GetStockSalesItemLstByAgentRp GetStockSalesItemLstByAgent(GetStockSalesItemLstByAgentRt pRt) {
+            GetStockSalesItemLstByAgentRp _rp = new GetStockSalesItemLstByAgentRp();
+            string _msg = String.Empty;
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _rp.wLst = _info.GetStockSalesItemLstByAgent(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
         public GetStockSalesLstRp GetStockSalesLst(GetStockSalesLstRt pRt) {
             GetStockSalesLstRp _rp = new GetStockSalesLstRp();
             string _msg = String.Empty;
@@ -657,6 +672,24 @@ namespace CRM.Wcf.Services {
             try {
                 InventoryInfo _info = new InventoryInfo();
                 _rp.wLst = _info.SetStockSales(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public ActionInventoryStockSalesRp ActionInventoryStockSales(ActionInventoryStockSalesRt pRt) {
+            ActionInventoryStockSalesRp _rp = new ActionInventoryStockSalesRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _rp.wLst = _info.ActionInventoryStockSales(pRt, ref _ErrCode, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _ErrCode;

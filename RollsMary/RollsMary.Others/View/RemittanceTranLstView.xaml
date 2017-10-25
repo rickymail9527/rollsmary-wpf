@@ -94,7 +94,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wTranType,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:RemittanceTransTypeLst.Options}}" Header="{x:Static lang:Lang.wTranType}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wTranType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:RemittanceTransTypeLst.Options}}" Header="{x:Static lang:Lang.wTranType}"/>
 
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wRefNo }" Header="{x:Static lang:Lang.wTranNo}" />
 
@@ -103,9 +103,9 @@
 
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wAgentCName}" Header="{x:Static lang:Lang.global_txtName}"/>
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wStore,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:RemittanceStoreLst.Options}}" Header="{x:Static lang:Lang.wStore}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wStore,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:RemittanceStoreLst.Options}}" Header="{x:Static lang:Lang.wStore}"/>
 
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wLocation,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:LocationLst.Options}}" Header="{x:Static lang:Lang.txtLocation}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wLocation,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:LocationLst.Options}}" Header="{x:Static lang:Lang.txtLocation}"/>
 
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wFromCurrCName}"  Header="{x:Static lang:Lang.wFromCurrCode}"/>
 
@@ -124,8 +124,8 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtBPlayExchangeStatus}" >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wExchangeStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static optBPlay:BPlayExchangeStatusLst.Options}}" 
-                                            Foreground="{Binding wExchangeStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static optBPlay:BPlayExchangeStatusLst.Options}}" />
+                                    <TextBlock Text="{Binding wExchangeStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optBPlay:BPlayExchangeStatusLst.Options}}" 
+                                            Foreground="{Binding wExchangeStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optBPlay:BPlayExchangeStatusLst.Options}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

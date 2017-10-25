@@ -25,6 +25,8 @@ namespace RollsMary.Data.RequestModels.OperateDb {
         [DataMember]
         public string pGroup { get; set; }
 
+        [DataMember]
+        public string pNickName { get; set; }
 
     }
 }

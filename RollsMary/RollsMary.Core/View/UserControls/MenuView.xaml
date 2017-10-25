@@ -5,11 +5,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:ignore="http://www.ignore.com"
-
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
+    <base:BaseCore.Resources>
+        <converter:LangKeyToCultureStrConverter x:Key="LangKeyToCultureStrConverter" />
+    </base:BaseCore.Resources>
     <StackPanel Width="auto">
         <Menu ItemsSource="{Binding Path=MenuItems}" FontSize="18" Margin="0" Style="{x:Null}" Background="White" VerticalAlignment="Center" VerticalContentAlignment="Center"
-          Visibility="{Binding Path=IsActive, Converter={StaticResource InverseBoolToVisibilityConverter}}" Width="auto">
+          Visibility="{Binding Path=IsActive, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" Width="auto">
             <Menu.ItemsPanel>
                 <ItemsPanelTemplate>
                     <DockPanel HorizontalAlignment="Left" />

@@ -15,7 +15,6 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -24,7 +23,6 @@
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{x:Static lang:Lang.typeCHECK_IN_SERVICE_Core}" />
-
         <!--  To bind Status list to DropDown field  -->
         <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
         <StackPanel DockPanel.Dock="Bottom">
@@ -33,7 +31,6 @@
                 HorizontalAlignment="Right"
                 DataContext="{Binding UcPagerVM}" />
         </StackPanel>
-
         <!--  To load Booking Passenger data in Grid format using User Control  -->
         <AdornerDecorator>
             <DockPanel>
@@ -92,7 +89,7 @@
                             <!--  扣數戶口名稱  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryAgentCodeByName}" />
                             <!--  要求部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
                             <!--  要求同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
                             <!--  代訂人名稱  -->
@@ -110,14 +107,14 @@
                             <!--  要求場館  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRequestedServiceCounter}" Header="{x:Static lang:Lang.txtQueryRequestedServiceCounter}" />
                             <!--  跟進部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
                             <!--  跟進同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                             <!--  貴賓包廂  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryVIPRoom}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wVIPRoom, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wVIPRoom, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

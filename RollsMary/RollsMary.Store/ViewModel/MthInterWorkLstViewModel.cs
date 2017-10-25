@@ -379,6 +379,7 @@ namespace RollsMary.Store.ViewModel {
                     _data.wCrtBy = base.UpdateUserRid ?? 0;
                     _data.wCurDateTime = DateTime.UtcNow.AddHours(8);
                     _data.wInterestAmount = _spqGetMonthlylst.wInterestAmount.HasValue ? _spqGetMonthlylst.wInterestAmount.Value : 0;
+                    _data.wOrgInterestAmount = _spqGetMonthlylst.wOrgInterestAmount.HasValue ? _spqGetMonthlylst.wOrgInterestAmount.Value : 0;
                     _data.wInterestDate = _spqGetMonthlylst.wInterestDate.HasValue ? _spqGetMonthlylst.wInterestDate.Value : DateTime.MinValue;
                     _data.wPeriodCodeIn = LoginInfo.wPeriodCodeIn;
                     _data.wRealInterestAmount = _spqGetMonthlylst.wRealInterestAmount.HasValue ? _spqGetMonthlylst.wRealInterestAmount.Value : 0;

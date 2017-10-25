@@ -1,20 +1,25 @@
-﻿using System.Runtime.Serialization;
+﻿using System;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetUpdateFerryHelicopterTicketsCostRt : BaseListRt {
         [DataMember]
-        public string pVehicleType { get; set; }
+        public string pTicketType { get; set; }
 
         [DataMember]
-        public string pStatus { get; set; }
+        public DateTime? pStartDate { get; set; }
 
         [DataMember]
-        public string pTicType { get; set; }
+        public DateTime? pEndDate { get; set; }
 
         [DataMember]
-        public string pFerryClass { get; set; }
+        public string pRoute { get; set; }
 
+        [DataMember]
+        public string pClassCd { get; set; }
 
+        [DataMember]
+        public char? pStatus { get; set; }
     }
 }

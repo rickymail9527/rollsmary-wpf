@@ -346,7 +346,9 @@ namespace RollsMary.Base.Model {
     public enum UcListShowType {
         ListBox,
         ComboBox,
-        CheckBox
+        CheckBox,
+        CheckList,
+        ComboCheckBox
     }
 
     public enum TextType {

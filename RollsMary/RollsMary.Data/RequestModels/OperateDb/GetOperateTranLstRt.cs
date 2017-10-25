@@ -13,6 +13,10 @@ namespace RollsMary.Data.RequestModels.OperateDb {
         [DataMember]
         public string pIntroducer { get; set; }
 
+        //Task #37422 別名搜索 20171019
+        [DataMember]
+        public string pNickName { get; set; }
+
         [DataMember]
         public string pRefNo { get; set; }
 

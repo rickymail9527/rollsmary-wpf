@@ -17,6 +17,7 @@
         Width="auto" Height="auto" Margin="5">
     <DockPanel>
         <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
         <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName,Mode=OneWay}" Style="{StaticResource TextStyle_ModuleHeader}" />
@@ -136,7 +137,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wSMSDateTime}"
-                                                DisplayMemberBinding="{Binding wSendDateTime, Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                                                DisplayMemberBinding="{Binding wSendDateTime, Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
                                                 />
                         <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
                                                 DisplayMemberBinding="{Binding wUserName}"

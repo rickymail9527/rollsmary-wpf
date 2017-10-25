@@ -5,7 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         mc:Ignorable="d" 
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share" 
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share" 
         xmlns:opts="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share" 
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
@@ -53,10 +53,10 @@
 
                             <GridViewColumn Header="{x:Static lang:Lang.wRemark}"  CellTemplate="{StaticResource Template_Remark}"/>
 
-                            <GridViewColumn Header="{x:Static lang:DbLang.wCreateDate}" DisplayMemberBinding="{Binding wCreateDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                            <GridViewColumn Header="{x:Static lang:DbLang.wCreateDate}" DisplayMemberBinding="{Binding wCreateDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
 
-                            <GridViewColumn  Header="{x:Static lang:DbLang.wStatus}" DisplayMemberBinding="{Binding wStatus, ConverterParameter={x:Static opts:TableStatusLst.Options}, Converter={StaticResource StatusToStrConverter}}"  Width="80"/>
-                            <GridViewColumn  Header="{x:Static lang:Lang.txtOperateCompany}" DisplayMemberBinding="{Binding wIsOperateComp, ConverterParameter={x:Static opts:OperateCompYesNoOptionLst.Options}, Converter={StaticResource StatusToStrConverter}}"  Width="80"/>
+                            <GridViewColumn  Header="{x:Static lang:DbLang.wStatus}" DisplayMemberBinding="{Binding wStatus, ConverterParameter={x:Static opts:TableStatusLst.Options}, Converter={StaticResource OptionConverter}}"  Width="80"/>
+                            <GridViewColumn  Header="{x:Static lang:Lang.txtOperateCompany}" DisplayMemberBinding="{Binding wIsOperateComp, ConverterParameter={x:Static opts:OperateCompYesNoOptionLst.Options}, Converter={StaticResource OptionConverter}}"  Width="80"/>
                             <!--20170307 保證金不用再輸入了-->
                             <!--<GridViewColumn Header="{x:Static lang:Lang.txtOperateCompCredit}" DisplayMemberBinding="{Binding wCredit, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>-->
                             <!--保證金完全移除 @2016-10-27
@@ -73,7 +73,7 @@
                             </GridViewColumn>
                             -->
                             <GridViewColumn Header="{x:Static lang:DbLang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
-                            <GridViewColumn Header="{x:Static lang:DbLang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                            <GridViewColumn Header="{x:Static lang:DbLang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                         </GridView>
 
 
@@ -111,16 +111,16 @@
                             <GridViewColumn Header="{x:Static lang:DbLang.wRemark}"  CellTemplate="{StaticResource Template_Remark}">
                             </GridViewColumn>
 
-                            <GridViewColumn Header="{x:Static lang:DbLang.wCreateDate}" DisplayMemberBinding="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}">
+                            <GridViewColumn Header="{x:Static lang:DbLang.wCreateDate}" DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}">
                             </GridViewColumn>
 
-                            <GridViewColumn  Header="{x:Static lang:DbLang.wStatus}" DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opts:ActiveStatusLst.Options}}">
+                            <GridViewColumn  Header="{x:Static lang:DbLang.wStatus}" DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opts:ActiveStatusLst.Options}}">
                             </GridViewColumn>
 
                             <GridViewColumn Header="{x:Static lang:DbLang.wUpdBy}" DisplayMemberBinding="{Binding wUpdCName}">
                             </GridViewColumn>
 
-                            <GridViewColumn Header="{x:Static lang:DbLang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
+                            <GridViewColumn Header="{x:Static lang:DbLang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
                             </GridViewColumn>
                         </GridView>
                     </b:ListViewEx.View>

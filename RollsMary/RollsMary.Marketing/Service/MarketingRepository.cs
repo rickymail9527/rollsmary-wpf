@@ -151,5 +151,120 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+
+
+        public async Task<GetTripListRp> GetTripList(GetTripListRt pRt) {
+            GetTripListRp _rtn = new GetTripListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTripListAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTrip_ByRowIDRp> GetTrip_ByRowID(GetByRowIdRt pRt) {
+            GetTrip_ByRowIDRp _rtn = new GetTrip_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTrip_ByRowIDAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTripDtlLst_ByTripRidRp> GetTripDtlLst_ByTripRid(GetTripDtlLst_ByTripRidRt pRt) {
+            GetTripDtlLst_ByTripRidRp _rtn = new GetTripDtlLst_ByTripRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTripDtlLst_ByTripRidAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessTrip(SetProcessTripRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessTripAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetTripDtl(SetTripDtlRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTripDtlAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTripDtlRp> GetTripDtl(GetTripDtlRt pRt) {
+            GetTripDtlRp _rtn = new GetTripDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTripDtlAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        
+        #region "MD 客戶數據分析"
+        public async Task<GetMD_AgentDataAnalysisRp> GetMD_AgentDataAnalysis(GetMD_AgentDataAnalysisRt pRt) {
+            GetMD_AgentDataAnalysisRp _rtn = new GetMD_AgentDataAnalysisRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysisAsync(pRt);
+
+                } catch (Exception _ex) {
+
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
+        public async Task<GetMD_AgentRollingAndWinLossRankRp> GetMD_AgentRollingAndWinLossRank(GetMD_AgentRollingAndWinLossRankRt pRt) {
+            GetMD_AgentRollingAndWinLossRankRp _rtn = new GetMD_AgentRollingAndWinLossRankRp();
+            using (var _client = CreateClient()) {
+                try {
+
+                    _rtn = await _client.GetMD_AgentRollingAndWinLossRankAsync(pRt);
+                } catch (Exception _ex) {
+
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+        #endregion "MD 客戶數據分析"
     }
 }

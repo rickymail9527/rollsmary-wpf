@@ -33,9 +33,11 @@
                         <Border  BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4"  Margin="5,-3,0,0" >
                             <StackPanel x:Name="spAction" Margin="10,0,10,0">
                                 <TextBlock Text="{x:Static lang:Lang.txtAction}" FontSize="18"/>
+                                <!-- <Line HorizontalAlignment="Stretch" StrokeThickness="1" Stroke="#FFBBBBBB" Margin="0,0,0,5" /> 
+                                <Button x:Name="btnSMS" Content="{x:Static lang:Lang.action_SMS_RESEND_type}" IsEnabled="{Binding IsEnableSMSRESEND}" Command="{Binding ResendSMSCommand}" Padding="5" MinWidth="100" Margin="3,0,0,0" />-->
                                 <Line HorizontalAlignment="Stretch" StrokeThickness="1" Stroke="#FFBBBBBB" Margin="0,0,0,5" />
-                                <Button x:Name="btnSMS" Content="{x:Static lang:Lang.action_SMS_RESEND_type}" IsEnabled="{Binding IsEnableSMSRESEND}" Command="{Binding ResendSMSCommand}" Padding="5" MinWidth="100" Margin="3,0,0,0" />
-                            </StackPanel>
+                                 <Button x:Name="btnSMSPreview" Content="{x:Static lang:Lang.typeOPERATESMSPREVIEW_POPUP_Core}" IsEnabled="{Binding IsEnableSMSPreview}" Command="{Binding SMSPreviewCommand}" Padding="5" MinWidth="100" Margin="3,0,0,0" />
+						   </StackPanel>
                         </Border>
                     </StackPanel>
                 </StackPanel>

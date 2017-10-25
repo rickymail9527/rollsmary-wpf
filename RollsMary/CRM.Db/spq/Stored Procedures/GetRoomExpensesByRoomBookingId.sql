@@ -13,7 +13,7 @@ AS
    
     -- Insert statements for procedure here  
         WITH    tResult
-                  AS ( SELECT   '' AS wDebitDate ,
+                  AS ( SELECT   eb.wDebitDt AS wDebitDate ,--获取房间预订-其他消费list的扣数日期
                                 SC.wName AS wDebitServiceCounter ,
                                 daAgent.wAgentCode_Display AS wDebitAccount ,
                                 '' AS wDebitClient ,
@@ -52,7 +52,7 @@ AS
                                 INNER JOIN eBookingRoom ebr ON ebr.RowID = ae.wRoomBookingRid
                                                               AND ae.wStatus = 'A'
                                 INNER JOIN eBookingHotel ebh ON ebh.RowID = ebr.wHotelBookingRid
-                                INNER JOIN eBooking eb ON eb.RowID = ebh.wBookingRid
+                                INNER JOIN eBooking eb ON eb.RowID = ae.wBookingRefRid
 								INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn                                
                                 INNER JOIN dbo.mServiceCounter SC ON SC.RowID = eb.wDebitCounterRid                                
                                 INNER JOIN dbo.mExpenseType et ON et.RowID = ae.wExpenseType

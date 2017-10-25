@@ -1,7 +1,7 @@
 ﻿using System.Runtime.Serialization;
 
 namespace RollsMary.Data.DataContext.AgentContext {
-    public partial class GetRoveDtlListResult {
+	public partial class GetRoveDtlListResult {
         private string _RecordState = "N";
 
         [DataMember]

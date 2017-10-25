@@ -5,7 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         mc:Ignorable="d" 
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share" 
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share" 
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
@@ -13,6 +13,7 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base">
     <DockPanel>
         <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="UcBusy"/>
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
@@ -111,7 +112,7 @@
                                     <Button Content="{x:Static lang:Lang.global_txtContinue}" 
                                             Command="{Binding DataContext.ContinueCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" 
                                             CommandParameter="{Binding}"
-                                            Visibility="{Binding wShowBtnContinue, ConverterParameter='Y', Converter={StaticResource ShowMatchedStrConverter}}" HorizontalAlignment="Center" MinWidth="70"/>
+                                            Visibility="{Binding wShowBtnContinue, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}" HorizontalAlignment="Center" MinWidth="70"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -132,7 +133,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>-->
-                        <GridViewColumn Header="{x:Static lang:DbLang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" b:GridViewSort.PropertyName="wCurDateTime"/>
+                        <GridViewColumn Header="{x:Static lang:DbLang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" b:GridViewSort.PropertyName="wCurDateTime"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtSite}"  DisplayMemberBinding="{Binding wGameSiteName}" b:GridViewSort.PropertyName="wGameSiteName"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtGame}"  DisplayMemberBinding="{Binding wSeqNo}" b:GridViewSort.PropertyName="wSeqNo"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtCurrentGameSeq}"  DisplayMemberBinding="{Binding wSectionNo}" b:GridViewSort.PropertyName="wSectionNo"/>
@@ -145,7 +146,8 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wTranNo}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wRefNo}" Foreground="{Binding wRefNoOutside, Converter={StaticResource EmptyBlackElseRedConverter}}" Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding wRefNo}" Foreground="{Binding wRefNoOutside, 
+                                        Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={StaticResource BlackColorBrush}, FalseValue={StaticResource RedColorBrush}}}" Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -161,23 +163,25 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wCapital}"  DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" b:GridViewSort.PropertyName="wCapital"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wRollingAmt}"  DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" b:GridViewSort.PropertyName="wRolling"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtGrpPlace_10k}"  DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" b:GridViewSort.PropertyName="wWinLoss"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.wStatusOperate}"  DisplayMemberBinding="{Binding wStatusOperate, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:OperateStatusLst.OptionsAll}}" b:GridViewSort.PropertyName="wStatusOperate"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.wStatusPlace}"  DisplayMemberBinding="{Binding wStatusPlace, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.OptionsAll}}" b:GridViewSort.PropertyName="wStatusPlace"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wStatusOperate}"  DisplayMemberBinding="{Binding wStatusOperate, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateStatusLst.OptionsAll}}" b:GridViewSort.PropertyName="wStatusOperate"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wStatusPlace}"  DisplayMemberBinding="{Binding wStatusPlace, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.OptionsAll}}" b:GridViewSort.PropertyName="wStatusPlace"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wGameStatus}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wGameStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:OperateGameStatusLst.Options}}" Foreground="{Binding wGameStatus, Converter={StaticResource MatchedInGreenElseRedConverter}, ConverterParameter='1'}" Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateGameStatusLst.Options}}" Foreground="{Binding wGameStatus, 
+                                        Converter={converter:ComparisonToValueConverter CompareType=Equals, 
+                                                    TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource RedColorBrush}}, ConverterParameter='1'}" Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:Lang.wStatusSMS}"  DisplayMemberBinding="{Binding wStatusSMS, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:OperateStatusSMSLst.Options}}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.txtSettlementDate}"  DisplayMemberBinding="{Binding wEndDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat='yyyy-MM-dd'}" b:GridViewSort.PropertyName="wEndDate"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wStatusSMS}"  DisplayMemberBinding="{Binding wStatusSMS, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateStatusSMSLst.Options}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtSettlementDate}"  DisplayMemberBinding="{Binding wEndDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat='yyyy-MM-dd'}" b:GridViewSort.PropertyName="wEndDate"/>
 
                         <GridViewColumn Header="{x:Static lang:Lang.wFollowStaff}"  DisplayMemberBinding="{Binding wFollowerCName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wPendFollowStaff}"  DisplayMemberBinding="{Binding wPendingFollowerCName}"/>
 
                         <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"  DisplayMemberBinding="{Binding wUpdCName}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}"  DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat=yy-MM-dd HH:mm}" b:GridViewSort.PropertyName="wUpdDt"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}"  DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat=yy-MM-dd HH:mm}" b:GridViewSort.PropertyName="wUpdDt"/>
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

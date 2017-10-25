@@ -36,8 +36,8 @@ AS
                                                                  AND pd.wSeqNo = cm.wMinSeqNo
                                 INNER JOIN mPerson p ON pd.wPersonRid = p.RowID
                      )
-            SELECT  hc.RowID ,                  
-					b.wRefNo ,
+            SELECT  hc.RowID ,
+                    b.wRefNo ,
                     b.wReqAgentCodeIn ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,
@@ -64,6 +64,42 @@ AS
                     hc.wOriEndDate ,
                     hc.wNewStartDate ,
                     hc.wNewEndDate ,
+                    DATEDIFF(DAY, hc.wNewStartDate, hc.wNewEndDate) AS wNewDayOfStay ,
+                    DATEDIFF(DAY, ( CASE hc.wAction
+                                      WHEN 'C' THEN hc.wNewStartDate
+                                      WHEN 'RF' THEN hc.wOriStartDate
+                                      WHEN 'EX' THEN hc.wOriEndDate
+                                      WHEN 'ECI' THEN hc.wNewStartDate
+                                      WHEN 'LC' THEN hc.wOriStartDate
+                                      WHEN 'ECO' THEN hc.wNewEndDate
+                                      ELSE hc.wNewStartDate
+                                    END ), ( CASE hc.wAction
+                                               WHEN 'C' THEN hc.wNewEndDate
+                                               WHEN 'RF' THEN hc.wOriEndDate
+                                               WHEN 'EX' THEN hc.wNewEndDate
+                                               WHEN 'ECI' THEN hc.wOriStartDate
+                                               WHEN 'LC' THEN hc.wNewStartDate
+                                               WHEN 'ECO' THEN hc.wOriEndDate
+                                               ELSE hc.wNewEndDate
+                                             END )) AS wDayOfStayChange ,
+                    CASE hc.wAction
+                      WHEN 'C' THEN hc.wNewStartDate
+                      WHEN 'RF' THEN hc.wOriStartDate
+                      WHEN 'EX' THEN hc.wOriEndDate
+                      WHEN 'ECI' THEN hc.wNewStartDate
+                      WHEN 'LC' THEN hc.wOriStartDate
+                      WHEN 'ECO' THEN hc.wNewEndDate
+                      ELSE hc.wNewStartDate
+                    END AS wCheckInDateChange ,		--入住日期變動
+                    CASE hc.wAction
+                      WHEN 'C' THEN hc.wNewEndDate
+                      WHEN 'RF' THEN hc.wOriEndDate
+                      WHEN 'EX' THEN hc.wNewEndDate
+                      WHEN 'ECI' THEN hc.wOriStartDate
+                      WHEN 'LC' THEN hc.wNewStartDate
+                      WHEN 'ECO' THEN hc.wOriEndDate
+                      ELSE hc.wNewEndDate
+                    END AS wCheckOutDateChange ,		--退房日期變動,					
                     hc.wCurrCode ,
                     wAmount = hc.wAmountChange * ( CASE WHEN hc.wAmountChange < 0 THEN -1
                                                         ELSE 1
@@ -93,9 +129,10 @@ AS
                     wServiceCounterTel = scc.wTel ,
                     wServiceCounterName = sc.wSMSName ,
                     br.wRoomNo ,
-					h.wSmsRemark
+                    h.wSmsRemark
             FROM    eHotelChange hc
                     INNER JOIN eBookingRoom br ON hc.wRoomBookingRid = br.RowID
+                                                  AND br.wStatus = 'A'
                     --INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
                     INNER JOIN eBooking b ON hc.wBookingRid = b.RowID
                     LEFT JOIN cteClient c ON br.RowID = c.wRoomBookingRid

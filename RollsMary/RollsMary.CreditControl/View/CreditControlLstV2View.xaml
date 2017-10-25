@@ -17,9 +17,11 @@
         xmlns:chart="clr-namespace:System.Windows.Controls.DataVisualization.Charting;assembly=System.Windows.Controls.DataVisualization.Toolkit"
         xmlns:datachart="clr-namespace:System.Windows.Controls.DataVisualization;assembly=System.Windows.Controls.DataVisualization.Toolkit" 
         xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore"
         d:DesignWidth="2000" d:DesignHeight="2500">
     <local:BaseCore.Resources>
+        <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <uc:UcBusyCtrl x:Key="BusyCtrl1" />
     </local:BaseCore.Resources>
@@ -182,7 +184,7 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
-                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='D'}">
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='D'}">
                                                 <TextBlock.ToolTip>
                                                     <ToolTip>
                                                         <StackPanel Orientation="Horizontal">
@@ -272,8 +274,8 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
-                                       Foreground="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
+                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
+                                       Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
                                        Style="{StaticResource TextStyle_Data}" 
                                        Visibility="{Binding DataContext.VisStatus, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"/>
                                         </DataTemplate>
@@ -293,7 +295,7 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
-                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='D'}">
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='D'}">
                                                 <TextBlock.ToolTip>
                                                     <ToolTip>
                                                         <StackPanel Orientation="Horizontal">
@@ -382,8 +384,8 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
-                                       Foreground="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
+                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
+                                       Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
                                        Style="{StaticResource TextStyle_Data}" 
                                        Visibility="{Binding DataContext.VisStatus, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"/>
                                         </DataTemplate>
@@ -403,7 +405,7 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
-                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='D'}">
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='D'}">
                                                 <TextBlock.ToolTip>
                                                     <ToolTip>
                                                         <StackPanel Orientation="Horizontal">
@@ -492,8 +494,8 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
-                                       Foreground="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
+                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
+                                       Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
                                        Style="{StaticResource TextStyle_Data}" 
                                        Visibility="{Binding DataContext.VisStatus, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"/>
                                         </DataTemplate>
@@ -513,7 +515,7 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
-                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='D'}">
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='D'}">
                                                 <TextBlock.ToolTip>
                                                     <ToolTip>
                                                         <StackPanel Orientation="Horizontal">
@@ -602,8 +604,8 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
-                                       Foreground="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
+                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
+                                       Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
                                        Style="{StaticResource TextStyle_Data}" 
                                        Visibility="{Binding DataContext.VisStatus, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"/>
                                         </DataTemplate>
@@ -623,7 +625,7 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
-                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='D'}">
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='D'}">
                                                 <TextBlock.ToolTip>
                                                     <ToolTip>
                                                         <StackPanel Orientation="Horizontal">
@@ -712,8 +714,8 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
-                                       Foreground="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
+                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
+                                       Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
                                        Style="{StaticResource TextStyle_Data}" 
                                        Visibility="{Binding DataContext.VisStatus, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"/>
                                         </DataTemplate>
@@ -733,7 +735,7 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding wOverdueHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" ToolTipService.ShowDuration="20000" Style="{StaticResource TextStyle_Path}" 
-                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='D'}">
+                                       Visibility="{Binding Path=DataContext.SubsidiaryMode, ElementName='controlRoot', Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='D'}">
                                                 <TextBlock.ToolTip>
                                                     <ToolTip>
                                                         <StackPanel Orientation="Horizontal">
@@ -822,8 +824,8 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
-                                       Foreground="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
+                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}" 
+                                       Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlStatusLst.Options}}"
                                        Style="{StaticResource TextStyle_Data}" 
                                        Visibility="{Binding DataContext.VisStatus, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"/>
                                         </DataTemplate>

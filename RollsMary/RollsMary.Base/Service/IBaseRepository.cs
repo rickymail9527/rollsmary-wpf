@@ -252,6 +252,29 @@ namespace RollsMary.Base.Service {
         Task<GetCustomerRemarkRp> GetCustomerRemarkAsync(GetCustomerRemarkRt pRt);
 
         Task<GetAgentIdentityLstRp> GetAgentIdentityLst(GetAgentIdentityLstRt pRt);
+        Task<GetCalendarInfoByDateRp> GetCalendarInfoByDate(GetCalendarInfoByDateRt pRt);
 
+        Task<GetCalendarInfoListRp> GetCalendarInfoList(GetCalendarInfoListRt pRt);
+
+        Task<GetCalendarInfoRp> GetCalendarInfo(GetCalendarInfoRt pRt);
+        Task<OnlyMsgRp_Base> SetCalendarInfo(SetCalendarInfoRt pRt);
+
+        Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetByRowIdRt_Base pRt);
+
+        GetFunctionSearchPanelRp GetFunctionSearchPanel(GetFunctionSearchPanelRt pRt);
+
+        Task<GetMD_AgentDataAnalysis_BaseRp> GetMD_AgentDataAnalysis_Base(GetMD_AgentDataAnalysis_BaseRt pRt);
+
+        Task<string> GetAgentMobileStatus(string apiName, string pAgentCodeIn);
+
+        Task<GetMDAgentList_MDDRp> GetMDAgentList_MDD(GetMDAgentSearchRt pRt);
+
+        Task<GetMDAgentNewAssignList_MDDRp> GetMDAgentNewAssignList_MDD(GetMDAgentSearchRt pRt);
+
+        Task<GetMDAgentTransferList_MDDRp> GetMDAgentTransferList_MDD(GetMDAgentSearchRt pRt);
+        Task<GetAgentTripListByRollInTimeRp> GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt);
+        Task<GetMDAgentTripList_MonthSchedule_MDDRp> GetMDAgentTripList_MonthSchedule_MDD(GetMDAgentTripList_MonthSchedule_MDDRt pRt);
+		
+		Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt);
     }
 }

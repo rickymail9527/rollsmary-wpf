@@ -226,7 +226,6 @@
       <Name>RollsMary.Share</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
@@ -243,6 +242,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.CallPreFundInRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetBPlayCommRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetCheckAllCustomerRp.datasource">
@@ -267,6 +269,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetCustomerChipTranReturnRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetCustomerTelbInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetCustomerTelbRp.datasource">
@@ -347,6 +352,9 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SetTelebetExchangeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SetTelebetFundOutRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.SetTelebetRollingRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -362,15 +370,11 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.WriteCustTelebetLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\TelebetService\StoreService.wsdl" />
     <None Include="Service References\TelebetService\TelebetService.wsdl" />
     <None Include="Service References\TelebetService\TelebetService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\TelebetService\TelebetService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService12.xsd">
+    <None Include="Service References\TelebetService\TelebetService1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\TelebetService\TelebetService2.xsd">

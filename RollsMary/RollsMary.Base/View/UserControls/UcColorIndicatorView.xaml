@@ -7,6 +7,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              mc:Ignorable="d"
              Width="auto" Height="auto">
     <StackPanel>
@@ -15,9 +16,11 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <DockPanel>
-                            <TextBlock Text="{Binding Title}" DockPanel.Dock="Left"  Style="{StaticResource TextStyle_Data}" FontWeight="{Binding Color, Converter={StaticResource BoldTransparentConverter}}"/>
+                            <TextBlock Text="{Binding Title}" DockPanel.Dock="Left"  Style="{StaticResource TextStyle_Data}" 
+                                       FontWeight="{Binding Color, 
+Converter={converter:ComparisonToValueConverter CompareType=ColorEquals, TrueValue={x:Static FontWeights.Bold}, FalseValue={x:Static FontWeights.Normal}}, ConverterParameter={x:Static Colors.Transparent}}"/>
                             <Rectangle Width="12" Height="12" Fill="{Binding Color}" Margin="5,0,0,0" HorizontalAlignment="Right" DockPanel.Dock="Right" Stroke="Gray" StrokeThickness="1" 
-                                       Visibility="{Binding Color, Converter={StaticResource HideTransparentConverter}}"/>
+                                       Visibility="{Binding Color, Converter={converter:ComparisonConverter CompareType=Equals,IsInverse=True}, ConverterParameter={x:Static Colors.Transparent}}"/>
                         </DockPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

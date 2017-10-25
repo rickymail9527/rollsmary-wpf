@@ -3073,5 +3073,41 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public GetHotelCheckInLstByHotelChangeRidRp GetHotelCheckInLstByHotelChangeRid(GetHotelCheckInLstByHotelChangeRidRt pRt) {
+            var response = new GetHotelCheckInLstByHotelChangeRidRp();
+            string msg = string.Empty;
+
+            try {
+                var info = new BookingInfo();
+                response.wLst = info.GetHotelCheckInLstByHotelChangeRid(pRt, ref msg);
+                response.wRecordCount = response.wLst?.Count;
+                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+            } catch (Exception e) {
+                response.msg = (e.Message ?? "") + (msg ?? "");
+                response.wLst = null;
+            }
+
+            return response;
+        }
+
+        #region Check  is RoomNumber existing 
+        public GetRoomNoRp CheckRoomNo(GetRoomNoRt pRt) {
+            var response = new GetRoomNoRp();
+            string msg = string.Empty;
+
+            try {
+                var info = new BookingInfo();
+                response.wLst = info.CheckRoomNo(pRt, ref msg);
+                response.wRecordCount = response.wLst?.Count;
+                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+            } catch (Exception e) {
+                response.msg = (e.Message ?? "") + (msg ?? "");
+                response.wLst = null;
+            }
+
+            return response;
+        }
+        #endregion
     }
 }

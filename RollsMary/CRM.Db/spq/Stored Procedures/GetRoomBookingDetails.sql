@@ -61,7 +61,8 @@ CREATE PROCEDURE [spq].[GetRoomBookingDetails]
       @pLangCd VARCHAR(10) ,
       @pPageSize INT = 999 ,
       @pPageNum INT = 1
-	)
+	
+    )
 AS
     BEGIN
         SET NOCOUNT ON;
@@ -155,7 +156,7 @@ AS
         SET @pIsConnectedRoom = ISNULL(@pIsConnectedRoom, ' ');
         SET @pRoomSMSSent = ISNULL(@pRoomSMSSent, ' ');
         SET @pSameFloor = ISNULL(@pSameFloor, ' ');        
-        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '|wCrtDt_DESC|'
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
                           ELSE @pSort
                      END;
         SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-GB'));
@@ -415,7 +416,7 @@ AS
                                 LEFT JOIN cteLastRollingAmt lr ON lr.wAgentCodeIn = eb.wReqAgentCodeIn
                                 LEFT JOIN @vData_DebitCounterRid v ON eb.wDebitCounterRid = v.SelectionItem
                                 LEFT JOIN cteHotelChange chc ON chc.wRoomBookingRid = ebr.RowID
-						  LEFT JOIN dbo.mEventCode mec ON mec.RowID = eb.wEventCodeRid
+                                LEFT JOIN dbo.mEventCode mec ON mec.RowID = eb.wEventCodeRid
                        WHERE    ( @pOrderNo = ''
                                   OR @pOrderNo = ebr.wOrderNo
                                 )
@@ -517,16 +518,10 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY CASE WHEN CHARINDEX('|wCrtDt_DESC|', @pSort) = 1 THEN tResult.wCrtDt
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wCrtDt
                      END DESC ,
-                    CASE WHEN CHARINDEX('|wOrderNo_DESC|', @pSort) = 1 THEN tResult.wOrderNo
-                    END DESC ,
-                    CASE WHEN CHARINDEX('|wOrderNo|', @pSort) = 1 THEN tResult.wOrderNo
-                    END ,
-                    CASE WHEN CHARINDEX('|wStartDate_DESC|', @pSort) = 1 THEN tResult.wStartDate
-                    END DESC ,
-                    CASE WHEN CHARINDEX('|wStartDate|', @pSort) = 1 THEN tResult.wStartDate
-                    END
+                    CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
+                    END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 
 	FETCH NEXT @pPageSize ROWS ONLY

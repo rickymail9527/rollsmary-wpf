@@ -131,7 +131,7 @@ namespace CRM.Marketing.ViewModel {
             DataList<GetAgentPreferenceByRefTableResult> _lst = new DataList<GetAgentPreferenceByRefTableResult>();
 
             //Call a recursive method to make a agent preference list
-            CreateAgentPreferenceRecursion(TabControlLst, __pRefTable, __pRefid, (long)LoginInfo.wUserRid, Utils.Now, _lst, 0);
+            CreateAgentPreferenceRecursion(TabControlLst, __pRefTable, __pRefid, (long)(base.UpdateUserRid ?? 0), DateTime.Now, _lst, 0);
 
             //Convert list to array
             return _lst.ToArray();

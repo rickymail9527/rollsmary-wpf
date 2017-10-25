@@ -15,6 +15,9 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
     <DockPanel Margin="0,10,1,0">
+        <DockPanel.Resources>
+            <converter:StatusConverter x:Key="StatusConverter" />
+        </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Text="{Binding TitleName}" Style="{StaticResource Header1Style}"/>
         </StackPanel>

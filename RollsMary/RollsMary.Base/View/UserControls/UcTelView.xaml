@@ -8,9 +8,15 @@
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
              xmlns:base="clr-namespace:RollsMary.Base"
              xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+             xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              mc:Ignorable="d"
-             d:DesignHeight="300" d:DesignWidth="300">
+             d:DesignHeight="300" d:DesignWidth="350">
+
     <Grid>
+        <Grid.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        </Grid.Resources>
         <StackPanel>
             <TabControl>
                 <TabItem Header="{x:Static lang:Lang.txtSMSTypeSet}">
@@ -106,7 +112,7 @@
                     <b:ListViewEx ItemsSource="{Binding SMSData}">
                         <b:ListViewEx.View>
                             <GridView>
-                                <GridViewColumn DisplayMemberBinding="{Binding wSMSGrp ,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:SMSGroupTypeLst.Options_Agent}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wSMSGrp ,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SMSGroupTypeLst.Options_Agent}}" 
                                                 Header="{x:Static lang:Lang.wType}" Width="200"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}" Width="60">
                                     <GridViewColumn.CellTemplate>
@@ -123,7 +129,7 @@
                     <b:ListViewEx ItemsSource="{Binding AppData}" >
                         <b:ListViewEx.View>
                             <GridView>
-                                <GridViewColumn DisplayMemberBinding="{Binding wSMSGrp ,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:SMSGroupTypeLst.Options_Agent}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wSMSGrp ,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SMSGroupTypeLst.Options_Agent}}" 
                                                 Header="{x:Static lang:Lang.wType}" Width="200"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}" Width="60">
                                     <GridViewColumn.CellTemplate>
@@ -131,7 +137,44 @@
                                             <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
-                                </GridViewColumn>                            
+                                </GridViewColumn>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </TabItem>
+                <TabItem Header="{x:Static lang:Lang.txtCRMSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <b:ListViewEx 
+                        ItemsSource="{Binding SMSCRMData}"
+                        Height="300"                            
+                        ScrollViewer.VerticalScrollBarVisibility="Visible">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding wTemplateTypeName}" 
+                                                Header="{x:Static lang:Lang.wType}" Width="200"/>
+                                <GridViewColumn Width="80">
+                                    <GridViewColumn.HeaderTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <CheckBox  Name="chkCheckedAll">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Checked">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type local:BaseCore}}}"/>
+                                                        </i:EventTrigger>
+                                                        <i:EventTrigger EventName="Unchecked">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.UncheckAllCommand,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type local:BaseCore}}}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </CheckBox>
+                                                <TextBlock Text="{x:Static lang:Lang.wStatus}"></TextBlock>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.HeaderTemplate>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>

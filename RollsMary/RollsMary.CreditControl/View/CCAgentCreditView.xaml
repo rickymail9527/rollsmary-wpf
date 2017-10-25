@@ -38,10 +38,10 @@
                         <GridView>
                             <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime, StringFormat='yy-MM-dd HH:mm'}" />
 
-                            <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTypeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTypeLst.Options}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.txtExpireDate}" DisplayMemberBinding="{Binding wContactCName}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.txtArea}" DisplayMemberBinding="{Binding wLocationGrp, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:LocationGrpLst.Options}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtArea}" DisplayMemberBinding="{Binding wLocationGrp, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationGrpLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
 
                             <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtCasinoCreditAmt}" DisplayMemberBinding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtIOUTran_SO}" DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />

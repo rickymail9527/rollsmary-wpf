@@ -28,7 +28,7 @@
                 <TextBlock Text="{x:Static lang:Lang.wCardNo}" Style="{StaticResource LabelStyle}"></TextBlock>
                 <TextBox Text="{Binding wCardNo}" Width="140" IsEnabled="False" Style="{StaticResource TextBoxStyle_Text}"/>
                 <TextBlock Text="{x:Static lang:Lang.wType}" Style="{StaticResource LabelStyle}"></TextBlock>
-                <TextBox Text="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" Width="120" IsEnabled="False" Style="{StaticResource TextBoxStyle_Text}" />
+                <TextBox Text="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" Width="120" IsEnabled="False" Style="{StaticResource TextBoxStyle_Text}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                 <TextBlock Text="{x:Static lang:Lang.txtDueDate}" Style="{StaticResource LabelStyle}"></TextBlock>
@@ -78,7 +78,7 @@
                                                     Header="{x:Static lang:Lang.global_txtMonth}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                     Header="{x:Static lang:Lang.txtCreditAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.txtUpdt}" />
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 
                                                     Header="{x:Static lang:Lang.wUpdByCName}" />-->

@@ -934,6 +934,38 @@ namespace RollsMary.Wcf.Services {
             return _msg;
         }
 
+        public GetCompVIPMembershipClubRp GetCompVIPMembershipClub(GetCompVIPMembershipClubRt pRt) {
+            string _msg = String.Empty;
+            var _rtn = new GetCompVIPMembershipClubRp();
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn.wLst = _info.GetCompVIPMembershipClub(pRt, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rtn;
+        }
+
+        public string SetCompVIPMembershipClub(SetCompVIPMembershipClubRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn.msg = _info.SetCompVIPMembershipClub(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+            }
+            Util.UpdateSetBaseRpReturn(_rtn);
+
+            return _msg;
+        }
+
         //public SetQueProcsRp SetQueProcs(SetQueProcsRt pRt) {
         //    SetQueProcsRp _rp = new SetQueProcsRp();
         //    string _msg = String.Empty;

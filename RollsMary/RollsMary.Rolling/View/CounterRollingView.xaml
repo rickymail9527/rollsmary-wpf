@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:ignore="http://www.ignore.com"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
@@ -19,6 +19,8 @@
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <ResourceDictionary>
+            <converter:YesNoToStringConverter x:Key="YesNoToStringConverter"/>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="UcBusy1"/>
             <uc:UcBusyCtrl x:Key="UcBusy2"/>
             <uc:UcBusyCtrl x:Key="UcBusy3"/>
@@ -32,6 +34,9 @@
         <!--<KeyBinding Command="{Binding AmountEnterSaveCommand}" Key="Enter"/>-->
     </local:BaseCore.InputBindings>
     <DockPanel>
+        <DockPanel.Resources>
+            <converter:AmountConvertor x:Key="AmountConvertor" />
+        </DockPanel.Resources>
         <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeCOUNTERROLLING_Core}" Style="{StaticResource TextStyle_ModuleHeader}" />
         <!-- 輸入轉碼 -->
         <ScrollViewer DockPanel.Dock="{Binding DockPanelDock}" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="5,0,0,0" >
@@ -107,7 +112,7 @@
                         <!--<KeyBinding Command="{Binding AmountEnterSaveCommand}" Key="Enter"/>-->
                         <TextBlock Text="{x:Static lang:Lang.wSumAmount}" Style="{StaticResource LabelStyle}" />
                         <b:TextBoxEx Style="{StaticResource TextBoxStyle}" b:FocusExtension.IsFocused="{Binding IsRollingAmountFocus}" IsEnabled="{Binding IsEnableAmount}"
-                                     Text="{Binding wAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                     Text="{Binding wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                             <!--<TextBox.InputBindings>
                             <KeyBinding Key="Enter" Command="{Binding AmountEnterSaveCommand}" /> , Mode=TwoWay, UpdateSourceTrigger=LostFocus
                         </TextBox.InputBindings>-->
@@ -124,7 +129,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="{Binding wRefNo}" Width="90" />
-                                            <TextBlock Text="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}" Width="135" Foreground="DarkGray" />
+                                            <TextBlock Text="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}" Width="135" Foreground="DarkGray" />
                                             <TextBlock Text="{Binding wOutstandingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             <TextBlock Text="{x:Static lang:Lang.tenk}" />
                                         </StackPanel>
@@ -143,23 +148,23 @@
                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                             <TextBlock Text="{x:Static lang:Lang.txtShowShareCredit}" Style="{StaticResource LabelStyle}" />
                             <b:TextBoxEx MinWidth="80" b:FocusExtension.IsFocused="{Binding IsRollingCapitalAmountFocus}"
-                                         Text="{Binding wShareCreditAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                         Text="{Binding wShareCreditAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             <TextBlock Text="{x:Static lang:Lang.wCashAmt}" Style="{StaticResource LabelStyle}" />
-                            <b:TextBoxEx MinWidth="80" Text="{Binding wCashAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                            <b:TextBoxEx MinWidth="80" Text="{Binding wCashAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                             </b:TextBoxEx>
                             <!--LostFocus="numCashAmt_LostFocus"-->
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                             <TextBlock Text="{x:Static lang:Lang.txtSpending}" Style="{StaticResource LabelStyle}" />
-                            <b:TextBoxEx MinWidth="80" Text="{Binding wIOUAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                            <b:TextBoxEx MinWidth="80" Text="{Binding wIOUAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
                             </b:TextBoxEx>
                             <TextBlock Text="{x:Static lang:Lang.txtSpendingC}" Style="{StaticResource LabelStyle}" />
-                            <b:TextBoxEx MinWidth="80" Text="{Binding wCIOUAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                            <b:TextBoxEx MinWidth="80" Text="{Binding wCIOUAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
                             </b:TextBoxEx>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                             <TextBlock Text="{x:Static lang:Lang.txtShowMthInt}" Style="{StaticResource LabelStyle}" />
-                            <b:TextBoxEx MinWidth="80" Text="{Binding wMTHINTAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                            <b:TextBoxEx MinWidth="80" Text="{Binding wMTHINTAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
                             </b:TextBoxEx>
                         </StackPanel>
 
@@ -232,16 +237,17 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
-                                            <Rectangle HorizontalAlignment="Center" Width="5" Fill="{Binding wStatus_Place, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.OptionsStatusPlace}}" Margin="0,0,3,0" />
+                                            <Rectangle HorizontalAlignment="Center" Width="5" Fill="{Binding wStatus_Place, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.OptionsStatusPlace}}" Margin="0,0,3,0" />
                                             <Button Command="{Binding Path=DataContext.refGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                     CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"
                                                     ToolTip="{x:Static lang:Lang.global_btnEdit}"/>
 
                                             <Button Command="{Binding Path=DataContext.outSideGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    Visibility="{Binding wStatus, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='O'}" Margin="5,0,0,0"
+                                                    Visibility="{Binding wStatus, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='O'}" Margin="5,0,0,0"
                                                     CommandParameter="{Binding}" Style="{StaticResource GridCheckoutButton}" 
                                                     IsEnabled="{Binding Path=wCanCheckout}"
-                                                     />                                            
+                                                     />
+                                            
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -250,8 +256,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCName}" DisplayMemberBinding="{Binding wCName}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wTelbLoginID}" DisplayMemberBinding="{Binding wTelebetCustID}" />
                             <GridViewColumn Header="{x:Static lang:Lang.txtSCMGunner}" DisplayMemberBinding="{Binding wIsSCGunner, Converter={StaticResource YesNoToStringConverter}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding wInDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding wInDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wChipCode}" DisplayMemberBinding="{Binding wChipCode}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCustWinLoss}" DisplayMemberBinding="{Binding wCustWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtCapital}">
@@ -291,7 +297,7 @@
                                                 <Button Command="{Binding Path=DataContext.printDtlGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                     CommandParameter="{Binding}" Style="{StaticResource GridPrintButton}" />
 
-                                                <Border Margin="10,0,0,0" Style="{StaticResource BorderStyle_Tag}" Visibility="{Binding wSetType, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='KEY'}">
+                                                <Border Margin="10,0,0,0" Style="{StaticResource BorderStyle_Tag}" Visibility="{Binding wSetType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='KEY'}">
                                                     <Border.Background>
                                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                             <GradientStop Color="#F09F00" Offset="0"/>
@@ -306,11 +312,11 @@
                                 </GridViewColumn>
                                 <GridViewColumn Header="{x:Static lang:Lang.wCompNo}" DisplayMemberBinding="{Binding wCageCName}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" CellTemplate="{StaticResource Template_AgentCode}" />
-                                <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtRolling}" DisplayMemberBinding="{Binding wRolling , Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wCageDailyBal}" DisplayMemberBinding="{Binding wCageDailyBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wCageMthBal}" DisplayMemberBinding="{Binding wCageMthBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
-                                <GridViewColumn Header="{x:Static lang:Lang.wRollDateTime}" DisplayMemberBinding="{Binding wRollDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.wRollDateTime}" DisplayMemberBinding="{Binding wRollDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                             </GridView>
                         </b:ListViewEx.View>

@@ -12,8 +12,10 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"  
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
         <buc:UcBusyCtrl x:Key="BusyCtrl" />
     </local:BaseCore.Resources>
     <AdornerDecorator>
@@ -51,7 +53,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wCName}" DisplayMemberBinding="{Binding wIOUCName}" />
                             <GridViewColumn Header="{x:Static lang:Lang.txtIOURefNo}" CellTemplate="{StaticResource Template_IOURefNo}" />
                             <GridViewColumn Width="80" Header="{x:Static lang:Lang.wFreezeAmt}" DisplayMemberBinding="{Binding wFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtStartDate}" DisplayMemberBinding="{Binding wStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wCName}" DisplayMemberBinding="{Binding wCName}"/>

@@ -149,6 +149,7 @@ namespace CRM.Booking.ViewModel {
                 RoomAllotmentDailyRecordResult.wBreakfastPrice = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wBreakfastPrice;
                 RoomAllotmentDailyRecordResult.wRoomCost = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wRoomCost;
                 RoomAllotmentDailyRecordResult.wStatus = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wStatus;
+                RoomAllotmentDailyRecordResult.wAllotmentStatus = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wAllotmentStatus;
                 RoomAllotmentDailyRecordResult.wCrtDt = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wCrtDt;
                 RoomAllotmentDailyRecordResult.wCrtBy = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wCrtBy;
                 RoomAllotmentDailyRecordResult.wUpdDt = (ParamIn.bData as GetRoomAllotmentDailyRecordResult).wUpdDt;

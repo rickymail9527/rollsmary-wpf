@@ -58,7 +58,7 @@ namespace CRM.Booking.ViewModel {
             //Default Service Counter
             __spvm.UcList3VM.SelectedValue = LoginInfo.wServiceCounterRid.ToString();
 
-            TicketType = (ParamIn.bData as GetAllotmentsofFerryRecordResult).wTicketType;
+            TicketType = (ParamIn.bData as GetAllotmentsofFerryRecordResult).wTicketTypeCode;
             LoadData(TicketType);
 
             IsInitState = false;
@@ -245,7 +245,7 @@ namespace CRM.Booking.ViewModel {
                 __spvm.Reset();
             }
 
-            TicketType = (ParamIn.bData as GetAllotmentsofFerryRecordResult).wTicketType;
+            TicketType = (ParamIn.bData as GetAllotmentsofFerryRecordResult).wTicketTypeCode;
             LoadData(TicketType);
             base.Run_ResetCommand();
         }

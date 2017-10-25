@@ -1,18 +1,15 @@
-﻿CREATE PROCEDURE [spq].[GetSpaList]   
-	@pStatus  varchar (1) =''  
-AS  
-BEGIN  
+﻿CREATE PROCEDURE [spq].[GetSpaList] @pStatus VARCHAR(1) = ''
+AS
+    BEGIN  
 
- SELECT DISTINCT  
-         MS.RowID,  
-         MS.wName  
-FROM    dbo.mSpa MS WITH (NOLOCK) 
-        
-    WHERE     
-  ( @pStatus = ''  
-    OR @pStatus IS NULL  
-    OR @pStatus = MS.wStatus  
-  )    
+        SELECT DISTINCT
+                MS.RowID ,
+                MS.wName
+        FROM    dbo.mSpa MS
+        WHERE   ( @pStatus = ''
+                  OR @pStatus IS NULL
+                  OR @pStatus = MS.wStatus
+                );    
    
   
-END
+    END;

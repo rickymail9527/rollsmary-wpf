@@ -520,7 +520,7 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
-        public async Task<SetTelebetTranDtlRp> SetTelebetTranDtl(GetTelebetTranDtlResult pData, string pFunctionCD, char pActionType) {
+        public async Task<SetTelebetTranDtlRp> SetTelebetTranDtl(GetTelebetTranDtlResult pData, string pFunctionCD, string pIsEasyBetFlow, char pActionType) {
             SetTelebetTranDtlRp _rtn = new SetTelebetTranDtlRp();
             using (var _client = CreateClient()) {
                 try {
@@ -530,8 +530,8 @@ namespace RollsMary.Store.Service {
                             pFunctionCD = pFunctionCD,
                             bActionType = pActionType,
                             bMainCompNo = LoginInfo.wCompMainNo,
-                            bCageCodeIn = LoginInfo.wCageCodeIn
-
+                            bCageCodeIn = LoginInfo.wCageCodeIn,
+                            pIsEastBetNewFlow = pIsEasyBetFlow
                         }
                         );
                 } catch (Exception ex) {

@@ -1,4 +1,5 @@
 ﻿using RollsMary.UnitTest.Models;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -19,7 +20,13 @@ namespace RollsMary.UnitTest.Data {
                 string _dbStrName = ConfigurationManager.AppSettings[projectName + "_CONNECTION_STR"];
 
                 if (!string.IsNullOrEmpty(_dbStrName)) {
-                    __connectionStrDict.Add(projectName, ConfigurationManager.ConnectionStrings[_dbStrName].ConnectionString);
+                    try {
+                        __connectionStrDict.Add(projectName, ConfigurationManager.ConnectionStrings[_dbStrName].ConnectionString);
+                    }
+                    catch (Exception ex) {
+                        //Due to parallel run, no need to handle
+                        System.Diagnostics.Debug.WriteLine("###InitRepository: " + ex.Message);
+                    }
                 }
             }
         }

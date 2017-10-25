@@ -48,7 +48,7 @@ AS
         INTO    #sDataSet_SetStockSales
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-         RowID BIGINT, wOutWarehouseRid BIGINT, wRefNo VARCHAR(50), wPaymentMethod VARCHAR(30), wSalesDt DATETIME2,  wSalesDeptCd VARCHAR(39), wSalesmanRid BIGINT, wRecipientAgentCodeIn VARCHAR(14), wDebitAgentCodeIn VARCHAR(14), wSalesTotalPrice NUMERIC(18,4), wSalesStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+         RowID BIGINT, wOutWarehouseRid BIGINT, wRefNo VARCHAR(50), wPaymentMethod VARCHAR(30), wGiftReasonCd VARCHAR(30), wSalesDt DATETIME2,  wSalesDeptCd VARCHAR(39), wSalesmanRid BIGINT, wRecipientAgentCodeIn VARCHAR(14), wDebitAgentCodeIn VARCHAR(14), wSalesTotalPrice NUMERIC(18,4), wSalesStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
         BEGIN TRY	                
 			-- check next step valid or not
             IF ( SELECT COUNT(*)
@@ -151,7 +151,9 @@ AS
                                                                        END AS wAmount ,
                                                 '02' AS wType , --送禮
                                                 '0208' AS wSubType , --其他禮物
-                                                '' AS wRemark ,
+                                                CASE WHEN ISNULL(g.wRemark, '') = '' THEN ISNULL(i.wCName,'') + ' x ' + CAST(ssd.wQty AS VARCHAR(10)) + ' | ' + ISNULL(d.wCName,'')
+                                                     ELSE g.wRemark
+                                                END AS wRemark ,
                                                 0 AS wEventCodeRid ,
                                                 'A' AS wStatus ,
                                                 tmp.wCrtDt ,
@@ -174,7 +176,11 @@ AS
                                                           )
                                                           OR tmp.RecordState = 'D' THEN 'I'
                                                      ELSE 'U'
-                                                END AS RecordState
+                                                END AS RecordState ,
+                                                tmp.wGiftReasonCd AS wReasonCd ,
+                                                CASE WHEN ( g.RowID IS NOT NULL ) THEN g.wIsReceived
+                                                     ELSE 'N'
+                                                END AS wIsReceived
                                        FROM     #sDataSet_SetStockSales tmp
                                                 INNER JOIN dbo.eStockSales ss ON ss.RowID = tmp.RowID
                                                 INNER JOIN dbo.eStockSalesDtl ssd ON ssd.wStockSalesRid = tmp.RowID
@@ -184,8 +190,12 @@ AS
                                                                                      AND ( tmp.wRecipientAgentCodeIn <> ''
                                                                                            OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
                                                                                          )
+                                                INNER JOIN dbo.mItem i ON i.RowID = ssd.wItemRid
                                                 LEFT JOIN eGift g ON g.wRefTableRid = tmp.RowID
                                                                      AND g.wStatus = 'A'
+												LEFT JOIN RollsMary.dbo.mDepartment d ON d.wCode = g.wReqDeptCd
+                                                                                         AND d.wActive = 'A'
+                                                
                                                 INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ss.wRecipientAgentCodeIn
                                      FOR
                                        XML RAW('Record') ,
@@ -245,6 +255,7 @@ AS
                               wOutWarehouseRid ,
                               wRefNo ,
                               wPaymentMethod ,
+                              wGiftReasonCd ,
                               wSalesDt ,
                               wSalesDeptCd ,
                               wSalesmanRid ,
@@ -262,6 +273,7 @@ AS
                                     wOutWarehouseRid ,
                                     wRefNo ,
                                     wPaymentMethod ,
+                                    wGiftReasonCd ,
                                     wSalesDt ,
                                     wSalesDeptCd ,
                                     wSalesmanRid ,
@@ -286,6 +298,7 @@ AS
                     SET     wOutWarehouseRid = tmp.wOutWarehouseRid ,
                             wRefNo = tmp.wRefNo ,
                             wPaymentMethod = tmp.wPaymentMethod ,
+                            wGiftReasonCd = tmp.wGiftReasonCd ,
                             wSalesDt = tmp.wSalesDt ,
                             wSalesDeptCd = tmp.wSalesDeptCd ,
                             wSalesmanRid = tmp.wSalesmanRid ,

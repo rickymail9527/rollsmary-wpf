@@ -1,5 +1,5 @@
 ﻿<local:BaseCore x:Class="RollsMary.Enquiry.View.SMSEnquiryView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -8,7 +8,7 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
@@ -73,11 +73,11 @@
                     <b:ListViewEx.View>
                         <GridView>
                             <GridViewColumn Header="{x:Static lang:Lang.wSMSDateTime}"
-                                                        DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                                        DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtSMSSendType}"
-                                                        DisplayMemberBinding="{Binding wSendType,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SMSSendTypeLst.Options}}"/>
+                                                        DisplayMemberBinding="{Binding wSendType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SMSSendTypeLst.Options}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wTranType}"
-                                                        DisplayMemberBinding="{Binding wType,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SMSStatusAll.OptionsType}}"/>
+                                                        DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SMSStatusAll.OptionsType}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtSMSContent}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -88,7 +88,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wStatus}"
-                                                        DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:SMSStatusAll.OptionsStatus}}"/>
+                                                        DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SMSStatusAll.OptionsStatus}}"/>
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
@@ -122,7 +122,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.txtSMSLang}"
-                                                        DisplayMemberBinding="{Binding wLang, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SMSLangLst.Options}}"/>
+                                                        DisplayMemberBinding="{Binding wLang, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SMSLangLst.Options}}"/>
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
@@ -147,15 +147,15 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wSMSDateTime}"
-                                                        DisplayMemberBinding="{Binding wSendDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                                        DisplayMemberBinding="{Binding wSendDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wTel}"
                                                         DisplayMemberBinding="{Binding wTel}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtSMSLang}"
-                                                        DisplayMemberBinding="{Binding wLang, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SMSLangLst.Options}}"/>
+                                                        DisplayMemberBinding="{Binding wLang, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SMSLangLst.Options}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wStatus}"
-                                                        DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SMSStatus.Options }}"/>
+                                                        DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SMSStatus.Options }}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtSendFrom}"
-                                                        DisplayMemberBinding="{Binding wSMSProvider, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SMSProviderLst.Options}}"/>
+                                                        DisplayMemberBinding="{Binding wSMSProvider, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SMSProviderLst.Options}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wSMSSeqNo}"
                                                         DisplayMemberBinding="{Binding wSeqNo}"/>
                         </GridView>

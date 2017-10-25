@@ -2024,55 +2024,6 @@ namespace RollsMary.Data.Infos {
             return _rtn;
         }
 
-        public GetRoveTranResult GetRoveTran(long pRowID) {
-            GetRoveTranResult _rtnList = new GetRoveTranResult();
-            try {
-                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-
-                    _rtnList = _dc.GetRoveTran(pRowID).FirstOrDefault();
-
-
-                    return _rtnList;
-                }
-            } catch (Exception _ex) {
-
-                AcsUtils.WriteEvtLog("GetRoveTran", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public GetRoveTranDtlResult GetRoveTranDtl(long pRowID) {
-            GetRoveTranDtlResult _rtnList = new GetRoveTranDtlResult();
-            try {
-                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-
-                    _rtnList = _dc.GetRoveTranDtl(pRowID).ToList().FirstOrDefault();
-
-
-                    return _rtnList;
-                }
-            } catch (Exception _ex) {
-
-                AcsUtils.WriteEvtLog("GetRoveTran", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public List<GetRoveIdentityResult> GetRoveIdentity(long pRowID, long pUpdateUserRid) {
-            List<GetRoveIdentityResult> _rtnList = new List<GetRoveIdentityResult>();
-            try {
-                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRoveIdentity(pRowID, pUpdateUserRid).ToList();
-
-
-                    return _rtnList;
-                }
-            } catch (Exception _ex) {
-
-                AcsUtils.WriteEvtLog("GetRoveTran", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
 
         public List<WS_OPDB.GetRptOperateCust_TopAnalysisResult> OPDB_GetRptOperateCust_TopAnalysis(WS_OPDB.OPDB_GetValue_GetRefNoRt pRt) {
             try {

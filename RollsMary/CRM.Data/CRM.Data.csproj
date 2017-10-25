@@ -96,6 +96,14 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Inventory.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\Log.cs">
+      <DependentUpon>Log.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\Log.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Log.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Management.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -131,13 +139,22 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>StaticSys.dbml</DependentUpon>
     </Compile>
+    <Compile Include="Extend\Booking\AdditionalExpensesResult.cs" />
+    <Compile Include="Extend\Booking\GetAirTicketPassengerLstResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingPickUpLstResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingPrivatePlaneLstResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingHeliLstResult.cs" />
+    <Compile Include="Extend\Booking\GetRoomBookingDetailsResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingAirTicketLstResult.cs" />
     <Compile Include="Extend\Booking\GetHotelBookingRequestResult.cs" />
+    <Compile Include="Extend\Inventory\GetStockSalesDtlLstResult.cs" />
     <Compile Include="Extend\Master\SetPersonRelationshipResult.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />
     <Compile Include="Helpers\SyncLogUtil.cs" />
     <Compile Include="Infos\Agent\AgentInfo.cs" />
     <Compile Include="Infos\Booking\BookingInfo.cs" />
     <Compile Include="Infos\Inventory\InventoryInfo.cs" />
+    <Compile Include="Infos\Log\LogInfo.cs" />
     <Compile Include="Infos\Management\ManagementInfo.cs" />
     <Compile Include="Infos\Marketing\MarketingInfo.cs" />
     <Compile Include="Infos\Master\MasterInfo.cs" />
@@ -146,6 +163,8 @@
     <Compile Include="Infos\Report\ExcelReport\BookingAirTicketReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingCheckInServiceReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\CheckBookingExpenseReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\FerryAllotmentTicketReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\HotelCheckInReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\Share\ExcelReportInfo.cs" />
     <Compile Include="Infos\Report\ExcelReport\Share\ExcelReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingFerryReport.cs" />
@@ -154,6 +173,7 @@
     <Compile Include="Infos\Report\ExcelReport\BookingPickupReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingPrivatePlaneReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingShowTicketReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\VoucherReport.cs" />
     <Compile Include="Infos\Report\ReportInfo.cs" />
     <Compile Include="Helpers\Ex_ValueType.cs" />
     <Compile Include="Infos\Share\ShareInfo.cs" />
@@ -163,7 +183,7 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="RequestModels\Agent\ActionAccountRelationshipsAnalysisResult.cs" />
+    <Compile Include="RequestModels\Agent\ActionAccountRelationshipsAnalysisSubRt.cs" />
     <Compile Include="RequestModels\Agent\ActionAccountRelationshipsAnalysisRt.cs" />
     <Compile Include="RequestModels\Agent\GetAccountAnalysisAgentRollingRt.cs" />
     <Compile Include="RequestModels\Agent\GetAccountAnalysisAgentInfoRt.cs" />
@@ -180,25 +200,22 @@
     <Compile Include="RequestModels\Booking\ActionBookingLeadingRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingPickUpRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingPrivatePlaneRt.cs" />
-    <Compile Include="RequestModels\Booking\ActionBookingRestaurant.cs" />
+    <Compile Include="RequestModels\Booking\ActionBookingRestaurantSubRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingRestaurantRt.cs" />
-    <Compile Include="RequestModels\Booking\ActionBookingResult.cs" />
-    <Compile Include="RequestModels\Booking\ActionBookingRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingShowTicketRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingTourRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingTravelPackageRt.cs" />
     <Compile Include="RequestModels\Booking\ActionBookingVisaRt.cs" />
     <Compile Include="RequestModels\Booking\ActionPassengerDetailsRt.cs" />
-    <Compile Include="RequestModels\Booking\ActionPassengerResult.cs" />
-    <Compile Include="RequestModels\Booking\ActionClientFerryBooking.cs" />
-    <Compile Include="RequestModels\Booking\ActionClientTravelPackageResult.cs" />
-    <Compile Include="RequestModels\Booking\ActionHeliPassengerInfoResult.cs" />
+    <Compile Include="RequestModels\Booking\ActionPassengerRt.cs" />
+    <Compile Include="RequestModels\Booking\ActionClientFerryBookingRt.cs" />
+    <Compile Include="RequestModels\Booking\ActionClientTravelPackageRt.cs" />
+    <Compile Include="RequestModels\Booking\ActionHeliPassengerInfoRt.cs" />
     <Compile Include="RequestModels\Booking\ActionHotelBookingRequestRt.cs" />
     <Compile Include="RequestModels\Booking\ActionHotelChangeCheckInRt.cs" />
-    <Compile Include="RequestModels\Booking\ActionHotelRequestResult.cs" />
+    <Compile Include="RequestModels\Booking\ActionHotelRequestRt.cs" />
     <Compile Include="RequestModels\Booking\ActionRoomBookingDetailsRt.cs" />
-    <Compile Include="RequestModels\Booking\AdditionalExpensesResult.cs" />
-    <Compile Include="RequestModels\Booking\AdditionalExpensesServiceCounter.cs" />
+    <Compile Include="RequestModels\Booking\AdditionalExpensesServiceCounterRt.cs" />
     <Compile Include="RequestModels\Booking\GetAddExpDetailsByPackageIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpenseRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpensesByRowIdRt.cs" />
@@ -222,6 +239,10 @@
     <Compile Include="RequestModels\Booking\GetExpenseSubtypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseTypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelChangeRt.cs" />
+    <Compile Include="RequestModels\Booking\GetHotelCheckInLstByHotelChangeRidRt.cs" />
+    <Compile Include="RequestModels\Inventory\ActionInventoryStockSalesRt.cs" />
+    <Compile Include="RequestModels\Booking\GetRoomNoRt.cs" />
+    <Compile Include="RequestModels\Inventory\GetStockSalesItemLstByAgentRt.cs" />
     <Compile Include="RequestModels\Marketing\GetBookingRoomByBookingRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetRoomBookingDetailsRt.cs" />
     <Compile Include="RequestModels\Master\GetHotelRequestDtlByRidRt.cs" />
@@ -258,7 +279,6 @@
     <Compile Include="RequestModels\Booking\GetBookingTravelPackageRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingVisaRt.cs" />
     <Compile Include="RequestModels\Booking\GetChangeCheckInListByRoomBookingRIdRt.cs" />
-    <Compile Include="RequestModels\Booking\GetCheckInPassengeByAirBookingNo.cs" />
     <Compile Include="RequestModels\Booking\GeteVoucherRt.cs" />
     <Compile Include="RequestModels\Booking\GetFerryDetailsByPackageIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetHeliDetailsByPackageIdRt.cs" />
@@ -272,7 +292,6 @@
     <Compile Include="RequestModels\Booking\GetHotelListRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelRequestDtlRt.cs" />
     <Compile Include="RequestModels\Booking\GetLockServiceCounterForHotelRequestRt.cs" />
-    <Compile Include="RequestModels\Booking\GetParentAirTicketBookingNoRt.cs" />
     <Compile Include="RequestModels\Booking\GetPassengerDetailsByAirTicketNoRt.cs" />
     <Compile Include="RequestModels\Booking\GetDocumentByRowIDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAlterationOfShareRt.cs" />
@@ -291,7 +310,6 @@
     <Compile Include="RequestModels\Booking\GetRouteWithAvailbleTicketsRt.cs" />
     <Compile Include="RequestModels\Booking\GetServiceCoutnerListByHotelRt.cs" />
     <Compile Include="RequestModels\Booking\GetShowTicketBookingDetailsByPkgIdRt.cs" />
-    <Compile Include="RequestModels\Booking\GetShowTicketBookingInfoByBookingIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetShowTicketBookingLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetShowTicketPriceByBookingShowIDRt.cs" />
     <Compile Include="RequestModels\Booking\GetTicketCollectionRt.cs" />
@@ -420,13 +438,13 @@
     <Compile Include="RequestModels\Marketing\SetDocumentRt.cs" />
     <Compile Include="RequestModels\Marketing\SetGiftRt.cs" />
     <Compile Include="RequestModels\Marketing\SetPreferenceOptionsRt.cs" />
-    <Compile Include="RequestModels\Master\ActionAllotmentHotelResult.cs" />
+    <Compile Include="RequestModels\Master\ActionAllotmentHotelSubRt.cs" />
     <Compile Include="RequestModels\Master\ActionAllotmentHotelRt.cs" />
-    <Compile Include="RequestModels\Master\ActionClientSettingResult.cs" />
+    <Compile Include="RequestModels\Master\ActionClientSettingSubRt.cs" />
     <Compile Include="RequestModels\Master\ActionClientSettingRt.cs" />
-    <Compile Include="RequestModels\Master\ActionRoomAllotResult.cs" />
+    <Compile Include="RequestModels\Master\ActionRoomAllotSubRt.cs" />
     <Compile Include="RequestModels\Master\ActionRoomAllotRt.cs" />
-    <Compile Include="RequestModels\Master\ActionShowTicketDetailResult.cs" />
+    <Compile Include="RequestModels\Master\ActionShowTicketDetailsSubRt.cs" />
     <Compile Include="RequestModels\Master\ActionShowTicketDetailsRt.cs" />
     <Compile Include="RequestModels\Master\GetAdditionalExpenseRt.cs" />
     <Compile Include="RequestModels\Master\GetAdditionalExpensesByRowIdRt.cs" />
@@ -475,7 +493,6 @@
     <Compile Include="RequestModels\Master\SetHotelRoomPricingRt.cs" />
     <Compile Include="RequestModels\Master\SetHotelRoomRt.cs" />
     <Compile Include="RequestModels\Master\SetHotelRt.cs" />
-    <Compile Include="RequestModels\Master\SetServiceCounterLogLstRt.cs" />
     <Compile Include="RequestModels\Master\SetServiceCounterLogRt.cs" />
     <Compile Include="RequestModels\Master\SetVoucherRt.cs" />
     <Compile Include="RequestModels\Other\GetAgentAuthList_ByAgentCodeRt.cs" />
@@ -497,9 +514,13 @@
     <Compile Include="RequestModels\Report\GetExpenseType_ReportRt.cs" />
     <Compile Include="RequestModels\Report\GetFilterParamLstRt.cs" />
     <Compile Include="RequestModels\Report\GetRptCheckBookingExpenseRt.cs" />
+    <Compile Include="RequestModels\Report\GetRptFerryAllotmentTicketRt.cs" />
+    <Compile Include="RequestModels\Report\GetRptHotelCheckInRt.cs" />
+    <Compile Include="RequestModels\Report\GetRptVoucherRt.cs" />
     <Compile Include="RequestModels\Report\GetTravelAgencyList_ReportRt.cs" />
     <Compile Include="RequestModels\Share\CRM_GetAgentAuthList_ByAgentCode_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetAirportListForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetBookingRelatedExpTranLstRt.cs" />
     <Compile Include="RequestModels\Report\GetHotel_ReportRt.cs" />
     <Compile Include="RequestModels\Share\GetBooking_ShareRt.cs" />
@@ -535,7 +556,6 @@
     <Compile Include="RequestModels\Master\GetPreferenceSubtypeRt.cs" />
     <Compile Include="RequestModels\Master\GetPersonMemberCardRt.cs" />
     <Compile Include="RequestModels\Master\GetPreferenceTypeRt.cs" />
-    <Compile Include="RequestModels\Share\GetPersonList_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetRoomAllotmentServiceCounterRt.cs" />
     <Compile Include="RequestModels\Master\GetAllotmentHotelDtlRt.cs" />
     <Compile Include="RequestModels\Share\GetRoomAllotment_ShareRt.cs" />
@@ -548,7 +568,7 @@
     <Compile Include="RequestModels\Marketing\SetAuthCustRelationshipRt.cs" />
     <Compile Include="RequestModels\Marketing\SetWorkDiaryRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirportListForBookingRt.cs" />
-    <Compile Include="RequestModels\Master\ActionStrCounterResult.cs" />
+    <Compile Include="RequestModels\Master\ActionStrCounterSubRt.cs" />
     <Compile Include="RequestModels\Master\ActionStrCounterRt.cs" />
     <Compile Include="RequestModels\Master\GetAirportRt.cs" />
     <Compile Include="RequestModels\Master\GetRouteTicketRt.cs" />
@@ -556,7 +576,6 @@
     <Compile Include="RequestModels\Share\GetPersonTravelDoc_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetExpenseSubtype_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetShiftHandoverRt.cs" />
-    <Compile Include="RequestModels\Share\GetShowCategory_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetShiftPeriodByDepartmentRt.cs" />
     <Compile Include="RequestModels\Share\GetShow_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetShowTicketPriceByShowIDRt.cs" />
@@ -594,7 +613,6 @@
     <Compile Include="RequestModels\Master\SetParentChildRt.cs" />
     <Compile Include="RequestModels\Master\SetExpenseTypeRt.cs" />
     <Compile Include="RequestModels\Master\SetLookUpRt.cs" />
-    <Compile Include="RequestModels\Master\SetServiceCounterContactRt.cs" />
     <Compile Include="RequestModels\Master\SetServiceCounterRt.cs" />
     <Compile Include="RequestModels\Share\SetDocument_ShareRt.cs" />
     <Compile Include="RequestModels\Share\SetUnqualifiedRt.cs" />
@@ -629,15 +647,13 @@
     <Compile Include="RequestModels\Booking\GetShopRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamMemberListRt.cs" />
     <Compile Include="RequestModels\Share\GetMUsers_ByDept_ShareRt.cs" />
-    <Compile Include="RequestModels\Other\GetTaskSheetRelatedLstRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheet_ShareRt.cs" />
-    <Compile Include="RequestModels\Other\GetTaskSheetTypeLstRt.cs" />
     <Compile Include="RequestModels\Other\SetAgentFollowUpDtlRt.cs" />
     <Compile Include="RequestModels\Other\SetAgentFollowUpRt.cs" />
     <Compile Include="RequestModels\Other\SetCasinoCardRt.cs" />
     <Compile Include="RequestModels\Marketing\SetCounterDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\SetCounterRt.cs" />
-    <Compile Include="RequestModels\Marketing\SetCounterShift.cs" />
+    <Compile Include="RequestModels\Marketing\SetCounterShiftRt.cs" />
     <Compile Include="RequestModels\Marketing\SetDeptShiftRt.cs" />
     <Compile Include="RequestModels\Marketing\SetDiaryRt.cs" />
     <Compile Include="RequestModels\Booking\SetExpenseDtlRt.cs" />
@@ -676,6 +692,11 @@
     <None Include="DataContext\Inventory.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>Inventory.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\Log.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>Log.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
     <None Include="DataContext\Management.dbml">
@@ -787,6 +808,11 @@
   <ItemGroup>
     <None Include="DataContext\share.dbml.layout">
       <DependentUpon>share.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\Log.dbml.layout">
+      <DependentUpon>Log.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

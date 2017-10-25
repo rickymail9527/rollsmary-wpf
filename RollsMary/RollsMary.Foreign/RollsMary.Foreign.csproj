@@ -252,9 +252,6 @@
     <None Include="Service References\ForeignService\ForeignService8.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ForeignService\ForeignService81.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByGameSiteRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -271,9 +268,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignSiteCommDrinkRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignSiteCommDrinkRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp.datasource">
@@ -297,34 +291,28 @@
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlInOutRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlInOutRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlRollRp2.datasource">
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlRollRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlV2Rp2.datasource">
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRefNoRp2.datasource">
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp2.datasource">
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranSettleRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranSettleRp1.datasource">
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranSettleV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranSettleV2Rp2.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetBaseRp1.datasource">
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetBaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignRp.datasource">
@@ -333,10 +321,10 @@
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignSettleRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignSettleV2Rp2.datasource">
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignSettleV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignV2Rp2.datasource">
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>

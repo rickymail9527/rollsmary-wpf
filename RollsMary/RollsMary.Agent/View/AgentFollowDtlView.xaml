@@ -23,6 +23,7 @@
     </local:BaseCore.Resources>-->
     <DockPanel>
         <DockPanel.Resources>
+            <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
@@ -239,7 +240,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" CellTemplate="{StaticResource Template_AgentCode}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtDept}" DisplayMemberBinding="{Binding wDepartmentCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtDept}" DisplayMemberBinding="{Binding wDepartmentCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.txtTeamName}" >
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -248,7 +249,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

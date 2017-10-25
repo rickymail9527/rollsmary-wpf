@@ -121,6 +121,16 @@ namespace RollsMary.Data.Infos.Report.Store {
                 //else if (_companiesStr != null)
                 //    pCompaniesStr = _companiesStr;
 
+                List<GetLookUpLangResult> _lookupLangList = _info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMPANY" ||
+                                                                                                                q.wType == "TT_CAGE" ||
+                                                                                                                q.wType == "TT_LOCATION" ||
+                                                                                                                q.wType == "TT_LINEGRP" ||
+                                                                                                                q.wType == "TT_COMPANY_GRP" ||
+                                                                                                                q.wType == "TT_TRAN_TYPE" ||
+                                                                                                                q.wType == "TT_ROLLSOURCE" ||
+                                                                                                                q.wType == "GLOBAL").ToList();
+
+
                 var _rt = new RequestModels.Report.GetCageNameList_ByCageNoListRt();
                 _rt.pCageCodeIn = pCageCodeIn;
                 _rt.pLang = pLangCode;
@@ -161,6 +171,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 _ws.Cells[headerColumn + "4"].Value = langDict["txtPrintLocation"] + ":";
                 _ws.Cells[headerColumn + "5"].Value = langDict["txtPrintDate"] + ":";
 
+                __compGroupName = _lookupLangList.Where(q => q.wType == "TT_COMPANY_GRP").Select(s => s.wTitle).FirstOrDefault() ?? __compGroupName;
                 _ws.Cells["A1"].Value = __compGroupName + langDict["txtTitle"];
                 switch (pSearchType) {
                     case "TB":
@@ -269,7 +280,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                                 //_ws.Cells["A" + _rowId].Value = item.wAgentCode;
                                 _ws.Cells["B" + _rowId].Value = item.wAgentName;
                                 //_ws.Cells["C" + _rowId].Value = item.wCompName;
-                                _ws.Cells["C" + _rowId].Value = item.wCageCName;
+                                _ws.Cells["C" + _rowId].Value = (_lookupLangList.Where(q => q.wType == "TT_CAGE" && q.wCode == item.wCageCodeIn).Select(s => s.wTitle).FirstOrDefault() ?? item.wCageCName);
                                 _ws.Cells["D" + _rowId].Value = item.wType;
                                 _ws.Cells["E" + _rowId].Value = item.wTranAmt;
                                 foreach (var row in _ALChars) {
@@ -288,7 +299,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                             }
                             decimal Total = _lst.Sum(q => q.wTranAmt);
                             _ws.Cells["D" + startRow.ToString()].Value = langDict["txtChipTotal"];
-                            _ws.Cells["E" + startRow.ToString()].Value = String.Format("{0:0.####}", Total) + Lang.global_txtTenk;
+                            _ws.Cells["E" + startRow.ToString()].Value = String.Format("{0:0.####}", Total) + langDict["txt10K"];
                         } else {
                             string _tmpAgentCodeIn = "";
                             string _tmpAgentCode = "";
@@ -314,7 +325,8 @@ namespace RollsMary.Data.Infos.Report.Store {
                                 //_ws.Cells["A" + _rowId].Value = item.wAgentCode;
                                 _ws.Cells["B" + _rowId].Value = item.wAgentName;
                                 //_ws.Cells["C" + _rowId].Value = item.wCompName;
-                                _ws.Cells["C" + _rowId].Value = item.wCageCName;
+                                //_ws.Cells["C" + _rowId].Value = item.wCageCName;
+                                _ws.Cells["C" + _rowId].Value = (_lookupLangList.Where(q => q.wType == "TT_CAGE" && q.wCode == item.wCageCodeIn).Select(s => s.wTitle).FirstOrDefault() ?? item.wCageCName);
                                 _ws.Cells["D" + _rowId].Value = item.wType;
                                 _ws.Cells["E" + _rowId].Value = item.wTranAmt;
                                 _ws.Cells["F" + _rowId].Value = _tmpDate.ToString(ConstantString.STR_DATE);

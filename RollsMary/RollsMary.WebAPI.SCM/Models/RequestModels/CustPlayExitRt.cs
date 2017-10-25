@@ -7,5 +7,8 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
         [JsonProperty(PropertyName = "dataList")]
         public List<SCM_GetTelebetTranCheckOutResult> pDataList { get; set; }
 
+        [JsonProperty(PropertyName = "wAgentTotCustCurTableBal")]
+        public decimal wAgentTotCustCurTableBal { get; set; }
     }
+
 }

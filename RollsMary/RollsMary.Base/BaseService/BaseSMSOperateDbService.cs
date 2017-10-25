@@ -66,5 +66,25 @@ namespace RollsMary.Base.ViewModel {
                 }
             });
         }
+
+        public async Task<SMSResultModel> SMSPreviewOperateDb(List<Share.Models.SMS.SetSMSModel> _SMSModelList, bool _IsShowPopUp = false, List<long> _RatioChgCompIDLst = null, List<long> _DelCompRIDLst = null, bool pIsResend = false, bool pIsSMSPreview = false) {
+            SMSResultModel _sMSResultModel = new SMSResultModel();
+
+            SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
+            List<object> _smsResultList = new List<object>();
+            _smsResultList = await _sms.SetTransferSMSOperateAsync(_SMSModelList, _RatioChgCompIDLst, _DelCompRIDLst, pIsResend, pIsSMSPreview);
+
+            List<FieldModel> _fieldModelList = new List<FieldModel>() {
+                new FieldModel() { ID = "wAgentCode", Name = Lang.global_txtAgent },
+                new FieldModel() { ID = "wTelNo", Name = Lang.global_txtTelNo },
+                new FieldModel() { ID = "wMessage", Name = Lang.global_txtSMS, DataTemplate_Name = "Template_wMessage" }
+                };
+
+            _sMSResultModel = new SMSResultModel() {
+                FieldModelList = _fieldModelList,
+                SMSDataList = _smsResultList
+            };
+            return _sMSResultModel;
+        }
     }
 }

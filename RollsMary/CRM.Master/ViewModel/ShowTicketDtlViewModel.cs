@@ -164,7 +164,7 @@ namespace CRM.Master.ViewModel {
             }
             set {
                 Set(() => StartDateTime, ref __startDateTime, value);
-                ShowResultData.wEndDate = StartDateTime;
+                ShowResultData.wEndDt = StartDateTime;
             }
 
         }
@@ -283,10 +283,10 @@ namespace CRM.Master.ViewModel {
                         Set_CommandEnable(CommandLst.ResetCommand, false);
                     }
                     ShowResultData.RowID = _showResult.RowID;
-                    ShowResultData.wName = _showResult.wName;
-                    StartDateTime = _showResult.wStartDate;
-                    ShowResultData.wEndDate = _showResult.wEndDate;
-                    ShowResultData.wContent = _showResult.wContent;
+                    ShowResultData.wShowName = _showResult.wShowName;
+                    StartDateTime = _showResult.wStartDt;
+                    ShowResultData.wEndDt = _showResult.wEndDt;
+                    ShowResultData.wShowContent = _showResult.wShowContent;
                     ShowResultData.wCrtDt = _showResult.wCrtDt;
                     ShowResultData.wPerformanceDt = _showResult.wPerformanceDt;
                     ShowResultData.wSeqNo = _showResult.wSeqNo;
@@ -311,9 +311,9 @@ namespace CRM.Master.ViewModel {
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 UcUpdatedbyVM.IsShow = false;
                 StartDateTime = DateTime.Today.Date;
-                ShowResultData.wEndDate = DateTime.Today.Date;
-                _oldShowResult.wEndDate = ShowResultData.wEndDate;
-                _oldShowResult.wStartDate = StartDateTime;
+                ShowResultData.wEndDt = DateTime.Today.Date;
+                _oldShowResult.wEndDt = ShowResultData.wEndDt;
+                _oldShowResult.wStartDt = StartDateTime;
                 _oldShowResult.wIsFullDay = 'N';
                 _oldShowResult.wHaveTicket = 'N';
             }
@@ -407,13 +407,13 @@ namespace CRM.Master.ViewModel {
         #endregion
         #region before_Save
         public override bool Before_SaveCommand() {
-            if ((string.IsNullOrEmpty(ShowResultData.wName))) {
+            if ((string.IsNullOrEmpty(ShowResultData.wShowName))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShow, " " + Lang.wName)));
                 return false;
             } else if (StartDateTime == DateTime.MinValue) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShow, " " + Lang.wStartSellingDate)));
                 return false;
-            } else if (ShowResultData.wEndDate == DateTime.MinValue) {
+            } else if (ShowResultData.wEndDt == DateTime.MinValue) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShow, " " + Lang.wwEndSellingDate)));
                 return false;
             } else if ((string.IsNullOrEmpty(CreatedBy))) {
@@ -440,9 +440,9 @@ namespace CRM.Master.ViewModel {
         #region Private Function
         private bool CompareTicketPriceDtl() {
 
-            if (_oldShowResult.wContent != ShowResultData.wContent)
+            if (_oldShowResult.wShowContent != ShowResultData.wShowContent)
                 return true;
-            else if (_oldShowResult.wEndDate != ShowResultData.wEndDate)
+            else if (_oldShowResult.wEndDt != ShowResultData.wEndDt)
                 return true;
             else if (_oldShowResult.wIsExtraName != ShowResultData.wIsExtraName)
                 return true;
@@ -454,7 +454,7 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (_oldShowResult.wHaveTicket != HaveTicket)
                 return true;
-            else if (_oldShowResult.wName != ShowResultData.wName)
+            else if (_oldShowResult.wShowName != ShowResultData.wShowName)
                 return true;
             else if (_oldShowResult.wPerformanceDt != ShowResultData.wPerformanceDt)
                 return true;
@@ -462,7 +462,7 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (_oldShowResult.wShowCatCode != ShowResultData.wShowCatCode)
                 return true;
-            else if (_oldShowResult.wStartDate != StartDateTime)
+            else if (_oldShowResult.wStartDt != StartDateTime)
                 return true;
             else if (_oldShowResult.wStatus != ShowResultData.wStatus)
                 return true;
@@ -550,7 +550,7 @@ namespace CRM.Master.ViewModel {
                     }
 
                     _oldShowResult = ShowResultData;
-                    _oldShowResult.wStartDate = StartDateTime;
+                    _oldShowResult.wStartDt = StartDateTime;
                     _oldShowResult.wIsFullDay = IsFullDay;
                     _oldShowResult.wHaveTicket = HaveTicket;
                     IsDirty = false;
@@ -625,12 +625,12 @@ namespace CRM.Master.ViewModel {
         private SetShowDetailsResult LoadShowDetailsResult() {
             SetShowDetailsResult result = new SetShowDetailsResult {
                 RowID = ShowResultData.RowID,
-                wName = ShowResultData.wName,
+                wName = ShowResultData.wShowName,
                 wVenue = ShowResultData.wVenue,
-                wContent = String.IsNullOrEmpty(ShowResultData.wContent) ? " " : ShowResultData.wContent,
+                wContent = String.IsNullOrEmpty(ShowResultData.wShowContent) ? " " : ShowResultData.wShowContent,
                 wStartDate = StartDateTime,
                 //wStartDate = ShowResultData.wStartDate,
-                wEndDate = ShowResultData.wEndDate,
+                wEndDate = ShowResultData.wEndDt,
                 wIsExtraName = ShowResultData.wIsExtraName,
                 wPerformanceArea = string.IsNullOrWhiteSpace(ShowResultData.wPerformanceArea) ? string.Empty : ShowResultData.wPerformanceArea,
                 wSupplier = ShowResultData.wSupplier,

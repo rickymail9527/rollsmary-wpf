@@ -40,6 +40,7 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="FontAwesome.WPF, Version=4.5.0.37524, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL" />
     <Reference Include="GalaSoft.MvvmLight">
       <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
     </Reference>
@@ -106,9 +107,14 @@
     </Compile>
     <Compile Include="Service\PlaceRepository.cs" />
     <Compile Include="Service\IPlaceRepository.cs" />
+    <Compile Include="ViewModel\CustWinLossTableStaffLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossTranRatioDtlViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossTranRatioLstViewModel.cs" />
     <Compile Include="ViewModel\MDContactNotesViewModel.cs" />
+    <Compile Include="ViewModel\PlaceManagementViewModel.cs" />
+    <Compile Include="ViewModel\PlaceCustDtlViewModelV2.cs" />
+    <Compile Include="ViewModel\PopUp\PopUpCustomerAddTravelModel.cs" />
+    <Compile Include="ViewModel\PopUp\PopUpCustomerTravelMeetUpViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossTranDtlViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossTranLstViewModel.cs" />
@@ -127,6 +133,9 @@
     <Compile Include="ViewModel\TableTranLstViewModel.cs" />
     <Compile Include="ViewModel\TableTranViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\CustWinLossTableStaffLstView.xaml.cs">
+      <DependentUpon>CustWinLossTableStaffLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\CompWinLossTranRatioDtlView.xaml.cs">
       <DependentUpon>CompWinLossTranRatioDtlView.xaml</DependentUpon>
     </Compile>
@@ -135,6 +144,18 @@
     </Compile>
     <Compile Include="View\MDContactNotesView.xaml.cs">
       <DependentUpon>MDContactNotesView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PlaceManagementView.xaml.cs">
+      <DependentUpon>PlaceManagementView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PlaceCustDtlViewV2.xaml.cs">
+      <DependentUpon>PlaceCustDtlViewV2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PopUp\PopUpCustomerAddTravelView.xaml.cs">
+      <DependentUpon>PopUpCustomerAddTravelView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PopUp\PopUpCustomerTravelMeetUpView.xaml.cs">
+      <DependentUpon>PopUpCustomerTravelMeetUpView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ShiftUserLstView.xaml.cs">
       <DependentUpon>ShiftUserLstView.xaml</DependentUpon>
@@ -216,7 +237,6 @@
     <None Include="Service References\PlaceService\PlaceService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlaceService\PlaceService1.wsdl" />
     <None Include="Service References\PlaceService\PlaceService1.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -234,18 +254,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1210.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1211.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService1212.xsd">
@@ -272,9 +280,6 @@
     <None Include="Service References\PlaceService\PlaceService1219.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlaceService\PlaceService122.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\PlaceService\PlaceService1220.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -285,27 +290,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService1223.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService123.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService124.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService125.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService126.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService127.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService128.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService129.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService2.xsd">
@@ -332,7 +316,7 @@
     <None Include="Service References\PlaceService\PlaceService9.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.CheckCustWinLossSeatRp1.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.CheckCustWinLossSeatRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.CheckPlaceShiftRp.datasource">
@@ -350,7 +334,7 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetBPlayTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCapitalLeaveAmtResponse1.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCapitalLeaveAmtResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCompTableRp.datasource">
@@ -371,6 +355,9 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustomerCountTelebetTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustomerMemberClub_CompanyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustomerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -389,7 +376,16 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossStaffRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTableStaffLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranByCompRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranByCompV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranByCompV2Rp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranByCustomerRp.datasource">
@@ -407,7 +403,7 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetIOURp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetLastPlaceShiftRp1.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetLastPlaceShiftRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMCustomerTelbLogBySessionIDRp.datasource">
@@ -416,19 +412,13 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesDtlLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesDtlLstRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesLstRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOperateTranDtl_PLACERp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOperateTranDtl_PLACE_CntRp1.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOperateTranDtl_PLACE_CntRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetPlaceNotifyTranLstRp.datasource">
@@ -449,13 +439,19 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranInForPlaceByCageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranInForPlaceByCageV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranInForPlaceByCageV2Rp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetShiftUser_PlaceFollowRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetSMSCustWinLossRemarkRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetSysTable_ByItemCode_PlaceRp2.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetSysTable_ByItemCode_PlaceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetTableDtl_ByRowIdRp.datasource">
@@ -479,19 +475,22 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetTable_ByRowIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetWinLossAmtResponse1.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetWinLossAmtResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.OnlyMsgRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetBaseRp2.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetBaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetCustWinLossRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetCustWinLossStaffRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetCustWinLossTableStaffRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetFloorPlanRp.datasource">
@@ -509,7 +508,7 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetPlaceShiftRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetProcessCustExternalRollRp2.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetProcessCustExternalRollRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetProcessOperatingApprovalRp.datasource">
@@ -535,6 +534,10 @@
     <Folder Include="Skins\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\CustWinLossTableStaffLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\CompWinLossTranRatioDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -544,6 +547,22 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\MDContactNotesView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PlaceManagementView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PlaceCustDtlViewV2.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PopUp\PopUpCustomerAddTravelView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PopUp\PopUpCustomerTravelMeetUpView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -650,9 +669,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\PlaceService\PlaceService1.disco" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\PlaceService\PlaceService11.disco" />

@@ -1170,8 +1170,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wSubject = _m.wSubject,
                     wType = pType,
                     wUpdBy = _m.wUpdBy,
-                    wUpdCName = _m.wUpdCName
-
+                    wUpdCName = _m.wUpdCName,
+                    rowId = _m.RowID
                 });
             }
 

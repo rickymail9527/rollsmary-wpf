@@ -6,6 +6,7 @@ using RollsMary.Agent.Model;
 using RollsMary.Agent.View;
 using RollsMary.Agent.ViewModel.UserControls;
 using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
@@ -27,24 +28,24 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
     public class CRMDashboardAgentIdentityViewModel : RollsMary.Agent.ViewModel.UserControls.UcPopUpControlViewModel {
 
         public override void Cleanup() {
-            if (__ucAgentApplicationVM != null) {
-                __ucAgentApplicationVM.Cleanup();
-            }
-            if (__ucAgentIDVM != null) {
-                __ucAgentIDVM.Cleanup();
-            }
-            if (__UcAgentLabelMDViewModel != null) {
-                __UcAgentLabelMDViewModel.Cleanup();
-            }
-            if (__ucAgentPassportVM != null) {
-                __ucAgentPassportVM.Cleanup();
-            }
-            if (__ucAgentPhotoVM != null) {
-                __ucAgentPhotoVM.Cleanup();
-            }
-            if (__ucAgentSignatureVM != null) {
-                __ucAgentSignatureVM.Cleanup();
-            }
+            //if (__ucAgentApplicationVM != null) {
+            //    __ucAgentApplicationVM.Cleanup();
+            //}
+            //if (__ucAgentIDVM != null) {
+            //    __ucAgentIDVM.Cleanup();
+            //}
+            //if (__UcAgentLabelMDViewModel != null) {
+            //    __UcAgentLabelMDViewModel.Cleanup();
+            //}
+            //if (__ucAgentPassportVM != null) {
+            //    __ucAgentPassportVM.Cleanup();
+            //}
+            //if (__ucAgentPhotoVM != null) {
+            //    __ucAgentPhotoVM.Cleanup();
+            //}
+            //if (__ucAgentSignatureVM != null) {
+            //    __ucAgentSignatureVM.Cleanup();
+            //}
             if (__ucCustPhotoVM != null) {
                 __ucCustPhotoVM.Cleanup();
             }
@@ -70,6 +71,12 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public RelayCommand AddNewAgentDocCommand { get; private set; }
         public RelayCommand NextAgentPhotoCommand { get; private set; }
         public RelayCommand PreAgentPhotoCommand { get; private set; }
+
+        public RelayCommand ShowTelNoCommand { get; private set; }
+
+        public RelayCommand ShowTelNoColumnCommand { get; private set; }
+
+        public RelayCommand ShowAddressCommand { get; private set; }
         public RelayCommand<GetDocumentByRefRidResult> DeleteAgentDocCommand { get; private set; }
         //public RelayCommand<object> PopPageCommand { get; private set; }
         #endregion private properties
@@ -82,9 +89,12 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             AddNewAgentRemarkHisCommand = new RelayCommand(OnAddNewAgentRemarkHisCommand);
             AddNewAgentDocCommand = new RelayCommand(OnAddNewAgentDocCommand);
             DeleteAgentDocCommand = new RelayCommand<GetDocumentByRefRidResult>(OnDeleteAgentDocCommand);
-            NextAgentPhotoCommand = new RelayCommand(OnNextAgentPhotoCommand);
-            PreAgentPhotoCommand = new RelayCommand(OnPreAgentPhotoCommand);
+            //NextAgentPhotoCommand = new RelayCommand(OnNextAgentPhotoCommand);
+            // PreAgentPhotoCommand = new RelayCommand(OnPreAgentPhotoCommand);
             //PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
+            ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
+            ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
+            ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             this.PropertyChanged += CRMDashboardAgentIdentityViewModel_PropertyChanged;
         }
 
@@ -129,6 +139,29 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         private bool __IsShowAgentDoc = false;
         public bool IsShowAgentDoc { get { return __IsShowAgentDoc; } set { Set(() => IsShowAgentDoc, ref __IsShowAgentDoc, value); } }
+
+        private bool __VisTelNo = false;
+
+        public bool VisTelNo {
+            get { return __VisTelNo; }
+            set { Set(() => VisTelNo, ref __VisTelNo, value); }
+        }
+
+        private bool __VisTelNoColumn = true;
+
+        public bool VisTelNoColumn {
+            get { return __VisTelNoColumn; }
+            set { Set(() => VisTelNoColumn, ref __VisTelNoColumn, value); }
+        }
+
+
+
+        private bool __VisAddress = false;
+
+        public bool VisAddress {
+            get { return __VisAddress; }
+            set { Set(() => VisAddress, ref __VisAddress, value); }
+        }
 
         private ObservableCollection<GetCustomer_UserControlResult> __customerDataList_All = new ObservableCollection<GetCustomer_UserControlResult>();
         public ObservableCollection<GetCustomer_UserControlResult> CustomerDataList_All {
@@ -256,17 +289,6 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-        private UcPagerViewModel _AgentCard_UcPagerVM;
-
-        public UcPagerViewModel AgentCard_UcPagerVM {
-            get {
-                if (_AgentCard_UcPagerVM == null) {
-                    _AgentCard_UcPagerVM = new UcPagerViewModel();
-                    _AgentCard_UcPagerVM.PropertyChanged += _AgentCard_UcPagerVM_PropertyChanged;
-                }
-                return _AgentCard_UcPagerVM;
-            }
-        }
 
 
 
@@ -340,14 +362,14 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-        private ObservableCollection<GetAgentRemarkHisForAgentSummayResult> __agentRemarkHisForAgentSummayDataList = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>();
-        public ObservableCollection<GetAgentRemarkHisForAgentSummayResult> AgentRemarkHisForAgentSummayDataList {
+        private ObservableCollection<GetAgentRemarkHisForAgentSummay_MDDResult> __agentRemarkHisForAgentSummayDataList = new ObservableCollection<GetAgentRemarkHisForAgentSummay_MDDResult>();
+        public ObservableCollection<GetAgentRemarkHisForAgentSummay_MDDResult> AgentRemarkHisForAgentSummayDataList {
             get {
                 if (string.IsNullOrEmpty(FilterRemark))
                     return __agentRemarkHisForAgentSummayDataList;
                 else {
-                    ObservableCollection<GetAgentRemarkHisForAgentSummayResult> _lst;
-                    _lst = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>(__agentRemarkHisForAgentSummayDataList.Where(e => e.wRemark.ToLower().Contains(FilterRemark.ToLower())));
+                    ObservableCollection<GetAgentRemarkHisForAgentSummay_MDDResult> _lst;
+                    _lst = new ObservableCollection<GetAgentRemarkHisForAgentSummay_MDDResult>(__agentRemarkHisForAgentSummayDataList.Where(e => e.wRemark.ToLower().Contains(FilterRemark.ToLower())));
                     return _lst;
                 }
             }
@@ -379,6 +401,16 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private ICommand __AgentAuth_SelectionChangedCommand;
+        public ICommand AgentAuth_SelectionChangedCommand {
+            get {
+                if (__AgentAuth_SelectionChangedCommand == null) {
+                    __AgentAuth_SelectionChangedCommand = new RelayCommand<GetAgentSummary_AgentAuthResult>((param) => AgentAuth_SelectionChanged(param));
+                }
+                return __AgentAuth_SelectionChangedCommand;
+            }
+        }
+
         private ICommand _editRemarkHisGrid;
 
         public ICommand editRemarkHisGrid {
@@ -397,6 +429,28 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     _remarkHisSelectedChanged = new RelayCommand(() => OnRemarkHisSelectedChangedData());
                 }
                 return _remarkHisSelectedChanged;
+            }
+        }
+
+        private ICommand _ShowAgentRemarjFilterCommand;
+
+        public ICommand ShowAgentRemarkFilterCommand {
+            get {
+                if (_ShowAgentRemarjFilterCommand == null) {
+                    _ShowAgentRemarjFilterCommand = new RelayCommand(() => OnShowAgentRemarkFilterCommand());
+                }
+                return _ShowAgentRemarjFilterCommand;
+            }
+        }
+
+        private ICommand _searchAgentRemarkCommand;
+
+        public ICommand SearchAgentRemarkCommand {
+            get {
+                if (_searchAgentRemarkCommand == null) {
+                    _searchAgentRemarkCommand = new RelayCommand(() => Load_AgentRemark());
+                }
+                return _searchAgentRemarkCommand;
             }
         }
 
@@ -435,118 +489,134 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             set { Set(() => IsAgentDocChangeSignature, ref __IsAgentDocChangeSignature, value); }
         }
 
-        private UcPhotoViewModel __ucAgentPhotoVM;
+        //private UcPhotoViewModel __ucAgentPhotoVM;
 
-        public UcPhotoViewModel UcAgentPhotoVM {
+        //public UcPhotoViewModel UcAgentPhotoVM {
+        //    get {
+        //        if (__ucAgentPhotoVM == null) {
+        //            __ucAgentPhotoVM = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), false);
+        //            __ucAgentPhotoVM.borderThickness = 0;
+        //            __ucAgentPhotoVM.IsShowDefaultPhoto = true;
+        //            __ucAgentPhotoVM.PropertyChanged += _UcAgentPhotoVM_PropertyChanged;
+        //        }
+        //        return __ucAgentPhotoVM;
+        //    }
+        //}
+
+        //private void _UcAgentPhotoVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    if (e.PropertyName == "wPhoto" && UcAgentPhotoVM.wPhoto != null) {
+        //        if (!IsAgentDocChangePhoto) {
+        //            IsShowAgentDoc = false;
+        //        }
+        //        IsAgentDocChangePhoto = false;
+        //    }
+        //}
+
+        //private UcPhotoViewModel __ucAgentIDVM;
+
+        //public UcPhotoViewModel UcAgentIDVM {
+        //    get {
+        //        if (__ucAgentIDVM == null) {
+        //            __ucAgentIDVM = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), false);
+        //            __ucAgentIDVM.borderThickness = 0;
+        //            __ucAgentIDVM.IsShowDefaultPhoto = true;
+        //            __ucAgentIDVM.PropertyChanged += _UcAgentIDVM_PropertyChanged;
+        //        }
+        //        return __ucAgentIDVM;
+        //    }
+        //}
+
+        //private void _UcAgentIDVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    if (e.PropertyName == "wPhoto" && UcAgentIDVM.wPhoto != null) {
+        //        if (!IsAgentDocChangeID) {
+        //            IsShowAgentDoc = false;
+        //        }
+        //        IsAgentDocChangeID = false;
+        //    }
+        //}
+
+        //private UcPhotoViewModel __ucAgentPassportVM;
+
+        //public UcPhotoViewModel UcAgentPassportVM {
+        //    get {
+        //        if (__ucAgentPassportVM == null) {
+        //            __ucAgentPassportVM = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), false);
+        //            __ucAgentPassportVM.borderThickness = 0;
+        //            __ucAgentPassportVM.IsShowDefaultPhoto = true;
+        //            __ucAgentPassportVM.PropertyChanged += _UcAgentPassportVM_PropertyChanged;
+        //        }
+        //        return __ucAgentPassportVM;
+        //    }
+        //}
+
+        //private void _UcAgentPassportVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    if (e.PropertyName == "wPhoto" && UcAgentPassportVM.wPhoto != null) {
+        //        if (!IsAgentDocChangePassport) {
+        //            IsShowAgentDoc = false;
+        //        }
+        //        IsAgentDocChangePassport = false;
+        //    }
+        //}
+
+        //private UcPhotoViewModel __ucAgentApplicationVM;
+
+        //public UcPhotoViewModel UcAgentApplicationVM {
+        //    get {
+        //        if (__ucAgentApplicationVM == null) {
+        //            __ucAgentApplicationVM = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), false);
+        //            __ucAgentApplicationVM.borderThickness = 0;
+        //            __ucAgentApplicationVM.IsShowDefaultPhoto = true;
+        //            __ucAgentApplicationVM.PropertyChanged += _UcAgentApplicationVM_PropertyChanged;
+        //        }
+        //        return __ucAgentApplicationVM;
+        //    }
+        //}
+
+        //private void _UcAgentApplicationVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    if (e.PropertyName == "wPhoto" && UcAgentApplicationVM.wPhoto != null) {
+        //        if (!IsAgentDocChangeApplicaion) {
+        //            IsShowAgentDoc = false;
+        //        }
+        //        IsAgentDocChangeApplicaion = false;
+        //    }
+        //}
+
+        //private UcPhotoViewModel __ucAgentSignatureVM;
+
+        //public UcPhotoViewModel UcAgentSignatureVM {
+        //    get {
+        //        if (__ucAgentSignatureVM == null) {
+        //            __ucAgentSignatureVM = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), false);
+        //            __ucAgentSignatureVM.borderThickness = 0;
+        //            __ucAgentSignatureVM.IsShowDefaultPhoto = true;
+        //            __ucAgentSignatureVM.PropertyChanged += _UcAgentSignatureVM_PropertyChanged;
+        //        }
+        //        return __ucAgentSignatureVM;
+        //    }
+        //}
+
+        //private void _UcAgentSignatureVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    if (e.PropertyName == "wPhoto" && UcAgentSignatureVM.wPhoto != null) {
+        //        if (!IsAgentDocChangeSignature) {
+        //            IsShowAgentDoc = false;
+        //        }
+        //        IsAgentDocChangeSignature = false;
+        //    }
+        //}
+
+
+        private UcCRMPhotoViewModel __UcCRMPhotoVM;
+        public UcCRMPhotoViewModel UcCRMPhotoVM {
             get {
-                if (__ucAgentPhotoVM == null) {
-                    __ucAgentPhotoVM = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), false);
-                    __ucAgentPhotoVM.borderThickness = 0;
-                    __ucAgentPhotoVM.IsShowDefaultPhoto = true;
-                    __ucAgentPhotoVM.PropertyChanged += _UcAgentPhotoVM_PropertyChanged;
+                if (__UcCRMPhotoVM == null) {
+                    __UcCRMPhotoVM = new UcCRMPhotoViewModel("", "", "", 0, "", true, true);
                 }
-                return __ucAgentPhotoVM;
+
+                return __UcCRMPhotoVM;
             }
-        }
-
-        private void _UcAgentPhotoVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wPhoto" && UcAgentPhotoVM.wPhoto != null) {
-                if (!IsAgentDocChangePhoto) {
-                    IsShowAgentDoc = false;
-                }
-                IsAgentDocChangePhoto = false;
-            }
-        }
-
-        private UcPhotoViewModel __ucAgentIDVM;
-
-        public UcPhotoViewModel UcAgentIDVM {
-            get {
-                if (__ucAgentIDVM == null) {
-                    __ucAgentIDVM = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), false);
-                    __ucAgentIDVM.borderThickness = 0;
-                    __ucAgentIDVM.IsShowDefaultPhoto = true;
-                    __ucAgentIDVM.PropertyChanged += _UcAgentIDVM_PropertyChanged;
-                }
-                return __ucAgentIDVM;
-            }
-        }
-
-        private void _UcAgentIDVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wPhoto" && UcAgentIDVM.wPhoto != null) {
-                if (!IsAgentDocChangeID) {
-                    IsShowAgentDoc = false;
-                }
-                IsAgentDocChangeID = false;
-            }
-        }
-
-        private UcPhotoViewModel __ucAgentPassportVM;
-
-        public UcPhotoViewModel UcAgentPassportVM {
-            get {
-                if (__ucAgentPassportVM == null) {
-                    __ucAgentPassportVM = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), false);
-                    __ucAgentPassportVM.borderThickness = 0;
-                    __ucAgentPassportVM.IsShowDefaultPhoto = true;
-                    __ucAgentPassportVM.PropertyChanged += _UcAgentPassportVM_PropertyChanged;
-                }
-                return __ucAgentPassportVM;
-            }
-        }
-
-        private void _UcAgentPassportVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wPhoto" && UcAgentPassportVM.wPhoto != null) {
-                if (!IsAgentDocChangePassport) {
-                    IsShowAgentDoc = false;
-                }
-                IsAgentDocChangePassport = false;
-            }
-        }
-
-        private UcPhotoViewModel __ucAgentApplicationVM;
-
-        public UcPhotoViewModel UcAgentApplicationVM {
-            get {
-                if (__ucAgentApplicationVM == null) {
-                    __ucAgentApplicationVM = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), false);
-                    __ucAgentApplicationVM.borderThickness = 0;
-                    __ucAgentApplicationVM.IsShowDefaultPhoto = true;
-                    __ucAgentApplicationVM.PropertyChanged += _UcAgentApplicationVM_PropertyChanged;
-                }
-                return __ucAgentApplicationVM;
-            }
-        }
-
-        private void _UcAgentApplicationVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wPhoto" && UcAgentApplicationVM.wPhoto != null) {
-                if (!IsAgentDocChangeApplicaion) {
-                    IsShowAgentDoc = false;
-                }
-                IsAgentDocChangeApplicaion = false;
-            }
-        }
-
-        private UcPhotoViewModel __ucAgentSignatureVM;
-
-        public UcPhotoViewModel UcAgentSignatureVM {
-            get {
-                if (__ucAgentSignatureVM == null) {
-                    __ucAgentSignatureVM = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), false);
-                    __ucAgentSignatureVM.borderThickness = 0;
-                    __ucAgentSignatureVM.IsShowDefaultPhoto = true;
-                    __ucAgentSignatureVM.PropertyChanged += _UcAgentSignatureVM_PropertyChanged;
-                }
-                return __ucAgentSignatureVM;
-            }
-        }
-
-        private void _UcAgentSignatureVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wPhoto" && UcAgentSignatureVM.wPhoto != null) {
-                if (!IsAgentDocChangeSignature) {
-                    IsShowAgentDoc = false;
-                }
-                IsAgentDocChangeSignature = false;
+            set {
+                Set(() => UcCRMPhotoVM, ref __UcCRMPhotoVM, value);
+                __UcCRMPhotoVM.ActiveBtnID = true;
             }
         }
 
@@ -558,26 +628,29 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
             set {
                 Set(() => UcPhotoVM, ref __ucPhotoVM, value);
+
             }
         }
 
         //Application  Signature
 
-        private List<UcPhotoViewModel> __ucPhotoVMLst;
+        //private List<UcPhotoViewModel> __ucPhotoVMLst;
 
-        public List<UcPhotoViewModel> UcPhotoVMLst {
-            get {
-                if (__ucPhotoVMLst == null) {
-                    __ucPhotoVMLst = new List<UcPhotoViewModel>();
-                    __ucPhotoVMLst.Add(UcAgentIDVM);
-                    __ucPhotoVMLst.Add(UcAgentPassportVM);
-                    __ucPhotoVMLst.Add(UcAgentPhotoVM);
-                    __ucPhotoVMLst.Add(UcAgentApplicationVM);
-                    __ucPhotoVMLst.Add(UcAgentSignatureVM);
-                }
-                return __ucPhotoVMLst;
-            }
-        }
+        //public List<UcPhotoViewModel> UcPhotoVMLst {
+        //    get {
+        //        if (__ucPhotoVMLst == null) {
+        //            __ucPhotoVMLst = new List<UcPhotoViewModel>();
+        //            __ucPhotoVMLst.Add(UcAgentIDVM);
+        //            __ucPhotoVMLst.Add(UcAgentPassportVM);
+        //            __ucPhotoVMLst.Add(UcAgentPhotoVM);
+        //            __ucPhotoVMLst.Add(UcAgentApplicationVM);
+        //            __ucPhotoVMLst.Add(UcAgentSignatureVM);
+
+
+        //        }
+        //        return __ucPhotoVMLst;
+        //    }
+        //}
 
         //public bool IsBusy {
         //    get {
@@ -907,6 +980,17 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+
+        private List<GetAgentAccountTypeTranListResult> __GetAgentAccountTypeTranList = new List<GetAgentAccountTypeTranListResult>();
+        public List<GetAgentAccountTypeTranListResult> GetAgentAccountTypeTranList {
+            get {
+                return __GetAgentAccountTypeTranList;
+            }
+            private set {
+                Set(() => GetAgentAccountTypeTranList, ref __GetAgentAccountTypeTranList, value);
+            }
+        }
+
         private ObservableCollection<GetAgentSummary_AgentAuthResult> __agentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>();
         public ObservableCollection<GetAgentSummary_AgentAuthResult> AgentAuthByCodeInDataList {
             get { return __agentAuthByCodeInDataList; }
@@ -915,7 +999,14 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private GetAgentSummary_AgentAuthResult __SelectedGetAgentSummary_AgentAuth;
+        public GetAgentSummary_AgentAuthResult SelectedGetAgentSummary_AgentAuth {
+            get { return __SelectedGetAgentSummary_AgentAuth; }
+            set {
+                Set(() => SelectedGetAgentSummary_AgentAuth, ref __SelectedGetAgentSummary_AgentAuth, value);
 
+            }
+        }
 
         private Visibility _VisAgentAuth = Visibility.Collapsed;
         public Visibility VisAgentAuth { get { return _VisAgentAuth; } set { Set(() => VisAgentAuth, ref _VisAgentAuth, value); } }
@@ -986,6 +1077,17 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private ICommand _editPreference;
+
+        public ICommand editPreference {
+            get {
+                if (_editPreference == null) {
+                    _editPreference = new RelayCommand<object>((param) => EditPrefrenceData(param));
+                }
+                return _editPreference;
+            }
+        }
+
         private ICommand __dialCommand;
         public ICommand DialCommand {
             get {
@@ -1019,6 +1121,117 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 Set(() => AgentFollowDtlList, ref __AgentFollowDtlList, value);
             }
         }
+
+        private string __wLevelImage;
+
+        public string wLevelImage {
+            get { return __wLevelImage; }
+            set {
+                Set(() => wLevelImage, ref __wLevelImage, value);
+            }
+        }
+
+        private string __wLevelCondition;
+
+        public string wLevelCondition {
+            get { return __wLevelCondition; }
+            set {
+                Set(() => wLevelCondition, ref __wLevelCondition, value);
+            }
+        }
+
+        private string __wUpgradeRequireTxt;
+
+        public string wUpgradeRequireTxt {
+            get { return __wUpgradeRequireTxt; }
+            set {
+                Set(() => wUpgradeRequireTxt, ref __wUpgradeRequireTxt, value);
+            }
+        }
+
+        private string __wUpgradeExpireTxt;
+
+        public string wUpgradeExpireTxt {
+            get { return __wUpgradeExpireTxt; }
+            set {
+                Set(() => wUpgradeExpireTxt, ref __wUpgradeExpireTxt, value);
+            }
+        }
+
+        private string __wKeepRequireTxt;
+
+        public string wKeepRequireTxt {
+            get { return __wKeepRequireTxt; }
+            set {
+                Set(() => wKeepRequireTxt, ref __wKeepRequireTxt, value);
+            }
+        }
+
+        private string __wKeepExpireTxt;
+
+        public string wKeepExpireTxt {
+            get { return __wKeepExpireTxt; }
+            set {
+                Set(() => wKeepExpireTxt, ref __wKeepExpireTxt, value);
+            }
+        }
+
+        private string __wUpgradePercentTxt;
+
+        public string wUpgradePercentTxt {
+            get { return __wUpgradePercentTxt; }
+            set {
+                Set(() => wUpgradePercentTxt, ref __wUpgradePercentTxt, value);
+            }
+        }
+
+        private string __wKeepPercentTxt;
+
+        public string wKeepPercentTxt {
+            get { return __wKeepPercentTxt; }
+            set {
+                Set(() => wKeepPercentTxt, ref __wKeepPercentTxt, value);
+            }
+        }
+
+
+
+        private bool __IsShowAgentRemarkFilter = false;
+        public bool IsShowAgentRemarkFilter { get { return __IsShowAgentRemarkFilter; } set { Set(() => IsShowAgentRemarkFilter, ref __IsShowAgentRemarkFilter, value); } }
+
+        private SearchPanelV2ViewModel __spvmV2;
+        public SearchPanelV2ViewModel SearchPanelV2VM {
+            get {
+                if (__spvmV2 == null) {
+                    __spvmV2 = new SearchPanelV2ViewModel("GetAgentRemarkHisForAgentSummay_MDD");
+                }
+                return __spvmV2;
+            }
+        }
+
+        private UcPagerViewModel _UcPagerVM;
+
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (_UcPagerVM == null) {
+                    _UcPagerVM = new UcPagerViewModel();
+                    _UcPagerVM.UseNewStyle = true;
+                    _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                }
+                return _UcPagerVM;
+            }
+        }
+        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    //Load_AgentLevel();
+                    LoadAgentLevelList();
+                    break;
+            }
+        }
+
         #endregion
 
         #region public functions
@@ -1047,32 +1260,76 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 case ViewModelCode.AGENTREMARKHISLST:
                     CreatePage(typeof(AgentRemarkHisDtlView).Module.Name, typeof(AgentRemarkHisDtlView).FullName, "AGENTREMARKHISDTL", pParam, pParam.bActionType);
                     break;
+                case ViewModelCode.AGENTPREFERENCELST:
+                    CreatePage("CRM.Marketing.dll", "CRM.Marketing.View.AgentPreferenceLstView", "AGENTPREFERENCELST", pParam, pParam.bActionType);
+                    break;
                 case ViewModelCode.UCPHOTOENLARGE:
                     if (pActionType == "DELETE") {
-                        DeleteAgentDoc(pParam.bData);
+                        // DeleteAgentDoc(pParam.bData);
                     } else if (pActionType == "EXPORT")
                         DownLoadAgentDoc(pParam.bData);
                     break;
 
                 case ViewModelCode.POPUPUPLOADFILE:
                     if (pActionType == "DELETE") {
-                        DeleteAgentDoc(pParam.bData);
+                        // DeleteAgentDoc(pParam.bData);
                     } else if (pActionType == "EXPORT") {
                         DownLoadAgentDoc(pParam.bData);
                     } else {
                         CreatePopup("RollsMary.Base.dll", "RollsMary.Base.View.Popup.PopupUploadFileView", ViewModelCode.POPUPUPLOADFILE, pParam, true, pParam.bActionType, true, false);
                     }
                     break;
+                case "AGENT_SUMMARY":
+                    if (pActionType == "SEARCH") {
+                        if (pParam.bType == "ShowTelNo") VisTelNo = true;
+                        else if (pParam.bType == "ShowAddress") VisAddress = true;
+                        else if (pParam.bType == "ShowTelNoColumn") VisTelNoColumn = true;
+                    }
+
+                    break;
             }
         }
 
 
+        public async void AgentAuth_SelectionChanged(GetAgentSummary_AgentAuthResult obj) {
+            //keep part of Agent Loaded Data
+            string wAgentCode_Display = this.AgentSummaryData.wAgentCode_Display;
+            string wUpLvAgentCode = this.AgentSummaryData.wUpLvAgentCode;
+            string wUpLvAgentCName = this.AgentSummaryData.wUpLvAgentCName;
+            bool _ShowUpLvlShareInt = this.ShowUpLvlShareInt;
+            bool _ShowUpLvlHighDeposit = this.ShowUpLvlHighDeposit;
+            bool _ShowUpLvlNew = this.ShowUpLvlNew;
+            bool _ShowUpLvlShare = this.ShowUpLvlShare;
+            this.VisTelNo = false;
+            this.VisAddress = false;
+
+            string _wAgentCodeIn = obj == null ? wAgentCodeIn : obj.wAgentCodeIn;
+
+            GetAgentSummaryRp _agentSummaryRp = await __repository.GetAgentSummary(new GetAgentSummaryRt {
+                pAgentCodeIn = _wAgentCodeIn
+
+            });
+            if (_agentSummaryRp.msg == "OK") {
+                this.AgentSummaryData = _agentSummaryRp.wData;
+                this.AgentSummaryData.wAgentCode_Display = wAgentCode_Display;
+                this.AgentSummaryData.wUpLvAgentCode = wUpLvAgentCode;
+                this.AgentSummaryData.wUpLvAgentCName = wUpLvAgentCName;
+                this.ShowUpLvlShareInt = _ShowUpLvlShare;
+                this.ShowUpLvlHighDeposit = _ShowUpLvlHighDeposit;
+                this.ShowUpLvlNew = _ShowUpLvlNew;
+                this.ShowUpLvlShare = _ShowUpLvlShare;
+
+
+            }
+
+        }
+
         public async void Load_AgentSummary(GetAgentSummaryRt pGetAgentSummaryRt) {
             try {
 
-                Load_AgentTypeRatio(pGetAgentSummaryRt.pAgentCodeIn);
+                //Load_AgentTypeRatio(pGetAgentSummaryRt.pAgentCodeIn);
                 //Load_AgentSummary_FollowGrp(pGetAgentSummaryRt.pAgentCodeIn);
-                LoadAgentFollow(pGetAgentSummaryRt.pAgentCodeIn);
+                //LoadAgentFollow(pGetAgentSummaryRt.pAgentCodeIn);
                 //this.IsBusy = true;
                 //Get agent general info
                 IsAgentInfoBusy = true;
@@ -1086,36 +1343,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                     if (_rtn != null) {
 
-                        //if (LoginInfo.wIsCounter) {
-                        //    Func.SendMoniterMessage(new Share.Models.DualMonDataModel() {
-                        //        wAgentCode = AgentSummaryData.wAgentCode,
-                        //        wAgentCName = AgentSummaryData.wCName,
-                        //        wType = "AGENT",
-                        //        wAmount = null,
-                        //        wTotalAmount = null,
-                        //        wCurDateTime = DateTime.UtcNow.AddHours(8)
-                        //    });
+                        UcCRMPhotoVM.wRefRID = AgentSummaryData.RowID;
 
-                        //    PostIPad3Bo(IPAD3BOType.Post_Profile, new Ipad3Bo_PostAgentProfileActionModel() {
-                        //        pdevice = LoginInfo.wDevice,
-                        //        ptoken = "",
-                        //        wAccountType = AgentSummaryData.wAccountType,
-                        //        wAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                        //        wAgentCode = AgentSummaryData.wAgentCode,
-                        //        wCName = AgentSummaryData.wCName,
-                        //        pGender = AgentSummaryData.wSex.ToString(),
-                        //        wLanguage = AgentSummaryData.wLang1,
-                        //        pAgentType_AP = "A"
+                        Load_AgentLevel();
+                        _UcPagerVM.PageNum = 1;
 
-                        //    });
-                        //}
-
-                        UcAgentPhotoVM.wRefRID = AgentSummaryData.RowID;
-                        UcAgentIDVM.wRefRID = AgentSummaryData.RowID;
-                        UcAgentPassportVM.wRefRID = AgentSummaryData.RowID;
-                        UcAgentApplicationVM.wRefRID = AgentSummaryData.RowID;
-                        UcAgentSignatureVM.wRefRID = AgentSummaryData.RowID;
-                        UcPhotoVM = UcAgentIDVM;
 
                         wAgentTypeV2 = AgentSummaryData.wAgentType;
 
@@ -1123,8 +1355,14 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                             pAgentCodeIn = pGetAgentSummaryRt.pAgentCodeIn,
                             pType = ""
                         });
-                        AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
+                        ObservableCollection<GetAgentSummary_AgentAuthResult> AgentSummary_AgentAuthResult = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR").OrderByDescending(q => q.wAuthIdentity == "MDBOSS").ThenBy(q => q.wAuthIdentity));
+                        AgentAuthByCodeInDataList = AgentSummary_AgentAuthResult;
+                        if (AgentAuthByCodeInDataList.Where(w => w.wAuthIdentity == "MDBOSS").Any()) {
+                            SelectedGetAgentSummary_AgentAuth = AgentAuthByCodeInDataList.Where(w => w.wAuthIdentity == "MDBOSS").FirstOrDefault();
+
+                            //AgentAuth_SelectionChanged(SelectedGetAgentSummary_AgentAuth);
+                        }
 
                         //Update IVR User
                         List<GetAgentSummary_AgentAuthResult> _agentCodeInList = AgentAuthByCodeInDataList.ToList();
@@ -1198,7 +1436,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                                         break;
                                     }
                                 }
+
                             }
+
+                            LoadAppsCheck(AgentSummaryData.wAgentCodeIn);
+
                         }
 
 
@@ -1222,6 +1464,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                         }
 
+                        Load_AgentRemark();
 
 
                     }
@@ -1264,12 +1507,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                     break;
 
-                case "SHOWAGENTMEMBERCARD":
-                    IsShowAgentMemberCard = true;
-                    //if (IsShowAgentMemberCard) {
-                    Load_AgentCard();
-                    //}
-                    break;
+
 
                 case "SHOWAGENTRELATE":
                     IsShowAgentRelateCustomer = true;
@@ -1316,16 +1554,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
 
 
-        //會員卡翻頁
-        private void _AgentCard_UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    Load_AgentCard();
-                    break;
-            }
-        }
+
 
         private async void Load_AgentSummary_FollowGrp(string pAgentCodeIn) {
             GetAgentFollowGroupDetailRp _rtn2 = await __repository.GetAgentFollowGroupDetail(pAgentCodeIn);
@@ -1397,30 +1626,6 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         }
 
-
-        private async void Load_AgentCard() {
-
-            try {
-                IsMemberCardBusy = true;
-                GetAgentCardInfoListRp _agentCardInfoListRp = await __repository.GetAgentCardInfoList(new GetAgentCardInfoListRt() {
-                    pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                    pCardCodeIn = "",
-                    //pYear = UcTopDateVM.wYear,//__ucDateVM.wYear,
-                    //pMonth = UcTopDateVM.wMonth,//__ucDateVM.wMonth
-                    pYear = UcMCardDateVM.wYear,
-                    pMonth = UcMCardDateVM.wMonth,
-                    bSort = _AgentCard_UcPagerVM.SortParam,
-                    bPageNum = _AgentCard_UcPagerVM.PageNum,
-                    bPageSize = _AgentCard_UcPagerVM.PageSize
-                });
-
-                //AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst.Where(p => p.wStatus == 'A'));
-                AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst);//wStatus == 'A'已經放到sp裡面
-                _AgentCard_UcPagerVM.RecordCount = AgentCardInfoDataList.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-            } finally {
-                IsMemberCardBusy = false;
-            }
-        }
         private async void Load_CustLst() {
             try {
                 IsCustomerBusy = true;
@@ -1439,85 +1644,149 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-        private void Load_AgentLevel() {
-            List<AgentLevel> Lst = new List<AgentLevel>();
 
-            string Path = "/RollsMary.Share;Component/Resources/images/";
+        public async void LoadAgentLevelList() {
+            GetAgentAccountTypeTranListRp _rp = await __repository.GetAgentAccountTypeTranList(new GetAgentAccountTypeTranListRt {
 
+                pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                bPageNum = _UcPagerVM.PageNum,
+                bPageSize = 4, //_UcPagerVM.PageSize,
+                bSort = _UcPagerVM.SortParam
 
-            for (int i = 1; i < 8; i++) {
-                Visibility VisUpgradeText = Visibility.Collapsed;
-                string UpgradeRequireTxt = "";
-                string CardImage = "";
-                decimal CardImageHeight = 120;
-                decimal CardImageWidth = 140;
-                string ArrowImage = "gosilver02";
-                string LevelTitle = "";
+            });
 
-                if (i != 1) {
-                    if ((i - 1).ToString() == AgentSummaryData.wAccountType) {
-                        VisUpgradeText = Visibility.Visible;
-                        UpgradeRequireTxt = "10 " + Lang.tenk;
-                    }
-                }
-
-                CardImage = Path + "Card_" + i.ToString() + "-gradient";
-
-                if (AgentSummaryData.wAccountType == i.ToString()) {
-
-                    CardImage = CardImage + "_s";
-                    CardImageHeight = 200;
-                    CardImageWidth = 220;
-                    ArrowImage = "gogold02";
-                }
-
-                LevelTitle = getLevelTitle(i);
-
-                Lst.Add(new AgentLevel() {
-                    ArrowImage = i != 7 ? Path + ArrowImage + ".png" : string.Empty,
-                    CardImage = CardImage + ".png",
-                    CardImageHeight = CardImageHeight,
-                    CardImageWidth = CardImageWidth,
-                    GridWidth = CardImageWidth + 50,
-                    LevelTitle = LevelTitle,
-                    UpgradeRequireTxt = UpgradeRequireTxt,
-                    VisUpgradeText = VisUpgradeText
-                });
+            if (_rp.msg == "OK") {
+                this.GetAgentAccountTypeTranList = _rp.wLst.ToList();
+                _UcPagerVM.PageSize = 4;
+                _UcPagerVM.RecordCount = _rp.wRecordCount ?? 0;
             }
 
-            AgentLevelList = Lst;
 
         }
 
-        private string getLevelTitle(int pAgentType) {
+        public void Load_AgentLevel() {
+            List<AgentLevel> Lst = new List<AgentLevel>();
+
+            string Path = "/RollsMary.Share;Component/Resources/images/";
+            wLevelImage = Path + "Card_" + AgentSummaryData.wAccountType + "-gradient_s.png";
+            wLevelCondition = getLevelTitle(AgentSummaryData.wAccountType);
+
+            //wUpgradeRequireTxt = AgentSummaryData.wRollingToNextLv <= 0 ? Lang.txtAchieved : (AgentSummaryData.wRollingToNextLv / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+
+            if (AgentSummaryData.wAccountType == "7") {
+                wUpgradeRequireTxt = "-";
+            } else if (AgentSummaryData.wRollingToNextLv <= 0) {
+                wUpgradeRequireTxt = Lang.txtAchieved;
+            } else if (AgentSummaryData.wRollingToNextLv == 1) {
+                wUpgradeRequireTxt = Lang.txtFirstRolling;
+            } else {
+                wUpgradeRequireTxt = (AgentSummaryData.wRollingToNextLv / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+            }
+
+            wUpgradeExpireTxt = AgentSummaryData.wLastValidDateToNextLv != null ? Lang.txtExpireTo + ((DateTime)AgentSummaryData.wLastValidDateToNextLv).ToString(ConstantString.STR_DATE) : "";
+            wKeepRequireTxt = AgentSummaryData.wRollingToKeepLv <= 0 ? Lang.txtAchieved : (AgentSummaryData.wRollingToKeepLv / 1000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+            wKeepExpireTxt = AgentSummaryData.wLastValidDateToKeepLv != null ? Lang.txtExpireTo + ((DateTime)AgentSummaryData.wLastValidDateToKeepLv).ToString(ConstantString.STR_DATE) : "";
+
+            wUpgradePercentTxt = AgentSummaryData.wRollingToPercentKeepLv.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+            wKeepPercentTxt = AgentSummaryData.wRollingToPercentKeepLv.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+
+
+            //for (int i = 1; i < 8; i++) {
+            //    Visibility VisUpgradeText = Visibility.Collapsed;
+            //    string UpgradeRequireTxt = "";
+            //    string CardImage = "";
+            //    decimal CardImageHeight = 120;
+            //    decimal CardImageWidth = 140;
+            //    string ArrowImage = "gosilver02";
+            //    string LevelTitle = "";
+
+            //    if (i != 1) {
+            //        if ((i - 1).ToString() == AgentSummaryData.wAccountType) {
+            //            VisUpgradeText = Visibility.Visible;
+            //            UpgradeRequireTxt = "10 " + Lang.tenk;
+            //        }
+            //    }
+
+            //    CardImage = Path + "Card_" + i.ToString() + "-gradient";
+
+            //    if (AgentSummaryData.wAccountType == i.ToString()) {
+
+            //        CardImage = CardImage + "_s";
+            //        CardImageHeight = 200;
+            //        CardImageWidth = 220;
+            //        ArrowImage = "gogold02";
+            //    }
+
+            //    LevelTitle = getLevelTitle(i);
+
+            //    Lst.Add(new AgentLevel() {
+            //        ArrowImage = i != 7 ? Path + ArrowImage + ".png" : string.Empty,
+            //        CardImage = CardImage + ".png",
+            //        CardImageHeight = CardImageHeight,
+            //        CardImageWidth = CardImageWidth,
+            //        GridWidth = CardImageWidth + 50,
+            //        LevelTitle = LevelTitle,
+            //        UpgradeRequireTxt = UpgradeRequireTxt,
+            //        VisUpgradeText = VisUpgradeText
+            //    });
+            //}
+
+            //AgentLevelList = Lst;
+
+        }
+
+        private string getLevelTitle(string pAgentType) {
             string title = "";
             switch (pAgentType) {
-                case 1:
-                    title = Lang.global_txtAgentAccountType1Desc + " (" + Lang.txtNewMember + ")";
+                case "1":
+                    title = Lang.txtNewMember;
                     break;
-                case 2:
-                    title = Lang.global_txtAgentAccountType2 + " > 0" + Lang.tenk;
+                case "2":
+                    title = "> 0" + Lang.tenk;
                     break;
-                case 3:
-                    title = Lang.global_txtAgentAccountType3 + " ≥ 1" + Lang.txtHundredm + " < 3" + Lang.txtHundredm;
+                case "3":
+                    title = "< 3" + Lang.txtHundredm;
                     break;
-                case 4:
-                    title = Lang.global_txtAgentAccountType4 + " ≥ 3" + Lang.txtHundredm + " < 6" + Lang.txtHundredm;
+                case "4":
+                    title = "≥ 3" + Lang.txtHundredm + " < 6" + Lang.txtHundredm;
                     break;
-                case 5:
-                    title = Lang.global_txtAgentAccountType5 + " ≥ 6" + Lang.txtHundredm + " < 10" + Lang.txtHundredm;
+                case "5":
+                    title = "≥ 6" + Lang.txtHundredm + " < 10" + Lang.txtHundredm;
                     break;
-                case 6:
-                    title = Lang.global_txtAgentAccountType6 + " ≥ 10" + Lang.txtHundredm + " < 15" + Lang.txtHundredm;
+                case "6":
+                    title = "≥ 10" + Lang.txtHundredm + " < 15" + Lang.txtHundredm;
                     break;
-                case 7:
-                    title = Lang.global_txtAgentAccountType7 + " ≥ 15" + Lang.txtHundredm;
+                case "7":
+                    title = "≥ 15" + Lang.txtHundredm;
                     break;
             }
             return title;
         }
 
-        private async void Load_AgentRemark() {
+        //public async void Load_AgentRemark() {
+        //    try {
+        //        IsAgentRemarkBusy = true;
+        //        this.GetAgentByAgentCodeRt.pAgentCodeIn = AgentSummaryData.wAgentCodeIn;
+        //        this.GetAgentByAgentCodeRt.pAgentCode = AgentSummaryData.wAgentCode;
+        //        // Fix Bug:Task #21424 查數易沒有顯示不活躍戶口的備註 (OP#3399)，去掉GetAgentByAgentCode，
+        //        // 不活躍的這個去掉GetAgentByAgentCode sp Get不出來，也可以不用Get
+        //        // GetAgentByAgentCodeRp _agentRp = await __repository.GetAgentByAgentCode(GetAgentByAgentCodeRt);
+        //        // If(_agentRp != null && _agentRp.wData != null) {
+        //        GetAgentRemarkHistoryRp _agentRemarkHistoryRp = await __repository.GetAgentRemarkHistoryListAsync(new GetAgentRemarkHistoryRt() {
+        //            pAgentCodeIn = AgentSummaryData.wAgentCodeIn,//_agentRp.wData.wAgentCodeIn,
+        //            pCompNo = Share.Global.LoginInfo.wCompNo,
+        //            pUserRid = Share.Global.LoginInfo.wUserRid ?? 0,
+        //            pForFunc = string.Join(",", RemarkForFuncOptLst.Where(q => q.IsSelected == true).Select(s => s.Key.ToString()).ToArray()),
+        //            pLocation = string.Join(",", RemarkForLocationOptLst.Where(q => q.IsSelected == true).Select(s => s.Key.ToString()).ToArray())
+        //        });
+        //        AgentRemarkHisForAgentSummayDataList = (_agentRemarkHistoryRp.mLst != null && _agentRemarkHistoryRp.mLst.Count() > 0) ? new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>(_agentRemarkHistoryRp.mLst.OrderByDescending(o => o.wImportance)) : null;
+        //        // }
+        //    } finally {
+        //        IsAgentRemarkBusy = false;
+        //    }
+        //}
+
+        public async void Load_AgentRemark() {
             try {
                 IsAgentRemarkBusy = true;
                 this.GetAgentByAgentCodeRt.pAgentCodeIn = AgentSummaryData.wAgentCodeIn;
@@ -1526,14 +1795,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 // 不活躍的這個去掉GetAgentByAgentCode sp Get不出來，也可以不用Get
                 // GetAgentByAgentCodeRp _agentRp = await __repository.GetAgentByAgentCode(GetAgentByAgentCodeRt);
                 // If(_agentRp != null && _agentRp.wData != null) {
-                GetAgentRemarkHistoryRp _agentRemarkHistoryRp = await __repository.GetAgentRemarkHistoryListAsync(new GetAgentRemarkHistoryRt() {
-                    pAgentCodeIn = AgentSummaryData.wAgentCodeIn,//_agentRp.wData.wAgentCodeIn,
-                    pCompNo = Share.Global.LoginInfo.wCompNo,
+                GetAgentRemarkHisForAgentSummay_MDDRp _agentRemarkHistoryRp = await __repository.GetAgentRemarkHisForAgentSummay_MDD(new GetAgentRemarkHisForAgentSummay_MDDRt() {
+                    pAgentCodeIn = wAgentCodeIn, //AgentSummaryData.wAgentCodeIn,
                     pUserRid = Share.Global.LoginInfo.wUserRid ?? 0,
-                    pForFunc = string.Join(",", RemarkForFuncOptLst.Where(q => q.IsSelected == true).Select(s => s.Key.ToString()).ToArray()),
-                    pLocation = string.Join(",", RemarkForLocationOptLst.Where(q => q.IsSelected == true).Select(s => s.Key.ToString()).ToArray())
+                    pConditionXML = SearchPanelV2VM.GetSearchXML()
+
                 });
-                AgentRemarkHisForAgentSummayDataList = (_agentRemarkHistoryRp.mLst != null && _agentRemarkHistoryRp.mLst.Count() > 0) ? new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>(_agentRemarkHistoryRp.mLst.OrderByDescending(o => o.wImportance)) : null;
+                AgentRemarkHisForAgentSummayDataList = (_agentRemarkHistoryRp.mLst != null && _agentRemarkHistoryRp.mLst.Count() > 0) ? new ObservableCollection<GetAgentRemarkHisForAgentSummay_MDDResult>(_agentRemarkHistoryRp.mLst.OrderByDescending(o => o.wImportance)) : null;
                 // }
             } finally {
                 IsAgentRemarkBusy = false;
@@ -1548,12 +1816,18 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             CreatePage(typeof(AgentRemarkHisLstView).Module.Name, typeof(AgentRemarkHisLstView).FullName, "AGENTREMARKHISLST", new ModelBase() { bAgentCodeIn = AgentSummaryData.wAgentCodeIn }, ActionType.SEARCH);
         }
 
+
         private void EditRemarkHisData(object pRecord) {
             Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() {
-                RowId = ((GetAgentRemarkHisForAgentSummayResult)pRecord).RowID,
+                RowId = ((GetAgentRemarkHisForAgentSummay_MDDResult)pRecord).RowID ?? 0,
                 pActionType = 'U',
                 bActionType = ActionType.EDIT
             }, ViewModelCode.AGENTREMARKHISLST);
+        }
+
+        private void OnShowAgentRemarkFilterCommand() {
+
+            IsShowAgentRemarkFilter = !IsShowAgentRemarkFilter;
         }
 
         private void OnAddNewAgentRemarkHisCommand() {
@@ -1598,30 +1872,30 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 }, ViewModelCode.POPUPUPLOADFILE);
         }
 
-        private async void DeleteAgentDoc(object bData) {
-            var obj = bData as GetDocumentByRefRidResult;
-            var rp = await __repository.SetDocumentAsync(new SetDocument_AgentRt() {
-                pDocumentModel = new GetDocumentResult[] { new GetDocumentResult() { RowID = obj.RowID, wStatus = obj.wStatus } },
-                bActionType = 'D',
-                bMainCompNo = LoginInfo.wCompMainNo
-            });
-            if (rp.msg == "OK") {
-                ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
-                IsAgentDocChangePhoto = true;
-                IsAgentDocChangePassport = true;
-                IsAgentDocChangeID = true;
-                IsAgentDocChangeApplicaion = true;
-                IsAgentDocChangeSignature = true;
-                Load_AgentDoc();
-                UcAgentPhotoVM.wRefRID = this.AgentSummaryData.RowID;
-                UcAgentIDVM.wRefRID = this.AgentSummaryData.RowID;
-                UcAgentPassportVM.wRefRID = this.AgentSummaryData.RowID;
-                UcAgentApplicationVM.wRefRID = this.AgentSummaryData.RowID;
-                UcAgentSignatureVM.wRefRID = this.AgentSummaryData.RowID;
-            } else {
-                ShowMessage(DialogType.Error, rp.msg);
-            }
-        }
+        //private async void DeleteAgentDoc(object bData) {
+        //    var obj = bData as GetDocumentByRefRidResult;
+        //    var rp = await __repository.SetDocumentAsync(new SetDocument_AgentRt() {
+        //        pDocumentModel = new GetDocumentResult[] { new GetDocumentResult() { RowID = obj.RowID, wStatus = obj.wStatus } },
+        //        bActionType = 'D',
+        //        bMainCompNo = LoginInfo.wCompMainNo
+        //    });
+        //    if (rp.msg == "OK") {
+        //        ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
+        //        IsAgentDocChangePhoto = true;
+        //        IsAgentDocChangePassport = true;
+        //        IsAgentDocChangeID = true;
+        //        IsAgentDocChangeApplicaion = true;
+        //        IsAgentDocChangeSignature = true;
+        //        Load_AgentDoc();
+        //        UcAgentPhotoVM.wRefRID = this.AgentSummaryData.RowID;
+        //        UcAgentIDVM.wRefRID = this.AgentSummaryData.RowID;
+        //        UcAgentPassportVM.wRefRID = this.AgentSummaryData.RowID;
+        //        UcAgentApplicationVM.wRefRID = this.AgentSummaryData.RowID;
+        //        UcAgentSignatureVM.wRefRID = this.AgentSummaryData.RowID;
+        //    } else {
+        //        ShowMessage(DialogType.Error, rp.msg);
+        //    }
+        //}
 
         private void DownLoadAgentDoc(object bData) {
             var obj = bData as GetDocumentByRefRidResult;
@@ -1701,23 +1975,23 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
 
 
-        private void OnNextAgentPhotoCommand() {
-            if (__curAgentPhotoIndex + 1 == UcPhotoVMLst.Count)
-                __curAgentPhotoIndex = 0;
-            else
-                __curAgentPhotoIndex++;
-            UcPhotoVM = UcPhotoVMLst[__curAgentPhotoIndex];
-            RaisePropertyChanged("wNumOfPhoto");
-        }
+        //private void OnNextAgentPhotoCommand() {
+        //    if (__curAgentPhotoIndex + 1 == UcPhotoVMLst.Count)
+        //        __curAgentPhotoIndex = 0;
+        //    else
+        //        __curAgentPhotoIndex++;
+        //    UcPhotoVM = UcPhotoVMLst[__curAgentPhotoIndex];
+        //    RaisePropertyChanged("wNumOfPhoto");
+        //}
 
-        private void OnPreAgentPhotoCommand() {
-            if (__curAgentPhotoIndex - 1 < 0)
-                __curAgentPhotoIndex = 4;
-            else
-                __curAgentPhotoIndex--;
-            UcPhotoVM = UcPhotoVMLst[__curAgentPhotoIndex];
-            RaisePropertyChanged("wNumOfPhoto");
-        }
+        //private void OnPreAgentPhotoCommand() {
+        //    if (__curAgentPhotoIndex - 1 < 0)
+        //        __curAgentPhotoIndex = 4;
+        //    else
+        //        __curAgentPhotoIndex--;
+        //    UcPhotoVM = UcPhotoVMLst[__curAgentPhotoIndex];
+        //    RaisePropertyChanged("wNumOfPhoto");
+        //}
 
         private async void Load_AgentTypeRatio(string wAgentCodeIn) {
             __agentTypeRatioRp = await __repository.GetAgentTypeRatioAsync(new GetAgentTypeRatioRt() {
@@ -1756,12 +2030,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             if (AgentAuthResult.wAuthIdentity == "MDBOSS") {
                 ShowMessage(DialogType.Error, Lang.msgErrFail + "\r\n" + Lang.txtMDBoss);
             } else {
-                rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                rtnResult = CreatePopupCustom(typeof(RollsMary.Base.View.Popup.PopupIVRViewV2), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
                     IVRType = IVRType.CALL_AGENT,
                     pAgentCodeIn = AgentAuthResult.wAgentCodeIn,
                     pUpLvlAgentCodeIn = AgentAuthResult.wUpLvlAgentCodeIn,
-                    pType = AgentAuthResult.wType
-                });
+                    pType = AgentAuthResult.wType,
+                    pIsV2 = true
+                }, pTitleBarText: Lang.wCustomerContact);
                 if (rtnResult)
                     base.Run_CloseCommand(PopupResultType.Success);
             }
@@ -1782,6 +2057,68 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }, ViewModelCode.AGENTLST);
         }
 
+        private void EditPrefrenceData(object pRecord) {
+            var obj = (GetAgentSummary_AgentAuthResult)pRecord;
+
+            Check_ActionCodeProcess("SEARCH", new ModelBase() {
+                bRowID = long.Parse(obj.wAgentCodeIn),
+                bAgentCodeIn = wAgentCodeIn
+            }, ViewModelCode.AGENTPREFERENCELST);
+        }
+
+        private async void LoadAppsCheck(string pAgentCodeIn) {
+            CheckAgentIVRResultModel CheckAgentIVRResult = new CheckAgentIVRResultModel();
+
+            CheckAgentIVRResult = await GetAgentMobileStatus(pAgentCodeIn);
+
+            if (CheckAgentIVRResult.data != null && CheckAgentIVRResult.data.Count > 0) {
+                foreach (GetAgentSummary_AgentAuthResult item in AgentAuthByCodeInDataList) {
+                    if (CheckAgentIVRResult.data.Where(x => x.agent_code_in.Equals(item.wAgentCodeIn) && x.status.Equals("A")).Any()) {
+                        item.wHasAppCheck = true;
+                    }
+
+                }
+
+            }
+        }
+        private void OnShowTelNoColumnCommand() {
+
+            if (!VisTelNoColumn) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "查數易 - 授權人表電話號碼";
+                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNoColumn" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                SearchStr = "";
+            }
+
+        }
+        private void OnShowTelNoCommand() {
+
+            if (!VisTelNo) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+
+                SearchStr = "查數易 - 電話號碼";
+                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowTelNo" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                SearchStr = "";
+            }
+
+        }
+
+        private void OnShowAddressCommand() {
+            if (!VisAddress) {
+                AuthorizedModel _Authorized = __Authorized;
+                __Authorized = null;
+
+                SearchStr = "查數易 - 地址";
+                Check_ActionCodeProcess("SEARCH", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bType = "ShowAddress" }, ViewModelCode.AGENT_SUMMARY, _Authorized);
+                SearchStr = "";
+            }
+        }
+
+
         public async void Load_AgentIdentity() {
             ShowCelebrity = false;
             ShowSpecialAcct = false;
@@ -1801,19 +2138,19 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         }
 
-        private void Load_Files() {
-            IsAgentDocChangePhoto = true;
-            IsAgentDocChangePassport = true;
-            IsAgentDocChangeID = true;
-            IsAgentDocChangeApplicaion = true;
-            IsAgentDocChangeSignature = true;
-            Load_AgentDoc();
-            UcAgentPhotoVM.wRefRID = this.AgentSummaryData.RowID;
-            UcAgentIDVM.wRefRID = this.AgentSummaryData.RowID;
-            UcAgentPassportVM.wRefRID = this.AgentSummaryData.RowID;
-            UcAgentApplicationVM.wRefRID = this.AgentSummaryData.RowID;
-            UcAgentSignatureVM.wRefRID = this.AgentSummaryData.RowID;
-        }
+        //private void Load_Files() {
+        //    IsAgentDocChangePhoto = true;
+        //    IsAgentDocChangePassport = true;
+        //    IsAgentDocChangeID = true;
+        //    IsAgentDocChangeApplicaion = true;
+        //    IsAgentDocChangeSignature = true;
+        //    Load_AgentDoc();
+        //    UcAgentPhotoVM.wRefRID = this.AgentSummaryData.RowID;
+        //    UcAgentIDVM.wRefRID = this.AgentSummaryData.RowID;
+        //    UcAgentPassportVM.wRefRID = this.AgentSummaryData.RowID;
+        //    UcAgentApplicationVM.wRefRID = this.AgentSummaryData.RowID;
+        //    UcAgentSignatureVM.wRefRID = this.AgentSummaryData.RowID;
+        //}
 
         public override void Pop_Page(object pValue) {
             base.Pop_Page(pValue);
@@ -1860,22 +2197,9 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
 
 
+
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
-
-            if (pFunctionCd == ViewModelCode.AGENTDTL.ToString() && pRtnType == PopupResultType.Success) {
-                //LoadCRMashboard();
-            }
-            //else if (pFunctionCd == ViewModelCode.AGENTDTL.ToString() && pRtnType == PopupResultType.Cancel) {
-            //    Load_Files();
-            //} else if (pFunctionCd == ViewModelCode.POPUPUPLOADFILE.ToString() && pRtnType == PopupResultType.Success) {
-            //    Load_Files();
-            //} else if (pFunctionCd == ViewModelCode.SETTLEINSTANT && pRtnType == PopupResultType.Success && IsShowPointsStatusDtl) {
-            //    LoadPointsStatus();
-            //} 
-            else if (pFunctionCd == ViewModelCode.AGENTEXT && pRtnType == PopupResultType.Success) {
-                //LoadCRMashboard();
-            }
         }
         #endregion
 

@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[eHotelChange] (
+CREATE TABLE [dbo].[eHotelChange] (
     [RowID]                  BIGINT          NOT NULL,
     [wRoomBookingRid]        BIGINT          NOT NULL,
     [wAllotmentRid]          BIGINT          NOT NULL,
@@ -50,17 +50,11 @@
 
 
 
-GO
-
-
-
 
 
 GO
 
 
-
-GO
 
 
 
@@ -70,4 +64,13 @@ GO
 
 GO
 
+
+
+GO
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eHotelChange_01]
+    ON [dbo].[eHotelChange]([wRoomBookingRid] ASC, [wAction] ASC);
 

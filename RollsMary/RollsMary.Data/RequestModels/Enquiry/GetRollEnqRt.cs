@@ -13,6 +13,9 @@ namespace RollsMary.Data.RequestModels.Enquiry {
         public string pCompNoLst { get; set; }
 
         [DataMember]
+        public string pCageLst { get; set; }
+
+        [DataMember]
         public DateTime? pFromDate { get; set; }
 
         [DataMember]

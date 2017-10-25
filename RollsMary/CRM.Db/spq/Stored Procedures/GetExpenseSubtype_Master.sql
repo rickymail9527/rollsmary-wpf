@@ -1,16 +1,17 @@
 ﻿
 CREATE PROCEDURE [spq].[GetExpenseSubtype_Master]
     (
-      @pwExpenseTypeId VARCHAR(50) ,
-      @pwCode VARCHAR(30) ,
+      @pwExpenseTypeId BIGINT ,
+      @pwCode NVARCHAR(30) ,
       @pwName NVARCHAR(50) ,
-      @pwStatus VARCHAR(1) ,
+      @pwStatus CHAR(1) ,
+      @pSort VARCHAR(200) ,
       @pwLangCd VARCHAR(10) = 'en-GB' ,
       @pPageSize INT = 999 ,
       @pPageNum INT = 1  
     )
 AS
-  BEGIN
+    BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
         SET NOCOUNT ON;
@@ -19,6 +20,17 @@ AS
            )
             SET @pwLangCd = 'en-GB';	
     -- Insert statements for procedure here
+
+        SET @pwExpenseTypeId = ISNULL(@pwExpenseTypeId, 0);
+        SET @pwCode = ISNULL(@pwCode, '');
+        SET @pwName = ISNULL(@pwName, '');
+        SET @pwStatus = ISNULL(@pwStatus, ' ');
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
+                          ELSE @pSort
+                     END;
+        SET @pwLangCd = ISNULL(@pwLangCd, 'en-gb');
+        SET @pPageSize = ISNULL(@pPageSize, 9999);
+        SET @pPageNum = ISNULL(@pPageNum, 1);
 	
         WITH    tResult
                   AS ( SELECT   msccv.RowID ,
@@ -26,12 +38,9 @@ AS
                                 msccv.wName ,
                                 msccv.wExpenseTypeId ,
                                 met.wName wExpenseTypeName ,
-                                msccv.wExpCat wExpCatCode ,
-                                lupec.wTitle wExpCat ,
-                                msccv.wGiftType wGiftTypeCode ,
-                                lupgt.wTitle wGiftType ,
-                                msccv.wGiftSubtype wGiftSubtypeCode ,
-                                lupgst.wTitle wGiftSubtype ,
+                                msccv.wExpCat wExpCat ,
+                                msccv.wGiftType wGiftType ,
+                                msccv.wGiftSubtype wGiftSubtype ,
                                 msccv.wStatus ,
                                 msccv.wSeqNo ,
                                 msccv.wCrtDt ,
@@ -46,32 +55,18 @@ AS
                                 END AS wCreatedByCName
                        FROM     [CRM].[dbo].mExpenseSubtype msccv
                                 INNER JOIN dbo.mExpenseType met ON met.RowID = msccv.wExpenseTypeId
-                                INNER JOIN dbo.mLookUp lupec ON msccv.wExpCat = lupec.wCode
-                                                              AND lupec.wType = 'EXPENSE_CATEGORY'
-                                                              AND lupec.wLangCd = @pwLangCd
-                                INNER JOIN dbo.mLookUp lupgt ON msccv.wGiftType = lupgt.wCode
-                                                              AND lupgt.wType = 'GIFT_TYPE'
-                                                              AND lupgt.wLangCd = @pwLangCd
-                                INNER JOIN dbo.mLookUp lupgst ON msccv.wGiftSubtype = lupgst.wCode
-                                                              AND lupgst.wType = 'GIFT_SUB_TYPE'
-                                                              AND lupgst.wLangCd = @pwLangCd
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = msccv.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = msccv.wCrtBy
-                       WHERE    ( @pwExpenseTypeId = ''
-                                  OR @pwExpenseTypeId IS NULL
-                                  OR @pwExpenseTypeId = '0'
+                       WHERE    ( @pwExpenseTypeId = 0
                                   OR @pwExpenseTypeId = msccv.wExpenseTypeId
                                 )
                                 AND ( @pwCode = ''
-                                      OR @pwCode IS NULL
                                       OR @pwCode = msccv.wCode
                                     )
                                 AND ( @pwName = ''
-                                      OR @pwName IS NULL
                                       OR @pwName = msccv.wName
                                     )
-                                AND ( @pwStatus = ''
-                                      OR @pwStatus IS NULL
+                                AND ( @pwStatus = ' '
                                       OR @pwStatus = msccv.wStatus
                                     )
                      ),
@@ -83,7 +78,8 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY wCrtDt DESC
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wCrtDt
+                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
     END;

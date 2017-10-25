@@ -38,7 +38,6 @@ namespace CRM.Master.ViewModel {
         #region private properties
         private char? __statusKey;
         private IMasterRepository __repository;
-        private long __hotelRidKey;
         private string __codeKey;
         private string __hotelENameKey;
         private string __hotelNameKey;
@@ -306,8 +305,8 @@ namespace CRM.Master.ViewModel {
                     pHotelEName = __hotelENameKey,
                     pCode = __codeKey,
                     pName = __nameKey,
-                    pHotelRid = __hotelRidKey,
                     pStatus = __statusKey,
+                    pSort = SortedCustomQueryColumn,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize
@@ -484,7 +483,6 @@ namespace CRM.Master.ViewModel {
             __hotelENameKey = null;
             __codeKey = null;
             __nameKey = null;
-            __hotelRidKey = 0;
             __statusKey = null;
 
             if (!pIsInit) {
@@ -492,7 +490,6 @@ namespace CRM.Master.ViewModel {
                 __hotelENameKey = __spvm.wText2;
                 __codeKey = __spvm.wText3;
                 __nameKey = __spvm.wText4;
-                __hotelRidKey = long.Parse(__spvm.UcList1VM.Key ?? "0");
                 __statusKey = char.Parse(__spvm.UcList2VM.Key);
             }
         }
@@ -534,7 +531,7 @@ namespace CRM.Master.ViewModel {
                             pSeq = 2,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
-                            pText_Text = Lang.txtQueryHotelEname
+                            pText_Text = Lang.txtQueryRoomEname
                         });
 
                     __spvm.SearchPanelModel.Add(
@@ -555,19 +552,6 @@ namespace CRM.Master.ViewModel {
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
                             pText_Text = Lang.txtQueryRoomName
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pHotelRid",
-                            pControl = SearchControl.UcList1,
-                            pVisibility = true,
-                            pSeq = 5,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pUcList_ItemList = HotelLst.ToList(),
-                            pUcList_ItemListName = Lang.txtHotelName,
-                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                            pUcList_ShowType = UcListShowType.ComboBox
                         });
 
                     __spvm.SearchPanelModel.Add(

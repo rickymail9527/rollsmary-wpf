@@ -1,7 +1,11 @@
-﻿using RollsMary.Place.PlaceService;
+﻿using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
+using RollsMary.Base.Model;
+using RollsMary.Place.PlaceService;
 using RollsMary.Place.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -9,6 +13,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Input;
 
 namespace RollsMary.Place.ViewModel {
 
@@ -147,6 +152,12 @@ namespace RollsMary.Place.ViewModel {
 
         }
 
+        private bool _IsTravelPeriodEnabled = true;
+        public bool IsTravelPeriodEnabled {
+            get { return _IsTravelPeriodEnabled; }
+            set { Set(() => IsTravelPeriodEnabled, ref _IsTravelPeriodEnabled, value); }
+
+        }
 
         private string _MDContactCountTitle;
         public string MDContactCountTitle {
@@ -167,7 +178,25 @@ namespace RollsMary.Place.ViewModel {
         #endregion
 
         #region Command    
+        private ICommand _EditTripCommand;
+        public ICommand EditTripCommand {
+            get {
+                if (_EditTripCommand == null) {
+                    _EditTripCommand = new RelayCommand(OnEditTripCommand);
+                }
+                return _EditTripCommand;
+            }
+        }
 
+        private ICommand _ResetTripCommand;
+        public ICommand ResetTripCommand {
+            get {
+                if (_ResetTripCommand == null) {
+                    _ResetTripCommand = new RelayCommand(OnResetTripCommand);
+                }
+                return _ResetTripCommand;
+            }
+        }
 
         #endregion
 
@@ -201,7 +230,7 @@ namespace RollsMary.Place.ViewModel {
             DateTime? _travelPeriodFromDt = MDContactNotesLst.Select(s => s.wTravelPeriodFromDt).FirstOrDefault();
             DateTime? _travelPeriodToDt = MDContactNotesLst.Select(s => s.wTravelPeriodToDt).FirstOrDefault();
             if (_travelPeriodFromDt == null || _travelPeriodToDt == null) {
-                ShowMessage(DialogType.Caution, Lang.msgInfoInputMissing + ": " + Lang.global_txtStartDate + "," + Lang.global_txtEndDate);//戶口不須必填
+                ShowMessage(DialogType.Caution, Lang.msgInfoInputMissing + ": " + Lang.global_txtStartDate + "," + Lang.global_txtEndDate);
                 return false;
             }
 
@@ -213,6 +242,36 @@ namespace RollsMary.Place.ViewModel {
             base.Run_SaveCommand();
         }
 
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+
+            if (pActionType == "EDITTRIP") {
+                Messenger.Default.Register<PopupReturnMessage>(this, "PLACE_TRIPLST", m => {
+                    Messenger.Default.Unregister<PopupReturnMessage>(this, "PLACE_TRIPLST");
+                    if (m.pResult == PopupResultType.Success) {
+                        if (m.pResultModel != null) {
+                            if (m.pResultModel is MDContactNotesModel && m.pResultModel != null) {
+                                MDContactNotesModel _rtnModel = (MDContactNotesModel)m.pResultModel;
+                                MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = null);
+                                MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = null);
+                                MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = _rtnModel.wStartDateTime);
+                                MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = _rtnModel.wEndDateTime);
+
+                                GetMDContactNote.wTripTitle = _rtnModel.wTripTitle;
+                                GetMDContactNote.wTripRemark = _rtnModel.wRemark;
+                                IsTravelPeriodEnabled = false;
+                            }
+                        }
+                    }
+                });
+
+                MDContactNotesModel _model = new MDContactNotesModel();
+                if (ParamIn.bData is MDContactNotesModel) {
+                    _model = (MDContactNotesModel)ParamIn.bData;
+                }
+                CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.TripLstView", "PLACE_TRIPLST",
+                        new ModelBase() { bData = _model, bFunctionCd = "PLACE_TRIPLST" }, true, ActionType.NONE, false);
+            }
+        }
 
         #endregion
 
@@ -225,6 +284,9 @@ namespace RollsMary.Place.ViewModel {
 
                 if (_a.msg == "OK") {
                     if (_a.wRecordCount > 0) {
+                        _a.wLst.ToList().ForEach(r => r.wTravelPeriodFromDt = r.wTravelPeriodFromDt == null ? r.wTripStartDateTime : r.wTravelPeriodFromDt);
+                        _a.wLst.ToList().ForEach(r => r.wTravelPeriodToDt = r.wTravelPeriodToDt == null ? r.wTripEndDateTime : r.wTravelPeriodToDt);
+
                         MDContactNotesLstResult = new ObservableCollection<GetMDContactNotesLstResult>(_a.wLst);
                         MDContactNotesLstResult.ToList().ForEach(r => r.wMDContactCount = ParamIn.bFunctionCd == "ONSITECONTACT" ? r.wMDContactCount : r.wMDFollowCount);
 
@@ -240,7 +302,10 @@ namespace RollsMary.Place.ViewModel {
                                                 wContactRemark = o.wContactRemark,
                                                 wInDateTimeMonCount = o.wInDateTimeMonCount,
                                                 wMDContactRate = o.wMDContactRate,
-                                                wMDFollowRate = o.wMDFollowRate
+                                                wMDFollowRate = o.wMDFollowRate,
+                                                wTripRid = o.wTripRid,
+                                                wTripRemark = o.wTripRemark,
+                                                wTripTitle = o.wTripTitle
                                             }).FirstOrDefault();
 
                         __refRowId = _a.wLst.ToList().Select(s => s.wMDContactRID).FirstOrDefault();
@@ -249,6 +314,7 @@ namespace RollsMary.Place.ViewModel {
                         DateTime? _travelPeriodToDt = GetMDContactNote.wTravelPeriodToDt;
                         if (_travelPeriodFromDt != null && _travelPeriodToDt != null) {
                             TravelPeriod = (_travelPeriodToDt - _travelPeriodFromDt).Value.Days + 1;
+                            _IsTravelPeriodEnabled = false;
                         }
 
                         LoadOptionData();
@@ -305,6 +371,10 @@ namespace RollsMary.Place.ViewModel {
             _model.wOnSiteContactBy = _model.wOnSiteContactBy ?? 0;
             _model.wMDFollowBy = _model.wMDFollowBy ?? 0;
             _model.wMDUpdDt = DateTime.UtcNow.AddHours(8);
+            _model.wTripRid = GetMDContactNote.wTripRid;
+            _model.wTripTitle = GetMDContactNote.wTripTitle;
+            _model.wTripRemark = GetMDContactNote.wTripRemark;
+
             List<GetMDContactNotesLstResult> pLst = new List<GetMDContactNotesLstResult>();
             pLst.Add(_model);
 
@@ -315,8 +385,11 @@ namespace RollsMary.Place.ViewModel {
             pDtlLst.AddRange(SwitchedCommLst.ToList());
 
             pDtlLst.ForEach(r => r.wMDContactNotesRid = __refRowId);
+            pDtlLst.ForEach(r => r.wCategory = string.IsNullOrEmpty(r.wCategory) ? r.wType : r.wCategory);
+            pDtlLst.ForEach(r => r.wOption = string.IsNullOrEmpty(r.wOption) ? r.wCode : r.wOption);
 
-            SetMDContactNotesRt _rt = new SetMDContactNotesRt();
+
+            SetProcessMDContactNotesRt _rt = new SetProcessMDContactNotesRt();
             _rt.pLst = pLst.ToArray();
             _rt.pDltLst = pDtlLst.ToArray();
             _rt.bActionType = _model.wMDContactRID == null ? 'I' : 'U';
@@ -324,7 +397,7 @@ namespace RollsMary.Place.ViewModel {
 
             try {
                 IsBusy = true;
-                SetBaseRp _rtn = await __repository.SetMDContactNotesAsync(_rt);
+                SetBaseRp _rtn = await __repository.SetProcessMDContactNotes(_rt);
                 if (_rtn.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     PopupClose(true);
@@ -377,6 +450,18 @@ namespace RollsMary.Place.ViewModel {
 
                     break;
             }
+        }
+
+        private void OnEditTripCommand() {
+            Check_ActionCodeProcess("EDITTRIP", new ModelBase() {
+                bActionType = ActionType.EDIT
+            });
+        }
+
+        private void OnResetTripCommand() {
+            MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = null);
+            MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = null);
+            IsTravelPeriodEnabled = true;
         }
         #endregion
 

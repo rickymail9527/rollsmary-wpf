@@ -2,7 +2,6 @@
 using Newtonsoft.Json;
 using RollsMary.Data.DataContext.CRMWebApiContext;
 using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.Helpers;
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.SMS;
@@ -307,18 +306,22 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _systemCode = _requestQueryData.sys_source;
                         _guid = _requestQueryData.guid;
 
-                        if (_systemCode == "IPAD3BO") {
-                            if (!string.IsNullOrEmpty(_rp.wIVRPassword)) {
-                                _rp.wIVRPassword = System.Web.HttpUtility.UrlDecode(_rp.wIVRPassword);
-                            }
-                            if (!string.IsNullOrEmpty(_rp.wIVRPasswordNew)) {
-                                _rp.wIVRPasswordNew = System.Web.HttpUtility.UrlDecode(_rp.wIVRPasswordNew);
-                            }
-                        }
+                        //if (_systemCode == "IPAD3BO") {
+                        //    if (!string.IsNullOrEmpty(_rp.wIVRPassword)) {
+                        //        _rp.wIVRPassword = System.Web.HttpUtility.UrlDecode(_rp.wIVRPassword);
+                        //    }
+                        //    if (!string.IsNullOrEmpty(_rp.wIVRPasswordNew)) {
+                        //        _rp.wIVRPasswordNew = System.Web.HttpUtility.UrlDecode(_rp.wIVRPasswordNew);
+                        //    }
+                        //}
 
                         if (_systemCode == "IPAD3BO" && new string[] { "IVR_CHANGE", "IVR_RESET" }.Contains(_actionName)) {
                             //--Special Handle IPAD3BO-IVR_CHANGE
-                            _rp.wIVRPassword = Share.Helper.API_Cryptography.Encrypt(__publickey_IPAD3BO, _symCrpt.Decrypt(_request.wIVRPwd));
+                            try {
+                                _rp.wIVRPassword = Share.Helper.API_Cryptography.Encrypt(__publickey_IPAD3BO, _symCrpt.Decrypt(_request.wIVRPwd));
+                            } catch (Exception) {
+                                _rp.wIVRPassword = "";
+                            }
                         } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN" }.Contains(_systemCode)) {
                             _rtn.wMsgNo = 20000008;
                             _rtn.wSuccess = false;
@@ -714,8 +717,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 _postrt.wAccountType = _agent.FirstOrDefault().wAccountType;
                                                 _postrt.wLanguage = _agent.FirstOrDefault().wLang1;
 
-                                                Ipad3BoUtils _postIpad3BO = new Ipad3BoUtils();
-                                                _postIpad3BO.Ipad3Bo_PostAgentPasswordAction(_postrt, ref __errNo, ref __errMsg);
+                                                //Ipad3BoUtils _postIpad3BO = new Ipad3BoUtils();
+                                                //_postIpad3BO.Ipad3Bo_PostAgentPasswordAction(_postrt, ref __errNo, ref __errMsg);
+                                                _rtn.wRtnStr = JsonConvert.SerializeObject(_postrt);
 
                                             } catch (Exception ex) {
                                                 __errNo = 999;
@@ -1145,7 +1149,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         foreach (SC_GetCompanyListResult rc in _resultLst) {
                             _rtn.data.Add(new SC_GetCompanyList_Data() {
                                 wCompNo = rc.wCompNo,
-                                wName = rc.wName,                                
+                                wName = rc.wName,
                                 wSortSeq = rc.wSortSeq
                             });
                         }
@@ -1191,11 +1195,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                     List<SC_GetLookUpByTypeListResult> _resultLst = _webApiInfo.SC_GetLookUpByTypeList(_rt, ref __errNo, ref __errMsg);
                     if (_resultLst != null) {
-                        foreach (SC_GetLookUpByTypeListResult rc in _resultLst.OrderBy(s=>s.wType).ThenBy(y=>y.wCode)) {                        
+                        foreach (SC_GetLookUpByTypeListResult rc in _resultLst.OrderBy(s => s.wType).ThenBy(y => y.wCode)) {
                             _rtn.data.Add(new SC_GetComplaintTypeAndChannel_Data() {
                                 wType = rc.wType,
                                 wCode = rc.wCode,
-                                wName = rc.wTitle                                
+                                wName = rc.wTitle
                             });
                         }
                         _rtn.wSuccess = true;
@@ -1214,6 +1218,145 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return _rtn;
         }
 
+
+        // 2.8 Get Group Advice And Requirement (CRM) 取集團意見及需求
+        [HttpPost]
+        public GetGrpAdviceAndReqRtn GetGrpAdviceAndReq(SC_GetAdviceAndReqRt _rp) {
+            GetGrpAdviceAndReqRtn _rtn = new GetGrpAdviceAndReqRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<SC_GetAdviceAndReqResult> _hdrLst = _webApiInfo.SC_GetAdviceAndReq(_rp, ref __errNo, ref __errMsg);
+                    if (_hdrLst != null) {
+                        SC_GetAdviceAndReqResult hdr = _hdrLst.FirstOrDefault();
+                        _rtn.Advice_Req_Data.Add(new AdviceReqList_Data() {
+                            RowID = hdr.RowID,
+                            wAim = hdr.wAim,
+                            wDate = hdr.wDate,
+                            wIsHighPriority = hdr.wIsHighPriority,
+                            wAgentCodeIn = hdr.wAgentCodeIn,
+                            wReceivedDeptCd = hdr.wReceivedDeptCd,
+                            wReceivedBy = hdr.wReceivedBy,
+                            wType = hdr.wType,
+                            wSubType = hdr.wSubType,
+                            wContent = hdr.wContent,
+                            wAdviceStatus = hdr.wAdviceStatus
+                        });
+
+                        List<SC_GetTaskSheetByRelatedRidResult> _dtlLst = _webApiInfo.SC_GetTaskSheetByRelatedRid((new SC_GetTaskSheetByRelatedRidRt() { pRelatedRid = _rp.RowID, pRelatedType = "eAdvice" }), ref __errNo, ref __errMsg);
+                        if (_dtlLst != null && _dtlLst.Count > 0) {
+                            foreach (SC_GetTaskSheetByRelatedRidResult _rc in _dtlLst) {
+                                _rtn.TaskSheet_Data.Add(new TaskSheetList_Data() {
+                                    RowID = _rc.RowID,
+                                    wCounterRid = _rc.wCounterRid,
+                                    wDeptCd = _rc.wDeptCd,
+                                    wDate = _rc.wDate,
+                                    wTaskType = _rc.wTaskType,
+                                    wSubTaskType = _rc.wSubTaskType,
+                                    wRelateAgentCodeIn = _rc.wRelateAgentCodeIn,
+                                    wIsInhouse = _rc.wIsInhouse,
+                                    wContent = _rc.wContent,
+                                    wRemark = _rc.wRemark,
+                                    wFollowUpBy = _rc.wFollowUpBy,
+                                    wUpdBy = _rc.wUpdBy,
+                                    wTaskSheetStatus = _rc.wTaskSheetStatus
+                                });
+                            }
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 2.9 Get Complaint And Follow (CRM) 取投訴及跟進
+        [HttpPost]
+        public GetComplaintAndFollowRtn GetComplaintAndFollow(SC_GetComplaintRt _rp) {
+            GetComplaintAndFollowRtn _rtn = new GetComplaintAndFollowRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<SC_GetComplaintResult> _hdrLst = _webApiInfo.SC_GetComplaint(_rp, ref __errNo, ref __errMsg);
+                    if (_hdrLst != null) {
+                        SC_GetComplaintResult hdr = _hdrLst.FirstOrDefault();
+                        _rtn.Complaint_Data.Add(new ComplaintList_Data() {
+                            RowID = hdr.RowID,
+                            wTranDt = hdr.wTranDt,
+                            wAgentCodeIn = hdr.wAgentCodeIn,
+                            wComplainantName = hdr.wComplainantName,
+                            wComplainantNickname = hdr.wComplainantNickname,
+                            wComplainantTitle = hdr.wComplainantTitle,
+                            wComplainantTel = hdr.wComplainantTel,
+                            wType = hdr.wType,
+                            wChannel = hdr.wChannel,
+                            wReceivedBy = hdr.wReceivedBy,
+                            wReceivedDeptCd = hdr.wReceivedDeptCd,
+                            wReceivedLocation = hdr.wReceivedLocation,
+                            wComplaintBy = hdr.wComplainBy,
+                            wComplainDeptCd = hdr.wComplainDeptCd,
+                            wComplainLocation = hdr.wComplainLocation,
+                            wComplainCompNo = hdr.wComplainCompNo,
+                            wContent = hdr.wContent,
+                            wComplaintStatus = hdr.wComplaintStatus,
+                            wCancelRemark = hdr.wCancelRemark,
+                            wUpdBy = hdr.wUpdBy
+                        });
+
+                        List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg);
+                        if (_dtlLst != null && _dtlLst.Count > 0) {
+                            foreach (SC_GetComplaintFollowByComplaintRidResult _rc in _dtlLst) {
+                                _rtn.Follow_Data.Add(new FollowList_Data() {
+                                    RowID = _rc.RowID,
+                                    wTranDt = _rc.wTranDt,
+                                    wFollowBy = _rc.wFollowBy,
+                                    wFollowDeptCd = _rc.wFollowDeptCd,
+                                    wContent = _rc.wContent,
+                                    wSolveContent = _rc.wSolveContent,
+                                    wPreventContent = _rc.wPreventContent,
+                                    wStatus = _rc.wStatus,
+                                    wUpdBy = _rc.wUpdBy
+                                });
+                            }
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
         /// <summary>
         /// 3.1 Set Group Advice And Requirement (CRM) 集團意見及需求
         /// </summary>
@@ -1336,6 +1479,16 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "CRM - Missing Complaint_Data";
                             _isValid = false;
+                        } else if (string.IsNullOrEmpty(_rt.Complaint_Data.FirstOrDefault().wReceivedDeptCd) && _rt.Complaint_Data.FirstOrDefault().wReceivedBy > 0) {
+                            _rtn.wMsgNo = 323;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "CRM - Missing Received Department Code for Received Staff";
+                            _isValid = false;
+                        } else if (string.IsNullOrEmpty(_rt.Complaint_Data.FirstOrDefault().wComplainDeptCd) && _rt.Complaint_Data.FirstOrDefault().wComplainBy > 0) {
+                            _rtn.wMsgNo = 324;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "CRM - Missing Complaint Department Code for Complaint Staff";
+                            _isValid = false;
                         } else if (_rt.Follow_Data != null) {
                             foreach (SC_ComplaintFollowModel rc in _rt.Follow_Data) {
                                 if (!_commonStatus.Contains(rc.wStatus)) {
@@ -1343,6 +1496,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                     _rtn.wSuccess = false;
                                     _rtn.wMsg += "Invalid A/T" + " - wStatus";
                                     _isValid = false;
+                                    break;
+                                } else if (string.IsNullOrEmpty(rc.wFollowDeptCd) && rc.wFollowBy > 0) {
+                                    _rtn.wMsgNo = 325;
+                                    _rtn.wSuccess = false;
+                                    _rtn.wMsg += "CRM - Missing Follow up Department Code for Follow Staff";
+                                    _isValid = false;
+                                    break;
                                 }
                             }
                         }
@@ -1385,6 +1545,70 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
             }
         }
+
+
+        //-------------------------------------------------------------------------------------------------
+        // 10.1 GetCaller Info
+        //[HttpPost]
+        //public SC_GetCallerInfoRtn GetCallerInfo(string pData) {
+        //    SC_GetCallerInfoRtn _rtn = new SC_GetCallerInfoRtn();
+        //    bool _isValid = true;
+        //    try {
+
+        //        SC_GetCallerInfoRt _rp = JsonConvert.DeserializeObject<SC_GetCallerInfoRt>(pData);
+
+        //        //checking parameters
+        //        if (_rp != null) {
+        //            if (string.IsNullOrEmpty(_rp.pDialCode)) {
+        //                _rtn.wMsgNo = 1;
+        //                _rtn.wMsg += "Missing parameter: DialCode";
+        //                _isValid = false;
+        //            }
+        //            if (string.IsNullOrEmpty(_rp.pTel)) {
+        //                _rtn.wMsgNo = 2;
+        //                _rtn.wMsg += "Missing parameter: Tel";
+        //                _isValid = false;
+        //            }
+
+        //            if (string.IsNullOrEmpty(_rp.plicense_key)) {
+        //                _rtn.wMsgNo = 3;
+        //                _rtn.wMsg += "Missing parameter: license_key";
+        //                _isValid = false;
+        //            } else if (_rp.plicense_key != "21ed2f79-d060-4620-81c6-d4d84c0a317f") {
+        //                _rtn.wMsgNo = 4;
+        //                _rtn.wMsg += "license_key not match";
+        //                _isValid = false;
+        //            }
+        //        } else if (_rp == null) {
+        //            _rtn.wMsgNo = 3;
+        //            _rtn.wMsg += "Missing All parameters;";
+        //            _isValid = false;
+        //        }
+        //        if (_isValid) {
+        //            List<SC_GetCallerInfoResult> _resultLst = _webApiInfo.SC_GetCallerInfo(_rp, ref __errNo, ref __errMsg);
+        //            if (_resultLst != null && _resultLst.Count() > 0) {
+
+        //                SC_GetCallerInfoResult _result = _resultLst.FirstOrDefault();
+        //                _rtn.wAgentCodeIn = _result.wAgentCodeIn;
+        //                _rtn.wAgentCode_Display = _result.wAgentCode_Display;
+        //                _rtn.wAgentCode = _result.wAgentCode;
+        //                _rtn.wCName = _result.wCName;
+        //                _rtn.wNickName = _result.wNickName;
+        //                _rtn.wMsgNo = __errNo ?? 0;
+        //                _rtn.wMsg = __errMsg;
+        //            } else {
+        //                _rtn.wMsgNo = 998;
+        //                _rtn.wMsg += "No Record";
+        //            }
+        //        }
+
+        //    } catch (Exception ex) {
+        //        _rtn.wMsgNo = 9999;
+        //        _rtn.wMsg += ex.Message;
+        //    }
+        //    return _rtn;
+        //}
+
 
         private string Convert_10K(decimal? pvalue) {
             return ((decimal)new Amount10kConvertor().Convert(pvalue ?? 0, null, null, null)).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT);

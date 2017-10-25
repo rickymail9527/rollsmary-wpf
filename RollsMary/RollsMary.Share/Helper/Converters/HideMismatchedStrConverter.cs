@@ -10,7 +10,6 @@ namespace RollsMary.Share.Helper.Converters {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
             if (value == null || parameter == null || string.IsNullOrEmpty(value.ToString()))
                 return Visibility.Visible;
-
             if (parameter.ToString().Contains(value.ToString()))
                 return Visibility.Visible;
             else

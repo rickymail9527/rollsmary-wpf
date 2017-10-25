@@ -1,7 +1,4 @@
-﻿
-
-
---預訂編號 (default null)
+﻿--預訂編號 (default null)
 --航班時間開始 (default 今天, not allow null)
 --航班時間結束 (default 今天, not allow null)
 --扣數日期開始 (default 今天, not allow null)
@@ -100,7 +97,7 @@ AS
         SET @pFollowUpDeptCd = ISNULL(@pFollowUpDeptCd, '');
         SET @pRefNo = ISNULL(@pRefNo, '');
         SET @pBookingLocation = ISNULL(@pBookingLocation, '');
-        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '|wDebitDt_DESC|'
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
                           ELSE @pSort
                      END;
         SET @pLangCd = LOWER(ISNULL(@pLangCd, 'zh-tw'));
@@ -159,7 +156,7 @@ AS
                                      ELSE mec.wCName
                                 END AS wEventCodeByName
                        FROM     [dbo].eBookingHeli ebh
-                                INNER JOIN dbo.eBooking eb ON eb.RowID = ebh.wBookingRid
+                                INNER JOIN dbo.eBooking eb ON eb.RowID = ebh.wBookingRid --AND ebh.wStatus = 'A'
                                 INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid
                                 LEFT JOIN dbo.mRoute r ON r.RowID = ebh.wRouteRid
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
@@ -219,18 +216,10 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY CASE WHEN CHARINDEX('|wTicketNo_DESC|', @pSort) = 1 THEN tResult.wTicketNo
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wDebitDt
                      END DESC ,
-                    CASE WHEN CHARINDEX('|wTicketNo|', @pSort) = 1 THEN tResult.wTicketNo
-                    END ,
-                    CASE WHEN CHARINDEX('|wDebitDt_DESC|', @pSort) = 1 THEN tResult.wDebitDt
-                    END DESC ,
-                    CASE WHEN CHARINDEX('|wDebitDt|', @pSort) = 1 THEN tResult.wDebitDt
-                    END ,
-                    CASE WHEN CHARINDEX('|wDepartDt_DESC|', @pSort) = 1 THEN tResult.wDepartDt
-                    END DESC ,
-                    CASE WHEN CHARINDEX('|wDepartDt|', @pSort) = 1 THEN tResult.wDepartDt
-                    END
+                    CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wTicketNo
+                    END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		   FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );

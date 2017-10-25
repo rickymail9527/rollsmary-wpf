@@ -31,8 +31,10 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
-
-
+            <converter:LocationCodeToTitleConverter x:Key="LocationCodeToTitleConverter" />
+            <converter:StatusListToStrConverter x:Key="StatusListToStrConverter" />
+            <converter:SumValue10KConverter x:Key="SumValue10KConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <buc:UcBusyCtrl x:Key="BusyCtrl1" />
             <buc:UcBusyCtrl x:Key="BusyCtrl2" />
             <buc:UcBusyCtrl x:Key="BusyCtrl3" />
@@ -48,6 +50,7 @@
             <buc:UcBusyCtrl x:Key="BusyCtrl_CreditStatus_V2" />
             <buc:UcBusyCtrl x:Key="BusyCtrl_MDBoss" />
             <buc:UcBusyCtrl x:Key="BusyCtrl_AgentRelatedDoc" />
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <Style x:Key="BorderStyle_Header_Summary" TargetType="Border" BasedOn="{StaticResource BorderStyle_Header}">
                 <Setter Property="Cursor" Value="Hand" />
             </Style>
@@ -148,7 +151,7 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="ToggleButton">
                             <Grid Background="{TemplateBinding Background}">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.FontWeight="Light" />
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -161,6 +164,34 @@
                     <Trigger Property="IsMouseOver" Value="True">
                         <Setter Property="Background" Value="{StaticResource Brush_ToggleButton_Over}" />
                         <Setter Property="Cursor" Value="Hand" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="ToggleButtonIndicatorStyle" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+                <Setter Property="MinWidth" Value="80" />
+                <Setter Property="Background" Value="#FF0000" />
+                <Setter Property="Foreground" Value="#FFFFFF" />
+                <Setter Property="Content" Value="{x:Static lang:Lang.wNotActivated}" />
+
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Grid Background="{TemplateBinding Background}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+
+                <Style.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Background" Value="#04B404" />
+                        <Setter Property="Content" Value="{x:Static lang:Lang.wActivated}" />
+                    </Trigger>
+                    <Trigger Property="IsChecked" Value="False">
+                        <Setter Property="Background" Value="#FF0000" />
+                        <Setter Property="Content" Value="{x:Static lang:Lang.wNotActivated}" />
                     </Trigger>
                 </Style.Triggers>
             </Style>
@@ -248,7 +279,7 @@
                 </Grid>
                 <!-- 未設密碼 -->
                 <!--
-                <Border Visibility="{Binding Path=AgentSummaryData.wHasIVRPwd, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='N'}" Margin="5,6,0,2" VerticalAlignment="Top">
+                <Border Visibility="{Binding Path=AgentSummaryData.wHasIVRPwd, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}" Margin="5,6,0,2" VerticalAlignment="Top">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                             <GradientStop Color="#E51400" Offset="0" />
@@ -260,7 +291,7 @@
                 -->
                 <!-- 不活躍 -->
                 <!--
-                <Border Visibility="{Binding Path=AgentSummaryData.wStatus, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='I'}" Margin="5,6,0,2" VerticalAlignment="Top">
+                <Border Visibility="{Binding Path=AgentSummaryData.wStatus, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='I'}" Margin="5,6,0,2" VerticalAlignment="Top">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                             <GradientStop Color="#E51400" Offset="0" />
@@ -272,7 +303,7 @@
                 -->
                 <!-- 停M -->
                 <!--
-                <Border Visibility="{Binding Path=AgentSummaryData.wStopM, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='Y'}" Margin="5,6,0,2" VerticalAlignment="Top">
+                <Border Visibility="{Binding Path=AgentSummaryData.wStopM, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" Margin="5,6,0,2" VerticalAlignment="Top">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                             <GradientStop Color="#E51400" Offset="0" />
@@ -284,7 +315,7 @@
                 -->
                 <!-- 停佣 -->
                 <!--
-                <Border Visibility="{Binding Path=AgentSummaryData.wStopSettleTran, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='Y'}" Margin="5,6,0,2" VerticalAlignment="Top">
+                <Border Visibility="{Binding Path=AgentSummaryData.wStopSettleTran, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" Margin="5,6,0,2" VerticalAlignment="Top">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                             <GradientStop Color="#E51400" Offset="0" />
@@ -296,7 +327,7 @@
                 -->
                 <!-- 直接授信 -->
                 <!--
-                <Border Visibility="{Binding Path=AgentSummaryData.wIsDirectCreditAcc, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='Y'}" Margin="5,6,0,2" VerticalAlignment="Top">
+                <Border Visibility="{Binding Path=AgentSummaryData.wIsDirectCreditAcc, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" Margin="5,6,0,2" VerticalAlignment="Top">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                             <GradientStop Color="#E51400" Offset="0" />
@@ -429,27 +460,29 @@
             </StackPanel>
 
             <StackPanel DockPanel.Dock="Top" VerticalAlignment="Center" HorizontalAlignment="Right" Visibility="{Binding ShowAgentSummaryAuthButton, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal" Margin="0,2,0,0">
-                <Button Visibility="{Binding VisAuthentication,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=IVR}"
+                <ToggleButton
+                            IsChecked="{Binding Path=IsActivated}" Style="{StaticResource ToggleButtonIndicatorStyle}" Margin="2,0,0,0" Command="{Binding ShowIVRStatusCommand}" />
+                <Button Visibility="{Binding VisAuthentication,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=IVR}"
                             Content="{x:Static lang:Lang.global_fnAuthentication}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding AuthCommand}" />
-                <Button Visibility="{Binding VisEditAgent,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=AGENTLST}"
+                <Button Visibility="{Binding VisEditAgent,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTLST}"
                             Content="{x:Static lang:Lang.global_fnEditAgent}" Padding="5" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding EditAgentCommand}" />
-                <Button Visibility="{Binding VisEditAgent,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=AGENTLST}"
+                <Button Visibility="{Binding VisEditAgent,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTLST}"
                             Content="{x:Static lang:Lang.global_fnEditAgentExt}" Padding="5" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding EditAgentExtCommand}" />
-                <Button Visibility="{Binding VisEditAgent,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=AGENTIDENTITYLST}"
+                <Button Visibility="{Binding VisEditAgent,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTIDENTITYLST}"
                             Content="{x:Static lang:Lang.typeAGENTIDENTITYLST_Core}" Padding="5" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding EditAgentIDCommand}" />
-                <Button Visibility="{Binding VisNewUnderAgent,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=AGENTLST}"
+                <Button Visibility="{Binding VisNewUnderAgent,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTLST}"
                             Content="{x:Static lang:Lang.global_fnNewUnderAgent}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding NewUnderAgentCommand}" />
-                <Button Visibility="{Binding VisNewAuthorize,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=AGENTLST}"
+                <Button Visibility="{Binding VisNewAuthorize,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTLST}"
                             Content="{x:Static lang:Lang.global_fnNewAuthorize}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding NewAuthorizeCommand}" />
-                <Button Visibility="{Binding VisWithdrawChipBook,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=FINANCIAL_CENTRE}"
+                <Button Visibility="{Binding VisWithdrawChipBook,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=FINANCIAL_CENTRE}"
                             Content="{x:Static lang:Lang.global_fnWithdrawChipBook}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding Call_FinancialCentreCommand}" />
-                <Button Visibility="{Binding VisGroupMarkerInfo,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=GROUP_MARKER_INFO}"
+                <Button Visibility="{Binding VisGroupMarkerInfo,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=GROUP_MARKER_INFO}"
                             Content="{x:Static lang:Lang.global_fnGroupMarkerInfo}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding Call_GroupMarkerInfoCommand}" />
-                <Button Visibility="{Binding VisNewMarker,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=MARKERDTL}"
+                <Button Visibility="{Binding VisNewMarker,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKERDTL}"
                             Content="{x:Static lang:Lang.global_fnNewMarker}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding AddNewIOUCommand}" />
-                <Button Visibility="{Binding VisSettleTranInstant,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=SETTLEINSTANT}"
+                <Button Visibility="{Binding VisSettleTranInstant,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=SETTLEINSTANT}"
                             Content="{x:Static lang:Lang.global_fnSettleTranInstant}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding SettleTranCommand}" />
-                <Button Visibility="{Binding VisStoreCTransferTo,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=POPUPSTORECTRANSFERTO}"
+                <Button Visibility="{Binding VisStoreCTransferTo,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=POPUPSTORECTRANSFERTO}"
                             Content="{x:Static lang:Lang.global_fnStoreCTransferTo}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,27,0" Width="107" Command="{Binding StoreCTransferToCommand}" />
                 <Button Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Width="25" MinWidth="25" Command="{Binding ShowAdvButtonCommand}" Visibility="{Binding VisShowAdvButton}">
                     <Image Source="/RollsMary.Share;Component/Resources/images/white_down_arr_11x6.png" Width="11" Height="6" />
@@ -460,7 +493,7 @@
                     <Button Visibility="{Binding ShowAddNewBook, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnNewChipTranBook}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />
                     <Button Visibility="{Binding ShowStoreCTransferTo, Converter={StaticResource BoolToVisibilityConverter}}" Content="{x:Static lang:Lang.global_fnStoreCTransferTo}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" />-->
 
-                <Button Visibility="{Binding VisCreateLIMO,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=LIMOBOOKING}"
+                <Button Visibility="{Binding VisCreateLIMO,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=LIMOBOOKING}"
                             Content="{x:Static lang:Lang.typeLIMOBOOKING_Core}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding CreateLIMOBookingCommand}" />
                 <Button Visibility="{Binding VisNewExp}"
                             Content="{x:Static lang:Lang.global_fnNewExp}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding AddNewExpCommand}" />
@@ -470,9 +503,9 @@
                             Content="{x:Static lang:Lang.global_fnLatestSalary}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding LatestSalaryCommand}" />
                 <Button Visibility="{Binding VisNew2ndShareHolderGroup}"
                             Content="{x:Static lang:Lang.global_fnNew2ndShareHolderGroup}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Width="130" Command="{Binding New2ndShareHolderGroupCommand}" />
-                <Button Visibility="{Binding VisChipTranConvert,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=CHIPTRAN_CONVERT}"
+                <Button Visibility="{Binding VisChipTranConvert,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=CHIPTRAN_CONVERT}"
                             Content="{x:Static lang:Lang.txtCHIPTRAN_CONVERT}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Width="100" Command="{Binding ChipTranConvertCommand}" />
-                <Button Visibility="{Binding VisChipTranCurrExchange,Converter={StaticResource VisRoleFunctionToVisibilityConverter}, ConverterParameter=CHIPTRANCURREXCHANGE}"
+                <Button Visibility="{Binding VisChipTranCurrExchange,Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=CHIPTRANCURREXCHANGE}"
                             Content="{x:Static lang:Lang.txtCHIPTRANCURREXCHANGE}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,27,0" Command="{Binding ChipTranCurrExchangeCommand}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="-380,0,0,0">
@@ -561,7 +594,7 @@
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wCName}" />
-                                        <TextBlock Style="{StaticResource TextStyle_Data}"  Foreground="DarkRed" Margin="20,0,0,0" Text="{Binding Path=AgentSummary_MDBoss.wNickName, StringFormat=' ({0})'}" Visibility="{Binding Path=AgentSummary_MDBoss.wNickName, Converter={StaticResource HideEmptyStrConverter}}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Data}"  Foreground="DarkRed" Margin="20,0,0,0" Text="{Binding Path=AgentSummary_MDBoss.wNickName, StringFormat=' ({0})'}" Visibility="{Binding Path=AgentSummary_MDBoss.wNickName, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -612,7 +645,9 @@
                             <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wSex, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" HorizontalAlignment="Center" Width="40" Foreground="{Binding Path=wSex, Converter={StaticResource MatchedInBlueElseRedConverter}, ConverterParameter='M'}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" HorizontalAlignment="Center" Width="40" 
+                                                   Foreground="{Binding Path=wSex, 
+                                            Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource BlueColorBrush}, FalseValue={StaticResource RedColorBrush}}, ConverterParameter='M'}" />
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -807,6 +842,7 @@
 
                             <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
+                                    <!--<TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtAddress}" />-->
                                     <TextBlock Text="{x:Static lang:Lang.global_txtAddress}" Style="{StaticResource TextStyle_Path}">
                                         <TextBlock.InputBindings>
                                             <MouseBinding MouseAction="LeftClick" Command="{Binding ShowAddressCommand}"/>
@@ -837,6 +873,7 @@
 
                             <Border Grid.Row="3" Grid.Column="4" Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
+                                    <!--<TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtTelNo}" />-->
                                     <TextBlock Text="{x:Static lang:Lang.global_txtTelNo}" Style="{StaticResource TextStyle_Path}">
                                         <TextBlock.InputBindings>
                                             <MouseBinding MouseAction="LeftClick" Command="{Binding ShowTelNoCommand}"/>
@@ -879,7 +916,7 @@
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />
-                                        <TextBlock Style="{StaticResource TextStyle_Data}"  Foreground="DarkRed" Margin="20,0,0,0" Text="{Binding Path=AgentSummaryData.wNickName, StringFormat=' ({0})'}" Visibility="{Binding Path=AgentSummaryData.wNickName, Converter={StaticResource HideEmptyStrConverter}}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Data}"  Foreground="DarkRed" Margin="20,0,0,0" Text="{Binding Path=AgentSummaryData.wNickName, StringFormat=' ({0})'}" Visibility="{Binding Path=AgentSummaryData.wNickName, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -940,7 +977,9 @@
                             <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wSex, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" HorizontalAlignment="Center" Width="40" Foreground="{Binding Path=wSex, Converter={StaticResource MatchedInBlueElseRedConverter}, ConverterParameter='M'}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" HorizontalAlignment="Center" Width="40" 
+                                                   Foreground="{Binding Path=wSex, 
+                                            Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource BlueColorBrush}, FalseValue={StaticResource RedColorBrush}}, ConverterParameter='M'}" />
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -1051,7 +1090,7 @@
                                         </ItemsControl>
                                         <!--<Button x:Name="btnPopupFollowGroup1" Content="{Binding AgentSummaryData.wMainResponseStaff}" Style="{StaticResource FlatButtonStyle}"
                                                 HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding AgentSummaryData.wMainResponseStaff,Converter={StaticResource HideEmptyStrConverter}}">
+                                                Visibility="{Binding AgentSummaryData.wMainResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
                                             <Button.Triggers>
                                                 <EventTrigger RoutedEvent="Button.Click">
                                                     <BeginStoryboard>
@@ -1083,10 +1122,10 @@
                                                 </StackPanel>
                                             </Border>
                                         </Popup>
-                                        <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding AgentSummaryData.wBdGroup,Converter={StaticResource HideEmptyStrConverter}}" />
+                                        <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding AgentSummaryData.wBdGroup,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
                                         <Button x:Name="btnPopupFollowGroup2" Content="{Binding AgentSummaryData.wBdGroup}" Style="{StaticResource FlatButtonStyle}"
                                                 HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding AgentSummaryData.wBdGroup,Converter={StaticResource HideEmptyStrConverter}}">
+                                                Visibility="{Binding AgentSummaryData.wBdGroup,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
                                             <Button.Triggers>
                                                 <EventTrigger RoutedEvent="Button.Click">
                                                     <BeginStoryboard>
@@ -1118,10 +1157,10 @@
                                                 </StackPanel>
                                             </Border>
                                         </Popup>
-                                        <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding AgentSummaryData.wMarketResponseStaff,Converter={StaticResource HideEmptyStrConverter}}" />
+                                        <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding AgentSummaryData.wMarketResponseStaff,Converter={StaticResource BoolToVisibilityConverter}}" />
                                         <Button x:Name="btnPopupFollowGroup3" Content="{Binding AgentSummaryData.wMarketResponseStaff}" Style="{StaticResource FlatButtonStyle}"
                                                 HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding AgentSummaryData.wMarketResponseStaff,Converter={StaticResource HideEmptyStrConverter}}">
+                                                Visibility="{Binding AgentSummaryData.wMarketResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
                                             <Button.Triggers>
                                                 <EventTrigger RoutedEvent="Button.Click">
                                                     <BeginStoryboard>
@@ -1153,10 +1192,10 @@
                                                 </StackPanel>
                                             </Border>
                                         </Popup>
-                                        <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding AgentSummaryData.wOverseaResponseStaff,Converter={StaticResource HideEmptyStrConverter}}" />
+                                        <TextBlock Text=" | " VerticalAlignment="Center" Visibility="{Binding AgentSummaryData.wOverseaResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
                                         <Button x:Name="btnPopupFollowGroup4" Content="{Binding AgentSummaryData.wOverseaResponseStaff}" Style="{StaticResource FlatButtonStyle}"
                                                 HorizontalAlignment="Left" MinWidth="50" HorizontalContentAlignment="Left"
-                                                Visibility="{Binding AgentSummaryData.wOverseaResponseStaff,Converter={StaticResource HideEmptyStrConverter}}">
+                                                Visibility="{Binding AgentSummaryData.wOverseaResponseStaff,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
                                             <Button.Triggers>
                                                 <EventTrigger RoutedEvent="Button.Click">
                                                     <BeginStoryboard>
@@ -1248,7 +1287,7 @@
                                                     <GradientStop Color="#D61300" Offset="0.5" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" />
+                                            <TextBlock Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" />
                                         </Border>
                                         <Border Visibility="{Binding ShowShareInt, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
@@ -1292,7 +1331,7 @@
                                                     <GradientStop Color="#6839f4" Offset="0.5" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{Binding AgentSummaryData.wMarketLevelType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:MarketLevelTypeOptLst.Options}}" />
+                                            <TextBlock Text="{Binding AgentSummaryData.wMarketLevelType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MarketLevelTypeOptLst.Options}}" />
                                         </Border>
                                         <Border Visibility="{Binding ShowAgentTypeV2, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
@@ -1301,7 +1340,7 @@
                                                     <GradientStop Color="#EE65C9" Offset="0.5" />
                                                 </LinearGradientBrush>
                                             </Border.Background>
-                                            <TextBlock Text="{Binding wAgentTypeV2, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.AgentTypeV2Options}}" />
+                                            <TextBlock Text="{Binding wAgentTypeV2, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.AgentTypeV2Options}}" />
                                         </Border>
                                         <Border Visibility="{Binding ShowPatron, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
@@ -1412,7 +1451,7 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAuthIdentity}" DisplayMemberBinding="{Binding wAuthIdentity,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAuthIdentity}" DisplayMemberBinding="{Binding wAuthIdentity,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCName}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
@@ -1442,7 +1481,7 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtSex}" DisplayMemberBinding="{Binding wSex, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtSex}" DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtDateOfBirth}" DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtIDNo}" DisplayMemberBinding="{Binding wIDNo}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtEffectYearMth}" DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
@@ -1503,7 +1542,7 @@
                         <!--
                                                     <Button  Command="{Binding Path=DataContext.RemarkHisListCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                          CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_List}"
-                                                         Visibility="{Binding Source={x:Static g:LoginInfo.RoleFunctionList}, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTREMARKHISLST}" />
+                                                         Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTREMARKHISLST}" />
                                                 </DataTemplate>
                                             </GridViewColumn.HeaderTemplate>
                                             <GridViewColumn.CellTemplate>
@@ -1517,7 +1556,7 @@
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel Orientation="Horizontal">
-                                                        <Rectangle HorizontalAlignment="Center" Width="5" Fill="{Binding wImportance, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" Margin="0,0,5,0" />
+                                                        <Rectangle HorizontalAlignment="Center" Width="5" Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" Margin="0,0,5,0" />
                                                         <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap" />
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -1719,7 +1758,7 @@
                                                         <!--<Image Source="/RollsMary.Share;Component/Resources/images/blue_eye_21x11.png" Width="21" Height="11" />-->
                                                         <Button  Command="{Binding Path=DataContext.RemarkHisListCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                          CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_List}"
-                                                         Visibility="{Binding Source={x:Static g:LoginInfo.RoleFunctionList}, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTREMARKHISLST}" />
+                                                         Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTREMARKHISLST}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.HeaderTemplate>
                                                 <GridViewColumn.CellTemplate>
@@ -1733,8 +1772,8 @@
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <Rectangle HorizontalAlignment="Center" Width="5" Fill="{Binding wImportance, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" Margin="0,0,5,0" />
-                                                            <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap" MinWidth="500" MaxWidth="500" Foreground="{Binding wImportance, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
+                                                            <Rectangle HorizontalAlignment="Center" Width="5" Fill="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" Margin="0,0,5,0" />
+                                                            <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap" MinWidth="500" MaxWidth="500" Foreground="{Binding wImportance, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemarkImportanceLst.Options}}" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
@@ -1748,7 +1787,7 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                            <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.wDept}" DisplayMemberBinding="{Binding wDeptDesc}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtRemarkForFunc}">
@@ -2134,7 +2173,7 @@
                                              Text="{Binding AgentgentExpCreditData.wExpCreditAmt, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="False" />
 
                                 <!-- 停止消費 -->
-                                <Border Visibility="{Binding Path=AgentgentExpCreditData.wStopExp, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='Y'}" Margin="5,6,0,2" VerticalAlignment="Top">
+                                <Border Visibility="{Binding Path=AgentgentExpCreditData.wStopExp, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" Margin="5,6,0,2" VerticalAlignment="Top">
                                     <Border.Background>
                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                             <GradientStop Color="#E51400" Offset="0" />
@@ -2145,7 +2184,7 @@
                                 </Border>
 
                                 <!-- 消費自動轉帳 -->
-                                <Border Visibility="{Binding Path=AgentgentExpCreditData.wExpAutoPay, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='Y'}" Margin="5,6,0,2" VerticalAlignment="Top">
+                                <Border Visibility="{Binding Path=AgentgentExpCreditData.wExpAutoPay, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" Margin="5,6,0,2" VerticalAlignment="Top">
                                     <Border.Background>
                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                             <GradientStop Color="#E51400" Offset="0" />
@@ -2469,7 +2508,7 @@
                                         <Border Style="{StaticResource BorderStyle_Label}">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
                                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCreditAmtU}" />
-                                                <TextBlock Text="{Binding CI_CREDITAMTU.wURemark, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" Margin="-12,0,0,0" />
+                                                <TextBlock Text="{Binding CI_CREDITAMTU.wURemark, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" Margin="-12,0,0,0" />
                                             </StackPanel>
                                         </Border>
                                     </Border>
@@ -3562,7 +3601,7 @@
                                                 </StackPanel>
 
                                                 <DataTemplate.Triggers>
-                                                    <DataTrigger Binding="{Binding RowData.Row.wIsDirectCreditAcc, Converter={StaticResource CharYOrNToBoolConverter}}" Value="True" >
+                                                    <DataTrigger Binding="{Binding RowData.Row.wIsDirectCreditAcc, Converter={converter:BoolYNConverter}}" Value="True" >
                                                         <Setter TargetName="grid" Property="Background" Value="LightGreen" />
 
                                                     </DataTrigger>
@@ -3778,7 +3817,7 @@
                                           b:GridViewSort.PagerObj="{Binding ElementName=pvAllIOUTrace}">
                                 <b:ListViewEx.View>
                                     <GridView>
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtComp}" DisplayMemberBinding="{Binding wCompCName}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtRefNo}" CellTemplate="{StaticResource Template_IOURefNo}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wIOUTypeDesc}" />
@@ -3787,7 +3826,7 @@
                                         <GridViewColumn Header="" DisplayMemberBinding="{Binding wTypeDesc}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtHKAmount10k}" DisplayMemberBinding="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtIOUAmount_10K}" DisplayMemberBinding="{Binding wGroupAllTotal_Real, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}" CellTemplate="{StaticResource Template_Remark}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtUpdBy}" DisplayMemberBinding="{Binding wUserCName}" />
@@ -3847,12 +3886,12 @@
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCapitalRemark}" CellTemplate="{StaticResource Template_CapitalRemark}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtLeaveRemark}" CellTemplate="{StaticResource Template_LeaveRemark}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}" CellTemplate="{StaticResource Template_Remark}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wStartTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wEndTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wStartTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wEndTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wWinLossHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}" DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PlayTypeLst.Options}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}" DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeLst.Options}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtBPlayRefNo2}" DisplayMemberBinding="{Binding wRefNoBPlay}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCustWinLoss}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </GridView>
                                 </b:ListViewEx.View>
@@ -3943,7 +3982,7 @@
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCreditAmt}" DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtTempCreditAmt}" DisplayMemberBinding="{Binding wTempCreditAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}"  CellTemplate="{StaticResource Template_Remark}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCardType}" DisplayMemberBinding="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCardType}" DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCardType}" DisplayMemberBinding="{Binding wCardGroup}" />
                                     </GridView>
                                 </b:ListViewEx.View>
@@ -4162,7 +4201,7 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}"
-                                                        DisplayMemberBinding="{Binding wType,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:FileTypeLst.Options}}" />
+                                                        DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:FileTypeLst.Options}}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="200">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>

@@ -262,7 +262,7 @@ namespace CRM.Master.ViewModel {
                     SetRestaurantSettingResultData.wNoOfSeat = _result.wNoOfSeat;
                     SetRestaurantSettingResultData.wAwards = _result.wAwards;
                     Telephone = _result.wPhone;
-                    SetRestaurantSettingResultData.wRegion = _result.wRegionCode;
+                    SetRestaurantSettingResultData.wRegion = _result.wRegion;
                     if (!string.IsNullOrEmpty(SetRestaurantSettingResultData.wRegion) && RegionList != null && RegionList.Count > 0) {
                         SelectedRegion = RegionList.Where(dl => dl.Key == SetRestaurantSettingResultData.wRegion).FirstOrDefault();
                     }
@@ -379,7 +379,7 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (SetRestaurantSettingResultData.wPhone != _oldRestaurantSettingResult.wPhone)
                 return true;
-            else if (SetRestaurantSettingResultData.wRegion != _oldRestaurantSettingResult.wRegionCode)
+            else if (SetRestaurantSettingResultData.wRegion != _oldRestaurantSettingResult.wRegion)
                 return true;
             else if (SetRestaurantSettingResultData.wSeqNo != _oldRestaurantSettingResult.wSeqNo)
                 return true;

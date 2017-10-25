@@ -652,7 +652,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
             this.subReport1.Report = _subReport_point;
 
-            _subReport_point.SetParam(__LangCode);
+            _subReport_point.SetParam(__LangCode, __LangList);
             this.subReport1.Report.DataSource = __deductLst.Where(w => w.wDataType == "POINT").ToList();
             //Sub report 01
         }
@@ -663,7 +663,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
             this.subReport2.Report = _subReport_Comm;
 
-            _subReport_Comm.SetParam(__LangCode);
+            _subReport_Comm.SetParam(__LangCode, __LangList);
             this.subReport2.Report.DataSource = __deductLst.Where(w => w.wDataType == "COMM" || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").ToList();
             //Sub report 02
 

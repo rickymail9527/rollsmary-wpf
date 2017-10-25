@@ -11,5 +11,8 @@ namespace RollsMary.Data.RequestModels.Telebet {
         [DataMember]
         public long pTelebetTranDtlRid { get; set; }
 
+        [DataMember]
+        public string pIsEastBetNewFlow { get; set; }
+
     }
 }

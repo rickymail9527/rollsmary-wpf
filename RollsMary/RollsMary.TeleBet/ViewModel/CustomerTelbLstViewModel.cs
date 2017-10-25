@@ -139,6 +139,21 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private GetCustomerTelbResult SelectedCustomerTelbResult;
         private GetCustomerTelbV2Result SelectedCustomerTelbV2Result;
+
+        private decimal _wTotAmountPoint = 0;
+        public decimal wTotAmountPoint { get { return _wTotAmountPoint; } set { Set(() => wTotAmountPoint, ref _wTotAmountPoint, value); } }
+
+        private decimal _wTelbCreditAvaliable = 0;
+        public decimal wTelbCreditAvaliable { get { return _wTelbCreditAvaliable; } set { Set(() => wTelbCreditAvaliable, ref _wTelbCreditAvaliable, value); } }
+
+        private decimal _wCustChipTranTypeTB = 0;
+        public decimal wCustChipTranTypeTB { get { return _wCustChipTranTypeTB; } set { Set(() => wCustChipTranTypeTB, ref _wCustChipTranTypeTB, value); } }
+
+        private string __isEasyBetNewFlow;
+        public string IsEastBetNewFlow { get { return __isEasyBetNewFlow; } set { Set(() => IsEastBetNewFlow, ref __isEasyBetNewFlow, value); } }
+
+        private string __HideColumns = "";
+        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
         #endregion
 
         #region Command
@@ -235,6 +250,8 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         public override void Preload() {
+            IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
+            HideColumns = IsEastBetNewFlow == "Y" ? "3" : "";
             //if (ParamIn != null && ParamIn.bRt != null) {
             if (ParamIn != null) {
                 switch (ParamIn.bFunctionCd) {
@@ -410,7 +427,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     pRt.RowID = pData.RowID;
 
                     LoadCustomerTelebetBuyChipLog(pRt);
-
+                    LoadCustomerTelebetCredit(pData.RowID);
                 }
             } catch (Exception ex) {
                 throw ex;
@@ -444,6 +461,19 @@ namespace RollsMary.TeleBet.ViewModel {
             _rp = await _repository.GetCustomerTelebetBuyChipLog(pRt);
             CustomerTelebetBuyChipLogResult = new ObservableCollection<GetCustomerTelebetBuyChipLogResult>(_rp.wLst);
 
+        }
+
+        private async void LoadCustomerTelebetCredit(long pCustomerRid) {
+            GetCustomerTelbInfoRt _rt = new GetCustomerTelbInfoRt();
+            _rt.pCustomerRid = pCustomerRid;
+
+            GetCustomerTelbInfoRp _rp = new GetCustomerTelbInfoRp();
+            _rp = await _repository.GetCustomerTelbInfo(_rt);
+            if (_rp.wLst.Any()) {
+                wTotAmountPoint = _rp.wLst.Select(s => s.wAmountPoint).FirstOrDefault();
+                wTelbCreditAvaliable = _rp.wLst.Select(s => s.wTelbCreditAvaliable).FirstOrDefault() ?? 0;
+                wCustChipTranTypeTB = _rp.wLst.Select(s => s.wTelBChip).FirstOrDefault();
+            }
         }
 
         void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -544,7 +574,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     typeof(TelbEmptyPageView).FullName,
                     ViewModelCode.TELBEMPTYPAGE,
                     new FlowModel() {
-                        bFlowCd = "Telebet_V2",
+                        bFlowCd = IsEastBetNewFlow == "Y" ? "EasyBet" : "Telebet_V2",
                         bCompNo = LoginInfo.wCompNo,
                         bCageCodeIn = LoginInfo.wCageCodeIn,
                         pCustomerRid = ((GetCustomerTelbResult)pParam.bData).RowID,

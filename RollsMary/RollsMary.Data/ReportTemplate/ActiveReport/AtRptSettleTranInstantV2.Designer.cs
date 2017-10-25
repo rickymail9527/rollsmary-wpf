@@ -73,7 +73,7 @@
             this.wCommission = new DataDynamics.ActiveReports.TextBox();
             this.wCurTotDrink = new DataDynamics.ActiveReports.TextBox();
             this.wGlobalPoint_InForeignCurr = new DataDynamics.ActiveReports.TextBox();
-            this.wCageCName = new DataDynamics.ActiveReports.TextBox();
+            this.wCompCName = new DataDynamics.ActiveReports.TextBox();
             this.w_TotalRoll = new DataDynamics.ActiveReports.TextBox();
             this.wBFDrink = new DataDynamics.ActiveReports.TextBox();
             this.wCurTotExp = new DataDynamics.ActiveReports.TextBox();
@@ -96,6 +96,7 @@
             this.line52 = new DataDynamics.ActiveReports.Line();
             this.line53 = new DataDynamics.ActiveReports.Line();
             this.wCompNo = new DataDynamics.ActiveReports.TextBox();
+            this.wCageCodeIn = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
@@ -349,7 +350,6 @@
             this.line56 = new DataDynamics.ActiveReports.Line();
             this.line55 = new DataDynamics.ActiveReports.Line();
             this.line57 = new DataDynamics.ActiveReports.Line();
-            this.wCageCodeIn = new DataDynamics.ActiveReports.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.lblTotalComm)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblTotalRoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblMI_Comm)).BeginInit();
@@ -385,7 +385,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.wCommission)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCurTotDrink)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wGlobalPoint_InForeignCurr)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCageCName)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wCompCName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.w_TotalRoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wBFDrink)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCurTotExp)).BeginInit();
@@ -398,6 +398,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.wMI_Roll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wMI_Comm)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCompNo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wCageCodeIn)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkMthIntPoint_Philip_HKD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkTeleBetPoint_Viet_CNY)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkTeleBetPoint_Macau_Share_HKD)).BeginInit();
@@ -612,7 +613,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemark_2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemark_3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExpCard_Viet_CNY)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCageCodeIn)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -1206,7 +1206,7 @@
             this.wCommission,
             this.wCurTotDrink,
             this.wGlobalPoint_InForeignCurr,
-            this.wCageCName,
+            this.wCompCName,
             this.w_TotalRoll,
             this.wBFDrink,
             this.wCurTotExp,
@@ -1276,17 +1276,17 @@
             this.wGlobalPoint_InForeignCurr.Top = 0.723F;
             this.wGlobalPoint_InForeignCurr.Width = 0.987F;
             // 
-            // wCageCName
+            // wCompCName
             // 
-            this.wCageCName.DataField = "wCageCName";
-            this.wCageCName.Height = 0.242F;
-            this.wCageCName.Left = 0.06999999F;
-            this.wCageCName.Name = "wCageCName";
-            this.wCageCName.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
-            this.wCageCName.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
-            this.wCageCName.Text = "wCageCName\r\n";
-            this.wCageCName.Top = 0F;
-            this.wCageCName.Width = 1.294F;
+            this.wCompCName.DataField = "wCompCName";
+            this.wCompCName.Height = 0.242F;
+            this.wCompCName.Left = 0.06999999F;
+            this.wCompCName.Name = "wCompCName";
+            this.wCompCName.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
+            this.wCompCName.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
+            this.wCompCName.Text = "wCompCName";
+            this.wCompCName.Top = 0F;
+            this.wCompCName.Width = 1.294F;
             // 
             // w_TotalRoll
             // 
@@ -1589,6 +1589,20 @@
             this.wCompNo.Top = 0.481F;
             this.wCompNo.Visible = false;
             this.wCompNo.Width = 0.6300002F;
+            // 
+            // wCageCodeIn
+            // 
+            this.wCageCodeIn.DataField = "wCageCodeIn";
+            this.wCageCodeIn.Height = 0.242F;
+            this.wCageCodeIn.Left = 1.258F;
+            this.wCageCodeIn.Name = "wCageCodeIn";
+            this.wCageCodeIn.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
+            this.wCageCodeIn.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
+    "ddo-char-set: 1";
+            this.wCageCodeIn.Text = "wCageCodeIn";
+            this.wCageCodeIn.Top = 0.481F;
+            this.wCageCodeIn.Visible = false;
+            this.wCageCodeIn.Width = 0.6300002F;
             // 
             // pageFooter
             // 
@@ -4898,20 +4912,6 @@
             this.line57.Y1 = 0.984F;
             this.line57.Y2 = 0.984F;
             // 
-            // wCageCodeIn
-            // 
-            this.wCageCodeIn.DataField = "wCageCodeIn";
-            this.wCageCodeIn.Height = 0.242F;
-            this.wCageCodeIn.Left = 1.258F;
-            this.wCageCodeIn.Name = "wCageCodeIn";
-            this.wCageCodeIn.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
-            this.wCageCodeIn.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
-    "ddo-char-set: 1";
-            this.wCageCodeIn.Text = "wCageCodeIn";
-            this.wCageCodeIn.Top = 0.481F;
-            this.wCageCodeIn.Visible = false;
-            this.wCageCodeIn.Width = 0.6300002F;
-            // 
             // AtRptSettleTranInstantV2
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
@@ -4967,7 +4967,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.wCommission)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCurTotDrink)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wGlobalPoint_InForeignCurr)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCageCName)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wCompCName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.w_TotalRoll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wBFDrink)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCurTotExp)).EndInit();
@@ -4980,6 +4980,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.wMI_Roll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wMI_Comm)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCompNo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wCageCodeIn)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkMthIntPoint_Philip_HKD)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkTeleBetPoint_Viet_CNY)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkTeleBetPoint_Macau_Share_HKD)).EndInit();
@@ -5194,7 +5195,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemark_2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpRemark_3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExpCard_Viet_CNY)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCageCodeIn)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -5207,7 +5207,7 @@
         private DataDynamics.ActiveReports.TextBox textBox5;
         private DataDynamics.ActiveReports.TextBox textBox7;
         private DataDynamics.ActiveReports.TextBox textBox8;
-        private DataDynamics.ActiveReports.TextBox wCageCName;
+        private DataDynamics.ActiveReports.TextBox wCompCName;
         private DataDynamics.ActiveReports.TextBox w_TotalRoll;
         private DataDynamics.ActiveReports.TextBox wC_Comm;
         private DataDynamics.ActiveReports.TextBox wBFDrink;

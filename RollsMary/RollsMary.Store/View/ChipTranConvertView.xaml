@@ -11,12 +11,15 @@
         xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         mc:Ignorable="d ignore">
 
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Text="{x:Static lang:Lang.txtCHIPTRAN_CONVERT}" Style="{StaticResource TextStyle_ModuleHeader}"/>
@@ -111,7 +114,7 @@
                                     <b:ListViewEx.View>
                                         <GridView>
                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCageCName}" DisplayMemberBinding="{Binding wCageCName}" Width="100" />
-                                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtChipTranTypeB_10K}" DisplayMemberBinding="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.txtStore_Cash10K}" DisplayMemberBinding="{Binding wBAmount_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  />
                                             <GridViewColumn Header="{x:Static lang:Lang.txtStore_Win10K}" DisplayMemberBinding="{Binding wBAmount_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
@@ -119,7 +122,7 @@
                                             <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <b:TextBoxEx Text="{Binding wWithdrawAmt, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="150"
+                                                        <b:TextBoxEx Text="{Binding wWithdrawAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="150"
                                                                              IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}" MinTextValue="0"/>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>

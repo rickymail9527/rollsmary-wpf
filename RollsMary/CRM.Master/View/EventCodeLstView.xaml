@@ -1,24 +1,18 @@
-﻿<local:BaseCore x:Class="CRM.Master.View.EventCodeLstView"
-         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:ignore="http://www.ignore.com"
-        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-        mc:Ignorable="d ignore" >
+﻿<local:BaseCore
+    x:Class="CRM.Master.View.EventCodeLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries>
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
             </ResourceDictionary>
@@ -26,58 +20,77 @@
         <AdornerDecorator>
             <DockPanel>
                 <DockPanel.Resources>
-                    <convert:CRMStatusConverter x:Key="StatusConverterKey" />
-                    <convert:CRMDateConverter x:Key="DateConverterKey" />
-                    <convert:CRMDateTimeConverter x:Key="DateTimeConverterKey" />
-                    <convert:CRMStatusIsDisable  x:Key="CRMStatusIsDisableKey"/>
-                    <convert:CRMFerryTicketIsDisableStatusConverter  x:Key="CRMFerryTicketIsDisableStatusConverterKey"/>
+                    <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                    <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
                 </DockPanel.Resources>
-                <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeEVENTCODELST_Core}"  Style="{StaticResource TextStyle_ModuleHeader}"/>
-                <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />
+                <TextBlock
+                    DockPanel.Dock="Top"
+                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Text="{x:Static lang:Lang.typeEVENTCODELST_Core}" />
+                <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
                 <StackPanel DockPanel.Dock="Bottom">
-                    <uc:UcPagerView x:Name="pvEventCode" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+                    <uc:UcPagerView
+                        x:Name="pvEventCode"
+                        HorizontalAlignment="Right"
+                        DataContext="{Binding UcPagerVM}" />
                 </StackPanel>
-                <b:ListViewEx x:Name="lvEventCode"  
-                              ItemsSource="{Binding EventCodeResultData}"
-                              SelectionMode="Single" Tag="EventCodeData"                           
-                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                              b:GridViewSort.DataSort="True"
-                              b:GridViewSort.PagerObj="{Binding ElementName=lvEventCode}"
-                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
-                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                              VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                <b:ListViewEx
+                    x:Name="lvEventCode"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    b:GridViewSort.DataSort="True"
+                    b:GridViewSort.PagerObj="{Binding ElementName=lvEventCode}"
+                    ItemsSource="{Binding EventCodeResultData}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single"
+                    Tag="EventCodeData">
                     <b:ListViewEx.View>
                         <GridView>
                             <GridViewColumn Header="">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
-                                            <Button Command="{Binding Path=DataContext.editEventCode, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                            <Button Command="{Binding Path=DataContext.removeEventCode, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"/>
+                                            <Button
+                                                Command="{Binding Path=DataContext.editEventCode, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <Button
+                                                Command="{Binding Path=DataContext.removeEventCode, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                CommandParameter="{Binding}"
+                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Header="{x:Static lang:Lang.wEventCode}" DisplayMemberBinding="{Binding wEventCode}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wChineseEventName}" DisplayMemberBinding="{Binding wCName}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wEnglishEventName}" DisplayMemberBinding="{Binding wEName}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wRegion}" DisplayMemberBinding="{Binding wRegionName}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wStartDate}" DisplayMemberBinding="{Binding wStartDt,Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wEndDate}" DisplayMemberBinding="{Binding wEndDt,Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wYear}" DisplayMemberBinding="{Binding wYear}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wEventCode}" Header="{x:Static lang:Lang.wEventCode}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wChineseEventName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wEName}" Header="{x:Static lang:Lang.wEnglishEventName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRegion, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='REGION'}" Header="{x:Static lang:Lang.wRegion}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wStartDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wStartDate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wEndDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wEndDate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wYear}" Header="{x:Static lang:Lang.wYear}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wRemarks}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock HorizontalAlignment="Left"  Width="300"  Text="{Binding wRemark}" TextWrapping="Wrap"/>
+                                        <TextBlock
+                                            Width="300"
+                                            HorizontalAlignment="Left"
+                                            Text="{Binding wRemark}"
+                                            TextWrapping="Wrap" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}" b:GridViewSort.PropertyName="wUpdByCName"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMMON_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCrtDt}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wUpdByCName"
+                                DisplayMemberBinding="{Binding wUpdByCName}"
+                                Header="{x:Static lang:Lang.wUpdBy}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

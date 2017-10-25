@@ -73,7 +73,7 @@ AS
         SET @pExpenseSubType = ISNULL(@pExpenseSubType, 0);
         SET @pRefNo = ISNULL(@pRefNo, '');
         SET @pReqAgentCodeIn = ISNULL(@pReqAgentCodeIn, '');
-        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '|wDebitDt_DESC|'
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
                           ELSE @pSort
                      END;
         SET @pPageSize = ISNULL(@pPageSize, 999);
@@ -182,14 +182,10 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY CASE WHEN CHARINDEX('|wRefNo_DESC|', @pSort) = 1 THEN tResult.wRefNo
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wDebitDt
                      END DESC ,
-                    CASE WHEN CHARINDEX('|wRefNo|', @pSort) = 1 THEN tResult.wRefNo
-                    END ,
-                    CASE WHEN CHARINDEX('|wDebitDt_DESC|', @pSort) = 1 THEN tResult.wDebitDt
-                    END DESC ,
-                    CASE WHEN CHARINDEX('|wDebitDt|', @pSort) = 1 THEN tResult.wDebitDt
-                    END
+                    CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
+                    END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );

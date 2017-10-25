@@ -150,8 +150,8 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wTranType}"  >
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding wTranType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:TranTypeLst.Options}}" 
-                                                   Foreground="{Binding wTranType, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:TranTypeLst.Options}}" />
+                                            <TextBlock Text="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TranTypeLst.Options}}" 
+                                                   Foreground="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TranTypeLst.Options}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -161,10 +161,10 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wCustName}" DisplayMemberBinding="{Binding wCustName}" />
 
 
-                                <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.txtPenaltyRtnAmount10k}" DisplayMemberBinding="{Binding wPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                <GridViewColumn Header="{x:Static lang:Lang.wTranType}" DisplayMemberBinding="{Binding wSubType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ChipStoreTypeLst.Options_ALL}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wTranType}" DisplayMemberBinding="{Binding wSubType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipStoreTypeLst.Options_ALL}}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wRefNo}" CellTemplate="{StaticResource Template_IOURefNo}" />
 
                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>

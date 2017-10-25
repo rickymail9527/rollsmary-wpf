@@ -118,7 +118,7 @@
                             SelectedValuePath="Key">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
-                                    <i:InvokeCommandAction Command="{Binding Path=GetRegionSelectedCommand}" CommandParameter="{Binding HotelResultData.wRegion}" />
+                                    <i:InvokeCommandAction Command="{Binding Path=GetRegionSelectedCommand}" CommandParameter="{Binding HotelResultData.wLocation}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                         </ComboBox>

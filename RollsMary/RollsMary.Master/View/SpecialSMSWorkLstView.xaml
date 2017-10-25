@@ -102,7 +102,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>-->
 
-                        <GridViewColumn DisplayMemberBinding="{Binding wUserType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SMSSendTypeLst.Options}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wUserType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SMSSendTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.txtSMSSendType}" />
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wSMSGrp}" 
                                                     Header="{x:Static lang:Lang.wCurrCName_AgentSummary}" />-->
@@ -128,7 +128,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:SpecialSMSStatus.Options}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SpecialSMSStatus.Options}}"/>
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

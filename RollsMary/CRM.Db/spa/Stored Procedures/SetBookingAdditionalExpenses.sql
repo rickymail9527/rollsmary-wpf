@@ -78,8 +78,8 @@ AS
 		);  
 		-- Aloha bad method, say need to update here
         UPDATE  #sDataSet_SetAdditionalExpense
-        SET     wBookingRid = @pBookingRid
-        WHERE   wBookingRid <= 0;
+        SET     wBookingRefRid = @pBookingRid
+        WHERE   wBookingRefRid <= 0;
 /*
 			--- Additional Required Field Validation Start
 			DECLARE @errorMsg varchar(max);	
@@ -100,6 +100,9 @@ AS
 		--getting mSysTable value  
 		--getting currency, period, mCompany ...  
 		-- print 'i am idetified';  
+
+		IF @pActionType = 'U' AND EXISTS( SELECT 1 FROM dbo.eAdditionalExpense AS ae INNER JOIN #sDataSet_SetAdditionalExpense AS dae ON ae.wBookingRefRid = dae.wBookingRefRid AND ae.wBookingStatus != 'P' AND dae.wBookingStatus = 'P')
+			THROW 50001, N'記錄已經完成，不能改為處理中', 1;
 
         BEGIN TRY
 		    -- Try to make the transaction scope as small as possible to reduce locking
@@ -238,7 +241,7 @@ AS
                                                         wTotSetAmt = 0 ,
                                                         wUpdBy = tmp.wUpdBy ,
                                                         wUpdDt = @vNow ,
-                                                        wRefRid = tmp.wBookingRefRid ,
+                                                        wRefRid = 0,
                                                         wReferId = tmp.wBookingRefRid ,
                                                         wExpSite = '' ,
                                                         wReferUpdBy = '' ,
@@ -317,7 +320,7 @@ AS
 			---------------------------------------------------------------------------------------------
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetAdditionalExpense tmp
-                                INNER JOIN dbo.eAdditionalExpense ae ON tmp.wBookingRid = ae.wBookingRid
+                                INNER JOIN dbo.eAdditionalExpense ae ON tmp.wBookingRefRid = ae.wBookingRefRid
                         WHERE   ( ( tmp.wBookingStatus = 'C'
                                     AND ISNULL(ae.wBookingStatus, 'P') != 'C'
                                   )
@@ -328,9 +331,9 @@ AS
                                 AND tmp.wPaymentMethod = 'GC' )
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
-                                                tmp.wBookingRid AS wRefBookingRid ,
+                                                tmp.wBookingRefRid AS wRefBookingRid ,
                                                 'eBooking' AS wRefTableName ,
-                                                tmp.wBookingRid AS wRefTableRid ,
+                                                tmp.wBookingRefRid AS wRefTableRid ,
                                                 tmp.wBookingStatus AS wOriActionType ,
                                                 b.wReqCounterRid AS wReqCounterRid ,
                                                 sc.wRollexCompNo AS wCompNo ,
@@ -364,14 +367,18 @@ AS
                                                           --AND ISNULL(g.wRefTableRid, 0) <= 0 
                                                           THEN 'I'
                                                      ELSE 'U'
-                                                END AS RecordState
+                                                END AS RecordState ,
+												b.wGiftReasonCd AS wReasonCd ,
+                                                CASE WHEN ( g.RowID IS NOT NULL ) THEN g.wIsReceived
+                                                     ELSE 'N'
+                                                END AS wIsReceived
                                        FROM     #sDataSet_SetAdditionalExpense tmp
-                                                INNER JOIN dbo.eAdditionalExpense ae ON tmp.wBookingRid = ae.wBookingRid
+                                                INNER JOIN dbo.eAdditionalExpense ae ON tmp.wBookingRefRid = ae.wBookingRefRid
                                                                                         AND ae.wStatus = 'A'
                                                                                         AND tmp.wPaymentMethod = 'GC'
-                                                INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid
+                                                INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRefRid
                                                 INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
-                                                LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRid
+                                                LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRefRid
                                                                      AND g.wStatus = 'A'
                                                 INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = b.wApprovalAgentCodeIn
                                                                                      AND a.wStatus = 'A'

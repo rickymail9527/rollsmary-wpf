@@ -224,6 +224,7 @@ namespace RollsMary.Enquiry.ViewModel {
                 pAgentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn ?? "",
                 pAgentCodeIn_CompRelate = __spvm.UcAgentCodeVM.wAgentCodeIn ?? "",
                 pCompNoLst = string.Join(",", __spvm.UcCompanyVM.MutilComp.SelectedItems.Select(q => q.wCompNo).ToArray<int>()),
+                pCageLst = string.Join(",", __spvm.UcCompanyVM.MutilComp.SelectedItems.Select(q => q.wCageCodeIn).ToArray<string>()),
                 pChipType = __spvm.UcCompanyVM.wChipType ?? "",
                 pFromDate = __spvm.UcDateTimePeriodVM.wFmDate,
                 pToDate = __spvm.UcDateTimePeriodVM.wToDate,
@@ -438,6 +439,7 @@ namespace RollsMary.Enquiry.ViewModel {
         //}
         private void SetInitSearchPanel() {
             __spvm.UcCompanyVM.wCompNo = LoginInfo.wCompNo;
+            __spvm.UcCompanyVM.wCageCodeIn = LoginInfo.wCageCodeIn;
             __spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
         }
         #endregion

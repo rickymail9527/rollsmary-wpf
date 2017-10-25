@@ -69,7 +69,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 AddLookUpLangDict("TT_LOCATION", _info.GetLookUpTranslatedByCode(_lookUpLangLst, "TT_LOCATION", pLocation, pLangCode, pLocation));
                 AddLookUpLangDict("FORMAT_AGENTCODE", _info.GetLookUpTranslatedByCode(_lookUpLangLst, "FORMAT_AGENTCODE", "groupno", pLangCode, Lang.txtGroup));
-                AddLookUpLangDict("COMPANY_GRPNAME", _info.GetLookUpTranslatedByCode(_lookUpLangLst, "COMPANY_GRPNAME", "", pLangCode, __compGroupName));
+                AddLookUpLangDict("COMPANY_GRPNAME", _info.GetLookUpTranslatedByCode(_lookUpLangLst, "TT_COMPANY_GRP", "", pLangCode, __compGroupName));
 
                 List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, _langType);
                 langDict = new Dictionary<string, string>();

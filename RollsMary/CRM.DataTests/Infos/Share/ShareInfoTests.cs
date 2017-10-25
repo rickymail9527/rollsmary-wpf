@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace CRM.Data.Infos.Share.Tests {
     [TestFixture()]
-    public class CRM_ShareInfoTests {
+    public class ShareInfoTests {
         private List<TestCaseModel> __testCaseList = null;
         private ShareInfo __info = null;
 

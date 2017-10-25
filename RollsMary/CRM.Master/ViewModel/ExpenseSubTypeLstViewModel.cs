@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -12,6 +13,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -36,7 +38,11 @@ namespace CRM.Master.ViewModel {
         }
 
         #region private properties
+        private char? __statusKey;
         private IMasterRepository _repository;
+        private long? __expenseTypeIdKey;
+        private string __codeKey;
+        private string __nameKey;
         #endregion private properties
 
         private ObservableCollection<Option> __expenseTypeLst;
@@ -116,6 +122,27 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
+
+            #region Custom Query
+            CustomQueryData.VisibleColumn = new Option();
+            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList3VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList3VMItemPropertyChanged;
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetExpenseSubtype_MasterResult));
+
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
+            if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
+                AddPropertyChangedForColumnCheckBox();
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
             LoadExpenseSubtypeData();
             base.Preload();
         }
@@ -127,10 +154,17 @@ namespace CRM.Master.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __key1 = "";
-            __statusKey2 = " ";
-            __txt1 = "";
-            __txt2 = "";
+
+            #region Custom Query
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetExpenseSubtype_MasterResult));
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
             LoadExpenseSubtypeData();
             base.Run_ResetCommand();
         }
@@ -144,11 +178,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
 
-            __key1 = __spvm.UcList1VM.Key;
-            __statusKey2 = __spvm.UcList2VM.Key;
-            __txt1 = __spvm.wText1;
-            __txt2 = __spvm.wText2;
-
+            GetFilterResult(false);
             _UcPagerVM.PageNum = 1;
             //LoadExpenseSubtypeData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -246,6 +276,50 @@ namespace CRM.Master.ViewModel {
             set { Set(() => ExpenseSubtypeData, ref __ExpenseSubtypeData, value); }
         }
 
+        #region Custom Query
+        private CustomQueryView __customQueryData;
+        public CustomQueryView CustomQueryData {
+            get {
+                if (__customQueryData == null)
+                    __customQueryData = new CustomQueryView();
+                return __customQueryData;
+            }
+        }
+
+        private Option __visibleCustomQueryColumn;
+        public Option VisibleCustomColumn {
+            get { return __visibleCustomQueryColumn; }
+            set {
+                Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
+                RaisePropertyChanged("VisibleCustomColumn");
+            }
+        }
+
+        private string __sortedCustomQueryColumn = "";
+        public string SortedCustomQueryColumn {
+            get { return __sortedCustomQueryColumn; }
+            set {
+                Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value);
+            }
+        }
+
+        private bool __sortedCustomQueryColumnAcsc = false;
+        public bool SortedCustomQueryColumnAcsc {
+            get { return __sortedCustomQueryColumnAcsc; }
+            set {
+                Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value);
+            }
+        }
+
+        private string __sortedCustomQueryColumnName = "";
+        public string SortedCustomQueryColumnName {
+            get { return __sortedCustomQueryColumnName; }
+            set {
+                Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value);
+            }
+        }
+        #endregion
+
         #endregion
 
         char CurrentLineGrp {
@@ -253,24 +327,20 @@ namespace CRM.Master.ViewModel {
         }
 
         #region Function
-
-        private string __key1 = "";
-        private string __statusKey2 = " ";
-        private string __txt1 = "";
-        private string __txt2 = "";
-
         private async void LoadExpenseSubtypeData() {
             IsBusy = true;
             try {
                 GetExpenseSubtypeRt _rt = new GetExpenseSubtypeRt() {
-                    wExpenseTypeId = Convert.ToInt64(string.IsNullOrEmpty(__key1) ? "0" : __key1),
-                    pCode = string.IsNullOrEmpty(__txt1) ? "" : __txt1,
-                    pName = string.IsNullOrEmpty(__txt2) ? "" : __txt2,
+                    pwExpenseTypeId = __expenseTypeIdKey,
+                    pwCode = __codeKey,
+                    pwName = __nameKey,
+                    pwStatus = __statusKey,
+                    pSort = SortedCustomQueryColumn,
                     pLangcd = LoginInfo.wUsrSysLang,
-                    pStatus = (string.IsNullOrEmpty(__statusKey2) ? "" : __statusKey2),
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize
                 };
+
                 GetExpenseSubtypeRp _u = await _repository.GetExpenseSubtypeAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
@@ -350,8 +420,8 @@ namespace CRM.Master.ViewModel {
             GetExpenseTypeRt _rt = new GetExpenseTypeRt() {
                 pwExpenseCategory = " ",
                 pwCode = "",
-                pName = "",
-                pStatus = "A",
+                pwName = "",
+                pwStatus = 'A',
                 pwLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
                 bPageSize = 999
@@ -365,13 +435,99 @@ namespace CRM.Master.ViewModel {
             }
             ExpenseTypeLst = _expenseTypeLst;
         }
+
+        #region Custom Query
+        /// <summary>
+        /// Event SPVM_PropertyChanged will handle spvm property notification
+        /// This must be created before event OnSPVMSelectedItemPropertyChanged so that category notification can be received
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void SPVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            SearchPanelViewModel _item = sender as SearchPanelViewModel;
+            if (e.PropertyName != "SelectedItem" || _item.SelectedItem == null)
+                return;
+
+            _item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
+            _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
+        }
+
+        /// <summary>
+        /// Event OnSPVMSelectedItemPropertyChanged will handle category selection
+        /// However, reset will also trigger this method
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetExpenseSubtype_MasterResult), "", 0, (sender as Option).Key);
+                if ((sender as Option).Key != "")
+                    AddPropertyChangedForColumnCheckBox();
+
+                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+                GetFilterResult(false);
+                _UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                __spvm.RefreshLayout();
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
+        /// </summary>
+        private void AddPropertyChangedForColumnCheckBox() {
+            try {
+                foreach (Option _item in __spvm.UcList3VM.ItemList.ToList()) {
+                    _item.PropertyChanged -= OnUcList3VMItemPropertyChanged;
+                    _item.PropertyChanged += OnUcList3VMItemPropertyChanged;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Event OnUcList3VMItemPropertyChanged will listen to all column check boxes
+        /// It will also be useful when initialize the column check boxes list
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnUcList3VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                VisibleCustomColumn = null;
+                VisibleCustomColumn = sender as Option;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+        #endregion
+
+        private void GetFilterResult(bool pIsInit) {
+            __expenseTypeIdKey = null;
+            __codeKey = null;
+            __nameKey = null;
+            __statusKey = null;
+
+            if (!pIsInit) {
+                __expenseTypeIdKey = long.Parse(__spvm.UcList1VM.Key);
+                __codeKey = __spvm.wText1;
+                __nameKey = __spvm.wText2;
+                __statusKey = char.Parse(__spvm.UcList2VM.Key);
+            }
+        }
+
         #endregion
 
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-
+                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
+                StatusLst.Insert(0, new Option() { Title = string.Empty, Key = " " });
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -386,55 +542,77 @@ namespace CRM.Master.ViewModel {
         public SearchPanelViewModel SearchPanelVM {
             get {
                 if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
+                    // Assign ItemList later in Preload()
+                    __spvm = new SearchPanelViewModel(this.FunctionCd) {
+                        ItemList = new DataList<Option>(),
+                        SelectedItem = new Option(),
+                        ItemListConfig = true
+                    };
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
 
                     LoadExpenseTypeData();
                     LoadStatus();
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList1,
-                           pUcList_ItemListName = Lang.wExpenseType,
-                           pVisibility = true,
-                           pSeq = 1,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = ExpenseTypeLst.ToList(),
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
 
                     __spvm.SearchPanelModel.Add(
-                   new SearchPanelModel {
-                       pControl = SearchControl.Text1,
-                       pSeq = 2,
-                       pVisibility = true,
-                       pParentPanel = ParentPanel.NormalPanel,
-                       pText_Text = Lang.wCode
-
-                   });
-
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.Text2,
-                           pSeq = 3,
-                           pVisibility = true,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pText_Text = Lang.wName
-
-                       });
+                        new SearchPanelModel {
+                            pName = "pwExpenseCategory",
+                            pControl = SearchControl.UcList1,
+                            pUcList_ItemListName = Lang.wExpenseType,
+                            pVisibility = true,
+                            pSeq = 1,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = ExpenseTypeLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
 
                     __spvm.SearchPanelModel.Add(
-                      new SearchPanelModel {
-                          pControl = SearchControl.UcList2,
-                          pSeq = 4,
-                          pVisibility = true,
-                          pParentPanel = ParentPanel.NormalPanel,
-                          pUcList_ItemListName = Lang.wStatus,
-                          pUcList_ItemList = StatusLst.ToList(),
-                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                          pUcList_ShowType = UcListShowType.ComboBox
+                        new SearchPanelModel {
+                            pName = "pwCode",
+                            pControl = SearchControl.Text1,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.wCode
+                        });
 
-                      });
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pwName",
+                            pControl = SearchControl.Text2,
+                            pSeq = 3,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.wName
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pwStatus",
+                            pControl = SearchControl.UcList2,
+                            pSeq = 4,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemListName = Lang.wStatus,
+                            pUcList_ItemList = StatusLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+
+                    // Assign ItemList later in Preload()
+                    // Name must be CustomQueryView
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "CustomQueryView",
+                            pControl = SearchControl.UcList3,
+                            pUcList_ItemListName = Lang.txtVisibleColumn,
+                            pVisibility = true,
+                            pSeq = 5,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = new List<Option>(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.CheckBox
+                        });
                 }
                 return __spvm;
             }

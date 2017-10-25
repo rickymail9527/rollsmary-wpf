@@ -42,6 +42,7 @@
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                 b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
+                ContextMenu="{StaticResource Template_ContextMenu_All}"
                 ItemsSource="{Binding WorkLogList}">
                 <b:ListViewEx.View>
                     <GridView>
@@ -76,9 +77,29 @@
                         <!--  使用戶口  -->
                         <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
                         <!--  業務內容  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wContent}" Header="{x:Static lang:Lang.txtQueryContent}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wContent}" Header="{x:Static lang:Lang.txtQueryContent}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryContent}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Width="200"
+                                        Text="{Binding wContent}"
+                                        TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <!--  備註  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Width="200"
+                                        Text="{Binding wRemark}"
+                                        TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <!--  工作日誌狀態  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wTaskSheetStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='TASKSHEET_STATUS'}" Header="{x:Static lang:Lang.txtQueryTaskSheetStatus}" />
                         <!--  相關訂務  -->

@@ -19,8 +19,11 @@
     [wCrtBy]             BIGINT          NOT NULL,
     [wUpdDt]             DATETIME2 (7)   NOT NULL,
     [wUpdBy]             BIGINT          NOT NULL,
+    [wHotelChangeRid]    BIGINT          DEFAULT ((-1)) NOT NULL,
     CONSTRAINT [PK_eHotelCheckIn] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 
@@ -62,4 +65,8 @@ GO
 GO
 CREATE NONCLUSTERED INDEX [PI_eHotelCheckIn_01]
     ON [dbo].[eHotelCheckIn]([wRoomBookingRid] ASC, [wStatus] ASC, [wDismiss] ASC);
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'關聯eHotelChange.RowId，表示與哪個更改入住日期相關', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eHotelCheckIn', @level2type = N'COLUMN', @level2name = N'wHotelChangeRid';
 

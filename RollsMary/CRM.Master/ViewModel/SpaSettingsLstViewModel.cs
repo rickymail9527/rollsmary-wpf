@@ -35,44 +35,18 @@ namespace CRM.Master.ViewModel {
         #region private properties
         private IMasterRepository __repository;
         GetSpaDetailResult _result;
-
+        private string __nameKey;
+        private List<MultipleSelection<long>> __hotelRidXMLKeys;
+        private char? __statusKey;
         #endregion private properties
 
-        private UcPagerViewModel _UcPagerVM;
-        public UcPagerViewModel UcPagerVM {
-            get {
-                if (_UcPagerVM == null) {
-                    _UcPagerVM = new UcPagerViewModel();
-                    // _UcPagerVM.PageSize = 999;
-                    _UcPagerVM.PageNum = 1;
-                    _UcPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
-                }
-                return _UcPagerVM;
-            }
-        }
-
+        #region Constructor
         public SpaSettingsLstViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
             GetSpaDetailResult _result = new GetSpaDetailResult();
             SpaDetailData = new ObservableCollection<GetSpaDetailResult>();
         }
-
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.SPALST;
-            ModuleTitle = "SPALST";
-            TitleName = Lang.typeSPALST_Core;
-            base.Set_ViewModel();
-        }
-
-        public override void Preload() {
-            //Set_CommandEnable(CommandLst.SearchCommand, true);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
-            //Set_CommandEnable(CommandLst.AddCommand, true);
-            Set_CommandEnable(CommandLst.DelCommand, false);
-            LoadSpaDatailData();
-            base.Preload();
-        }
+        #endregion
 
         #region Command
 
@@ -84,8 +58,8 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
-            __statusKey = __spvm.UcList2VM.Key;
 
+            GetFilterResult(false);
             _UcPagerVM.PageNum = 1;
             //LoadSpaDatailData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -97,7 +71,8 @@ namespace CRM.Master.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __statusKey = " ";
+
+            GetFilterResult(true);
             LoadSpaDatailData();
             base.Run_ResetCommand();
         }
@@ -184,13 +159,13 @@ namespace CRM.Master.ViewModel {
 
         #endregion
 
+        #region Data Binding
         private bool __isReturnBusy = false;
         public bool IsReturnBusy {
             get { return __isReturnBusy; }
             set { Set(() => IsReturnBusy, ref __isReturnBusy, value); }
         }
 
-        #region Data Binding
         private ObservableCollection<GetSpaDetailResult> __SpaDetailData;
         public ObservableCollection<GetSpaDetailResult> SpaDetailData {
             get { return __SpaDetailData; }
@@ -210,18 +185,42 @@ namespace CRM.Master.ViewModel {
             get { return SysInfo.LANGUAGE.Equals("CHN_T"); }
         }
 
+        private DataList<Option> __hotelLst;
+        public DataList<Option> HotelLst {
+            get { return __hotelLst; }
+            set {
+                Set(() => HotelLst, ref __hotelLst, value);
+            }
+        }
         #endregion
 
         #region Function
-        private string __statusKey = " ";
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.SPALST;
+            ModuleTitle = "SPALST";
+            TitleName = Lang.typeSPALST_Core;
+            base.Set_ViewModel();
+        }
 
+        public override void Preload() {
+            //Set_CommandEnable(CommandLst.SearchCommand, true);
+            //Set_CommandEnable(CommandLst.ResetCommand, true);
+            //Set_CommandEnable(CommandLst.AddCommand, true);
+            Set_CommandEnable(CommandLst.DelCommand, false);
 
+            GetFilterResult(true);
+            LoadSpaDatailData();
+            base.Preload();
+        }
 
         private async void LoadSpaDatailData() {
             IsBusy = true;
             try {
                 GetSpaDetailRt _rt = new GetSpaDetailRt() {
-                    pwStatus = string.IsNullOrEmpty(__statusKey) ? "" : __statusKey,
+                    pName = __nameKey,
+                    pHotelRidXML = __hotelRidXMLKeys.ToArray(),
+                    pwStatus = __statusKey,
                     pwLangcd = LoginInfo.wUsrSysLang,
                     bPageNum = UcPagerVM.PageNum,
                     bPageSize = UcPagerVM.PageSize
@@ -266,6 +265,50 @@ namespace CRM.Master.ViewModel {
             }
 
         }
+
+        private void LoadStatus() {
+            IsBusy = true;
+            try {
+                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
+                StatusLst.Insert(0, new Option() { Title = string.Empty, Key = " " });
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void LoadHotel() {
+            try {
+                DataList<Option> _hotelLst = new DataList<Option>();
+
+                GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue });
+
+                if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
+                    foreach (GetHotel_MasterResult _result in _u.wLst) {
+                        _hotelLst.Add(new Option { Title = _result.wHotelCode + " - " + _result.wName, Key = _result.RowID.ToString() });
+                    }
+                }
+
+                HotelLst = _hotelLst;
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private void GetFilterResult(bool pIsInit) {
+            __nameKey = null;
+            __hotelRidXMLKeys = new List<MultipleSelection<long>>();
+            __statusKey = null;
+
+            if (!pIsInit) {
+                __nameKey = __spvm.wText1;
+                __statusKey = char.Parse(__spvm.UcList2VM.Key);
+
+                __spvm.UcList1VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __hotelRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
+            }
+        }
         #endregion
 
         #region UC
@@ -277,21 +320,44 @@ namespace CRM.Master.ViewModel {
                 if (__spvm == null) {
                     __spvm = new SearchPanelViewModel(this.FunctionCd);
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
-                    LoadSpaDatailData();
-                    LoadStatusList();
-                    __spvm.SearchPanelModel.Add(
-                      new SearchPanelModel {
-                          pControl = SearchControl.UcList2,
-                          pSeq = 4,
-                          pVisibility = true,
-                          pParentPanel = ParentPanel.NormalPanel,
-                          pUcList_ItemListName = Lang.wStatus,
-                          pUcList_ItemList = StatusLst.ToList(),
-                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                          pUcList_ShowType = UcListShowType.ComboBox
 
-                      });
+                    LoadHotel();
+                    LoadStatus();
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.Text1,
+                            pSeq = 1,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.wSpaName
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.UcList1,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = HotelLst.ToList(),
+                            pUcList_ItemListName = Lang.wHotel,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.ListBox
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.UcList2,
+                            pSeq = 3,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemListName = Lang.wStatus,
+                            pUcList_ItemList = StatusLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
                 }
+
                 return __spvm;
             }
         }
@@ -300,6 +366,19 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region UcPagerVM
+        private UcPagerViewModel _UcPagerVM;
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (_UcPagerVM == null) {
+                    _UcPagerVM = new UcPagerViewModel();
+                    // _UcPagerVM.PageSize = 999;
+                    _UcPagerVM.PageNum = 1;
+                    _UcPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
+                }
+                return _UcPagerVM;
+            }
+        }
+
         void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
@@ -309,20 +388,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-
         #endregion
-
-        private void LoadStatusList() {
-            IsBusy = true;
-            try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
     }
 }
 

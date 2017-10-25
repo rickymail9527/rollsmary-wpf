@@ -18,7 +18,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTransferSMS")]
-        SetTransferSMSRp SetTransferSMS(SetTransferSMSRt pRt, bool pIsResend = false);
+        SetTransferSMSRp SetTransferSMS(SetTransferSMSRt pRt, bool pIsResend = false, bool pIsSMSPreview = false);
 
 
     }

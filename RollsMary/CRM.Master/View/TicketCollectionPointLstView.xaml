@@ -24,7 +24,7 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMStatusConverter x:Key="StatusConverterKey" />
                 <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
-                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                
             </ResourceDictionary>
         </DockPanel.Resources>
         <TextBlock
@@ -87,35 +87,35 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wHasFerryTic}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wHasFerryTic, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wHasFerryTic, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wIsAirTic}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wHasAirTic, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wHasAirTic, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wHasCheckInService}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wHasCheckInService, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wHasCheckInService, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wIsShowTicket}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wHasShowTic, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wHasShowTic, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.IsVisa}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wHasVisa, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wHasVisa, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

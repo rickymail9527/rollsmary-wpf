@@ -81,7 +81,7 @@ namespace RollsMary.Store.Service {
 
         Task<SetPropsChipTranRp> SetPropsChipTran(GetPropsChipTran_StoreResult pData, char pActionType);
         Task<GetTelebetTranDtlRp> GetTelebetTranDtl(GetTelebetTranDtlRt pRt);
-        Task<SetTelebetTranDtlRp> SetTelebetTranDtl(GetTelebetTranDtlResult pData, string pFunctionCD, char pActionType);
+        Task<SetTelebetTranDtlRp> SetTelebetTranDtl(GetTelebetTranDtlResult pData, string pFunctionCD, string pIsEasyBetFlow, char pActionType);
 
         string SetBatchMonthlyInterest(SetProcessMonthlyInterestRt pRt);
 

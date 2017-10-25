@@ -12,11 +12,13 @@
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"        
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
         </DockPanel.Resources>
 
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" >
@@ -66,7 +68,7 @@
                                 <TextBlock x:Name="tbTitleCapitalAmt" Text="{x:Static lang:Lang.global_txtCapital}" Style="{StaticResource LabelStyle}" Visibility="Visible"/>
                                 <b:TextBoxEx x:Name="numCapital" Width="120" Visibility="Visible">
                                     <TextBox.Text>
-                                        <Binding Mode="TwoWay" Path="ForeignTourDtl.wCapitalAmt" TargetNullValue="" Converter="{StaticResource Amount10kConvertorNoShowZero}" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        <Binding Mode="TwoWay" Path="ForeignTourDtl.wCapitalAmt" TargetNullValue="" Converter="{StaticResource AmountConvertor}" ConverterParameter="K0" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
                                     </TextBox.Text>
                                 </b:TextBoxEx>
                                 <TextBlock Text="{x:Static lang:Lang.global_txt10k}" VerticalAlignment="Center" Margin="3,0" />

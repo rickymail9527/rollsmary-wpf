@@ -898,7 +898,7 @@ namespace RollsMary.Foreign.ViewModel {
 
             GetForeignTranSettleV2Rp _u = await __repository.GetForeignTranSettleV2Async(new GetForeignRt() { pForeignTourNo = ForeignTranDtlData.wForeignTourNo });
             if (_u.wRecordCount > 0) {
-                txtSettleTitle = String.Format("{0}({1})", Lang.txtSettle, Lang.txtHKD);//, new Share.Helper.Converters.StatusToStrConverter().Convert(_u.wLst.FirstOrDefault().wCustCurrCode, null, Share.Global.OptionLst.CurrCodeLst.Options, null));
+                txtSettleTitle = String.Format("{0}({1})", Lang.txtSettle, Lang.txtHKD);//, new Share.Helper.Converters.OptionConverter().Convert(_u.wLst.FirstOrDefault().wCustCurrCode, null, Share.Global.OptionLst.CurrCodeLst.Options, null));
 
 
                 String _AgentCode = _u.wLst.Where(q => q.wType == "CUST").FirstOrDefault().wAgentCode;

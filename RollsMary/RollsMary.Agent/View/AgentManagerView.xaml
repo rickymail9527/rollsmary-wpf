@@ -12,6 +12,8 @@
              mc:Ignorable="d" Width="auto" Height="auto"
              d:DesignHeight="100" d:DesignWidth="350">
     <local:BaseCore.Resources>
+        <converters:StatusConverter x:Key="StatusConverter" />
+        <converters:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <Style BasedOn="{StaticResource LabelStyle}" TargetType="{x:Type TextBlock}">
             <Setter Property="Width" Value="60"/>
             <Setter Property="Margin" Value="5 0 10 0"/>

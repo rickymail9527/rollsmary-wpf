@@ -256,16 +256,16 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(HotelResultData.wHotelCode) || HotelResultData.wHotelCode.Trim() == "") {
+            if (string.IsNullOrWhiteSpace(HotelResultData.wHotelCode)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.wCode)));
                 return false;
-            } else if (string.IsNullOrEmpty(HotelResultData.wName) || HotelResultData.wName.Trim() == "") {
+            } else if (string.IsNullOrWhiteSpace(HotelResultData.wName)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.wName)));
                 return false;
-            } else if (string.IsNullOrEmpty(HotelResultData.wLocation) || HotelResultData.wLocation.Trim() == "") {
+            } else if (string.IsNullOrWhiteSpace(HotelResultData.wLocation)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.msgLocationError)));
                 return false;
-            } else if (string.IsNullOrEmpty(HotelResultData.wCurrCode) || HotelResultData.wCurrCode.Trim() == "") {
+            } else if (string.IsNullOrWhiteSpace(HotelResultData.wCurrCode)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.msgCurrencyError)));
                 return false;
             } else if (SequenceNo == null) {
@@ -317,7 +317,7 @@ namespace CRM.Master.ViewModel {
             wUpdBy = base.UpdateUserRid ?? 0,
             wUpdDt = DateTime.Now,
         });
-
+                
                 SetHotelRt rt = new SetHotelRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];

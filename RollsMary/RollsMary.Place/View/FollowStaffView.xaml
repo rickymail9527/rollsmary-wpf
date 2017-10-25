@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
              xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
              xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -40,7 +40,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Content="{x:Static lang:Lang.btnApprove}" Command="{Binding Path=DataContext.ApproveGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                        CommandParameter="{Binding}" IsEnabled="{Binding wConvertStatus, ConverterParameter=Y, Converter={StaticResource MatchedStrToTrueConverter}}"/>
+                                        CommandParameter="{Binding}" IsEnabled="{Binding wConvertStatus, ConverterParameter=Y, Converter={converter:ComparisonConverter CompareType=Contains}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -48,24 +48,24 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Content="{x:Static lang:Lang.btnReject}" Command="{Binding Path=DataContext.RejectGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                        CommandParameter="{Binding}" IsEnabled="{Binding wConvertStatus, ConverterParameter=Y, Converter={StaticResource MatchedStrToTrueConverter}}"/>
+                                        CommandParameter="{Binding}" IsEnabled="{Binding wConvertStatus, ConverterParameter=Y, Converter={converter:ComparisonConverter CompareType=Contains}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
                                                     Header="{x:Static lang:Lang.wFollowStaff}" />
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wConvertStartDt,Converter={StaticResource DateTimeToLocalConverter}, 
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wConvertStartDt,Converter={converter:DateTimeConverter ToLocal=True}, 
                                                     StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wEndDt,Converter={StaticResource DateTimeToLocalConverter}, 
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wEndDt,Converter={converter:DateTimeConverter ToLocal=True}, 
                                                     StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                        <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, 
+                        <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, 
                                                     StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Margin="3">
                                         <TextBox Text="{Binding wRemark}" MinWidth="200" MaxWidth="400" TextWrapping="Wrap" AcceptsReturn="True" 
-                                                 IsEnabled="{Binding wConvertStatus, ConverterParameter=Y, Converter={StaticResource MatchedStrToTrueConverter}}"/>
+                                                 IsEnabled="{Binding wConvertStatus, ConverterParameter=Y, Converter={converter:ComparisonConverter CompareType=Contains}}"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
@@ -73,8 +73,8 @@
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtStatus}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:FollowerStatusOptLst.Options}}"
-                                                       Foreground="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:FollowerStatusOptLst.Options}}" />
+                                    <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:FollowerStatusOptLst.Options}}"
+                                                       Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:FollowerStatusOptLst.Options}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

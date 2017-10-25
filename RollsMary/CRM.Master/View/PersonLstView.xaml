@@ -180,10 +180,20 @@
                                 b:GridViewSort.PropertyName="wProvince"
                                 DisplayMemberBinding="{Binding wProvince}"
                                 Header="{x:Static lang:Lang.txtQueryProvince}" />
-                            <GridViewColumn
+                            <!--<GridViewColumn
                                 b:GridViewSort.PropertyName="wAddress"
                                 DisplayMemberBinding="{Binding wAddress}"
-                                Header="{x:Static lang:Lang.wAddress}" />
+                                Header="{x:Static lang:Lang.wAddress}" />-->
+                            <GridViewColumn b:GridViewSort.PropertyName="wAddress" Header="{x:Static lang:Lang.wAddress}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wAddress}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wSpeakLangCd"
                                 DisplayMemberBinding="{Binding wSpeakLangCd}"

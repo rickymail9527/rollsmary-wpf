@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
@@ -18,7 +19,7 @@ namespace CRM.Master.ViewModel {
     /// CRM > 基本管理 > 證件簽發地管理
     /// </summary>
     public class RouteFerryDtlViewModel : ViewModelBase {
-        
+
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
@@ -263,6 +264,8 @@ namespace CRM.Master.ViewModel {
                     string _msg = rp.msg.Replace("(50001)", "");
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Route Details ", ParamIn.bActionType.ToString(), _msg));
                 } else {
+                    //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
+                    Common.mCRMRouteList = null;
                     Run_CloseCommand();
                 }
 

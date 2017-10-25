@@ -12,12 +12,12 @@
     <Grid>
         <StackPanel Orientation="Horizontal">
             <StackPanel Orientation="Horizontal" Visibility="{Binding VisYear}">
-                <TextBlock Text="{Binding wYearText}" Style="{StaticResource LabelStyle}" />
+                <TextBlock Text="{Binding wYearText}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisYearText}"/>
                 <ComboBox MinWidth="80" SelectedValue="{Binding wYear}" ItemsSource="{x:Static opt:YearLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key"
                           IsEnabled="{Binding wIsEnabled}"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Visibility="{Binding VisYearMth}">
-                <TextBlock Text="{Binding wYearMthText}" Style="{StaticResource LabelStyle}" />
+                <TextBlock Text="{Binding wYearMthText}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisYearMthText}"/>
                 <ComboBox MinWidth="80" SelectedValue="{Binding wYear}" ItemsSource="{Binding YearLstResult}" DisplayMemberPath="Title" SelectedValuePath="Key"
                           IsEnabled="{Binding wIsEnabled}" />
                 <ComboBox MinWidth="40" SelectedValue="{Binding wMonth}" ItemsSource="{Binding MonthLstResult}" DisplayMemberPath="Title" SelectedValuePath="Key" 

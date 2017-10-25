@@ -421,7 +421,7 @@ namespace RollsMary.Data.Infos.Place {
             try {
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRemark_PLACE(pRt.pCustWinLossTranRID, pRt.pRemarkType, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetRemark_PLACE(pRt.pCustWinLossTranRID, pRt.pRemarkType, pRt.pInputType, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
 
                 pMsg = "";
@@ -1578,7 +1578,7 @@ namespace RollsMary.Data.Infos.Place {
             try {
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    SetCustWinLossTranForTableResult _rslt = _dc.SetCustWinLossTranForTable(pRt.pWinLossRowID, pRt.pRollTranID, pRt.pTableCodeIn, pRt.pSeatId, pRt.pLineGrp, pRt.pUpdBy, pRt.bMainCompNo, ref pErrCode, ref pMsg).FirstOrDefault();
+                    _dc.SetCustWinLossTranForTable(pRt.pWinLossRowID, pRt.pRollTranID, pRt.pTableCodeIn, pRt.pSeatId, pRt.pSeatType, pRt.pLineGrp, pRt.pUpdBy, pRt.bMainCompNo, ref pErrCode, ref pMsg);
 
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -1682,7 +1682,8 @@ namespace RollsMary.Data.Infos.Place {
                                 wToSeatID = obj.wToSeatID,
                                 wToDeviceUID = item.wDeviceUID,
                                 wAction = obj.wAction,
-                                wCompNo = obj.wCompNo
+                                wCompNo = obj.wCompNo,
+                                wSeatType = obj.wSeatType
                             });
                         }
                         //跟單人最近兩天沒有登錄
@@ -2182,6 +2183,134 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public List<GetCustomerMemberClub_CompanyResult> GetCustomerMemberClub_Company(GetCustomerMemberClub_CompanyRt pRt, ref string pMsg) {
+            List<GetCustomerMemberClub_CompanyResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetCustomerMemberClub_Company(pRt.pCustomerRID, pRt.pCompNo, pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCustWinLossTableStaffLstResult> GetCustWinLossTableStaffLst(GetCustWinLossTableStaffLstRt pRt, ref string pMsg) {
+            List<GetCustWinLossTableStaffLstResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+
+
+                    _rtnList = _dc.GetCustWinLossTableStaffLst(pRt.pCompNo, pRt.pCageCodeIn, pRt.pStatus, pRt.pSort, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long UpdateCustWinLossRemark_CopyAll(UpdateCustWinLossRemark_CopyAllRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                long? _rtnRowID = 0;
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _dc.UpdateCustWinLossRemark_CopyAll(pRt.pCustWinLossTranRID, pRt.pRemarkType, pRt.bMainCompNo, pRt.bNonceToken, ref _rtnRowID, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowID ?? 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                long? _rtnRowID = 0;
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    XElement pDtlXML = null;
+                    string _pXMLStr = Transform.ToXML<GetMDContactNotesLstResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    string _pDtlXMLStr = Transform.ToXML<GetMDContactNotesDtlLstResult>(pRt.pDltLst).InnerXml;
+                    pDtlXML = XElement.Parse(_pDtlXMLStr);
+
+                    _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowID ?? 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollTranInForPlaceByCageV2Result> GetRollTranInForPlaceByCageV2(GetRollTranInForPlaceByCageV2Rt pRt, ref string pMsg) {
+            List<GetRollTranInForPlaceByCageV2Result> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
+                    string _elgStr = _elg == null ? "" : _elg.wPlaceExcludeLineGrp ?? "";
+
+                    _rtnList = _dc.GetRollTranInForPlaceByCageV2(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCustWinLossTranByCompV2Result> GetCustWinLossTranByCompV2(GetCustWinLossTranByCompV2Rt pRt, ref string pMsg) {
+            List<GetCustWinLossTranByCompV2Result> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
+                    string _elgStr = _elg == null ? "" : _elg.wPlaceExcludeLineGrp ?? "";
+
+                    _rtnList = _dc.GetCustWinLossTranByCompV2(pRt.pLocation, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pDate, pRt.pCurrCode, pRt.pStatus).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         #region CallApi
         private string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values) {

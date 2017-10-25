@@ -1,4 +1,5 @@
-﻿using RollsMary.Share.Global.Constants;
+﻿using DevExpress.Xpf.Core.Native;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -1250,6 +1251,40 @@ namespace RollsMary.Share.Global {
                     break;
             }
             return _rtn;
+        }
+
+        public static Stream GetResourceStream(string resourcePath, string resourceName) {
+            try {
+                string fullResourceName = string.Format("{0}{1}", resourcePath, resourceName);
+                Stream result = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream(fullResourceName);
+                if (result != null)
+                    return result;
+                return System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName);
+            }
+            catch (Exception _ex) {
+
+                throw;
+            }
+        }
+        public static BitmapImage ConvertBitmapToBitmapImage(System.Drawing.Image source) {
+            MemoryStream stream = new MemoryStream();
+            source.Save(stream, ImageFormat.Png);
+            stream.Position = 0;
+            BitmapImage result = new BitmapImage();
+            result.BeginInit();
+            result.StreamSource = stream;
+            result.EndInit();
+            return result;
+        }
+        public static MemoryStream ConvertImageToMemoryStream(System.Drawing.Image img) {
+            var ms = new MemoryStream();
+            img.Save(ms, ImageFormat.Png);
+            return ms;
+        }
+        public static BitmapImage CreateImage(string pPath,string pFileName) {
+
+            Stream stream = Func.GetResourceStream(pPath, pFileName);
+            return ImageHelper.CreateImageFromStream(stream);
         }
 
 

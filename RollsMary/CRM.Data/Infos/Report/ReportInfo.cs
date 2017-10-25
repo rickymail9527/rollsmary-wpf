@@ -40,7 +40,7 @@ namespace CRM.Data.Infos.Report {
                 pMsg = "OK";
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetExpenseType", _ex);
+                AcsUtils.WriteEvtLog("ReportInfo.GetExpenseType", _ex);
             }
 
             return list;
@@ -57,7 +57,7 @@ namespace CRM.Data.Infos.Report {
                 return list;
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("GetHotel", e);
+                AcsUtils.WriteEvtLog("ReportInfo.GetHotel", e);
             }
 
             return list;
@@ -73,7 +73,7 @@ namespace CRM.Data.Infos.Report {
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("GetRoute", e);
+                AcsUtils.WriteEvtLog("ReportInfo.GetRoute", e);
             }
 
             return list;
@@ -193,6 +193,15 @@ namespace CRM.Data.Infos.Report {
                     break;
                 case "CHECKBOOKINGEXPENSERPT":
                     report = new CheckBookingExpenseReport(@params);
+                    break;
+                case "HOTELCHECKINRPT":
+                    report = new HotelCheckInReport(@params);
+                    break;
+                case "VOUCHERRPT":
+                    report = new VoucherReport(@params);
+                    break;
+                case "FERRYALLOTMENTTICKETRPT":
+                    report = new FerryAllotmentTicketReport(@params);
                     break;
                 default:
                     break;

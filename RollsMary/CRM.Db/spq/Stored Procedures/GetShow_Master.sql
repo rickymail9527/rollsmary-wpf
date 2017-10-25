@@ -7,26 +7,46 @@
 CREATE PROCEDURE [spq].[GetShow_Master]
 	-- Add the parameters for the stored procedure here
     (
-      @pwName NVARCHAR(50) ,
-      @pwStatus VARCHAR(2) ,
-      @pPageSize INT = 999 ,
-      @pPageNum INT = 1 ,
-      @pwLangCd VARCHAR(10) = 'en-GB'
-	)
+      @pName NVARCHAR(50) ,
+      @pVenue NVARCHAR(50) ,
+      @pStartDate DATE ,
+      @pEndDate DATE ,
+      @pIsFullDay CHAR(1) ,
+      @pContent NVARCHAR(500) ,
+      @pStatus CHAR(1) ,
+      @pSort VARCHAR(200) ,
+      @pPageSize INT ,
+      @pPageNum INT ,
+      @pLangCd VARCHAR(10)
+    )
 AS
     BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
         SET NOCOUNT ON;
+
+        SET @pName = ISNULL(@pName, '');
+        SET @pVenue = ISNULL(@pVenue, '');
+        SET @pStartDate = ISNULL(@pStartDate, '0001-01-01');
+        SET @pEndDate = ISNULL(@pEndDate, '0001-01-01');
+        SET @pIsFullDay = ISNULL(@pIsFullDay, ' ');
+        SET @pContent = ISNULL(@pContent, '');
+        SET @pStatus = ISNULL(@pStatus, ' ');
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
+                          ELSE @pSort
+                     END;
+        SET @pPageSize = ISNULL(@pPageSize, 9999);
+        SET @pPageNum = ISNULL(@pPageNum, 1);
+        SET @pLangCd = ISNULL(@pLangCd, 'en-gb');
 	
         WITH    tResult
                   AS ( SELECT   ms.RowID ,
-                                ms.wName ,
+                                ms.wName AS wShowName ,
                                 ms.wVenue ,
                                 ms.wShowCatCode ,
-                                ms.wStartDate ,
-                                ms.wEndDate ,
-                                ms.wContent ,
+                                ms.wStartDate AS wStartDt ,
+                                ms.wEndDate AS wEndDt ,
+                                ms.wContent AS wShowContent ,
                                 ms.wCrtDt ,
                                 ms.wUpdDt ,
                                 ms.wCrtBy ,
@@ -37,28 +57,37 @@ AS
                                 ms.wIsExtraName ,
                                 ms.wIsFullDay ,
                                 ms.wHaveTicket ,
-                                look.wTitle ,
                                 ms.wPerformanceArea ,
                                 ms.wSupplier ,
-                                CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
+                                CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
                                      ELSE usr.wCName
                                 END AS wUpdByCName ,
-                                CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
+                                CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
                                      ELSE crusr.wCName
                                 END AS wCreatedByCName
                        FROM     mShow AS ms
-                                LEFT JOIN [CRM].dbo.[mLookUp] look ON look.wCode = ms.wVenue
-                                                              AND look.wLangCd = @pwLangCd
-                                                              AND wType = 'REGION'
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ms.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ms.wCrtBy
-                       WHERE    ( @pwName = ''
-                                  OR @pwName IS NULL
-                                  OR @pwName = ms.wName
+                       WHERE    ( @pName = ''
+                                  OR ms.wName LIKE '%' + @pName + '%'
                                 )
-                                AND ( @pwStatus = ''
-                                      OR @pwStatus IS NULL
-                                      OR @pwStatus = ms.wStatus
+                                AND ( @pVenue = ''
+                                      OR @pVenue = ms.wVenue
+                                    )
+                                AND ( @pStartDate = '0001-01-01'
+                                      OR @pStartDate = ms.wStartDate
+                                    )
+                                AND ( @pEndDate = '0001-01-01'
+                                      OR @pEndDate = ms.wEndDate
+                                    )
+                                AND ( @pIsFullDay = ' '
+                                      OR @pIsFullDay = ms.wIsFullDay
+                                    )
+                                AND ( @pContent = ''
+                                      OR @pContent = ms.wContent
+                                    )
+                                AND ( @pStatus = ' '
+                                      OR @pStatus = ms.wStatus
                                     )
                      ),
                 tCount
@@ -69,7 +98,8 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY wCrtDt DESC
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wCrtDt
+                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
 

@@ -535,7 +535,17 @@ namespace CRM.Inventory.Service {
             }
             return _rtn;
         }
-
+        public GetStockSalesItemLstByAgentRp GetStockSalesItemLstByAgent(GetStockSalesItemLstByAgentRt GetStockSalesItemLstByAgentRt) {
+            GetStockSalesItemLstByAgentRp _rtn = new GetStockSalesItemLstByAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetStockSalesItemLstByAgent(GetStockSalesItemLstByAgentRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         public GetStockSalesLstRp GetStockSalesLst(GetStockSalesLstRt GetStockSalesLstRt) {
             GetStockSalesLstRp _rtn = new GetStockSalesLstRp();
             using (var _client = CreateClient()) {
@@ -553,6 +563,17 @@ namespace CRM.Inventory.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetStockSalesLstAsync(GetStockSalesLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public ActionInventoryStockSalesRp ActionInventoryStockSales(ActionInventoryStockSalesRt ActionInventoryStockSalesRt) {
+            ActionInventoryStockSalesRp _rtn = new ActionInventoryStockSalesRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.ActionInventoryStockSales(ActionInventoryStockSalesRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

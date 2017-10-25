@@ -48,7 +48,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
-
         private List<CageOption> __CageList;
         public List<CageOption> CageList {
             get { return __CageList; }
@@ -61,7 +60,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
             get { return _wCageCodeIn; }
             set { Set(() => wCageCodeIn, ref _wCageCodeIn, value); }
         }
-
 
         private string _wRemark;
         public string wRemark {

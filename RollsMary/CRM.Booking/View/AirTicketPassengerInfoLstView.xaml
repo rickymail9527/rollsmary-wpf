@@ -16,7 +16,7 @@
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
                 <convert:CRMMultiLookupConverter x:Key="CRMMultiLookupConverterKey" />
-                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -100,7 +100,8 @@
                             <!--  航班  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryDepartFlightNo}" />
                             <!--  出發地  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryDepartureAirport}">
+                            <GridViewColumn DisplayMemberBinding="{Binding wDepartureAirportAndCity}" Header="{x:Static lang:Lang.txtQueryDepartureAirport}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryDepartureAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -112,9 +113,10 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  目的地  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryArrivalAirport}">
+                            <GridViewColumn DisplayMemberBinding="{Binding wArrivalAirportAndCity}" Header="{x:Static lang:Lang.txtQueryArrivalAirport}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryArrivalAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -126,13 +128,14 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  出發日期/時間  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryTakeOffDt}" />
                             <!--  到達日期/時間  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wArrivalDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryArrivalDt}" />
                             <!--  第一程出發地  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryFirstDepartureAirport}">
+                            <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartureAirportAndCity}" Header="{x:Static lang:Lang.txtQueryFirstDepartureAirport}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryFirstDepartureAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -144,13 +147,14 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  第一程出發日期/時間  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wFirstTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryFirstTakeOffDt}" />
                             <!--  第一程出發航班  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryFirstDepartFlightNo}" />
                             <!--  最後一程目的地/回程出發地  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryLastAirport}">
+                            <GridViewColumn DisplayMemberBinding="{Binding wLastAirportAndCity}" Header="{x:Static lang:Lang.txtQueryLastAirport}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryLastAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -162,7 +166,7 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  最後一程/回程出發日期/時間  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wLastDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryLastDt}" />
                             <!--  最後一程/回程出發航班  -->
@@ -173,7 +177,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wIsWaiting}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wIsWaiting, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wIsWaiting, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -182,24 +186,27 @@
                             <!--  成本  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryCost}" />
                             <!--  乘客編號  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryPassengerRefNo}">
+                            <GridViewColumn DisplayMemberBinding="{Binding wRefNoAndSeqNo}" Header="{x:Static lang:Lang.txtQueryPassengerRefNo}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryPassengerRefNo}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
                                             Width="160"
                                             Style="{StaticResource TextStyle_Data}"
                                             TextWrapping="Wrap">
-                                            <!--  Don't break into multiple lines, there are spaces between Text  -->
+                            -->
+                            <!--  Don't break into multiple lines, there are spaces between Text  -->
+                            <!--
                                             <Run Text="{Binding wRefNo}" /><Run Text="-" /><Run Text="{Binding wSeqNo, StringFormat={}{0:D3}}" />
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  公司戶口  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsCompAcc}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wIsCompAcc, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wIsCompAcc, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

@@ -158,13 +158,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        private bool __IsUseWaterMark = true;
-        public bool IsUseWaterMark {
-            get { return __IsUseWaterMark; }
-            set {
-                Set(() => IsUseWaterMark, ref __IsUseWaterMark, value);
-            }
-        }
 
         public string wCategory {
             get { return _wCategory; }
@@ -289,6 +282,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Set(() => DocImageErrorMsg, ref __DocImageErrorMsg, value);
             }
         }
+
+        private bool __IsUseWaterMark = true;
+        public bool IsUseWaterMark {
+            get { return __IsUseWaterMark; }
+            set {
+                Set(() => IsUseWaterMark, ref __IsUseWaterMark, value);
+            }
+        }
+
+
 
         private ICommand _uploadCommand;
         private ICommand _photoClickCommand;
@@ -460,6 +463,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     }
                     //byte[] _bytes = Convert.FromBase64String(wBytePhoto);
                     var _image = new BitmapImage();
+
                     if (IsUseWaterMark) {
                         BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(wBytePhoto);
                         bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));

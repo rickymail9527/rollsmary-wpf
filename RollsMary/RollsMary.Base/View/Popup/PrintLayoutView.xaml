@@ -1,61 +1,79 @@
-﻿<local:BaseCore x:Class="RollsMary.Base.View.Popup.PrintLayoutView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-        xmlns:ignore="http://www.ignore.com"
-        xmlns:local="clr-namespace:RollsMary.Base.View"
-        xmlns:tbe="clr-namespace:RollsMary.Base.SystemClass"
-        mc:Ignorable="d ignore"
-        Width="auto" Height="auto" MaxHeight="800">
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.Popup.PrintLayoutView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:tbe="clr-namespace:RollsMary.Base.SystemClass"
+    Width="auto"
+    Height="auto"
+    MaxHeight="800"
+    mc:Ignorable="d ignore">
     <DockPanel>
-        <StackPanel DockPanel.Dock="Bottom" Margin="0,5,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
-            <CheckBox Content="{x:Static lang:Lang.txtShowBalance}" VerticalContentAlignment="Center" IsChecked="{Binding IsShowBalance}" Visibility="{Binding BalanceVisibility}" />
+        <StackPanel
+            Margin="0,5,0,0"
+            HorizontalAlignment="Right"
+            DockPanel.Dock="Bottom"
+            Orientation="Horizontal">
+            <CheckBox
+                VerticalContentAlignment="Center"
+                Content="{x:Static lang:Lang.txtShowBalance}"
+                IsChecked="{Binding IsShowBalance}"
+                Visibility="{Binding BalanceVisibility}" />
 
-            <Button x:Name="CancelButton"
-                    Width="75" Margin="5,0,0,0"
-                    HorizontalAlignment="Right"
-                    Command="{Binding CloseCommand}"
-                    Content="{x:Static lang:Lang.global_btnCancel}" />
-            <Button x:Name="OKButton"
-                    Width="75"
-                    Margin="5,0,0,0"
-                    HorizontalAlignment="Right"
-                    Command="{Binding PrintCommand}"
-                    CommandParameter="{Binding ElementName=cvPrint}"
-                    Content="{x:Static lang:Lang.global_btnPrint}" />
-            <Button x:Name="btnSaveButton"
-                    Width="75"
-                    Margin="5,0,0,0"
-                    HorizontalAlignment="Right"
-                    Command="{Binding UpdatePosCommand}"
-                    Content="{x:Static lang:Lang.global_btnSavePos}" />
+            <Button
+                x:Name="CancelButton"
+                Width="75"
+                Margin="5,0,0,0"
+                HorizontalAlignment="Right"
+                Command="{Binding CloseCommand}"
+                Content="{x:Static lang:Lang.global_btnCancel}" />
+            <Button
+                x:Name="OKButton"
+                Width="75"
+                Margin="5,0,0,0"
+                HorizontalAlignment="Right"
+                Command="{Binding PrintCommand}"
+                CommandParameter="{Binding ElementName=cvPrint}"
+                Content="{x:Static lang:Lang.global_btnPrint}" />
+            <Button
+                x:Name="btnSaveButton"
+                Width="75"
+                Margin="5,0,0,0"
+                HorizontalAlignment="Right"
+                Command="{Binding UpdatePosCommand}"
+                Content="{x:Static lang:Lang.global_btnSavePos}" />
         </StackPanel>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" MaxHeight="600">
-            <ItemsControl ItemsSource="{Binding Path=Fields}" x:Name="cvPrint">
+        <ScrollViewer
+            MaxHeight="600"
+            HorizontalScrollBarVisibility="Auto"
+            VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="cvPrint" ItemsSource="{Binding Path=Fields}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <Canvas 
-                            Width="{Binding DataContext.Width,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}"
-                            Height="{Binding DataContext.Height,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" 
-                            Background="{Binding DataContext.PrintBackground,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}">
-                        </Canvas>
+                        <Canvas
+                            Width="{Binding DataContext.Width, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                            Height="{Binding DataContext.Height, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                            Background="{Binding DataContext.PrintBackground, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" />
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemContainerStyle>
                     <Style TargetType="ContentPresenter">
-                        <Setter Property="Canvas.Left" Value="{Binding Left}"/>
-                        <Setter Property="Canvas.Top" Value="{Binding Top}"/>
+                        <Setter Property="Canvas.Left" Value="{Binding Left}" />
+                        <Setter Property="Canvas.Top" Value="{Binding Top}" />
                     </Style>
                 </ItemsControl.ItemContainerStyle>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <TextBlock FontSize="{Binding FontSize}" Text="{Binding Content}" >
-                        <i:Interaction.Behaviors>
-                            <tbe:MoveableControlBehavior/>
-                        </i:Interaction.Behaviors>
+                        <TextBlock FontSize="{Binding FontSize}" Text="{Binding Content}">
+                            <i:Interaction.Behaviors>
+                                <tbe:MoveableControlBehavior />
+                            </i:Interaction.Behaviors>
                         </TextBlock>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

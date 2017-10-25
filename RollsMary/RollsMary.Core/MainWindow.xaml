@@ -10,6 +10,7 @@
         xmlns:params="http://schemas.codeplex.com/elysium/params"
         xmlns:uc="clr-namespace:RollsMary.Core.View.UserControls"
         xmlns:ucBase="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -67,7 +68,7 @@
 
         <StackPanel DockPanel.Dock="Top" x:Name="bgMain">
             <DockPanel LastChildFill="False">
-                <StackPanel DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                <StackPanel DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                     <uc:MenuView DataContext="{Binding MenuList}" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,10,0">
@@ -82,7 +83,7 @@
                                 </RadialGradientBrush>
                             </Ellipse.Fill>
                         </Ellipse>
-                        <Ellipse Height="15" Width="15" Visibility="{Binding SignalRConnected, Converter={StaticResource InverseBoolToVisibilityConverter}}" ToolTip="{x:Static lang:Lang.txtSignalRDisconnected}">
+                        <Ellipse Height="15" Width="15" Visibility="{Binding SignalRConnected, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" ToolTip="{x:Static lang:Lang.txtSignalRDisconnected}">
                             <Ellipse.Fill>
                                 <RadialGradientBrush>
                                     <GradientStop Color="#FFFFE5E5" Offset="0.0" />
@@ -157,7 +158,7 @@
                             </intr:EventTrigger>
                         </intr:Interaction.Triggers>
                     </ComboBox>
-                    <Button x:Name="btnCustExtRoll" Command="{Binding CustExtRollCommand}" Margin="0,0,3,0" Style="{StaticResource ButtonStyle_CoreFooter}" Foreground="{Binding CustExtRollBtnForegroundColor}" Background="{Binding CustExtRollBtnBackgroundColor}"
+                    <!--<Button x:Name="btnCustExtRoll" Command="{Binding CustExtRollCommand}" Margin="0,0,3,0" Style="{StaticResource ButtonStyle_CoreFooter}" Foreground="{Binding CustExtRollBtnForegroundColor}" Background="{Binding CustExtRollBtnBackgroundColor}"
                                  MaxWidth="280" Width="Auto">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtCustExternalRoll}" />
@@ -165,7 +166,7 @@
                                 <Border.Style>
                                     <Style TargetType="{x:Type Border}">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding CustExtRollCnt, Converter={StaticResource IsNonZeroValueConverter}}" Value="True">
+                                            <DataTrigger Binding="{Binding CustExtRollCnt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
                                                 <DataTrigger.EnterActions>
                                                     <BeginStoryboard>
                                                         <Storyboard>
@@ -181,16 +182,16 @@
                                 <TextBlock Text="{Binding CustExtRollCnt}" />
                             </Border>
                         </StackPanel>
-                    </Button>
+                    </Button>-->
                     <Button x:Name="btnTeleB" Command="{Binding TelbDetailCommand}" Margin="0,0,3,0" Style="{StaticResource ButtonStyle_CoreFooter}" Foreground="{Binding TelebetBtnForegroundColor}" Background="{Binding TelebetBtnBackgroundColor}"
                                  MaxWidth="280" Width="Auto" Visibility="{Binding ShowTelbDet, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtTelbDetail}" />
                             <Border x:Name="brdTeleBCnt" Background="Transparent" Margin="3,0,0,0" Padding="3,0" CornerRadius="2" VerticalAlignment="Center">
-                                <Border.Style>
+                                <!--<Border.Style>
                                     <Style TargetType="{x:Type Border}">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding TeleBCnt, Converter={StaticResource IsNonZeroValueConverter}}" Value="True">
+                                            <DataTrigger Binding="{Binding TeleBCnt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
                                                 <DataTrigger.EnterActions>
                                                     <BeginStoryboard>
                                                         <Storyboard>
@@ -202,7 +203,7 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </Border.Style>
+                                </Border.Style>-->
                                 <TextBlock Text="{Binding TeleBCnt}" />
                             </Border>
                         </StackPanel>
@@ -213,10 +214,10 @@
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtTelbV2}" />
                             <Border x:Name="brdTelbV2Cnt" Background="Transparent" Margin="3,0,0,0" Padding="3,0" CornerRadius="2" VerticalAlignment="Center">
-                                <Border.Style>
+                                <!--<Border.Style>
                                     <Style TargetType="{x:Type Border}">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding TelbV2Cnt, Converter={StaticResource IsNonZeroValueConverter}}" Value="True">
+                                            <DataTrigger Binding="{Binding TelbV2Cnt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
                                                 <DataTrigger.EnterActions>
                                                     <BeginStoryboard>
                                                         <Storyboard>
@@ -228,7 +229,7 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </Border.Style>
+                                </Border.Style>-->
                                 <TextBlock Text="{Binding TelbV2Cnt}" />
                             </Border>
                         </StackPanel>
@@ -243,9 +244,9 @@
                     <TextBlock Text="{Binding CompShiftStr}" Style="{StaticResource DataTextBlock}" Margin="0,0,3,0" />
 
                     <Button x:Name="btnCounterBal" Content="{x:Static lang:Lang.eCounterBal}" Command="{Binding CounterBalCommand}" Margin="5,0,0,0" Style="{StaticResource ButtonStyle_CoreFooter}"
-                                Visibility="{Binding ConverterParameter=COUNTERBAL, Converter={StaticResource RoleFunctionToVisibilityConverter}, Source={x:Static g:LoginInfo.RoleFunctionList}}" />
+                                Visibility="{Binding ConverterParameter=COUNTERBAL, Converter={StaticResource RoleFunctionToVisibilityConverter}}" />
                     <Button x:Name="btnChgShift" Content="{x:Static lang:Lang.global_txtShiftCut}" Command="{Binding ShiftCutCommand}" Style="{StaticResource ButtonStyle_CoreFooter}"
-                                Visibility="{Binding ConverterParameter=COMP_SHIFTCUT, Converter={StaticResource RoleFunctionToVisibilityConverter}, Source={x:Static g:LoginInfo.RoleFunctionList}}" Margin="5,0,0,0" />
+                                Visibility="{Binding ConverterParameter=COMP_SHIFTCUT, Converter={StaticResource RoleFunctionToVisibilityConverter}}" Margin="5,0,0,0" />
                     <Button Content="{x:Static lang:Lang.btnChgComp}" Command="{Binding ChgCompCommand}" Style="{StaticResource ButtonStyle_CoreFooter}" Margin="5,0,0,0" />
                 </StackPanel>
             </DockPanel>
@@ -257,16 +258,16 @@
                         <DataTrigger Binding="{Binding UcAgentCdVMCardReader}" Value="{x:Null}">
                             <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
-                        <DataTrigger Binding="{Binding UcAgentCdVMCardReader, Converter={StaticResource IsNullConverter}}" Value="False">
+                        <DataTrigger Binding="{Binding UcAgentCdVMCardReader, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter={x:Null}}" Value="False">
                             <Setter Property="Visibility" Value="Visible" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
             </StackPanel.Style>
             <ucBase:UcAgentView DataContext="{Binding UcAgentCdVMCardReader}" />
-            <Button Visibility="{Binding Source={x:Static g:LoginInfo.RoleFunctionList}, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKERDTL}"
+            <Button Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKERDTL}"
                             Content="{x:Static lang:Lang.global_fnNewMarker}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding AddNewIOUCommand}" />
-            <Button Visibility="{Binding Source={x:Static g:LoginInfo.RoleFunctionList}, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=FINANCIAL_CENTRE}"
+            <Button Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=FINANCIAL_CENTRE}"
                             Content="{x:Static lang:Lang.global_fnWithdrawChipBook}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding Call_FinancialCentreCommand}" />
             <Button Content="{x:Static lang:Lang.global_txtRollTran}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0"
                         Command="{Binding RedirectCounterRolling}" />
@@ -274,7 +275,7 @@
                         Command="{Binding ClearAgentFromCardReader}" />
         </StackPanel>
         <!--<StackPanel Height="auto">-->
-        <ScrollViewer Margin="0,1,0,0" DockPanel.Dock="Left" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+        <ScrollViewer Margin="0,1,0,0" DockPanel.Dock="Left" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" MinHeight="400" Visibility="{Binding ShowNavHistory, Converter={StaticResource BoolToVisibilityConverter}}">
                     <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtAgentNavigateHistory}" />
@@ -287,13 +288,13 @@
             </DockPanel>
         </ScrollViewer>
         <!--</StackPanel>-->
-        <Border DockPanel.Dock="Left" Background="#d6d6d6" CornerRadius="0,2,2,0" Width="10" Cursor="Hand"  Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+        <Border DockPanel.Dock="Left" Background="#d6d6d6" CornerRadius="0,2,2,0" Width="10" Cursor="Hand"  Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
             <Image Source="/RollsMary.Share;Component/Resources/images/grey_s_left_arr_4x7.png" VerticalAlignment="Top" HorizontalAlignment="Center" Width="4" Height="7" Margin="0,8,0,0" />
             <Border.InputBindings>
                 <MouseBinding Command="{Binding Path=NavHistoryClickCommand}" MouseAction="LeftClick" />
             </Border.InputBindings>
         </Border>
-        <StackPanel x:Name="CommandBar" DockPanel.Dock="Top" Margin="5,5,0,0" Orientation="Vertical" IsEnabled="{Binding AllowButtonBar}"  Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+        <StackPanel x:Name="CommandBar" DockPanel.Dock="Top" Margin="5,5,0,0" Orientation="Vertical" IsEnabled="{Binding AllowButtonBar}"  Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
             <StackPanel Orientation="Horizontal" Background="{Binding DB_Connect_Color}">
                 <Button ToolTip="{x:Static lang:Lang.global_btnReset}" Command="{Binding CoreResetCommand}"  IsEnabled="{Binding IsEnableResetCommand}" Style="{StaticResource ButtonStyle_Global}">
                     <Image Source="/RollsMary.Share;Component/Resources/images/icoReset.png" Width="30" />
@@ -350,7 +351,7 @@
                 <uc:TaskBoardView  DataContext="{Binding TaskBoardVM}" MaxHeight="35" Margin="5,0,0,0" />
             </StackPanel>
         </StackPanel>
-        <uc:NavigationBarView DataContext="{Binding NavigationBarViewModel}" HorizontalAlignment="Left" DockPanel.Dock="Bottom" Height="27" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+        <uc:NavigationBarView DataContext="{Binding NavigationBarViewModel}" HorizontalAlignment="Left" DockPanel.Dock="Bottom" Height="27" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
         <ContentControl Margin="5,0,5,0" Content="{Binding CurrentView}" />
     </DockPanel>
 </Window>

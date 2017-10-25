@@ -1,10 +1,12 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Operate.OperateDbService;
 using RollsMary.Operate.Service;
+using RollsMary.Operate.View.Popup;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -59,6 +61,16 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
             set {
                 Set(() => IsEnabledConfirm, ref _IsEnabledConfirm, value);
+            }
+        }
+
+        private bool _IsEnabledOpSMSPreview;
+        public bool IsEnabledOpSMSPreview {
+            get {
+                return _IsEnabledOpSMSPreview;
+            }
+            set {
+                Set(() => IsEnabledOpSMSPreview, ref _IsEnabledOpSMSPreview, value);
             }
         }
 
@@ -127,6 +139,16 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 return _OpSMSCommand;
             }
         }
+
+        private ICommand _OpSMSPreviewCommand;
+        public ICommand OpSMSPreviewCommand {
+            get {
+                if (_OpSMSPreviewCommand == null) {
+                    _OpSMSPreviewCommand = new RelayCommand(OnOpSMSPreviewCommand);
+                }
+                return _OpSMSPreviewCommand;
+            }
+        }
         #endregion
 
         #region public function
@@ -160,7 +182,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == "SMS_RESEND") {
-                SendSMS();
+                SMSOperation(false);
             }
         }
 
@@ -183,7 +205,26 @@ namespace RollsMary.Operate.ViewModel.Popup {
             });
         }
 
-        private void SendSMS() {
+        private void OnOpSMSPreviewCommand() {
+            if (!OperateTranDtlCapitalLst.Where(r => r.wRefNo == TxtRefNo.ToUpper() && r.wSeqNo == TxtSeqNo && r.wSectionNo == OperateTranDtl.wSectionNo).Any()) {
+                ShowMessage(DialogType.Caution, Lang.txtGameSeq + Lang.global_msgInfoNotFound);
+                return;
+            }
+
+            if (SmsTypeList.Count <= 0 || SelectedItem == null || string.IsNullOrEmpty(SelectedItem.Key)) {
+                ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing);
+                return;
+            }
+
+            List<Share.Models.SMS.SetSMSModel> _setSMSModel = SMSOperation(true);
+            if (_setSMSModel != null) {
+                CreatePopup(typeof(PopupOperateSMSPreviewView), "OPERATESMSPREVIEW_POPUP", new ModelBase() { bData = _setSMSModel, bFunctionCd = "OPERATESMSPREVIEW_POPUP" }, true, ActionType.INSERT);
+            }
+
+        }
+
+
+        private List<Share.Models.SMS.SetSMSModel> SMSOperation(bool isPreview) {
             // 1 設定中, 2 要求開場, 
             // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
             // 9 已取消, 10 已離場, 11 己結算
@@ -195,11 +236,13 @@ namespace RollsMary.Operate.ViewModel.Popup {
             bool _isUpdateRatio = false;
             IsBusy = true;
             IsEnabledConfirm = false;
+            IsEnabledOpSMSPreview = false;
             //1.佔成改變TEMPLATE 是跟原來的...跟開場SMS 一樣的但在最頂加一條叫[更正]
             //2.只有佔成有改變的營運公司才需要收...不變的公司...不用收...來貨人 & SMS的管理層也需要收
             //3.開場之後修改佔成才發SMS(admin mode修改是不發的)，其實這裡只有續場的修改佔成的時候才會發
             List<long> _operateCompChgIDLst = null;
             List<long> _operateDelCompRIDLst = null;
+            List<Share.Models.SMS.SetSMSModel> _smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
             switch (SelectedItem.Key) {
                 case "2":
@@ -252,7 +295,6 @@ namespace RollsMary.Operate.ViewModel.Popup {
             //}
 
             try {
-                List<Share.Models.SMS.SetSMSModel> _smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
                 if (!string.IsNullOrEmpty(_smsType)) {
                     Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
@@ -267,15 +309,25 @@ namespace RollsMary.Operate.ViewModel.Popup {
                     _smsModelList.Add(_smsModel);
                 }
 
-                if (_smsModelList != null && _smsModelList.Count > 0) {
-                    SendSMSOperateDb(_smsModelList, false, _operateCompChgIDLst, _operateDelCompRIDLst, true);
-                }
+                //if (_smsModelList != null && _smsModelList.Count > 0) {
+                //    if (isPreview) {
+                //        _sMSResultModel = SMSPreviewOperateDb(_smsModelList, false, _operateCompChgIDLst, _operateDelCompRIDLst, true, true);
+                //    } else {
+                //        SendSMSOperateDb(_smsModelList, false, _operateCompChgIDLst, _operateDelCompRIDLst, true);
+                //    }
 
+                //}
+                return _smsModelList;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + ex.Message);
+                return null;
             } finally {
                 IsBusy = false;
                 IsEnabledConfirm = true;
+                IsEnabledOpSMSPreview = true;
             }
         }
+
 
         private async void LoadOperateTranDtlCapitalList() {
             GetOperateTranDtlCapitalRt _rt = new GetOperateTranDtlCapitalRt() { pOperateTranDtlRID = OperateTranDtl.RowID };
@@ -323,8 +375,10 @@ namespace RollsMary.Operate.ViewModel.Popup {
 
             if (SmsTypeList.Count > 0) {
                 IsEnabledConfirm = true;
+                IsEnabledOpSMSPreview = true;
             } else {
                 IsEnabledConfirm = false;
+                IsEnabledOpSMSPreview = false;
             }
         }
 
@@ -332,6 +386,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
             switch (e.PropertyName) {
                 case "wSectionNo":
                     IsEnabledConfirm = false;
+                    IsEnabledOpSMSPreview = false;
                     int _txtSectionNo = OperateTranDtl.wSectionNo ?? 0;
                     if (_txtSectionNo <= 0 || _txtSectionNo > __LastSectionNo) {
                         SmsTypeList = new ObservableCollection<Option>();

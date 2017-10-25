@@ -8,5 +8,9 @@ namespace RollsMary.Agent.View.CRMDashboard {
         public CRMDashboardAgentIdentityView() {
             InitializeComponent();
         }
+
+        private void DockPanel_Drop(object sender, System.Windows.DragEventArgs e) {
+
+        }
     }
 }

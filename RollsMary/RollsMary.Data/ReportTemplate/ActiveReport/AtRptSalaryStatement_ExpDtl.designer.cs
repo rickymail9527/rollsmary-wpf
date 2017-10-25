@@ -26,7 +26,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AtRptSalaryStatement_ExpDtl));
             this.pageHeader = new DataDynamics.ActiveReports.PageHeader();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
-            this.tbExpDtlHeader = new DataDynamics.ActiveReports.TextBox();
             this.tbLocationName = new DataDynamics.ActiveReports.TextBox();
             this.lblCurrCode = new DataDynamics.ActiveReports.Label();
             this.txtExpensesConfirmation = new DataDynamics.ActiveReports.Label();
@@ -76,10 +75,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.textBox4 = new DataDynamics.ActiveReports.TextBox();
             this.label3 = new DataDynamics.ActiveReports.Label();
             this.textBox5 = new DataDynamics.ActiveReports.TextBox();
-            this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
-            this.txtInHKD = new DataDynamics.ActiveReports.TextBox();
-            this.wTotalAmount = new DataDynamics.ActiveReports.TextBox();
-            this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.txtTranditionalChinese = new DataDynamics.ActiveReports.TextBox();
             this.tbTranditionalChinese = new DataDynamics.ActiveReports.TextBox();
             this.tbSimplifiedChinese = new DataDynamics.ActiveReports.TextBox();
@@ -92,8 +87,14 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtThailand = new DataDynamics.ActiveReports.TextBox();
             this.txtJapanese = new DataDynamics.ActiveReports.TextBox();
             this.tbJapanese = new DataDynamics.ActiveReports.TextBox();
+            this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
+            this.txtInHKD = new DataDynamics.ActiveReports.TextBox();
+            this.wTotalAmount = new DataDynamics.ActiveReports.TextBox();
+            this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
+            this.txtExpensesCustName = new DataDynamics.ActiveReports.Label();
+            this.tbExpDtlHeader = new DataDynamics.ActiveReports.TextBox();
+            this.textBox1 = new DataDynamics.ActiveReports.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.textBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbExpDtlHeader)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbLocationName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblCurrCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpensesConfirmation)).BeginInit();
@@ -139,8 +140,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.textBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox5)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtInHKD)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTotalAmount)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTranditionalChinese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTranditionalChinese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbSimplifiedChinese)).BeginInit();
@@ -153,13 +152,17 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtInHKD)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTotalAmount)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtExpensesCustName)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbExpDtlHeader)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
             // 
             this.pageHeader.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
             this.textBox2,
-            this.tbExpDtlHeader,
             this.tbLocationName,
             this.lblCurrCode,
             this.txtExpensesConfirmation,
@@ -167,8 +170,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtItems,
             this.txtCategory,
             this.txtDate,
-            this.txtVIPClub});
-            this.pageHeader.Height = 0.5125F;
+            this.txtVIPClub,
+            this.txtExpensesCustName,
+            this.tbExpDtlHeader});
+            this.pageHeader.Height = 0.5083333F;
             this.pageHeader.Name = "pageHeader";
             this.pageHeader.Format += new System.EventHandler(this.pageHeader_Format);
             // 
@@ -181,19 +186,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.textBox2.Style = "background-color: #C4BD97; font-family: PMingLiU";
             this.textBox2.Text = null;
             this.textBox2.Top = 0F;
-            this.textBox2.Width = 10.075F;
-            // 
-            // tbExpDtlHeader
-            // 
-            this.tbExpDtlHeader.Height = 0.3F;
-            this.tbExpDtlHeader.Left = 3.324F;
-            this.tbExpDtlHeader.MultiLine = false;
-            this.tbExpDtlHeader.Name = "tbExpDtlHeader";
-            this.tbExpDtlHeader.Style = "font-family: PMingLiU; font-size: 12pt; font-weight: bold; text-align: center; ve" +
-    "rtical-align: middle";
-            this.tbExpDtlHeader.Text = "2016年04月消費明細";
-            this.tbExpDtlHeader.Top = 0F;
-            this.tbExpDtlHeader.Width = 8.369F;
+            this.textBox2.Width = 10.961F;
             // 
             // tbLocationName
             // 
@@ -315,8 +308,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.wVoucherDt,
             this.wRemark,
             this.textBox8,
-            this.wCompName});
-            this.detail.Height = 0.2116667F;
+            this.wCompName,
+            this.textBox1});
+            this.detail.Height = 0.20125F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
             // 
@@ -329,7 +323,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.textBox7.Style = "background-color: #EEECE1; vertical-align: middle";
             this.textBox7.Text = null;
             this.textBox7.Top = 0F;
-            this.textBox7.Width = 10.075F;
+            this.textBox7.Width = 10.961F;
             // 
             // wCurDateTime
             // 
@@ -830,49 +824,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.textBox5.Top = 0.6000001F;
             this.textBox5.Width = 2F;
             // 
-            // groupFooter1
-            // 
-            this.groupFooter1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.txtInHKD,
-            this.wTotalAmount});
-            this.groupFooter1.Height = 0.2504167F;
-            this.groupFooter1.Name = "groupFooter1";
-            this.groupFooter1.Format += new System.EventHandler(this.groupFooter1_Format);
-            // 
-            // txtInHKD
-            // 
-            this.txtInHKD.Height = 0.2400001F;
-            this.txtInHKD.Left = 8.308001F;
-            this.txtInHKD.MultiLine = false;
-            this.txtInHKD.Name = "txtInHKD";
-            this.txtInHKD.Style = "font-family: Microsoft Sans Serif; font-size: 9.75pt; font-weight: bold; text-ali" +
-    "gn: right; ddo-char-set: 0";
-            this.txtInHKD.Text = "折合港幣：";
-            this.txtInHKD.Top = 0F;
-            this.txtInHKD.Width = 1.373001F;
-            // 
-            // wTotalAmount
-            // 
-            this.wTotalAmount.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.wTotalAmount.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.wTotalAmount.DataField = "=param: pAmountHKD";
-            this.wTotalAmount.Height = 0.24F;
-            this.wTotalAmount.Left = 9.691F;
-            this.wTotalAmount.Name = "wTotalAmount";
-            this.wTotalAmount.OutputFormat = "#,##0.00";
-            this.wTotalAmount.Style = "font-family: PMingLiU; text-align: center";
-            this.wTotalAmount.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.All;
-            this.wTotalAmount.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
-            this.wTotalAmount.Text = "@pAmountHKD";
-            this.wTotalAmount.Top = 0F;
-            this.wTotalAmount.Width = 1.003F;
-            // 
-            // reportFooter1
-            // 
-            this.reportFooter1.Height = 0F;
-            this.reportFooter1.Name = "reportFooter1";
-            this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
-            // 
             // txtTranditionalChinese
             // 
             this.txtTranditionalChinese.Height = 0.19F;
@@ -1041,11 +992,93 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.tbJapanese.Top = 0.21F;
             this.tbJapanese.Width = 0.19F;
             // 
+            // groupFooter1
+            // 
+            this.groupFooter1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
+            this.txtInHKD,
+            this.wTotalAmount});
+            this.groupFooter1.Height = 0.2504167F;
+            this.groupFooter1.Name = "groupFooter1";
+            this.groupFooter1.Format += new System.EventHandler(this.groupFooter1_Format);
+            // 
+            // txtInHKD
+            // 
+            this.txtInHKD.Height = 0.2400001F;
+            this.txtInHKD.Left = 8.308001F;
+            this.txtInHKD.MultiLine = false;
+            this.txtInHKD.Name = "txtInHKD";
+            this.txtInHKD.Style = "font-family: Microsoft Sans Serif; font-size: 9.75pt; font-weight: bold; text-ali" +
+    "gn: right; ddo-char-set: 0";
+            this.txtInHKD.Text = "折合港幣：";
+            this.txtInHKD.Top = 0F;
+            this.txtInHKD.Width = 1.373001F;
+            // 
+            // wTotalAmount
+            // 
+            this.wTotalAmount.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.wTotalAmount.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.wTotalAmount.DataField = "=param: pAmountHKD";
+            this.wTotalAmount.Height = 0.24F;
+            this.wTotalAmount.Left = 9.691F;
+            this.wTotalAmount.Name = "wTotalAmount";
+            this.wTotalAmount.OutputFormat = "#,##0.00";
+            this.wTotalAmount.Style = "font-family: PMingLiU; text-align: center";
+            this.wTotalAmount.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.All;
+            this.wTotalAmount.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
+            this.wTotalAmount.Text = "@pAmountHKD";
+            this.wTotalAmount.Top = 0F;
+            this.wTotalAmount.Width = 1.003F;
+            // 
+            // reportFooter1
+            // 
+            this.reportFooter1.Height = 0F;
+            this.reportFooter1.Name = "reportFooter1";
+            this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
+            // 
+            // txtExpensesCustName
+            // 
+            this.txtExpensesCustName.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtExpensesCustName.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtExpensesCustName.Height = 0.2F;
+            this.txtExpensesCustName.HyperLink = null;
+            this.txtExpensesCustName.Left = 11.693F;
+            this.txtExpensesCustName.Name = "txtExpensesCustName";
+            this.txtExpensesCustName.Style = "font-family: PMingLiU; font-size: 10pt; font-weight: bold; text-align: center; dd" +
+    "o-char-set: 0";
+            this.txtExpensesCustName.Text = "客人名稱";
+            this.txtExpensesCustName.Top = 0.302F;
+            this.txtExpensesCustName.Width = 0.8859997F;
+            // 
+            // tbExpDtlHeader
+            // 
+            this.tbExpDtlHeader.Height = 0.3F;
+            this.tbExpDtlHeader.Left = 3.324F;
+            this.tbExpDtlHeader.MultiLine = false;
+            this.tbExpDtlHeader.Name = "tbExpDtlHeader";
+            this.tbExpDtlHeader.Style = "font-family: PMingLiU; font-size: 12pt; font-weight: bold; text-align: center; ve" +
+    "rtical-align: middle";
+            this.tbExpDtlHeader.Text = "2016年04月消費明細";
+            this.tbExpDtlHeader.Top = 0F;
+            this.tbExpDtlHeader.Width = 9.255F;
+            // 
+            // textBox1
+            // 
+            this.textBox1.DataField = "wCustName";
+            this.textBox1.Height = 0.2F;
+            this.textBox1.Left = 11.693F;
+            this.textBox1.Name = "textBox1";
+            this.textBox1.OutputFormat = "yyyy-MM-dd";
+            this.textBox1.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 0, 1, 0);
+            this.textBox1.Style = "font-family: Arial; text-align: center; vertical-align: middle";
+            this.textBox1.Text = "wCustName";
+            this.textBox1.Top = 0F;
+            this.textBox1.Width = 0.8859997F;
+            // 
             // AtRptSalaryStatement_ExpDtl
             // 
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 12.68033F;
+            this.PrintWidth = 12.693F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);
@@ -1060,7 +1093,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             "lic", "Heading2", "Normal"));
             this.StyleSheet.Add(new DDCssLib.StyleSheetRule("font-size: 13pt; font-weight: bold", "Heading3", "Normal"));
             ((System.ComponentModel.ISupportInitialize)(this.textBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbExpDtlHeader)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbLocationName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lblCurrCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpensesConfirmation)).EndInit();
@@ -1106,8 +1138,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.textBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox5)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtInHKD)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTotalAmount)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTranditionalChinese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbTranditionalChinese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbSimplifiedChinese)).EndInit();
@@ -1120,6 +1150,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtInHKD)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTotalAmount)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtExpensesCustName)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbExpDtlHeader)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -1143,7 +1178,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private DataDynamics.ActiveReports.ReportInfo reportInfo1;
 		private DataDynamics.ActiveReports.TextBox tbLocationName;
 		private DataDynamics.ActiveReports.TextBox textBox2;
-		private DataDynamics.ActiveReports.TextBox tbExpDtlHeader;
 		private DataDynamics.ActiveReports.Label lblCurrCode;
 		private DataDynamics.ActiveReports.TextBox textBox7;
 		private DataDynamics.ActiveReports.Label txtExpensesConfirmation;
@@ -1190,5 +1224,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private DataDynamics.ActiveReports.TextBox txtThailand;
         private DataDynamics.ActiveReports.TextBox txtJapanese;
         private DataDynamics.ActiveReports.TextBox tbJapanese;
+        private DataDynamics.ActiveReports.Label txtExpensesCustName;
+        private DataDynamics.ActiveReports.TextBox tbExpDtlHeader;
+        private DataDynamics.ActiveReports.TextBox textBox1;
     }
 }

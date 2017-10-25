@@ -104,9 +104,5 @@ namespace RollsMary.Operate.Service {
         Task<GetOperateTranDtlCapitalRp> GetOperateTranDtlCapitalAsync(GetOperateTranDtlCapitalRt pRt);
         Task<GetSMSOperateCustStatusRp> GetSMSOperateCustStatusAsync(GetSMSOperateCustStatusRt pRt);
         GetOperateTranComp_ResendRp GetOperateTranComp_Resend(GetOperateTranComp_ResendRt pRt);
-
-        Task<GenAccessTokenRp> GenAccessToken(string pRt);
-
-        Task<GetExcelExportRp> GetExcelExport(string pToken);
     }
 }

@@ -19,6 +19,11 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     mc:Ignorable="d ignore">
+
+    <local:BaseCore.Resources>
+        <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+    </local:BaseCore.Resources>
+        
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>

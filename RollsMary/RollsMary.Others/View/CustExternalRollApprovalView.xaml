@@ -7,7 +7,7 @@
             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-            xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -56,7 +56,7 @@
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button Content="{x:Static lang:Lang.btnApprove}" Command="{Binding Path=DataContext.ApproveCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" DataContext="{Binding}"
-                                                        Visibility="{Binding wRequestStatus, Converter={StaticResource ShowMatchedUnitStrConverter},ConverterParameter='I'}">
+                                                        Visibility="{Binding wRequestStatus, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter='I'}">
                                                     </Button>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
@@ -64,7 +64,7 @@
 
                                         <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>-->
                                         <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.txtTelbCName}"/>
-                                        <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
                                                     Header="{x:Static lang:Lang.wCurDateTime}"/>
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.global_txtCurrCode}"/>
                                         <GridViewColumn Header="{x:Static lang:Lang.txtCounterBalAmount}">
@@ -101,7 +101,7 @@
                                 <b:ListViewEx.View>
                                     <GridView>
                                         <GridViewColumn DisplayMemberBinding="{Binding  wCustCName}" Header="{x:Static lang:Lang.txtTelbCName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                                         <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>-->
                                     </GridView>
                                 </b:ListViewEx.View>

@@ -13,7 +13,7 @@
         mc:Ignorable="d ignore">
     <DockPanel>
         <Button Command="{Binding TelExtAgentCommand}" Style="{StaticResource ButtonStyle_CoreFooter}" Foreground="#FFFFFFFF" Background="#FFFF5566"
-                          Height="35" MaxWidth="280" Width="Auto" Visibility="{Binding TelExtDisplayStr, Converter={StaticResource HideEmptyStrConverter}}">
+                          Height="35" MaxWidth="280" Width="Auto" Visibility="{Binding TelExtDisplayStr, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}">
             <Button.Triggers>
                 <EventTrigger RoutedEvent="Loaded">
                     <BeginStoryboard>

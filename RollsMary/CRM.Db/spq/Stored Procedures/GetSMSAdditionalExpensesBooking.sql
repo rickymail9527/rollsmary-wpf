@@ -12,12 +12,13 @@ AS
         IF ( @pBookingRid = -1 )
             BEGIN
                 SELECT TOP 1
-                        @pBookingRid = ae.wBookingRid
+                       -- @pBookingRid = ae.wBookingRid
+					    @pBookingRid = ae.wBookingRefRid
                 FROM    CRM.dbo.eAdditionalExpense ae
                         INNER JOIN CRM.dbo.eActionAffectedTableLog aatl ON aatl.wRefTableName = 'eAdditionalExpense'
                                                                            AND aatl.wNonceToken = @pGuid
-                                                                           AND aatl.wRefRid = ae.RowID
-                                                                           AND aatl.wActionType = 'I';
+                                                                           AND aatl.wRefRid = ae.RowID;
+                                                                           
             END;
         
 
@@ -92,7 +93,7 @@ AS
         FROM    dbo.eAdditionalExpense ae
                 INNER JOIN dbo.mExpenseType et ON et.RowID = ae.wExpenseType
                 LEFT JOIN dbo.mExpenseSubtype est ON est.RowID = ae.wExpenseSubtype
-                LEFT JOIN dbo.eBooking b ON ae.wBookingRid = b.RowID
+                LEFT JOIN dbo.eBooking b ON ae.wBookingRefRid = b.RowID
                 LEFT JOIN dbo.mRestaurant rs ON rs.RowID = ae.wRestaurantRid
                 LEFT JOIN dbo.mSpa s ON s.RowID = ae.wSpaRid
                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
@@ -105,5 +106,6 @@ AS
                 LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
                                                                 AND scc.wContactType = 'CSSMS'
                 LEFT JOIN CRM.dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
-        WHERE   ae.wBookingRid = @pBookingRid;
+		WHERE   ae.wBookingRefRid = @pBookingRid;
+        --WHERE   ae.wBookingRid = @pBookingRid;
     END;

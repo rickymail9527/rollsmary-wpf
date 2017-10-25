@@ -15,14 +15,20 @@ namespace RollsMary.Data.Infos.Accounting.Tests {
 
         [TestFixtureSetUp]
         public void Setup() {
-            UnitTest.Data.Repository.InitRepository("ROLLSMARY");
+            try {
+                UnitTest.Data.Repository.InitRepository("ROLLSMARY");
 
-            if (__testCaseList == null) {
-                __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "Accounting");
+                if (__testCaseList == null) {
+                    __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "Accounting");
+                }
+
+                if (__info == null)
+                    __info = new AccountingInfo();
+            } catch (System.Exception) {
+
+                throw;
             }
 
-            if (__info == null)
-                __info = new AccountingInfo();
         }
         [Test()]
         public void GetGlDeptListTest() {

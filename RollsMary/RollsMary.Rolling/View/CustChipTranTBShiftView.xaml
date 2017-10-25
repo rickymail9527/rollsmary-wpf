@@ -30,7 +30,7 @@
                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" ></GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" ></GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wTelbCustomerID}" DisplayMemberBinding="{Binding wTelbCustomerID}"></GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wDepositor}" DisplayMemberBinding="{Binding wDepositor}"></GridViewColumn>
                         <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" DisplayMemberBinding="{Binding wAgentCode_Display}"></GridViewColumn>-->

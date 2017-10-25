@@ -31,8 +31,7 @@
             <DockPanel>
                 <DockPanel.Resources>
                     <convert:CRMZeroOneToYesNoConverter x:Key="ZeroOneToYesNoConverter" />
-                    <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
-                    <convert:ZeroOneToBoolConverter x:Key="ZeroOneToBoolConverter" />
+                    
                     <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                     <convert:CRMHotelRoomRidConverter x:Key="CRMHotelRoomRidConverterKey" />
                     <convert:CRMRoomHintsConverter x:Key="CRMRoomHintsConverterKey" />
@@ -88,8 +87,8 @@
                             <!--  入住客人  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wClient}" Header="{x:Static lang:Lang.txtQueryClient}" />
                             <!--  房型, 因為 Export All 出唔到 datatemple, workaround 先  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wHotelRoomCode}" Header=" " />
-                            <GridViewColumn DisplayMemberBinding="{Binding wHotelRoomName}" Header="{x:Static lang:Lang.txtQueryHotelRoomName}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wHotelRoomCode}" Header=" " />-->
+                            <GridViewColumn DisplayMemberBinding="{Binding wHotelRoomCodeAndName}" Header="{x:Static lang:Lang.txtQueryHotelRoomName}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryHotelRoomName}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -111,7 +110,18 @@
                             <!--  取房密碼  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wGetKeyPasscode}" Header="{x:Static lang:Lang.txtQueryGetKeyPasscode}" />
                             <!--  提示  -->
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wHints}" Header="{x:Static lang:Lang.txtQueryIsExtension}" />-->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsExtension}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wHints}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryIsExtension}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock>
@@ -128,7 +138,7 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  入住日期  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryStartDate}" />
                             <!--  退房日期  -->
@@ -140,14 +150,24 @@
                             <!--  付款方式  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
                             <!--  備註  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wRemark}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--  取匙方式  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wGetKeyMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GET_KEY_METHOD'}" Header="{x:Static lang:Lang.txtQueryGetKeyMethod}" />
                             <!--  服務部取匙  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryHasStaffGetKey}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wHasStaffGetKey, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wHasStaffGetKey, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -155,7 +175,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryHasClientGetKey}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wHasClientGetKey, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wHasClientGetKey, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -165,7 +185,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryUseMemberCard}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wUseMemberCard, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wUseMemberCard, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -183,23 +203,24 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsBase}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wIsBase, Converter={StaticResource ZeroOneToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wIsBase, 
+                                            Converter={convert:ComparisonToValueConverter CompareType=Equals, TrueValue=true, FalseValue=false}, ConverterParameter=1}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  要求部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
                             <!--  要求同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
                             <!--  跟進部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
                             <!--  跟進同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                             <!--  使用外館酒店  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryUseAgencyAllotment}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wUseAgencyAllotment, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wUseAgencyAllotment, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

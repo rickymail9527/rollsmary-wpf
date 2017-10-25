@@ -13,8 +13,7 @@ namespace RollsMary.Share.Helper.Converters {
             if (value == null) return "";
             try {
                 return "(" + value.ToString() + ")";
-            }
-            catch {
+            } catch {
                 return "";
             }
         }

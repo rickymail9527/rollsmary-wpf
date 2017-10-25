@@ -1,15 +1,16 @@
 ﻿CREATE PROCEDURE [spq].[GetAllotmentsofFerryRecord]
     (
-	   @pRouteRid BIGINT,
-	   @pTicketType  VARCHAR (30),
-	   @pStatus  VARCHAR (5),
-	   @pPageSize INT = 999,
-	   @pPageNum INT = 1,
-	   @pLangCd Varchar(10) ='en-GB',
-	   @pIsVisibleCnt  BIT = 0,
-	   @pSvCtrCode NVARCHAR(100) = null,
-	   @pTicketNo NVARCHAR(100) = NULL,
-	   @pInitialsTkt NVARCHAR(10)=NULL
+      @pRouteRid BIGINT ,
+      @pTicketType VARCHAR(30) ,
+      @pStatus VARCHAR(30) ,
+      @pIsVisibleCnt BIT ,
+      @pCounterRidXML XML ,
+      @pTicketNo NVARCHAR(30) ,
+      @pInitialsTkt NVARCHAR(20) ,
+      @pSort AS VARCHAR(200) ,
+      @pLangCd VARCHAR(10) ,
+      @pPageSize INT ,
+      @pPageNum INT
     )
 AS
     BEGIN
@@ -18,168 +19,110 @@ AS
         SET NOCOUNT ON;	
     -- Insert statements for procedure here
 
-	--wTicketNo is number
-	IF @pInitialsTkt=''
-	BEGIN
-	  WITH tResult AS (  
-	  SELECT  
-	  ROW_NUMBER() OVER ( ORDER BY afr.RowID)  AS wSeqNo,
-	   afr.RowID
-      ,afr.wTicketNo
-      ,mcc.wName AS wCounterCName
-	  ,afr.wStatus
-      ,afr.wExpiryDate wValidDate
-      ,afr.wTicketType wTicketTypeCode
-	  ,lpty.wTitle wTicketType
-      ,afr.wRouteRid
-	  ,afr.wClassCd wFerryClassCode
-	  ,lpfc.wTitle wFerryClass
-	  ,afr.wAmount
-	  ,afr.wAllotmentStatus wAllotmentStatusCode
-	  ,afr.wRemark
-	  ,lps.wTitle wAllotmentStatus
-	  ,afr.wCurrCode
-	  ,lpc.wCode wCurrency
-	  ,afr.wCrtDt
-	  ,afr.wCrtBy
-      ,afr.wUpdDt
-      ,afr.wUpdBy
-	  ,CASE WHEN @pLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END AS wUpdByCName
-	  ,CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END AS wCreatedByCName
-	  ,CASE WHEN r.wIsTwoWay='Y' THEN 				
-				isnull(rFrFerry.wTitle,'') + '<->' + isnull(rToFerry.wTitle, '')
-			ELSE 				
-				isnull(rFrFerry.wTitle,'') + '->' + isnull(rToFerry.wTitle, '')
-	   END AS wRoute
-	  ,CAST(0 AS bit) AS wIsSelected
-	  ,eb.wRefNo
-	  ,afr.wBookingRid
-        FROM    
-		[crm].[dbo].[eAllotmentTicket] afr
-		        LEFT join [RollsMary].[dbo].[mUsr] usr on usr.RowID=afr.wUpdBy 
-				LEFT join [RollsMary].[dbo].[mUsr] crusr on crusr.RowID=afr.wCrtBy
-				left join dbo.mRoute r on r.RowID = afr.wRouteRid
-				LEFT join dbo.mLookUp lpty on lpty.wCode = afr.wTicketType AND lpty.wLangCd= @pLangCd AND lpty.wType = 'FERRY_TICKET_TYPE'
-				LEFT join dbo.mLookUp lpfc on lpfc.wCode = afr.wClassCd AND lpfc.wLangCd= @pLangCd AND lpfc.wType = 'FERRY_CLASS'
-				left join dbo.mLookUp lps on lps.wCode = afr.wAllotmentStatus AND lps.wLangCd= @pLangCd AND lps.wType = 'FERRY_TICKET_STATUS'	
-				LEFT join dbo.mLookUp lpc on lpc.wCode = afr.wCurrCode AND lpc.wLangCd= @pLangCd AND lpc.wType = 'CURRENCY'
-				left join dbo.eBooking eb on eb.rowid=afr.wBookingRid
-				LEFT JOIN dbo.mServiceCounter mcc ON mcc.RowID = afr.wCounterRid
-				LEFT JOIN dbo.mLookUp rFrFerry ON r.wRouteFrom = rFrFerry.wCode AND r.wVehicle='FERRY'
-                                                             AND rFrFerry.wLangCd = @pLangCd
-                                                             AND rFrFerry.wType = 'FERRY_ROUTE_LOCATION' 															 
-				LEFT JOIN dbo.mLookUp rToFerry ON r.wRouteTo = rToFerry.wCode AND r.wVehicle='FERRY'
-                                                             AND rToFerry.wLangCd = @pLangCd
-                                                             AND rToFerry.wType = 'FERRY_ROUTE_LOCATION'
-		WHERE (((@pIsVisibleCnt IS NOT NULL AND @pIsVisibleCnt = 1) AND (afr.wAllotmentStatus <> 'T' AND afr.wAllotmentStatus <> 'C' AND afr.wAllotmentStatus <> 'U')) OR
-		(((@pIsVisibleCnt IS NOT NULL AND @pIsVisibleCnt = 0)) AND (@pStatus = ''
-            OR @pStatus IS NULL
-            OR @pStatus =afr.wAllotmentStatus)
-        ))AND
-		(@pTicketNo = ''
-             OR @pTicketNo  IS NULL
-              OR @pTicketNo =afr.wTicketNo
-         )AND 
-		 ( @pSvCtrCode = ''
-              OR @pSvCtrCode IS NULL
-              OR @pSvCtrCode = afr.wSvCtrCode
-          )AND 
-		 ( 
-			 afr.wInitialsTkt=''
-          )AND (@pRouteRid = 0
-				OR @pRouteRid IS NULL
-				OR @pRouteRid = afr.wRouteRid)
-		 ),tCount AS (
-		SELECT wRecordCount = COUNT(*) FROM tResult
-	)
-	SELECT tResult.*, wRecordCount
-		FROM tResult,tCount
-		  ORDER BY wCrtDt DESC
-		  OFFSET @pPageSize * (@pPageNum - 1) ROWS
+        DECLARE @vCounterRidCount AS INT;
+
+        DECLARE @vData_CounterRid AS TABLE ( SelectionItem BIGINT );
+
+        IF CAST(@pCounterRidXML AS NVARCHAR(MAX)) != N'<DataSet/>'
+            BEGIN
+                INSERT  INTO @vData_CounterRid
+                        ( SelectionItem
+                        )
+                        SELECT  tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
+                        FROM    @pCounterRidXML.nodes('/DataSet/Record') AS T ( tmp );
+            END;
+
+        SET @vCounterRidCount = ( SELECT    COUNT(1)
+                                  FROM      @vData_CounterRid
+                                );
+
+        SET @pRouteRid = ISNULL(@pRouteRid, 0);
+        SET @pTicketType = ISNULL(@pTicketType, '');
+        SET @pStatus = ISNULL(@pStatus, '');
+        SET @pIsVisibleCnt = ISNULL(@pIsVisibleCnt, 0);
+        SET @pTicketNo = ISNULL(@pTicketNo, '');
+        SET @pInitialsTkt = ISNULL(@pInitialsTkt, '');
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
+                          ELSE @pSort
+                     END;
+        SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-gb'));
+        SET @pPageSize = ISNULL(@pPageSize, 9999);
+        SET @pPageNum = ISNULL(@pPageNum, 1);
+
+        WITH    tResult
+                  AS ( SELECT   ROW_NUMBER() OVER ( ORDER BY afr.RowID ) AS wSeqNo ,
+                                afr.RowID ,
+                                afr.wTicketNo AS wAllotmentTicketNo ,
+                                mcc.wName AS wCounterCName ,
+                                afr.wStatus ,
+                                afr.wExpiryDate wValidDate ,
+                                afr.wTicketType wTicketTypeCode ,
+                                afr.wRouteRid ,
+                                afr.wClassCd wFerryClassCode ,
+                                afr.wAmount ,
+                                afr.wAllotmentStatus wAllotmentStatusCode ,
+                                afr.wRemark ,
+                                afr.wCurrCode ,
+                                afr.wCrtDt ,
+                                afr.wCrtBy ,
+                                afr.wUpdDt ,
+                                afr.wUpdBy ,
+                                CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
+                                     ELSE usr.wCName
+                                END AS wUpdByCName ,
+                                CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
+                                     ELSE crusr.wCName
+                                END AS wCreatedByCName ,
+                                r.wRouteFrom ,
+                                r.wRouteTo ,
+                                r.wIsTwoWay ,
+                                '' AS wRoute ,
+                                CAST(0 AS BIT) AS wIsSelected ,
+                                eb.wRefNo ,
+                                afr.wBookingRid
+                       FROM     [CRM].[dbo].[eAllotmentTicket] afr
+                                LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = afr.wUpdBy
+                                LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = afr.wCrtBy
+                                LEFT JOIN dbo.mRoute r ON r.RowID = afr.wRouteRid
+                                LEFT JOIN dbo.eBooking eb ON eb.RowID = afr.wBookingRid
+                                LEFT JOIN dbo.mServiceCounter mcc ON mcc.RowID = afr.wCounterRid
+                                LEFT JOIN @vData_CounterRid v ON afr.wCounterRid = v.SelectionItem
+                       WHERE    ( ( @pIsVisibleCnt = 1
+                                    AND afr.wAllotmentStatus NOT IN ( 'T', 'C', 'U' )
+                                  )
+                                  OR ( @pIsVisibleCnt = 0
+                                       AND ( @pStatus = ''
+                                             OR @pStatus = afr.wAllotmentStatus
+                                           )
+                                     )
+                                )
+                                AND ( @pTicketNo = ''
+                                      OR @pTicketNo = afr.wTicketNo
+                                    )
+                                AND ( @vCounterRidCount = 0
+                                      OR v.SelectionItem IS NOT NULL
+                                    )
+                                AND ( @pInitialsTkt = ''
+                                      OR ( @pInitialsTkt = afr.wInitialsTkt
+                                           AND ( @pTicketType = ''
+                                                 OR @pTicketType = afr.wTicketType
+                                               )
+                                         )
+                                    )
+                                AND ( @pRouteRid = 0
+                                      OR @pRouteRid = afr.wRouteRid
+                                    )
+                     ),
+                tCount
+                  AS ( SELECT   wRecordCount = COUNT(*)
+                       FROM     tResult
+                     )
+            SELECT  tResult.* ,
+                    wRecordCount
+            FROM    tResult ,
+                    tCount
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wCrtDt
+                     END DESC
+                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
-	END;
-	--wTicketNo is letter+ number
-	ELSE 
-	BEGIN
-		 WITH tResult AS (  
-	  SELECT  
-	  ROW_NUMBER() OVER ( ORDER BY afr.RowID)  AS wSeqNo,
-	   afr.RowID
-      ,afr.wTicketNo
-      ,mcc.wName AS wCounterCName
-	  ,afr.wStatus
-      ,afr.wExpiryDate wValidDate
-      ,afr.wTicketType wTicketTypeCode
-	  ,lpty.wTitle wTicketType
-      ,afr.wRouteRid
-	  ,afr.wClassCd wFerryClassCode
-	  ,lpfc.wTitle wFerryClass
-	  ,afr.wAmount
-	  ,afr.wAllotmentStatus wAllotmentStatusCode
-	  ,afr.wRemark
-	  ,lps.wTitle wAllotmentStatus
-	  ,afr.wCurrCode
-	  ,lpc.wCode wCurrency
-	  ,afr.wCrtDt
-	  ,afr.wCrtBy
-      ,afr.wUpdDt
-      ,afr.wUpdBy
-	  ,CASE WHEN @pLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END AS wUpdByCName
-	  ,CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END AS wCreatedByCName
-	  --,CASE WHEN r.wIsTwoWay='Y' THEN r.wRouteFrom + '<->' + r.wRouteTo ELSE r.wRouteFrom + '->' + r.wRouteTo END AS wRoute
-	  ,CASE WHEN r.wIsTwoWay='Y' THEN 				
-				isnull(rFrFerry.wTitle,'') + '<->' + isnull(rToFerry.wTitle, '')
-			ELSE 				
-				isnull(rFrFerry.wTitle,'') + '->' + isnull(rToFerry.wTitle, '')
-	   END AS wRoute
-	  ,CAST(0 AS bit) AS wIsSelected
-	  ,eb.wRefNo
-	  ,afr.wBookingRid
-        FROM    
-		[crm].[dbo].[eAllotmentTicket] afr
-		        LEFT join [RollsMary].[dbo].[mUsr] usr on usr.RowID=afr.wUpdBy 
-				LEFT join [RollsMary].[dbo].[mUsr] crusr on crusr.RowID=afr.wCrtBy
-				left join dbo.mRoute r on r.RowID = afr.wRouteRid
-				LEFT join dbo.mLookUp lpty on lpty.wCode = afr.wTicketType AND lpty.wLangCd= @pLangCd AND lpty.wType = 'FERRY_TICKET_TYPE'
-				LEFT join dbo.mLookUp lpfc on lpfc.wCode = afr.wClassCd AND lpfc.wLangCd= @pLangCd AND lpfc.wType = 'FERRY_CLASS'
-				left join dbo.mLookUp lps on lps.wCode = afr.wAllotmentStatus AND lps.wLangCd= @pLangCd AND lps.wType = 'FERRY_TICKET_STATUS'	
-				LEFT join dbo.mLookUp lpc on lpc.wCode = afr.wCurrCode AND lpc.wLangCd= @pLangCd AND lpc.wType = 'CURRENCY'
-				left join dbo.eBooking eb on eb.rowid=afr.wBookingRid
-				LEFT JOIN dbo.mServiceCounter mcc ON mcc.RowID = afr.wCounterRid
-				LEFT JOIN dbo.mLookUp rFrFerry ON r.wRouteFrom = rFrFerry.wCode AND r.wVehicle='FERRY'
-                                                             AND rFrFerry.wLangCd = @pLangCd
-                                                             AND rFrFerry.wType = 'FERRY_ROUTE_LOCATION' 															 
-				LEFT JOIN dbo.mLookUp rToFerry ON r.wRouteTo = rToFerry.wCode AND r.wVehicle='FERRY'
-                                                             AND rToFerry.wLangCd = @pLangCd
-                                                             AND rToFerry.wType = 'FERRY_ROUTE_LOCATION'
-		WHERE (((@pIsVisibleCnt IS NOT NULL AND @pIsVisibleCnt = 1) AND (afr.wAllotmentStatus <> 'T' AND afr.wAllotmentStatus <> 'C' AND afr.wAllotmentStatus <> 'U')) OR
-		(((@pIsVisibleCnt IS NOT NULL AND @pIsVisibleCnt = 0)) AND (@pStatus = ''
-            OR @pStatus IS NULL
-            OR @pStatus =afr.wAllotmentStatus)
-        ))AND 
-		(@pTicketNo = ''
-              OR @pTicketNo IS NULL
-              --OR convert(bigint,@pToTicketNo) >= convert(bigint,afr.wTicketNo)
-			  OR @pTicketNo =afr.wTicketNo
-         )AND 
-		 ( @pSvCtrCode = ''
-              OR @pSvCtrCode IS NULL
-              OR @pSvCtrCode = afr.wSvCtrCode
-          )AND 
-		 ( @pInitialsTkt = ''
-             OR @pInitialsTkt IS NULL
-             OR @pInitialsTkt = afr.wInitialsTkt
-          )AND (@pRouteRid = 0
-				OR @pRouteRid IS NULL
-				OR @pRouteRid = afr.wRouteRid)
-			AND (ISNULL(@pTicketType, '') = '' OR @pTicketType = afr.wTicketType)
-		 ),tCount AS (
-		SELECT wRecordCount = COUNT(*) FROM tResult
-	)
-	SELECT tResult.*, wRecordCount
-		FROM tResult,tCount
-		  ORDER BY wCrtDt DESC
-		  OFFSET @pPageSize * (@pPageNum - 1) ROWS
-		  FETCH NEXT @pPageSize ROWS ONLY;
-	END;
     END;

@@ -1238,6 +1238,37 @@ namespace RollsMary.Queue.Infos {
                                     _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
                                 }
                                 break;
+
+                            case SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER:
+                                _smsEbolaTemplateType = TemplateType.SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER;
+                                _smsTemplateType = SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER;
+                                _smsType = SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER.ToString();
+
+                                if (!string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                                    _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                    _lang = pRt.bLang;
+                                    _smsEbolaKey = "SMS";
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsDataObj = pRt.pData;
+                                    _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = pRt.pExtNo });
+                                }
+                                break;
+
+                            case SMSTemplateType.SMS_CRM_TOURGUIDEBOOKING_REMINDER:
+                                _smsEbolaTemplateType = TemplateType.SMS_CRM_TOURGUIDEBOOKING_REMINDER;
+                                _smsTemplateType = SMSTemplateType.SMS_CRM_TOURGUIDEBOOKING_REMINDER;
+                                _smsType = SMSTemplateType.SMS_CRM_TOURGUIDEBOOKING_REMINDER.ToString();
+
+                                if (!string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                                    _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                    _lang = pRt.bLang;
+                                    _smsEbolaKey = "SMS";
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsDataObj = pRt.pData;
+                                    _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = pRt.pExtNo });
+                                }
+                                break;
+
                             case SMSTemplateType.SMS_EASYBET_AGENTDAILY:
                                 _EasyBetAgentDaily = _dc.GetEasyBetAgentDailySMSInfo(pRt.pAgentCodeIn, pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSEasyBetAgentDailyModel>()).FirstOrDefault();
                                 _EasyBetCust = _dc.GetEasyBetAgentDailySMSCustLst(pRt.pAgentCodeIn, pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSEasyBetAgentDaily_CustModel>()).ToList();
@@ -1284,6 +1315,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_STORE:
                             case SMSTemplateType.SMS_MONTHLYINT:
                             case SMSTemplateType.SMS_CHIPI:
+                            case SMSTemplateType.SMS_EASYBET_AGENTDAILY:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1420,12 +1452,20 @@ namespace RollsMary.Queue.Infos {
                                 if (_GetUsrSMSGroupBySMSTypeLst.Count > 0) {
                                     //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
                                     _ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
-                                    _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp, _manageSMSType, _agent.wAgentCodeIn, pRt.pCompNo).ToList();
+                                    _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp ?? "", _manageSMSType, _agent.wAgentCodeIn, pRt.pCompNo).ToList();
 
                                     _telStr = "";
                                     _SMSTelDtl = new List<eSMSTelDtl>();
                                     foreach (GetUsrSMSTel_ForManageResult _telRecord in _ManageSMSTelList) {
-                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = __Lang.HKG, wTelNo = _telRecord.wTel });
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = __Lang.HKG,
+                                            wTelNo = _telRecord.wTel,
+                                            wSMSGrp = _telRecord.wSMSGrp,
+                                            wIsIntApp = _telRecord.wIsIntApp,
+                                            wIsSunPeople = _telRecord.wIsSunPeople,
+                                            wIsUOApp = _telRecord.wIsUOApp,
+                                            wIsUOSMS = _telRecord.wIsUOSMS
+                                        });
                                         if (!string.IsNullOrEmpty(_telStr))
                                             _telStr += ", \r\n";
                                         _telStr += _telRecord.wTel;
@@ -2094,6 +2134,31 @@ namespace RollsMary.Queue.Infos {
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.SetQueProcsSalaryPDF(pYearMth, pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public GetSMSTravelPackageBookingResult GetSMSTravelPackageBooking(long pBookingRid, string pGuid, string pLangCd) {
+            GetSMSTravelPackageBookingResult _rtn = null;
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
+                    _rtn = _dc.GetSMSTravelPackageBooking(pBookingRid, pGuid, pLangCd).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+        public GetSMSTourGuideBookingResult GetSMSTourGuideBooking(long pBookingRid, string pGuid, string pLangCd) {
+            GetSMSTourGuideBookingResult _rtn = null;
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
+                    _rtn = _dc.GetSMSTourGuideBooking(pBookingRid, pGuid, pLangCd).FirstOrDefault();
                 }
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);

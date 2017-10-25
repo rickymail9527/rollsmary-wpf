@@ -635,6 +635,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private string pAgentCodeIn_CompRelateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCageLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pChipCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -693,6 +696,16 @@ namespace RollsMary.Enquiry.EnquiryService {
             }
             set {
                 this.pAgentCodeIn_CompRelateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCageLst {
+            get {
+                return this.pCageLstField;
+            }
+            set {
+                this.pCageLstField = value;
             }
         }
         

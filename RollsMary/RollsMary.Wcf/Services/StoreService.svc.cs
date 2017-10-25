@@ -744,7 +744,7 @@ namespace RollsMary.Wcf.Services {
                 //    }
 
                 //}
-                if (_rp.msg == "OK" && pRt.pFunctionCD == "CAPITALTRAN_H_DTL") {
+                if (_rp.msg == "OK" && pRt.pFunctionCD == "CAPITALTRAN_H_DTL" && pRt.pIsEastBetNewFlow == "N") {
                     SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
                     _v2RespModel = _info.CallPreFundInUpdate(pRt.pData.RowID);
                     if (_v2RespModel.errCd == 0) {
@@ -763,6 +763,39 @@ namespace RollsMary.Wcf.Services {
                         _rp.wData = _info.SetTelebetTranDtl(pRt, ref _errCode, ref _msg);
                         _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                     }
+                }
+                if (_rp.msg == "OK" && pRt.pFunctionCD == "FINANCIAL_CENTRE" && pRt.pIsEastBetNewFlow == "Y") {
+                    //203
+                    GetTelebetTranLstRp _tranLstRp = new GetTelebetTranLstRp();
+                    _tranLstRp.wLst = _info.GetTelebetTranLst(new GetTelebetTranLstRt { pRowID = pRt.pData.wTelebetTranRid, pCompNo = 0, pCustomerRID = 0, pCageCodeIn = "" }, ref _msg);
+
+                    //if (_tranLstRp.wLst.FirstOrDefault().wSysStage != "201") {
+                    _tranLstRp.wLst.FirstOrDefault().wSysStage = "202";
+
+                    SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
+                    _v2RespModel = _info.CallPreFundInComplete_EasyBet(pRt.pData.RowID, _tranLstRp.wLst.FirstOrDefault());
+                    if (_v2RespModel.errCd == 0) {
+                        _tranLstRp.wLst.FirstOrDefault().wSysStage = "203";
+                        _tranLstRp.wLst.FirstOrDefault().wSessionID = _v2RespModel.memberSessionId ?? 0;
+
+                        GetTelebetTranDtlResult _telebetTranDtl = new GetTelebetTranDtlResult();
+
+                        GetTelebetTranDtlRt _telbTranDtlRt = new GetTelebetTranDtlRt();
+                        _telbTranDtlRt.pRowID = pRt.pData.RowID;
+                        _telbTranDtlRt.pTelebetTranRid = pRt.pData.wTelebetTranRid;
+
+                        _telebetTranDtl = _info.GetTelebetTranDtl(_telbTranDtlRt, ref _msg).FirstOrDefault();
+                        _telebetTranDtl.wAgentTotCustCurTableBal = _v2RespModel.agentTotCustCurTableBal ?? 0;
+
+                        SetTelebetTranDtlRt _newTranDtlRt = new SetTelebetTranDtlRt();
+                        _newTranDtlRt.pData = _telebetTranDtl;
+
+                        _rp.wData = _info.SetTelebetTranDtl(pRt, ref _errCode, ref _msg);
+                        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                    }
+
+                    _info.SetTelebetTran(new SetTelebetTranRt { bActionType = 'U', pData = _tranLstRp.wLst.FirstOrDefault() }, ref _errCode, ref _msg);
+                    //}
                 }
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

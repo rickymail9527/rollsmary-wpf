@@ -59,7 +59,7 @@
                                                     Header="{x:Static lang:Lang.wComp}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" 
                                                     Header="{x:Static lang:Lang.wYearMth}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
                                                     Header="{x:Static lang:Lang.wDateTime}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wMemberCardNo}" 
                                                     Header="{x:Static lang:Lang.wMemberCardNo}" />
@@ -77,7 +77,7 @@
                                                     Header="{x:Static lang:Lang.wCurrCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                     Header="{x:Static lang:Lang.wSumAmount}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wExpType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ExpTypeLst.Options}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wExpType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ExpTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.wExpType}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 

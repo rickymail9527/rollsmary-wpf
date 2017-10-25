@@ -1391,7 +1391,11 @@ namespace RollsMary.Share.Global.Constants {
         Post_Profile,
         Post_Rolling,
         Post_CardAction,
-        Post_PasswordAction
+        Post_PasswordAction,
+        SC_Post_Profile,
+        SC_Post_Rolling,
+        SC_Post_CardAction,
+        SC_Post_PasswordAction
     }
 
     public enum AddressType {
@@ -1425,4 +1429,332 @@ namespace RollsMary.Share.Global.Constants {
         HOTELREQUEST,
         TRAVEL_PACKAGE
     }
+
+    #region Converter
+
+    /// <summary>
+    /// ComparisonConverter, ComparisonToValueConverter
+    /// </summary>
+    public enum CompareType {
+        //Contains()
+        Contains = 0,
+        //==
+        Equals = 1,
+        //a.ToLower() == b.ToLower()
+        EqualsIgnoreCase = 2,
+        //Color Equal
+        ColorEquals = 3,
+        //string.IsNullOrEmtpy()
+        NullOrEmpty = 4,
+        //>
+        GT = 5,
+        //>=
+        GE = 6,
+        //<
+        LT = 7,
+        //<=
+        LE = 8
+    }
+
+    /// <summary>
+    /// CalculationConverter
+    /// </summary>
+    public enum OperatorType {
+        // +
+        Add = 0,
+        // -
+        Minus = 1,
+        // *
+        Multiply = 2,
+        // param / value
+        DividedByValue = 3,
+        // value / param
+        DividedByParam = 4,
+        // dt.AddDays(value)
+        AddDays = 5
+    }
+
+    #endregion
+
+
+    #region "Marketing"
+    /// <summary>
+    /// 用于市場部 客戶數據分析
+    /// </summary>
+    public enum MDChartGroupType {
+        /// <summary>
+        /// 業績 --> 1.1 地區分佈
+        /// </summary>
+        Area,
+        /// <summary>
+        /// 業績 --> 1.2 產品分佈 
+        /// </summary>
+        Product,
+        /// <summary>
+        /// 業績 --> 1.3 現金及借貸業績比例
+        /// </summary>
+        RollingCashAndMarker,
+        /// <summary>
+        /// 業績 -->1.4 海外團出團次數
+        /// </summary>
+        ForeignTourCnt,
+        /// <summary>
+        /// 2.1 澳門產品分佈 pie
+        /// </summary>
+        AreaMacauProduct,
+        /// <summary>
+        /// 2.2 馬尼拉產品分佈 pie
+        /// </summary>
+        AreaManilaProduct,
+        /// <summary>
+        /// 2.3 海外廳轉碼分佈 pie
+        /// </summary>
+        AreaOversea,
+        /// <summary>
+        /// 2.4 海外廳產品分佈  pie 
+        /// </summary>
+        AreaOverseaProduct,
+        /// <summary>
+        /// 3.1 入場-> 本月入場
+        /// </summary>
+        CurYearMthPlaceIn,
+
+        /// <summary>
+        ///  3.2 入場-> 批額入場
+        /// </summary>
+        CreditPlaceIn,
+        /// <summary>
+        ///  3.3 入場-> 現金及借貸入場
+        /// </summary>
+        CashAndMarkerPlaceIn,
+        /// <summary>
+        ///  3.3 入場-> 類別
+        /// </summary>
+        TripType,
+        /// <summary>
+        ///  3.3 入場-> 入場禮遇
+        /// </summary>
+        PlaceInGift,
+        /// <summary>
+        ///  3.3 入場-> 入場記錄
+        /// </summary>
+        PlaceInRecord,
+
+        /// <summary>
+        /// 借貸-> 批額戶口
+        /// </summary>
+        Credit,
+        /// <summary>
+        /// 借貸-> 過期額
+        /// </summary>
+        Overdue,
+
+        /// <summary>
+        /// 借貸-> 最長過期天數
+        /// </summary>
+        DayPass,
+
+        /// <summary>
+        /// 借貸-> 本月批額轉碼倍數
+        /// </summary>
+        RollingRatio,
+
+        /// <summary>
+        /// 借貸-> 新增批額戶口
+        /// </summary>
+        NewCreditAgentCnt,
+
+        /// <summary>
+        /// 本月戶口接觸
+        /// </summary>
+        ContactAgentCnt,
+        /// <summary>
+        /// 本月接觸類型
+        /// </summary>
+        ContactTypeAgentCnt,
+        /// <summary>
+        /// 累計約見/需求/投訴
+        /// </summary>
+        ContactTypeCnt,
+        /// <summary>
+        /// 需求及投訴個案 
+        /// </summary>
+        AgentComplaintCnt,
+
+        /// <summary>
+        /// 需求及投訴個案 Demand and complaint cases
+        /// </summary>
+        DemandAndComplaint
+
+
+    }
+
+
+    /// <summary>
+    /// 市場部Pie Chart按哪些值來顯示百分比
+    /// </summary>
+    public enum MDChartGroupPercentBy {
+        GroupAgentCnt,
+        GroupAmt
+    }
+
+    /// <summary>
+    /// 市場部 Chart Bar類型
+    /// </summary>
+    public enum MDChartBarType {
+        Rolling,
+        WinLoss
+
+    }
+
+    /// <summary>
+    ///  客戶數據分析頁面Top上面的數據
+    /// </summary>
+    public enum MDTopAccountType {
+        /// <summary>
+        /// 1.登入系統市場部同事 (如登入者已經是TEAM LEADER, (1) & (2) 姓名會相同)
+        /// </summary>
+        UserName,
+        /// <summary>
+        /// 2.登入系統市場部同事TEAM LEADER
+        /// </summary>
+        LeaderName,
+        /// <summary>
+        /// 3.同TEAM 同事之間的業績排名 (如登入者是TEAM LEADER, 不用顯示排名)
+        /// </summary>
+
+        TotalAchieveTeamRank,
+        /// <summary>
+        /// 4.登入系統市場部同事下的戶口數量 (如登入者是TEAM LEADER, 包含所有TEAM MEMBER的所有戶口數)
+        /// </summary>
+        TotalAgentCnt,
+
+        /// <summary>
+        /// 5.新轉到登入同事跟進但同事未進行聯絡 (詳情請參考Layer 2)
+        /// </summary>
+        NewAgentCnt,
+
+        /// <summary>
+        /// 6.新移除的戶口數量(7天; 詳情請參考Layer 2)
+        /// </summary>
+        NewRemoveAgentCnt,
+        /// <summary>
+        /// 7.所有跟進戶口總M轉碼 (HKD) *指不包"現金"類型轉碼
+        /// </summary>
+        TotalRollingMarker,
+        /// <summary>
+        /// 8.所有跟進戶口現金轉碼 (HKD)
+        /// </summary>
+        TotalRollingCash,
+        /// <summary>
+        /// 9.所有跟進戶口CNY轉碼 (CNY)
+        /// </summary>
+
+        TotalRollingCNY,
+        /// <summary>
+        /// 10.所有跟進戶口營運轉碼 (HKD)
+        /// </summary>
+        TotalRollingOperate,
+        /// <summary>
+        /// 11.所有跟進戶口有到海外廳轉碼獨立戶口數量 
+        /// </summary>
+
+        TotalOverSeaAgentCnt,
+        /// <summary>
+        /// 12.所有跟進戶口有出海外團獨立戶口數量 
+        /// </summary>
+
+        TotalForeignAgentCnt,
+        /// <summary>
+        /// 13.所有跟進戶口90天或以上沒有入場記錄戶口數量
+        /// </summary>
+
+        FlowAwayAgentCnt,
+        /// <summary>
+        /// 14.所有跟進戶口有批額的戶口總轉碼數除以總批額數 
+        /// </summary>
+        TotalRollingRatio,
+
+        /// <summary>
+        /// 15.所有跟進戶口本月首次進行[A數]/[B數]/[電投]/[營運]/[人民幣數]的獨立戶口數量
+        /// </summary>
+        FirstUseProdAgentCnt,
+
+        /// <summary>
+        /// 16.所有跟進戶口本月總轉碼 (A數+B數+營運+海外團) (HKD)
+        /// </summary>
+        TotalAchieve,
+
+        /// <summary>
+        /// 17.所有跟進戶口場面入場(客人)入場次數
+        /// </summary>
+        PlaceInAgentCustCnt,
+
+        /// <summary>
+        /// 18.所有跟進戶口場面入場獨立戶口數量 
+        /// </summary>
+        PlaceInAgentCnt,
+
+        /// <summary>
+        /// 19.所有跟進戶口場面入場獨立戶口數量除以所有跟進戶口% 
+        /// </summary>
+        PlaceInRate,
+
+        /// <summary>
+        /// 20.所有跟進戶口CRM 接觸記錄 (包括入場接獨, 約見, 應酬, 致電, 飯局, 數碼通訊) 次數 
+        /// </summary>
+        ContactCnt,
+        /// <summary>
+        /// 21.所大跟進戶口本月未進行CRM接觸的獨立戶口數量 
+        /// </summary>
+        NoContactAgentCnt,
+
+        /// <summary>
+        /// 22.所有跟進戶口CRM未處理的需求個案
+        /// </summary>
+        TotalAdviceOpenCnt,
+        /// <summary>
+        /// 23.所有跟進戶口CRM未處理的投訴個案
+        /// </summary>
+        TotalComplaintOpenCnt,
+        /// <summary>
+        /// 24.所有跟進戶口總M大數 (HKD)
+        /// </summary>
+        TotalMarkerAmtHKD,
+
+
+        /// <summary>
+        /// 25.所有跟進戶口總過期M大數 (HKD)
+        /// </summary>
+        TotalOverdueMarkerAmtHKD,
+        /// <summary>
+        /// 26.所有跟進戶口總M大數除以總批額%
+        /// </summary>
+
+        TotalMarkerRatio,
+    }
+
+    /// <summary>
+    /// 市場部 Chart ->Tab類型，用于Load數據時分TabType
+    ///Top(Top總數部分),Achieve(業績),PlaceIn(入場),Marker(借貸),Contact(接觸)
+    /// </summary>
+    public enum MDChartTabType {
+        Top,
+        Achieve,
+        PlaceIn,
+        Marker,
+        Contact
+    }
+
+
+    /// <summary>
+    /// 市場部數據分析Page->點Detail時換View
+    ///  （LAYER 1 > 2 只是換了下面的VIEW, TOP 不要重新LOAD）
+    /// </summary>
+    public enum MDAccountDataAnalysicPageType {
+        MainChart,
+        Tracking
+
+    }
+    #endregion "Marketing"
 }

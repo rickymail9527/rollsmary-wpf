@@ -17,16 +17,17 @@
         xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
         xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
         xmlns:dxgt="http://schemas.devexpress.com/winfx/2008/xaml/grid/themekeys"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <uc:UcBusyCtrl x:Key="BusyCtrl2" />
         <uc:UcBusyCtrl x:Key="BusyCtrl3" />
         <uc:UcBusyCtrl x:Key="BusyCtrl4" />
+        <converter:AmountConvertor x:Key="AmountConvertor" />
     </local:BaseCore.Resources>
     <DockPanel>
-        <DockPanel.Resources>
-
+        <DockPanel.Resources>            
             <DataTemplate x:Key="headerTemplateFullName">
                 <StackPanel Orientation="Horizontal" >
                     <TextBlock Text="{Binding Path=Data.wTeamName}" />
@@ -117,29 +118,29 @@
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="2">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wTTLRolling_expect, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" />
+                                <TextBlock Text="{Binding DataContext.wDtl.wTTLRolling_expect, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" />
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="2">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wTTLRolling_actual, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wTTLRolling_actual, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="2">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wTTLRolling_compare, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding DataContext.wDtl.wTTLRolling_compare, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wTTLRolling_compare, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
+                                                       Foreground="{Binding DataContext.wDtl.wTTLRolling_compare, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="2">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wTTLRolling_adjust, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wTTLRolling_adjust, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="2">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wTTLRolling_diff, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding DataContext.wDtl.wTTLRolling_diff, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wTTLRolling_diff, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
+                                                       Foreground="{Binding DataContext.wDtl.wTTLRolling_diff, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                             </Border>
                         </Border>
 
@@ -151,29 +152,29 @@
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wIOURolling_expect, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wIOURolling_expect, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="3">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wIOURolling_actual, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wIOURolling_actual, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="3">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wIOURolling_compare, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding DataContext.wDtl.wIOURolling_compare, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wIOURolling_compare, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
+                                                       Foreground="{Binding DataContext.wDtl.wIOURolling_compare, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="3">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wIOURolling_adjust, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wIOURolling_adjust, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="3">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wIOURolling_diff, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding DataContext.wDtl.wIOURolling_diff, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wIOURolling_diff, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
+                                                       Foreground="{Binding DataContext.wDtl.wIOURolling_diff, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                             </Border>
                         </Border>
 
@@ -185,29 +186,29 @@
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="4">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wHKDRolling_expect, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wHKDRolling_expect, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="4">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wHKDRolling_actual, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wHKDRolling_actual, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="4">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wHKDRolling_compare, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding DataContext.wDtl.wHKDRolling_compare, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wHKDRolling_compare, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
+                                                       Foreground="{Binding DataContext.wDtl.wHKDRolling_compare, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="4">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wHKDRolling_adjust, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wHKDRolling_adjust, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="4">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wHKDRolling_diff, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding DataContext.wDtl.wHKDRolling_diff, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wHKDRolling_diff, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
+                                                       Foreground="{Binding DataContext.wDtl.wHKDRolling_diff, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                             </Border>
                         </Border>
 
@@ -219,29 +220,29 @@
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="5">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wCNYRolling_expect, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wCNYRolling_expect, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="5">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wCNYRolling_actual, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wCNYRolling_actual, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="5">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wCNYRolling_compare, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding DataContext.wDtl.wCNYRolling_compare, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wCNYRolling_compare, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
+                                                       Foreground="{Binding DataContext.wDtl.wCNYRolling_compare, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="5">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wCNYRolling_adjust, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wCNYRolling_adjust, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="5">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wCNYRolling_diff, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding DataContext.wDtl.wCNYRolling_diff, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wCNYRolling_diff, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
+                                                       Foreground="{Binding DataContext.wDtl.wCNYRolling_diff, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                             </Border>
                         </Border>
 
@@ -254,29 +255,29 @@
 
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="6">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wOperateRolling_expect, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wOperateRolling_expect, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="6">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wOperateRolling_actual, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wOperateRolling_actual, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="6">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wOperateRolling_compare, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding DataContext.wDtl.wOperateRolling_compare, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wOperateRolling_compare, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
+                                                       Foreground="{Binding DataContext.wDtl.wOperateRolling_compare, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="6">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wOperateRolling_adjust, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wOperateRolling_adjust, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                             </Border>
                         </Border>
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="6">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
-                                <TextBlock Text="{Binding DataContext.wDtl.wOperateRolling_diff, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding DataContext.wDtl.wOperateRolling_diff, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                <TextBlock Text="{Binding DataContext.wDtl.wOperateRolling_diff, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
+                                                       Foreground="{Binding DataContext.wDtl.wOperateRolling_diff, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                             </Border>
                         </Border>
 
@@ -437,29 +438,29 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="2">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wTTLRolling_expect, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" />
+                                        <TextBlock Text="{Binding OverallRolling.wTTLRolling_expect, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" />
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="2">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wTTLRolling_actual, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wTTLRolling_actual, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="2">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <TextBlock Text="{Binding OverallRolling.wTTLRolling_compare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding OverallRolling.wTTLRolling_compare, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                                       Foreground="{Binding OverallRolling.wTTLRolling_compare, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="2">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wTTLRolling_adjust, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wTTLRolling_adjust, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="2">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <TextBlock Text="{Binding OverallRolling.wTTLRolling_diff, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding OverallRolling.wTTLRolling_diff, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                                       Foreground="{Binding OverallRolling.wTTLRolling_diff, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                                     </Border>
                                 </Border>
 
@@ -471,29 +472,29 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wIOURolling_expect, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wIOURolling_expect, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="3">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wIOURolling_actual, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wIOURolling_actual, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="3">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <TextBlock Text="{Binding OverallRolling.wIOURolling_compare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding OverallRolling.wIOURolling_compare, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                                       Foreground="{Binding OverallRolling.wIOURolling_compare, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="3">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wIOURolling_adjust, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wIOURolling_adjust, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="3">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <TextBlock Text="{Binding OverallRolling.wIOURolling_diff, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding OverallRolling.wIOURolling_diff, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                                       Foreground="{Binding OverallRolling.wIOURolling_diff, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                                     </Border>
                                 </Border>
 
@@ -505,29 +506,29 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="4">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wHKDRolling_expect, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wHKDRolling_expect, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="4">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wHKDRolling_actual, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wHKDRolling_actual, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="4">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <TextBlock Text="{Binding OverallRolling.wHKDRolling_compare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding OverallRolling.wHKDRolling_compare, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                                       Foreground="{Binding OverallRolling.wHKDRolling_compare, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="4">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wHKDRolling_adjust, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wHKDRolling_adjust, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="4">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <TextBlock Text="{Binding OverallRolling.wHKDRolling_diff, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding OverallRolling.wHKDRolling_diff, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                                       Foreground="{Binding OverallRolling.wHKDRolling_diff, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                                     </Border>
                                 </Border>
 
@@ -539,29 +540,29 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="5">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wCNYRolling_expect, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wCNYRolling_expect, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="5">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wCNYRolling_actual, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wCNYRolling_actual, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="5">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <TextBlock Text="{Binding OverallRolling.wCNYRolling_compare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding OverallRolling.wCNYRolling_compare, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                                       Foreground="{Binding OverallRolling.wCNYRolling_compare, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="5">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wCNYRolling_adjust, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wCNYRolling_adjust, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="5">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <TextBlock Text="{Binding OverallRolling.wCNYRolling_diff, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding OverallRolling.wCNYRolling_diff, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                                       Foreground="{Binding OverallRolling.wCNYRolling_diff, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                                     </Border>
                                 </Border>
 
@@ -574,29 +575,29 @@
 
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="6">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wOperateRolling_expect, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wOperateRolling_expect, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="6">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wOperateRolling_actual, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wOperateRolling_actual, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="6">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <TextBlock Text="{Binding OverallRolling.wOperateRolling_compare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding OverallRolling.wOperateRolling_compare, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                                       Foreground="{Binding OverallRolling.wOperateRolling_compare, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="6">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
-                                        <TextBlock Text="{Binding OverallRolling.wOperateRolling_adjust, Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OverallRolling.wOperateRolling_adjust, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="6">
                                     <Border Style="{StaticResource BorderStyle_OddRow}">
                                         <TextBlock Text="{Binding OverallRolling.wOperateRolling_diff, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource TextStyle_Data}" 
-                                                       Foreground="{Binding OverallRolling.wOperateRolling_diff, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}"/>
+                                                       Foreground="{Binding OverallRolling.wOperateRolling_diff, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}"/>
                                     </Border>
                                 </Border>
 

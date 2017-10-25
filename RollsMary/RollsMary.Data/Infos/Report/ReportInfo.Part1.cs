@@ -231,11 +231,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptTableFollowerResult> GetRptTableFollower(string pLocation, string pLocationGrp, int pCompNo, DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn, string pUsrID, string pUsrCName, string pReject, string pCageCodeIn, string pLineGrp) {
+        public List<GetRptTableFollowerResult> GetRptTableFollower(string pLocation, string pLocationGrp, int pCompNo, DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn, string pUsrID, string pUsrCName, char pStatus, string pCageCodeIn, string pLineGrp) {
             try {
                 List<GetRptTableFollowerResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _return = _spDbCtx.GetRptTableFollower(pLocation, pLocationGrp, pCompNo, pFromDate, pToDate, pAgentCodeIn, pUsrID, pUsrCName, pReject, pCageCodeIn, pLineGrp).ToList();
+                    _return = _spDbCtx.GetRptTableFollower(pLocation, pLocationGrp, pCompNo, pFromDate, pToDate, pAgentCodeIn, pUsrID, pUsrCName, pStatus, pCageCodeIn, pLineGrp).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

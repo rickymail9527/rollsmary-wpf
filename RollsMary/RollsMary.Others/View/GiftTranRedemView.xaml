@@ -7,6 +7,7 @@
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"                
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
@@ -142,11 +143,11 @@
                     <b:ListViewEx.View>
                         <GridView>
                             <GridViewColumn DisplayMemberBinding="{Binding Path=wName}" Header="{x:Static lang:Lang.wName}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding Path=wDeptRid,Converter={StaticResource StatusIDToStrConverter},ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.wDept}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wDeptRid,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.wDept}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding Path=wStartDate, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.global_txtStartDate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding Path=wEndDate, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.global_txtEndDate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding Path=wGiftExpireDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wGiftExpireDt}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding Path=wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" Header="{x:Static lang:Lang.wStatus}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" Header="{x:Static lang:Lang.wStatus}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
@@ -185,9 +186,9 @@
                             </GridViewColumn>
                             <!--<GridViewColumn Header="{x:Static lang:Lang.txtEventRule}" DisplayMemberBinding="{Binding wName}"/>-->
                             <GridViewColumn Width="500" Header="{x:Static lang:Lang.txtEventRuleDesc}" DisplayMemberBinding="{Binding wEventRuleDesc}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />-->
 
                         </GridView.Columns>
                     </GridView>
@@ -285,7 +286,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>-->
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" 
                                                     Header="{x:Static lang:Lang.wCurDateTime}" 
                                         b:GridViewSort.PropertyName="wUpdDt"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" 

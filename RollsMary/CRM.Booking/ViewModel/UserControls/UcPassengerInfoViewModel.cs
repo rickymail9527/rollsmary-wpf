@@ -969,7 +969,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 base.Run_SaveCommand();
             } else {
                 // To Update Passenger detail if it is from Passenger Detail List UI.
-                ActionPassengerResult _actionPassengerResult = new ActionPassengerResult();
+                ActionPassengerRt _actionPassengerResult = new ActionPassengerRt();
                 _actionPassengerResult.pPassengerDetailsResult = new SetPassengerDetailsResult {
                     RowID = PassengerInfoModel.GetPassengerDetailsResult.RowID,
                     wBookingRid = PassengerInfoModel.GetPassengerDetailsResult.wBookingRid,
@@ -1123,6 +1123,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             _getPassengerDetailsResult.wUpdBy = (long)LoginInfo.wUserRid;
             _getPassengerDetailsResult.wCName = ClientData.wCName;
             _getPassengerDetailsResult.wEName = ClientData.wEName;
+            _getPassengerDetailsResult.wBirthdate = ClientData.wBirthdate;
             _getPassengerDetailsResult.wNickname = ClientData.wNickname;
             _getPassengerDetailsResult.wPersonRole = ClientData.wRoleName;
             _getPassengerDetailsResult.wGender = ClientData.wGender;

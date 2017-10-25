@@ -176,11 +176,12 @@ namespace RollsMary.Queue {
                     // Get Lookup
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsRoomDataSet.wAgentCodeIn);
                     string _lang = pLangCd;
-                    List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+                    //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
                     _infoDtl = "";
                     foreach (GetSMSRoomBooking_ReminderResult _rec in _smsRoomDataList) {
-                        _infoDtl += _rec.wHotelName + _rec.wNoOfRoom.ToString() + "<wtxtSubfixTrip><wtxtComma>";
+                        _infoDtl += "\r\n" + _rec.wHotelName + " " + _rec.wNoOfRoom.ToString() + "<wtxtSubfixTrip><wtxtComma>";
                     }
+                    _smsRoomDataSet.wCheckInDateStr = ((DateTime)_smsRoomDataSet.wCheckInDate).ToString("yyyy-MM-dd");
                     _smsRoomDataSet.wBookingInfo = _infoDtl;
 
                     pRt.pAgentCodeIn = _agent.wAgentCodeIn;
@@ -216,11 +217,12 @@ namespace RollsMary.Queue {
                     // Get Lookup
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsRoomDataSet.wAgentCodeIn);
                     string _lang = pLangCd;
-                    List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+                    //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
                     _infoDtl = "";
                     foreach (GetSMSRoomBookingAgency_ReminderResult _rec in _smsRoomDataList) {
-                        _infoDtl += _rec.wHotelName + _rec.wNoOfRoom.ToString() + "<wtxtSubfixTrip><wtxtComma>";
+                        _infoDtl += "\r\n<wtxtTravelAgency>" + _rec.wHotelName + " " + _rec.wNoOfRoom.ToString() + "<wtxtSubfixTrip><wtxtComma>";
                     }
+                    _smsRoomDataSet.wCheckInDateStr = ((DateTime)_smsRoomDataSet.wCheckInDate).ToString("yyyy-MM-dd");
                     _smsRoomDataSet.wBookingInfo = _infoDtl;
 
                     pRt.pAgentCodeIn = _agent.wAgentCodeIn;
@@ -257,7 +259,7 @@ namespace RollsMary.Queue {
                     // Get Lookup
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsAirTicketDataFinalSet.wApprovalAgentCodeIn);
                     string _lang = pLangCd;
-                    List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+                   // List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
 
                     var _subGrpList = _smsAirTicketDataMainList.GroupBy(g => new { g.wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
                     foreach (var grpLst in _subGrpList) {
@@ -339,7 +341,7 @@ namespace RollsMary.Queue {
                     // Get Lookup
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsAirTicketDataFinalSet.wApprovalAgentCodeIn);
                     string _lang = pLangCd;
-                    List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+                    //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
 
                     var _subGrpList = _smsAirTicketDataMainList.GroupBy(g => new { g.wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
                     foreach (var grpLst in _subGrpList) {
@@ -486,7 +488,7 @@ namespace RollsMary.Queue {
                     // Get Lookup
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsPrivatePlaneDataFinalSet.wApprovalAgentCodeIn);
                     string _lang = pLangCd;
-                    List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+                    //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
 
                     var _subGrpList = _smsPrivatePlaneDataMainList.GroupBy(g => new { g.wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
                     foreach (var grpLst in _subGrpList) {
@@ -513,9 +515,7 @@ namespace RollsMary.Queue {
                                     _smsTripInfo += "<wtxtWouldBe>" + (resultDtl.wGoDepartTime != null ? resultDtl.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtDepartureTicket>";
                                 }
                                 // First Trip , Second Trip, 3th, 4th...... n Trip
-                                _smsTripInfo += "<wtxtPrefixTrip>" + resultDtl.wLine.ToString() + "<wtxtSubfixTrip>";
-                                _smsTripInfo += resultDtl.wGoDepartureCityName + "<wtxtTo>" + resultDtl.wGoArrivalCityName;
-
+                                _smsTripInfo += "\r\n<wtxtPrefixTrip>" + resultDtl.wLine.ToString() + "<wtxtSubfixTrip>" + resultDtl.wGoDepartureCityName + "<wtxtTo>" + resultDtl.wGoArrivalCityName;
                                 _count++;
                                 if (_count <= _smsPrivatePlaneDataList.Count())
                                     _smsTripInfo += "<wtxtComma>";
@@ -558,7 +558,7 @@ namespace RollsMary.Queue {
                 if (_smsFerryDataSet != null) {
                     string _routeFrom = "";
                     string _routeTo = "";
-                    string _fareClass = "";
+                    //string _fareClass = "";
                     // Get Lookup
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsFerryDataSet.wApprovalAgentCodeIn);
                     //string _lang = SMSEngine.LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
@@ -573,10 +573,10 @@ namespace RollsMary.Queue {
                     if (_lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteTo).Any()) {
                         _routeTo = _lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteTo).FirstOrDefault().wTitle;
                     }
-                    if (_lookup.Where(q => q.wType == "FERRY_CLASS" && q.wCode == _smsFerryDataSet.wClassCd).Any()) {
-                        _fareClass = _lookup.Where(q => q.wType == "FERRY_CLASS" && q.wCode == _smsFerryDataSet.wClassCd).FirstOrDefault().wTitle;
-                    }
-                    _smsFerryDataSet.wRouteAndClass = _routeFrom + "<wtxtTo>" + _routeTo + "/" + _fareClass;
+                    //if (_lookup.Where(q => q.wType == "FERRY_CLASS" && q.wCode == _smsFerryDataSet.wClassCd).Any()) {
+                    //    _fareClass = _lookup.Where(q => q.wType == "FERRY_CLASS" && q.wCode == _smsFerryDataSet.wClassCd).FirstOrDefault().wTitle;
+                    //}
+                    _smsFerryDataSet.wRouteAndClass = "\r\n" + _routeFrom + " <wtxtTo>" + _routeTo;
                     _smsFerryDataSet.wDepartDtStr = ((DateTime)_smsFerryDataSet.wDepartDt).ToString("yyyy-MM-dd HH:mm");
 
                     //-----------------------------------------------------------------------------------------------------------------------
@@ -639,9 +639,9 @@ namespace RollsMary.Queue {
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsPickupDropOffDataSet.wApprovalAgentCodeIn);
                     string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
 
-                    string _smsRegionName = "";
-                    string _smsCity = "";
-                    string _smsAirportName = "";
+                    // string _smsRegionName = "";
+                    //string _smsCity = "";
+                    //string _smsAirportName = "";
                     int _noOfClient = 0;
 
                     if (_smsPickupDropOffDataSet.wPassengerName != null) {
@@ -651,6 +651,7 @@ namespace RollsMary.Queue {
                     _smsPickupDropOffDataSet.wNoOfPeople = _noOfClient;
 
                     // Look Up
+                    /*
                     List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
 
                     if (_smsPickupDropOffDataSet.wPickUpDropOff == "PU") {
@@ -667,10 +668,78 @@ namespace RollsMary.Queue {
                     _smsRegionName += _smsAirportName;
 
                     _smsPickupDropOffDataSet.wRegionName = _smsRegionName;
+                    */
+                    _smsPickupDropOffDataSet.wTripInfo = _smsPickupDropOffDataSet.wDepartureAirportName + "<wtxtTo>" + _smsPickupDropOffDataSet.wArrivalAirportName;
+
 
                     pRt.pAgentCodeIn = _agent.wAgentCodeIn;
                     pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
                     pRt.pData = _smsPickupDropOffDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessTravelPackageBookingSMSCRM(long pBookingRid, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                GetSMSTravelPackageBookingResult _smsTravelPackageDataSet = __info.GetSMSTravelPackageBooking(pBookingRid, pGuid, pLangCd);
+                if (_smsTravelPackageDataSet != null) {
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsTravelPackageDataSet.wApprovalAgentCodeIn);
+                    string _lang = pLangCd;  
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsTravelPackageDataSet;
+                    pRt.pExtNo = _agent.wTelSMS;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessTourGuideBookingSMSCRM(long pBookingRid, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pBookingRid;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_TOURGUIDEBOOKING_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                GetSMSTourGuideBookingResult _smsTourGuideDataSet = __info.GetSMSTourGuideBooking(pBookingRid, pGuid, pLangCd);
+                if (_smsTourGuideDataSet != null) {
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsTourGuideDataSet.wApprovalAgentCodeIn);
+                    string _lang = pLangCd;
+                                        
+                    List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+                    
+                    // Look Up
+                    if (_lookup.Where(q => q.wType == "REGION" && q.wCode == _smsTourGuideDataSet.wRegion).Any())
+                        _smsTourGuideDataSet.wRegionName = _lookup.Where(q => q.wType == "REGION" && q.wCode == _smsTourGuideDataSet.wRegion).FirstOrDefault().wTitle;
+
+
+                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsTourGuideDataSet;
                     pRt.pExtNo = _agent.wTelSMS;
 
                     __info.SetTransferSMS(pRt, ref pMsg);

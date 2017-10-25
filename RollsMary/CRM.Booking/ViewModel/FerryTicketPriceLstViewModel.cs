@@ -1,18 +1,22 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.Constants;
+using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -39,7 +43,14 @@ namespace CRM.Booking.ViewModel {
         }
 
         #region private properties
+        private char? __isSpecialPeriodKey = ' ';
+        private char? __statusKey1 = ' ';
+        private DateTime? __endDateKey;
+        private DateTime? __startDateKey;
         private IBookingRepository __repository;
+        private long? __routeIdKey = 0;
+        private string __classCdKey = string.Empty;
+        private string __ticketTypeKey = string.Empty;
         #endregion private properties
 
         public const string FERRYTICKETPRICE = "FERRYTICKETPRICE";
@@ -96,6 +107,35 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
 
+            #region Custom Query
+            CustomQueryData.VisibleColumn = new Option();
+            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList6VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList6VMItemPropertyChanged;
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetTicketPricingResult));
+
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
+            if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
+                AddPropertyChangedForColumnCheckBox();
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
+            // Hide the filters of HELICOPTERTICKETPRICELST
+            if (IsFerry) {
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 7).Foreach(q => q.pVisibility = false);
+                __spvm.RefreshLayout();
+            } else { // Hide the filters of FERRYTICKETPRICE
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 5 || q.pSeq == 6).Foreach(q => q.pVisibility = false);
+                __spvm.RefreshLayout();
+            }
+
             LoadData();
             base.Preload();
         }
@@ -118,7 +158,17 @@ namespace CRM.Booking.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __statusKey1 = " ";
+
+            #region Custom Query
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetTicketPricingResult));
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
             LoadData();
             base.Run_ResetCommand();
         }
@@ -132,7 +182,7 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
-            __statusKey1 = __spvm.UcList1VM.Key;
+            GetFilterResult(false);
             __UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             //__spvm.UcPagerVM.PageNum = 1;
@@ -149,6 +199,7 @@ namespace CRM.Booking.ViewModel {
 
             ModelBase _param = new ModelBase() { bData = new GetTicketPricingResult(), bActionType = ActionType.INSERT, bFunctionCd = bFunctionCdType };
             CreatePopup(typeof(FerryTicketPriceDtlView), "", _param, true, ActionType.INSERT);
+            GetFilterResult(false);
             LoadData();
             base.Run_AddCommand();
         }
@@ -174,6 +225,7 @@ namespace CRM.Booking.ViewModel {
             ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = bFunctionCdType, bRowID = (pRecord as GetTicketPricingResult).RowID };
             //CreatePage(typeof(FerryTicketPriceDtlView).Module.Name, typeof(FerryTicketPriceDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
             CreatePopup(typeof(FerryTicketPriceDtlView), "", _param, true, ActionType.UPDATE);
+            GetFilterResult(false);
             LoadData();
 
         }
@@ -213,6 +265,7 @@ namespace CRM.Booking.ViewModel {
             } finally {
                 IsBusy = false;
             }
+            GetFilterResult(false);
             LoadData();
         }
 
@@ -245,6 +298,38 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private DataList<Option> __isSpecialPeriodLst;
+        public DataList<Option> IsSpecialPeriodLst {
+            get { return __isSpecialPeriodLst; }
+            set {
+                Set(() => IsSpecialPeriodLst, ref __isSpecialPeriodLst, value);
+            }
+        }
+
+        private DataList<Option> __routeLst;
+        public DataList<Option> RouteLst {
+            get { return __routeLst; }
+            set {
+                Set(() => RouteLst, ref __routeLst, value);
+            }
+        }
+
+        private DataList<Option> __ticketTypeLst;
+        public DataList<Option> TicketTypeLst {
+            get { return __ticketTypeLst; }
+            set {
+                Set(() => TicketTypeLst, ref __ticketTypeLst, value);
+            }
+        }
+
+        private DataList<Option> __classCdLst;
+        public DataList<Option> ClassCdLst {
+            get { return __classCdLst; }
+            set {
+                Set(() => ClassCdLst, ref __classCdLst, value);
+            }
+        }
+
         private string __VehicleType;
         public string VehicleType {
             get { return this.__VehicleType; }
@@ -256,17 +341,61 @@ namespace CRM.Booking.ViewModel {
 
         private string __wHeaderTitle;
         public string wHeaderTitle { get { return __wHeaderTitle; } set { Set(() => wHeaderTitle, ref __wHeaderTitle, value); } }
+
+        #region Custom Query
+        private CustomQueryView __customQueryData;
+        public CustomQueryView CustomQueryData {
+            get {
+                if (__customQueryData == null)
+                    __customQueryData = new CustomQueryView();
+                return __customQueryData;
+            }
+        }
+
+        private Option __visibleCustomQueryColumn;
+        public Option VisibleCustomColumn {
+            get { return __visibleCustomQueryColumn; }
+            set {
+                Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
+                RaisePropertyChanged("VisibleCustomColumn");
+            }
+        }
+
+        private string __sortedCustomQueryColumn = "";
+        public string SortedCustomQueryColumn {
+            get { return __sortedCustomQueryColumn; }
+            set {
+                Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value);
+            }
+        }
+
+        private bool __sortedCustomQueryColumnAcsc = false;
+        public bool SortedCustomQueryColumnAcsc {
+            get { return __sortedCustomQueryColumnAcsc; }
+            set {
+                Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value);
+            }
+        }
+
+        private string __sortedCustomQueryColumnName = "";
+        public string SortedCustomQueryColumnName {
+            get { return __sortedCustomQueryColumnName; }
+            set {
+                Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value);
+            }
+        }
+        #endregion
+
         #endregion
 
         #region Function
-        private string __statusKey1 = " ";
-
         private async void LoadData() {
             this.IsBusy = true;
 
             var list = await this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 lvData = new ObservableCollection<GetTicketPricingResult>(list);
+                GetRoute();
                 __UcPagerVM.RecordCount = lvData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 if (__spvm != null) {
                     __spvm.ShowShortSearchPanel();
@@ -285,9 +414,16 @@ namespace CRM.Booking.ViewModel {
 
         private async Task<GetTicketPricingResult[]> LoadData(int pageNum, int pageSize) {
             var request = new GetTicketPricingRt() {
-                wStatus = Convert.ToChar(string.IsNullOrEmpty(__statusKey1) ? "" : __statusKey1),
-                wVehicleType = VehicleType,
-                pwLangCd = LoginInfo.wUsrSysLang,
+                pStartDate = __startDateKey,
+                pEndDate = __endDateKey,
+                pIsSpecialPeriod = __isSpecialPeriodKey,
+                pRouteId = __routeIdKey,
+                pTicketType = __ticketTypeKey,
+                pClassCd = __classCdKey,
+                pVehicleType = VehicleType,
+                pStatus = __statusKey1,
+                pSort = SortedCustomQueryColumn,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize
             };
@@ -300,18 +436,18 @@ namespace CRM.Booking.ViewModel {
 
                         string _sort = __UcPagerVM.SortParam ?? "";
                         if (!string.IsNullOrEmpty(_sort)) {
-                            if (_sort.IndexOf("|wFerryClass_DESC|") == 0) {//wSvCtrCode
+                            if (_sort.IndexOf("|wClassCd_DESC|") == 0) {//wClassCd
                                 list = list.OrderByDescending(s => s.wClassCd).ToArray();
-                            } else if (_sort.IndexOf("|wFerryClass|") == 0) {
+                            } else if (_sort.IndexOf("|wClassCd|") == 0) {
                                 list = list.OrderBy(s => s.wClassCd).ToArray();
                             } else if (_sort.IndexOf("|wCurrCode_DESC|") == 0) {//wIssueLocation
                                 list = list.OrderByDescending(s => s.wCurrCode).ToArray();
                             } else if (_sort.IndexOf("|wCurrCode|") == 0) {
                                 list = list.OrderBy(s => s.wCurrCode).ToArray();
-                            } else if (_sort.IndexOf("|wRoute_DESC|") == 0) { //wTicketNo
-                                list = list.OrderByDescending(s => s.wRoute).ToArray();
-                            } else if (_sort.IndexOf("|wRoute|") == 0) {
-                                list = list.OrderBy(s => s.wRoute).ToArray();
+                            } else if (_sort.IndexOf("|wRouteId_DESC|") == 0) { //wTicketNo
+                                list = list.OrderByDescending(s => s.wRouteId).ToArray();
+                            } else if (_sort.IndexOf("|wRouteId|") == 0) {
+                                list = list.OrderBy(s => s.wRouteId).ToArray();
                             } else if (_sort.IndexOf("|wCost_DESC|") == 0) {//wValidDate
                                 list = list.OrderByDescending(s => s.wCost).ToArray();
                             } else if (_sort.IndexOf("|wCost|") == 0) {
@@ -320,14 +456,14 @@ namespace CRM.Booking.ViewModel {
                                 list = list.OrderByDescending(s => s.wAmount).ToArray();
                             } else if (_sort.IndexOf("|wPrice|") == 0) {
                                 list = list.OrderBy(s => s.wAmount).ToArray();
-                            } else if (_sort.IndexOf("|wStartDate_DESC|") == 0) { //wRoute
-                                list = list.OrderByDescending(s => s.wStartDate).ToArray();
-                            } else if (_sort.IndexOf("|wStartDate|") == 0) {
-                                list = list.OrderBy(s => s.wStartDate).ToArray();
-                            } else if (_sort.IndexOf("|wEndDate_DESC|") == 0) { //wFerryClass
-                                list = list.OrderByDescending(s => s.wEndDate).ToArray();
-                            } else if (_sort.IndexOf("|wEndDate|") == 0) {
-                                list = list.OrderBy(s => s.wEndDate).ToArray();
+                            } else if (_sort.IndexOf("|wStartDt_DESC|") == 0) { //wRoute
+                                list = list.OrderByDescending(s => s.wStartDt).ToArray();
+                            } else if (_sort.IndexOf("|wStartDt|") == 0) {
+                                list = list.OrderBy(s => s.wStartDt).ToArray();
+                            } else if (_sort.IndexOf("|wEndDt_DESC|") == 0) { //wFerryClass
+                                list = list.OrderByDescending(s => s.wEndDt).ToArray();
+                            } else if (_sort.IndexOf("|wEndDt|") == 0) {
+                                list = list.OrderBy(s => s.wEndDt).ToArray();
                             } else if (_sort.IndexOf("|wStatus_DESC|") == 0) { //wAmount
                                 list = list.OrderByDescending(s => s.wStatus).ToArray();
                             } else if (_sort.IndexOf("|wStatus|") == 0) {
@@ -357,8 +493,8 @@ namespace CRM.Booking.ViewModel {
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-
+                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
+                StatusLst.Insert(0, new Option() { Title = string.Empty, Key = " " });
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -375,6 +511,196 @@ namespace CRM.Booking.ViewModel {
             TitleName = Lang.typeHELICOPTERTICKETPRICELST_Core;
             wHeaderTitle = TitleName;
         }
+
+        private void LoadIsSpecialPeriod() {
+            try {
+                DataList<Option> _isSpecialPeriodLst = new DataList<Option>();
+                _isSpecialPeriodLst.Add(new Option { Title = string.Empty, Key = " " });
+
+                if (CRMYesNoOptionLst.Options != null && CRMYesNoOptionLst.Options.Count() > 0) {
+                    foreach (Option _result in CRMYesNoOptionLst.Options)
+                        _isSpecialPeriodLst.Add(_result);
+                }
+
+                IsSpecialPeriodLst = _isSpecialPeriodLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private void LoadRoute() {
+            try {
+                DataList<Option> _routeLst = new DataList<Option>();
+                _routeLst.Add(new Option { Title = string.Empty, Key = "0" });
+                GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY" });
+
+                if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+                    foreach (GetRoute_BookingResult result in _u.wLst) {
+                        if (result.wIsTwoWay == 'Y')
+                            _routeLst.Add(new Option { Title = result.wRouteFromCode + "<->" + result.wRouteToCode + ", " + result.wRouteFrom + "<->" + result.wRouteTo, Key = result.RowID.ToString() });
+                        else
+                            _routeLst.Add(new Option { Title = result.wRouteFromCode + "->" + result.wRouteToCode + ", " + result.wRouteFrom + "->" + result.wRouteTo, Key = result.RowID.ToString() });
+                    }
+                }
+
+                RouteLst = _routeLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private void LoadTicketType() {
+            try {
+                DataList<Option> _ticketTypeLst = new DataList<Option>();
+                _ticketTypeLst = new DataList<Option>(Helper.Utils.GetLookupList(CRMConstant.FerryTicketType).Where(obj => obj.Key != "CO"));
+                TicketTypeLst = _ticketTypeLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private void LoadClassCd() {
+            try {
+                ClassCdLst = new DataList<Option>(Helper.Utils.GetLookupList(CRMConstant.FerryClass, true));
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private void GetFilterResult(bool pIsInit) {
+            __isSpecialPeriodKey = null;
+            __statusKey1 = null;
+            __startDateKey = null;
+            __endDateKey = null;
+            __routeIdKey = null;
+            __classCdKey = null;
+            __ticketTypeKey = null;
+
+            if (!pIsInit) {
+                __isSpecialPeriodKey = char.Parse(__spvm.UcList1VM.Key);
+                __routeIdKey = long.Parse(__spvm.UcList2VM.Key);
+                __ticketTypeKey = __spvm.UcList3VM.Key;
+                __classCdKey = __spvm.UcList4VM.Key;
+                __statusKey1 = char.Parse(__spvm.UcList5VM.Key);
+
+                if (__spvm.UcDateVM.wDate != null)
+                    __startDateKey = __spvm.UcDateVM.wDate.Value.Date;
+
+                if (__spvm.UcDate2VM.wDate != null)
+                    __endDateKey = __spvm.UcDate2VM.wDate.Value.Date;
+            }
+        }
+
+        private void GetRoute() {
+            try {
+                string _routeFromName = "";
+                string _routeToName = "";
+                string _symbol = "";
+
+                if (lvData != null && lvData.Count > 0 && SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                    foreach (GetTicketPricingResult _item in lvData) {
+                        if (VehicleType == "HELI") {
+                            _routeFromName = SysInfo.mCRMDBLookup.Where(obj => obj.wType == "HELICOPTER_ROUTE_LOCATION" && obj.wCode == _item.wRouteFrom).Select(obj => obj.wTitle).FirstOrDefault();
+                            _routeToName = SysInfo.mCRMDBLookup.Where(obj => obj.wType == "HELICOPTER_ROUTE_LOCATION" && obj.wCode == _item.wRouteTo).Select(obj => obj.wTitle).FirstOrDefault();
+                            _symbol = " to ";
+                        } else if (VehicleType == "FERRY") {
+                            _routeFromName = SysInfo.mCRMDBLookup.Where(obj => obj.wType == "FERRY_ROUTE_LOCATION" && obj.wCode == _item.wRouteFrom).Select(obj => obj.wTitle).FirstOrDefault();
+                            _routeToName = SysInfo.mCRMDBLookup.Where(obj => obj.wType == "FERRY_ROUTE_LOCATION" && obj.wCode == _item.wRouteTo).Select(obj => obj.wTitle).FirstOrDefault();
+
+                            if (_item.wIsTwoWay == 'Y')
+                                _symbol = "<->";
+                            else if (_item.wIsTwoWay == 'N')
+                                _symbol = "->";
+                        }
+
+                        _item.wRoute = _item.wRouteFrom + ' ' + _routeFromName + _symbol + _item.wRouteTo + ' ' + _routeToName;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        #region Custom Query
+        /// <summary>
+        /// Event SPVM_PropertyChanged will handle spvm property notification
+        /// This must be created before event OnSPVMSelectedItemPropertyChanged so that category notification can be received
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void SPVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            SearchPanelViewModel _item = sender as SearchPanelViewModel;
+            if (e.PropertyName != "SelectedItem" || _item.SelectedItem == null)
+                return;
+
+            _item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
+            _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
+        }
+
+        /// <summary>
+        /// Event OnSPVMSelectedItemPropertyChanged will handle category selection
+        /// However, reset will also trigger this method
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetTicketPricingResult), "", 0, (sender as Option).Key);
+                if ((sender as Option).Key != "")
+                    AddPropertyChangedForColumnCheckBox();
+
+                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+                // Hide the filters of HELICOPTERTICKETPRICELST
+                if (IsFerry) {
+                    __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 7).Foreach(q => q.pVisibility = false);
+                    __spvm.RefreshLayout();
+                } else { // Hide the filters of FERRYTICKETPRICE
+                    __spvm.SearchPanelModel.Where(q => q.pSeq == 5 || q.pSeq == 6).Foreach(q => q.pVisibility = false);
+                    __spvm.RefreshLayout();
+                }
+
+                GetFilterResult(false);
+                __UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                __spvm.RefreshLayout();
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
+        /// </summary>
+        private void AddPropertyChangedForColumnCheckBox() {
+            try {
+                foreach (Option _item in __spvm.UcList6VM.ItemList.ToList()) {
+                    _item.PropertyChanged -= OnUcList6VMItemPropertyChanged;
+                    _item.PropertyChanged += OnUcList6VMItemPropertyChanged;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Event OnUcList6VMItemPropertyChanged will listen to all column check boxes
+        /// It will also be useful when initialize the column check boxes list
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnUcList6VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                VisibleCustomColumn = null;
+                VisibleCustomColumn = sender as Option;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+        #endregion
+
         #endregion
 
         #region UC
@@ -384,23 +710,125 @@ namespace CRM.Booking.ViewModel {
         public SearchPanelViewModel SearchPanelVM {
             get {
                 if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
+                    // Assign ItemList later in Preload()
+                    __spvm = new SearchPanelViewModel(this.FunctionCd) {
+                        ItemList = new DataList<Option>(),
+                        SelectedItem = new Option(),
+                        ItemListConfig = true
+                    };
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
 
+                    LoadIsSpecialPeriod();
+                    LoadRoute();
+                    LoadTicketType();
+                    LoadClassCd();
                     LoadStatus();
 
                     __spvm.SearchPanelModel.Add(
-                      new SearchPanelModel {
-                          pControl = SearchControl.UcList1,
-                          pUcList_ItemListName = Lang.wStatus,
-                          pVisibility = true,
-                          pSeq = 1,
-                          pParentPanel = ParentPanel.NormalPanel,
-                          pUcList_ItemList = StatusLst.ToList(),
-                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                          pUcList_ShowType = UcListShowType.ComboBox
-                      });
+                        new SearchPanelModel {
+                            pName = "pStartDate",
+                            pControl = SearchControl.Date,
+                            pSeq = 1,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pDate_DateText = Lang.txtQueryStartDt,
+                            pDateIsShowDate = true
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pEndDate",
+                            pControl = SearchControl.Date2,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pDate_DateText = Lang.txtQueryEndDt,
+                            pDateIsShowDate = true
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pIsSpecialPeriod",
+                            pControl = SearchControl.UcList1,
+                            pSeq = 3,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = IsSpecialPeriodLst.ToList(),
+                            pUcList_ItemListName = Lang.txtQueryIsSpecialPeriod,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pRouteId",
+                            pControl = SearchControl.UcList2,
+                            pSeq = 4,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = RouteLst.ToList(),
+                            pUcList_ItemListName = Lang.wRoute,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+
+                    // Function HELICOPTERTICKETPRICELST hides this filter by Custom Query
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pTicketType",
+                            pControl = SearchControl.UcList3,
+                            pSeq = 5,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = TicketTypeLst.ToList(),
+                            pUcList_ItemListName = Lang.wTicketType,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+
+                    // Function HELICOPTERTICKETPRICELST hides this filter by Custom Query
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pClassCd",
+                            pControl = SearchControl.UcList4,
+                            pSeq = 6,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = ClassCdLst.ToList(),
+                            pUcList_ItemListName = Lang.wFerryClass,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pStatus",
+                            pControl = SearchControl.UcList5,
+                            pUcList_ItemListName = Lang.wStatus,
+                            pVisibility = true,
+                            pSeq = 7,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = StatusLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+
+                    // Assign ItemList later in Preload()
+                    // Name must be CustomQueryView
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "CustomQueryView",
+                            pControl = SearchControl.UcList6,
+                            pUcList_ItemListName = Lang.txtVisibleColumn,
+                            pVisibility = true,
+                            pSeq = 8,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = new List<Option>(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.CheckBox
+                        });
                 }
+
                 return __spvm;
             }
         }

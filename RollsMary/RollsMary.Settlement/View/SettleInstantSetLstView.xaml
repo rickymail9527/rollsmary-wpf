@@ -16,6 +16,7 @@
         mc:Ignorable="d">
     <DockPanel>
         <DockPanel.Resources>
+            <converters:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl0" />
             <uc:UcBusyCtrl x:Key="BusyCtrl1" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
@@ -106,11 +107,11 @@
                                                     Header="{x:Static lang:Lang.global_txtCName}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wCustName}" 
                                                     Header="{x:Static lang:Lang.global_txtCustomer}"/>
-                                <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
+                                <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.wSex}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wTel}" 
                                                     Header="{x:Static lang:Lang.wTel}"/>
-                                <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:AgentStatusLst.OptionsAll}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentStatusLst.OptionsAll}}" 
                                                     Header="{x:Static lang:Lang.wStatus}" />-->
                                         </GridView>
                                     </b:ListViewEx.View>
@@ -167,11 +168,11 @@
                                                     Header="{x:Static lang:Lang.global_txtCName}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wCustName}" 
                                                     Header="{x:Static lang:Lang.global_txtCustomer}"/>
-                                <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
+                                <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.wSex}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wTel}" 
                                                     Header="{x:Static lang:Lang.wTel}"/>
-                                <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:AgentStatusLst.OptionsAll}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentStatusLst.OptionsAll}}" 
                                                     Header="{x:Static lang:Lang.wStatus}" />-->
                                         </GridView>
                                     </b:ListViewEx.View>

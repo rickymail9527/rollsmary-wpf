@@ -23,6 +23,7 @@
         d:DesignHeight="50" d:DesignWidth="150">
     <local:BaseCore.Resources>
         <ResourceDictionary>
+            <converters:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <Style x:Key="ListBoxStyle_AgentLabel" TargetType="{x:Type b:ListBoxEx}">
                 <Setter Property="SnapsToDevicePixels" Value="true" />
                 <Setter Property="OverridesDefaultStyle" Value="true" />
@@ -70,9 +71,7 @@
             </Style>
 
         </ResourceDictionary>
-    </local:BaseCore.Resources>
-
-   
+    </local:BaseCore.Resources>   
 
     <StackPanel Orientation="Vertical">
         <StackPanel Orientation="Horizontal">

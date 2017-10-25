@@ -22,8 +22,9 @@ namespace RollsMary.Wcf {
             string leaveRemarkStr = "";
             string[] _cashAmtType = { "CA", "WC", "C", "CC" };
 
+            string _wInputType = pCapitalRemarkChangeList == null ? "" : pCapitalRemarkChangeList.Select(s => s.wInputType).FirstOrDefault();
             List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
-            GetRemarkRt _gr = new GetRemarkRt { pCustWinLossTranRID = pCustWinLossRID, pRemarkType = "", bPageSize = 99999, bPageNum = 1 };
+            GetRemarkRt _gr = new GetRemarkRt { pCustWinLossTranRID = pCustWinLossRID, pRemarkType = "", pInputType = _wInputType, bPageSize = 99999, bPageNum = 1 };
             _lst = _info.GetRemark(_gr, ref _msg);
 
             foreach (GetRemark_PLACEResult remarkData in pCapitalRemarkChangeList) {

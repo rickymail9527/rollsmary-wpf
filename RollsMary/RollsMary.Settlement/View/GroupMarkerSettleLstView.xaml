@@ -55,7 +55,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button Content="{x:Static lang:Lang.typeRemittanceTran_EXCHANGE_Core}" Command="{Binding Path=DataContext.TradeCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}" Visibility="{Binding wStatus, Converter={StaticResource ShowMatchedUnitStrConverter},ConverterParameter='O'}"/>
+                                                        CommandParameter="{Binding}" Visibility="{Binding wStatus, Converter={converters:ComparisonConverter CompareType=Equals},ConverterParameter='O'}"/>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -69,22 +69,22 @@
                                                     DataContext="{Binding}"
                                                     Command="{Binding DataContext.PopDetail, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
 										            CommandParameter="{Binding}" 
-                                                    Visibility="{Binding wGuid, Converter={StaticResource HideEmptyStrConverter}}" />
+                                                    Visibility="{Binding wGuid, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtCompany}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" />-->
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtCompany}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" />-->
                             <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wLocationGrp}" DisplayMemberBinding="{Binding wLocationGrp,  Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:LocationGrpLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wLocationGrp}" DisplayMemberBinding="{Binding wLocationGrp,  Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationGrpLst.Options}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wYearMth}" DisplayMemberBinding="{Binding wYearMth}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode,  Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode,  Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wStatus}" >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:GroupMarkerStatusList.Options}}" 
-                                            Foreground="{Binding wStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:GroupMarkerStatusList.Options}}" />
+                                        <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:GroupMarkerStatusList.Options}}" 
+                                            Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:GroupMarkerStatusList.Options}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -94,7 +94,7 @@
                                 <GridViewColumn.CellTemplate >
                                     <DataTemplate>
                                         <TextBox Text="{Binding wRealWinLoss,Converter={StaticResource Amount10kConvertor},  StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle_Text}"
-                                             IsEnabled="{Binding wStatus, Converter={StaticResource MatchedStrToTrueConverter},ConverterParameter='O'}"
+                                             IsEnabled="{Binding wStatus, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='O'}"
                                              />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -104,7 +104,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding wRealTips,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle_Text}"
-                                             IsEnabled="{Binding wStatus, Converter={StaticResource MatchedStrToTrueConverter},ConverterParameter='O'}"
+                                             IsEnabled="{Binding wStatus, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='O'}"
                                              />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -118,7 +118,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding wExtGrpProfitRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle_Text}"
-                                            IsEnabled="{Binding wStatus, Converter={StaticResource MatchedStrToTrueConverter},ConverterParameter='O'}"
+                                            IsEnabled="{Binding wStatus, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='O'}"
                                             />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -146,8 +146,8 @@
                         <GridView>
 
 
-                            <GridViewColumn Header="{x:Static lang:Lang.txtCompany}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode,  Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCompany}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode,  Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wWinLoss}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
@@ -162,7 +162,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding wExtGrpProfitRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle_Text}"
-                                            IsEnabled="{Binding wStatus, Converter={StaticResource MatchedStrToTrueConverter},ConverterParameter='O'}"
+                                            IsEnabled="{Binding wStatus, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='O'}"
                                             />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>

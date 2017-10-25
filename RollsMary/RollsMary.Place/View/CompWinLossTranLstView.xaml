@@ -6,6 +6,7 @@
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -56,9 +57,9 @@
                                                     Header="{x:Static lang:Lang.wCName}" b:GridViewSort.PropertyName="wCageCName"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wCageEName}" 
                                                     Header="{x:Static lang:Lang.wEName}" b:GridViewSort.PropertyName="wCageEName"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wDate,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wDate,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATE}}" 
                                                     Header="{x:Static lang:Lang.wDate}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.wUpdDt}" />
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 
                                                     Header="{x:Static lang:Lang.wUpdByCName}" />-->

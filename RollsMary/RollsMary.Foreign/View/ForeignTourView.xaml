@@ -5,6 +5,7 @@
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
             xmlns:ignore="http://www.ignore.com"
             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -64,7 +65,7 @@
                                     <StackPanel x:Name="spStatusTerminateDate" VerticalAlignment="Center" Orientation="Horizontal" Visibility="{Binding VisTerminatedDateTime}">
                                         <TextBlock Text="{x:Static lang:Lang.txtStatusTerminateDate}" Style="{StaticResource LabelStyle}" />
                                         <TextBlock x:Name="tbStatusTerminateDate" Text="{Binding Mode=TwoWay,Path=ForeignTourResult.wTerminatedDateTime, 
-                                        Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
+                                        Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
                                                    VerticalAlignment="Center" Width="150"/>
                                     </StackPanel>
                                 </StackPanel>
@@ -72,7 +73,7 @@
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,5" >
                                     <TextBlock x:Name="txtForeignStartDate" Text="{x:Static lang:Lang.txtForeignStartDate}" Style="{StaticResource LabelStyle}" />
                                     <DatePicker Name="DatePickerForeignStartDate" SelectedDate="{Binding Path=ForeignTourResult.wStartDate, Mode=TwoWay, 
-                                        Converter={StaticResource DateTimeToLocalConverter}}" Style="{StaticResource DatePickerStyle}" />
+                                        Converter={converter:DateTimeConverter ToLocal=True}}" Style="{StaticResource DatePickerStyle}" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
                                     <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}" />
@@ -109,7 +110,7 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wCustName}"
                                                     DisplayMemberBinding="{Binding wCustName}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.txtCapitalType}"
-                                                    DisplayMemberBinding="{Binding wCapitalType,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:RollTypeCodeLst.Options }}"/>
+                                                    DisplayMemberBinding="{Binding wCapitalType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollTypeCodeLst.Options }}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wCapital}"
                                                     DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}"
@@ -117,7 +118,7 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
                                                     DisplayMemberBinding="{Binding wCName}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}"
-                                                    DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                                    DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>

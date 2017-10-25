@@ -57,7 +57,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Content="{x:Static lang:Lang.txtSetCredit}" Command="{Binding Path=DataContext.setCredit, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                     CommandParameter="{Binding}" Visibility="{Binding wType, ConverterParameter=|3|6|, Converter={StaticResource ShowMatchedStrConverter}}" Margin="3,0,0,0"/>
+                                                     CommandParameter="{Binding}" Visibility="{Binding wType, ConverterParameter=|3|6|, Converter={converter:ComparisonConverter CompareType=Contains}}" Margin="3,0,0,0"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -66,7 +66,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Content="{x:Static lang:Lang.typeAGENTCARDCREDITTRAN_Core}" Command="{Binding Path=DataContext.setTempCredit, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                     CommandParameter="{Binding}" Visibility="{Binding wType, ConverterParameter=|3|6|, Converter={StaticResource ShowMatchedStrConverter}}" Margin="3,0,0,0"/>
+                                                     CommandParameter="{Binding}" Visibility="{Binding wType, ConverterParameter=|3|6|, Converter={converter:ComparisonConverter CompareType=Contains}}" Margin="3,0,0,0"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -75,7 +75,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button ToolTipService.ToolTip="{x:Static lang:Lang.typeAGENTCARDCASHTRAN_Core}" Command="{Binding Path=DataContext.newCashTran, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                     CommandParameter="{Binding}" Style="{StaticResource CashTranButton}" Visibility="{Binding wType, ConverterParameter=|3|, Converter={StaticResource ShowMatchedStrConverter}}" Margin="3,0,0,0"/>
+                                                     CommandParameter="{Binding}" Style="{StaticResource CashTranButton}" Visibility="{Binding wType, ConverterParameter=|3|, Converter={converter:ComparisonConverter CompareType=Contains}}" Margin="3,0,0,0"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -89,9 +89,9 @@
                                                     Header="{x:Static lang:Lang.wCardCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wHolderCName}" 
                                                     Header="{x:Static lang:Lang.txtHolderCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDay,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDay,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
                                                     Header="{x:Static lang:Lang.global_txtBirthDay}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.global_txtTypeCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wIdNo}" 
                                                     Header="{x:Static lang:Lang.wIDNo}" />
@@ -107,7 +107,7 @@
                                                     Header="{x:Static lang:Lang.wCashBal}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCreditType}" 
                                                     Header="{x:Static lang:Lang.txtCreditType}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDate,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
                                                     Header="{x:Static lang:Lang.txtExpireDate}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 

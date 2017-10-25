@@ -3777,6 +3777,186 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return _rtn;
         }
+
+
+        //10.2  MD Win Loss V2     MD  殺數報表 V2
+        [HttpPost]
+        public AgentWinLossLstV2 GetAgentMDWinLossV2(string pData) {
+            AgentWinLossLstV2 _rtn = new AgentWinLossLstV2();
+            List<DataSet_InfoV2> _DataSet_InfoV2 = new List<DataSet_InfoV2>();
+            List<DataSet_CreditV2> _DataSet_CreditV2 = new List<DataSet_CreditV2>();
+            List<DataSet_WinLossDtl> _DataSet_WinLossDtl = new List<DataSet_WinLossDtl>();
+            List<DataSet_CreditPreset> _DataSet_CreditPreset = new List<DataSet_CreditPreset>();
+            List<DataSet_MDLabel> _DataSet_MDLabel = new List<DataSet_MDLabel>();
+
+            string _agentCode = "";
+            bool _isValid = true;
+            try {
+                SUN_GetAgentMDWinLossRt _rt = JsonConvert.DeserializeObject<SUN_GetAgentMDWinLossRt>(pData);
+                //Checking parameters
+                if (_rt != null) {
+                    if (String.IsNullOrEmpty(_rt.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rt.showsublevel)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: showsublevel; ";
+                        _isValid = false;
+                    }
+                    if (!string.IsNullOrEmpty(_rt.agent_codein)) {
+                        List<GetAgentByCodeInResult> _agentInfo = _webApiInfo.GetAgentByCodeIn(_rt.agent_codein);
+                        if (_agentInfo.Count == 0) {
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Agent Not Found;";
+                            _isValid = false;
+                        } else {
+                            _agentCode = _agentInfo.FirstOrDefault().wAgentCode;
+                        }
+                    }
+                }
+                if (_isValid) {
+
+                    List<GetRptMDWinLossInfoV2Result> _infoLst = _webApiInfo.SUN_GetRptMDWinLossInfoV2(_rt, ref __errMsg);
+                    if (_infoLst != null) {
+                        foreach (GetRptMDWinLossInfoV2Result _m in _infoLst) {
+                            byte[] wBossPhoto = null;
+                            if (!string.IsNullOrEmpty(_m.wMDBossCodeIn)) {
+                                wBossPhoto = GetPhoto(Convert.ToInt64(_m.wMDBossCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
+                            }
+                            _DataSet_InfoV2.Add(new DataSet_InfoV2() {
+                                wAgentCode = _agentCode,
+                                wAgentCode_Old = _m.wAgentCode_Old,
+                                wCName = _m.wCName,
+                                wProvince = _m.wProvince,
+                                wAgentType = _m.wAgentType,
+                                wTeamFollow = _m.wTeamFollow,
+                                wCreateDate = _m.wCreateDate,
+                                wBAmount = _m.wBAmount ?? 0,
+                                wCredit_SUM = _m.wCredit_SUM ?? 0,
+                                wCapitalAmt = _m.wCapitalAmt ?? 0,
+                                wMthInterestAmt = _m.wMthInterestAmt ?? 0,
+                                wFreezeAmt = _m.wFreezeAmt ?? 0,
+                                wIOUPenalty = _m.wIOUPenalty ?? 0,
+                                wOutstanding_SUM = _m.wOutstanding_SUM ?? 0,
+                                wOutstanding_M = _m.wOutstanding_M ?? 0,
+                                wOutstanding_F = _m.wOutstanding_F ?? 0,
+                                wOutstanding_Y = _m.wOutstanding_Y ?? 0,
+                                wBackDate = _m.wBackDate,
+                                wSolution = _m.wSolution,
+                                wOutstanding_SUM_OD = _m.wOutstanding_SUM_OD ?? 0,
+                                wOutstanding_M_OD = _m.wOutstanding_M_OD ?? 0,
+                                wOutstanding_F_OD = _m.wOutstanding_F_OD ?? 0,
+                                wOutstanding_Y_OD = _m.wOutstanding_Y_OD ?? 0,
+                                wBirthDate = _m.wBirthDate,
+                                wPlaceOfIssue = _m.wPlaceOfIssue,
+                                wULOutstanding_SUM = _m.wULOutstanding_SUM ?? 0,
+                                wULOutstanding_M = _m.wULOutstanding_M ?? 0,
+                                wULOutstanding_F = _m.wULOutstanding_F ?? 0,
+                                wULOutstanding_Y = _m.wULOutstanding_Y ?? 0,
+                                wULOutstanding_SUM_OD = _m.wULOutstanding_SUM_OD ?? 0,
+                                wULOutstanding_M_OD = _m.wULOutstanding_M_OD ?? 0,
+                                wULOutstanding_F_OD = _m.wULOutstanding_F_OD ?? 0,
+                                wULOutstanding_Y_OD = _m.wULOutstanding_Y_OD ?? 0,
+                                wHiddenBoss = _m.wMDBossName,
+                                wHiddenBossPhoto = wBossPhoto,
+                                wMDBossBirthDate = _m.wMDBossBirthDate,
+                                wMDBossAge = _m.wMDBossAge
+                            });
+                        }
+                    }
+
+                    List<GetAgentCredit_AgentCodeIn_V2Result> _creditLst = _webApiInfo.SUN_GetAgentCreditV2(_rt, ref __errMsg);
+                    if (_creditLst != null) {
+                        foreach (GetAgentCredit_AgentCodeIn_V2Result _m in _creditLst) {
+                            _DataSet_CreditV2.Add(new DataSet_CreditV2() {
+                                wCurrCode = _m.wCurrCode,
+                                wURemark = Share.Global.OptionLst.CreditTranPresetURemarkOpt.Options.Where(k => k.Key == _m.wURemark).Select(k => k.Title).FirstOrDefault() ?? "",
+                                wCreditAmt = _m.wCreditAmt,
+                                wCreditCapitalAmt = _m.wCreditCapitalAmt,
+                                wCapitalAmt = _m.wCapitalAmt,
+                                wForeignCapitalAmt = _m.wForeignCapitalAmt,
+                                wMthInterestAmt = _m.wMthInterestAmt,
+                                wMasterCasinoCreditAmt = _m.wMasterCasinoCreditAmt,
+                                wCashLoanAmt = _m.wCashLoanAmt,
+                                wUpdDt = _m.wUpdDt
+                            });
+                        }
+                    }
+                    List<SUN_GetAgentMDWinLossMthDtlResult> _winlossdtlLst = _webApiInfo.SUN_GetAgentMDWinLossMthDtl(_rt, ref __errMsg);
+                    if (_winlossdtlLst != null) {
+                        foreach (SUN_GetAgentMDWinLossMthDtlResult _m in _winlossdtlLst) {
+                            _DataSet_WinLossDtl.Add(new DataSet_WinLossDtl() {
+                                wType = _m.wShowType,
+                                wPeriod = _m.wYearMth,
+                                wRolling = _m.wRolling ?? 0,
+                                wWinloss = _m.wWinloss ?? 0,
+                                wExpireDue = _m.wExpireDue ?? 0,
+                                wPlaceCnt = _m.wPlaceCnt ?? 0,
+                                wMaxCustCapital = _m.wMaxCustCapital ?? 0,
+                                wReturnM = _m.wReturnM ?? 0
+                            });
+                        }
+                    }
+
+                    List<GetAgentCreditPreset_AgentCodeInResult> _creditPresetLst = _webApiInfo.GetAgentCreditPreset_AgentCodeIn(_rt, ref __errMsg);
+                    if (_creditPresetLst != null) {
+                        int _rowNum = 1;
+                        foreach (GetAgentCreditPreset_AgentCodeInResult _m in _creditPresetLst) {
+                            _DataSet_CreditPreset.Add(new DataSet_CreditPreset() {
+                                wRowNum = _rowNum,
+                                wCurrCode = _m.wCurrCode,
+                                wCreditStartDate = _m.wCreditStartDate,
+                                wCreditEndDate = _m.wCreditEndDate,
+                                wCreditCaptialAmt = _m.wCreditCapitalAmt,
+                                wRemark = _m.wRemark
+                            });
+
+                            _rowNum++;
+
+                        }
+
+                    }
+
+                    List<GetRptMDLabelResult> _mdlabelLst = _webApiInfo.GetRptMDLabel(_rt, ref __errMsg);
+                    if (_mdlabelLst != null) {
+                        int _rowNum = 1;
+                        foreach (GetRptMDLabelResult _m in _mdlabelLst) {
+                            _DataSet_MDLabel.Add(new DataSet_MDLabel() {
+                                wColorA = _m.wColorA,
+                                wColorB = _m.wColorB,
+                                wLabel = _m.wLabel,
+                                wSeq = _m.wSeq,
+                                wTextColor = _m.wTextColor,
+                                wTitle = _m.wTitle
+                            });
+
+                            _rowNum++;
+
+                        }
+
+                    }
+
+
+
+                    _rtn.DataSet_InfoV2 = _DataSet_InfoV2;
+                    _rtn.DataSet_CreditV2 = _DataSet_CreditV2;
+                    _rtn.DataSet_WinLossDtl = _DataSet_WinLossDtl;
+                    _rtn.DataSet_CreditPreset = _DataSet_CreditPreset;
+                    _rtn.DataSet_MDLabel = _DataSet_MDLabel;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+
+
         private byte[] GetPhoto(long pRefID, string pCatgory, string pType, int? pPageSize, int? pPageNum) {
             List<byte[]> wByteFileLst;
             byte[] wBytePhoto;

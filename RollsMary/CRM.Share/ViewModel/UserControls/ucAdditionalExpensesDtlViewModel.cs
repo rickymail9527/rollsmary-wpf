@@ -1,4 +1,5 @@
-﻿using CRM.Share.Model;
+﻿using CRM.Share.Global.Constants;
+using CRM.Share.Model;
 using CRM.Share.Provider;
 using CRM.Share.Service;
 using CRM.Share.ShareService;
@@ -191,6 +192,13 @@ namespace CRM.Share.ViewModel.UserControls {
                 LoadAdditionalExpenseDetails(AdditionalExpensesModel);
                 BindServiceCounterAndDebiDate(AdditionalExpensesModel);
                 PaymentMethod = AdditionalExpensesModel.pAdditionalExpensesDetails.wPaymentMethod;
+
+                // Get eBooking 
+                GetBooking_ShareRp _rp = __shareRepository.GetBooking(new GetBooking_ShareRt() { pBookingRid = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingId });
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    SelectedGiftReasonCd = _rp.wLst.Select(s => s.wGiftReasonCd).FirstOrDefault();
+                }
+
                 LoadVoucherList(AdditionalExpensesModel);
                 BookingRefNo = Lang.wBookingRefNo + " " + AdditionalExpensesModel.pAdditionalExpensesDetails.wRefNo;
                 Set_ViewModel();
@@ -670,10 +678,12 @@ namespace CRM.Share.ViewModel.UserControls {
         private void __ucTravelPackageVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "IsUseTravelPackage":
-                    if (__ucTravelPackageVM.IsUseTravelPackage) {
-                        if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == null || AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == "P") {
+                    if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == null || AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == "P") {
+                        if (__ucTravelPackageVM.IsUseTravelPackage) {
                             PaymentMethod = "TP";
                             AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = 0;
+                        } else {
+                            PaymentMethod = "DA";
                         }
                     }
                     break;
@@ -810,10 +820,13 @@ namespace CRM.Share.ViewModel.UserControls {
 
                 Set(() => ExpenseTypeSettingId, ref __expenseTypeSettingId, value);
 
-                if (IsExpenseTypeRestaurant && RestaurantOptionProvider.RestaurantTypeList.Where(w => w.Key == value.ToString()).Any())
-                    RestaurantOption = RestaurantOptionProvider.RestaurantTypeList.Where(w => w.Key == value.ToString()).FirstOrDefault();
-                else if (!IsExpenseTypeRestaurant && SpaOptionProvider.SpaTypeList.Where(w => w.Key == value.ToString()).Any())
-                    SpaOption = SpaOptionProvider.SpaTypeList.Where(w => w.Key == value.ToString()).FirstOrDefault();
+                SpaOptionProvider _spaTypeList = new SpaOptionProvider();
+                RestaurantOptionProvider _restauranOptionLst = new RestaurantOptionProvider();
+
+                if (IsExpenseTypeRestaurant && _restauranOptionLst.RestaurantTypeList.Where(w => w.Key == value.ToString()).Any())
+                    RestaurantOption = _restauranOptionLst.RestaurantTypeList.Where(w => w.Key == value.ToString()).FirstOrDefault();
+                else if (!IsExpenseTypeRestaurant && _spaTypeList.SpaTypeList.Where(w => w.Key == value.ToString()).Any())
+                    SpaOption = _spaTypeList.SpaTypeList.Where(w => w.Key == value.ToString()).FirstOrDefault();
             }
         }
 
@@ -1247,6 +1260,28 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
+        private string __selectedGiftReasonCd = "";
+        public string SelectedGiftReasonCd {
+            get { return this.__selectedGiftReasonCd; }
+            set {
+                Set(() => SelectedGiftReasonCd, ref __selectedGiftReasonCd, value);
+            }
+        }
+
+        private ObservableCollection<Option> __giftReasonLst;
+        public ObservableCollection<Option> GiftReasonLst {
+            get { return this.__giftReasonLst; }
+            set {
+                Set(() => GiftReasonLst, ref __giftReasonLst, value);
+            }
+        }
+
+        private Visibility _isVisPaymentMethod_GC = Visibility.Hidden;
+        public Visibility IsVisPaymentMethod_GC {
+            get { return _isVisPaymentMethod_GC; }
+            set { Set(() => IsVisPaymentMethod_GC, ref _isVisPaymentMethod_GC, value); }
+        }
+
         // Not finished, Pls don't delete, by Alfred
 
         #region Copy Order
@@ -1476,6 +1511,15 @@ namespace CRM.Share.ViewModel.UserControls {
                     }
                     break;
             }
+
+            if (PaymentMethod == "GC")
+                IsVisPaymentMethod_GC = Visibility.Visible;
+            else {
+                IsVisPaymentMethod_GC = Visibility.Collapsed;
+
+                if (!IsInitState)
+                    SelectedGiftReasonCd = "";
+            }
         }
 
         private void BindDefaultData() {
@@ -1548,11 +1592,13 @@ namespace CRM.Share.ViewModel.UserControls {
                     RestaurantSettingsData = new ObservableCollection<GetRestaurantSettings_ShareResult>(_rp.wLst);
                 }
             }
+            GiftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason);
 
             LoadSupplier();
             if (SupplierLst != null && SupplierLst.Count > 0 && TravelAgencyRid > 0) {
                 SelectedSupplier = SupplierLst.Where(obj => obj.Key == TravelAgencyRid.ToString()).FirstOrDefault();
             }
+
         }
 
         private void LoadSupplier() {
@@ -1573,7 +1619,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 expenseSubTypeList.Add(new Option { Title = string.Empty, Key = "0" });
                 if (_expenseSubType.msg.Equals("OK") && _expenseSubType.wRecordCount > 0) {
                     ExpenseSubTypeResultLst = _expenseSubType.wLst.ToList();
-                    foreach (Share.ShareService.GetExpenseSubtypeResult result in ExpenseSubTypeResultLst)
+                    foreach (Share.ShareService.GetExpenseSubtypeResult result in ExpenseSubTypeResultLst.Where(obj => obj.wStatus == 'A'))
                         expenseSubTypeList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
                 }
                 ExpenseSubTypeLst = expenseSubTypeList;
@@ -2253,6 +2299,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => IsBookingRelatedExpTranEnable, ref __isBookingRelatedExpTranEnable, value);
             }
         }
+
 
         #endregion ControlEnable
     }

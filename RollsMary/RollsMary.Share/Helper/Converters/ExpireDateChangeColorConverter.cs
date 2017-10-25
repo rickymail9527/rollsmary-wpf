@@ -13,7 +13,7 @@ namespace RollsMary.Share.Helper.Converters {
             if (!DateTime.TryParse((value ?? "").ToString(), out bindingDate)) { return string.Empty; }
 
             if (bindingDate != null) {
-               if (bindingDate < DateTime.UtcNow.AddHours(8).Date)
+                if (bindingDate < DateTime.UtcNow.AddHours(8).Date)
                     return new SolidColorBrush(Color.FromArgb(255, 255, 000, 000));
             }
 

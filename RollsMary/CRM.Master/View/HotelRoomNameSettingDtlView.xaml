@@ -120,7 +120,7 @@
                             <Run Text="{x:Static lang:Lang.txtRoomNameCode}" />
                             <Run Foreground="Red" Text="*" />
                         </TextBlock>
-                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResultData.wCode,StringFormat='#,#'.}" />
+                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding HotelRoomResultData.wRoomCode, StringFormat='#,#', UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
 
                     <StackPanel

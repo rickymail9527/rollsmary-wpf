@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -20,6 +20,7 @@
             <Style x:Key="RightAlignStyle" TargetType="TextBlock">
                 <Setter Property="TextAlignment" Value="Right" />
             </Style>
+            <converter:AmountConvertor x:Key="AmountConvertor" />
         </DockPanel.Resources>
         <DockPanel>
             <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeBONUSPOINTSLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
@@ -70,7 +71,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wRolling_100M}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wLineRolling,Converter={StaticResource Amount100MConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBlock Text="{Binding wLineRolling,Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource RightAlignStyle}"/>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -88,7 +89,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" 
                                                     Header="{x:Static lang:Lang.wUpdBy}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding  wUpdDt, Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding  wUpdDt, Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.wModifiedDate}" />
                         </GridView>
                     </b:ListViewEx.View>

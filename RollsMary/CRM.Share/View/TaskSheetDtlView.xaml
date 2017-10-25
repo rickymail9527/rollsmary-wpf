@@ -17,6 +17,7 @@
     MinHeight="250">
     <local:BaseCore.Resources>
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <providers:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
         <providers:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
         <providers:EventCodeSuggestionProvider x:Key="EventCodeSuggestionProvider" />

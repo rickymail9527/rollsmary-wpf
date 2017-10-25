@@ -115,7 +115,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtCurrRateList.Text = __LangList.Where(w => w.wFieldName == "txtCurrRateList").Select(s => s.wValue).FirstOrDefault() ?? "";
         }
         private void detail_Format(object sender, EventArgs e) {
-            wCageCName.Text = __LookUpLangList.Where(w => w.wType == "TT_CAGE" && w.wCode == wCageCodeIn.Text).Select(s => s.wTitle).FirstOrDefault();
+            wCompCName.Text = __LookUpLangList.Where(w => w.wType == "TT_CAGE" && w.wCode == wCageCodeIn.Text).Select(s => s.wTitle).FirstOrDefault();
             CheckField(wC_Roll);
             CheckField(wMI_Roll);
             CheckField(w_TotalRoll);

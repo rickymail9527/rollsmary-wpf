@@ -5,6 +5,6 @@ namespace CRM.Data.RequestModels.Master {
     [DataContract]
     public class ActionClientSettingRt : BaseRt {
         [DataMember]
-        public ActionClientSettingResult pResult { get; set; }       
+        public ActionClientSettingSubRt pResult { get; set; }       
     }
 }

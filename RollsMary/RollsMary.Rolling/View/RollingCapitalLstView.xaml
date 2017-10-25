@@ -6,6 +6,7 @@
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"                
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -15,6 +16,7 @@
         mc:Ignorable="d ignore">
     <DockPanel Margin="0,0,0,30">
         <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="UcBusy"/>
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
@@ -32,7 +34,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wTranType}"  >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wTranType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:RollIOUTranTypeLst.Options}}"/>
+                                    <TextBlock Text="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollIOUTranTypeLst.Options}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -56,7 +58,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtLaonTenk}" DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                         <!--StringFormat='yy-MM-dd HH:mm'}"-->
                         <GridViewColumn Header="{x:Static lang:Lang.txtRtnAmt10K}" DisplayMemberBinding="{Binding wTotSetAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.txtRollTranTime}" DisplayMemberBinding="{Binding wrollDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtRollTranTime}" DisplayMemberBinding="{Binding wrollDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}" DisplayMemberBinding="{Binding wRemark}" />
                     </GridView>
                 </b:ListViewEx.View>

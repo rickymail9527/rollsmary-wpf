@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -26,6 +26,7 @@
                     <Setter Property="Width" Value="60" />
                     <Setter Property="HorizontalContentAlignment" Value="Center" />
                 </Style>
+                <converter:ByteToBitmapImageConverter x:Key="ByteToBitmapImageConverter" />
             </DockPanel.Resources>
             <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeChipAction_REPAYMENT}" Style="{StaticResource TextStyle_ModuleHeader}"/>
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">

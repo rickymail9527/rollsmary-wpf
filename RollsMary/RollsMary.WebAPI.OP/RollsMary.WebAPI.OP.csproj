@@ -68,7 +68,6 @@
   <ItemGroup>
     <Content Include="packages.config" />
     <Content Include="WebServices\Operate.asmx" />
-    <None Include="Properties\PublishProfiles\WebAPI.OP.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

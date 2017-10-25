@@ -97,11 +97,21 @@
                                 b:GridViewSort.PropertyName="wCurrCode"
                                 DisplayMemberBinding="{Binding wCurrCode}"
                                 Header="{x:Static lang:Lang.wCurrCode}" />
-                            <GridViewColumn
+                            <!--<GridViewColumn
                                 Width="300"
                                 b:GridViewSort.PropertyName="wRemark"
                                 DisplayMemberBinding="{Binding wRemark}"
-                                Header="{x:Static lang:Lang.wRemark}" />
+                                Header="{x:Static lang:Lang.wRemark}" />-->
+                            <GridViewColumn
+                                Width="300"
+                                b:GridViewSort.PropertyName="wRemark"
+                                Header="{x:Static lang:Lang.wRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wStatus"
                                 DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}"

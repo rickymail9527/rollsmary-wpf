@@ -57,6 +57,7 @@ namespace RollsMary.Marketing.ViewModel {
                         pUcList_ItemListName = Lang.global_txtStatus
 
                     });
+                    _spvm.UcList1VM.SelectedValue = "A";
                 }
                 return _spvm;
             }
@@ -227,6 +228,11 @@ namespace RollsMary.Marketing.ViewModel {
                 return false;
             }
 
+            if (AgentMDLst.GetChange().Any(x => x.wType == null)) {
+                ShowMessage(DialogType.Caution, Lang.msgInfoInputMissing);
+                return false;
+            }
+
             foreach (var x in AgentMDLst.GetChange()) {
                 if (__tmpAgentMDLst.Any(t => t.wAgentCodeIn == x.wAgentCodeIn) && x.RowID == 0)
                     duplicateAgentList += " " + x.wAgentCode_Display + " " + x.wCName + " ,";
@@ -300,7 +306,8 @@ namespace RollsMary.Marketing.ViewModel {
             AgentMDLst.Add(new GetAgentMDResult() {
                 RowID = 0,
                 wCurDateTime = DateTime.UtcNow.AddHours(8),
-                wUpdDt = DateTime.UtcNow.AddHours(8)
+                wUpdDt = DateTime.UtcNow.AddHours(8),
+                wStatus = 'A'
             });
 
         }

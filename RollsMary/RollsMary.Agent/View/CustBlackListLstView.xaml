@@ -53,13 +53,13 @@
                                                     Header="{x:Static lang:Lang.global_txtCName}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCustEName}" 
                                                     Header="{x:Static lang:Lang.global_txtEName}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
+                        <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.wSex}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat='dd/MM/yyyy'}" 
                                                     Header="{x:Static lang:Lang.wBirthDate}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:AgentStatusLst.OptionsAll}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentStatusLst.OptionsAll}}" 
                                                     Header="{x:Static lang:Lang.wStatus}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wIDType,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:IDTypeOptionLst.OptionsAll}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wIDType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:IDTypeOptionLst.OptionsAll}}" 
                                                     Header="{x:Static lang:Lang.wIDType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" 
                                                     Header="{x:Static lang:Lang.wIDNo}"/>

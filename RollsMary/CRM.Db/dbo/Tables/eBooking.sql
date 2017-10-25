@@ -33,8 +33,11 @@
     [wOwnerAuthTelephone]  VARCHAR (100)    CONSTRAINT [DF_eBooking_wOwnerAuthTelephone] DEFAULT ('') NOT NULL,
     [wOtherReason]         NVARCHAR (200)   CONSTRAINT [DF_eBooking_wOtherReason] DEFAULT ('') NOT NULL,
     [wDepositAmt]          NUMERIC (18, 4)  CONSTRAINT [DF_eBooking_wDepositAmt] DEFAULT ((0)) NOT NULL,
+    [wGiftReasonCd]        VARCHAR (30)     CONSTRAINT [DF_eBooking_wGiftReasonCd] DEFAULT ('') NOT NULL,
     CONSTRAINT [PK_eBooking] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

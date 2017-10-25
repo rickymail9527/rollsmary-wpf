@@ -13,6 +13,7 @@
         xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:inputToolkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
         d:DesignWidth="1600"
         d:DesignHeight="900"
@@ -24,15 +25,15 @@
         <DockPanel>
             <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="CadetBlue">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                         <uc:UcCompanyView DataContext="{Binding DataContext.UcCompanyVM, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" VerticalAlignment="Stretch" Margin="0,5,0,0" />
-                        <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" Visibility="{Binding Source={x:Static g:LoginInfo.RoleFunctionList}, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=PLACE_FLOOR_PLAN|UPDATE}" />
+                        <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=PLACE_FLOOR_PLAN|UPDATE}" />
                     </StackPanel>
                     <Button Content="{x:Static lang:Lang.global_btnNewWinLossTran}" Margin="5" Command="{Binding NewCustWinLossCommand}" Style="{StaticResource ButtonStyle_Global}" />
                     <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
                         <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss_10K}" FontSize="12" VerticalAlignment="Center" />
                         <TextBlock Text="{x:Static lang:Lang.global_txtTotalAmount}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" />
-                        <TextBlock Text="{Binding TotalWinLossVal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Foreground="{Binding TotalWinLossVal, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" Margin="3,0,0,0" />
+                        <TextBlock Text="{Binding TotalWinLossVal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Foreground="{Binding TotalWinLossVal, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" Margin="3,0,0,0" />
                         <TextBlock Text="{x:Static lang:Lang.txtUp}" Foreground="Blue" VerticalAlignment="Center" Margin="10,0,0,0" />
                         <TextBlock Text="{Binding TotalWinVal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontWeight="Bold" FontSize="12" Foreground="Blue" VerticalAlignment="Center" />
                         <TextBlock Text="{x:Static lang:Lang.txtDown}" Foreground="Red" VerticalAlignment="Center" Margin="10,0,0,0" />
@@ -110,31 +111,32 @@
                                                         <DataTemplate>
                                                             <Canvas>
                                                                 <Canvas Canvas.Left="{Binding wSeatLeft}" Canvas.Top="{Binding wSeatTop}">
-                                                                    <TextBlock Text="$" Canvas.Left="{Binding wSeatTitleLeft}" Canvas.Top="{Binding wSeatTitleTop}" FontWeight="Heavy" FontSize="17" Foreground="Orange" Visibility="{Binding wRollTypeCode, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter=C}">
+                                                                    <TextBlock Text="$" Canvas.Left="{Binding wSeatTitleLeft}" Canvas.Top="{Binding wSeatTitleTop}" FontWeight="Heavy" FontSize="17" Foreground="Orange" Visibility="{Binding wRollTypeCode, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=C}">
                                                                         <TextBlock.RenderTransform>
                                                                             <TransformGroup>
-                                                                                <RotateTransform Angle="{Binding Path=DataContext.wDisplayRotation, ElementName=TableIC, Converter={StaticResource MultiplyValueConverter}, ConverterParameter=-1}" />
-                                                                                <ScaleTransform ScaleX="{Binding Path=ScaleTransform.ScaleX, ElementName=zoomBox, Converter={StaticResource ValueToDivisorConverter}}"  ScaleY="{Binding Path=ScaleTransform.ScaleY, ElementName=zoomBox, Converter={StaticResource ValueToDivisorConverter}}" />
+                                                                                <RotateTransform Angle="{Binding Path=DataContext.wDisplayRotation, ElementName=TableIC, Converter={converter:CalculationConverter OperatorType=Multiply}, ConverterParameter=-1}" />
+                                                                                <ScaleTransform ScaleX="{Binding Path=ScaleTransform.ScaleX, ElementName=zoomBox, Converter={converter:CalculationConverter OperatorType=DividedByValue}, ConverterParameter=1}"  ScaleY="{Binding Path=ScaleTransform.ScaleY, ElementName=zoomBox, Converter={converter:CalculationConverter OperatorType=DividedByValue}, ConverterParameter=1}" />
                                                                             </TransformGroup>
                                                                         </TextBlock.RenderTransform>
                                                                     </TextBlock>
                                                                     <Ellipse  Width="22" Height="22"
-                                                                                    Stroke="{Binding wCustType, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:FloorPlanCustTypeLst.TelBOrOperateOptions}}" StrokeThickness="6"
-                                                                                    Fill="{Binding wCustType, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:FloorPlanCustTypeLst.BPlayOptions}}"
-                                                                                    Visibility="{Binding wSeatID, Converter={StaticResource SmallerThanHiddenConverter}, ConverterParameter=0}">
+                                                                                    Stroke="{Binding wCustType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:FloorPlanCustTypeLst.TelBOrOperateOptions}}" StrokeThickness="6"
+                                                                                    Fill="{Binding wCustType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:FloorPlanCustTypeLst.BPlayOptions}}"
+                                                                                    Visibility="{Binding wSeatID, Converter={converter:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0}">
                                                                         <Ellipse.RenderTransform>
                                                                             <ScaleTransform ScaleX="{Binding wDisplayScale}" ScaleY="{Binding wDisplayScale}" />
                                                                         </Ellipse.RenderTransform>
                                                                     </Ellipse>
                                                                     <Ellipse Width="22" Height="22"
-                                                                                    Stroke="{Binding wCustAmtType, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:CustomerAmtTypeLst.Options}}" StrokeThickness="3"
+                                                                                    Stroke="{Binding wCustAmtType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CustomerAmtTypeLst.Options}}" StrokeThickness="3"
                                                                                     Fill="Transparent"
-                                                                                    Visibility="{Binding wSeatID, Converter={StaticResource SmallerThanHiddenConverter}, ConverterParameter=0}">
+                                                                                    Visibility="{Binding wSeatID, Converter={converter:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0}">
                                                                         <Ellipse.RenderTransform>
                                                                             <ScaleTransform ScaleX="{Binding wDisplayScale}" ScaleY="{Binding wDisplayScale}" />
                                                                         </Ellipse.RenderTransform>
                                                                     </Ellipse>
-                                                                    <Ellipse Width="22" Height="22" Stroke="Green" StrokeThickness="2" Fill="Transparent" Opacity="0.15" Visibility="{Binding wSeatID, Converter={StaticResource LargerThanHiddenConverter}, ConverterParameter=0}">
+                                                                    <Ellipse Width="22" Height="22" Stroke="Green" StrokeThickness="2" Fill="Transparent" Opacity="0.15" 
+                                                                             Visibility="{Binding wSeatID, Converter={converter:ComparisonConverter CompareType=GT, IsInverse=True}, ConverterParameter=0}">
                                                                         <Ellipse.RenderTransform>
                                                                             <ScaleTransform ScaleX="{Binding wDisplayScale}" ScaleY="{Binding wDisplayScale}" />
                                                                         </Ellipse.RenderTransform>
@@ -169,8 +171,8 @@
                                                                 <Popup HorizontalOffset="{Binding wSeatLeft}" VerticalOffset="{Binding wSeatTop}" IsOpen="{Binding wShowPopup, Mode=OneWay}" Margin="20" AllowsTransparency="True">
                                                                     <Popup.RenderTransform>
                                                                         <TransformGroup>
-                                                                            <ScaleTransform ScaleX="{Binding Path=ScaleTransform.ScaleX, ElementName=zoomBox, Converter={StaticResource ValueToDivisorConverter}}"  ScaleY="{Binding Path=ScaleTransform.ScaleY, ElementName=zoomBox, Converter={StaticResource ValueToDivisorConverter}}" />
-                                                                            <RotateTransform Angle="{Binding Path=DataContext.wDisplayRotation, ElementName=TableIC, Converter={StaticResource MultiplyValueConverter}, ConverterParameter=-1}" />
+                                                                            <ScaleTransform ScaleX="{Binding Path=ScaleTransform.ScaleX, ElementName=zoomBox, Converter={converter:CalculationConverter OperatorType=DividedByValue}, ConverterParameter=1}"  ScaleY="{Binding Path=ScaleTransform.ScaleY, ElementName=zoomBox, Converter={converter:CalculationConverter OperatorType=DividedByValue}, ConverterParameter=1}" />
+                                                                            <RotateTransform Angle="{Binding Path=DataContext.wDisplayRotation, ElementName=TableIC, Converter={converter:CalculationConverter OperatorType=Multiply}, ConverterParameter=-1}" />
                                                                         </TransformGroup>
                                                                     </Popup.RenderTransform>
                                                                     <i:Interaction.Triggers>
@@ -214,11 +216,11 @@
                                                                                             </TextBlock.InputBindings>-->
                                                                                         </TextBlock>
                                                                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoB.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={StaticResource ShowContainedStringConverter},ConverterParameter='B,BX'}" Width="14" Height="14" />
-                                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoIPad.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={StaticResource ShowContainedStringConverter},ConverterParameter='LIVE_RM,TEL_RM'}" Width="14" Height="14" />
-                                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoMoney.png" Margin="5,0,0,0" Visibility="{Binding wCustAmtType, Converter={StaticResource ShowContainedStringConverter},ConverterParameter='L'}" Width="14" Height="14" />
-                                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoStar.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={StaticResource ShowContainedStringConverter},ConverterParameter='EXOP,OP'}" Width="14" Height="14" />
-                                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoTelephone.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={StaticResource ShowContainedStringConverter},ConverterParameter='TELB'}" Width="14" Height="14" />
+                                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoB.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='B,BX'}" Width="14" Height="14" />
+                                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoIPad.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='LIVE_RM,TEL_RM'}" Width="14" Height="14" />
+                                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoMoney.png" Margin="5,0,0,0" Visibility="{Binding wCustAmtType, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='L'}" Width="14" Height="14" />
+                                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoStar.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='EXOP,OP'}" Width="14" Height="14" />
+                                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoTelephone.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='TELB'}" Width="14" Height="14" />
                                                                                         </StackPanel>
                                                                                     </DockPanel>
                                                                                 </StackPanel>
@@ -319,7 +321,7 @@
                                                                                     <TextBlock Text="{Binding Path=DataContext.wTableCName, ElementName=TableIC}" Style="{StaticResource TextStyle_Data}" />
                                                                                     <!--<TextBlock.LayoutTransform>
                                                                                             <TransformGroup>
-                                                                                                <ScaleTransform ScaleX="{Binding Path=ScaleTransform.ScaleX, ElementName=zoomBox, Converter={StaticResource ValueToDivisorConverter}}"  ScaleY="{Binding Path=ScaleTransform.ScaleY, ElementName=zoomBox, Converter={StaticResource ValueToDivisorConverter}}" />
+                                                                                                <ScaleTransform ScaleX="{Binding Path=ScaleTransform.ScaleX, ElementName=zoomBox, Converter={converter:CalculationConverter OperatorType=DividedByValue}, ConverterParameter=1}"  ScaleY="{Binding Path=ScaleTransform.ScaleY, ElementName=zoomBox, Converter={converter:CalculationConverter OperatorType=DividedByValue}, ConverterParameter=1}" />
                                                                                             </TransformGroup>
                                                                                         </TextBlock.LayoutTransform>
                                                                                     </TextBlock>-->
@@ -328,7 +330,7 @@
                                                                                     <TextBlock Text="{x:Static lang:Lang.global_txtCurrency}" Style="{StaticResource TextStyle_Data}" />
                                                                                     <TextBlock Text=": " Style="{StaticResource TextStyle_Data}" />
                                                                                     <TextBlock Text="{Binding Path=DataContext.PopupData.wCurrCode, ElementName=FloorPlanIC}" Style="{StaticResource TextStyle_Data}" />
-                                                                                    <TextBlock Text="{Binding wCustType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:FloorPlanCustTypeLst.AllOptions}}" Margin="5,0,0,0" Style="{StaticResource TextStyle_Data}" />
+                                                                                    <TextBlock Text="{Binding wCustType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:FloorPlanCustTypeLst.AllOptions}}" Margin="5,0,0,0" Style="{StaticResource TextStyle_Data}" />
                                                                                 </StackPanel>
                                                                                 <StackPanel Orientation="Horizontal">
                                                                                     <TextBlock Text="{x:Static lang:Lang.global_txtCapital}" Style="{StaticResource TextStyle_Data}" />
@@ -355,11 +357,11 @@
                                                                     </Border>
                                                                 </Popup>
                                                                 <Line X1="{Binding wLineX1}"  X2="{Binding wLineX2}" Y1="{Binding wLineY1}" Y2="{Binding wLineY2}" StrokeDashCap="Round"  Stroke="{Binding Path=DataContext.LineStrokeColor, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"  StrokeDashArray="{Binding Path=DataContext.LineStrokeDashs, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"  StrokeThickness="{Binding Path=DataContext.LineStrokeThickness, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"/>
-                                                                <sc:DragThumb x:Name="TextBlock_DragThumb" Cursor="SizeAll" Panel.ZIndex="999" Canvas.Left="{Binding wTextLeft}" Canvas.Top="{Binding wTextTop}" AllowRotate="False" AllowDrop="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={StaticResource InverseBoolConverter}}" Opacity="1" >
+                                                                <sc:DragThumb x:Name="TextBlock_DragThumb" Cursor="SizeAll" Panel.ZIndex="999" Canvas.Left="{Binding wTextLeft}" Canvas.Top="{Binding wTextTop}" AllowRotate="False" AllowDrop="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:BoolYNConverter IsInverse=True}}" Opacity="1" >
                                                                     <sc:DragThumb.RenderTransform>
                                                                         <TransformGroup>
-                                                                            <RotateTransform Angle="{Binding Path=DataContext.wDisplayRotation, ElementName=TableIC, Converter={StaticResource MultiplyValueConverter}, ConverterParameter=-1}" />
-                                                                            <ScaleTransform ScaleX="{Binding Path=ScaleTransform.ScaleX, ElementName=zoomBox, Converter={StaticResource ValueToDivisorConverter}}"  ScaleY="{Binding Path=ScaleTransform.ScaleY, ElementName=zoomBox, Converter={StaticResource ValueToDivisorConverter}}" />
+                                                                            <RotateTransform Angle="{Binding Path=DataContext.wDisplayRotation, ElementName=TableIC, Converter={converter:CalculationConverter OperatorType=Multiply}, ConverterParameter=-1}" />
+                                                                            <ScaleTransform ScaleX="{Binding Path=ScaleTransform.ScaleX, ElementName=zoomBox, Converter={converter:CalculationConverter OperatorType=DividedByValue}, ConverterParameter=1}"  ScaleY="{Binding Path=ScaleTransform.ScaleY, ElementName=zoomBox, Converter={converter:CalculationConverter OperatorType=DividedByValue}, ConverterParameter=1}" />
                                                                         </TransformGroup>
                                                                     </sc:DragThumb.RenderTransform>
                                                                     <sc:DragThumb.Template>
@@ -379,7 +381,7 @@
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
                                             </Canvas>
-                                            <sc:DragThumb x:Name="PART_DragThumb" Cursor="SizeAll" Panel.ZIndex="500" Width="{Binding wWidth}" Height="{Binding wHeight}" Canvas.Left="0" Canvas.Top="0" AllowRotate="True" AllowDrop="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={StaticResource InverseBoolConverter}}" >
+                                            <sc:DragThumb x:Name="PART_DragThumb" Cursor="SizeAll" Panel.ZIndex="500" Width="{Binding wWidth}" Height="{Binding wHeight}" Canvas.Left="0" Canvas.Top="0" AllowRotate="True" AllowDrop="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:BoolYNConverter IsInverse=True}}" >
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="MouseDoubleClick">
                                                         <i:InvokeCommandAction Command="{Binding RotateCommand}" CommandParameter="{Binding}" />
@@ -393,7 +395,7 @@
                                         <TextBlock Text="{Binding wTableCName}" Margin="{Binding wNameMargin}" Width="{Binding wWidth}" TextAlignment="Center" Foreground="White" FontWeight="Heavy" />
                                         <Popup HorizontalOffset="{Binding wDetailsLeft}" VerticalOffset="{Binding wDetailsTop}" IsOpen="{Binding wShowDetails, Mode=OneWay}" Margin="20" AllowsTransparency="True">
                                             <Popup.RenderTransform>
-                                                <ScaleTransform ScaleX="{Binding Path=ScaleTransform.ScaleX, ElementName=zoomBox, Converter={StaticResource ValueToDivisorConverter}}"  ScaleY="{Binding Path=ScaleTransform.ScaleY, ElementName=zoomBox, Converter={StaticResource ValueToDivisorConverter}}" />
+                                                <ScaleTransform ScaleX="{Binding Path=ScaleTransform.ScaleX, ElementName=zoomBox, Converter={converter:CalculationConverter OperatorType=DividedByValue}, ConverterParameter=1}"  ScaleY="{Binding Path=ScaleTransform.ScaleY, ElementName=zoomBox, Converter={converter:CalculationConverter OperatorType=DividedByValue}, ConverterParameter=1}" />
                                             </Popup.RenderTransform>
                                             <Border Panel.ZIndex="999" BorderThickness="3" BorderBrush="DarkGray" CornerRadius="3" Opacity="0.85" Background="GhostWhite">
                                                 <StackPanel Margin="10">
@@ -410,16 +412,16 @@
                                                                     <StackPanel Orientation="Horizontal">
                                                                         <TextBlock Text="{Binding wDisplayID}" Style="{StaticResource TextStyle_Data_Small}" />
                                                                         <TextBlock Text="# " Style="{StaticResource TextStyle_Data_Small}" />
-                                                                        <TextBlock Text="{Binding wAgentTitle}" Style="{StaticResource TextStyle_Data_Small}" Visibility="{Binding wSeatID, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter=0}" />
-                                                                        <TextBlock Text=" [" Style="{StaticResource TextStyle_Data_Small}" Margin="10,0,0,0" Visibility="{Binding wSeatID, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter=0}" />
-                                                                        <TextBlock Text="{Binding wCustName}" Style="{StaticResource TextStyle_Data_Small}" Visibility="{Binding wSeatID, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter=0}" />
-                                                                        <TextBlock Text="] " Style="{StaticResource TextStyle_Data_Small}" Visibility="{Binding wSeatID, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter=0}" />
+                                                                        <TextBlock Text="{Binding wAgentTitle}" Style="{StaticResource TextStyle_Data_Small}" Visibility="{Binding wSeatID, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter=0}" />
+                                                                        <TextBlock Text=" [" Style="{StaticResource TextStyle_Data_Small}" Margin="10,0,0,0" Visibility="{Binding wSeatID, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter=0}" />
+                                                                        <TextBlock Text="{Binding wCustName}" Style="{StaticResource TextStyle_Data_Small}" Visibility="{Binding wSeatID, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter=0}" />
+                                                                        <TextBlock Text="] " Style="{StaticResource TextStyle_Data_Small}" Visibility="{Binding wSeatID, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter=0}" />
                                                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoB.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={StaticResource ShowContainedStringConverter},ConverterParameter='B,BX'}" Width="14" Height="14" />
-                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoIPad.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={StaticResource ShowContainedStringConverter},ConverterParameter='LIVE_RM,TEL_RM'}" Width="14" Height="14" />
-                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoMoney.png" Margin="5,0,0,0" Visibility="{Binding wCustAmtType, Converter={StaticResource ShowContainedStringConverter},ConverterParameter='L'}" Width="14" Height="14" />
-                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoStar.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={StaticResource ShowContainedStringConverter},ConverterParameter='EXOP,OP'}" Width="14" Height="14" />
-                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoTelephone.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={StaticResource ShowContainedStringConverter},ConverterParameter='TELB'}" Width="14" Height="14" />
+                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoB.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='B,BX'}" Width="14" Height="14" />
+                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoIPad.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='LIVE_RM,TEL_RM'}" Width="14" Height="14" />
+                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoMoney.png" Margin="5,0,0,0" Visibility="{Binding wCustAmtType, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='L'}" Width="14" Height="14" />
+                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoStar.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='EXOP,OP'}" Width="14" Height="14" />
+                                                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoTelephone.png" Margin="5,0,0,0" Visibility="{Binding wCustType, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='TELB'}" Width="14" Height="14" />
                                                                         </StackPanel>
                                                                     </StackPanel>
                                                                 </StackPanel>
@@ -454,10 +456,10 @@
                     </i:Interaction.Triggers>
                 </sc:ZoomBox>
             </StackPanel>
-            <AdornerDecorator DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+            <AdornerDecorator DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                 <sc:ListViewEx ItemsSource="{Binding TableStatusDataList}" DockPanel.Dock="Right"
                        sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" VerticalAlignment="Stretch"
-                       sc:AdornerBehaviour.Control="{StaticResource BusyCtrl}" Visibility="{Binding Source={x:Static g:LoginInfo.RoleFunctionList}, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=PLACE_FLOOR_PLAN|SEARCH_ALL}">
+                       sc:AdornerBehaviour.Control="{StaticResource BusyCtrl}" Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=PLACE_FLOOR_PLAN|SEARCH_ALL}">
                     <sc:ListViewEx.View>
                         <GridView>
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCage}" DisplayMemberBinding="{Binding CageName}" Width="85" />

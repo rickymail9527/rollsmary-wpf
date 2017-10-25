@@ -67,7 +67,7 @@
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding wCompCName}" Width="50" />
                                         <TextBlock Text="{Binding wRefNo}" Width="75" />
-                                        <TextBlock Text="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE} }" Width="135" />
+                                        <TextBlock Text="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE} }" Width="135" />
                                         <TextBlock Text="{Binding wOutstandingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="65" TextAlignment="Right" />
                                         <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" />
                                     </StackPanel>

@@ -1,6 +1,6 @@
-﻿using System.ComponentModel;
-using RollsMary.Share.Global.Constants;
+﻿using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using System.ComponentModel;
 
 namespace RollsMary.Base.Model {
 
@@ -90,5 +90,8 @@ namespace RollsMary.Base.Model {
 
         [DefaultValue(false)]
         public bool pIsStoreOutCheck { get; set; }
+
+        [DefaultValue(false)]
+        public bool pIsV2 { get; set; }
     }
 }

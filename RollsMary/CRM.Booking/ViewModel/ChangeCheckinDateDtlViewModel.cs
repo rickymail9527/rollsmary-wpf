@@ -1,5 +1,8 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
+using CRM.Booking.View;
+using CRM.Share.Global.Constants;
+using CRM.Share.Model;
 using CRM.Share.View.Popup;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -12,6 +15,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -26,6 +30,10 @@ namespace CRM.Booking.ViewModel {
                 __ucStrCounterAndAccountVM.PropertyChanged -= __ucStrCounterAndAccountVM_PropertyChanged;
                 __ucStrCounterAndAccountVM.Cleanup();
             }
+
+            if (HotelChangeDateCheckInByBookingRoomIdResultData != null) {
+                HotelChangeDateCheckInByBookingRoomIdResultData.PropertyChanged -= HotelChangeDateCheckInByBookingRoomIdResultData_PropertyChanged;
+            }
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ChangeCheckinDateDtlViewModel>(TypeKey);
@@ -33,6 +41,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         #region Private properties
+        private const int ADDITIONAL_EXPENSE_EXP_AMT_DAY = 100;
+
         private IBookingRepository __repository;
         private bool __update;
         private bool __isUpdateChangeCheckIn;
@@ -46,6 +56,7 @@ namespace CRM.Booking.ViewModel {
         private DateTime _oldStartDate;
         private DateTime _oldEndDate;
         bool flag = false;
+        private AdditionalExpensesDetails __additionalExpensesDetails;
         #endregion
 
         #region Constructor
@@ -55,6 +66,9 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region Public properties
+
+        private string __chargeGuid { get; set; }
+
         public UcStrCounterAndAccountViewModel UcStrCounterAndAccountVM {
             get {
                 //Load when using control
@@ -69,14 +83,58 @@ namespace CRM.Booking.ViewModel {
         private void __ucStrCounterAndAccountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
         }
+        private void HotelChangeDateCheckInByBookingRoomIdResultData_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wPaymentMethod":
+                    if (HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "GC") {
+                        IsVisPaymentMethod_GC = Visibility.Visible;
+                    } else {
+                        IsVisPaymentMethod_GC = Visibility.Collapsed;
+                        //  HotelChangeDateCheckInByBookingRoomIdResultData.pBookingResult.wGiftReasonCd = "";
+                    }
+                    break;
+            }
+            RaisePropertyChanged("HotelChangeDateCheckInByBookingRoomIdResultData" + "_" + e.PropertyName);
+        }
 
         private List<GetRoomPricingDetailsByRoomIdAllotmentIdResult> __roomPricingDetails { get; set; }
-        private List<GetHotelDailyCheckInRecordByRoombookingIdResult> HotelCheckInListData { get; set; }
+
+        private ObservableCollection<GetHotelDailyCheckInRecordByRoombookingIdResult> __hotelCheckInListData;
+        private ObservableCollection<GetHotelDailyCheckInRecordByRoombookingIdResult> HotelCheckInListData {
+            get { return __hotelCheckInListData; }
+            set {
+                Set(() => HotelCheckInListData, ref __hotelCheckInListData, value);
+                this.HotelCheckInLst = new ObservableCollection<GetHotelCheckInLstByHotelChangeRidResult>();
+                if (__hotelCheckInListData != null) {
+                    __hotelCheckInListData.CollectionChanged += (sender, e) => {
+                        switch (e.Action) {
+                            case NotifyCollectionChangedAction.Add:
+                                foreach (var item in e.NewItems) {
+                                    var result = new GetHotelCheckInLstByHotelChangeRidResult();
+                                    Utils.CopyClassProperties(item, ref result);
+                                    result.wOldRecord = result.RowID > 0 ? true : false;
+                                    this.HotelCheckInLst.Add(result);
+
+                                    var newResult = item as GetHotelDailyCheckInRecordByRoombookingIdResult;
+                                    newResult.wPrice = result.wPrice;
+                                    newResult.wCost = result.wCost;
+                                }
+                                break;
+                            default:
+                                break;
+                        }
+                    };
+                }
+            }
+        }
         private GetRoomAllotmentRp RoomAllotmentRp { get; set; }
         private GetHotelChangeDateCheckInByBookingRoomIdResult __HotelChangeDateCheckInByBookingRoomIdResultData;
         public GetHotelChangeDateCheckInByBookingRoomIdResult HotelChangeDateCheckInByBookingRoomIdResultData {
             get { return __HotelChangeDateCheckInByBookingRoomIdResultData; }
-            set { Set(() => HotelChangeDateCheckInByBookingRoomIdResultData, ref __HotelChangeDateCheckInByBookingRoomIdResultData, value); }
+            set {
+                Set(() => HotelChangeDateCheckInByBookingRoomIdResultData, ref __HotelChangeDateCheckInByBookingRoomIdResultData, value);
+                HotelChangeDateCheckInByBookingRoomIdResultData.PropertyChanged += HotelChangeDateCheckInByBookingRoomIdResultData_PropertyChanged;
+            }
         }
         // For SMS Keep Org Data Set - Checking
         private GetHotelChangeDateCheckInByBookingRoomIdResult __HotelChangeDateCheckInByBookingRoomIdResultOriData;
@@ -107,12 +165,15 @@ namespace CRM.Booking.ViewModel {
                 if (__update) {
                     //更改類型 切換的時候,StartDate,EndDate順序不一樣，計算房間配額就不一樣
                     if (value == "EX" || value == "ECO") {
+                        IsInitState = true;
                         StartDate = HotelChangeDateCheckInByBookingRoomIdResultData.wStartDate;
                         EndDate = HotelChangeDateCheckInByBookingRoomIdResultData.wEndtDate;
+                        IsInitState = false;
                     } else {
+                        IsInitState = true;
                         EndDate = HotelChangeDateCheckInByBookingRoomIdResultData.wEndtDate;
                         StartDate = HotelChangeDateCheckInByBookingRoomIdResultData.wStartDate;
-
+                        IsInitState = false;
                     }
                     EnableDisableDatePicker();
                 }
@@ -306,16 +367,21 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => StartDate, ref __startDate, value);
                 if (__update) {
-                    if (StartDate <= EndDate && StartDate != null && EndDate != null) {
+                    if ((wAction == "ECI" && StartDate < _oldStartDate) ||
+                        (wAction == "LC" && StartDate > _oldStartDate && StartDate < _oldEndDate) ||
+                        (IsInitState && StartDate <= EndDate && StartDate != null && EndDate != null)) {
                         //AmountCalculations();
                         CalculateDayOfStay();
-                    } else
+                        //Load 入住日期變動,退房日期變動
+                        CheckeDateChange();
+                    } else if (IsInitState) {
                         DayOfStay = 0;
+                        //Load 入住日期變動,退房日期變動
+                        CheckeDateChange();
+                    } else {
+                        ShowMessage(DialogType.Caution, Lang.txtMsgEditCheckInDate);
+                    }
                 }
-
-                //Load 入住日期變動,退房日期變動
-                CheckeDateChange();
-
             }
         }
 
@@ -327,14 +393,22 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => EndDate, ref __endDate, value);
                 if (__update) {
-                    if (StartDate <= EndDate && StartDate != null && EndDate != null) {
+                    if ((wAction == "EX" && EndDate > _oldEndDate) ||
+                        (IsInitState && StartDate <= EndDate && StartDate != null && EndDate != null)) {
                         //AmountCalculations();
                         CalculateDayOfStay();
-                    } else
+                        //Load 入住日期變動,退房日期變動
+                        CheckeDateChange();
+                    } else if (IsInitState) {
                         DayOfStay = 0;
+                        //Load 入住日期變動,退房日期變動
+                        CheckeDateChange();
+                    } else {
+                        DayOfStay = 0;
+                        //Load 入住日期變動,退房日期變動
+                        CheckeDateChange();
+                    }
                 }
-                //Load 入住日期變動,退房日期變動
-                CheckeDateChange();
             }
         }
 
@@ -438,6 +512,27 @@ namespace CRM.Booking.ViewModel {
                 Set(() => DateChange, ref __dateChange, value);
             }
         }
+
+        private ObservableCollection<Option> __giftReasonLst;
+        public ObservableCollection<Option> GiftReasonLst {
+            get { return this.__giftReasonLst; }
+            set {
+                Set(() => GiftReasonLst, ref __giftReasonLst, value);
+            }
+        }
+
+        private Visibility _isVisPaymentMethod_GC = Visibility.Hidden;
+        public Visibility IsVisPaymentMethod_GC {
+            get { return _isVisPaymentMethod_GC; }
+            set { Set(() => IsVisPaymentMethod_GC, ref _isVisPaymentMethod_GC, value); }
+        }
+
+        private string _selectedGiftReasonCd = "";
+        public string SelectedGiftReasonCd {
+            get { return _selectedGiftReasonCd; }
+            set { Set(() => SelectedGiftReasonCd, ref _selectedGiftReasonCd, value); }
+        }
+
         #endregion
 
         #region Private function
@@ -447,6 +542,10 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadKeyMethodDropDown() {
             KeyMethodList = Helper.Utils.GetLookupList("GET_KEY_METHOD", false);
+        }
+
+        private void LoadGiftReasonDropDown() {
+            GiftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason);
         }
 
         private void LoadPaymentMethodDropDown() {
@@ -507,11 +606,30 @@ namespace CRM.Booking.ViewModel {
                 return true;
             else if (HotelChangeDateCheckInByBookingRoomIdResultData.wOrderNo != _oldGetHotelChangeCheckInListResult.wOrderNo)
                 return true;
+            else if (_oldGetHotelChangeCheckInListResult.wIncludeBreakfast != (IsIncludeBreakFast ? 'Y' : 'N'))
+                return true;
+            else if (HotelChangeDateCheckInByBookingRoomIdResultData.wCashReceiptNo != _oldGetHotelChangeCheckInListResult.wCashReceiptNo)
+                return true;
 
             return false;
         }
 
+        private bool IsHandlingFeeExisted(long pExpenseType = 0, long pExpenseSubType = 0) {
+            try {
+                long? _bookingRid = HotelChangeDateCheckInByBookingRoomIdResultData.wRoomBookingRid;
 
+                if (_bookingRid > 0 || _bookingRid != null) {
+                    GetRoomExpensesByRoomBookingIdRp _rp = __repository.GetRoomExpensesByRoomBookingId(new GetRoomExpensesByRoomBookingIdRt() { pwBookingId = (long)_bookingRid, bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = Int32.MaxValue });
+
+                    if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
+                        return _rp.wLst.ToList().Where(obj => obj.wExpenseType == pExpenseType && obj.wExpenseSubtype == pExpenseSubType && obj.wBookingStatus == "C").Any();
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+            return false;
+        }
         #endregion
 
         #region Preload function
@@ -661,6 +779,7 @@ namespace CRM.Booking.ViewModel {
             LoadRoomAllotmentNameList();
             LoadPaymentMethodDropDown();
             LoadKeyMethodDropDown();
+            LoadGiftReasonDropDown();
             long _bookingRoomRid = 0;
             long _hotelChangeRid = 0;
             decimal? tempAmountChange = 0;
@@ -683,6 +802,9 @@ namespace CRM.Booking.ViewModel {
 
             IsBusy = true;
             try {
+                //加載房間入住記錄
+                this.LoadHotelCheckInLstByHotelChangeRid(_bookingRoomRid, result?.RowID ?? -1);
+
                 GetHotelChangeByBookingRoomIdRt _rt = new GetHotelChangeByBookingRoomIdRt() {
                     pBookingRoomRid = _bookingRoomRid,
                     bLangCd = LoginInfo.wUsrSysLang,
@@ -707,6 +829,8 @@ namespace CRM.Booking.ViewModel {
                         //UcStrCounterAndAccountVM.wDebitStrCounter = tempRoomBooking.wDebitCounterRid.ToString();
                         wAction = "ECI";    //默認提早入住
                         HotelChangeDateCheckInByBookingRoomIdResultData.wReGetKey = 'Y';
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wOrderNo = "";
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wCashReceiptNo = "";
                         //HotelChangeDateCheckInByBookingRoomIdResultData.wDebitCounterRid = tempRoomBooking.wDebitCounterRid;
                     } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                         //wAction改變的時候HotelChangeDateCheckInByBookingRoomIdResultData.wAmountChange會跟著變，
@@ -729,7 +853,9 @@ namespace CRM.Booking.ViewModel {
                         IsVisibleUseExtraAllotment = true;
                     } else {
                         //使用外馆酒店，Insert时可以编辑变动成本和变动总值
-                        IsEnabledAmountCtrl = tempRoomBooking?.wUseAgencyAllotment == 'Y';
+                        //IsEnabledAmountCtrl = tempRoomBooking?.wUseAgencyAllotment == 'Y';
+                        //使用外馆酒店，Insert时可以编辑變動房間入住記錄總值、成本
+                        this.UseAgencyAllotment = tempRoomBooking?.wUseAgencyAllotment == 'Y';
                         IsVisibleUseExtraAllotment = false;
                     }
                     IsEnabled = true;
@@ -831,6 +957,20 @@ namespace CRM.Booking.ViewModel {
                     UcStrCounterAndAccountVM.SetOldObject();
 
                     #endregion
+
+                    if (HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "GC") {
+                        IsVisPaymentMethod_GC = Visibility.Visible;
+                        if (result != null) {
+                            GetBookingRp _rp = await __repository.GetBookingAsync(new GetBookingRt() { pBookingId = result.wBookingRid });
+                            if (_rp != null && _rp.wLst.Count() > 0) {
+                                SelectedGiftReasonCd = _rp.wLst.Select(s => s.wGiftReasonCd).FirstOrDefault();
+                            }
+                        }
+                    } else {
+                        IsVisPaymentMethod_GC = Visibility.Collapsed;
+                    }
+
+
                     if (ParamIn != null) {
                         this.PageActionType = ParamIn.bActionType;
 
@@ -963,7 +1103,7 @@ namespace CRM.Booking.ViewModel {
                 GetRoomPriceDetails();
                 //decimal _totalAmount = 0;
                 HotelChangeDateCheckInByBookingRoomIdResultData.wTotalAmount = TotalAmount;
-                HotelCheckInListData = new List<GetHotelDailyCheckInRecordByRoombookingIdResult>();
+                HotelCheckInListData = new ObservableCollection<GetHotelDailyCheckInRecordByRoombookingIdResult>();
                 LoadCheckInOldRecordData(HotelChangeDateCheckInByBookingRoomIdResultData.wRoomBookingRid);
                 CalculateDayOfStay();
                 int dayOfStayCounter = 1;
@@ -981,7 +1121,7 @@ namespace CRM.Booking.ViewModel {
                                         //更改入住日期的早餐选项不影响原来已经确定的记录
                                         newValue.wIncludeBreakfast = oldValue.wIncludeBreakfast;
                                         newValue.wPrice = oldValue.wPrice;
-                                        newValue.wCost = _roomDetails.wRoomCost;
+                                        newValue.wCost = oldValue.wCost;
                                         HotelCheckInListData.Add(newValue);
                                     } else {
                                         __update = true;
@@ -1032,6 +1172,14 @@ namespace CRM.Booking.ViewModel {
                                 CreateHotelCheckInListForAgencyHotel(date);
                         } else
                             CreateHotelCheckInListForAgencyHotel(date);
+
+                        //計算變動總值、總成本
+                        this.TotalAmount = HotelCheckInListData.Sum(x => x.wPrice);
+                        this.TotalCost = HotelCheckInListData.Sum(x => x.wCost);
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wTotalAmount = this.TotalAmount;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wTotalCost = this.TotalCost;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wAmountChange = TotalAmount - PreviousAmount;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wCostChange = TotalCost - PreviousCost;
                     }
                     date = date.AddDays(1);
                     dayOfStayCounter++;
@@ -1079,7 +1227,7 @@ namespace CRM.Booking.ViewModel {
 
         private decimal CalculateTotalAmount(ref GetRoomPricingDetailsByRoomIdAllotmentIdResult roomDetails) {
             if (HotelChangeDateCheckInByBookingRoomIdResultData.wIncludeBreakfast == 'Y') {
-                TotalAmount = TotalAmount + roomDetails.wBreakfastPrice;
+                TotalAmount += roomDetails.wBreakfastPrice;
                 HotelChangeDateCheckInByBookingRoomIdResultData.wAmountChange = HotelChangeDateCheckInByBookingRoomIdResultData.wAmountChange + roomDetails.wBreakfastPrice;
                 return (roomDetails.wRoomPrice + roomDetails.wBreakfastPrice);
             } else {
@@ -1109,6 +1257,7 @@ namespace CRM.Booking.ViewModel {
             GetHotelDailyCheckInRecordByRoombookingIdResult _hotelCheckIn = new GetHotelDailyCheckInRecordByRoombookingIdResult() {
                 wAgencyRoom = 'N',
                 wAllotmentGroupRid = pRoomDetails.wAllotmentGroupRid,
+                wAllotmentType = HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentName,
                 wBookingDate = pRoomDetails.wDate,
                 wHotelRid = HotelChangeDateCheckInByBookingRoomIdResultData.wHotelRid,
                 wRoomRid = pRoomDetails.wRoomRid,
@@ -1154,8 +1303,6 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadCheckInOldRecordData(long eBookingRoomId) {
-            if (HotelCheckInRecordOldList == null)
-                HotelCheckInRecordOldList = new List<GetHotelDailyCheckInRecordByRoombookingIdResult>();
             GetHotelDailyCheckInRecordByRoombookingIdRt _req = new GetHotelDailyCheckInRecordByRoombookingIdRt() {
                 pBookingRoomRId = eBookingRoomId,
                 bLangCd = LoginInfo.wUsrSysLang
@@ -1166,7 +1313,6 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region command
-
         private ICommand __changeAmountCmd;
         public ICommand ChangeAmountCmd {
             get {
@@ -1188,6 +1334,21 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.wChangeCheckDate);
                 return false;
             }
+
+            if ((wAction == "ECI" && StartDate > _oldStartDate) || (wAction == "LC" && (StartDate <= _oldStartDate || StartDate >= _oldEndDate))) {
+                ShowMessage(DialogType.Caution, Lang.txtMsgEditCheckInDate);
+                return false;
+            }
+
+            if (wAction == "EX" && EndDate < _oldEndDate) {
+                ShowMessage(DialogType.Caution, Lang.txtMsgEditCheckOutDate);
+                return false;
+            }
+            //只有新增的时候才可以修改入住和退房时间并且是提前入住和续房，才需要check房号
+            if (CheckRoomNumber() && ParamIn.bActionType == ActionType.INSERT && (wAction == "ECI" || wAction == "EX")) {
+                ShowMessage(DialogType.Caution, Lang.wRoomNumber);
+                return false;
+            }
             if (MessageBox.Show(Lang.msg_ConfirmChangeCheckIn, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
                 return true;
             } else {
@@ -1197,183 +1358,206 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override async void Run_SaveCommand() {
-            bool _isSaved = false;
-            try {
-                IsBusy = true;
-                //Insert，Check是否有可用房額
-                //Update，不Check是否有可用房額
-                if (ParamIn.bActionType == ActionType.UPDATE || AmountCalculations()) {
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wAction = wAction;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wDayOfStay = DayOfStay;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wNewStartDate = StartDate;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wNewEndDate = EndDate;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt = HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt;
-                    //HotelChangeDateCheckInByBookingRoomIdResultData.wUpdBy = (long)LoginInfo.wUserRid;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wUpdBy = base.UpdateUserRid ?? 0;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt = DateTime.Now;
-                    //long _wClientRequested = 0;
-                    long _wReqStrCounter = 0;
-                    long _wStaffRequested = 0;
-                    //long.TryParse(UcStrCounterAndAccountVM.wClientRequested, out _wClientRequested);
-                    long.TryParse(UcStrCounterAndAccountVM.wReqStrCounter, out _wReqStrCounter);
-                    long.TryParse(UcStrCounterAndAccountVM.wStaffRequested, out _wStaffRequested);
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wReqCounterRid = _wReqStrCounter;//_wClientRequested;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wAsstBooker = string.IsNullOrEmpty(UcStrCounterAndAccountVM.ComboText) ? string.Empty : UcStrCounterAndAccountVM.ComboText;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wAssBookerTel = string.IsNullOrEmpty(UcStrCounterAndAccountVM.wAssistantBookerPhn) ? string.Empty : UcStrCounterAndAccountVM.wAssistantBookerPhn;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wReqDepartment = string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested) ? string.Empty : UcStrCounterAndAccountVM.wDepartmentRequested;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wReqUserRid = _wStaffRequested;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wRequestStaffRid = _wStaffRequested;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wApprovalAgentCodeIn = string.IsNullOrEmpty(UcStrCounterAndAccountVM.wOwnerCode) ? string.Empty : UcStrCounterAndAccountVM.wOwnerCode;
-                    if (!string.IsNullOrEmpty(AllotmentGroup))
-                        HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = RoomAllotmentRp.wLst.Where(x => x.wName == AllotmentGroup).FirstOrDefault().RowID;
-                    else
-                        HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = -1;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentName = AllotmentGroup;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wRemark = string.IsNullOrEmpty(HotelChangeDateCheckInByBookingRoomIdResultData.wRemark) ? string.Empty : HotelChangeDateCheckInByBookingRoomIdResultData.wRemark;
-                    HotelChangeDateCheckInByBookingRoomIdResultData.wDateChange = DateChange;
-                    ActionHotelChangeCheckInRt _rt = new ActionHotelChangeCheckInRt();
-                    List<GetHotelChangeDateCheckInByBookingRoomIdResult> _reqList = new List<GetHotelChangeDateCheckInByBookingRoomIdResult>();
-                    _rt.pBookingResult = GetBookingResultRecord();
-                    _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
-                    _reqList.Add(HotelChangeDateCheckInByBookingRoomIdResultData);
-                    _rt.pRequest = _reqList.ToArray();
-                    if (!__isUpdateChangeCheckIn)
-                        _rt.pSetHotelCheckInResult = HotelCheckInListData.ToArray();
-                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                    _rt.bNonceToken = __nonceGuid;
-                    _rt.pIsUpdateChangeCheckIn = __isUpdateChangeCheckIn;
-                    _rt.pHotelChangeLst = _reqList?.Select(item => new GetHotelChangeResult {
-                        ExtensionData = item.ExtensionData,
-                        RowID = item.RowID,
-                        wAction = item.wAction,
-                        wAllotmentRid = item.wAllotmentRid ?? 0,
-                        wAmountChange = item.wAmountChange ?? 0,
-                        wAsstBooker = item.wAsstBooker,
-                        wAsstBookerPhone = item.wAssistanceBookerPhone,
-                        wCashReceiptNo = item.wCashReceiptNo,
-                        wCashTransferReceiptNo = item.wCashTransferReceiptNo,
-                        wChangeCheckinPwd = item.UpdateCheckInPass ?? 'N',
-                        wCurrCode = item.wCurrCode,
-                        wDayOfStay = item.wDayOfStay,
-                        wDebitDt = item.wDebitDate,
-                        wGetKeyMethod = item.wGetKeyMethod,
-                        wOriStartDate = item.wStartDate,
-                        wOriEndDate = item.wEndtDate,
-                        wNewStartDate = item.wNewStartDate,
-                        wNewEndDate = item.wNewEndDate,
-                        wOrderNo = item.wOrderNo,
-                        wPaymentMethod = item.wPaymentMethod,
-                        wReGetKey = item.wReGetKey,
-                        wRemark = item.wRemark,
-                        wReqCounterRid = item.wReqCounterRid,
-                        wRequestDeptCd = item.wReqDepartment,
-                        wRequestStaffRid = item.wRequestStaffRid ?? 0,
-                        wRoomBookingRid = item.wRoomBookingRid,
-                        wUseExtraAllotment = item.wUseExtraAllotment,
-                        wUseUpAllotment = item.wUseUpAllotment,
-                        wCrtBy = item.wUpdBy,
-                        wCrtDt = item.wUpdDt,
-                        wUpdBy = item.wUpdBy,
-                        wUpdDt = item.wUpdDt,
-                        wVoucherNo = string.Empty,
-                        wExpDt = item.wUpdDt,
-                        wUseMemeberCard = item.UseBlackCard,
-                        wCostChange = item.wCostChange ?? 0,
-                        wTotalAmount = item.wTotalAmount,
-                        wTotalCost = item.wTotalCost,
-                        //I --> Insert, U --> Update, D --> Delete
-                        RecordState = ParamIn.bActionType.ToString().Substring(0, 1),
-                        wDateChange = item.wDateChange
-                    }).ToArray();
+            //禁止多次點擊Save造成重複數據
+            if (!this.IsBusy) {
+                bool _isSaved = false;
+                try {
+                    IsBusy = true;
+                    //Insert，Check是否有可用房額
+                    //Update，不Check是否有可用房額
+                    if (ParamIn.bActionType == ActionType.UPDATE || AmountCalculations()) {
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wAction = wAction;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wDayOfStay = DayOfStay;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wNewStartDate = StartDate;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wNewEndDate = EndDate;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt = HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt;
+                        //HotelChangeDateCheckInByBookingRoomIdResultData.wUpdBy = (long)LoginInfo.wUserRid;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wUpdBy = base.UpdateUserRid ?? 0;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt = DateTime.Now;
+                        //long _wClientRequested = 0;
+                        long _wReqStrCounter = 0;
+                        long _wStaffRequested = 0;
+                        //long.TryParse(UcStrCounterAndAccountVM.wClientRequested, out _wClientRequested);
+                        long.TryParse(UcStrCounterAndAccountVM.wReqStrCounter, out _wReqStrCounter);
+                        long.TryParse(UcStrCounterAndAccountVM.wStaffRequested, out _wStaffRequested);
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wReqCounterRid = _wReqStrCounter;//_wClientRequested;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wAsstBooker = string.IsNullOrEmpty(UcStrCounterAndAccountVM.ComboText) ? string.Empty : UcStrCounterAndAccountVM.ComboText;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wAssBookerTel = string.IsNullOrEmpty(UcStrCounterAndAccountVM.wAssistantBookerPhn) ? string.Empty : UcStrCounterAndAccountVM.wAssistantBookerPhn;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wReqDepartment = string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested) ? string.Empty : UcStrCounterAndAccountVM.wDepartmentRequested;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wReqUserRid = _wStaffRequested;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wRequestStaffRid = _wStaffRequested;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wApprovalAgentCodeIn = string.IsNullOrEmpty(UcStrCounterAndAccountVM.wOwnerCode) ? string.Empty : UcStrCounterAndAccountVM.wOwnerCode;
+                        if (!string.IsNullOrEmpty(AllotmentGroup))
+                            HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = RoomAllotmentRp.wLst.Where(x => x.wName == AllotmentGroup).FirstOrDefault().RowID;
+                        else
+                            HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = -1;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentName = AllotmentGroup;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wRemark = string.IsNullOrEmpty(HotelChangeDateCheckInByBookingRoomIdResultData.wRemark) ? string.Empty : HotelChangeDateCheckInByBookingRoomIdResultData.wRemark;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wDateChange = DateChange;
+                        ActionHotelChangeCheckInRt _rt = new ActionHotelChangeCheckInRt();
+                        List<GetHotelChangeDateCheckInByBookingRoomIdResult> _reqList = new List<GetHotelChangeDateCheckInByBookingRoomIdResult>();
+                        _rt.pBookingResult = GetBookingResultRecord();
+                        _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
+                        _reqList.Add(HotelChangeDateCheckInByBookingRoomIdResultData);
+                        _rt.pRequest = _reqList.ToArray();
+                        if (!__isUpdateChangeCheckIn)
+                            _rt.pSetHotelCheckInResult = HotelCheckInListData.ToArray();
+                        _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                        _rt.bNonceToken = __nonceGuid;
+                        _rt.pIsUpdateChangeCheckIn = __isUpdateChangeCheckIn;
+                        _rt.pHotelChangeLst = _reqList?.Select(item => new GetHotelChangeResult {
+                            ExtensionData = item.ExtensionData,
+                            RowID = item.RowID,
+                            wAction = item.wAction,
+                            wAllotmentRid = item.wAllotmentRid ?? 0,
+                            wAmountChange = item.wAmountChange ?? 0,
+                            wAsstBooker = item.wAsstBooker,
+                            wAsstBookerPhone = item.wAssistanceBookerPhone,
+                            wCashReceiptNo = item.wCashReceiptNo,
+                            wCashTransferReceiptNo = item.wCashTransferReceiptNo,
+                            wChangeCheckinPwd = item.UpdateCheckInPass ?? 'N',
+                            wCurrCode = item.wCurrCode,
+                            wDayOfStay = item.wDayOfStay,
+                            wDebitDt = item.wDebitDate,
+                            wGetKeyMethod = item.wGetKeyMethod,
+                            wOriStartDate = item.wStartDate,
+                            wOriEndDate = item.wEndtDate,
+                            wNewStartDate = item.wNewStartDate,
+                            wNewEndDate = item.wNewEndDate,
+                            wOrderNo = item.wOrderNo,
+                            wPaymentMethod = item.wPaymentMethod,
+                            wReGetKey = item.wReGetKey,
+                            wRemark = item.wRemark,
+                            wReqCounterRid = item.wReqCounterRid,
+                            wRequestDeptCd = item.wReqDepartment,
+                            wRequestStaffRid = item.wRequestStaffRid ?? 0,
+                            wRoomBookingRid = item.wRoomBookingRid,
+                            wUseExtraAllotment = item.wUseExtraAllotment,
+                            wUseUpAllotment = item.wUseUpAllotment,
+                            wCrtBy = item.wUpdBy,
+                            wCrtDt = item.wUpdDt,
+                            wUpdBy = item.wUpdBy,
+                            wUpdDt = item.wUpdDt,
+                            wVoucherNo = string.Empty,
+                            wExpDt = item.wUpdDt,
+                            wUseMemeberCard = item.UseBlackCard,
+                            wCostChange = item.wCostChange ?? 0,
+                            wTotalAmount = item.wTotalAmount,
+                            wTotalCost = item.wTotalCost,
+                            //I --> Insert, U --> Update, D --> Delete
+                            RecordState = ParamIn.bActionType.ToString().Substring(0, 1),
+                            wDateChange = item.wDateChange
+                        }).ToArray();
 
-                    //根据房间资料，重新设置房间入住记录的房额、房间类型，如果在此处不同步一，可能会造成房间资料的数据跟入住记录的数据不一致的情况
-                    if (_rt.pSetHotelCheckInResult?.Any() == true) {
-                        foreach (var item in _rt.pSetHotelCheckInResult) {
-                            item.wAllotmentGroupRid = _rt.pRequest?.First().wAllotmentRid ?? 0;
-                            item.wRoomRid = _rt.pRequest?.First().wHotelRoomRid ?? 0;
-                        }
-                    }
-
-                    ActionHotelChangeCheckInRp _response = await Task.Factory.StartNew(() => __repository.ActionHotelChangeCheckIn(_rt));
-                    if (_response.msg == "OK") {
-                        _isSaved = true;
-                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
-                        if (_response.RoomBookingRid > 0) {
-                            GetRoomBookingDetailsRp _u = __repository.GetRoomBookingDetails(new GetRoomBookingDetailsRt() {
-                                bPageNum = 1,
-                                bPageSize = 999,
-                                bLangCd = LoginInfo.wUsrSysLang,
-                                pHotelBookingRID = null,
-                                pRoomBookingRID = _response.RoomBookingRid
-                            });
-                            if (_u.msg == "OK") {
-                                if (_u.wRecordCount > 0) {
-                                    ParamIn.bData = _u.wLst.FirstOrDefault();
-                                    ParamOut = ParamIn;
-
-                                    // SMS ==> Early Check -in, Early Check-out, Late Check-in and Extend 
-                                    if ((wAction == "ECI" || wAction == "ECO" || wAction == "LC" || wAction == "EX") && _response.HotelChangeRid > 0 && ParamIn.bActionType == ActionType.INSERT) {
-                                        ParamOut.bRefNo = wAction;
-
-                                        //Send SMS
-
-                                        // Check In / Out Change
-                                        if (__HotelChangeDateCheckInByBookingRoomIdResultOriData.wStartDate != HotelChangeDateCheckInByBookingRoomIdResultData.wNewStartDate ||
-                                            __HotelChangeDateCheckInByBookingRoomIdResultOriData.wEndtDate != HotelChangeDateCheckInByBookingRoomIdResultData.wNewEndDate) {
-
-                                            //List<RollsMary.Share.Models.SMS.SetSMSModel> smsModelList = new List<RollsMary.Share.Models.SMS.SetSMSModel>();
-                                            RollsMary.Share.Models.SMS.SetSMSPreviewModel _smsPreviewModel = new RollsMary.Share.Models.SMS.SetSMSPreviewModel();
-                                            // 1 = Counter Collect Key
-                                            // 2 = Hotel Collect Key
-                                            string _actionType = "SMS_CRM_HOTELCHANGE";
-                                            if (HotelChangeDateCheckInByBookingRoomIdResultData.wGetKeyMethod == "1") {
-                                                _actionType += "_COUNTERCOLLECTKEY";
-                                            } else if (HotelChangeDateCheckInByBookingRoomIdResultData.wGetKeyMethod == "1") {
-                                                _actionType += "_HOTELCOLLECTKEY";
-                                            }
-
-                                            _smsPreviewModel.pExtNo = _actionType + "_" + wAction;
-                                            // Send SMS
-                                            //----------------------------------------------------------                        
-                                            try {
-                                                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
-                                                    bData = _smsPreviewModel,
-                                                    bPageActionType = SMSTemplateType.SMS_CRM_HOTELCHANGE,
-                                                    bRowID = (long)_response.HotelChangeRid,
-                                                    bRefNo = "SMS_CRM_HOTELCHANGE",
-                                                    bGuid = __nonceGuid
-                                                }, true);
-                                            } catch (Exception ex) {
-                                                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
-                                            }
-                                        }
-                                    }
-                                    //else if (wAction == "EX" &&
-                                    //           (__HotelChangeDateCheckInByBookingRoomIdResultOriData.wStartDate != HotelChangeDateCheckInByBookingRoomIdResultData.wNewStartDate ||
-                                    //            __HotelChangeDateCheckInByBookingRoomIdResultOriData.wEndtDate != HotelChangeDateCheckInByBookingRoomIdResultData.wNewEndDate)) {
-                                    //    ParamOut.bRefNo = wAction;
-                                    //} 
-                                    else
-                                        ParamOut.bRefNo = "";
-                                }
+                        //根据房间资料，重新设置房间入住记录的房额、房间类型，如果在此处不同步一，可能会造成房间资料的数据跟入住记录的数据不一致的情况
+                        if (_rt.pSetHotelCheckInResult?.Any() == true) {
+                            foreach (var item in _rt.pSetHotelCheckInResult) {
+                                item.wAllotmentGroupRid = _rt.pRequest?.First().wAllotmentRid ?? 0;
+                                item.wRoomRid = _rt.pRequest?.First().wHotelRoomRid ?? 0;
                             }
                         }
-                    } else {
-                        if (_response.ErrCode.HasValue && _response.ErrCode == -1)
-                            //ShowMessage(DialogType.Information, string.Format("{0} {1}", Lang.global_NoRoomsAvailableMsg, _response.msg));
-                            ShowNoRoomMessage();
-                        else
-                            ShowMessage(DialogType.Information, _response.msg);
+
+                        ActionHotelChangeCheckInRp _response = await Task.Factory.StartNew(() => __repository.ActionHotelChangeCheckIn(_rt));
+                        if (_response.msg == "OK") {
+                            _isSaved = true;
+                            ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                            if (_response.RoomBookingRid > 0) {
+                                GetRoomBookingDetailsRp _u = await Task.Factory.StartNew(() => __repository.GetRoomBookingDetails(new GetRoomBookingDetailsRt() {
+                                    bPageNum = 1,
+                                    bPageSize = 999,
+                                    bLangCd = LoginInfo.wUsrSysLang,
+                                    pHotelBookingRID = null,
+                                    pRoomBookingRID = _response.RoomBookingRid
+                                }));
+                                if (_u.msg == "OK") {
+                                    if (_u.wRecordCount > 0) {
+                                        ParamIn.bData = _u.wLst.FirstOrDefault();
+                                        ParamOut = ParamIn;
+
+                                        // SMS ==> Early Check -in, Early Check-out, Late Check-in and Extend 
+                                        if ((wAction == "ECI" || wAction == "ECO" || wAction == "LC" || wAction == "EX") && _response.HotelChangeRid > 0 && ParamIn.bActionType == ActionType.INSERT) {
+                                            ParamOut.bRefNo = wAction;
+
+                                            //Send SMS
+
+                                            // Check In / Out Change
+                                            if (__HotelChangeDateCheckInByBookingRoomIdResultOriData.wStartDate != HotelChangeDateCheckInByBookingRoomIdResultData.wNewStartDate ||
+                                                __HotelChangeDateCheckInByBookingRoomIdResultOriData.wEndtDate != HotelChangeDateCheckInByBookingRoomIdResultData.wNewEndDate) {
+
+                                                __chargeGuid = "";
+                                                decimal _chargAmount = 0;
+                                                if ((wAction == "ECI" || wAction == "EX") &&
+                                                    !UseAgencyAllotment &&
+                                                    (HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "DC" || HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "CASH")) {
+                                                    if (MessageBox.Show(Lang.Msg_AddAdditionExpConfForDC, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK))
+                                                        await SetAdditionalExpensesServiceCounterAsync(10000000010012);
+                                                } else if ((wAction == "ECO" || wAction == "LC") &&
+                                                    !UseAgencyAllotment &&
+                                                    (HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "DC" || HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "CASH")) {
+                                                    bool _isRefund = IsHandlingFeeExisted(10011, 10000000010012);
+                                                    int _tmp = 0;
+                                                    if (_isRefund && MessageBox.Show(Lang.Msg_RefundHandlingFee, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                                                        _tmp = 1;
+                                                        _chargAmount = ADDITIONAL_EXPENSE_EXP_AMT_DAY * DayOfStayChange * -1;
+                                                    }
+                                                }
+
+                                                //List<RollsMary.Share.Models.SMS.SetSMSModel> smsModelList = new List<RollsMary.Share.Models.SMS.SetSMSModel>();
+                                                RollsMary.Share.Models.SMS.SetSMSPreviewModel _smsPreviewModel = new RollsMary.Share.Models.SMS.SetSMSPreviewModel();
+                                                // 1 = Counter Collect Key
+                                                // 2 = Hotel Collect Key
+                                                string _actionType = "SMS_CRM_HOTELCHANGE";
+                                                if (HotelChangeDateCheckInByBookingRoomIdResultData.wGetKeyMethod == "1") {
+                                                    _actionType += "_COUNTERCOLLECTKEY";
+                                                } else if (HotelChangeDateCheckInByBookingRoomIdResultData.wGetKeyMethod == "2") {
+                                                    _actionType += "_HOTELCOLLECTKEY";
+                                                }
+
+                                                _smsPreviewModel.pExtNo = _actionType + "_" + wAction;
+                                                _smsPreviewModel.pTelNo = _chargAmount.ToString();
+
+                                                // Send SMS
+                                                //----------------------------------------------------------                        
+                                                try {
+                                                    CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                                                        bData = _smsPreviewModel,
+                                                        bPageActionType = SMSTemplateType.SMS_CRM_HOTELCHANGE,
+                                                        bRowID = (long)_response.HotelChangeRid,
+                                                        bRefNo = "SMS_CRM_HOTELCHANGE",
+                                                        bGuid = __chargeGuid        //__nonceGuid
+                                                    }, true);
+                                                } catch (Exception ex) {
+                                                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
+                                                }
+                                            }
+                                        }
+                                        //else if (wAction == "EX" &&
+                                        //           (__HotelChangeDateCheckInByBookingRoomIdResultOriData.wStartDate != HotelChangeDateCheckInByBookingRoomIdResultData.wNewStartDate ||
+                                        //            __HotelChangeDateCheckInByBookingRoomIdResultOriData.wEndtDate != HotelChangeDateCheckInByBookingRoomIdResultData.wNewEndDate)) {
+                                        //    ParamOut.bRefNo = wAction;
+                                        //} 
+                                        else
+                                            ParamOut.bRefNo = "";
+                                    }
+                                }
+                            }
+                        } else {
+                            if (_response.ErrCode.HasValue && _response.ErrCode == -1)
+                                //ShowMessage(DialogType.Information, string.Format("{0} {1}", Lang.global_NoRoomsAvailableMsg, _response.msg));
+                                ShowNoRoomMessage();
+                            else
+                                ShowMessage(DialogType.Information, _response.msg);
+                        }
                     }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Change Date Check In", HotelChangeDateCheckInByBookingRoomIdResultData.wAction, ex.Message));
+                } finally {
+                    if (_isSaved)
+                        Run_CloseCommand(true);
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Change Date Check In", HotelChangeDateCheckInByBookingRoomIdResultData.wAction, ex.Message));
-            } finally {
-                if (_isSaved)
-                    Run_CloseCommand(true);
-                IsBusy = false;
+                base.Run_SaveCommand();
             }
-            base.Run_SaveCommand();
         }
 
         private SetBookingResult GetBookingResultRecord() {
@@ -1425,8 +1609,12 @@ namespace CRM.Booking.ViewModel {
             _setBookingResult.wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail;
             _setBookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             _setBookingResult.wOtherReason = string.Empty;
+            _setBookingResult.wGiftReasonCd = SelectedGiftReasonCd;
+            _setBookingResult.wUpdDt = DateTime.Now;
+
             return _setBookingResult;
         }
+
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
                 IsDirty = UcStrCounterAndAccountVM.CheckChange();
@@ -1446,7 +1634,7 @@ namespace CRM.Booking.ViewModel {
                 LoadCheckInOldRecordData(HotelChangeDateCheckInByBookingRoomIdResultData.wRoomBookingRid);
                 int dayOfStayCounter = 1;
                 DateTime date = StartDate;
-                HotelCheckInListData = new List<GetHotelDailyCheckInRecordByRoombookingIdResult>();
+                HotelCheckInListData = new ObservableCollection<GetHotelDailyCheckInRecordByRoombookingIdResult>();
                 while (dayOfStayCounter <= DayOfStay) {
                     if (HotelChangeDateCheckInByBookingRoomIdResultData.wHotelRoomRid > 0) {
                         if (__roomPricingDetails != null) {
@@ -1458,6 +1646,8 @@ namespace CRM.Booking.ViewModel {
                                         ShowNoRoomMessage();
                                         __update = true;
                                         return;
+                                    } else {
+                                        HotelCheckInListData.Add(_result);
                                     }
                                 } else if (IsUseExtraAllotment == 'Y' && HotelChangeDateCheckInByBookingRoomIdResultData.wUseUpAllotment != 'Y')
                                     CreateHotelCheckInList(_roomDetails, 'Y');
@@ -1487,8 +1677,17 @@ namespace CRM.Booking.ViewModel {
                             return;
                         }
                     }
+                    date = date.AddDays(1);
                     dayOfStayCounter++;
                 }
+
+                //計算變動總值、總成本
+                this.TotalAmount = HotelCheckInListData.Sum(x => x.wPrice);
+                this.TotalCost = HotelCheckInListData.Sum(x => x.wCost);
+                HotelChangeDateCheckInByBookingRoomIdResultData.wTotalAmount = this.TotalAmount;
+                HotelChangeDateCheckInByBookingRoomIdResultData.wTotalCost = this.TotalCost;
+                HotelChangeDateCheckInByBookingRoomIdResultData.wAmountChange = TotalAmount - PreviousAmount;
+                HotelChangeDateCheckInByBookingRoomIdResultData.wCostChange = TotalCost - PreviousCost;
             }
         }
 
@@ -1500,6 +1699,75 @@ namespace CRM.Booking.ViewModel {
                 return false;
             }
         }
+
+        #region Add Addiotion Expense
+        private async Task SetAdditionalExpensesServiceCounterAsync(long pExpenseSubType = 0) {
+            try {
+                GetBookingResult _getBookingResult;
+                GetBookingRp _rp = await __repository.GetBookingAsync(new GetBookingRt() { pBookingId = (ParamIn.bData as GetRoomBookingDetailsResult).wBookingRid });
+
+                if (!_rp.msg.Equals("OK") || _rp.wRecordCount <= 0) {
+                    return;
+                } else {
+                    _getBookingResult = _rp.wLst.FirstOrDefault();
+                    __additionalExpensesDetails = new AdditionalExpensesDetails();
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter = new AdditionalExpenseServiceCounter();
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAccountRequested = Convert.ToString(_getBookingResult.wReqAgentCodeIn);
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDebitStrCounter = Convert.ToString(_getBookingResult.wDebitCounterRid);
+
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAssistantBooker = _getBookingResult.wAsstBooker;
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAssistantBookerPhn = _getBookingResult.wAssBookerTel;
+
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDebitAccount = _getBookingResult.wDebitAgentCodeIn;
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDebitAccountName = Convert.ToString(_getBookingResult.wDebitCustomerRid);
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDebitClientAccount = Convert.ToString(_getBookingResult.wDebitCustomerRid);
+
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wClientRequested = Convert.ToString(_getBookingResult.wReqCustomerRid);
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDepartmentRequested = _getBookingResult.wReqDepartment;
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wReqStrCounter = _getBookingResult.wReqCounterRid.ToString();
+
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wStaffRequested = _getBookingResult.wReqUserRid.ToString();
+
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAgentCode1 = _getBookingResult.wDebitAgentCodeIn;
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAgentCode2 = _getBookingResult.wReqAgentCodeIn;
+
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDebitDate = _getBookingResult.wDebitDt;
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wExpDt = _getBookingResult.wExpDt;
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wEventCodeRid = _getBookingResult.wEventCodeRid;
+
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wDeptFollwedCd = _getBookingResult.wDeptFollwedCd;
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wStaffTelephone = _getBookingResult.wStaffTelephone;
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wStaffFollwedRid = _getBookingResult.wStaffFollwedRid;
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wOwnerAuthTelephone = _getBookingResult.wOwnerAuthTelephone;
+                    __additionalExpensesDetails.pAdditionalExpensesServiceCounter.wAsstBookerEmail = _getBookingResult.wAsstBookerEmail;
+
+                    __additionalExpensesDetails.wRoomBookingRid = HotelChangeDateCheckInByBookingRoomIdResultData.wRoomBookingRid;
+                    __additionalExpensesDetails.wOrderNo = HotelChangeDateCheckInByBookingRoomIdResultData.wOrderNo;
+                    __additionalExpensesDetails.wBookingId = (ParamIn.bData as GetRoomBookingDetailsResult).wBookingRid;
+                    __additionalExpensesDetails.wPaymentMethod = HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod;
+                    __additionalExpensesDetails.wCurrcode = HotelChangeDateCheckInByBookingRoomIdResultData.wCurrCode;
+                    __additionalExpensesDetails.wExpenseSubtype = pExpenseSubType;
+                    __additionalExpensesDetails.wTotalAmt = ADDITIONAL_EXPENSE_EXP_AMT_DAY * DayOfStayChange;
+                }
+                OpenAddionalExpense();
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void OpenAddionalExpense() {
+            ModelBase _param = new ModelBase() { bData = __additionalExpensesDetails, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+            _param.bPageActionType = "AdditionalExpenseDetails";
+            _param.bRowID = (ParamIn.bData as GetRoomBookingDetailsResult).wBookingRid;
+            _param.bMsg = "Room";
+            CreatePopup(typeof(AdditionalExpensesInfoDtlView), "AdditionalExpensesInfoDtlView", _param, true, ActionType.INSERT, true, false);
+            if (!string.IsNullOrEmpty(_param.bGuid)) {
+                __chargeGuid = _param.bGuid;
+            }
+        }
+        #endregion
         #endregion
 
         #region Change Date
@@ -1536,5 +1804,87 @@ namespace CRM.Booking.ViewModel {
         }
         #endregion
 
+        #region 變動后房間入住記錄
+        //外館
+        private bool __useAgencyAllotment;
+        public bool UseAgencyAllotment {
+            get { return __useAgencyAllotment; }
+            set { Set(() => UseAgencyAllotment, ref __useAgencyAllotment, value); }
+        }
+
+        private List<GetHotelCheckInLstByHotelChangeRidResult> newHotelCheckInLst = new List<GetHotelCheckInLstByHotelChangeRidResult>();
+
+        private ObservableCollection<GetHotelCheckInLstByHotelChangeRidResult> __hotelCheckInLst;
+        public ObservableCollection<GetHotelCheckInLstByHotelChangeRidResult> HotelCheckInLst {
+            get { return __hotelCheckInLst; }
+            set {
+                Set(() => HotelCheckInLst, ref __hotelCheckInLst, value);
+                if (__hotelCheckInLst != null) {
+                    __hotelCheckInLst.CollectionChanged += (sender, e) => {
+                        switch (e.Action) {
+                            case NotifyCollectionChangedAction.Add:
+                                foreach (var item in e.NewItems) {
+                                    var newResult = item as GetHotelCheckInLstByHotelChangeRidResult;
+                                    var oldResult = newHotelCheckInLst.FirstOrDefault(x => x.wBookingDate.Date == newResult.wBookingDate.Date);
+                                    if (oldResult != null) {
+                                        newResult.wPrice = oldResult.wPrice;
+                                        newResult.wCost = oldResult.wCost;
+                                        newHotelCheckInLst.Remove(oldResult);
+                                    }
+                                    if (string.IsNullOrWhiteSpace(newResult.wHotelName) && newResult.wHotelRid == tempRoomBooking?.wHotelRid)
+                                        newResult.wHotelName = tempRoomBooking.wHotelName;
+                                    if (string.IsNullOrWhiteSpace(newResult.WRoomName) && newResult.wRoomRid == tempRoomBooking?.wHotelRoomRid)
+                                        newResult.WRoomName = tempRoomBooking.wHotelRoomName;
+
+                                    //保存外館酒店記錄（金額、成本），重複選擇可以保持記錄
+                                    if (newResult.wAgencyRoom == 'Y')
+                                        newHotelCheckInLst.Add(newResult);
+                                }
+                                break;
+                            default:
+                                break;
+                        }
+                    };
+                }
+            }
+        }
+
+        //通過eHotelChange.RowId獲取相關的eHotelCheckIn，當值為-1時，獲取wStatus = 'A'的記錄
+        private async void LoadHotelCheckInLstByHotelChangeRid(long pRoomBookingRid, long pHotelChangeRid = -1) {
+            var pRt = new GetHotelCheckInLstByHotelChangeRidRt {
+                pHotelChangeRid = pHotelChangeRid,
+                pRoomBookingRid = pRoomBookingRid,
+                pLangCd = LoginInfo.wUsrSysLang
+            };
+
+            var response = await Task.Factory.StartNew(() => this.__repository.GetHotelCheckInLstByHotelChangeRid(pRt));
+
+            if (response.msg == "OK" && response.wLst?.Any() == true)
+                HotelCheckInLst = new ObservableCollection<GetHotelCheckInLstByHotelChangeRidResult>(response.wLst);
+        }
+        #endregion
+
+        #region Check  is RoomNumber existing within wStartDate and wEndtDate      
+        private bool CheckRoomNumber() {
+            try {
+                //房号，酒店，时间不为空
+                if (tempRoomBooking != null && !string.IsNullOrEmpty(tempRoomBooking.wRoomNo) && tempRoomBooking.wHotelRid > 0 && StartDate != null && EndDate != null) {
+                    GetRoomNoRt _rt = new GetRoomNoRt() {
+                        pFromDt = StartDate,
+                        pToDt = EndDate,
+                        pRoomNo = tempRoomBooking.wRoomNo,
+                        pHotelRid = tempRoomBooking.wHotelRid,
+                        pBookingRoomId = tempRoomBooking.RowID
+                    };
+                    GetRoomNoRp _u = __repository.CheckRoomNo(_rt);
+                    if (_u.wLst.Count() > 0 && _u.wLst[0].wCount > 0) {
+                        return true;
+                    }
+                }
+            } catch (Exception ex) {
+            }
+            return false;
+        }
+        #endregion
     }
 }

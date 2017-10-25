@@ -8,7 +8,7 @@
             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-            xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
@@ -35,7 +35,7 @@
                         <uc:UcCompanyView DataContext="{Binding UcCompanyVM}"/>
                         <StackPanel x:Name="spCurDateTime" Orientation="Horizontal" Visibility="{Binding VisSpCurDateTime}">
                             <TextBlock Text="{x:Static lang:Lang.wDate}" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="tbCurDateTime" Text="{Binding IOUPenalty.wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},
+                            <TextBox x:Name="tbCurDateTime" Text="{Binding IOUPenalty.wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},
                                 ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Width="185" IsEnabled="False"/>
                         </StackPanel>
                     </StackPanel>

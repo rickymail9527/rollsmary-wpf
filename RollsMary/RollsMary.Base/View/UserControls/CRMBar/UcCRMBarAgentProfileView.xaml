@@ -61,12 +61,12 @@
                         <Border>
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                    <GradientStop Color="{Binding wAgent_identity, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.ColorOptions}}" Offset="0" />
+                                    <GradientStop Color="{Binding wAgent_identity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.ColorOptions}}" Offset="0" />
                                     <!--<GradientStop Color="#848484" Offset="0.5" />-->
                                 </LinearGradientBrush>
                             </Border.Background>
-                            <TextBlock Text="{Binding wAgent_identity, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.OptionsV2}}" FontSize="12"
-                                       Foreground="{Binding wAgent_identity, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.ColorOptions}}"
+                            <TextBlock Text="{Binding wAgent_identity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.OptionsV2}}" FontSize="12"
+                                       Foreground="{Binding wAgent_identity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.ColorOptions}}"
                                        />
                         </Border>
                     </StackPanel>
@@ -75,12 +75,12 @@
                         <Border >
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                    <GradientStop Color="{Binding wAccountType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsColor}}" Offset="0" />
+                                    <GradientStop Color="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsColor}}" Offset="0" />
                                     <!--<GradientStop Color="#848484" Offset="0.5" />-->
                                 </LinearGradientBrush>
                             </Border.Background>
-                            <TextBlock Text="{Binding wAccountType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.Options}}" FontSize="12"
-                                       Foreground="{Binding wAccountType, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsColor}}"
+                            <TextBlock Text="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.Options}}" FontSize="12"
+                                       Foreground="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsColor}}"
                                        />
                             <!--<TextBlock Text="{x:Static lang:Lang.txtIsDirectCreditAcc}" FontSize="11"/>-->
                         </Border>
@@ -93,7 +93,10 @@
         </StackPanel>
         <StackPanel Orientation="Vertical">
             <TextBlock Text="{Binding wAgentCode_Display}" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
-            <TextBlock Text="{Binding wCName}" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding wCName}" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
+                <TextBlock Text="{Binding wNickName, StringFormat=' ({0})'}" Style="{StaticResource TextStyle_CRMBarDataSize2}" Visibility="{Binding wNickName, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
+            </StackPanel>
         </StackPanel>
     </StackPanel>
 

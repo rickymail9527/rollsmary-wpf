@@ -38,7 +38,7 @@
                           b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn Header="{x:Static lang:Lang.txtCounterBalTime}" DisplayMemberBinding="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCounterBalTime}" DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
                             <!--<GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding wCurDateTime}" Margin="3"/>
@@ -56,7 +56,7 @@
 
                         </GridViewColumn>
 
-                        <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}">
+                        <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}">
                             <!--<GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding wCurrCode}"/>

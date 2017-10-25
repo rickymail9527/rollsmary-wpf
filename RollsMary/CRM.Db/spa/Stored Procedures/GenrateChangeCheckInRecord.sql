@@ -5,6 +5,7 @@
       @pMainCompNo INT ,
       @pNewStatus VARCHAR(3) ,
       @pNonceToken VARCHAR(64) ,
+	  @pHotelChangeRid BIGINT = -1 OUTPUT,		--eHotelChange.RowRid
       @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) = '' OUTPUT
     )
@@ -130,5 +131,7 @@ AS
 							);
 										
                 EXEC [spa].[SetHotelChange] @sXMLStr, @pMainCompNo, 0, @pNonceToken, 'N', @sBookingRid, @pErrCode OUT, @pErrMsg OUT;
+
+				SELECT TOP 1 @pHotelChangeRid = RowID FROM dbo.eHotelChange WHERE wBookingRid = @sBookingRid;
             END;
     END;

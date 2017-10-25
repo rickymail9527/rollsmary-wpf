@@ -279,10 +279,10 @@ namespace RollsMary.Enquiry.ViewModel {
             GridViewColumn _Col_wAgentCodeIn_Display = new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCode") as DataTemplate };
             GridViewColumn _Col_wAgentCName = new GridViewColumn { Header = Lang.global_txtAgent, DisplayMemberBinding = new Binding("wAgentCName") };
             GridViewColumn _Col_wTel = new GridViewColumn { Header = Lang.wTel, DisplayMemberBinding = new Binding("wTelNo") };
-            GridViewColumn _Col_wStatus = new GridViewColumn { Header = Lang.wStatus, DisplayMemberBinding = new Binding("wStatus") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CiscoActionStatusLst.Options } };
+            GridViewColumn _Col_wStatus = new GridViewColumn { Header = Lang.wStatus, DisplayMemberBinding = new Binding("wStatus") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CiscoActionStatusLst.Options } };
             GridViewColumn _Col_wTelExt_In = new GridViewColumn { Header = Lang.wTelExt_In, DisplayMemberBinding = new Binding("wTelExt_In") };
             GridViewColumn _Col_wHasIVR = new GridViewColumn { Header = "IVR", CellTemplate = Application.Current.FindResource("Template_wHasIVR") as DataTemplate };
-            GridViewColumn _Col_wIVRResult = new GridViewColumn { Header = Lang.wIs_Success, DisplayMemberBinding = new Binding("wIVRResult") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.SuccessFailLst.Options } };
+            GridViewColumn _Col_wIVRResult = new GridViewColumn { Header = Lang.wIs_Success, DisplayMemberBinding = new Binding("wIVRResult") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.SuccessFailLst.Options } };
             GridViewColumn _Col_wDurationTime = new GridViewColumn { Header = Lang.wDurationTime, DisplayMemberBinding = new Binding("wDurationTime") };
             GridViewColumn _Col_wStatusCode = new GridViewColumn { Header = Lang.wStatusCode, DisplayMemberBinding = new Binding("wStatusCode") };
             GridViewColumn _Col_wStatusCodeDesc = new GridViewColumn { Header = Lang.wStatusCodeDesc, DisplayMemberBinding = new Binding("wStatusCodeDesc") };

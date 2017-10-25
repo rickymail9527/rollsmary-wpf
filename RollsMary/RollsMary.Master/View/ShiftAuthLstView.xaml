@@ -11,6 +11,7 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         mc:Ignorable="d ignore">
 
@@ -51,9 +52,9 @@
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wAuthCageCName}" 
                                                     Header="{x:Static lang:Lang.txtCompName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" 
                                                     Header="{x:Static lang:Lang.wDate}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wShift,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:ShiftLst.Options_ALL}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ShiftLst.Options_ALL}}" 
                                                     Header="{x:Static lang:Lang.global_txtShiftNo}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAuthUsrId}" 
                                                     Header="{x:Static lang:Lang.wAuthUsrId}" />
@@ -61,7 +62,7 @@
                                                     Header="{x:Static lang:Lang.wAuthCName}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wDeptTitle}" 
                                                     Header="{x:Static lang:Lang.global_txtDept}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.txtUpdt}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" 
                                                     Header="{x:Static lang:Lang.wUpdBy}" />

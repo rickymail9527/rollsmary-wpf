@@ -103,7 +103,7 @@ AS
         SET @pReqDeptCode = ISNULL(@pReqDeptCode, '');
         SET @pFollowUpDeptCode = ISNULL(@pFollowUpDeptCode, '');
         SET @pIsTicketCollected = ISNULL(@pIsTicketCollected, '');
-        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '|wDebitDt_DESC|'
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
                           ELSE @pSort
                      END;
         SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-GB'));
@@ -173,7 +173,7 @@ AS
                                 LEFT JOIN dbo.mTravelAgency ta ON ta.RowID = ebs.wTravelAgencyRid
                                 LEFT JOIN @vData_DebitCounterRid v ON eb.wDebitCounterRid = v.SelectionItem
                                 LEFT JOIN @vData_TicketCollectionCd vtc ON mtc.RowID = vtc.SelectionItem
-						  LEFT JOIN @vData_BookingStatus vs ON vs.SelectionItem = ebs.wBookingStatus
+                                LEFT JOIN @vData_BookingStatus vs ON vs.SelectionItem = ebs.wBookingStatus
                                 LEFT JOIN dbo.mEventCode mec ON mec.RowID = eb.wEventCodeRid
                        WHERE    ( @pRefNo = ''
                                   OR @pRefNo = eb.wRefNo
@@ -226,19 +226,10 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY CASE WHEN CHARINDEX('|wOrderNo_DESC|', @pSort) = 1 THEN tResult.wOrderNo
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wDebitDt
                      END DESC ,
-                    CASE WHEN CHARINDEX('|wOrderNo|', @pSort) = 1 THEN tResult.wOrderNo
-                    END ,
-                    CASE WHEN CHARINDEX('|wDebitDt_DESC|', @pSort) = 1 THEN tResult.wDebitDt
-                    END DESC ,
-                    CASE WHEN CHARINDEX('|wDebitDt|', @pSort) = 1 THEN tResult.wDebitDt
-                    END ,
-                    CASE WHEN CHARINDEX('|wShowDt_DESC|', @pSort) = 1 THEN tResult.wShowDt
-                    END DESC ,
-                    CASE WHEN CHARINDEX('|wShowDt|', @pSort) = 1 THEN tResult.wShowDt
-                    END ,
-                    tResult.wUpdDt DESC
+                    CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
+                    END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS  
     FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );

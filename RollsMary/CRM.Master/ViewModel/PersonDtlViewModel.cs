@@ -304,7 +304,8 @@ namespace CRM.Master.ViewModel {
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //GetPersonAuth_MasterResult _personResult = (GetPersonAuth_MasterResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData as GetPersonAuth_MasterResult);
                 GetPersonAuth_MasterResult data = new GetPersonAuth_MasterResult();
-                RollsMary.Share.Utils.CopyClassProperties(ParamIn.bData, ref data);
+                if (ParamIn.bData != null)
+                    RollsMary.Share.Utils.CopyClassProperties(ParamIn.bData, ref data);
                 GetPersonAuth_MasterResult _personResult = (GetPersonAuth_MasterResult)RollsMary.Share.Utils.CloneObject(data);
                 if (_personResult != null) {
                     if (_personResult.wStatus.Equals((char)Status.Terminate)) {
@@ -322,7 +323,7 @@ namespace CRM.Master.ViewModel {
                     PersonResultData.wCName = _personResult.wCName;
                     PersonResultData.wEName = _personResult.wEName;
                     PersonResultData.wNickname = _personResult.wNickname;
-                    PersonResultData.wRole = _personResult.wRole.Trim();
+                    PersonResultData.wRole = _personResult.wRole?.Trim();
                     PersonResultData.wSpeakLangCd = _personResult.wSpeakLangCd;
                     PersonResultData.wWritenLangCd = _personResult.wWritenLangCd;
                     PersonResultData.wGender = _personResult.wGender;

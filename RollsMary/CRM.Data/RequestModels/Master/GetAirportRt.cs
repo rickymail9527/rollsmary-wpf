@@ -2,23 +2,24 @@
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class GetAirportRt : BaseListRt
-    {
+    public class GetAirportRt : BaseListRt {
         [DataMember]
-        public string pwName { get; set; }
+        public string pCode { get; set; }
 
         [DataMember]
-        public string pwCode { get; set; }
+        public string pCName { get; set; }
 
         [DataMember]
-        public string pwCity { get; set; }
+        public string pEName { get; set; }
+
+        [DataMember]
+        public string pCity { get; set; }
+
+        [DataMember]
+        public char? pStatus { get; set; }
 
         [DataMember]
         public string pLangcd { get; set; }
-
-        [DataMember]
-        public string pwStatus { get; set; }
-
     }
 
 }

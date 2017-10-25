@@ -17,104 +17,27 @@
     <elysiumConverters:IsGreaterThanConverter x:Key="IsGreaterThanConverter" />
 
     <!--  Converters  -->
-    <converter:ValueDataSummaryPeriodConverter x:Key="ValueDataSummaryPeriodConverter" />
-    <converter:VisDataSummaryPeriodConverter x:Key="VisDataSummaryPeriodConverter" />
-    <converter:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
-    <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
-    <converter:BitwiseToVisibilityConverter x:Key="BitwiseToVisibilityConverter" />
-    <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
-    <converter:MultiplyValueConverter x:Key="MultiplyValueConverter" />
-    <converter:RoleFunctionToVisibilityConverter x:Key="RoleFunctionToVisibilityConverter" />
-    <converter:RoleFunctionToBoolConverter x:Key="RoleFunctionToBoolConverter" />
-    <converter:LangKeyToCultureStrConverter x:Key="LangKeyToCultureStrConverter" />
-    <converter:StatusToStrConverter x:Key="StatusToStrConverter" />
-    <converter:StatusToColorConverter x:Key="StatusToColorConverter" />
-    <converter:MatchedInBlueElseRedConverter x:Key="MatchedInBlueElseRedConverter" />
-    <converter:MatchedInGreenElseBlackConverter x:Key="MatchedInGreenElseBlackConverter" />
-    <converter:ValueToLabelConverter x:Key="ValueToLabelConverter" />
-    <converter:YesNoToStringConverter x:Key="YesNoToStringConverter" />
-    <converter:Amount10kConvertor x:Key="Amount10kConvertor" />
-    <converter:DecimalMoneyConverter x:Key="DecimalMoneyConverter" />
-    <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-    <converter:DateTimeToLocalConverter x:Key="DateTimeToLocalConverter" />
-    <converter:HideEmptyStrConverter x:Key="HideEmptyStrConverter" />
-    <converter:HideTransparentConverter x:Key="HideTransparentConverter" />
-    <converter:BoldTransparentConverter x:Key="BoldTransparentConverter" />
-    <converter:IsTextNotMatchedConverter x:Key="IsTextNotMatchedConverter" />
-    <converter:DateTimeConverter x:Key="DateTimeConverter" />
-    <converter:TrueFalseFullNameConverter x:Key="TrueFalseFullNameConverter" />
-    <converter:InverseBoolConverter x:Key="InverseBoolConverter" />
-    <converter:LangFunctionCdToCultureStrConverter x:Key="LangFunctionCdToCultureStrConverter" />
-    <converter:SumValue10KConverter x:Key="SumValue10KConverter" />
-    <converter:AverageValue10KNoLangConverter x:Key="AverageValue10KNoLangConverter" />
-    <converter:SumValue10KNoLangConverter x:Key="SumValue10KNoLangConverter" />
-    <converter:ParamMatchToVisibilityConverter x:Key="ParamMatchToVisibilityConverter" />
-    <converter:ParamNotMatchToVisibilityConverter x:Key="ParamNotMatchToVisibilityConverter" />
-    <converter:ShowMatchedStrConverter x:Key="ShowMatchedStrConverter" />
-    <converter:ShowContainedStringConverter x:Key="ShowContainedStringConverter" />
-    <converter:HideMatchedStrConverter x:Key="HideMatchedStrConverter" />
-    <converter:HideMismatchedStrConverter x:Key="HideMismatchedStrConverter" />
-    <converter:SmallerThanHiddenConverter x:Key="SmallerThanHiddenConverter" />
-    <converter:LargerThanHiddenConverter x:Key="LargerThanHiddenConverter" />
-    <converter:SmallerThanOrEqualHiddenConverter x:Key="SmallerThanOrEqualHiddenConverter" />
-    <converter:LargerThanOrEqualHiddenConverter x:Key="LargerThanOrEqualHiddenConverter" />
-    <converter:SmallerRedElseGreenConverter x:Key="SmallerRedElseGreenConverter" />
-    <converter:SmallerGreenElseRedConverter x:Key="SmallerGreenElseRedConverter" />
-    <converter:BracketsConverter x:Key="BracketsConverter" />
-    <converter:IsStrNullNotMatchedConverter x:Key="IsStrNullNotMatchedConverter" />
-    <converter:IsStrMatchedConverter x:Key="IsStrMatchedConverter" />
-    <converter:InverseVisibilityConverter x:Key="InverseVisibilityConverter" />
-    <converter:ZeroToStringEmptyConverter x:Key="ZeroToStringEmptyConverter" />
-    <converter:ZeroToNullConverter x:Key="ZeroToNullConverter" />
-    <converter:ShowWidthMatchedStr x:Key="ShowWidthMatchedStr" />
-    <converter:HideWidthMatchedStr x:Key="HideWidthMatchedStr" />
-    <converter:MatchedStrToTrueConverter x:Key="MatchedStrToTrueConverter" />
-    <converter:MatchedStrToFalseConverter x:Key="MatchedStrToFalseConverter" />
-    <converter:ByteToBitmapImageConverter x:Key="ByteToBitmapImageConverter" />
-    <converter:YesNoToVisibilityConverter x:Key="YesNoToVisibilityConverter" />
-    <converter:ProperDecimalConverter x:Key="ProperDecimalConverter" />
-    <converter:MatchedInGreenElseRedConverter x:Key="MatchedInGreenElseRedConverter" />
-    <converter:IsNonZeroValueConverter x:Key="IsNonZeroValueConverter" />
-    <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
-    <converter:IsStrNotEmptyConverter x:Key="IsStrNotEmptyConverter" />
-    <converter:StatusWithNullConverter x:Key="StatusWithNullConverter" />
-    <converter:StatusConverter x:Key="StatusConverter" />
-    <converter:StatusSymbolConverter x:Key="StatusSymbolConverter" />
-    <converter:ActionTypeWidthConverter x:Key="ActionTypeWidthConverter" />
-    <converter:NumberAdjustmentConverter x:Key="NumberAdjustmentConverter" />
-    <converter:Amount100MConvertor x:Key="Amount100MConvertor" />
-    <converter:ShowMatchedUnitStrConverter x:Key="ShowMatchedUnitStrConverter" />
-    <converter:Amount10kConvertorNoShowZero x:Key="Amount10kConvertorNoShowZero" />
-    <converter:LocationCodeToTitleConverter x:Key="LocationCodeToTitleConverter" />
-    <converter:StringNotEmptyToYNConverter x:Key="StringNotEmptyToYNConverter" />
-    <converter:ListViewItemBgClrConverter x:Key="ListViewItemBgClrConverter" />
-    <converter:ByteToImageConverter x:Key="ByteToImageConverter" />
+    <!--
+        ||
+        ||
+        ||  !!! Before adding any converter here, please DO CONSULT team manager !!!
+        ||
+        ||
+    -->
+    <!--  Have to be here, as it is using in mPrintoutAlign, do not remove  -->
     <converter:AmountWordConvertor x:Key="AmountWordConvertor" />
-    <converter:AmountWordConvertorDec x:Key="AmountWordConvertorDec" />
+    <converter:DateTimeToLocalConverter x:Key="DateTimeToLocalConverter" />
     <converter:AmountWordPartialConvertor x:Key="AmountWordPartialConvertor" />
-    <converter:IsContainedStrToTrueConverter x:Key="IsContainedStrToTrueConverter" />
-    <converter:IsStrNotEmptyConverter x:Key="IsStrNotNullConverter" />
-    <converter:PhotoExpiryVisibilityConverter x:Key="PhotoExpiryVisibilityConverter" />
-    <converter:CompStringConverter x:Key="CompStringConverter" />
-    <converter:ShowEmptyOrNullStrConverter x:Key="ShowEmptyOrNullStrConverter" />
-    <converter:AreValuesAllEqualConverter x:Key="AreValuesAllEqualConverter" />
-    <converter:ConcatToStringConverter x:Key="ConcatToStringConverter" />
-    <converter:GridViewColomnConverter x:Key="GridViewColomnConverter" />
-    <converter:ShowNotNullConverter x:Key="ShowNotNullConverter" />
-    <converter:StringToZeroEmptyConverter x:Key="StringToZeroEmptyConverter" />
-    <converter:StatusListToStrConverter x:Key="StatusListToStrConverter" />
-    <converter:UnmatchedStrToZeroConverter x:Key="UnmatchedStrToZeroConverter" />
-    <converter:IsNullConverter x:Key="IsNullConverter" />
-    <converter:VisRoleFunctionToVisibilityConverter x:Key="VisRoleFunctionToVisibilityConverter" />
-    <converter:ValueToDivisorConverter x:Key="ValueToDivisorConverter" />
-    <converter:LogDescConverter x:Key="LogDescConverter" />
-    <converter:AngleToMarginConverter x:Key="AngleToMarginConverter" />
-    <converter:RadioButtonCheckedConverter x:Key="RadioButtonCheckedConverter" />
-    <converter:EmptyBlackElseRedConverter x:Key="EmptyBlackElseRedConverter" />
-    <converter:ExpireDateChangeColorConverter x:Key="ExpireDateChangeColorConverter" />
-    <converter:StatusIDToStrConverter x:Key="StatusIDToStrConverter" />
-    <converter:CageConverter x:Key="CageConverter" />
-    <converter:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-    <converter:InverseYesNoToVisibilityConverter x:Key="InverseYesNoToVisibilityConverter" />
-    <converter:InverseCharYOrNToBoolConverter x:Key="InverseCharYOrNToBoolConverter" />
+    <converter:AmountConvertor x:Key="AmountConvertor" />
+    <!--  END: Have to be here, as it is using in mPrintoutAlign, do not remove  -->
+
+    <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    <converter:RoleFunctionToVisibilityConverter x:Key="RoleFunctionToVisibilityConverter" />
+    <converter:StatusToColorConverter x:Key="StatusToColorConverter" />
+    <converter:ValueToLabelConverter x:Key="ValueToLabelConverter" />
+    <converter:Amount10kConvertor x:Key="Amount10kConvertor" />
+    <converter:ShowWidthMatchedStr x:Key="ShowWidthMatchedStr" />
+    <converter:YesNoToVisibilityConverter x:Key="YesNoToVisibilityConverter" />
+    <converter:StatusWithNullConverter x:Key="StatusWithNullConverter" />
+    <converter:OptionConverter x:Key="OptionConverter" />
 </ResourceDictionary>

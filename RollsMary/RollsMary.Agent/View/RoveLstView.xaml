@@ -12,7 +12,7 @@
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore" >
     <DockPanel>
         <DockPanel.Resources>
@@ -68,9 +68,9 @@
                             <b:ListViewEx.View>
                                 <GridView>
                                     <!--<GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />-->
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtTransactionCode}" DisplayMemberBinding="{Binding wTranType,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:RoveTransactionCodeOptLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtTransactionCode}" DisplayMemberBinding="{Binding wTranType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:RoveTransactionCodeOptLst.Options}}" />
                                     <GridViewColumn  DisplayMemberBinding="{Binding wAmountHKD,Converter={StaticResource Amount10kConvertor}}" Header="{x:Static lang:Lang.txtTranAmt10k}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.wBank}" DisplayMemberBinding="{Binding wBankConc,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:RoveBankOptLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wBank}" DisplayMemberBinding="{Binding wBankConc,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:RoveBankOptLst.Options}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.txtCheque}" DisplayMemberBinding="{Binding wTicketRefNo}" />
                                     <!--<GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wIdVoid}" />-->
                                     <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByName}" />
@@ -88,8 +88,8 @@
             <DockPanel>
 
                 <DockPanel.Resources>
-                    <convert:CRMStatusConverter x:Key="StatusConverterKey" />
-                    <convert:CRMDateTimeConverter x:Key="DateTimeConverterKey" />
+                    <converter:CRMStatusConverter x:Key="StatusConverterKey" />
+                    <converter:CRMDateTimeConverter x:Key="DateTimeConverterKey" />
                 </DockPanel.Resources>
 
                 <uc:UcPagerView x:Name="pvCompExpShare" DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
@@ -144,14 +144,16 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" ></GridViewColumn>
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wJunket}" DisplayMemberBinding="{Binding wRoomName}" ></GridViewColumn>-->
-                            <GridViewColumn Header="{x:Static lang:Lang.wTransactionDate}" DisplayMemberBinding="{Binding wDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wTransactionDate}" DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wTranDateTime}" DisplayMemberBinding="{Binding wTranTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wCustName}" DisplayMemberBinding="{Binding wCustCName}" ></GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wReportNo}" DisplayMemberBinding="{Binding wReportNo}" ></GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wAgent}" CellTemplate="{StaticResource Template_AgentCode}" b:GridViewSort.PropertyName="wAgentCode" ></GridViewColumn>
                             <!--<GridViewColumn Header="{x:Static lang:Lang.txtCustomer}" DisplayMemberBinding="{Binding wCustCName}" ></GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.txtAgent}" DisplayMemberBinding="{Binding wMembershipNo}" ></GridViewColumn>
-                            <GridViewColumn Header="{x:Static lang:Lang.wCountry}" DisplayMemberBinding="{Binding wCountry,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:RoveCountryMappingOptLst.Options}}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wCountry}" DisplayMemberBinding="{Binding wCountry,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:RoveCountryMappingOptLst.Options}}" ></GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wOccupation}" DisplayMemberBinding="{Binding wOccupation}" ></GridViewColumn>-->
                             <GridViewColumn Header="{x:Static lang:Lang.wSourceOfFund}" DisplayMemberBinding="{Binding wSourceOfFundExt}" ></GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wStatus}"  >
@@ -177,9 +179,9 @@
                             <!--<GridViewColumn Header="{x:Static lang:Lang.tBlackList}" DisplayMemberBinding="{Binding wIsBlacklist}"></GridViewColumn>-->
                             <GridViewColumn Header="{x:Static lang:Lang.wRemark}" DisplayMemberBinding="{Binding wRemark}" Width="300"></GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByName}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.}" DisplayMemberBinding="{Binding wUpdByName}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />-->
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

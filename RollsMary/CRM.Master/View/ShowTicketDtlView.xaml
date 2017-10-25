@@ -20,6 +20,7 @@
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <Color x:Key="LowlightColor">#FF4D4D4D</Color>
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <SolidColorBrush
@@ -87,7 +88,7 @@
                                     Margin="5,0,0,0"
                                     IsEnabled="True"
                                     Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding ShowResultData.wName, Mode=TwoWay}" />
+                                    Text="{Binding ShowResultData.wShowName, Mode=TwoWay}" />
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wVenue}" />
                                     <Run Foreground="Red" Text="*" />
@@ -130,7 +131,7 @@
                                     Width="220"
                                     Margin="5,0,0,0"
                                     Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding ShowResultData.wEndDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                    Text="{Binding ShowResultData.wEndDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                     <i:Interaction.Behaviors>
                                         <basebehav:ClickSelectAllBehavior />
                                     </i:Interaction.Behaviors>
@@ -194,7 +195,7 @@
                                     AcceptsReturn="True"
                                     IsEnabled="True"
                                     Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding ShowResultData.wContent, Mode=TwoWay}"
+                                    Text="{Binding ShowResultData.wShowContent, Mode=TwoWay}"
                                     TextWrapping="Wrap"
                                     VerticalScrollBarVisibility="Visible" />
                                 <TextBlock Style="{StaticResource LabelStyle}" Visibility="Hidden">

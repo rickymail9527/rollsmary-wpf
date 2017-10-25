@@ -7,7 +7,8 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -57,9 +58,10 @@
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal" Visibility="{Binding IsEdit, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel x:Name="spCurDateTime" Orientation="Horizontal" >
                             <TextBlock Text="{x:Static lang:Lang.wDate}" Width="80" Style="{StaticResource LabelStyle}" />
-                            <TextBox x:Name="tbCurDateTime" Text="{Binding Path=BFTranDtlResult.wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Width="185" IsEnabled="False"/>
+                            <TextBox x:Name="tbCurDateTime" Text="{Binding Path=BFTranDtlResult.wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Width="185" IsEnabled="False"/>
                             <TextBlock Text="{x:Static lang:Lang.typeSYSTEM_Core}" Width="80" Margin="10,0,0,0" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="tbSystem" Text="{Binding BFTranDtlResult.wSettleTranNo,Converter={StaticResource StringNotEmptyToYNConverter}}"  Width="30" IsEnabled="False"/>
+                            <TextBox x:Name="tbSystem" Text="{Binding BFTranDtlResult.wSettleTranNo, 
+                                Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Static system:String.Empty}}"  Width="30" IsEnabled="False"/>
                         </StackPanel>
                     </StackPanel>
                     <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
@@ -97,10 +99,10 @@
                             <GridView>
                                 <!--<GridViewColumn DisplayMemberBinding="{Binding wCName}"  Header="{x:Static lang:Lang.wComp}" />-->
                                 <GridViewColumn DisplayMemberBinding="{Binding wCageCName}"  Header="{x:Static lang:Lang.wComp}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wPointType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PointTypeLst.Options}}"
+                                <GridViewColumn DisplayMemberBinding="{Binding wPointType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PointTypeLst.Options}}"
                                                     Header="{x:Static lang:Lang.txtPointType}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wDrinkGrpStr}"  Header="{x:Static lang:Lang.wDrinkGrp}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                     Header="{x:Static lang:Lang.wCurrCode}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wOutstandingBFPointAmt}"  Header="{x:Static lang:Lang.txtPoint}" />
                             </GridView>

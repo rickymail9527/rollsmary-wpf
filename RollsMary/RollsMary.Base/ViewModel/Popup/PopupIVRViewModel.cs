@@ -136,7 +136,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 __PageAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn;
                 __PageUpLvlAgentCodeIn = ((Model.ActionByModel)ParamIn).pUpLvlAgentCodeIn;
                 __PageAgentType = ((Model.ActionByModel)ParamIn).pType;
-
+                __PageIsV2 = ((Model.ActionByModel)ParamIn).pIsV2;
                 //Case when NO agent lock
                 __wToken = string.IsNullOrEmpty(((Model.ActionByModel)ParamIn).pToken) ? System.Guid.NewGuid().ToString() : ((Model.ActionByModel)ParamIn).pToken;
 
@@ -365,7 +365,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             set {
                 Set(() => IVRAuthPerson, ref __IVRAuthPerson, value);
                 if (IVRAuthPerson != null) {
-                    txtCheckIVRAuth = Lang.txtCheckIVRAuth + " " + IVRAuthPerson.wCName + "(" + new Share.Helper.Converters.StatusToStrConverter().Convert(IVRAuthPerson.wType, null, Share.Global.OptionLst.AgentTypeOptLst.Options, null) + ")";
+                    txtCheckIVRAuth = Lang.txtCheckIVRAuth + " " + IVRAuthPerson.wCName + "(" + new Share.Helper.Converters.OptionConverter().Convert(IVRAuthPerson.wType, null, Share.Global.OptionLst.AgentTypeOptLst.Options, null) + ")";
                     wIVRLang = IVRAuthPerson.wLang1;
 
                     if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid))
@@ -1715,6 +1715,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
 
                 PostAgentPasswordActionRt _rt = new PostAgentPasswordActionRt();
+                _rt.pSC_ON_OFF = false;
                 _rt.pAgentCodeIn = __PageAgentType == "AGENT" || string.IsNullOrEmpty(__PageAgentType) ? __PageAgentCodeIn : IVRAuthPerson.wUpLvlAgentCodeIn;
                 _rt.pAgentCodeIn_Auth = _rt.pAgentCodeIn == IVRAuthPerson.wAgentCodeIn ? "" : IVRAuthPerson.wAgentCodeIn;
                 _rt.pRequestAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
@@ -1733,11 +1734,16 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pAction = _action;
                 _rt.pAccountType = _wAccountType;
                 _rt.pLanguage = _wLang;
-                _rt.pVerifyDigits = "";// Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+                _rt.pVerifyDigits = "";//Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
                 _rt.pDevice = string.IsNullOrEmpty(pDevice) ? LoginInfo.wDevice : pDevice;
 
                 PostAgentPasswordActionRp _rp = new PostAgentPasswordActionRp();
                 SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
+
+                if (((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") ||
+                    ((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == LoginInfo.wCompNo && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y")) {
+                    _rt.pSC_ON_OFF = true;
+                }
 
                 _rp = __IVRrepository.PostAgentPasswordAction(_rt);
 
@@ -1985,6 +1991,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                         }
                     } else
                         IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == __PageAgentCodeIn).FirstOrDefault();
+
+                    if (__PageIsV2) {
+                        LoadAppsCheck(__PageAgentCodeIn);
+                    }
                 }
             } catch (System.Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\r\n" + ex.Message);
@@ -2570,6 +2580,27 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             }
         }
+
+        private async void LoadAppsCheck(string pAgentCodeIn) {
+            if (__PageIsV2) {
+                CheckAgentIVRResultModel CheckAgentIVRResult = new CheckAgentIVRResultModel();
+
+                CheckAgentIVRResult = await GetAgentMobileStatus(pAgentCodeIn);
+
+                if (CheckAgentIVRResult.data != null && CheckAgentIVRResult.data.Count > 0) {
+                    foreach (GetIVRAuthPersonResult item in IVRAuthPersonData) {
+                        if (CheckAgentIVRResult.data.Where(x => x.agent_code_in.Equals(item.wAgentCodeIn) && x.tel.Equals(item.wTel) && x.status.Equals("A")).Any()) {
+                            item.wHasAppCheck = true;
+                        }
+
+                    }
+
+
+                }
+
+            }
+        }
+
 
         #endregion Function
     }

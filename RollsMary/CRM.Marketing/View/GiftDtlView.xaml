@@ -202,6 +202,30 @@
                         Style="{StaticResource TextBoxStyle}"
                         Text="{Binding GiftResultData.wAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                 </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock                                                
+                        Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtGiftReason}" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="200"                                                
+                        HorizontalAlignment="Right"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding IsEnableReasonCd}"
+                        ItemsSource="{Binding GiftReasonLst}"
+                        SelectedValue="{Binding GiftResultData.wReasonCd}"
+                        SelectedValuePath="Key" />                        
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.wIsReceived}" />
+                    </TextBlock>
+                    <CheckBox
+                        Width="220"
+                        Margin="5,0,0,0"
+                        IsChecked="{Binding IsReceived}"
+                        IsEnabled="True"/>
+                </StackPanel>
                 <!--  備註  -->
                 <StackPanel Margin="0,5" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />

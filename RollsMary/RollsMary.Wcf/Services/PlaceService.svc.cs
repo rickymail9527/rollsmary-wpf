@@ -1212,5 +1212,122 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetCustWinLossTableStaffLstRp GetCustWinLossTableStaffLst(GetCustWinLossTableStaffLstRt pRt) {
+            GetCustWinLossTableStaffLstRp _rp = new GetCustWinLossTableStaffLstRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetCustWinLossTableStaffLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetCustWinLossTranByCompV2Rp GetCustWinLossTranByCompV2(GetCustWinLossTranByCompV2Rt pRt) {
+            GetCustWinLossTranByCompV2Rp _rp = new GetCustWinLossTranByCompV2Rp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetCustWinLossTranByCompV2(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetRollTranInForPlaceByCageV2Rp GetRollTranInForPlaceByCageV2(GetRollTranInForPlaceByCageV2Rt pRt) {
+            GetRollTranInForPlaceByCageV2Rp _rp = new GetRollTranInForPlaceByCageV2Rp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetRollTranInForPlaceByCageV2(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCustWinLossTableStaffRp SetCustWinLossTableStaff(SetCustWinLossTableStaffRt pRt) {
+            SetCustWinLossTableStaffRp _rp = new SetCustWinLossTableStaffRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.ReturnRowID = _info.SetCustWinLossTableStaff(pRt, ref _errCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.ReturnRowID = -1;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public GetCustomerMemberClub_CompanyRp GetCustomerMemberClub_Company(GetCustomerMemberClub_CompanyRt pRt) {
+            GetCustomerMemberClub_CompanyRp _rp = new GetCustomerMemberClub_CompanyRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetCustomerMemberClub_Company(pRt, ref _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public SetBaseRp UpdateCustWinLossRemark_CopyAll(UpdateCustWinLossRemark_CopyAllRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            SetBaseRp _rtn = new SetBaseRp();
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rtn.ReturnRowID = _info.UpdateCustWinLossRemark_CopyAll(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+            }
+
+            return _rtn;
+        }
+
+        public SetBaseRp SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            SetBaseRp _rtn = new SetBaseRp();
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rtn.ReturnRowID = _info.SetProcessMDContactNotes(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+            }
+
+            return _rtn;
+        }
+
     }
 }

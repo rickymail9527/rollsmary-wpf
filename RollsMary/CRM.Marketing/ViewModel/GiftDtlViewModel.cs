@@ -2,6 +2,7 @@
 using CRM.Marketing.Service;
 using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
+using CRM.Share.Global.Constants;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -15,6 +16,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -200,6 +202,32 @@ namespace CRM.Marketing.ViewModel {
                 Set(() => GiftSubTypeLst, ref __GiftSubTypeLst, value);
             }
         }
+
+        private ObservableCollection<Option> __giftReasonLst;
+        public ObservableCollection<Option> GiftReasonLst {
+            get { return this.__giftReasonLst; }
+            set {
+                Set(() => GiftReasonLst, ref __giftReasonLst, value);
+            }
+        }
+
+      
+        private bool __IsEnableReasonCd = true;
+        public bool IsEnableReasonCd {
+            get { return this.__IsEnableReasonCd; }
+            set {
+                Set(() => IsEnableReasonCd, ref __IsEnableReasonCd, value);
+            }
+        }
+
+        private bool __isReceived;
+        public bool IsReceived {
+            get { return this.__isReceived; }
+            set {
+                Set(() => IsReceived, ref __isReceived, value);
+            }
+        }
+
 
         //public ObservableCollection<Option> DepartmentLst {
         //    get {
@@ -641,17 +669,17 @@ namespace CRM.Marketing.ViewModel {
                         case "0223":
                             CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingFerryDtlView", "", _param, true, ActionType.UPDATE, true, false);
                             break;
-                        
+
                         //機票
                         case "0228":
                             CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingAirTicketDtlView", "", _param, true, ActionType.UPDATE, true, false);
                             break;
-                        
+
                         //旅遊套票
                         case "0235":
                             CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingTravelPackageDtlView", "", _param, true, ActionType.UPDATE, true, false);
                             break;
-                        
+
                         //導遊服務
                         case "0236":
                             CreatePopup("CRM.Booking.dll", "CRM.Booking.View.TourGuideDtlView", "", _param, true, ActionType.UPDATE, true, false);
@@ -780,11 +808,15 @@ namespace CRM.Marketing.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
+            GiftReasonLst = Share.Helper.Utils.GetLookupList(CRMConstant.GiftReason);
 
             IsVisAddMode = IsVisRefBookingInfo = IsVisRefInventoryInfo = Visibility.Collapsed;
             IsEnableMode = true;
-
             LoadDepartment();
+            LoadGiftType();
+
+           // List<Task> _taskList = new List<Task>();
+           // _taskList.Add(Task.Factory.StartNew(() => LoadDropDownData()));
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 IsVisAddMode = Visibility.Visible;
@@ -793,12 +825,10 @@ namespace CRM.Marketing.ViewModel {
                     TaskSheetLstRt.pRelatedType = "eGift";
                     LoadData(ParamIn.bRowID);
                     LoadDocumentData();
-
                 }
-
-
             } else {
                 IsVisAddMode = Visibility.Collapsed;
+                IsReceived = false;
                 GiftResultData = new GetGiftResult() {
                     wReqAgentCodeIn = string.Empty,
                     wDate = Utils.Now.Date,
@@ -813,8 +843,11 @@ namespace CRM.Marketing.ViewModel {
                     wOriActionType = string.Empty,
                     wRecipient = string.Empty,
                     wType = string.Empty,
-                    wSubType = string.Empty
-                };
+                    wSubType = string.Empty,
+                    wReasonCd = string.Empty,
+                    wIsReceived = 'N'
+                };               
+                IsEnableReasonCd = true;
                 UcDateVM.wDate = DateTime.Now;
 
                 if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
@@ -826,7 +859,7 @@ namespace CRM.Marketing.ViewModel {
                     }
                 }
             }
-            LoadGiftType();
+
 
             base.Preload();
         }
@@ -917,7 +950,8 @@ namespace CRM.Marketing.ViewModel {
 
                 GiftResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
                 GiftResultData.wUpdBy = base.UpdateUserRid ?? 0;
-                GiftResultData.wUpdDt = Utils.Now;
+                GiftResultData.wUpdDt = Utils.Now;             
+                GiftResultData.wIsReceived = IsReceived ? 'Y' : 'N';
 
 
                 SetGiftRt pRt = new SetGiftRt();
@@ -963,6 +997,9 @@ namespace CRM.Marketing.ViewModel {
                 // UcCompanyVM.wCompNo = GiftResultData.wCompNo;
                 // UcCompanyVM.wCageCodeIn = GiftResultData.wCageCodeIn;
                 UcDateVM.wDate = GiftResultData.wDate;
+
+                IsReceived = GiftResultData.wIsReceived == 'Y' ? true : false;
+
                 //if (DepartmentLst != null && DepartmentLst.Count > 0 && GiftResultData.wReqDeptCd != null) {
                 //    SelectedDeparture = DepartmentLst.Where(obj => obj.Key == GiftResultData.wReqDeptCd).FirstOrDefault();
                 //}
@@ -988,12 +1025,17 @@ namespace CRM.Marketing.ViewModel {
 
                     IsVisRefBookingInfo = Visibility.Visible;
                     IsEnableMode = false;
+                    IsEnableReasonCd = false;
                     //}
                 } else if (GiftResultData.wRefTableName == "eStockSales") {
                     IsVisRefInventoryInfo = Visibility.Visible;
                     IsEnableMode = false;
+                    IsEnableReasonCd = false;
                 } else if (!string.IsNullOrEmpty(GiftResultData.wRefTableName)) {    //Other Transaction Case    
                     IsEnableMode = false;
+                    IsEnableReasonCd = false;
+                } else {
+                    IsEnableReasonCd = true;
                 }
                 LoadGiftSubType();
             } else {
@@ -1045,6 +1087,10 @@ namespace CRM.Marketing.ViewModel {
                 else
                     SelectedDepartment = DepartmentLst[0];
             }
+        }
+
+        private void LoadDropDownData() {
+            
         }
 
         #endregion

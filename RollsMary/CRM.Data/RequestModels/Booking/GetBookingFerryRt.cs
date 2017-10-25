@@ -50,6 +50,9 @@ namespace CRM.Data.RequestModels.Booking {
         public string pIsTicketCollected { get; set; }
 
         [DataMember]
+        public char? pWaived { get; set; }
+
+        [DataMember]
         public string pRefNo { get; set; }
 
         [DataMember]

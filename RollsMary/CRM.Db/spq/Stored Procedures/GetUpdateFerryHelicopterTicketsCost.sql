@@ -1,13 +1,15 @@
 ﻿
 CREATE PROCEDURE [spq].[GetUpdateFerryHelicopterTicketsCost]
     (
-      @pVehicleType NVARCHAR(30) ,
-      @pTicType NVARCHAR(30) ,
-      @pBookingStatus VARCHAR(5) ,
-      @pFerryClass NVARCHAR(30) ,
-      @pPageSize INT = 999 ,
-      @pPageNum INT = 1 ,
-      @pLangCd VARCHAR(10) = 'en-GB'
+      @pTicketType VARCHAR(10) ,
+      @pStartDate DATETIME2 ,
+      @pEndDate DATETIME2 ,
+      @pRoute NVARCHAR(50) ,
+      @pClassCd VARCHAR(5) ,
+      @pStatus CHAR(1) ,
+      @pPageSize INT ,
+      @pPageNum INT ,
+      @pLangCd VARCHAR(10)
     )
 AS
     BEGIN
@@ -15,9 +17,54 @@ AS
 	-- interfering with SELECT statements.
         SET NOCOUNT ON;
 	
-	
+        IF @@trancount = 0
+            SET TRANSACTION ISOLATION LEVEL SNAPSHOT;		
+		  
+        DECLARE @vFromStartDate DATETIME2 = '0001-01-01' ,
+            @vToStartDate DATETIME2 = '9999-12-31' ,
+            @vFromEndDate DATETIME2 = '0001-01-01' ,
+            @vToEndDate DATETIME2 = '9999-12-31';	   
+
+        SET @pTicketType = ISNULL(@pTicketType, '');
+        IF @pStartDate IS NOT NULL
+            BEGIN
+                SET @vFromStartDate = @pStartDate;
+                SET @vToStartDate = DATEADD(dd, 1, @pStartDate);
+            END;
+        IF @pEndDate IS NOT NULL
+            BEGIN
+                SET @vFromEndDate = @pEndDate;
+                SET @vToEndDate = DATEADD(dd, 1, @pEndDate);
+            END;
+        SET @pRoute = ISNULL(@pRoute, '');
+        SET @pClassCd = ISNULL(@pClassCd, '');
+        SET @pStatus = ISNULL(@pStatus, ' ');
+        SET @pPageSize = ISNULL(@pPageSize, 9999);
+        SET @pPageNum = ISNULL(@pPageNum, 1);
+        SET @pLangCd = ISNULL(@pLangCd, 'en-gb');
+
     -- Insert statements for procedure here
-        WITH    tResult
+        WITH    cteRoute
+                  AS ( SELECT   mr.RowID ,
+                                mr.wRouteFrom ,
+                                mr.wRouteTo ,
+                                mr.wIsTwoWay ,
+                                mr.wSeqNo
+                       FROM     dbo.mRoute mr
+                                LEFT JOIN dbo.mLookUp lurf ON lurf.wType = 'FERRY_ROUTE_LOCATION'
+                                                              AND lurf.wCode = mr.wRouteFrom
+												  AND lurf.wLangCd = @pLangCd
+                                LEFT JOIN dbo.mLookUp lurt ON lurt.wType = 'FERRY_ROUTE_LOCATION'
+                                                              AND lurt.wCode = mr.wRouteTo
+												  AND lurt.wLangCd = @pLangCd
+                       WHERE    ( @pRoute = ''
+                                  OR mr.wRouteFrom LIKE '%' + @pRoute + '%'
+                                  OR mr.wRouteTo LIKE '%' + @pRoute + '%'
+                                  OR lurf.wTitle LIKE '%' + @pRoute + '%'
+                                  OR lurt.wTitle LIKE '%' + @pRoute + '%'
+                                )
+                     ),
+                tResult
                   AS ( SELECT   ROW_NUMBER() OVER ( ORDER BY tc.RowID ) AS wSeqNo ,
                                 tc.RowID ,
                                 tc.wRouteID ,
@@ -42,40 +89,32 @@ AS
                                 CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
                                      ELSE crusr.wCName
                                 END AS wCreatedByCName ,
-                                CASE WHEN @pVehicleType = 'ferry'
-                                     THEN CASE WHEN r.wIsTwoWay = 'Y'
-                                               THEN r.wRouteFrom + ' ' + isnull(rFrFerry.wTitle,'') + '<->'
-                                                    + r.wRouteTo+ + ' ' + isnull(rToFerry.wTitle,'')
-                                               ELSE r.wRouteFrom + ' ' + isnull(rFrFerry.wTitle,'') + '->'
-                                                    + r.wRouteTo + ' ' + isnull(rToFerry.wTitle,'')
-                                          END
-                                     ELSE r.wRouteFrom + ' to ' + r.wRouteTo
-                                END AS wRoute
+                                r.wRouteFrom ,
+                                r.wRouteTo ,
+                                r.wIsTwoWay ,
+                                '' wRoute , -- Used to return a route name in WPF
+                                r.wSeqNo AS wRouteSeqNo
                        FROM     [CRM].[dbo].eUpdateFerryAndHeliCost tc
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = tc.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = tc.wCrtBy
-                                LEFT JOIN dbo.mRoute r ON r.RowID = tc.wRouteID --inner
-								LEFT JOIN dbo.mLookUp rFrFerry ON r.wRouteFrom = rFrFerry.wCode AND r.wVehicle='FERRY'
-                                                             AND rFrFerry.wLangCd = @pLangCd
-                                                             AND rFrFerry.wType = 'FERRY_ROUTE_LOCATION' 							 
-								LEFT JOIN dbo.mLookUp rToFerry ON r.wRouteTo = rToFerry.wCode AND r.wVehicle='FERRY'
-                                                             AND rToFerry.wLangCd = @pLangCd
-                                                             AND rToFerry.wType = 'FERRY_ROUTE_LOCATION'
-                       WHERE    ( @pVehicleType = ''
-                                  OR @pVehicleType IS NULL
-                                  OR @pVehicleType = tc.wVehicleType
+                                LEFT JOIN cteRoute r ON r.RowID = tc.wRouteID --inner
+                       WHERE    ( @pTicketType = ''
+                                  OR @pTicketType = tc.wTicketType
                                 )
-                                AND ( @pTicType = ''
-                                      OR @pTicType IS NULL
-                                      OR @pTicType = tc.wTicketType
+                                AND ( @vFromStartDate <= tc.wStartDate
+                                      AND @vToStartDate >= tc.wStartDate
                                     )
-                                AND ( @pFerryClass = ''
-                                      OR @pFerryClass IS NULL
-                                      OR @pFerryClass = tc.wClassCd
+                                AND ( @vFromEndDate <= tc.wEndDate
+                                      AND @vToEndDate >= tc.wEndDate
                                     )
-                                AND ( @pBookingStatus = ''
-                                      OR @pBookingStatus IS NULL
-                                      OR @pBookingStatus = tc.wStatus
+                                AND ( @pClassCd = ''
+                                      OR @pClassCd = tc.wClassCd
+                                    )
+                                AND ( @pRoute = ''
+                                      OR r.RowID IS NOT NULL
+                                    )
+                                AND ( @pStatus = ' '
+                                      OR @pStatus = tc.wStatus
                                     )
                      ),
                 tCount
@@ -86,7 +125,9 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY wCrtDt DESC
+            ORDER BY tResult.wRouteFrom ,
+                    tResult.wRouteTo ,
+                    tResult.wCrtDt DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
     END;

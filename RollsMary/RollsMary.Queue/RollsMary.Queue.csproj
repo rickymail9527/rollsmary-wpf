@@ -190,6 +190,7 @@
     <Compile Include="Extend\GetApiLogQueueResult.cs" />
     <Compile Include="Extend\GetQueProcsResult.cs" />
     <Compile Include="Extend\GetSMSAirTicketBookingWait_ReminderResult.cs" />
+    <Compile Include="Extend\GetSMSTourGuideBookingResult.cs" />
     <Compile Include="Extend\GetSMSRoomBookingAgency_ReminderResult.cs" />
     <Compile Include="Extend\GetSMSRoomBooking_ReminderResult.cs" />
     <Compile Include="Extend\GetSMSAirTicketBooking_ReminderResult.cs" />

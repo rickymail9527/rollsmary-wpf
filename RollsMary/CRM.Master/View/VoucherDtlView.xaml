@@ -42,7 +42,6 @@
                     <ResourceDictionary>
                         <ResourceDictionary.MergedDictionaries />
                         <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-                        <convert:InverseBoolToVisibilityConverter x:Key="InverseVisibilityConverter" />
                     </ResourceDictionary>
                 </DockPanel.Resources>
                 <StackPanel
@@ -195,7 +194,7 @@
                         <StackPanel
                             IsEnabled="{Binding IsActive}"
                             Orientation="Horizontal"
-                            Visibility="{Binding IsUpdateMode, Converter={StaticResource InverseVisibilityConverter}}">
+                            Visibility="{Binding IsUpdateMode, Converter={convert:ValueToVisibilityConverter IsInverse=True}}">
                             <TextBlock Style="{StaticResource LabelStyle}">
                                 <Run Text="{x:Static lang:Lang.wStatus}" />
                                 <Run Foreground="Red" Text="*" />

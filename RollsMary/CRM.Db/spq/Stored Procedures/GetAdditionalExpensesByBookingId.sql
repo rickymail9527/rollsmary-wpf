@@ -14,7 +14,7 @@ AS
     -- Insert statements for procedure here
         WITH    tResult
                   AS ( SELECT   luphCur.wTitle AS wCurrencyName ,
-                                '' AS wDebitDate ,
+                                b.wDebitDt AS wDebitDate ,
                                 b.wDebitCounterRid ,
                                 sc.wName AS wDebitServiceCounter ,
                                 daAgent.wAgentCode_Display AS wDebitAccount ,

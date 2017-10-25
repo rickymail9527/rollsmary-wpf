@@ -441,7 +441,11 @@ AS
                                                           --AND ISNULL(g.wRefTableRid, 0) <= 0 
 														  THEN 'I'
                                                      ELSE 'U'
-                                                END AS RecordState
+                                                END AS RecordState ,
+												b.wGiftReasonCd AS wReasonCd ,
+                                                CASE WHEN ( g.RowID IS NOT NULL ) THEN g.wIsReceived
+                                                     ELSE 'N'
+                                                END AS wIsReceived
                                        FROM     #sDataSet_SetBookingFerry tmp
                                                 INNER JOIN dbo.eBookingFerry bf ON tmp.wBookingRid = bf.wBookingRid
                                                                                    AND bf.wStatus = 'A'

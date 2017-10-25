@@ -77,7 +77,7 @@
                                                     CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                             <Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}"
-                                                            IsEnabled="{Binding wStatus, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='A'}"/>
+                                                            IsEnabled="{Binding wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>

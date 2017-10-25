@@ -9,6 +9,7 @@ CREATE PROCEDURE [spq].[GetHotel_Master]
       @pCode AS VARCHAR(20) ,
       @pCurrCode AS VARCHAR(6) ,
       @pStatus CHAR(1) ,
+      @pSort VARCHAR(200) ,
       @pLangCd VARCHAR(10) ,
       @pPageSize INT ,
       @pPageNum INT
@@ -30,6 +31,9 @@ AS
         SET @pCode = ISNULL(@pCode, '');
         SET @pCurrCode = ISNULL(@pCurrCode, '');
         SET @pStatus = ISNULL(@pStatus, ' ');
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
+                          ELSE @pSort
+                     END;
         SET @pLangCd = ISNULL(@pLangCd, 'en-gb');
         SET @pPageSize = ISNULL(@pPageSize, 9999);
         SET @pPageNum = ISNULL(@pPageNum, 1);
@@ -121,7 +125,8 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY wCrtDt DESC
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wCrtDt
+                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
 

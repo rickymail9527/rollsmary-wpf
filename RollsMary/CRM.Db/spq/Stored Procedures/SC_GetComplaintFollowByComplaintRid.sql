@@ -20,7 +20,8 @@ AS
                 wContent ,
                 wSolveContent ,
                 wPreventContent ,
-                wStatus
+                wStatus ,
+				wUpdBy
         FROM    dbo.eComplaintFollow cf
         WHERE   cf.wComplaintRid = @pComplaintRid
         ORDER BY cf.wUpdDt;

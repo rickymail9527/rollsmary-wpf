@@ -83,6 +83,16 @@ namespace RollsMary.Data.Infos.Report.Store {
             AddLangDict("txtPlace", _info.GetRptTranslatedCode(_langList, pLangCode, "txtPlace", Lang.txtPlace));                        // 場館
             AddLangDict("txt10K", _info.GetRptTranslatedCode(_langList, pLangCode, "txt10K", Lang.global_txtTenk));            // 10K
 
+            List<GetLookUpLangResult> _lookupLangList = _info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMPANY" ||
+                                                                                                                q.wType == "TT_CAGE" ||
+                                                                                                                q.wType == "TT_LOCATION" ||
+                                                                                                                q.wType == "TT_LINEGRP" ||
+                                                                                                                q.wType == "TT_COMPANY_GRP" ||
+                                                                                                                q.wType == "TT_TRAN_TYPE" ||
+                                                                                                                q.wType == "TT_ROLLSOURCE" ||
+                                                                                                                q.wType == "GLOBAL").ToList();
+
+
             try {
                 List<GetRptChipTranSumResult> _lstMain = _info.GetRptChipTranSum(pCompNo, pCageCodeIn, pAgentCodeIn, pFDate, pSearchType, pLineGrp, _pDayIssueInterest, _pIsInternal, _pSubAgentChecked, _pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp,
                     Convert.ToChar(pIsShowComp_F)).ToList();
@@ -94,6 +104,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
                 //存碼現況總數表
+                __compGroupName = _lookupLangList.Where(q => q.wType == "TT_COMPANY_GRP").Select(s => s.wTitle).FirstOrDefault() ?? __compGroupName;
 
                 _ws.Cells["A1"].Value = __compGroupName + langDict["txtTitle"];
                 _ws.Cells["A2"].Value = langDict["txtLocation"] + ":";
@@ -132,6 +143,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                     _ws.Cells["B4"].Value = __localDateTimeNow.Date.ToString(ConstantString.STR_DATEMINUTE);
                 //
                 _ws.Cells["B5"].Value = langDict["CapitalTranTypeF"];
+
                 _ws.Cells["H4"].Value = __compMainName;
                 _ws.Cells["H5"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
                 _ws.Cells["H3"].Value = _pHaveInterestAcctOnly;
@@ -192,7 +204,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                                 _tmpAgentCodeIn = item.wAgentCodeIn;
                             }
                             //_ws.Cells["C" + _rowId].Value = item.wCompName;
-                            _ws.Cells["C" + _rowId].Value = item.wCageCName;
+                            _ws.Cells["C" + _rowId].Value = (_lookupLangList.Where(q => q.wType == "TT_CAGE" && q.wCode == item.wCageCodeIn).Select(s => s.wTitle).FirstOrDefault() ?? item.wCageCName);
                             _ws.Cells["D" + _rowId].Value = item.wType;
                             _ws.Cells["E" + _rowId].Value = item.wIOURefNo;
                             _ws.Cells["F" + _rowId].Value = item.wIOUAgentCode_Display;

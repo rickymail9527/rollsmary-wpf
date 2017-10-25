@@ -94,9 +94,11 @@
                     </StackPanel>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Left"  Orientation="Horizontal" Margin="200,10,0,20" >
-                    <Button x:Name="btnConfirm" Command="{Binding OpSMSCommand}" 
-                        Content="{x:Static lang:Lang.btnConfirm}" IsEnabled="{Binding IsEnabledConfirm}" MinWidth="100" Margin="0,0,5,0" />
-                    <!--<Button x:Name="btnCancel" Command="{Binding CancelCommand}" Content="{x:Static lang:Lang.global_btnCancel}"  MinWidth="100" Margin="0,0,5,0" />-->
+                    <Button x:Name="btnConfirm" Command="{Binding OpSMSCommand}"  
+                            Content="{x:Static lang:Lang.btnConfirm}" IsEnabled="{Binding IsEnabledConfirm}" Visibility="Collapsed" MinWidth="100" Margin="0,0,5,0" />
+                    <Button x:Name="btnSMSPreview" Command="{Binding OpSMSPreviewCommand}" 
+                        Content="{x:Static lang:Lang.global_btnPreview}" IsEnabled="{Binding IsEnabledOpSMSPreview}" MinWidth="100" Margin="0,0,5,0" />
+
                 </StackPanel>
             </StackPanel>
         </DockPanel>

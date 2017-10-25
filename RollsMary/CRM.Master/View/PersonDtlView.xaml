@@ -160,7 +160,7 @@
                                     Width="220"
                                     Margin="5,0,0,0"
                                     Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding PersonResultData.wBirthdate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                    Text="{Binding PersonResultData.wBirthdate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}">
                                     <i:Interaction.Behaviors>
                                         <basebehav:ClickSelectAllBehavior />
                                     </i:Interaction.Behaviors>

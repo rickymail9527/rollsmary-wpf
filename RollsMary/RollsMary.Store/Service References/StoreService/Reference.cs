@@ -2384,6 +2384,9 @@ namespace RollsMary.Store.StoreService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pFunctionCDField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsEastBetNewFlowField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -2416,6 +2419,19 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.pFunctionCDField, value) != true)) {
                     this.pFunctionCDField = value;
                     this.RaisePropertyChanged("pFunctionCD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsEastBetNewFlow {
+            get {
+                return this.pIsEastBetNewFlowField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIsEastBetNewFlowField, value) != true)) {
+                    this.pIsEastBetNewFlowField = value;
+                    this.RaisePropertyChanged("pIsEastBetNewFlow");
                 }
             }
         }
@@ -14515,6 +14531,9 @@ namespace RollsMary.Store.StoreService {
         private System.Nullable<System.DateTime> wOrgDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wOrgInterestAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wPenaltyIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14813,6 +14832,19 @@ namespace RollsMary.Store.StoreService {
                 if ((this.wOrgDateField.Equals(value) != true)) {
                     this.wOrgDateField = value;
                     this.RaisePropertyChanged("wOrgDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wOrgInterestAmount {
+            get {
+                return this.wOrgInterestAmountField;
+            }
+            set {
+                if ((this.wOrgInterestAmountField.Equals(value) != true)) {
+                    this.wOrgInterestAmountField = value;
+                    this.RaisePropertyChanged("wOrgInterestAmount");
                 }
             }
         }

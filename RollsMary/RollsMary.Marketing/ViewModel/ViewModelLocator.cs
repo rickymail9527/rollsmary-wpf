@@ -21,12 +21,21 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MonthlyReportViewModel>();
                 SimpleIoc.Default.Register<MDWinLossViewModel>();
                 SimpleIoc.Default.Register<AgentMDLstViewModel>();
+                SimpleIoc.Default.Register<TripLstViewModel>();
+                SimpleIoc.Default.Register<TripDtlViewModel>();
+                SimpleIoc.Default.Register<TripDtlRelateViewModel>();
+                SimpleIoc.Default.Register<AccountDataAnalysisViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
                 SimpleIoc.Default.Register<MonthlyReportViewModel>();
                 SimpleIoc.Default.Register<MDWinLossViewModel>();
                 SimpleIoc.Default.Register<AgentMDLstViewModel>();
+                SimpleIoc.Default.Register<TripLstViewModel>();
+                SimpleIoc.Default.Register<TripDtlViewModel>();
+                SimpleIoc.Default.Register<TripDtlRelateViewModel>();
+                SimpleIoc.Default.Register<AccountDataAnalysisViewModel>();
+
             }
 
         }
@@ -61,6 +70,34 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
 
+        public static TripLstViewModel TripLstView(string pKey) {
+            string _key = Func.Get_RealKey<TripLstViewModel>(pKey);
+            TripLstViewModel _vm = ServiceLocator.Current.GetInstance<TripLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static TripDtlViewModel TripDtlView(string pKey) {
+            string _key = Func.Get_RealKey<TripDtlViewModel>(pKey);
+            TripDtlViewModel _vm = ServiceLocator.Current.GetInstance<TripDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static TripDtlRelateViewModel TripDtlRelateView(string pKey) {
+            string _key = Func.Get_RealKey<TripDtlRelateViewModel>(pKey);
+            TripDtlRelateViewModel _vm = ServiceLocator.Current.GetInstance<TripDtlRelateViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static AccountDataAnalysisViewModel AccountDataAnalysisView(string pKey) {
+            string _key = Func.Get_RealKey<AccountDataAnalysisViewModel>(pKey);
+            AccountDataAnalysisViewModel _vm = ServiceLocator.Current.GetInstance<AccountDataAnalysisViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -70,6 +107,10 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<MonthlyReportViewModel>();
             SimpleIoc.Default.Unregister<MDWinLossViewModel>();
             SimpleIoc.Default.Unregister<AgentMDLstViewModel>();
+            SimpleIoc.Default.Unregister<TripLstViewModel>();
+            SimpleIoc.Default.Unregister<TripDtlViewModel>();
+            SimpleIoc.Default.Unregister<TripDtlRelateViewModel>();
+            SimpleIoc.Default.Unregister<AccountDataAnalysisViewModel>();
         }
     }
 }

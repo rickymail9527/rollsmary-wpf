@@ -25,13 +25,13 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wTranType}"  >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wTranType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" 
-                                                   Foreground="{Binding wTranType, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" />
+                                        <TextBlock Text="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" 
+                                                   Foreground="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="100" Header="{x:Static lang:Lang.wCashChip_Tenk}" DisplayMemberBinding="{Binding wCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                             <GridViewColumn Width="600" Header="{x:Static lang:Lang.wRemark}" >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>

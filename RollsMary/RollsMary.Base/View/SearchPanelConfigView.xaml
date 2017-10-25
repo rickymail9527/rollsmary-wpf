@@ -12,8 +12,12 @@
         xmlns:design="clr-namespace:RollsMary.Base.Design"
         mc:Ignorable="d ignore"
         xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}">
 
+    <local:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+    </local:BaseCore.Resources>
     <StackPanel>
         <TextBlock Text="{x:Static lang:Lang.txtSearchPanelFilter}" Style="{StaticResource TextStyle_ModuleHeader}" />
 

@@ -12,9 +12,13 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     mc:Ignorable="d ignore">
-    <DockPanel>
 
+    <DockPanel>
+        <DockPanel.Resources>
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+        </DockPanel.Resources>
         <TextBlock
             x:Name="tbLabel"
             MinWidth="{Binding wAgentCodeMinWidth}"
@@ -110,7 +114,7 @@
                     Background="Transparent"
                     Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=DockPanel}}"
                     Cursor="Hand"
-                    Visibility="{Binding AgentData, Converter={StaticResource ShowNotNullConverter}}">
+                    Visibility="{Binding AgentData, Converter={converter:ComparisonConverter CompareType=Equals,IsInverse=True}, ConverterParameter={x:Null}}">
                     <Button.CommandParameter>
                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                             <Binding Source="AgentData" />
@@ -128,10 +132,10 @@
                     Background="Transparent"
                     Command="{Binding SearchAgentSummary}"
                     Cursor="Hand"
-                    Visibility="{Binding AgentData, Converter={StaticResource ShowNotNullConverter}}">
+                    Visibility="{Binding AgentData, Converter={converter:ComparisonConverter CompareType=Equals,IsInverse=True}, ConverterParameter={x:Null}}">
                     <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoAllowanceCoupon.png" />
                 </Button>
-                <!--<Border Cursor="Hand" Visibility="{Binding AgentRemarkCnt, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter=0}">-->
+                <!--<Border Cursor="Hand" Visibility="{Binding AgentRemarkCnt, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter=0}">-->
                 <Border Cursor="Hand" Visibility="{Binding Vis_AgentRemark, Converter={StaticResource BoolToVisibilityConverter}}">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -225,7 +229,7 @@
                             <GradientStop Offset="0.5" Color="#6839f4" />
                         </LinearGradientBrush>
                     </Border.Background>
-                    <TextBlock Text="{Binding wMarketLevelType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:MarketLevelTypeOptLst.Options}}" />
+                    <TextBlock Text="{Binding wMarketLevelType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MarketLevelTypeOptLst.Options}}" />
                 </Border>
                 <Border x:Name="brdMissingIVRPwd" Visibility="{Binding isVisbrdMissingIVRPwd}">
                     <Border.Background>
@@ -312,7 +316,7 @@
                     >
                 <Image Source="/RollsMary.Share;Component/Resources/images/icoAllowanceCoupon.png" Width="18" />
             </Button>
-            <Border Cursor="Hand" Visibility="{Binding AgentRemarkCnt, Converter={StaticResource HideMatchedStrConverter}, ConverterParameter=0}">
+            <Border Cursor="Hand" Visibility="{Binding AgentRemarkCnt, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter=0}">
                 <Border.Background>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                         <GradientStop Color="#FE3607" Offset="0"/>

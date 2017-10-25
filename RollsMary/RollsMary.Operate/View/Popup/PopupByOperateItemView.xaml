@@ -19,7 +19,7 @@
                     <GridViewColumn Header="{x:Static lang:Lang.global_btnSelect}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <CheckBox IsChecked="{Binding wIsSelected, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='Y'}"></CheckBox>
+                                <CheckBox IsChecked="{Binding wIsSelected, Converter={converters:ComparisonConverter CompareType=Equals}, ConverterParameter='Y'}"></CheckBox>
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>

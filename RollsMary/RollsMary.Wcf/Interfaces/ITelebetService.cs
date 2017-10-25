@@ -17,6 +17,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerTelbInfo")]
+        GetCustomerTelbInfoRp GetCustomerTelbInfo(GetCustomerTelbInfoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerTelbV2")]
         GetCustomerTelbV2Rp GetCustomerTelbV2(GetCustomerTelbV2Rt pRt);
 
@@ -239,5 +244,25 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetExchange")]
         SetTelebetExchangeRp SetTelebetExchange(SetTelebetExchangeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallPreFundInUpdate")]
+        SCMv2APIRespModel CallPreFundInUpdate(long pTelebetTranDtlRowID, decimal pAmount);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayComm")]
+        GetBPlayCommRp GetBPlayComm(GetBPlayCommRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetFundOut")]
+        SetTelebetFundOutRp SetTelebetFundOut(SetTelebetFundOutRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/PreFundOutComplete")]
+        SCMv2APIRespModel PreFundOutComplete(PreFundOutCompleteRt pRt);
     }
 }

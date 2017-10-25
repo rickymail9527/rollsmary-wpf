@@ -11,10 +11,12 @@
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <ResourceDictionary>
             <uc:UcBusyCtrl x:Key="UcBusy"/>
+            <converter:AmountConvertor x:Key="AmountConvertor" />
         </ResourceDictionary>
     </local:BaseCore.Resources>
     <AdornerDecorator Margin="0,0,0,30">
@@ -37,7 +39,7 @@
                 
                 <StackPanel Orientation="Horizontal" Margin="5,0">
                     <TextBlock Text="{x:Static lang:Lang.wCapital}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinWidth="100" Text="{Binding wRollingKey, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="False">
+                    <b:TextBoxEx MinWidth="100" Text="{Binding wRollingKey, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="False">
                     </b:TextBoxEx>
                 </StackPanel>
 
@@ -53,7 +55,7 @@
                 
                 <StackPanel Orientation="Horizontal" Margin="5,0">
                     <TextBlock Text="{x:Static lang:Lang.wWinLoss}" Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx MinWidth="100" Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="False">
+                    <b:TextBoxEx MinWidth="100" Text="{Binding wWinLoss, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="False">
                     </b:TextBoxEx>
                 </StackPanel>
             </StackPanel>

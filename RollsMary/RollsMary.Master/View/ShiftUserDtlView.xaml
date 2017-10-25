@@ -6,6 +6,7 @@
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"        
         xmlns:vm="clr-namespace:RollsMary.Master.ViewModel"
         xmlns:pp="clr-namespace:RollsMary.Master.View"
@@ -49,7 +50,8 @@
                                 </ComboBox.SelectedValue>
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wTitle}" Foreground="{Binding wHaveStaff, Converter={StaticResource MatchedInGreenElseBlackConverter}, ConverterParameter='1'}" />
+                                        <TextBlock Text="{Binding wTitle}" Foreground="{Binding wHaveStaff, 
+                                            Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter='1'}" />
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>

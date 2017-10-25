@@ -8,7 +8,7 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
@@ -150,11 +150,11 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}"
                                             DisplayMemberBinding="{Binding wTtlRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wOrgDate}"
-                                            DisplayMemberBinding="{Binding wOrgDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                            DisplayMemberBinding="{Binding wOrgDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtInterestYearMth}"
                                             DisplayMemberBinding="{Binding wYearMth}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}"
-                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtCapital10k}"
                                             DisplayMemberBinding="{Binding wCapitalAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtMonthRate}"
@@ -269,8 +269,8 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">
-                                                    <TextBlock Text="{Binding wStatus, ConverterParameter={x:Static opt:MonthlyIntStatusLst.OptionsWithT}, Converter={StaticResource StatusToStrConverter}}" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                            Width="Auto" Foreground="{Binding wStatus,ConverterParameter='A',Converter={StaticResource MatchedInGreenElseBlackConverter}}"/>
+                                                    <TextBlock Text="{Binding wStatus, ConverterParameter={x:Static opt:MonthlyIntStatusLst.OptionsWithT}, Converter={StaticResource OptionConverter}}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Width="Auto" Foreground="{Binding wStatus,ConverterParameter='A',Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource BlackColorBrush}}}"/>
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -278,7 +278,7 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
                                             DisplayMemberBinding="{Binding wUpdByCName}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wModifiedDate}"
-                                            DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                            DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
@@ -344,11 +344,11 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.wCustCName}"
                                             DisplayMemberBinding="{Binding wCustCName}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wOrgDate}"
-                                            DisplayMemberBinding="{Binding wOrgDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                            DisplayMemberBinding="{Binding wOrgDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wInterestDateTime}"
-                                            DisplayMemberBinding="{Binding wInterestDate, Converter={StaticResource DateTimeToLocalConverter},  StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                            DisplayMemberBinding="{Binding wInterestDate, Converter={converter:DateTimeConverter ToLocal=True},  StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}"
-                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wCapital}"
                                             DisplayMemberBinding="{Binding wCapitalAmount, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtMonthRate}"
@@ -415,8 +415,8 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">
-                                                    <TextBlock Text="{Binding wStatus, ConverterParameter={x:Static opt:MonthlyIntStatusLst.OptionsWithT}, Converter={StaticResource StatusToStrConverter}}" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                            Width="Auto" Foreground="{Binding wStatus,ConverterParameter='A',Converter={StaticResource MatchedInGreenElseBlackConverter}}"/>
+                                                    <TextBlock Text="{Binding wStatus, ConverterParameter={x:Static opt:MonthlyIntStatusLst.OptionsWithT}, Converter={StaticResource OptionConverter}}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Width="Auto" Foreground="{Binding wStatus,ConverterParameter='A', Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource BlackColorBrush}}}"/>
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -424,7 +424,7 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
                                             DisplayMemberBinding="{Binding wUpdByCName}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wModifiedDate}"
-                                            DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                            DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

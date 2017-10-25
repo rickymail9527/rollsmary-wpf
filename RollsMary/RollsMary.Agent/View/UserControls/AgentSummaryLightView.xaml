@@ -6,6 +6,7 @@
         xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:uc="clr-namespace:RollsMary.Agent.View.UserControls"
         xmlns:ignore="http://www.ignore.com"
         xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
@@ -43,7 +44,7 @@
         <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtName}" FontWeight="Bold" HorizontalAlignment="Left" />
         <StackPanel Orientation="Horizontal">
             <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding Path=AgentSummaryData.wCName}"  VerticalAlignment="Top" />
-            <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding Path=AgentSummaryData.wEName}" Visibility="{Binding Path=wEName, Converter={StaticResource HideEmptyStrConverter}}" Margin="5,3,0,3" />
+            <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding Path=AgentSummaryData.wEName}" Visibility="{Binding Path=wEName, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" Margin="5,3,0,3" />
         </StackPanel>
         <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtShowIntroducer}" FontWeight="Bold" HorizontalAlignment="Left" />
         <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
@@ -64,7 +65,8 @@
         </StackPanel>
         <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtSex}" FontWeight="Bold" HorizontalAlignment="Left" />
         <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
-            <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding Path=AgentSummaryData.wSex, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" HorizontalAlignment="Center" Width="40" Foreground="{Binding Path=wSex, Converter={StaticResource MatchedInBlueElseRedConverter}, ConverterParameter='M'}" />
+            <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding Path=AgentSummaryData.wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" HorizontalAlignment="Center" Width="40" 
+                       Foreground="{Binding Path=wSex, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource BlueColorBrush}, FalseValue={StaticResource RedColorBrush}}, ConverterParameter='M'}" />
         </StackPanel>
         <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtBirthDay}" FontWeight="Bold" HorizontalAlignment="Left" />
         <StackPanel Orientation="Horizontal" VerticalAlignment="Top">

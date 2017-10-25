@@ -18,7 +18,7 @@ namespace RollsMary.Data.DataContext.PlaceContext {
         [DataMember]
         public bool IsBuyChip {
             get { return __IsBuyChip; }
-            set { __IsBuyChip = value;  }
+            set { __IsBuyChip = value; }
         }
 
         private long __wUpdBy;
@@ -35,5 +35,15 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             get { return __wStatus; }
             set { __wStatus = value; }
         }
+
+
+        // Task #38387 場面app修改ver3_場面管理->客人詳細 增加IPAD本金備註和IPAD離枱備註 20171013
+        private string __wRemark;
+        [DataMember]
+        public string wRemark {
+            get { return __wRemark; }
+            set { __wRemark = value; }
+        }
+
     }
 }

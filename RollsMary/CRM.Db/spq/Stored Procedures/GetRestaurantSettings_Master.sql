@@ -1,25 +1,50 @@
 ﻿
 CREATE PROCEDURE [spq].[GetRestaurantSettings_Master]
     (
-      @pwStatus VARCHAR(10) ,
-      @pwLangCd VARCHAR(10) = 'en-GB' ,
-      @pPageSize INT = 999 ,
-      @pPageNum INT = 1  
+      @pRegion VARCHAR(10) ,
+      @pName NVARCHAR(100) ,
+      @pHotelRidXML XML ,
+      @pStatus VARCHAR(2) ,
+      @pLangCd VARCHAR(10) ,
+      @pPageSize INT ,
+      @pPageNum INT
     )
 AS
     BEGIN
         SET NOCOUNT ON;  
+
+        DECLARE @vHotelRidCount AS INT;
+
+        DECLARE @vData_HotelRid AS TABLE ( SelectionItem BIGINT );
+
+        IF CAST(@pHotelRidXML AS NVARCHAR(MAX)) != N'<DataSet/>'
+            BEGIN
+                INSERT  INTO @vData_HotelRid
+                        ( SelectionItem
+                        )
+                        SELECT  tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
+                        FROM    @pHotelRidXML.nodes('/DataSet/Record') AS T ( tmp );
+            END;
+
+        SET @vHotelRidCount = ( SELECT  COUNT(1)
+                                FROM    @vData_HotelRid
+                              );
+
+        SET @pRegion = ISNULL(@pRegion, '');
+        SET @pName = ISNULL(@pName, '');
+        SET @pStatus = ISNULL(@pStatus, '');
+        SET @pLangCd = ISNULL(@pLangCd, 'en-gb');
+        SET @pPageSize = ISNULL(@pPageSize, 9999);
+        SET @pPageNum = ISNULL(@pPageNum, 1);
    
         WITH    tResult
                   AS ( SELECT   mrs.RowID ,
                                 mrs.wName ,
                                 mrs.wLevel ,
-                                lupl.wTitle AS wLevelTitle ,
                                 mrs.wPhone ,
                                 mrs.wHotelRid ,
                                 mrs.wWorkHours ,
-                                mrs.wRegion AS wRegionCode ,
-                                lupr.wTitle AS wRegionName ,
+                                mrs.wRegion ,
                                 mrs.wNoOfSeat ,
                                 mrs.wIsSign ,
                                 mrs.wAddress ,
@@ -34,26 +59,30 @@ AS
                                 mrs.wUpdBy ,
                                 mrs.wCuisine ,
                                 mrs.wAwards ,
-                                CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
+                                CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
                                      ELSE usr.wCName
                                 END AS wUpdByCName ,
-                                CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
+                                CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
                                      ELSE crusr.wCName
-                                END AS wCreatedByCName
+                                END AS wCreatedByCName ,
+						  mh.wName AS wHotelRidByName
                        FROM     dbo.mRestaurant mrs
-                                LEFT JOIN mLookUp lupr ON lupr.wCode = mrs.wRegion
-                                                           AND lupr.wType = 'REGION'
-                                                           AND lupr.wLangCd = @pwLangCd  
-  --inner join mLookUp lupc on lupc.wCode = mh.wCurrCode AND lupc.wType = 'CURRENCY' AND lupc.wLangCd = @pwLangCd  
-                                LEFT JOIN mLookUp lupl ON mrs.wLevel = lupl.wCode
-                                                          AND lupl.wType = 'RESTAURANT_LEVEL'
-                                                          AND lupl.wLangCd = @pwLangCd
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mrs.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mrs.wCrtBy
-                       WHERE    ( @pwStatus = ''
-                                  OR @pwStatus IS NULL
-                                  OR @pwStatus = mrs.wStatus
+						  LEFT JOIN mHotel mh ON mh.RowID = mrs.wHotelRid
+                                LEFT JOIN @vData_HotelRid v ON v.SelectionItem = mrs.wHotelRid
+                       WHERE    ( @pRegion = ''
+                                  OR @pRegion = mrs.wRegion
                                 )
+                                AND ( @pName = ''
+                                      OR mrs.wName LIKE '%' + @pName + '%'
+                                    )
+                                AND ( @vHotelRidCount <= 0
+                                      OR v.SelectionItem IS NOT NULL
+                                    )
+                                AND ( @pStatus = ''
+                                      OR @pStatus = mrs.wStatus
+                                    )
                      ),
                 tCount
                   AS ( SELECT   wRecordCount = COUNT(*)

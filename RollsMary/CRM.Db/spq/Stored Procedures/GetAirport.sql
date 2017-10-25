@@ -1,12 +1,13 @@
 ﻿CREATE PROCEDURE [spq].[GetAirport]
     (
-      @pName NVARCHAR(200) ,
       @pCode VARCHAR(10) ,
+      @pCName NVARCHAR(50) ,
+      @pEName VARCHAR(200) ,
       @pCity VARCHAR(10) ,
-      @pStatus VARCHAR(2) ,
-      @pLangCd VARCHAR(10) = 'en-gb' ,
-      @pPageSize INT = 999 ,
-      @pPageNum INT = 1
+      @pStatus CHAR(1) ,
+      @pLangCd VARCHAR(10) ,
+      @pPageSize INT ,
+      @pPageNum INT
     )
 AS
     BEGIN
@@ -15,6 +16,15 @@ AS
         SET NOCOUNT ON;
         IF @@TRANCOUNT = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+
+        SET @pCode = ISNULL(@pCode, '');
+        SET @pCName = ISNULL(@pCName, '');
+        SET @pEName = ISNULL(@pEName, '');
+        SET @pCity = ISNULL(@pCity, '');
+        SET @pStatus = ISNULL(@pStatus, ' ');
+        SET @pLangCd = ISNULL(@pLangCd, '');
+        SET @pPageSize = ISNULL(@pPageSize, 9999);
+        SET @pPageNum = ISNULL(@pPageNum, 1);
 	
 	-- Insert statements for procedure here
         WITH    tResult
@@ -22,8 +32,7 @@ AS
                                 ma.wCName ,
                                 ma.wEName ,
                                 ma.wCode ,
-                                ma.wCity AS wCityCode ,
-                                lup.wTitle AS wCity ,
+                                ma.wCity ,
                                 ma.wRemark ,
                                 ma.wSeqNo ,
                                 ma.wStatus ,
@@ -34,27 +43,25 @@ AS
                                 ( CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
                                        ELSE usr.wCName
                                   END ) AS wUpdByCName ,
-                                ( CASE WHEN @pLangCd = 'en-gb'
-                                       THEN crusr.wName
+                                ( CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
                                        ELSE crusr.wCName
                                   END ) AS wCreatedByCName
                        FROM     [dbo].[mAirport] ma
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ma.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ma.wCrtBy
-                                INNER JOIN dbo.mLookUp lup ON lup.wCode = ma.wCity
-                                                              AND lup.wType = 'CITY'
-                                                              AND lup.wLangCd = @pLangCd
-                       WHERE    ( ISNULL(@pName, '') = ''
-                                  OR @pName = ma.wCName
-                                  OR @pName = ma.wEName
+                       WHERE    ( @pCName = ''
+                                  OR ma.wCName LIKE '%' + @pCName + '%'
                                 )
-                                AND ( ISNULL(@pCode, '') = ''
+                                AND ( @pEName = ''
+                                      OR @pEName = ma.wEName
+                                    )
+                                AND ( @pCode = ''
                                       OR @pCode = ma.wCode
                                     )
-                                AND ( ISNULL(@pCity, '') = ''
+                                AND ( @pCity = ''
                                       OR @pCity = ma.wCity
                                     )
-                                AND ( ISNULL(@pStatus, '') = ''
+                                AND ( @pStatus = ' '
                                       OR @pStatus = ma.wStatus
                                     )
                      ),
@@ -66,7 +73,7 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY wCrtDt DESC
+            ORDER BY tResult.wCrtDt DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
 

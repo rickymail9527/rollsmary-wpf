@@ -1026,6 +1026,9 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetHotelChangeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetHotelCheckInLstByHotelChangeRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetHotelDailyCheckInRecordByRoombookingIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

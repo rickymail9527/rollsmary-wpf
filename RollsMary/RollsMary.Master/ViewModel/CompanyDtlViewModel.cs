@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Master.MasterService;
+using RollsMary.Master.Model;
 using RollsMary.Master.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -48,6 +49,11 @@ namespace RollsMary.Master.ViewModel {
 
             UsrEnquiryTel = new DataList<GetUsrSMSTel_ByCompNo_ManageResult>();
             UsrEnquiryTel_Display = new ObservableCollection<SMSTelModel>();
+
+            VIPMemClubMapping = new DataList<GetCompVIPMembershipClubResult>();
+            VIPMemClubMapping_Display = new ObservableCollection<CompMemberClubMappingModel>();
+
+            //VIPMemClubLst = VIPMembershipClubOptLst.Options;
             LoadData();
             base.Preload();
         }
@@ -100,6 +106,18 @@ namespace RollsMary.Master.ViewModel {
             }
         }
 
+        public ICommand _AddVIPMemClubMapping;
+        public ICommand AddVIPMemClubMapping {
+            get {
+                if (_AddVIPMemClubMapping == null) {
+                    _AddVIPMemClubMapping = new RelayCommand(
+                       () => this.OnAddVIPMemClubMappingCommand(),
+                      () => true);
+                }
+                return _AddVIPMemClubMapping;
+            }
+        }
+
         public ICommand _DelTel;
         public ICommand DelTel {
             get {
@@ -141,6 +159,17 @@ namespace RollsMary.Master.ViewModel {
                        (param) => this.OnDelEnquiryTelCommand(param));
                 }
                 return _DelEnquiryTel;
+            }
+        }
+
+        public ICommand _DelVIPMemClubMapping;
+        public ICommand DelVIPMemClubMapping {
+            get {
+                if (_DelVIPMemClubMapping == null) {
+                    _DelVIPMemClubMapping = new RelayCommand<CompMemberClubMappingModel>(
+                       (param) => this.OnDelVIPMemClubMappingCommand(param));
+                }
+                return _DelVIPMemClubMapping;
             }
         }
 
@@ -208,7 +237,24 @@ namespace RollsMary.Master.ViewModel {
                 Set(() => UsrEnquiryTel_Display, ref __UsrEnquiryTel_Display, value);
             }
         }
+
+        private DataList<GetCompVIPMembershipClubResult> __VIPMemClubMapping;
+        public DataList<GetCompVIPMembershipClubResult> VIPMemClubMapping {
+            get { return __VIPMemClubMapping; }
+            set {
+                Set(() => VIPMemClubMapping, ref __VIPMemClubMapping, value);
+            }
+        }
+        private List<long> DelVIPMemClubMappingLst = new List<long>();
+        private ObservableCollection<CompMemberClubMappingModel> __VIPMemClubMapping_Display;
+        public ObservableCollection<CompMemberClubMappingModel> VIPMemClubMapping_Display {
+            get { return __VIPMemClubMapping_Display; }
+            set {
+                Set(() => VIPMemClubMapping_Display, ref __VIPMemClubMapping_Display, value);
+            }
+        }
         public List<Share.Models.CountryCodeModel> CountryData { get { return SysInfo.CountryCode; } }
+        public List<Option> VIPMemClubLst { get; set; }
         private void OnAddTelCommand() {
             UsrTel_Display.Add(new SMSTelModel() { wDialCode = "86" });
         }
@@ -243,10 +289,19 @@ namespace RollsMary.Master.ViewModel {
             UsrEnquiryTel_Display.Add(new SMSTelModel() { wDialCode = "86" });
         }
 
+        private void OnAddVIPMemClubMappingCommand() {
+            VIPMemClubMapping_Display.Add(new CompMemberClubMappingModel() { wCode = "PAVILION", wCompNo = CompanyResult.wCompNo });
+        }
+
         private void OnDelEnquiryTelCommand(SMSTelModel item) {
             UsrEnquiryTel_Display.Remove(item);
             if (item.RowID != null)
                 DelUsrEnquiryTel.Add(item.RowID);
+        }
+        private void OnDelVIPMemClubMappingCommand(CompMemberClubMappingModel item) {
+            VIPMemClubMapping_Display.Remove(item);
+            if (item.RowID != null)
+                DelVIPMemClubMappingLst.Add(item.RowID);
         }
 
         private GetCompany_ByRowIDResult _CompanyResult;
@@ -288,6 +343,7 @@ namespace RollsMary.Master.ViewModel {
                 LoadUsrSMSTel_SMSStaff(CompanyResult.wCompNo);
                 LoadUsrSMSTel_SMSStaffCage(CompanyResult.wCompNo);
                 LoadUsrSMSTel_EnquiryTel(CompanyResult.wCompNo);
+                LoadVIPMemClubMapping(CompanyResult.wCompNo);
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
             }
@@ -388,13 +444,44 @@ namespace RollsMary.Master.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rpStaffCage.msg);
             }
         }
+
+        private async void LoadVIPMemClubMapping(int pCode) {
+            GetCompVIPMembershipClubRp _rp = await _repository.GetCompVIPMembershipClub(new GetCompVIPMembershipClubRt() {
+                pCompNo = pCode
+            });
+            if (_rp.msg == "OK") {
+                VIPMemClubMapping = new DataList<GetCompVIPMembershipClubResult>(_rp.wLst);
+
+                VIPMemClubMapping_Display = new ObservableCollection<CompMemberClubMappingModel>();
+                foreach (var item in VIPMemClubMapping) {
+                    VIPMemClubMapping_Display.Add(new CompMemberClubMappingModel() { wCode = item.wCode, wCompNo = item.wCompNo, RowID = item.RowID });
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
+        }
+
+        private bool ChkMembershipClub() {
+            bool result = true;
+            if (VIPMemClubMapping_Display.Select(x => x.wCode).Count() != VIPMemClubMapping_Display.Select(x => x.wCode).Distinct().Count()) {
+                ShowMessage(DialogType.Error, Lang.txtMsgInfoDuplicate_MembershipClub);
+                result = false;
+            }
+            return result;
+        }
+
         private async void SaveData() {
+            if (!ChkMembershipClub())
+                return;
             CompanyResult.wUpdBy = base.UpdateUserRid ?? 0;
             string _wTel = "";
             string _wSMSStaff = "";
             string _wSMSStaffCage = "";
             SetUsrSMSTelRt pRt = new SetUsrSMSTelRt();
             List<GetUsrSMSTel_ByCompNo_ManageResult> tmpData = new List<GetUsrSMSTel_ByCompNo_ManageResult>();
+            SetCompVIPMembershipClubRt pMemClubRt = new SetCompVIPMembershipClubRt();
+            List<GetCompVIPMembershipClubResult> tmpMemClubData = new List<GetCompVIPMembershipClubResult>();
+
             //pRt.pData
             foreach (SMSTelModel model in UsrTel_Display) {
                 _wTel += (string.IsNullOrEmpty(_wTel) ? "+" : ",+") + model.wDialCode + "-" + model.wTel;
@@ -442,6 +529,16 @@ namespace RollsMary.Master.ViewModel {
             foreach (long id in DelUsrEnquiryTel) {
                 tmpData.Add(new GetUsrSMSTel_ByCompNo_ManageResult() { RowID = id, wType = MangeTel.Type, wSMSGrp = MangeTel.GRP_MANAGE_ENQUIRYTEL + CompanyResult.wCompNo, RecordState = "D" });
             }
+            foreach (CompMemberClubMappingModel model in VIPMemClubMapping_Display) {
+                if (model.RowID == null || model.RowID == 0) {
+                    tmpMemClubData.Add(new GetCompVIPMembershipClubResult() { RowID = 0, wUpdBy = base.UpdateUserRid ?? 0, wCode = model.wCode, wCompNo = model.wCompNo, RecordState = "I" });
+                } else {
+                    tmpMemClubData.Add(new GetCompVIPMembershipClubResult() { RowID = model.RowID, wCode = model.wCode, wCompNo = model.wCompNo, RecordState = "U" });
+                }
+            }
+            foreach (long id in DelVIPMemClubMappingLst) {
+                tmpMemClubData.Add(new GetCompVIPMembershipClubResult() { RowID = id, RecordState = "D" });
+            }
             CompanyResult.wTel = _wTel;
             CompanyResult.wSmsStaff = _wSMSStaff;
             CompanyResult.wSmsStaffCage = _wSMSStaffCage;
@@ -450,8 +547,15 @@ namespace RollsMary.Master.ViewModel {
                 pRt.pData = tmpData.ToArray();
                 pRt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rtn = await _repository.SetUsrSMSTel(pRt);
-                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                base.Run_CloseCommand();
+                if (_rtn == "OK") {
+                    pMemClubRt.pData = tmpMemClubData.ToArray();
+                    pMemClubRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _repository.SetCompVIPMembershipClub(pMemClubRt);
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    base.Run_CloseCommand();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn);
+                }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn);
             }

@@ -12,8 +12,7 @@ namespace RollsMary.Share.Helper.Converters {
                     return "*";
                 else
                     return "";
-            }
-            else {
+            } else {
                 return "";
             }
         }

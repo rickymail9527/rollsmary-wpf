@@ -26,8 +26,8 @@ AS
                     bv.wPlaceOfIssue ,
                     bv.wCurrCode ,
                     bv.wPaymentMethod ,
-                    bv.wExpAmt ,
-                    bv.wTotalAmt ,
+                    bv.wExpAmt ,                    
+					ISNULL(PSDAMT.wAmount, 0) AS wTotalAmt ,                                
                     bv.wBookingStatus ,
                     bv.wCrtBy ,
                     bv.wCrtDt ,
@@ -88,15 +88,25 @@ AS
                     sc.wSMSName AS wServiceCounterName
             FROM    dbo.eBookingVisa bv
                     LEFT JOIN CRM.dbo.eBooking b ON bv.wBookingRid = b.RowID
+					LEFT JOIN ( SELECT  wBookingRid ,
+                                                    SUM(wAmount) AS wAmount ,
+                                                    SUM(wCost) AS wCost
+                                            FROM    dbo.ePassengerDetails (NOLOCK)
+                                            WHERE   wStatus = 'A'
+                                                    AND wPassengerBookingStatus IN ( 'P', 'C', 'RF' )
+                                            GROUP BY wBookingRid
+                                          ) PSDAMT ON PSDAMT.wBookingRid = bv.wBookingRid
                     LEFT JOIN CRM.dbo.eVisaCollection vc ON vc.wBookingRid = bv.wBookingRid
                     LEFT JOIN CRM.dbo.mTicketCollectionPoint tcp ON tcp.wCode = vc.wTicCollPoint
- AND tcp.wStatus = 'A'
+                                                                    AND tcp.wStatus = 'A'
                     LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
                     LEFT JOIN RollsMary.dbo.mUsr u_crt ON u_crt.RowID = b.wCrtBy
                     LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
-                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
-					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
+                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
+                                                            AND sc.wStatus = 'A'
+                    LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
+                                                                    AND scc.wContactType = 'CSSMS'
             WHERE   b.RowID = @pBookingRid;
     END;

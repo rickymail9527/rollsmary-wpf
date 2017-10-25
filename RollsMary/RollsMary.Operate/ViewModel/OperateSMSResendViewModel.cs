@@ -3,6 +3,7 @@ using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Operate.OperateDbService;
 using RollsMary.Operate.Service;
+using RollsMary.Operate.View.Popup;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -59,18 +60,24 @@ namespace RollsMary.Operate.ViewModel {
                     });
                     //場次
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.Text2,
+                        pControl = SearchControl.UcList1,
+                        // pControl = SearchControl.Text2,
                         pVisibility = true,
                         pSeq = 2,
-                        pText_Text = Lang.txtGame,
+                        pUcList_ItemList = new List<Option>(),
+                        pUcList_ItemListName = Lang.txtGame,
+                        pUcList_ShowType = UcListShowType.ComboBox,
                         pParentPanel = ParentPanel.NormalPanel
                     });
                     //局號
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.Text3,
+                        //  pControl = SearchControl.Text3,
+                        pControl = SearchControl.UcList2,
                         pVisibility = true,
                         pSeq = 3,
-                        pText_Text = Lang.txtGameSeq,
+                        pUcList_ItemList = new List<Option>(),
+                        pUcList_ItemListName = Lang.txtGameSeq,
+                        pUcList_ShowType = UcListShowType.ComboBox,
                         pParentPanel = ParentPanel.NormalPanel
                     });
 
@@ -78,7 +85,7 @@ namespace RollsMary.Operate.ViewModel {
                     //SMS類型
                     // List<Option> options1 = SMSResendTypeLst.Options;
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.UcList1,
+                        pControl = SearchControl.UcList3,
                         pVisibility = true,
                         pSeq = 4,
                         pUcList_ItemList = new List<Option>(),
@@ -92,6 +99,11 @@ namespace RollsMary.Operate.ViewModel {
                 if (_spvm != null) {
                     _spvm.PropertyChanged -= SearchPanelVM_PropertyChanged;
                     _spvm.PropertyChanged += SearchPanelVM_PropertyChanged;
+                    _spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
+                    _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
+
+                    _spvm.UcList2VM.PropertyChanged -= UcList2VM_PropertyChanged;
+                    _spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
                 }
                 return _spvm;
 
@@ -100,12 +112,12 @@ namespace RollsMary.Operate.ViewModel {
 
         }
 
-        private bool _IsEnableSMSRESEND = false;
+        //private bool _IsEnableSMSRESEND = false;
 
-        public bool IsEnableSMSRESEND {
-            get { return _IsEnableSMSRESEND; }
-            set { Set(() => IsEnableSMSRESEND, ref _IsEnableSMSRESEND, value); }
-        }
+        //public bool IsEnableSMSRESEND {
+        //    get { return _IsEnableSMSRESEND; }
+        //    set { Set(() => IsEnableSMSRESEND, ref _IsEnableSMSRESEND, value); }
+        //}
 
         private List<GetOperateTranDtlCapitalResult> _OperateTranDtlCapitalLst;
         public List<GetOperateTranDtlCapitalResult> OperateTranDtlCapitalLst {
@@ -124,14 +136,23 @@ namespace RollsMary.Operate.ViewModel {
         #endregion
 
         #region ICommand
-        //public ICommand ResendSMSCommand { get; set; }
-        private ICommand _ResendSMSCommand;
-        public ICommand ResendSMSCommand {
+        ////public ICommand ResendSMSCommand { get; set; }
+        //private ICommand _ResendSMSCommand;
+        //public ICommand ResendSMSCommand {
+        //    get {
+        //        if (_ResendSMSCommand == null) {
+        //            _ResendSMSCommand = new RelayCommand(OnResendSMS);
+        //        }
+        //        return _ResendSMSCommand;
+        //    }
+        //}
+
+        private ICommand __SMSPreviewCommand;
+        public ICommand SMSPreviewCommand {
             get {
-                if (_ResendSMSCommand == null) {
-                    _ResendSMSCommand = new RelayCommand(OnResendSMS);
-                }
-                return _ResendSMSCommand;
+                if (__SMSPreviewCommand == null)
+                    __SMSPreviewCommand = new RelayCommand(OnSMSPreviewCommand);
+                return __SMSPreviewCommand;
             }
         }
         #endregion
@@ -158,12 +179,12 @@ namespace RollsMary.Operate.ViewModel {
             base.Run_ResetCommand();
         }
 
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pActionType == "SMS_RESEND") {
-                SendSMS();
-            }
+        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+        //    if (pActionType == "SMS_RESEND") {
+        //        SMSOperation(false);
+        //    }
 
-        }
+        //}
 
 
         #endregion
@@ -180,21 +201,30 @@ namespace RollsMary.Operate.ViewModel {
             //base.TitleName = Lang.typeOPERATESMSRESEND_Core;
             //TitleName = Lang.typeOPERATESMSRESEND_Core;
             //FunctionCd = ViewModelCode.OPERATESMSRESEND;
-            //_spvm.UcList1VM.ItemList = SMSResendTypeLst.Options;
+            //_spvm.UcList3VM.ItemList = SMSResendTypeLst.Options;
 
             //重置搜索類型
-            // _spvm.UcList1VM.SelectedItem = null;
-            IsEnableSMSRESEND = Check_RoleFunction("SMS_RESEND", FunctionCd);
+            // _spvm.UcList3VM.SelectedItem = null;
+            //    IsEnableSMSRESEND = Check_RoleFunction("SMS_RESEND", FunctionCd);
             base.Set_ViewModel();
         }
 
         private void InitSearchPanel() {
             _spvm.wText1 = string.Empty;
-            _spvm.wText2 = string.Empty;
-            _spvm.wText3 = string.Empty;
+            InitUcListVM();
+        }
+
+        private void InitUcListVM() {
             _spvm.UcList1VM.ItemList = new List<Option>();
             _spvm.UcList1VM.SelectedItem = null;
+
+            _spvm.UcList2VM.ItemList = new List<Option>();
+            _spvm.UcList2VM.SelectedItem = null;
+
+            _spvm.UcList3VM.ItemList = new List<Option>();
+            _spvm.UcList3VM.SelectedItem = null;
         }
+
 
         //private async void SaveLog(bool flag = false) {
         //    WriteUserEnquiryLogRt _rt = new WriteUserEnquiryLogRt();
@@ -204,8 +234,8 @@ namespace RollsMary.Operate.ViewModel {
         //        __actionDesc = "";
         //        __actionDesc += " " + Lang.global_txtComp + ":" + _spvm.UcCompanyVM.SelectedCompany.wCName;
         //        _selAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn ?? "";
-        //        if (_spvm.UcList1VM.SelectedItem != null) {
-        //            __actionDesc += " +" + Lang.global_txtSearchType + ":" + _spvm.UcList1VM.SelectedItem.Title;
+        //        if (_spvm.UcList3VM.SelectedItem != null) {
+        //            __actionDesc += " +" + Lang.global_txtSearchType + ":" + _spvm.UcList3VM.SelectedItem.Title;
         //        }
         //        if (_spvm.UcDateTimePeriodVM.wFmDate != null) {
         //            __actionDesc += " +" + Lang.txtDateRange + ":" + ((DateTime)_spvm.UcDateTimePeriodVM.wFmDate).ToString(ConstantString.STR_DATETIME);
@@ -214,8 +244,8 @@ namespace RollsMary.Operate.ViewModel {
         //            __actionDesc += Lang.txtDateTo + " " + ((DateTime)_spvm.UcDateTimePeriodVM.wToDate).ToString(ConstantString.STR_DATETIME);
         //        }
 
-        //        if (_spvm.UcList2VM.SelectedItem != null) {
-        //            __actionDesc += " +" + Lang.wStatus + ":" + _spvm.UcList2VM.SelectedItem.Title;
+        //        if (_spvm.UcList1VM.SelectedItem != null) {
+        //            __actionDesc += " +" + Lang.wStatus + ":" + _spvm.UcList1VM.SelectedItem.Title;
         //        }
         //        _rt.pAgentCodeIn = _selAgentCodeIn;
         //        __actionDesc = __actionDesc == "" ? "" : Lang.txtButton + ":" + Lang.global_btnSearch + " " + Lang.txtOption + __actionDesc;
@@ -251,32 +281,34 @@ namespace RollsMary.Operate.ViewModel {
         //    }
         //}
 
-        private void OnResendSMS() {
-            if (string.IsNullOrEmpty(_spvm.wText1) || string.IsNullOrEmpty(_spvm.wText2) || string.IsNullOrEmpty(_spvm.wText3) || _spvm.UcList1VM.ItemList.Count <= 0) {
-                ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing);
-                return;
-            }
+        //private void OnResendSMS() {
+        //    if (!InputValidation()) {
+        //        return;
+        //    }
+        //    Check_ActionCodeProcess("SMS_RESEND", new ModelBase() {
+        //        bActionType = ActionType.EDIT
+        //    });
+        //    // SendSMS();
+        //}
+
+        private void OnSMSPreviewCommand() {
             if (!InputValidation()) {
                 return;
             }
-            if (!OperateTranDtlCapitalLst.Where(r => r.wRefNo == _spvm.wText1.ToUpper() && r.wSeqNo == Convert.ToInt32(_spvm.wText2) && r.wSectionNo == Convert.ToInt32(_spvm.wText3)).Any()) {
-                ShowMessage(DialogType.Caution, Lang.wReceiptNo + Lang.global_msgInfoNotFound);
-                return;
+            List<Share.Models.SMS.SetSMSModel> _setSMSModel = SMSOperation(true);
+            if (_setSMSModel != null) {
+                CreatePopup(typeof(PopupOperateSMSPreviewView), "POPUPOPERATESMSPREVIEW", new ModelBase() { bData = _setSMSModel, bFunctionCd = "POPUPOPERATESMSPREVIEW" }, true, ActionType.INSERT);
             }
 
-            Check_ActionCodeProcess("SMS_RESEND", new ModelBase() {
-                bActionType = ActionType.EDIT
-            });
-            // SendSMS();
         }
 
-        private void SendSMS() {
+        private List<Share.Models.SMS.SetSMSModel> SMSOperation(bool isPreivew) {
             // 1 設定中, 2 要求開場, 
             // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
             // 9 已取消, 10 已離場, 11 己結算
             string _smsType = "";
-            int _seqNo = Convert.ToInt32(_spvm.wText2);
-            int _sectionNo = Convert.ToInt32(_spvm.wText3);
+            int _seqNo = Convert.ToInt32(_spvm.UcList1VM.SelectedValue);
+            int _sectionNo = Convert.ToInt32(_spvm.UcList2VM.SelectedValue);
             int? _wLastSectionNo = OperateTranDtlCapitalLst.Where(r => r.wSeqNo == _seqNo).Select(s => s.wLastSectionNo).FirstOrDefault();
             string _agentCodeIn = OperateTranDtlCapitalLst.Where(r => r.wSeqNo == _seqNo && r.wSectionNo == _sectionNo).Select(s => s.wAgentCodeIn).FirstOrDefault();
             long _operateTranDtlRID = OperateTranDtlCapitalLst.Where(r => r.wSeqNo == _seqNo && r.wSectionNo == _sectionNo).Select(s => s.wOperateTranDtlRID).FirstOrDefault();
@@ -287,9 +319,9 @@ namespace RollsMary.Operate.ViewModel {
             //3.開場之後修改佔成才發SMS(admin mode修改是不發的)，其實這裡只有續場的修改佔成的時候才會發
             List<long> _operateCompChgIDLst = null;
             List<long> _operateDelCompRIDLst = null;
+            List<Share.Models.SMS.SetSMSModel> _smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-
-            switch (_spvm.UcList1VM.SelectedItem.Key) {
+            switch (_spvm.UcList3VM.SelectedItem.Key) {
                 case "2":
                     if (_seqNo == 1 || _sectionNo > 1) {
                         _smsType = SMSTemplateType.SMS_OPERATE_RM_OPEN;
@@ -303,7 +335,7 @@ namespace RollsMary.Operate.ViewModel {
                     break;
                 case "5":
                     _smsType = SMSTemplateType.SMS_OPERATE_RM_ADDCAPITAL;
-                    if (OperateTranDtlCapitalLst.Where(r => r.wSectionNo == _sectionNo && r.wType.Contains("ADDCAPITAL")).OrderByDescending(o => o.wStep).Select(s => s.wType).FirstOrDefault() == "OPEN_ADDCAPITAL") {
+                    if (OperateTranDtlCapitalLst.Where(r => r.wSeqNo == _seqNo && r.wSectionNo == _sectionNo && r.wType.Contains("ADDCAPITAL")).OrderByDescending(o => o.wStep).Select(s => s.wType).FirstOrDefault() == "OPEN_ADDCAPITAL") {
                         _isUpdateRatio = true;
                     }
                     break;
@@ -339,7 +371,7 @@ namespace RollsMary.Operate.ViewModel {
             //}
 
             try {
-                List<Share.Models.SMS.SetSMSModel> _smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
 
                 if (_smsType != null) {
                     Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
@@ -354,59 +386,134 @@ namespace RollsMary.Operate.ViewModel {
                     _smsModelList.Add(_smsModel);
                 }
 
-                if (_smsModelList != null && _smsModelList.Count > 0) {
-                    SendSMSOperateDb(_smsModelList, false, _operateCompChgIDLst, _operateDelCompRIDLst, true);
-                }
+                // if (_smsModelList != null && _smsModelList.Count > 0) {
+                //if (isPreivew) {
+                //    _sMSResultModel = SMSPreviewOperateDb(_smsModelList, false, _operateCompChgIDLst, _operateDelCompRIDLst, true, true);
+                //} else {
+                //    SendSMSOperateDb(_smsModelList, false, _operateCompChgIDLst, _operateDelCompRIDLst, true);
+                //}
+
+                // }
+                return _smsModelList;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + ex.Message);
+                return null;
             } finally {
                 IsBusy = false;
+
             }
         }
 
         private void SearchPanelVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
-
                 case "wText1":
-                case "wText2":
-                case "wText3":
-
-                    if (!string.IsNullOrEmpty(_spvm.wText1) && !string.IsNullOrEmpty(_spvm.wText2) && !string.IsNullOrEmpty(_spvm.wText3)) {
-                        if (InputValidation()) {
-                            LoadOperateTranDtlCapitalList();
-                        }
+                    if (!string.IsNullOrEmpty(_spvm.wText1)) {
+                        LoadOperateTranDtlCapitalList();
                     }
-
                     break;
                 default:
                     break;
             }
         }
 
+        private void UcList1VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "SelectedItem":
+                    if (_spvm.UcList1VM.ItemList != null && _spvm.UcList1VM.ItemList.Count() > 0) {
+                        LoadSectionList();
+                        LoadSmsTypeList();
+                    }
+                    break;
+                default:
+                    break;
+            }
+
+
+        }
+        private void UcList2VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "SelectedItem":
+                    if (_spvm.UcList2VM.ItemList != null && _spvm.UcList2VM.ItemList.Count() > 0) {
+                        LoadSmsTypeList();
+                    }
+                    break;
+                default:
+                    break;
+            }
+
+
+        }
+
         private async void LoadOperateTranDtlCapitalList() {
             GetOperateTranDtlCapitalRt _rt = new GetOperateTranDtlCapitalRt() { pRefNo = _spvm.wText1 };
             GetOperateTranDtlCapitalRp _rp = await __repositoryDb.GetOperateTranDtlCapitalAsync(_rt);
-            _spvm.UcList1VM.ItemList = new List<Option>();
+            // _spvm.UcList3VM.ItemList = new List<Option>();
             if (_rp.msg == "OK") {
                 if (_rp.wRecordCount > 0) {
                     OperateTranDtlCapitalLst = _rp.wLst.ToList();
                     __wLastSectionNoOfLastSeq = OperateTranDtlCapitalLst.Select(s => s.wLastSectionNoOfLastSeq).FirstOrDefault() ?? 0;
-                    LoadSmsTypeList();
+                    LoadSeqList();
+                    //LoadSectionList();
+                    //LoadSmsTypeList();
                 } else {
                     ShowMessage(DialogType.Caution, Lang.txtGameSeq + Lang.global_msgInfoNotFound);
+                    InitUcListVM();
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                InitUcListVM();
             }
 
         }
+
+        private void LoadSeqList() {
+            if (_spvm.UcList1VM.ItemList != null) {
+                _spvm.UcList1VM.ItemList.Clear();
+            }
+            if (_spvm.UcList2VM.ItemList != null) {
+                _spvm.UcList2VM.ItemList.Clear();
+            }
+
+            if (OperateTranDtlCapitalLst != null && OperateTranDtlCapitalLst.Count() > 0) {
+                List<Option> _optionLst = new List<Option>();
+                OperateTranDtlCapitalLst.GroupBy(g => g.wSeqNo).Select(s => s.Key).ToList().ForEach(r => _optionLst.Add(new Option() { Key = r.ToString(), Title = r.ToString() }));
+                _spvm.UcList1VM.ItemList = _optionLst;
+            }
+            _spvm.RefreshLayout();
+        }
+        private void LoadSectionList() {
+            int _wSeqNo = 0;
+            Int32.TryParse(_spvm.UcList1VM.SelectedValue, out _wSeqNo);
+
+            if (_spvm.UcList2VM.ItemList != null) {
+                _spvm.UcList2VM.ItemList.Clear();
+            }
+            if (OperateTranDtlCapitalLst != null && OperateTranDtlCapitalLst.Count() > 0 && !String.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue)) {
+                List<Option> _optionLst = new List<Option>();
+                OperateTranDtlCapitalLst.Where(r => r.wSeqNo == _wSeqNo).GroupBy(g => g.wSectionNo).Select(s => s.Key).ToList().ForEach(r => _optionLst.Add(new Option() { Key = r.ToString(), Title = r.ToString() }));
+                _spvm.UcList2VM.ItemList = _optionLst;
+            }
+            _spvm.RefreshLayout();
+        }
+
+
         private void LoadSmsTypeList() {
+
+            if (string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue) || string.IsNullOrEmpty(_spvm.UcList2VM.SelectedValue)) {
+                return;
+            }
+
             int _index = 0;
-            int _txtSeqNo = Convert.ToInt32(_spvm.wText2);
-            int _txtSectionNo = Convert.ToInt32(_spvm.wText3);
+            int _txtSeqNo = 0;
+            int _txtSectionNo = 0;
+            Int32.TryParse(_spvm.UcList1VM.SelectedValue, out _txtSeqNo);
+            Int32.TryParse(_spvm.UcList2VM.SelectedValue, out _txtSectionNo);
+
             int? _wLastSectionNo = OperateTranDtlCapitalLst.Where(r => r.wSeqNo == _txtSeqNo).Select(s => s.wLastSectionNo).FirstOrDefault();
             int? _wLastSeqNo = OperateTranDtlCapitalLst.Select(s => s.wLastSeqNo).FirstOrDefault();
-            _spvm.UcList1VM.ItemList = new List<Option>();
+            _spvm.UcList3VM.ItemList = new List<Option>();
 
-            OperateTranDtlCapitalLst = OperateTranDtlCapitalLst.Where(r => r.wSeqNo == _txtSeqNo).ToList();
+            //OperateTranDtlCapitalLst = OperateTranDtlCapitalLst.Where(r => r.wSeqNo == _txtSeqNo).ToList();
 
             if (!OperateTranDtlCapitalLst.Where(r => r.wSeqNo == _txtSeqNo && r.wSectionNo == _txtSectionNo).Any()) {
                 ShowMessage(DialogType.Caution, Lang.txtGameSeq + Lang.global_msgInfoNotFound);
@@ -447,8 +554,8 @@ namespace RollsMary.Operate.ViewModel {
             }
 
             //SelectedItem = SmsTypeList.FirstOrDefault();
-            _spvm.UcList1VM.ItemList = SmsTypeList;
-
+            _spvm.UcList3VM.ItemList = SmsTypeList;
+            _spvm.RefreshLayout();
 
         }
 
@@ -456,31 +563,42 @@ namespace RollsMary.Operate.ViewModel {
 
             int _seqNo = 0;
             int _sectionNo = 0;
-            bool _bTest2 = int.TryParse(_spvm.wText2, out _seqNo);
-            bool _bTest3 = int.TryParse(_spvm.wText3, out _sectionNo);
+            bool _bTest2 = int.TryParse(_spvm.UcList1VM.SelectedValue, out _seqNo);
+            bool _bTest3 = int.TryParse(_spvm.UcList2VM.SelectedValue, out _sectionNo);
             bool _bValidate = true;
 
             if (!_bTest2) {
-                _spvm.wText2 = null;
+                _spvm.UcList1VM.SelectedValue = null;
                 _bValidate = false;
                 ShowMessage(DialogType.Caution, Lang.global_txtInput + Lang.txtExtName + Lang.global_txtInvalid);
 
             }
             if (!_bTest3) {
-                _spvm.wText3 = null;
+                _spvm.UcList2VM.SelectedValue = null;
                 _bValidate = false;
                 ShowMessage(DialogType.Caution, Lang.global_txtInput + Lang.txtExtName + Lang.global_txtInvalid);
 
             }
             if (_seqNo <= 0) {
-                _spvm.wText2 = null;
+                _spvm.UcList1VM.SelectedValue = null;
                 _bValidate = false;
                 ShowMessage(DialogType.Caution, Lang.txtGameSeq + Lang.global_msgInfoNotFound);
             }
             if (_sectionNo <= 0) {
-                _spvm.wText3 = null;
+                _spvm.UcList1VM.SelectedValue = null;
                 _bValidate = false;
                 ShowMessage(DialogType.Caution, Lang.txtGameSeq + Lang.global_msgInfoNotFound);
+            }
+
+            if (string.IsNullOrEmpty(_spvm.wText1) || string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue) || string.IsNullOrEmpty(_spvm.UcList2VM.SelectedValue) || _spvm.UcList3VM.ItemList.Count <= 0) {
+                _bValidate = false;
+                ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing);
+
+            }
+
+            if (!OperateTranDtlCapitalLst.Where(r => r.wRefNo == _spvm.wText1.ToUpper() && r.wSeqNo == Convert.ToInt32(_spvm.UcList1VM.SelectedValue) && r.wSectionNo == Convert.ToInt32(_spvm.UcList2VM.SelectedValue)).Any()) {
+                _bValidate = false;
+                ShowMessage(DialogType.Caution, Lang.wReceiptNo + Lang.global_msgInfoNotFound);
             }
 
             return _bValidate;

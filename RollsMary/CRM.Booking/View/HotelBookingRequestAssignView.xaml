@@ -22,6 +22,7 @@
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <convert:YesNoToStringConverter x:Key="YesNoToStringConverter" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
                 <Style
                     x:Key="UnEnabledButtonStyle"
                     BasedOn="{StaticResource ButtonStyle_Default}"
@@ -182,7 +183,7 @@
                     b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                     DockPanel.Dock="Top">
-                    <StackPanel DockPanel.Dock="Top">
+                    <StackPanel DockPanel.Dock="Top" IsEnabled="False">
                         <ucShare:UcStrCounterAndAccountView DataContext="{Binding UcStrCounterAndAccountVM}" />
                     </StackPanel>
 

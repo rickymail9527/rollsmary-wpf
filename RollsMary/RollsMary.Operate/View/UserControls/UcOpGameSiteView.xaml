@@ -7,6 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
         xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
@@ -25,7 +26,8 @@
     </local:BaseCore.Resources>
 
     <StackPanel Orientation="Horizontal">
-        <TextBox x:Name="InputText" MinWidth="260" TextWrapping="NoWrap" Text="{Binding wTitleField, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  Foreground="{Binding GameSiteData.wHaveStaffField, Converter={StaticResource MatchedInGreenElseBlackConverter}, ConverterParameter='1'}"  IsEnabled="{Binding wIsEnabled}" Style="{StaticResource TextBoxStyle}" VerticalAlignment="Top">
+        <TextBox x:Name="InputText" MinWidth="260" TextWrapping="NoWrap" Text="{Binding wTitleField, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  Foreground="{Binding GameSiteData.wHaveStaffField, 
+             Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter='1'}"  IsEnabled="{Binding wIsEnabled}" Style="{StaticResource TextBoxStyle}" VerticalAlignment="Top">
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="GotFocus">
                     <i:InvokeCommandAction Command="{Binding TextFocusCommand}" />
@@ -99,7 +101,8 @@
                     <b:ListBoxEx.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal" >
-                                <TextBlock Margin="5" Text="{Binding wTitleField}" Foreground="{Binding wHaveStaffField, Converter={StaticResource MatchedInGreenElseBlackConverter}, ConverterParameter='1'}"  VerticalAlignment="Center"/>
+                                <TextBlock Margin="5" Text="{Binding wTitleField}" Foreground="{Binding wHaveStaffField, 
+                                     Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource BlackColorBrush}}, ConverterParameter='1'}"  VerticalAlignment="Center"/>
                             </StackPanel>
                         </DataTemplate>
                     </b:ListBoxEx.ItemTemplate>

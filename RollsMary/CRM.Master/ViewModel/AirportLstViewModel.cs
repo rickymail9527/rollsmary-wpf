@@ -34,6 +34,11 @@ namespace CRM.Master.ViewModel {
 
         #region private properties
         private IMasterRepository __repository;
+        private string __codeKey;
+        private string __cNameKey;
+        private string __eNameKey;
+        private string __cityKey;
+        private char? __statusKey;
         #endregion private properties
 
 
@@ -68,6 +73,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
+
+            GetFilterResult(true);
             LoadAirportData();
             base.Preload();
         }
@@ -80,6 +87,7 @@ namespace CRM.Master.ViewModel {
                 RaisePropertyChanged("StatusLst");
             }
         }
+
         private ObservableCollection<Option> __airportCityLst;
         public ObservableCollection<Option> AirportCityLst {
             get { return this.__airportCityLst; }
@@ -96,29 +104,18 @@ namespace CRM.Master.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __txt1 = "";
-            __txt2 = "";
-            __key1 = "";
-            __statusKey2 = " ";
+
+            GetFilterResult(true);
             LoadAirportData();
             base.Run_ResetCommand();
         }
         #endregion
 
         #region SearchCommand
-        public override bool Before_SearchCommand() {
-            // SearchStr = __spvm.GetSearchStr();
-            return base.Before_SearchCommand();
-        }
-
         public override void Run_SearchCommand() {
-
             SearchStr = __spvm.GetSearchStr();
-            __txt1 = __spvm.wText1;
-            __txt2 = __spvm.wText2;
-            __key1 = __spvm.UcList1VM.Key;
-            __statusKey2 = __spvm.UcList2VM.Key;
 
+            GetFilterResult(false);
             __UcPagerVM.PageNum = 1;
             //LoadAirportData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -222,21 +219,15 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region Function
-        private string __txt1 = "";
-        private string __txt2 = "";
-        private string __key1 = "";
-        private string __statusKey2 = " ";
-
-
-
         private async void LoadAirportData() {
             IsBusy = true;
             try {
                 GetAirportRt _rt = new GetAirportRt() {
-                    pwCode = string.IsNullOrEmpty(__txt1) ? "" : __txt1,
-                    pwName = string.IsNullOrEmpty(__txt2) ? "" : __txt2,
-                    pwCity = string.IsNullOrEmpty(__key1) ? "" : __key1.Trim(),
-                    pwStatus = string.IsNullOrEmpty(__statusKey2) ? "" : __statusKey2,
+                    pCode = __codeKey,
+                    pCName = __cNameKey,
+                    pEName = __eNameKey,
+                    pCity = __cityKey,
+                    pStatus = __statusKey,
                     pLangcd = LoginInfo.wUsrSysLang,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize
@@ -303,20 +294,38 @@ namespace CRM.Master.ViewModel {
             }
 
         }
+
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-
+                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
+                StatusLst.Insert(0, new Option() { Title = string.Empty, Key = " " });
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
                 IsBusy = false;
             }
         }
+
         private void LoadFilterDropDown() {
             AirportCityLst = Helper.Utils.GetLookupList("CITY");
 
+        }
+
+        private void GetFilterResult(bool pIsInit) {
+            __codeKey = null;
+            __cNameKey = null;
+            __eNameKey = null;
+            __cityKey = null;
+            __statusKey = null;
+
+            if (!pIsInit) {
+                __codeKey = __spvm.wText1;
+                __cNameKey = __spvm.wText2;
+                __eNameKey = __spvm.wText3;
+                __cityKey = __spvm.UcList1VM.Key;
+                __statusKey = char.Parse(__spvm.UcList2VM.Key);
+            }
         }
         #endregion
 
@@ -332,6 +341,7 @@ namespace CRM.Master.ViewModel {
 
                     LoadFilterDropDown();
                     LoadStatus();
+
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
                             pControl = SearchControl.Text1,
@@ -339,43 +349,49 @@ namespace CRM.Master.ViewModel {
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
                             pText_Text = Lang.wCode
-
                         });
 
                     __spvm.SearchPanelModel.Add(
-                    new SearchPanelModel {
-                        pControl = SearchControl.Text2,
-                        pSeq = 2,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pText_Text = Lang.wName
-
-                    });
+                        new SearchPanelModel {
+                            pControl = SearchControl.Text2,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.wCName
+                        });
 
                     __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList1,
-                           pUcList_ItemListName = Lang.wCity,
-                           pVisibility = true,
-                           pSeq = 3,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = AirportCityLst.ToList(),
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
+                        new SearchPanelModel {
+                            pControl = SearchControl.Text3,
+                            pSeq = 3,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.wEName
+                        });
+
                     __spvm.SearchPanelModel.Add(
-                      new SearchPanelModel {
-                          pControl = SearchControl.UcList2,
-                          pSeq = 4,
-                          pVisibility = true,
-                          pParentPanel = ParentPanel.NormalPanel,
-                          pUcList_ItemListName = Lang.wStatus,
-                          pUcList_ItemList = StatusLst.ToList(),
-                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                          pUcList_ShowType = UcListShowType.ComboBox
+                        new SearchPanelModel {
+                            pControl = SearchControl.UcList1,
+                            pUcList_ItemListName = Lang.wCity,
+                            pVisibility = true,
+                            pSeq = 4,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = AirportCityLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
 
-                      });
-
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.UcList2,
+                            pSeq = 5,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemListName = Lang.wStatus,
+                            pUcList_ItemList = StatusLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
                 }
                 return __spvm;
             }

@@ -136,9 +136,10 @@ namespace RollsMary.Operate.ViewModel {
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 2, pText_Text = Lang.global_txtCName, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 3, pText_Text = Lang.global_txtIDNo, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pUcList_ItemList = Share.Global.OptionLst.ActiveStatusLst.OptionsAll, pUcList_ItemListName = Lang.wStatus });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pUcList_ItemList = Share.Global.OptionLst.CustomerGroupOptLst.OptionsAll, pUcList_ItemListName = Lang.wType });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 3, pText_Text = Lang.wNickName, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 4, pText_Text = Lang.global_txtIDNo, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pUcList_ItemList = Share.Global.OptionLst.ActiveStatusLst.OptionsAll, pUcList_ItemListName = Lang.wStatus });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 6, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pUcList_ItemList = Share.Global.OptionLst.CustomerGroupOptLst.OptionsAll, pUcList_ItemListName = Lang.wType });
                 }
                 return _spvm;
             }
@@ -217,6 +218,7 @@ namespace RollsMary.Operate.ViewModel {
                 GetCustomerFilterRt _rt = new GetCustomerFilterRt() { };
                 _rt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
                 _rt.pCustCName = _spvm.wText1;
+                _rt.pNickName = _spvm.wText3;
                 _rt.pIDNo = _spvm.wText2;
                 _rt.pStatus = _spvm.UcList1VM.Key;
                 _rt.pGroup = _spvm.UcList2VM.Key;

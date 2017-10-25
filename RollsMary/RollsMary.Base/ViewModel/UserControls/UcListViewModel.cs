@@ -33,6 +33,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public Visibility IsShowListBox { get { return (ShowType == UcListShowType.ListBox || ShowType == UcListShowType.CheckBox) ? Visibility.Visible : Visibility.Collapsed; } }
         public Visibility IsShowComboBox { get { return ShowType == UcListShowType.ComboBox ? Visibility.Visible : Visibility.Collapsed; } }
+        public Visibility IsShowCheckList { get { return ShowType == UcListShowType.CheckList ? Visibility.Visible : Visibility.Collapsed; } }
 
         public Visibility VisSingleSelect { get { return SelectionMode == System.Windows.Controls.SelectionMode.Single ? Visibility.Visible : Visibility.Collapsed; } }
         public Visibility VisMultiSelect { get { return SelectionMode == System.Windows.Controls.SelectionMode.Multiple && ShowType != UcListShowType.CheckBox ? Visibility.Visible : Visibility.Collapsed; } }
@@ -44,6 +45,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _IsShow; }
             set { Set(() => IsShow, ref _IsShow, value); }
         }
+
+        private bool __IsShowText = true;
+        public bool IsShowText { get { return __IsShowText; } set { Set(() => IsShowText, ref __IsShowText, value); } }
 
         private string _ItemListName;
         public string ItemListName {

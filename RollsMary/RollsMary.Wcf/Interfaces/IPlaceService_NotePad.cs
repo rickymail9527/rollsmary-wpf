@@ -254,5 +254,6 @@ namespace RollsMary.Wcf.Services {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetUserEnquiryLog")]
         SetUserEnquiryLogRp SetUserEnquiryLog(SetUserEnquiryLogRt pRt);
+
     }
 }

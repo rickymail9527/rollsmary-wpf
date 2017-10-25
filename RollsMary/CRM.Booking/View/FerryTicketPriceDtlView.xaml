@@ -37,7 +37,7 @@
             <DockPanel IsEnabled="{Binding IsActive}">
                 <DockPanel.Resources>
                     <convert:CRMDateConverter x:Key="DateConverterKey" />
-                    <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                    
                     <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                     <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter" />
                 </DockPanel.Resources>
@@ -88,7 +88,7 @@
                                 <CheckBox
                                     Name="SpecialPeriodCheckBox"
                                     Margin="5,9,0,0"
-                                    IsChecked="{Binding TicketPricingResultData.wIsSpecialPeriod, Converter={StaticResource CharYOrNToBoolConverter}}" />
+                                    IsChecked="{Binding TicketPricingResultData.wIsSpecialPeriod, Converter={convert:BoolYNConverter}}" />
                             </StackPanel>
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Visibility="{Binding ElementName=SpecialPeriodCheckBox, Path=IsChecked, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -265,7 +265,7 @@
                                 <CheckBox
                                     Name="SpecialPeriodCheckBox1"
                                     Margin="5,9,0,0"
-                                    IsChecked="{Binding TicketPricingResultData.wIsSpecialPeriod, Converter={StaticResource CharYOrNToBoolConverter}}" />
+                                    IsChecked="{Binding TicketPricingResultData.wIsSpecialPeriod, Converter={convert:BoolYNConverter}}" />
                             </StackPanel>
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Visibility="{Binding ElementName=SpecialPeriodCheckBox, Path=IsChecked, Converter={StaticResource BoolToVisibilityConverter}}">

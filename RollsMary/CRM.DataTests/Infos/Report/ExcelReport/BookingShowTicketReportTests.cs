@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace CRM.Data.Infos.Report.ExcelReport.Tests {
     [TestFixture()]
-    public class CRM_BookingShowTicketReportTests {
+    public class BookingShowTicketReportTests {
         private List<TestCaseModel> __testCaseList = null;
 
         [OneTimeSetUp]

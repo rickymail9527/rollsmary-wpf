@@ -70,7 +70,7 @@
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
       <Value Profile="(Default)">Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa;Password=781401314</Value>
     </Setting>
-    <Setting Name="CRMConnectionString1" Type="(Connection string)" Scope="Application">
+    <Setting Name="CRMConnectionString" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
   &lt;ConnectionString&gt;Data Source=V2-DB01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Password=781401314&lt;/ConnectionString&gt;

@@ -17,6 +17,7 @@
              xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
              Width="auto" Height="auto">
     <local:BaseCore.Resources>
+        <converters:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <opt:TableTypeLst x:Key="TableTypeLst" />
         <Style x:Key="RightAlignStyle" TargetType="TextBlock">
             <Setter Property="TextAlignment" Value="Right" />
@@ -150,7 +151,7 @@
                                    Visibility="{Binding VisDgCurrList}" Margin="5,0,0,5" >
                             <b:ListViewEx.View>
                                 <GridView>
-                                    <GridViewColumn Header="" DisplayMemberBinding="{Binding wTableType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={StaticResource TableTypeLst}}" Width="Auto">
+                                    <GridViewColumn Header="" DisplayMemberBinding="{Binding wTableType, Converter={StaticResource OptionConverter}, ConverterParameter={StaticResource TableTypeLst}}" Width="Auto">
 
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtCurrencyCode}" DisplayMemberBinding="{Binding wCurr}" Width="100" >
@@ -227,7 +228,7 @@
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:DbLang.wCageCName}" DisplayMemberBinding="{Binding wCompCName}">
                                     </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="50" >
+                                    <GridViewColumn Header="{x:Static lang:DbLang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="50" >
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:DbLang.wRolling_10K}" DisplayMemberBinding="{Binding w_TotalRoll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                     </GridViewColumn>
@@ -302,7 +303,7 @@
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtTableCurrency}" DisplayMemberBinding="{Binding wChipCode}" Width="70" >
                                     </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCustomerCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" >
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCustomerCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" >
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:DbLang.wCommRate}" Width="Auto" >
                                         <GridViewColumn.CellTemplate >

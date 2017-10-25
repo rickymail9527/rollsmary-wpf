@@ -59,7 +59,7 @@ namespace RollsMary.Data.DataContext.MarkerContext {
                 if (wTranType == "CIR" || wTranType == "IR" || wTranType == "SR") {
                     String _wAmount = "";
                     Amount10kConvertor __Convertor = new Amount10kConvertor();
-                    StatusToStrConverter _IOconverter = new StatusToStrConverter();
+                    OptionConverter _IOconverter = new OptionConverter();
                     //IOUReturnTypeOptLst _converterParam = new IOUReturnTypeOptLst();
                     if (wAmount != 0) {
                         _wAmount = Lang.Amount + " " +

@@ -1996,15 +1996,6 @@
       <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetUsrSMSTel_ForManage" Method="GetUsrSMSTel_ForManage">
-    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pSMSType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetUsrSMSTel_ForManageResult">
-      <Column Name="wTel" Type="System.String" DbType="VarChar(27)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetProcessSMS" Method="SetProcessSMS">
     <Parameter Name="pSmsXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pSmsMsgXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -2708,6 +2699,20 @@
       <Column Name="wTotCustFundInCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wTotFundInOutAmt_Date_Str" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="wTotFundInOutAmt_Mth_Str" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetUsrSMSTel_ForManage" Method="GetUsrSMSTel_ForManage">
+    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pSMSType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetUsrSMSTel_ForManageResult">
+      <Column Name="wTel" Type="System.String" DbType="VarChar(27)" CanBeNull="true" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsIntApp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsUOApp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsUOSMS" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsSunPeople" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

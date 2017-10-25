@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
@@ -64,7 +65,7 @@
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wTitle}" 
                                             Header="{x:Static lang:Lang.wName}" b:GridViewSort.PropertyName="wTitle"/>
 
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
                                                     Header="{x:Static lang:Lang.wUpdDt}" b:GridViewSort.PropertyName="wUpdDt"/>
 
                         <GridViewColumn DisplayMemberBinding="{Binding Path=wUpdCName}"

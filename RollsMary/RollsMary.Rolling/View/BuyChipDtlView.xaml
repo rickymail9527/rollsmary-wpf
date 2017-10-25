@@ -58,12 +58,12 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wDate}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}"/>
+                                        <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}"/>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <GridViewColumn Header="{x:Static lang:Lang.wChipCode}" DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:ChipCodeOptLst.Options}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wChipCode}" DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipCodeOptLst.Options}}"/>
                             <GridViewColumn  Header="{x:Static lang:Lang.global_txtAmount10k}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>

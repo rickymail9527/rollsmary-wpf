@@ -24,6 +24,7 @@
     MinHeight="250"
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <convert:CRMStatusConverter x:Key="StatusConverterKey" />
     </local:BaseCore.Resources>
     <DockPanel Height="auto" LastChildFill="True">
@@ -50,27 +51,36 @@
             </ResourceDictionary>
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
-            <StackPanel Orientation="Horizontal">
-                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
-                    <StackPanel
-                        Margin="10,5,0,0"
-                        HorizontalAlignment="Left"
-                        Orientation="Horizontal">
-                        <TextBlock Height="55" Style="{StaticResource TextStyle_ModuleHeader}">
-                            <Run Text="{Binding ServiceDate}" />
-                            <Run Text=" " />
-                            <Run Text="{Binding ServiceCounter}" />
-                            <Run Text=" " />
-                            <Run Text="{x:Static lang:Lang.typeSERVICE_COUNTER_LOGBOOK_Core}" />
-                            <Run Text="                       " />
-                            <Run Text="{x:Static lang:Lang.wStatus}" />
-                            <Run Text=":" />
-                            <Run Text="{Binding WStatusName, Converter={StaticResource StatusConverterKey}}" />
-                        </TextBlock>
-                    </StackPanel>
 
+            <DockPanel>
+                <StackPanel
+                    Margin="10,5,0,0"
+                    HorizontalAlignment="Left"
+                    Orientation="Horizontal">
+                    <TextBlock Height="55" Style="{StaticResource TextStyle_ModuleHeader}">
+                        <Run Text="{Binding ServiceDate}" />
+                        <Run Text=" " />
+                        <Run Text="{Binding ServiceCounter}" />
+                        <Run Text=" " />
+                        <Run Text="{x:Static lang:Lang.typeSERVICE_COUNTER_LOGBOOK_Core}" />
+                        <Run Text="                       " />
+                        <!--<Run Text="{x:Static lang:Lang.wStatus}" />
+                            <Run Text=":" />
+                            <Run Text="{Binding WStatusName, Converter={StaticResource StatusConverterKey}}" />-->
+                    </TextBlock>
                 </StackPanel>
-            </StackPanel>
+                <StackPanel
+                    Margin="10,0,5,0"
+                    HorizontalAlignment="Right"
+                    DockPanel.Dock="Right"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource TextStyle_Data}">
+                        <Run Text="{x:Static lang:Lang.wStatus}" />
+                        <Run Text=":" />
+                        <Run Text="{Binding WStatusName, Converter={StaticResource StatusConverterKey}}" />
+                    </TextBlock>
+                </StackPanel>
+            </DockPanel>
         </StackPanel>
         <AdornerDecorator>
             <DockPanel IsEnabled="{Binding IsActive}">

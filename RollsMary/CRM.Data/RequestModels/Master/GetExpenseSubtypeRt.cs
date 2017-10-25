@@ -4,16 +4,19 @@ namespace CRM.Data.RequestModels.Master {
     [DataContract]
     public class GetExpenseSubtypeRt : BaseListRt {
         [DataMember]
-        public long wExpenseTypeId { get; set; }
+        public long? pwExpenseTypeId { get; set; }
 
         [DataMember]
-        public string pCode { get; set; }
+        public string pwCode { get; set; }
 
         [DataMember]
-        public string pName { get; set; }
+        public string pwName { get; set; }
 
         [DataMember]
-        public string pStatus { get; set; }
+        public char? pwStatus { get; set; }
+
+        [DataMember]
+        public string pSort { get; set; }
 
         [DataMember]
         public string pLangcd { get; set; }

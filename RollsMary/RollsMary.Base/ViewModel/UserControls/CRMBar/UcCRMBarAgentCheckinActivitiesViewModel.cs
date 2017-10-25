@@ -1,6 +1,8 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -21,6 +23,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region private properties
 
         private Service.BaseRepository __repository = new Service.BaseRepository();
+        private AuthorizedModel __Authorized = null;
         #endregion private properties
 
         public UcCRMBarAgentCheckinActivitiesViewModel() {
@@ -196,7 +199,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 wOnSiteCount = "(" + InDetailList.Count + ")";
                 wOutSiteCount = "(" + OutDetailList.Count + ")";
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
             }
 
@@ -210,7 +214,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (Type == "IN") {
                 checkLst = CheckinList.Where(x => x.wEndTime.Equals(null)).ToList();
 
-            } else {
+            }
+            else {
                 checkLst = CheckinList.Where(x => x.wEndTime != null).ToList();
             }
 
@@ -230,7 +235,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
                 for (int i = 0; i < checkDtlLst.Count(); i++) {
 
-                    string curDate = checkDtlLst[i].wDate.Value.ToString(ConstantString.STR_DATE_MONTHDAY);
+                    string curDate = checkDtlLst[i].wDate.ToString(ConstantString.STR_DATE_MONTHDAY);
                     string LastDate = "";
                     if (i > 0) {
                         pthlst.Add(new PathList() {
@@ -261,7 +266,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 //
                 rst.Add(new DetailList() {
                     wAgentType = checkitem.wAgentType == "GAMBLERS" ? Lang.txtPlayer : Lang.wAgent,
-                    wCapitalAmt = checkitem.wCapitalAmt ?? 0,
+                    wCapitalAmt = checkitem.wCapital,
                     //wCapitalImage = "",
                     wCompCName = checkitem.wCompCName,
                     wCurrCode = checkitem.wCurrCode,
@@ -284,12 +289,22 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             return rst;
         }
 
+        /// <summary>
+        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+        /// </summary>
+        /// <param name="pAuthorized"></param>
+        public void UpdateAuthorized(AuthorizedModel pAuthorized) {
+            __Authorized = pAuthorized;
+        }
+
         private string GetWinLossImage(decimal pWinLoss) {
             if (pWinLoss > 0) {
                 return "icn-up-green@2x";
-            } else if (pWinLoss < 0) {
+            }
+            else if (pWinLoss < 0) {
                 return "icn-down-red@2x.png";
-            } else {
+            }
+            else {
                 return string.Empty;
             }
 
@@ -316,17 +331,40 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
-
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pFunctionCd) {
+                default:
+                    __Authorized = Authorized;
+                    GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
+                        new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    Show_Detail(pFunctionCd);
+                    break;
+            }
+        }
         #endregion public functions
 
         #region private functions
 
         private void Check_Detail(string DetailTitle) {
-
-
             switch (DetailTitle) {
                 // 個人資料
                 case "SHOWSUB":
+                    AuthorizedModel _Authorized = __Authorized;
+                    string _crmBarFunctionCd = "CRMBAR_CHECKIN";
+                    Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, _Authorized);
+                    break;
+                default:
+                    Show_Detail(DetailTitle);
+                    break;
+
+            }
+        }
+
+        private void Show_Detail(string DetailTitle) {
+            switch (DetailTitle) {
+                // 個人資料
+                case "SHOWSUB":
+                case "CRMBAR_CHECKIN":
                     IsShowSub = !IsShowSub;
                     break;
                 case "SHOWIN":

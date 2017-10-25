@@ -27,5 +27,8 @@ namespace CRM.Data.RequestModels.Master {
 
         [DataMember]
         public char? pStatus { get; set; }
+
+        [DataMember]
+        public string pSort { get; set; }
     }
 }

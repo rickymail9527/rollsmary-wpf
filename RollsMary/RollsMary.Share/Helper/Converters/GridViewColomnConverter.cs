@@ -25,7 +25,7 @@ namespace RollsMary.Share.Helper.Converters {
                             default:
                                 break;
                         }
-                    }                    
+                    }
                 }
                 return grdiView;
             }
@@ -37,5 +37,5 @@ namespace RollsMary.Share.Helper.Converters {
         }
     }
 
-    
+
 }

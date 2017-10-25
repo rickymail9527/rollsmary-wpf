@@ -1419,19 +1419,15 @@ namespace CRM.Booking.ViewModel {
         private SetHotelRequestResult __setHotelRequestOldData { get; set; }
 
         public override bool Before_CloseCommand() {
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                if (IsDirty)
-                    return base.Before_CloseCommand();
-                else if (CompareHotelAssignChanges()) {
-                    return base.Before_CloseCommand();
-                }
-            }
+            if (!IsDirty)
+                IsDirty = CompareHotelAssignChanges();
             return base.Before_CloseCommand();
         }
 
         private void KeepOldValues() {
             __setHotelRequestOldData = (SetHotelRequestResult)RollsMary.Share.Utils.CloneObject(GetSetHotelRequestData());
-            GetHotelRequestDtlOldData();// Set old list data            
+            GetHotelRequestDtlOldData();// Set old list data   
+            UcStrCounterAndAccountVM.SetOldObject();
         }
 
         private bool CompareHotelAssignChanges() {
@@ -1452,7 +1448,12 @@ namespace CRM.Booking.ViewModel {
 
             if (__setHotelRequestOldData.wRemark != Remark)
                 return true;
-
+            if (__hotelRequestListOldData != null && lvData != null) {
+                for (int i = 0; i < lvData.Count(); i++) {
+                    if (__hotelRequestListOldData[i].AssignedQty != lvData[i].AssignedQty)
+                        return true;
+                }
+            }
             return false;
         }
 
@@ -1538,7 +1539,7 @@ namespace CRM.Booking.ViewModel {
                     if (CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT)) {
                         string serviceCounterId = SysInfo.mSysTable.FirstOrDefault(p => p.wItemCode.Equals("CENTRAL_COUNTER")).wValue;
                         ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt() {
-                            pResult = new ActionHotelRequestResult()
+                            pResult = new ActionHotelRequestRt()
                         };
                         rt.pResult.pSetHotelBookingRequestResult = new SetHotelBookingRequestResult() {
                             RowID = 0,

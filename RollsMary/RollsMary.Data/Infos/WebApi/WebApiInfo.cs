@@ -8347,5 +8347,76 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
+        //10.1  MD Win Loss  V2    MD  殺數報表 V2 (Data Set Winloss Info)
+        public List<GetRptMDWinLossInfoV2Result> SUN_GetRptMDWinLossInfoV2(SUN_GetAgentMDWinLossRt pRt, ref string pMsg) {
+            List<GetRptMDWinLossInfoV2Result> _rtnList = new List<GetRptMDWinLossInfoV2Result>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnList = _dc.GetRptMDWinLossInfoV2(pRt.agent_codein, pRt.showsublevel).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRptMDWinLossInfoV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        //10.1  MD Win Loss V2     MD  殺數報表 V2  (Data Set Credit)
+        public List<GetAgentCredit_AgentCodeIn_V2Result> SUN_GetAgentCreditV2(SUN_GetAgentMDWinLossRt pRt, ref string pMsg) {
+            List<GetAgentCredit_AgentCodeIn_V2Result> _rtnList = new List<GetAgentCredit_AgentCodeIn_V2Result>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnList = _dc.GetAgentCredit_AgentCodeIn_V2(pRt.agent_codein, "", "MD").ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentCredit_AgentCodeIn_V2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
+        //10.1  MD Win Loss V2     MD  殺數報表 V2  (Data Set Credit Preset)
+        public List<GetAgentCreditPreset_AgentCodeInResult> GetAgentCreditPreset_AgentCodeIn(SUN_GetAgentMDWinLossRt pRt, ref string pMsg) {
+            List<GetAgentCreditPreset_AgentCodeInResult> _rtnList = new List<GetAgentCreditPreset_AgentCodeInResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnList = _dc.GetAgentCreditPreset_AgentCodeIn(pRt.agent_codein).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentCreditPreset_AgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        //10.1  MD Win Loss V2     MD  殺數報表 V2  (Data Set MD Label)
+        public List<GetRptMDLabelResult> GetRptMDLabel(SUN_GetAgentMDWinLossRt pRt, ref string pMsg) {
+            List<GetRptMDLabelResult> _rtnList = new List<GetRptMDLabelResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnList = _dc.GetRptMDLabel(pRt.agent_codein).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRptMDLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
+
+
+
+
+
     }
 }

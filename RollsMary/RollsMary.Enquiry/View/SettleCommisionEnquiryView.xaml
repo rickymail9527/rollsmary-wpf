@@ -101,7 +101,7 @@
                                                             </Style>
                                                         </Image.Style>
                                                     </Image>
-                                                    <TextBlock Width="15" Foreground="{StaticResource Brush_Data_Text}" Visibility="{Binding IsShowExpend,Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                                                    <TextBlock Width="15" Foreground="{StaticResource Brush_Data_Text}" Visibility="{Binding IsShowExpend,Converter={converters:ValueToVisibilityConverter IsInverse=True}}"/>
                                                     <TextBlock  Text="{Binding wCurrCode}" Foreground="{StaticResource Brush_txtCurrCode_Foreground}" Margin="2,2,0,0" MaxWidth="240" TextWrapping="Wrap" VerticalAlignment="Center" MinWidth="20" />
                                                 </StackPanel>
                                             </Button>

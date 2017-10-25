@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:ignore="http://www.ignore.com"
         xmlns:design="clr-namespace:RollsMary.Base.Design"
@@ -30,7 +31,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtRollCageMonthlyAmt}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock x:Name="Txt" Text="{Binding wRollCageMonthlyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="{Binding wRollCageMonthlyAmt, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}" />
+                                        <TextBlock x:Name="Txt" Text="{Binding wRollCageMonthlyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                Foreground="{Binding wRollCageMonthlyAmt, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

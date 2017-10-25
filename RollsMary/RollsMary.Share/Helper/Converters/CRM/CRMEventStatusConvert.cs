@@ -11,10 +11,10 @@ namespace RollsMary.Share.Helper.Converters.CRM {
                         return RollsMary.Share.Resources.Lang.txtHandled;
                     case 'N':
                     default:
-                        return RollsMary.Share.Resources.Lang.txtUnHandle;
+                        return RollsMary.Share.Resources.Lang.txtFollowCase;
                 }
             }
-            return RollsMary.Share.Resources.Lang.txtUnHandle;
+            return RollsMary.Share.Resources.Lang.txtFollowCase;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) {
@@ -22,7 +22,7 @@ namespace RollsMary.Share.Helper.Converters.CRM {
                 string status = value.ToString();
                 if (status.Equals(RollsMary.Share.Resources.Lang.txtHandled))
                     return 'Y';
-                else if (status.Equals(RollsMary.Share.Resources.Lang.txtUnHandle))
+                else if (status.Equals(RollsMary.Share.Resources.Lang.txtFollowCase))
                     return 'N';
                 return 'N';
             }

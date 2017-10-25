@@ -1,4 +1,5 @@
 ﻿//using RollsMary.Data.RequestModels.Marketing;
+using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Marketing;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Marketing;
@@ -71,5 +72,54 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetAgentMD")]
         SetAgentMDRp SetAgentMD(SetAgentMDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTripList")]
+        GetTripListRp GetTripList(GetTripListRt pRt);
+
+        //GetTrip_ByRowID
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTrip_ByRowID")]
+        GetTrip_ByRowIDRp GetTrip_ByRowID(GetByRowIdRt pRt);
+
+        //GetTripDtlLst_ByTripRid
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTripDtlLst_ByTripRid")]
+        GetTripDtlLst_ByTripRidRp GetTripDtlLst_ByTripRid(GetTripDtlLst_ByTripRidRt pRt);
+
+        //SetProcessTrip(SetProcessTripRt pRt
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessTrip")]
+        ResponseModels.SetBaseRp SetProcessTrip(SetProcessTripRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTripDtl")]
+        ResponseModels.SetBaseRp SetTripDtl(SetTripDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTripDtl")]
+        GetTripDtlRp GetTripDtl(GetTripDtlRt pRt);
+
+        #region "MD 客戶數據分析"
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis")]
+        GetMD_AgentDataAnalysisRp GetMD_AgentDataAnalysis(GetMD_AgentDataAnalysisRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentRollingAndWinLossRank")]
+        GetMD_AgentRollingAndWinLossRankRp GetMD_AgentRollingAndWinLossRank(GetMD_AgentRollingAndWinLossRankRt pRt);
+
+
+        #endregion "MD 客戶數據分析"
+
     }
 }

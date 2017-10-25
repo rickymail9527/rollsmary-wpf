@@ -293,7 +293,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wAgentCode = AgentData.wAgentCode_Display;
                 wAgentCName = AgentData.wCName;
                 wAgentNickName = AgentData.wNickName;
-                wAccountType = (string)(new StatusToStrConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options, null));
+                wAccountType = (string)(new OptionConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options, null));
                 wLevelType = AgentData.wLevelType;
                 wAgentType = AgentData.wAgentType;
                 wMarketLevelType = AgentData.wMarketLevelType;

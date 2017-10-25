@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="LayoutRoot" >
@@ -26,12 +26,12 @@
             </StackPanel>
             <TextBlock Text="{Binding wExpCName}" Width="45" Height="50" Margin="0,0,0,0" TextAlignment="Center" TextWrapping="Wrap" FontSize="12" />
             <StackPanel>
-                <TextBlock Text="{Binding wRoomCheckInDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat='MM-dd'}" Width="50" Height="24" Margin="0,0,0,0" TextAlignment="Center" FontSize="15" />
-                <TextBlock Text="{Binding wRoomDeptDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat='MM-dd'}" Width="50" Height="24" Margin="0,0,0,0" TextAlignment="Center" FontSize="15" />
+                <TextBlock Text="{Binding wRoomCheckInDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat='MM-dd'}" Width="50" Height="24" Margin="0,0,0,0" TextAlignment="Center" FontSize="15" />
+                <TextBlock Text="{Binding wRoomDeptDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat='MM-dd'}" Width="50" Height="24" Margin="0,0,0,0" TextAlignment="Center" FontSize="15" />
             </StackPanel>
             <TextBlock Text="{Binding wRemark}" Width="155" Height="50" Margin="4,0,0,0" TextAlignment="Left" TextWrapping="Wrap" FontSize="11" />
             <StackPanel>
-                <TextBlock Text="{Binding wRoomBookDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat='HH:mm'}" Width="49" Height="24" Margin="0,0,0,0" TextAlignment="Center" FontSize="15" />
+                <TextBlock Text="{Binding wRoomBookDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat='HH:mm'}" Width="49" Height="24" Margin="0,0,0,0" TextAlignment="Center" FontSize="15" />
             </StackPanel>
             <TextBlock Text="{Binding wUpdCName}" Width="45" TextAlignment="Center" Margin="3,0,0,0" TextWrapping="Wrap" FontSize="15" />
         </StackPanel>

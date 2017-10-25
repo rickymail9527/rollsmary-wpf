@@ -12,8 +12,7 @@
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                </ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <Style x:Key="flatButton" TargetType="Button">
                     <Setter Property="Template">
@@ -35,9 +34,7 @@
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{x:Static lang:Lang.typeCRM_UNQUALIFIEDLST_Core}" />
-        <local:SearchPanelView
-            DataContext="{Binding SearchPanelVM}"
-            DockPanel.Dock="Top" />
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView
                 x:Name="pvContactTran"
@@ -82,29 +79,39 @@
                             </GridViewColumn>
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wContactTypeName"
-                                DisplayMemberBinding="{Binding wDeptCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}"
+                                DisplayMemberBinding="{Binding wDeptCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}"
                                 Header="{x:Static lang:Lang.txtCRMDept}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wDateFrom"
-                                DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}"
+                                DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}"
                                 Header="{x:Static lang:Lang.txtCRMPlace}" />
                             <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.typeAGENT_Core}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wLocation"
-                                DisplayMemberBinding="{Binding wUnqualifiedType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CRMUnqualifiedTypeOptLst.Options}}"
+                                DisplayMemberBinding="{Binding wUnqualifiedType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMUnqualifiedTypeOptLst.Options}}"
                                 Header="{x:Static lang:Lang.global_txtTypeCode}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wReason"
-                                DisplayMemberBinding="{Binding wReason, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CRMUnqualifiedReasonOptLst.Options}}"
+                                DisplayMemberBinding="{Binding wReason, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMUnqualifiedReasonOptLst.Options}}"
                                 Header="{x:Static lang:Lang.wReason}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wCrtByCName"
                                 DisplayMemberBinding="{Binding wCrtByCName}"
                                 Header="{x:Static lang:Lang.txtOwner}" />
-                            <GridViewColumn
+                            <!--<GridViewColumn
                                 b:GridViewSort.PropertyName="wDetails"
                                 DisplayMemberBinding="{Binding wDetails}"
-                                Header="{x:Static lang:Lang.txtUnqualifiedDetail}" />
+                                Header="{x:Static lang:Lang.txtUnqualifiedDetail}" />-->
+                            <GridViewColumn b:GridViewSort.PropertyName="wDetails" Header="{x:Static lang:Lang.txtUnqualifiedDetail}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wDetails}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdDt"
                                 DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"

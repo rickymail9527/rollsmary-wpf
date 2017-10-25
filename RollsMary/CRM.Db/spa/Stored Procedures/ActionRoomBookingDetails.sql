@@ -21,7 +21,11 @@ BEGIN
 	--SELECT COUNT(*) AS wRecordCount  FROM eBookingRoom
 
 	DECLARE	@sBeginTranCount INT = 0 ,
-		@sBookingStatus VARCHAR(5) ,
+		@sBookingStatus VARCHAR(5), 
+		@sUseAgencyAlloment CHAR(1),
+		@sUseExtraAllotment CHAR(1),
+		@sOldBookingStatus VARCHAR(5),
+		@sHasAlloment INT = 0, --- 大於 0 就代表有 alloment
 		@sXMLHotelCheckIn XML;
 		 
 	SET @sBeginTranCount = @@trancount;
@@ -392,7 +396,29 @@ BEGIN
 							b.value('@wUpdBy[1]', 'bigint') AS wUpdBy
 				  FROM		@pXMLHotelCheckIn.nodes('//DataSet/GetHotelDailyCheckInRecordByRoombookingIdResult') a ( b )
 				);
-		SELECT	@sBookingStatus = wBookingStatus FROM @tbl WHERE RowID = @pRoomBookingDetailRid;
+		SELECT @sOldBookingStatus = wBookingStatus FROM dbo.eBookingRoom WHERE RowID = @pRoomBookingDetailRid;
+		SELECT	@sBookingStatus = wBookingStatus, @sUseAgencyAlloment = wUseAgencyAllotment, @sUseExtraAllotment = wUseExtraAllotment FROM @tbl WHERE RowID = @pRoomBookingDetailRid;
+		SELECT @sHasAlloment = COUNT(1) FROM @tbl AS t 
+			INNER JOIN dbo.eAllotmentHotel AS ah ON t.wHotelRid = ah.wHotelRid AND t.wHotelRoomRid = ah.wRoomRid
+			INNER JOIN dbo.eAllotmentHotelDtl AS ahd ON ah.RowID = ahd.wAllotmentHotelRid
+			INNER JOIN dbo.mAllotmentGroupDtl AS agd ON ahd.wAllotmentGroupRid = agd.wAllotmentGroupRid AND agd.wCounterRid = t.wDebitCounterRid
+			WHERE t.wUseAgencyAllotment = 'N' AND t.RowID = @pRoomBookingDetailRid;
+
+		IF @sUseAgencyAlloment = 'N' AND @sHasAlloment = 0
+			THROW 50001, N'選擇的扣數場館沒有相應的房額，請確認', 1;
+
+		IF @sUseAgencyAlloment = 'N' AND @sHasAlloment > 0
+		BEGIN
+			SET @sHasAlloment = 0;
+			SELECT @sHasAlloment = COUNT(1) FROM @tbl AS t 
+				INNER JOIN dbo.eAllotmentHotelDaily AS ahd ON t.wAllotmentGroupRid = ahd.wAllotmentGroupRid AND ahd.wRoomRid = t.wHotelRoomRid
+					AND ahd.wDate >= t.wStartDate
+					AND ahd.wDate <= t.wEndtDate
+					AND ahd.wStatus = 'A'
+				WHERE t.wUseExtraAllotment = 'N' AND t.RowID = @pRoomBookingDetailRid;
+			IF @sUseExtraAllotment = 'N' AND @sHasAlloment = 0
+				THROW 50001, N'沒有足夠房額', 1;
+		END
 
 		UPDATE	@tblCheckIn	SET	wBookingStatus = @sBookingStatus, wRoomBookingRid = @pRoomBookingDetailRid;
 
@@ -400,7 +426,19 @@ BEGIN
 								  FROM		@tblCheckIn
 								  FOR XML RAW('GetHotelDailyCheckInRecordByRoombookingIdResult') , ROOT('DataSet')
 								);
+								
+		IF ((@sBookingStatus = @sOldBookingStatus AND @sOldBookingStatus = 'C') OR @sBookingStatus = 'RF') AND @sUseAgencyAlloment = 'Y'
+		BEGIN
+			DECLARE @sOldPrice numeric(18,4), @sOldCost numeric(18,4), @sNewPrice numeric(18,4), @sNewCost numeric(18,4);
+			SELECT @sOldPrice = SUM(ISNULL(wAmountChange,0)), @sOldCost = SUM(ISNULL(wCostChange,0)) FROM dbo.eHotelChange WHERE wRoomBookingRid = @pRoomBookingDetailRid;
 
+			--SELECT * FROM dbo.eHotelChange AS hc INNER JOIN @tblCheckIn AS t ON hc.wRoomBookingRid = t.wRoomBookingRid AND t.wStatus = 'A'
+			--SELECT @sOldPrice = SUM(ISNULL(wPrice,0)), @sOldCost = SUM(ISNULL(wCost,0)) FROM dbo.eHotelCheckIn WHERE wRoomBookingRid = @pRoomBookingDetailRid AND wStatus = 'A';
+			SELECT @sNewPrice = SUM(ISNULL(wPrice,0)), @sNewCost = SUM(ISNULL(wCost,0)) FROM @tblCheckIn WHERE wRoomBookingRid = @pRoomBookingDetailRid;
+		
+			IF ISNULL(@sNewPrice, 0) != ISNULL(@sOldPrice, 0) OR ISNULL(@sNewCost, 0) != ISNULL(@sOldCost, 0)
+				THROW 50001, N'輸入金額及成本與總值不符', 1;
+		END
 		IF @sBeginTranCount = 0
 		BEGIN
 			BEGIN TRAN;
@@ -511,18 +549,17 @@ BEGIN
 			BEGIN
 				SET @pErrCode = 999;
 			END;
+		PRINT 'spa.ActionRoomBookingDetails';
 		SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 		PRINT @pErrMsg;
+		-- Write Log
+        EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 		IF @sBeginTranCount = 0
-			AND ( @xstate = 1
-				  OR @xstate = -1
-				)
-			BEGIN
-				-- transaction created within this sp
-				ROLLBACK;
-			END;
-			
-			-- Write Log
-		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+        BEGIN
+            IF (@xstate = 1 OR @xstate = -1) AND @@TRANCOUNT > 0
+                ROLLBACK;				
+        END;
+        ELSE
+            THROW;
 	END CATCH;
 END;

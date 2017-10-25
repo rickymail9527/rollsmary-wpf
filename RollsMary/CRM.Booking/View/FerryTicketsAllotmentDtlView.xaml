@@ -18,6 +18,7 @@
         <DockPanel.Resources>
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <providers:FerryTicketsServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
                 <providers:FerryRouteSuggestionProvider x:Key="FerryRouteSuggestionProvider" />
@@ -89,7 +90,7 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}">
-                                <Run Text="{x:Static lang:Lang.wTicketType}" />
+                                <Run Text="{x:Static lang:Lang.wFerryTicketType}" />
                                 <Run Foreground="Red" Text="*" />
                             </TextBlock>
                             <ComboBox
@@ -97,7 +98,7 @@
                                 Margin="5,0,0,0"
                                 DisplayMemberPath="Title"
                                 ItemsSource="{Binding TicketTypeLst}"
-                                SelectedValue="{Binding AllotmentsofFerryRecordResultData.wTicketType, Mode=TwoWay}"
+                                SelectedValue="{Binding AllotmentsofFerryRecordResultData.wTicketTypeCode, Mode=TwoWay}"
                                 SelectedValuePath="Key" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
@@ -110,7 +111,7 @@
                                 Margin="5,0,0,0"
                                 DisplayMemberPath="Title"
                                 ItemsSource="{Binding FerryClassLst}"
-                                SelectedValue="{Binding AllotmentsofFerryRecordResultData.wFerryClass, Mode=TwoWay}"
+                                SelectedValue="{Binding AllotmentsofFerryRecordResultData.wFerryClassCode, Mode=TwoWay}"
                                 SelectedValuePath="Key" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
@@ -216,7 +217,7 @@
                                 Margin="5,0,0,0"
                                 DisplayMemberPath="Title"
                                 ItemsSource="{Binding StatusLst}"
-                                SelectedValue="{Binding AllotmentsofFerryRecordResultData.wAllotmentStatus, Mode=TwoWay}"
+                                SelectedValue="{Binding AllotmentsofFerryRecordResultData.wAllotmentStatusCode, Mode=TwoWay}"
                                 SelectedValuePath="Key" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
@@ -254,13 +255,13 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}">
-                                <Run Text="{x:Static lang:Lang.wTicketType}" />
+                                <Run Text="{x:Static lang:Lang.wFerryTicketType}" />
                             </TextBlock>
                             <TextBlock
                                 Width="220"
                                 Margin="5,0,0,0"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding AllotmentsofFerryRecordResultData.wTicketType}" />
+                                Text="{Binding AllotmentsofFerryRecordResultData.wTicketTypeCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}">
@@ -270,7 +271,7 @@
                                 Width="220"
                                 Margin="5,0,0,0"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding AllotmentsofFerryRecordResultData.wFerryClass}" />
+                                Text="{Binding AllotmentsofFerryRecordResultData.wFerryClassCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_CLASS'}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}">
@@ -300,7 +301,7 @@
                                 Width="220"
                                 Margin="5,0,0,0"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding AllotmentsofFerryRecordResultData.wTicketNo}" />
+                                Text="{Binding AllotmentsofFerryRecordResultData.wAllotmentTicketNo}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}">
@@ -325,7 +326,7 @@
                                 Width="220"
                                 Margin="5,0,0,0"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding AllotmentsofFerryRecordResultData.wCurrency}" />
+                                Text="{Binding AllotmentsofFerryRecordResultData.wCurrCode}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsAddMode, Converter={StaticResource InverseVisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}">
@@ -335,7 +336,7 @@
                                 Width="220"
                                 Margin="5,0,0,0"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding AllotmentsofFerryRecordResultData.wAllotmentStatus, Mode=TwoWay}" />
+                                Text="{Binding AllotmentsofFerryRecordResultData.wAllotmentStatusCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_STATUS', Mode=TwoWay}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsRemarkVisible, Converter={StaticResource InverseVisiblityConverter}}">
                             <TextBlock Style="{StaticResource LabelStyle}">

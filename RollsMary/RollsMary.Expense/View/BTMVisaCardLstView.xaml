@@ -70,9 +70,9 @@
                                                     Header="{x:Static lang:Lang.wCardCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wHolderCName}" 
                                                     Header="{x:Static lang:Lang.txtHolderCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDay,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDay,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
                                                     Header="{x:Static lang:Lang.global_txtBirthDay}" />
-                        <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" 
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.global_txtTypeCode}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding wIdNo}" 
                                                     Header="{x:Static lang:Lang.wIDNo}" />
@@ -88,7 +88,7 @@
                                                     Header="{x:Static lang:Lang.wCashBal}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCreditType}" 
                                                     Header="{x:Static lang:Lang.txtCreditType}" />-->
-                        <!--<GridViewColumn DisplayMemberBinding="{Binding wExpireDate,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wExpireDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
                                                     Header="{x:Static lang:Lang.txtExpireDate}" />-->
                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 

@@ -1,24 +1,27 @@
 ﻿using CRM.Data.DataContext.BookingDataContext;
 using CRM.Data.DataContext.OtherDataContext;
+using CRM.Data.RequestModels.Booking;
+using Newtonsoft.Json;
 using NUnit.Framework;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 
 namespace CRM.Data.Infos.Booking.Tests {
     [TestFixture()]
-    public class CRM_BookingInfoTests {
+    public class BookingInfoTests {
         private List<TestCaseModel> __testCaseList = null;
         private BookingInfo __info = null;
 
         [OneTimeSetUp]
         public void Setup() {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM");
-            RollsMary.UnitTest.Data.Repository.InitRepository("ROLLSMARY");
-            //if (__testCaseList == null)
-            //    __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Booking", "CRM");
+            
+            if (__testCaseList == null)
+                __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Booking", "CRM");
 
             if (__info == null)
                 __info = new BookingInfo();
@@ -506,11 +509,24 @@ namespace CRM.Data.Infos.Booking.Tests {
 
         [Test()]
         public void GetBookingFerryLstTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingFerryLst").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetBookingFerryLstResult> _rtnList = __info.GetBookingFerryLst(JsonConvert.DeserializeObject<GetBookingFerryRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));                    
+            }            
+
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetBookingFerryLstResult)),
                             RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetBookingFerryLst", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
         //[Test()]

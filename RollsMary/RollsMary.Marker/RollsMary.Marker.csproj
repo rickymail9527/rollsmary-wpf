@@ -262,15 +262,6 @@
     <None Include="Service References\MarkerService\MarkerService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarkerService\MarkerService71.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarkerService\MarkerService72.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarkerService\MarkerService77.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MarkerService\MarkerService8.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -352,10 +343,10 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetChipTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCreditTranPresetByAgentCodeInRp3.datasource">
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCreditTranPresetByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCreditTranPresetByRowIDRp3.datasource">
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCreditTranPresetByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCreditTran_ByKeyRp.datasource">
@@ -391,10 +382,7 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUPenalty_Grp_FirstRow_MarkerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUTranSource_ByGuidRp3.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUTranSource_ByGuidRp4.datasource">
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUTranSource_ByGuidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUTran_ByCageRp.datasource">
@@ -460,13 +448,10 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetVwIOUTran_ByRowIDOutStandingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetCreditTranPresetRp1.datasource">
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetCreditTranPresetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetIOUBonusWorkListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetIOUTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetTelebetTranDtlRp.datasource">
@@ -501,6 +486,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="ViewModel\Popup\" />
+    <Folder Include="View\Popup\" />
+  </ItemGroup>
+  <ItemGroup>
     <WCFMetadataStorage Include="Service References\MarkerService\" />
   </ItemGroup>
   <ItemGroup>
@@ -517,10 +506,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="ViewModel\Popup\" />
-    <Folder Include="View\Popup\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

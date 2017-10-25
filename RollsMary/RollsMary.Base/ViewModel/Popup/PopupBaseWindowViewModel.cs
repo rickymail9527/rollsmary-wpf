@@ -23,6 +23,7 @@ namespace RollsMary.Base.ViewModel.Popup {
     /// </summary>
     public class PopupBaseWindowViewModel : ViewModelBase {
         private string ChildTypeKey = "";
+        private bool _isMouseDown = false;
 
         public override void Cleanup() {
             Variable.StaticPropertyChanged -= Variable_GlobalPropertyChanged;
@@ -514,7 +515,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                 ((ViewModelBase)m.pView.DataContext).ParamIn = m.pParam;
                 ((ViewModelBase)m.pView.DataContext).PopupAuthorized(m.pAuthorized);
                 //((ViewModelBase)m.pView.DataContext).Preload();
-                PageTitle = ((ViewModelBase)m.pView.DataContext).TitleName;
+                if (String.IsNullOrEmpty(m.pTitleBarText))
+                    PageTitle = ((ViewModelBase)m.pView.DataContext).TitleName;
+                else
+                    PageTitle = m.pTitleBarText;
+
                 //var flag = CurrentView.GetType().Name;
                 //因為pScrollBarVisibility Default Value沒有起作用，所以暫時改為GetType的方式
                 ScrollBarVisibility = m.pScrollBarVisibility;

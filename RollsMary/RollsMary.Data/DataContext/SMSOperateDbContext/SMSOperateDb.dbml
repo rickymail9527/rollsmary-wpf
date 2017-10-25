@@ -219,4 +219,19 @@
       <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetOpSMSShareTotalAmt" Method="GetOpSMSShareTotalAmt">
+    <Parameter Name="pTemplateType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pOperateTranDtlRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCurrentSectionNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pIsUpdateRatio" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="GetOpSMSShareTotalAmtResult">
+      <Column Name="wOperateTranCompRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalRollingHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLossHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

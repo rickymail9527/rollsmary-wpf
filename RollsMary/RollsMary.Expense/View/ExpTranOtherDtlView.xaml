@@ -9,6 +9,7 @@
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
@@ -34,9 +35,10 @@
 
                     <StackPanel x:Name="spCurDateTime" Orientation="Horizontal" Margin="5" Visibility="{Binding IsEdit, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock Text="{x:Static lang:Lang.wDate}" Style="{StaticResource LabelStyle}" />
-                        <TextBox x:Name="tbCurDateTime" Text="{Binding Path=BFTranDtlResult.wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" MinWidth="120" IsEnabled="False"/>
+                        <TextBox x:Name="tbCurDateTime" Text="{Binding Path=BFTranDtlResult.wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" MinWidth="120" IsEnabled="False"/>
                         <TextBlock Text="{x:Static lang:Lang.typeSYSTEM_Core}" Margin="10,0,0,0" Style="{StaticResource LabelStyle}"/>
-                        <TextBox x:Name="tbSystem" Text="{Binding BFTranDtlResult.wSettleTranNo,Converter={StaticResource StringNotEmptyToYNConverter}}" Width="30" IsEnabled="False"/>
+                        <TextBox x:Name="tbSystem" Text="{Binding BFTranDtlResult.wSettleTranNo,
+                            Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Static system:String.Empty}}" Width="30" IsEnabled="False"/>
                     </StackPanel>
 
                     <StackPanel Margin="5" Orientation="Horizontal">
@@ -73,7 +75,7 @@
                                 <!--<GridViewColumn DisplayMemberBinding="{Binding}"  Header="{x:Static lang:Lang.wComp}" />-->
                                 <GridViewColumn DisplayMemberBinding="{Binding wCageCName}"  Header="{x:Static lang:Lang.wComp}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wDrinkGrpStr}"  Header="{x:Static lang:Lang.wDrinkGrp}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                     Header="{x:Static lang:Lang.wCurrCode}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wOutstandingBFExpAmt}"  Header="{x:Static lang:Lang.txtExpAmount}" />
                             </GridView>

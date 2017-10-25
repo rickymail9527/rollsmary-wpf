@@ -14,9 +14,9 @@ namespace RollsMary.Share.Helper.Converters {
                     break;
 
                 case "N":
-					retValue = Lang.global_txtNo;
-					break;
-				default:
+                    retValue = Lang.global_txtNo;
+                    break;
+                default:
                     retValue = "";
                     break;
             }

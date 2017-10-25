@@ -52,10 +52,6 @@
         </DockPanel.Resources>
 
         <StackPanel DockPanel.Dock="Top">
-            <StackPanel.Resources>
-                <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
-            </StackPanel.Resources>
-
             <StackPanel Orientation="Horizontal">
                 <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
                     <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">

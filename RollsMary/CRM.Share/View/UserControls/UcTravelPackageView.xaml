@@ -46,7 +46,7 @@
                                     Width="160"
                                     Style="{StaticResource LabelStyle}"
                                     Text="{x:Static lang:Lang.wUseTravelPackage}" />
-                                <CheckBox Width="220" IsChecked="{Binding IsUseTravelPackage}" />
+                                <CheckBox Margin="0,0,200,0" IsChecked="{Binding IsUseTravelPackage}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Visibility="{Binding IsUseTravelPackage, Converter={StaticResource VisiblityConverter}}">
                                 <TextBlock Width="160" Style="{StaticResource LabelStyle}">

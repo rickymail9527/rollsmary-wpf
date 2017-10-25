@@ -1,5 +1,4 @@
-﻿using AcsFabric.Data.Helper;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Operate.OperateDbService;
@@ -8,7 +7,6 @@ using RollsMary.Operate.View;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.Operate;
 using RollsMary.Share.Resources;
@@ -18,7 +16,6 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-using System.Xml.Linq;
 
 namespace RollsMary.Operate.ViewModel {
     /// <summary>
@@ -73,7 +70,7 @@ namespace RollsMary.Operate.ViewModel {
         public override bool Before_SearchCommand() {
             SearchStr = _spvm.GetSearchStr();
             string _fileName = _spvm.UcPhotoUploadVM.wFilePath;
-            if (string.IsNullOrEmpty(_fileName) && string.IsNullOrEmpty(_spvm.wText1.Trim())) {
+            if (string.IsNullOrEmpty(_fileName) && string.IsNullOrEmpty(_spvm.wText1.Trim()) && string.IsNullOrEmpty(_spvm.wText2.Trim())) {
                 ShowMessage(DialogType.Information, Lang.global_msgInfMOneEntryAtLeastRequired);
                 InitControl();
                 return false;
@@ -120,11 +117,14 @@ namespace RollsMary.Operate.ViewModel {
                         pText_Text = Lang.wTranNo
                     });
 
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 2, pText_Text = Lang.wNickName, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+
                     //瀏覽
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcPhotoUpload,
                         pVisibility = true,
-                        pSeq = 2,
+                        pSeq = 3,
                         pUcPhotoUploadVM_Title = Lang.txtCustomerPhoto,
                         pParentPanel = ParentPanel.NormalPanel
 
@@ -456,6 +456,7 @@ namespace RollsMary.Operate.ViewModel {
             GetOperateTranDtl_ByCustomerListRt _rt = new GetOperateTranDtl_ByCustomerListRt() {
                 pCustomerList = _rowIDLst.ToArray(),
                 pRefNo = pRefNo,//_spvm.wText1,
+                pNickName = _spvm.wText2,
                 bPageNum = _UcPagerVM.PageNum,
                 bPageSize = _UcPagerVM.PageSize,
                 bSort = _UcPagerVM.SortParam
@@ -546,50 +547,11 @@ namespace RollsMary.Operate.ViewModel {
 
                 string strExtend = string.Format("pReport={0}&pRefNo={1}",
                                                 "OPERATETRANCUSTENQUIRYRPT", _refNoLst);
-                Call_ExcelExport(strExtend, base.FunctionCd);
+                Call_ExcelExport_OperateDb(strExtend, base.FunctionCd);
             }
         }
 
-        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
-            string _taskKey = Variable.Get_IncrementTaskKey("Report");
-            bool _isNoData = false;
-            GetExcelExportRp _grp = new GetExcelExportRp();
 
-            try {
-                GenAccessTokenRp _rp = await __repositoryDb.GenAccessToken(pParam);
-
-                if (_rp == null) return;
-                if (_rp.msg == ConstantString.STR_OK) {
-                    this.IsBusy = true;
-                    SetTaskInProgress(true, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, null, "", "", null);
-                    _grp = await __repositoryDb.GetExcelExport(_rp.bToken);
-                    if (_grp.msg == "OK") {
-                        if (_grp.pData == null || _grp.pData.Length == 0) {
-                            _isNoData = true;
-                            throw new RollsMary.Share.Helper.CustomException(Lang.global_msgNoRecord);
-                        }
-
-                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
-                    } else {
-                        _isNoData = true;
-                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
-                    }
-                } else {
-                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
-                }
-            } catch (RollsMary.Share.Helper.CustomException _ce) {
-                _isNoData = true;
-                ShowMessage(_ce.dialogType, _ce.Message);
-            } catch (Exception ex) {
-                _isNoData = true;
-                throw ex;
-            } finally {
-                this.IsBusy = false;
-                bool _isShowMsg = (_isNoData) ? false : true;
-                bool _isRemoveProgress = (_isNoData) ? true : false;
-                SetTaskInProgress(false, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, new ModelBase() { bData = _grp.pData, bFunctionCd = pFunctionCd, bActionType = ActionType.EXPORT }, "RollsMary.Report.dll", "RollsMary.Report.View.ReportOperationView", null, _isRemoveProgress, _isShowMsg);
-            }
-        }
         #endregion
     }
 }

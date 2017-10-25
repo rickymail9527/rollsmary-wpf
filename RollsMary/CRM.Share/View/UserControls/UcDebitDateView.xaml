@@ -10,8 +10,7 @@
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                </ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary.MergedDictionaries />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <!--<uc:UcBusyCtrl x:Key="BusyCtrl" />-->
@@ -37,11 +36,12 @@
                                 x:Name="sp"
                                 Margin="0,0,0,5"
                                 IsEnabled="{Binding IsExpenseDateEnable}"
-                                Orientation="Horizontal">
+                                Orientation="Horizontal"
+                                Visibility="{Binding IsRestaurant, Converter={convert:ValueToVisibilityConverter IsInverse=True}}">
                                 <TextBlock
                                     Width="160"
                                     Style="{StaticResource LabelStyle}"
-                                    Visibility="{Binding IsRestaurant, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                    Visibility="{Binding IsRestaurant, Converter={convert:ValueToVisibilityConverter IsInverse=True}}">
                                     <Run Text="{x:Static lang:Lang.txtExpenseDateTime}" />
                                 </TextBlock>
                                 <TextBlock
@@ -58,12 +58,13 @@
                             <StackPanel
                                 Margin="0,0,0,5"
                                 IsEnabled="{Binding IsDebitDateEnable}"
-                                Orientation="Horizontal">
+                                Orientation="Horizontal"
+                                Visibility="{Binding IsRestaurant, Converter={convert:ValueToVisibilityConverter IsInverse=True}}">
                                 <TextBlock
                                     Width="160"
                                     Style="{StaticResource LabelStyle}"
                                     Text="{x:Static lang:Lang.txtDebitDate}"
-                                    Visibility="{Binding IsRestaurant, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                    Visibility="{Binding IsRestaurant, Converter={convert:ValueToVisibilityConverter IsInverse=True}}" />
                                 <TextBlock
                                     Width="160"
                                     Style="{StaticResource LabelStyle}"

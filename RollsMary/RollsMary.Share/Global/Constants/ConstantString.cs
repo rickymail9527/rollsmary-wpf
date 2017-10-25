@@ -186,6 +186,7 @@ namespace RollsMary.Share.Global.Constants {
         public const string STR_AMT_FORMAT_TWO = "#,##0.00";//two digit
         public const string STR_TWO_FORMAT = "#.##";//顯示decimal 小數點后兩位
         public static readonly string STR_AMT_FORMAT10k = string.Format("#,##0.#### {0}", Lang.global_txt10k);
+        public static readonly string STR_AMT_FORMAT10k_EXT = string.Format("#,##0.#### ({0})", Lang.global_txt10k);
         public static readonly string STR_AMT_FORMAT100M = string.Format("#,##0.#### {0}", Lang.txtHundredm);
 
 

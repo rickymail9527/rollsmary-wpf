@@ -17,6 +17,7 @@ namespace RollsMary.TeleBet.Service {
         Task<GetCustomerTelebetTran_TelebetRp> GetCustomerTelebetTran_Telebet(GetCustomerTelebetTran_TelebetRt pRt);
 
         Task<GetCustomerTelbRp> GetCustomerTelb(GetCustomerTelbRt pRt);
+        Task<GetCustomerTelbInfoRp> GetCustomerTelbInfo(GetCustomerTelbInfoRt pRt);
 
         Task<GetCustomerTelbV2Rp> GetCustomerTelbV2(GetCustomerTelbV2Rt pRt);
         Task<GetTelebetTranInfoRp> GetTelebetTranInfo(GetTelebetTranInfoRt pRt);
@@ -30,7 +31,7 @@ namespace RollsMary.TeleBet.Service {
         Task<GetPropsChipTranRp> GetPropsChipTran(GetPropsChipTranRt pRt);
         Task<GetTelebetRollingRequestRp> GetTelebetRollingRequest(GetTelebetRollingRequestRt pRt);
 
-        Task<SetProcessTelebetTranRp> SetProcessTelebetTran(GetTelebetTranInfoResult pData, char pActionType);
+        Task<SetProcessTelebetTranRp> SetProcessTelebetTran(GetTelebetTranInfoResult pData, string pIsEasyBetFlow, char pActionType);
 
         Task<SetPropsChipTranRp> SetPropsChipTran(GetPropsChipTranResult pData, char pActionType);
         Task<SetTelebetRollingRequestRp> SetTelebetRollingRequest(GetTelebetRollingRequestResult pData, char pActionType);
@@ -86,5 +87,12 @@ namespace RollsMary.TeleBet.Service {
         Task<GetTelebetTranDtlLst_TelebetRp> GetTelebetTranDtlLst_Telebet(GetTelebetTranLst_TelebetRt pRt);
         Task<SCMv2APIRespModel> CallPreFundInComplete(CallPreFundInCompleteRt pRt);
         Task<SetTelebetExchangeRp> SetTelebetExchangeAsync(SetTelebetExchangeRt pRt);
+        Task<SCMv2APIRespModel> CallPreFundInUpdate(long pTelebetTranDtlRowID, decimal pAmount);
+        GetBPlayCommRp GetBPlayComm(GetBPlayCommRt pRt);
+        Task<GetBPlayCommRp> GetBPlayCommAsync(GetBPlayCommRt pRt);
+
+        Task<SetTelebetFundOutRp> SetTelebetFundOutAsync(SetTelebetFundOutRt pRt);
+
+        Task<SCMv2APIRespModel> PreFundOutCompleteAsync(PreFundOutCompleteRt pRt);
     }
 }

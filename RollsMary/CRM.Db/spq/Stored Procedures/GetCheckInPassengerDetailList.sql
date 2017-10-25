@@ -37,9 +37,14 @@ AS
                                         pd.wAirTicketBookingRid ,
                                         pd.wClientTicketNo ,
                                         pd.wAirlineId ,
-                                        pd.wDepartFlightNo ,
+                                        --pd.wDepartFlightNo ,
+										ecis.wFlightNo AS wDepartFlightNo,
                                         pd.wTakeOffDt ,
-                                        pd.wDestination ,
+                                        --pd.wDestination ,
+										CASE WHEN @pwLangCd = 'en-gb'
+                                             THEN mA.wCode+','+ mA.wEName+','+lup.wTitle
+                                             ELSE mA.wCode+','+mA.wCName+','+lup.wTitle
+                                        END AS wDestination ,	
                                         pd.wPrivatePlaneBookingId ,
                                         pd.wClientBookingId ,
                                         wAgentCodeIn = pd.wRequesterAcc ,
@@ -102,6 +107,9 @@ AS
                                         INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = pd.wRequesterAcc
                                         LEFT JOIN dbo.eTicketCollection etc ON etc.wBookingRid = pd.wBookingRid
                                         LEFT JOIN RollsMary.dbo.[mUsr] (NOLOCK) mUpdUsr ON [mUpdUsr].RowID = pd.[wUpdBy]
+										LEFT JOIN dbo.mAirport mA on mA.RowID= ecis.wDestination
+										INNER JOIN mLookUp lup ON lup.wCode = mA.wCity
+                                          AND lup.wType = 'CITY' AND lup.wLangCd = @pwLangCd
                                WHERE    pd.wType = @pwType
                                         AND pd.wType != ''
                                         AND ( @pwStatus = ''

@@ -59,7 +59,9 @@ AS
                                 END AS wUpdByCName ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
                                      ELSE crusr.wCName
-                                END AS wCreatedByCName
+                                END AS wCreatedByCName,
+								ISNULL(gt.wReasonCd,'') AS wReasonCd, 
+								ISNULL(gt.wIsReceived, 'N') AS wIsReceived
                        FROM     [CRM].[dbo].eBookingVisa ebv
                                 INNER JOIN dbo.eBooking eb ON eb.RowID = ebv.wBookingRid
                                 INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
@@ -72,12 +74,12 @@ AS
                                                     SUM(wCost) AS wCost
                                             FROM    dbo.ePassengerDetails (NOLOCK)
                                             WHERE   wStatus = 'A'
-                                                    AND wPassengerBookingStatus IN (
-                                                    'P', 'C', 'RF' )
+                                                    AND wPassengerBookingStatus IN ( 'P', 'C', 'RF' )
                                             GROUP BY wBookingRid
                                           ) PSDAMT ON PSDAMT.wBookingRid = ebv.wBookingRid
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ebv.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ebv.wCrtBy
+								LEFT JOIN dbo.eGift gt ON gt.wRefBookingRid = ebv.wBookingRid
                        WHERE    ( @pBookingStatus = ''
                                   OR @pBookingStatus IS NULL
                                   OR @pBookingStatus = ebv.wBookingStatus

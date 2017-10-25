@@ -20,6 +20,10 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstV2.Add(new Option() { Key = "EXCHANGE", Title = Lang.action_EXCHANGE_type });
             __lstV2.Add(new Option() { Key = "ROLLBACK", Title = Lang.txtCancelExchange });
             __lstV2.Add(new Option() { Key = "ROLLING", Title = Lang.txtRollingExchange });
+            __lstV2.Add(new Option() { Key = "ROLLING", Title = Lang.txtRollingExchange });
+            __lstV2.Add(new Option() { Key = "ROLLING", Title = Lang.txtRollingExchange });
+            __lstV2.Add(new Option() { Key = "FUND_OUT", Title = Lang.txtFundOut });
+            __lstV2.Add(new Option() { Key = "FUND_OUT_PROCESS", Title = Lang.txtFundOutProcess });
         }
 
         public static List<Option> Options { get { return __lst; } }

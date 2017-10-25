@@ -601,13 +601,14 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
-        public async Task<GetRemarkRp> GetRemarkAsync(long? pCustWinLossTranRID, string pRemarkType, int pPageSize, int pPageNum) {
+        public async Task<GetRemarkRp> GetRemarkAsync(long? pCustWinLossTranRID, string pRemarkType, string pInputType, int pPageSize, int pPageNum) {
             GetRemarkRp _rtn = new GetRemarkRp();
             using (var _client = CreateClient()) {
                 try {
                     GetRemarkRt _rt = new GetRemarkRt() {
                         pCustWinLossTranRID = pCustWinLossTranRID,
                         pRemarkType = pRemarkType,
+                        pInputType = pInputType,
                         bPageSize = pPageSize,
                         bPageNum = pPageNum
                     };
@@ -620,13 +621,14 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
-        public GetRemarkRp GetRemark(long? pCustWinLossTranRID, string pRemarkType, int pPageSize, int pPageNum) {
+        public GetRemarkRp GetRemark(long? pCustWinLossTranRID, string pRemarkType, string pInputType, int pPageSize, int pPageNum) {
             GetRemarkRp _rtn = new GetRemarkRp();
             using (var _client = CreateClient()) {
                 try {
                     GetRemarkRt _rt = new GetRemarkRt() {
                         pCustWinLossTranRID = pCustWinLossTranRID,
                         pRemarkType = pRemarkType,
+                        pInputType = pInputType,
                         bPageSize = pPageSize,
                         bPageNum = pPageNum
                     };
@@ -1253,5 +1255,94 @@ namespace RollsMary.Place.Service {
 
             return _rtn;
         }
+
+        public async Task<GetCustomerMemberClub_CompanyRp> GetCustomerMemberClub_CompanyAsync(GetCustomerMemberClub_CompanyRt pRt) {
+            GetCustomerMemberClub_CompanyRp _rtn = new GetCustomerMemberClub_CompanyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCustomerMemberClub_CompanyAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCustWinLossTableStaffLstRp> GetCustWinLossTableStaffLstAsync(GetCustWinLossTableStaffLstRt pRt) {
+            GetCustWinLossTableStaffLstRp _rtn = new GetCustWinLossTableStaffLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCustWinLossTableStaffLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetCustWinLossTableStaffRp> SetCustWinLossTableStaff(SetCustWinLossTableStaffRt pRt) {
+            SetCustWinLossTableStaffRp _rp = new SetCustWinLossTableStaffRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetCustWinLossTableStaffAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<SetBaseRp> UpdateCustWinLossRemark_CopyAll(UpdateCustWinLossRemark_CopyAllRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.UpdateCustWinLossRemark_CopyAllAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<SetBaseRp> SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetProcessMDContactNotesAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rp;
+        }
+
+
+        public async Task<GetRollTranInForPlaceByCageV2Rp> GetRollTranInForPlaceByCageV2(GetRollTranInForPlaceByCageV2Rt pRt) {
+            GetRollTranInForPlaceByCageV2Rp _rtn = new GetRollTranInForPlaceByCageV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollTranInForPlaceByCageV2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCustWinLossTranByCompV2Rp> GetCustWinLossTranByCompV2(GetCustWinLossTranByCompV2Rt pRt) {
+            GetCustWinLossTranByCompV2Rp _rtn = new GetCustWinLossTranByCompV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCustWinLossTranByCompV2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }

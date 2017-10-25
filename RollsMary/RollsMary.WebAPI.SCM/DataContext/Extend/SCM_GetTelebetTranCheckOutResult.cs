@@ -9,11 +9,5 @@ namespace RollsMary.WebAPI.SCM.DataContext {
             get { return _ZoneCD ?? ""; }
             set { _ZoneCD = value; }
         }
-        private decimal _wAgentTotCustCurTableBal;
-        [DataMember]
-        public decimal wAgentTotCustCurTableBal {
-            get { return _wAgentTotCustCurTableBal; }
-            set { _wAgentTotCustCurTableBal = value; }
-        }
     }
 }

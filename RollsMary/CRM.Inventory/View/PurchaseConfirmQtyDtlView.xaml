@@ -18,7 +18,6 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <converter:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
                 <Style x:Key="flatButton" TargetType="Button">
                     <Setter Property="Template">
                         <Setter.Value>
@@ -87,7 +86,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                    <CheckBox IsChecked="{Binding wIsSerialItem, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False"></CheckBox>
+                                                    <CheckBox IsChecked="{Binding wIsSerialItem, Converter={converter:BoolYNConverter}}" IsEnabled="False"></CheckBox>
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -103,7 +102,7 @@
                                                           Foreground="{StaticResource Brush_Data_Text}"
                                                           MinWidth="70"
                                                           Text="{Binding wConfirmQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}"
-                                                          IsEnabled="{Binding wIsSerialItem, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='N'}"/>
+                                                          IsEnabled="{Binding wIsSerialItem, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter='N'}"/>
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>

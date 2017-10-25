@@ -90,7 +90,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Content="{x:Static lang:Lang.global_txtSave}" Command="{Binding Path=DataContext.SaveGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-    CommandParameter="{Binding}" Visibility="{Binding wIsEditByUser,Converter={StaticResource ShowMatchedStrConverter},ConverterParameter='|1|'}"/>
+    CommandParameter="{Binding}" Visibility="{Binding wIsEditByUser,Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='|1|'}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>-->

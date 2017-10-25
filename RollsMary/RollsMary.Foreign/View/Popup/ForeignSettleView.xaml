@@ -11,9 +11,13 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:behav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
        
     <DockPanel>
+        <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top" Margin="10">
             <DatePicker x:Name="wDate" Style="{StaticResource DatePickerStyle}" />
             <CheckBox Width="100" IsChecked="{Binding DeleteSettle, Converter={StaticResource CheckBoxValConverter}}" Margin="0,5,0,0" Content="{x:Static lang:Lang.txtSettleDelete}" Visibility="{Binding IsDeleteVis}"/>

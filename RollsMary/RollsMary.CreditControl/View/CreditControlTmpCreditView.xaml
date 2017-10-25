@@ -10,6 +10,7 @@
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
@@ -19,7 +20,7 @@
             <Setter Property="Width" Value="100" />
             <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=IsSelected}"/>
         </Style>
-
+        <converter:AmountConvertor x:Key="AmountConvertor" />
     </local:BaseCore.Resources>
     <StackPanel Margin="0,0,0,30">
         <StackPanel>
@@ -40,11 +41,11 @@
 
                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal" >
                     <TextBlock Text="{x:Static lang:Lang.wCreditTmpAmt}" Style="{StaticResource LabelStyle}" />
-                    <b:TextBoxEx MinWidth="80" Text="{Binding wCreditTmpAmt, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <b:TextBoxEx MinWidth="80" Text="{Binding wCreditTmpAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 </StackPanel>
                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal" >
                     <TextBlock Text="{x:Static lang:Lang.wCreditMarker}" Style="{StaticResource LabelStyle}" />
-                    <b:TextBoxEx MinWidth="80" Text="{Binding wCreditMarker, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <b:TextBoxEx MinWidth="80" Text="{Binding wCreditMarker, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 </StackPanel>
                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                     <TextBlock Text="{x:Static lang:Lang.wCreditLimitDate}" Style="{StaticResource LabelStyle}" />

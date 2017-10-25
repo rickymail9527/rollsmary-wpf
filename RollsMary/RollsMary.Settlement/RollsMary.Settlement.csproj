@@ -72,6 +72,7 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Converters\StatusSymbolConverter.cs" />
     <Compile Include="Model\ErrorMessageLstViewResult.cs" />
     <Compile Include="Model\GetSettleItemDrinkSetResult.cs" />
     <Compile Include="Model\GetSettleTranComplexLstResult.cs" />
@@ -469,9 +470,6 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranLstRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranOutStandingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -484,19 +482,10 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranTransferLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranTransferLstRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranTransfer_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranTransfer_ByRowIDRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTran_ByGuidRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTran_ByGuidRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTran_ByRowIDRp.datasource">
@@ -667,7 +656,7 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranDtlSumRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranExpenseRp1.datasource">
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranExpenseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranInstantBySettleTranNoRp.datasource">
@@ -747,21 +736,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService121.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService2.xsd">

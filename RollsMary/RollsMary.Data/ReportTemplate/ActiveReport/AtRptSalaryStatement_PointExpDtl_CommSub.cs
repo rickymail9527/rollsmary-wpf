@@ -1,11 +1,9 @@
-﻿using System;
-using System.Drawing;
-using System.Collections.Generic;
+﻿using DataDynamics.ActiveReports;
 using DataDynamics.ActiveReports.Document;
 using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Resources;
-using DataDynamics.ActiveReports.DataSources;
-using DataDynamics.ActiveReports;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
@@ -14,7 +12,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// </summary>
     public partial class AtRptSalaryStatement_PointExpDtl_CommSub : DataDynamics.ActiveReports.ActiveReport {
         private string __LangCode = "zh-TW";
-
+        private List<GetRptLangResult> __LangList;
         public AtRptSalaryStatement_PointExpDtl_CommSub() {
             //
             // Required for Windows Form Designer support
@@ -33,28 +31,30 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
         }
 
-        public void SetParam(string _LangCode) {
+        public void SetParam(string _LangCode, List<GetRptLangResult> _LangList) {
             __LangCode = _LangCode;
+            __LangList = _LangList;
+            //if (__LangCode == "en-GB") {
+            //	txtDispatchCommission.DataField = "wEngHeaderStr";
+            //}
 
-			if (__LangCode == "en-GB") {
-				txtHeaderStr.DataField = "wEngHeaderStr";
-			}
+            BindingLangList();
+        }
 
-			BindingLangList();
-		}
+        private void BindingLangList() {
+            //txtTotalAmount.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalAmount").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtOriginalCurrency.Text = __RollLangList.Where(w => w.wFieldName == "txtOriginalCurrency").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtThisAccount.Text = __RollLangList.Where(w => w.wFieldName == "txtThisAccount").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtSubAgent.Text = __RollLangList.Where(w => w.wFieldName == "txtSubAgent").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtOverall.Text = __RollLangList.Where(w => w.wFieldName == "txtOverall").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtTotalRollingInHKD.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalRollingInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
 
-		private void BindingLangList() {
-			//txtTotalAmount.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalAmount").Select(s => s.wValue).FirstOrDefault() ?? "";
-			//txtOriginalCurrency.Text = __RollLangList.Where(w => w.wFieldName == "txtOriginalCurrency").Select(s => s.wValue).FirstOrDefault() ?? "";
-			//txtThisAccount.Text = __RollLangList.Where(w => w.wFieldName == "txtThisAccount").Select(s => s.wValue).FirstOrDefault() ?? "";
-			//txtSubAgent.Text = __RollLangList.Where(w => w.wFieldName == "txtSubAgent").Select(s => s.wValue).FirstOrDefault() ?? "";
-			//txtOverall.Text = __RollLangList.Where(w => w.wFieldName == "txtOverall").Select(s => s.wValue).FirstOrDefault() ?? "";
-			//txtTotalRollingInHKD.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalRollingInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtDispatchCommission.Text = __LangList.Where(w => w.wFieldName == "txtDispatchCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
 
-		}
+        }
 
-		private void ChangeOutputFormat(TextBox txb) {
-			if (txb == null || txb.Text == null) return;		
+        private void ChangeOutputFormat(TextBox txb) {
+            if (txb == null || txb.Text == null) return;
             if (__LangCode == "en-GB") {
                 txb.OutputFormat = "#,##0(TenK);-#,##0(TenK)";
             } else if (__LangCode == "ko-KR") {
@@ -65,23 +65,23 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 txb.OutputFormat = "#,##0(หมื่น);-#,##0(หมื่น)";
             }
         }
-		
-		private void detail_Format(object sender, EventArgs e) {
-			CheckField(tbHKDShareDtl_M);
-			CheckField(tbCNYShareDtl_M);
-			CheckField(tbHKDNonShareDtl_M);
-			CheckField(tbCNYNonShareDtl_M);
-			CheckField(tbPHPDtl_P);
-			CheckField(tbHKDDtl_P);
-			CheckField(tbCNYDtl_P);
-			CheckField(tbAUDDtl_A);
-			CheckField(tbHKDDtl_A);
-			CheckField(tbCNYDtl_A);
-			CheckField(tbKRWDtl_K);
-			CheckField(tbCNYDtl_K);
-			CheckField(tbHKDDtl_V);
-			CheckField(tbCNYDtl_V);
-		}
+
+        private void detail_Format(object sender, EventArgs e) {
+            CheckField(tbHKDShareDtl_M);
+            CheckField(tbCNYShareDtl_M);
+            CheckField(tbHKDNonShareDtl_M);
+            CheckField(tbCNYNonShareDtl_M);
+            CheckField(tbPHPDtl_P);
+            CheckField(tbHKDDtl_P);
+            CheckField(tbCNYDtl_P);
+            CheckField(tbAUDDtl_A);
+            CheckField(tbHKDDtl_A);
+            CheckField(tbCNYDtl_A);
+            CheckField(tbKRWDtl_K);
+            CheckField(tbCNYDtl_K);
+            CheckField(tbHKDDtl_V);
+            CheckField(tbCNYDtl_V);
+        }
 
         private void reportFooter1_Format(object sender, EventArgs e) {
 
@@ -129,21 +129,21 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //}
         }
 
-		private void CheckField(TextBox txb) {
-			if (txb == null || txb.Text == null) return;
-			string _text = txb.Text.ToString().Trim();
-			if (string.IsNullOrEmpty(_text) || _text == "(TenK)" || _text == "萬" || _text == "$" || _text == "0萬" || _text == "0$" || _text == "0") {
-				txb.Text = string.Empty;
-			} else {
-				if (_text.Contains("-")) {
-					txb.ForeColor = Color.Red;
-				} else {
-					txb.ForeColor = Color.Black;
-				}
-			}
-		}
+        private void CheckField(TextBox txb) {
+            if (txb == null || txb.Text == null) return;
+            string _text = txb.Text.ToString().Trim();
+            if (string.IsNullOrEmpty(_text) || _text == "(TenK)" || _text == "萬" || _text == "$" || _text == "0萬" || _text == "0$" || _text == "0") {
+                txb.Text = string.Empty;
+            } else {
+                if (_text.Contains("-")) {
+                    txb.ForeColor = Color.Red;
+                } else {
+                    txb.ForeColor = Color.Black;
+                }
+            }
+        }
 
-		private void pageHeader_Format(object sender, EventArgs e) {
+        private void pageHeader_Format(object sender, EventArgs e) {
 
 
         }
@@ -179,7 +179,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         private void groupHeader2_Format(object sender, EventArgs e) {
-			/*
+            /*
             txtTitleName.Text = GetRptTranslatedCode(__LangCode, "txtTitleName", "", txtTitleName.Text);
             txtNo.Text = GetRptTranslatedCode(__LangCode, "txtNo", ":", txtNo.Text);
             txtFullName.Text = GetRptTranslatedCode(__LangCode, "txtFullName", ":", txtFullName.Text);
@@ -249,6 +249,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             lblTotComm.Text = __LangDict["txtReceivable"];
             lblSymbolPaid.Text = __LangDict["txtPayable"];
             */
-		}
-	}
+        }
+    }
 }

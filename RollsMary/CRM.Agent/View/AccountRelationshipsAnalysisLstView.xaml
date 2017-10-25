@@ -18,9 +18,10 @@
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary.MergedDictionaries>                    
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
+                <convert:YesNoToStringConverter x:Key="YesNoToStringConverter" />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <Style x:Key="flatButton" TargetType="Button">
                     <Setter Property="Template">

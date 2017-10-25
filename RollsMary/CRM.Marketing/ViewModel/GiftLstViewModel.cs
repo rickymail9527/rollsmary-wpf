@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -78,6 +79,8 @@ namespace CRM.Marketing.ViewModel {
             }
             __GiftTypeKey = "";
             __statusKey = "";
+            __reasonCd = "";
+            __receivedKey = ' ';
             LoadData();
             base.Run_ResetCommand();
         }
@@ -96,7 +99,9 @@ namespace CRM.Marketing.ViewModel {
             if (__spvm.UcDateVM.wDate != null)
                 __dateKey = __spvm.UcDateVM.wDate.Value.Date;
 
-            __statusKey = __spvm.UcList4VM.Key;
+            __reasonCd = __spvm.UcList4VM.Key;
+            __receivedKey = Convert.ToChar(__spvm.UcList5VM.Key);
+            __statusKey = __spvm.UcList6VM.Key;
 
 
 
@@ -185,6 +190,23 @@ namespace CRM.Marketing.ViewModel {
                 Set(() => GiftTypeLst, ref __GiftTypeLst, value);
             }
         }
+
+        private ObservableCollection<Option> __GiftReasonLst;
+        public ObservableCollection<Option> GiftReasonLst {
+            get { return this.__GiftReasonLst; }
+            set {
+                Set(() => GiftReasonLst, ref __GiftReasonLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __ReceivedOptionLst;
+        public ObservableCollection<Option> ReceivedOptionLst {
+            get { return this.__ReceivedOptionLst; }
+            set {
+                Set(() => ReceivedOptionLst, ref __ReceivedOptionLst, value);
+            }
+        }
+
         private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
             get { return __statusLst; }
@@ -199,6 +221,8 @@ namespace CRM.Marketing.ViewModel {
         private string __GiftTypeKey = "";
         private string __statusKey = "";
         private string __deptCd = "";
+        private string __reasonCd = "";
+        private char __receivedKey = ' ';
         private string __serivceCouterKey = "";
         //private string __currencyKey = "";
         private DateTime? __dateKey;
@@ -212,6 +236,8 @@ namespace CRM.Marketing.ViewModel {
                     pReqCounterRid = string.IsNullOrEmpty(__serivceCouterKey) ? 0 : Func.ConvertStringToInt64(__serivceCouterKey),
                     pDeptCd = __deptCd,
                     pDate = __dateKey ?? Convert.ToDateTime("0001-01-01"),
+                    pReasonCd = __reasonCd,
+                    pIsReceived = __receivedKey,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageSize = UcPagerVM.PageSize,
@@ -326,6 +352,40 @@ namespace CRM.Marketing.ViewModel {
             }
 
         }
+        private void LoadGiftReason() {
+            IsBusy = true;
+            try {
+                ObservableCollection<Option> _GiftReasonLst = new ObservableCollection<Option>();
+                _GiftReasonLst.Add(new Option { Title = string.Empty, Key = "" });
+                if (SysInfo.mLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "GIFT_REASON").ToList())
+                        _GiftReasonLst.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                }
+                GiftReasonLst = _GiftReasonLst;
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+
+        }
+
+        private void LoadReceivedOptionLst() {
+            try {
+                DataList<Option> _receivedOptionLst = new DataList<Option>();
+                _receivedOptionLst.Add(new Option { Title = string.Empty, Key = " " });
+
+                if (CRMYesNoOptionLst.Options != null && CRMYesNoOptionLst.Options.Count() > 0) {
+                    foreach (Option _result in CRMYesNoOptionLst.Options)
+                        _receivedOptionLst.Add(_result);
+                }
+
+                ReceivedOptionLst = _receivedOptionLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
         private void LoadStatus() {
             IsBusy = true;
             try {
@@ -359,6 +419,8 @@ namespace CRM.Marketing.ViewModel {
                     LoadServiceCounter();
                     LoadDepartment();
                     LoadGiftType();
+                    LoadGiftReason();
+                    LoadReceivedOptionLst();
                     LoadStatus();
 
                     __spvm.SearchPanelModel.Add(
@@ -416,9 +478,34 @@ namespace CRM.Marketing.ViewModel {
                         });
 
                     __spvm.SearchPanelModel.Add(
+                     new SearchPanelModel {
+                         pControl = SearchControl.UcList4,
+                         pSeq = 6,
+                         pVisibility = true,
+                         pParentPanel = ParentPanel.NormalPanel,
+                         pUcList_ItemListName = Lang.txtGiftReason,
+                         pUcList_ItemList =  GiftReasonLst.ToList(),
+                         pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                         pUcList_ShowType = UcListShowType.ComboBox
+                     });
+
+                    
+                    __spvm.SearchPanelModel.Add(
+                   new SearchPanelModel {
+                       pControl = SearchControl.UcList5,
+                       pSeq = 7,
+                       pVisibility = true,
+                       pParentPanel = ParentPanel.NormalPanel,
+                       pUcList_ItemListName = Lang.wIsReceived,
+                       pUcList_ItemList = ReceivedOptionLst.ToList(),
+                       pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                       pUcList_ShowType = UcListShowType.ComboBox
+                   });
+
+                    __spvm.SearchPanelModel.Add(
                       new SearchPanelModel {
-                          pControl = SearchControl.UcList4,
-                          pSeq = 6,
+                          pControl = SearchControl.UcList6,
+                          pSeq = 8,
                           pVisibility = true,
                           pParentPanel = ParentPanel.NormalPanel,
                           pUcList_ItemListName = Lang.wStatus,

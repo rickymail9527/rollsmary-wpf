@@ -74,6 +74,18 @@
             this.txtAuOther = new DataDynamics.ActiveReports.Label();
             this.AuthSignData = new DataDynamics.ActiveReports.Picture();
             this.txtSignTitle = new DataDynamics.ActiveReports.Label();
+            this.wTelSMS_Roll_Auth = new DataDynamics.ActiveReports.TextBox();
+            this.label75 = new DataDynamics.ActiveReports.Label();
+            this.label76 = new DataDynamics.ActiveReports.Label();
+            this.wTelSMS_Auth = new DataDynamics.ActiveReports.TextBox();
+            this.label82 = new DataDynamics.ActiveReports.Label();
+            this.label83 = new DataDynamics.ActiveReports.Label();
+            this.wTelSMS_IOU_Auth = new DataDynamics.ActiveReports.TextBox();
+            this.label86 = new DataDynamics.ActiveReports.Label();
+            this.label87 = new DataDynamics.ActiveReports.Label();
+            this.textBox10 = new DataDynamics.ActiveReports.TextBox();
+            this.label88 = new DataDynamics.ActiveReports.Label();
+            this.label89 = new DataDynamics.ActiveReports.Label();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.txtHandledByName = new DataDynamics.ActiveReports.TextBox();
             this.txtApprovedByName = new DataDynamics.ActiveReports.TextBox();
@@ -209,6 +221,18 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtAuOther)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AuthSignData)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtSignTitle)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTelSMS_Roll_Auth)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label75)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label76)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTelSMS_Auth)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label82)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label83)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTelSMS_IOU_Auth)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label86)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label87)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label88)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label89)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtHandledByName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtApprovedByName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label3)).BeginInit();
@@ -349,8 +373,20 @@
             this.txtAuShopping,
             this.txtAuOther,
             this.AuthSignData,
-            this.txtSignTitle});
-            this.detail.Height = 4.435999F;
+            this.txtSignTitle,
+            this.wTelSMS_Roll_Auth,
+            this.label75,
+            this.label76,
+            this.wTelSMS_Auth,
+            this.label82,
+            this.label83,
+            this.wTelSMS_IOU_Auth,
+            this.label86,
+            this.label87,
+            this.textBox10,
+            this.label88,
+            this.label89});
+            this.detail.Height = 6.352666F;
             this.detail.KeepTogether = true;
             this.detail.Name = "detail";
             this.detail.NewPage = DataDynamics.ActiveReports.NewPage.After;
@@ -365,7 +401,7 @@
             this.txtAuthIdentity.Name = "txtAuthIdentity";
             this.txtAuthIdentity.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuthIdentity.Text = "";
-            this.txtAuthIdentity.Top = 2.6F;
+            this.txtAuthIdentity.Top = 4.491F;
             this.txtAuthIdentity.Visible = false;
             this.txtAuthIdentity.Width = 0.881F;
             // 
@@ -381,7 +417,7 @@
             this.label77.Name = "label77";
             this.label77.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label77.Text = "";
-            this.label77.Top = 2.8F;
+            this.label77.Top = 4.691F;
             this.label77.Width = 7.125F;
             // 
             // txtAuOtherData
@@ -393,7 +429,7 @@
             this.txtAuOtherData.Name = "txtAuOtherData";
             this.txtAuOtherData.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuOtherData.Text = "";
-            this.txtAuOtherData.Top = 2.399F;
+            this.txtAuOtherData.Top = 4.29F;
             this.txtAuOtherData.Visible = false;
             this.txtAuOtherData.Width = 0.881F;
             // 
@@ -406,7 +442,7 @@
             this.txtAuShoppingData.Name = "txtAuShoppingData";
             this.txtAuShoppingData.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuShoppingData.Text = "";
-            this.txtAuShoppingData.Top = 2.399F;
+            this.txtAuShoppingData.Top = 4.29F;
             this.txtAuShoppingData.Visible = false;
             this.txtAuShoppingData.Width = 0.89F;
             // 
@@ -419,7 +455,7 @@
             this.txtAuTicketData.Name = "txtAuTicketData";
             this.txtAuTicketData.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuTicketData.Text = "";
-            this.txtAuTicketData.Top = 2.3995F;
+            this.txtAuTicketData.Top = 4.2905F;
             this.txtAuTicketData.Visible = false;
             this.txtAuTicketData.Width = 0.89F;
             // 
@@ -432,7 +468,7 @@
             this.txtAuStoreData.Name = "txtAuStoreData";
             this.txtAuStoreData.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuStoreData.Text = "";
-            this.txtAuStoreData.Top = 2.3995F;
+            this.txtAuStoreData.Top = 4.2905F;
             this.txtAuStoreData.Visible = false;
             this.txtAuStoreData.Width = 0.89F;
             // 
@@ -445,7 +481,7 @@
             this.txtAuRoomData.Name = "txtAuRoomData";
             this.txtAuRoomData.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuRoomData.Text = "";
-            this.txtAuRoomData.Top = 2.3995F;
+            this.txtAuRoomData.Top = 4.2905F;
             this.txtAuRoomData.Visible = false;
             this.txtAuRoomData.Width = 0.89F;
             // 
@@ -458,7 +494,7 @@
             this.txtAuIOUData.Name = "txtAuIOUData";
             this.txtAuIOUData.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuIOUData.Text = "";
-            this.txtAuIOUData.Top = 2.3995F;
+            this.txtAuIOUData.Top = 4.2905F;
             this.txtAuIOUData.Visible = false;
             this.txtAuIOUData.Width = 0.89F;
             // 
@@ -471,7 +507,7 @@
             this.txtAuExpData.Name = "txtAuExpData";
             this.txtAuExpData.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuExpData.Text = "";
-            this.txtAuExpData.Top = 2.399F;
+            this.txtAuExpData.Top = 4.29F;
             this.txtAuExpData.Visible = false;
             this.txtAuExpData.Width = 0.89F;
             // 
@@ -484,7 +520,7 @@
             this.txtAuCommData.Name = "txtAuCommData";
             this.txtAuCommData.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuCommData.Text = "";
-            this.txtAuCommData.Top = 2.4F;
+            this.txtAuCommData.Top = 4.291F;
             this.txtAuCommData.Visible = false;
             this.txtAuCommData.Width = 0.89F;
             // 
@@ -813,7 +849,7 @@
             this.txtAuthItem.Style = "background-color: #CDBA88; font-family: PMingLiU; text-align: left; vertical-alig" +
     "n: middle";
             this.txtAuthItem.Text = "獲授權項目";
-            this.txtAuthItem.Top = 1.9F;
+            this.txtAuthItem.Top = 3.791F;
             this.txtAuthItem.Width = 7.125F;
             // 
             // txtAuComm
@@ -827,7 +863,7 @@
             this.txtAuComm.Name = "txtAuComm";
             this.txtAuComm.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuComm.Text = "取佣";
-            this.txtAuComm.Top = 2.2F;
+            this.txtAuComm.Top = 4.091001F;
             this.txtAuComm.Width = 0.89F;
             // 
             // txtAuExp
@@ -841,7 +877,7 @@
             this.txtAuExp.Name = "txtAuExp";
             this.txtAuExp.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuExp.Text = "簽單";
-            this.txtAuExp.Top = 2.1995F;
+            this.txtAuExp.Top = 4.0905F;
             this.txtAuExp.Width = 0.89F;
             // 
             // txtAuIOU
@@ -855,7 +891,7 @@
             this.txtAuIOU.Name = "txtAuIOU";
             this.txtAuIOU.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuIOU.Text = "簽貸款";
-            this.txtAuIOU.Top = 2.2F;
+            this.txtAuIOU.Top = 4.091001F;
             this.txtAuIOU.Width = 0.89F;
             // 
             // txtAuRoom
@@ -869,7 +905,7 @@
             this.txtAuRoom.Name = "txtAuRoom";
             this.txtAuRoom.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuRoom.Text = "取房";
-            this.txtAuRoom.Top = 2.2F;
+            this.txtAuRoom.Top = 4.091001F;
             this.txtAuRoom.Width = 0.89F;
             // 
             // txtAuStore
@@ -883,7 +919,7 @@
             this.txtAuStore.Name = "txtAuStore";
             this.txtAuStore.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuStore.Text = "取存碼";
-            this.txtAuStore.Top = 2.2F;
+            this.txtAuStore.Top = 4.091001F;
             this.txtAuStore.Width = 0.89F;
             // 
             // txtAuTicket
@@ -897,7 +933,7 @@
             this.txtAuTicket.Name = "txtAuTicket";
             this.txtAuTicket.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuTicket.Text = "取票";
-            this.txtAuTicket.Top = 2.2F;
+            this.txtAuTicket.Top = 4.091001F;
             this.txtAuTicket.Width = 0.89F;
             // 
             // txtAuShopping
@@ -911,7 +947,7 @@
             this.txtAuShopping.Name = "txtAuShopping";
             this.txtAuShopping.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuShopping.Text = "購物";
-            this.txtAuShopping.Top = 2.1995F;
+            this.txtAuShopping.Top = 4.0905F;
             this.txtAuShopping.Width = 0.89F;
             // 
             // txtAuOther
@@ -926,7 +962,7 @@
             this.txtAuOther.Name = "txtAuOther";
             this.txtAuOther.Style = "font-family: PMingLiU; text-align: center; vertical-align: middle";
             this.txtAuOther.Text = "其他";
-            this.txtAuOther.Top = 2.2F;
+            this.txtAuOther.Top = 4.091001F;
             this.txtAuOther.Width = 0.881F;
             // 
             // AuthSignData
@@ -938,7 +974,7 @@
             this.AuthSignData.Name = "AuthSignData";
             this.AuthSignData.PictureAlignment = DataDynamics.ActiveReports.PictureAlignment.TopLeft;
             this.AuthSignData.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.AuthSignData.Top = 2.8F;
+            this.AuthSignData.Top = 4.691F;
             this.AuthSignData.Width = 7.122F;
             // 
             // txtSignTitle
@@ -955,8 +991,140 @@
             this.txtSignTitle.Style = "background-color: #CDBA88; font-family: PMingLiU; font-size: 8pt; text-align: lef" +
     "t; vertical-align: middle";
             this.txtSignTitle.Text = "";
-            this.txtSignTitle.Top = 2.6F;
+            this.txtSignTitle.Top = 4.491F;
             this.txtSignTitle.Width = 7.125F;
+            // 
+            // wTelSMS_Roll_Auth
+            // 
+            this.wTelSMS_Roll_Auth.DataField = "wTelSMS_Roll_Auth";
+            this.wTelSMS_Roll_Auth.Height = 0.4000003F;
+            this.wTelSMS_Roll_Auth.Left = 1.645F;
+            this.wTelSMS_Roll_Auth.Name = "wTelSMS_Roll_Auth";
+            this.wTelSMS_Roll_Auth.Style = "font-family: PMingLiU; vertical-align: top";
+            this.wTelSMS_Roll_Auth.Text = "@wTelSMS_Roll_Auth";
+            this.wTelSMS_Roll_Auth.Top = 2.699999F;
+            this.wTelSMS_Roll_Auth.Width = 5.48F;
+            // 
+            // label75
+            // 
+            this.label75.Height = 0.2F;
+            this.label75.HyperLink = null;
+            this.label75.Left = 0F;
+            this.label75.Name = "label75";
+            this.label75.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label75.Text = "轉碼號碼：";
+            this.label75.Top = 2.699999F;
+            this.label75.Width = 1.642F;
+            // 
+            // label76
+            // 
+            this.label76.Height = 0.2F;
+            this.label76.HyperLink = null;
+            this.label76.Left = 0F;
+            this.label76.Name = "label76";
+            this.label76.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label76.Text = "";
+            this.label76.Top = 2.899999F;
+            this.label76.Width = 1.642F;
+            // 
+            // wTelSMS_Auth
+            // 
+            this.wTelSMS_Auth.DataField = "wTelSMS_Auth";
+            this.wTelSMS_Auth.Height = 0.4000003F;
+            this.wTelSMS_Auth.Left = 1.645F;
+            this.wTelSMS_Auth.Name = "wTelSMS_Auth";
+            this.wTelSMS_Auth.Style = "font-family: PMingLiU; vertical-align: top";
+            this.wTelSMS_Auth.Text = "@wTelSMS_Auth";
+            this.wTelSMS_Auth.Top = 1.9F;
+            this.wTelSMS_Auth.Width = 5.48F;
+            // 
+            // label82
+            // 
+            this.label82.Height = 0.2F;
+            this.label82.HyperLink = null;
+            this.label82.Left = 8.847564E-09F;
+            this.label82.Name = "label82";
+            this.label82.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label82.Text = "短訊號碼：";
+            this.label82.Top = 1.900001F;
+            this.label82.Width = 1.642F;
+            // 
+            // label83
+            // 
+            this.label83.Height = 0.2F;
+            this.label83.HyperLink = null;
+            this.label83.Left = 0F;
+            this.label83.Name = "label83";
+            this.label83.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label83.Text = "";
+            this.label83.Top = 2.1F;
+            this.label83.Width = 1.642F;
+            // 
+            // wTelSMS_IOU_Auth
+            // 
+            this.wTelSMS_IOU_Auth.DataField = "wTelSMS_IOU_Auth";
+            this.wTelSMS_IOU_Auth.Height = 0.4000003F;
+            this.wTelSMS_IOU_Auth.Left = 1.645F;
+            this.wTelSMS_IOU_Auth.Name = "wTelSMS_IOU_Auth";
+            this.wTelSMS_IOU_Auth.Style = "font-family: PMingLiU; vertical-align: top";
+            this.wTelSMS_IOU_Auth.Text = "@wTelSMS_IOU_Auth";
+            this.wTelSMS_IOU_Auth.Top = 2.3F;
+            this.wTelSMS_IOU_Auth.Width = 5.48F;
+            // 
+            // label86
+            // 
+            this.label86.Height = 0.2F;
+            this.label86.HyperLink = null;
+            this.label86.Left = 0F;
+            this.label86.Name = "label86";
+            this.label86.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label86.Text = "貨款號碼：";
+            this.label86.Top = 2.3F;
+            this.label86.Width = 1.642F;
+            // 
+            // label87
+            // 
+            this.label87.Height = 0.2F;
+            this.label87.HyperLink = null;
+            this.label87.Left = 0F;
+            this.label87.Name = "label87";
+            this.label87.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label87.Text = "";
+            this.label87.Top = 2.5F;
+            this.label87.Width = 1.642F;
+            // 
+            // textBox10
+            // 
+            this.textBox10.DataField = "wTelSMS_Exp_Auth";
+            this.textBox10.Height = 0.4000003F;
+            this.textBox10.Left = 1.645F;
+            this.textBox10.Name = "textBox10";
+            this.textBox10.Style = "font-family: PMingLiU; vertical-align: top";
+            this.textBox10.Text = "@wTelSMS_Exp_Auth";
+            this.textBox10.Top = 3.1F;
+            this.textBox10.Width = 5.48F;
+            // 
+            // label88
+            // 
+            this.label88.Height = 0.2F;
+            this.label88.HyperLink = null;
+            this.label88.Left = 0F;
+            this.label88.Name = "label88";
+            this.label88.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label88.Text = "消費號碼：";
+            this.label88.Top = 3.1F;
+            this.label88.Width = 1.642F;
+            // 
+            // label89
+            // 
+            this.label89.Height = 0.2F;
+            this.label89.HyperLink = null;
+            this.label89.Left = 0F;
+            this.label89.Name = "label89";
+            this.label89.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label89.Text = "";
+            this.label89.Top = 3.3F;
+            this.label89.Width = 1.642F;
             // 
             // pageFooter
             // 
@@ -1866,7 +2034,7 @@
             this.label81.Name = "label81";
             this.label81.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label81.Text = "";
-            this.label81.Top = 7.037F;
+            this.label81.Top = 7.027F;
             this.label81.Width = 1.642F;
             // 
             // reportFooter1
@@ -2032,6 +2200,18 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtAuOther)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AuthSignData)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtSignTitle)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTelSMS_Roll_Auth)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label75)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label76)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTelSMS_Auth)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label82)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label83)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTelSMS_IOU_Auth)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label86)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label87)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox10)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label88)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label89)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtHandledByName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtApprovedByName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label3)).EndInit();
@@ -2251,5 +2431,17 @@
         private DataDynamics.ActiveReports.Label label84;
         private DataDynamics.ActiveReports.Label label85;
         private DataDynamics.ActiveReports.Label label52;
+        private DataDynamics.ActiveReports.TextBox wTelSMS_Roll_Auth;
+        private DataDynamics.ActiveReports.Label label75;
+        private DataDynamics.ActiveReports.Label label76;
+        private DataDynamics.ActiveReports.TextBox wTelSMS_Auth;
+        private DataDynamics.ActiveReports.Label label82;
+        private DataDynamics.ActiveReports.Label label83;
+        private DataDynamics.ActiveReports.TextBox wTelSMS_IOU_Auth;
+        private DataDynamics.ActiveReports.Label label86;
+        private DataDynamics.ActiveReports.Label label87;
+        private DataDynamics.ActiveReports.TextBox textBox10;
+        private DataDynamics.ActiveReports.Label label88;
+        private DataDynamics.ActiveReports.Label label89;
     }
 }

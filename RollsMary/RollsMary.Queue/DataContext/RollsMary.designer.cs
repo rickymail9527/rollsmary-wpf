@@ -324,12 +324,6 @@ namespace RollsMary.Queue.DataContext {
             return ((ISingleResult<GetUsrSMSTelResult>)(result.ReturnValue));
         }
 
-        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "spq.GetUsrSMSTel_ForManage")]
-        public ISingleResult<GetUsrSMSTel_ForManageResult> GetUsrSMSTel_ForManage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(10)")] string pUserLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(50)")] string pSMSType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pLvlAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] System.Nullable<int> pCompNo) {
-            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserLineGrp, pSMSType, pLvlAgentCodeIn, pCompNo);
-            return ((ISingleResult<GetUsrSMSTel_ForManageResult>)(result.ReturnValue));
-        }
-
         [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "spa.SetProcessSMS")]
         public int SetProcessSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Xml")] System.Xml.Linq.XElement pSmsXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Xml")] System.Xml.Linq.XElement pSmsMsgXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Xml")] System.Xml.Linq.XElement pSmsTelDtlXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] ref string pErrMsg) {
             IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSmsXML, pSmsMsgXML, pSmsTelDtlXML, pActionType, pMainCompNo, pNonceToken, pErrCode, pErrMsg);
@@ -530,6 +524,12 @@ namespace RollsMary.Queue.DataContext {
         public ISingleResult<GetEasyBetAgentDailySMSInfoResult> GetEasyBetAgentDailySMSInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Date")] System.Nullable<System.DateTime> pDate) {
             IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDate);
             return ((ISingleResult<GetEasyBetAgentDailySMSInfoResult>)(result.ReturnValue));
+        }
+
+        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "spq.GetUsrSMSTel_ForManage")]
+        public ISingleResult<GetUsrSMSTel_ForManageResult> GetUsrSMSTel_ForManage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(10)")] string pUserLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(50)")] string pSMSType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pLvlAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] System.Nullable<int> pCompNo) {
+            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserLineGrp, pSMSType, pLvlAgentCodeIn, pCompNo);
+            return ((ISingleResult<GetUsrSMSTel_ForManageResult>)(result.ReturnValue));
         }
     }
 
@@ -21306,7 +21306,7 @@ namespace RollsMary.Queue.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wFileData", DbType = "VarBinary(MAX)")]
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wFileData", DbType = "VarBinary(MAX)", CanBeNull = true)]
         public System.Data.Linq.Binary wFileData {
             get {
                 return this._wFileData;
@@ -25046,26 +25046,6 @@ namespace RollsMary.Queue.DataContext {
             set {
                 if ((this._wSMSGrp != value)) {
                     this._wSMSGrp = value;
-                }
-            }
-        }
-    }
-
-    public partial class GetUsrSMSTel_ForManageResult {
-
-        private string _wTel;
-
-        public GetUsrSMSTel_ForManageResult() {
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wTel", DbType = "VarChar(27)")]
-        public string wTel {
-            get {
-                return this._wTel;
-            }
-            set {
-                if ((this._wTel != value)) {
-                    this._wTel = value;
                 }
             }
         }
@@ -31632,7 +31612,7 @@ namespace RollsMary.Queue.DataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wFileData", DbType = "VarBinary(MAX)")]
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wFileData", DbType = "VarBinary(MAX)", CanBeNull = true)]
         public System.Data.Linq.Binary wFileData {
             get {
                 return this._wFileData;
@@ -32108,6 +32088,96 @@ namespace RollsMary.Queue.DataContext {
             set {
                 if ((this._wTotFundInOutAmt_Mth_Str != value)) {
                     this._wTotFundInOutAmt_Mth_Str = value;
+                }
+            }
+        }
+    }
+
+    public partial class GetUsrSMSTel_ForManageResult {
+
+        private string _wTel;
+
+        private string _wSMSGrp;
+
+        private char _wIsIntApp;
+
+        private char _wIsUOApp;
+
+        private char _wIsUOSMS;
+
+        private char _wIsSunPeople;
+
+        public GetUsrSMSTel_ForManageResult() {
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wTel", DbType = "VarChar(27)")]
+        public string wTel {
+            get {
+                return this._wTel;
+            }
+            set {
+                if ((this._wTel != value)) {
+                    this._wTel = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wSMSGrp", DbType = "VarChar(50) NOT NULL", CanBeNull = false)]
+        public string wSMSGrp {
+            get {
+                return this._wSMSGrp;
+            }
+            set {
+                if ((this._wSMSGrp != value)) {
+                    this._wSMSGrp = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wIsIntApp", DbType = "Char(1) NOT NULL")]
+        public char wIsIntApp {
+            get {
+                return this._wIsIntApp;
+            }
+            set {
+                if ((this._wIsIntApp != value)) {
+                    this._wIsIntApp = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wIsUOApp", DbType = "Char(1) NOT NULL")]
+        public char wIsUOApp {
+            get {
+                return this._wIsUOApp;
+            }
+            set {
+                if ((this._wIsUOApp != value)) {
+                    this._wIsUOApp = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wIsUOSMS", DbType = "Char(1) NOT NULL")]
+        public char wIsUOSMS {
+            get {
+                return this._wIsUOSMS;
+            }
+            set {
+                if ((this._wIsUOSMS != value)) {
+                    this._wIsUOSMS = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wIsSunPeople", DbType = "Char(1) NOT NULL")]
+        public char wIsSunPeople {
+            get {
+                return this._wIsSunPeople;
+            }
+            set {
+                if ((this._wIsSunPeople != value)) {
+                    this._wIsSunPeople = value;
                 }
             }
         }

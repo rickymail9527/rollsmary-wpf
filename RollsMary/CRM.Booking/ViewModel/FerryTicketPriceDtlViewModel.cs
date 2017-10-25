@@ -162,7 +162,7 @@ namespace CRM.Booking.ViewModel {
             get { return this.__selectedTicketType; }
             set {
                 Set(() => SelectedTicketType, ref __selectedTicketType, value);
-                if (TicketPricingResultData != null) { TicketPricingResultData.wTicketTypeCode = value != null ? value.Key : string.Empty; }
+                if (TicketPricingResultData != null) { TicketPricingResultData.wTicketType = value != null ? value.Key : string.Empty; }
             }
         }
         private GetTicketPricingResult __TicketPricingResultData;
@@ -227,12 +227,12 @@ namespace CRM.Booking.ViewModel {
 
                 if (IsFerry) {
                     Set_CommandEnable(CommandLst.SaveCommand, false);
-                    TicketPricingResultData.wClassCd = (ParamIn.bData as GetTicketPricingResult).wClassCdCode;
-                    TicketPricingResultData.wTicketTypeCode = (ParamIn.bData as GetTicketPricingResult).wTicketTypeCode;
+                    TicketPricingResultData.wClassCd = (ParamIn.bData as GetTicketPricingResult).wClassCd;
+                    TicketPricingResultData.wTicketType = (ParamIn.bData as GetTicketPricingResult).wTicketType;
                 }
                 TicketPricingResultData.wHandlingFee = (ParamIn.bData as GetTicketPricingResult).wHandlingFee;
-                wStartDate = (ParamIn.bData as GetTicketPricingResult).wStartDate;
-                wEndDate = (ParamIn.bData as GetTicketPricingResult).wEndDate;
+                wStartDate = (ParamIn.bData as GetTicketPricingResult).wStartDt;
+                wEndDate = (ParamIn.bData as GetTicketPricingResult).wEndDt;
                 if (wEndDate == (DateTime)System.Data.SqlTypes.SqlDateTime.MinValue && TicketPricingResultData.wIsSpecialPeriod != '\0') {
                     wEndDate = DateTime.Now;
                 }
@@ -271,8 +271,8 @@ namespace CRM.Booking.ViewModel {
             if (RouteLst != null && RouteLst.Count > 0 && TicketPricingResultData.wRouteId > 0) {
                 SelectedRoute = RouteLst.Where(obj => obj.Key == TicketPricingResultData.wRouteId.ToString()).FirstOrDefault();
             }
-            if (RouteTicketTypeLst != null && RouteTicketTypeLst.Count > 0 && !string.IsNullOrEmpty(TicketPricingResultData.wTicketTypeCode)) {
-                SelectedTicketType = RouteTicketTypeLst.Where(obj => obj.Key == TicketPricingResultData.wTicketTypeCode).FirstOrDefault();
+            if (RouteTicketTypeLst != null && RouteTicketTypeLst.Count > 0 && !string.IsNullOrEmpty(TicketPricingResultData.wTicketType)) {
+                SelectedTicketType = RouteTicketTypeLst.Where(obj => obj.Key == TicketPricingResultData.wTicketType).FirstOrDefault();
             }
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                (string.Equals(TicketPricingResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
@@ -308,7 +308,7 @@ namespace CRM.Booking.ViewModel {
                 } else if (string.IsNullOrEmpty(TicketPricingResultData.wClassCd) || TicketPricingResultData.wClassCd.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.wFerryClass)));
                     return false;
-                } else if (string.IsNullOrEmpty(TicketPricingResultData.wTicketTypeCode) || TicketPricingResultData.wTicketTypeCode.Trim() == "") {
+                } else if (string.IsNullOrEmpty(TicketPricingResultData.wTicketType) || TicketPricingResultData.wTicketType.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.wTicketType)));
                     return false;
                 } else if (string.IsNullOrEmpty(TicketPricingResultData.wCurrCode) || TicketPricingResultData.wCurrCode.Trim() == "") {
@@ -374,7 +374,7 @@ namespace CRM.Booking.ViewModel {
                          wStartDate = (DateTime)wStartDate,
                          wEndDate = TicketPricingResultData.wIsSpecialPeriod == 'Y' && wEndDate.HasValue ? wEndDate.Value : wStartDate.Value.AddYears(1),
                          wVehicleType = VehicleType,
-                         wTicketType = TicketPricingResultData.wTicketTypeCode,
+                         wTicketType = TicketPricingResultData.wTicketType,
                          wStatus = TicketPricingResultData.wStatus,
                          //wCrtDt = TicketPricingResultData.wCrtDt,
                          wCrtDt = DateTime.Now,
@@ -460,7 +460,7 @@ namespace CRM.Booking.ViewModel {
                 return true;
             else if (TicketPricingResultData.wCost != _oldTicketPricingResultData.wCost)
                 return true;
-            else if (TicketPricingResultData.wTicketTypeCode != _oldTicketPricingResultData.wTicketTypeCode)
+            else if (TicketPricingResultData.wTicketType != _oldTicketPricingResultData.wTicketType)
                 return true;
             else if (TicketPricingResultData.wCurrCode != _oldTicketPricingResultData.wCurrCode)
                 return true;
@@ -470,20 +470,20 @@ namespace CRM.Booking.ViewModel {
                 return true;
             else if (TicketPricingResultData.wRouteId != _oldTicketPricingResultData.wRouteId)
                 return true;
-            else if (wStartDate != null && wStartDate != _oldTicketPricingResultData.wStartDate)
+            else if (wStartDate != null && wStartDate != _oldTicketPricingResultData.wStartDt)
                 return true;
             else if (TicketPricingResultData.wStatus != _oldTicketPricingResultData.wStatus)
                 return true;
 
             if (TicketPricingResultData.wIsSpecialPeriod == 'Y') {
-                if (wEndDate != _oldTicketPricingResultData.wEndDate)
+                if (wEndDate != _oldTicketPricingResultData.wEndDt)
                     return true;
             }
 
             if (VehicleType == "FERRY") {
-                if (TicketPricingResultData.wClassCd != _oldTicketPricingResultData.wClassCdCode)
+                if (TicketPricingResultData.wClassCd != _oldTicketPricingResultData.wClassCd)
                     return true;
-                else if (TicketPricingResultData.wTicketTypeCode != _oldTicketPricingResultData.wTicketTypeCode)
+                else if (TicketPricingResultData.wTicketType != _oldTicketPricingResultData.wTicketType)
                     return true;
             }
 

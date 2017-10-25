@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -18,6 +18,7 @@
         <DockPanel.Resources>
 
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:DecimalMoneyConverter x:Key="DecimalMoneyConverter" />
             <Style x:Key="flatButton" TargetType="Button">
                 <Setter Property="Template">
                     <Setter.Value>
@@ -96,7 +97,7 @@
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wValue,Converter={StaticResource DecimalMoneyConverter}, ConverterParameter=N0}" 
                                                     Header="{x:Static lang:Lang.txtValue}"/>-->
                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
                                                     Header="{x:Static lang:Lang.txtUpdt}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 
                                                     Header="{x:Static lang:Lang.wUpdBy}"/>

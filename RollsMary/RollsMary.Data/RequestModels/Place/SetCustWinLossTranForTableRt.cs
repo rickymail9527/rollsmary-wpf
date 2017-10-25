@@ -11,6 +11,9 @@ namespace RollsMary.Data.RequestModels.Place {
         public string pTableCodeIn { get; set; }
         [DataMember]
         public int pSeatId { get; set; }
+
+        [DataMember]
+        public string pSeatType { get; set; }
         [DataMember]
         public string pLineGrp { get; set; }
         [DataMember]

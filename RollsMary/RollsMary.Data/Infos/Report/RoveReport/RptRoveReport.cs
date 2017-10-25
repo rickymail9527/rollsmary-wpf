@@ -71,6 +71,8 @@ namespace RollsMary.Data.Infos.Report {
 
                 case 90:
                 case 27:
+                case 36:
+                case 37:
                     //90 新濠, 27 新濠30 
                     return GetPDF_COD();
 
@@ -749,7 +751,7 @@ namespace RollsMary.Data.Infos.Report {
         }
 
         private byte[] GetPDF_COD() {
-            return EmptyPDFDocument;
+            return new ExRoveCODReport(__valCollect).ExportExcelReport();
         }
         private byte[] GetPDF_Wynn() {
             return new ExRoveReport(__valCollect).ExportExcelReport();
@@ -758,7 +760,7 @@ namespace RollsMary.Data.Infos.Report {
             return EmptyPDFDocument;
         }
         private byte[] GetPDF_SVP() {
-            return EmptyPDFDocument;
+            return new ExRoveReport(__valCollect).ExportExcelReport();
         }
         private byte[] GetPDF_SJM() {
             return EmptyPDFDocument;

@@ -2,11 +2,11 @@
 CREATE PROCEDURE [spq].[GetHotelRoom_Master]
     (
       @pHotelName NVARCHAR(100) ,
-      @pHotelEName NVARCHAR(100) ,
+      @pRoomEName NVARCHAR(100) ,
       @pCode VARCHAR(30) ,
       @pName NVARCHAR(200) ,
-      @pHotelRid BIGINT ,
       @pStatus CHAR(1) ,
+      @pSort VARCHAR(200) ,
       @pLangCd VARCHAR(10) ,
       @pPageSize INT ,
       @pPageNum INT
@@ -22,11 +22,13 @@ AS
 
 
         SET @pHotelName = ISNULL(@pHotelName, '');
-        SET @pHotelEName = ISNULL(@pHotelEName, '');
+        SET @pRoomEName = ISNULL(@pRoomEName, '');
         SET @pCode = ISNULL(@pCode, '');
         SET @pName = ISNULL(@pName, '');
-        SET @pHotelRid = ISNULL(@pHotelRid, 0);
         SET @pStatus = ISNULL(@pStatus, ' ');
+        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
+                          ELSE @pSort
+                     END;
         SET @pLangCd = ISNULL(@pLangCd, 'en-gb');
         SET @pPageSize = ISNULL(@pPageSize, 9999);
         SET @pPageNum = ISNULL(@pPageNum, 1);
@@ -77,8 +79,8 @@ AS
                        WHERE    ( @pHotelName = ''
                                   OR mh.wName LIKE '%' + @pHotelName + '%'
                                 )
-                                AND ( @pHotelEName = ''
-                                      OR mh.wEname LIKE '%' + @pHotelEName + '%'
+                                AND ( @pRoomEName = ''
+                                      OR mhr.wEname LIKE '%' + @pRoomEName + '%'
                                     )
                                 AND ( @pCode = ''
                                       OR @pCode = mhr.wCode
@@ -92,9 +94,6 @@ AS
                                 AND ( @pStatus = ' '
                                       OR @pStatus = mhr.wStatus
                                     )
-                                AND ( @pHotelRid = 0
-                                      OR @pHotelRid = mhr.wHotelRid
-                                    )
                      ),
                 tCount
                   AS ( SELECT   wRecordCount = COUNT(*)
@@ -104,7 +103,8 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY wCrtDt DESC
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wCrtDt
+                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
 

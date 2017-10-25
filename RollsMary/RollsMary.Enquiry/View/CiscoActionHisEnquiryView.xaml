@@ -1,5 +1,5 @@
 ﻿<local:BaseCore x:Class="RollsMary.Enquiry.View.CiscoActionHisEnquiryView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -17,6 +17,7 @@
     <!--電話查詢记录-->
     <DockPanel>
         <DockPanel.Resources>
+            <converters:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
@@ -54,7 +55,7 @@
                                                     DataContext="{Binding}"
                                                     Command="{Binding DataContext.PopDetailCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
 										            CommandParameter="{Binding}" 
-                                                    Visibility="{Binding wGuid, Converter={StaticResource HideEmptyStrConverter}}" />
+                                                    Visibility="{Binding wGuid, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
@@ -69,7 +70,7 @@
                                                     Header="{x:Static lang:Lang.typeAGENT_Core}"/>-->
                         <GridViewColumn DisplayMemberBinding="{Binding wTelNo}"
                                                     Header="{x:Static lang:Lang.wTel}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:CiscoActionStatusLst.Options}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CiscoActionStatusLst.Options}}" 
                                                     Header="{x:Static lang:Lang.txtStatus}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wTelExt_In}" 
                                                     Header="{x:Static lang:Lang.wTelExt_In}"/>
@@ -95,7 +96,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
 
-                                    <TextBlock Text="{Binding wIs_Success, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:EnquiryActionVerfResultOpt.Options}}" 
+                                    <TextBlock Text="{Binding wIs_Success, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:EnquiryActionVerfResultOpt.Options}}" 
                                                Foreground="Red" FontSize="16" Visibility="{Binding wHasIVR , Converter={StaticResource YesNoToVisibilityConverter}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>

@@ -38,8 +38,8 @@
                         <b:ListViewEx.View>
                             <GridView >
                                 <GridViewColumn Header="{x:Static lang:Lang.wRefNo}" CellTemplate="{StaticResource Template_IOURefNo}"  Width="75"/>
-                                <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Width="128"  />
-                                <GridViewColumn Header="{x:Static lang:Lang.wReturnType}" DisplayMemberBinding="{Binding wReturnType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUReturnTypeOptLst.Options}}" Width="90"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Width="128"  />
+                                <GridViewColumn Header="{x:Static lang:Lang.wReturnType}" DisplayMemberBinding="{Binding wReturnType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:IOUReturnTypeOptLst.Options}}" Width="90"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wAmount}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </GridView>
                         </b:ListViewEx.View>

@@ -222,7 +222,7 @@ namespace RollsMary.Agent.ViewModel {
         }
         private void OnAddDayCommand(string days) {
             if (days == "-1") {
-                AgentRemarkResult.wExpireDatetime = DateTime.UtcNow.AddHours(8).AddDays(-1);
+                AgentRemarkResult.wExpireDatetime = DateTime.UtcNow.AddHours(8);
             } else {
                 AgentRemarkResult.wExpireDatetime = (AgentRemarkResult.wExpireDatetime ?? DateTime.UtcNow.AddHours(8)).AddDays(Convert.ToInt32(days));
             }

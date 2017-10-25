@@ -12,10 +12,12 @@
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore"
         Height="520"
         DataContext="{Binding ViewModelName, Source={StaticResource Locator}}">
     <base:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <bv:UcBusyCtrl x:Key="BusyCtrl" />
     </base:BaseCore.Resources>
     <DockPanel>
@@ -70,7 +72,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtInputDate}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Foreground="{Binding wShift,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Shift}}" />
+                                    <TextBlock Text="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Foreground="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Shift}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -79,13 +81,13 @@
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtShiftNo}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wShift}" Foreground="{Binding wShift,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Shift}}" />
+                                    <TextBlock Text="{Binding wShift}" Foreground="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Shift}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn DisplayMemberBinding="{Binding wStartDateTime, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                        <GridViewColumn DisplayMemberBinding="{Binding wStartDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                                                     Header="{x:Static lang:Lang.global_txtStartTime}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wEndDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wEndDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
                                                     Header="{x:Static lang:Lang.global_txtCutDateTime}" />
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wComplete}"
                                                     Header="{x:Static lang:Lang.global_txtComplete}" />-->

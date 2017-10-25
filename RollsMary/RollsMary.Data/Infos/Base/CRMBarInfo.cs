@@ -348,7 +348,7 @@ namespace RollsMary.Data.Infos.Base {
 
             try {
                 using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
-                    _rtn = _dc.SUNCRM_GetAgentShoppingRecord(pRt.AgentCodeIn).ToList();
+                    _rtn = _dc.SUNCRM_GetAgentShoppingRecord(pRt.AgentCodeIn, pRt.ShowLang).ToList();
                 }
                 return _rtn;
             } catch (Exception _ex) {

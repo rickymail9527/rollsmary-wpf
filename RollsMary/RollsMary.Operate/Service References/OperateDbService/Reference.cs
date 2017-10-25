@@ -344,96 +344,6 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GenAccessTokenRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
-    [System.SerializableAttribute()]
-    public partial class GenAccessTokenRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pParamField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pParam {
-            get {
-                return this.pParamField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pParamField, value) != true)) {
-                    this.pParamField = value;
-                    this.RaisePropertyChanged("pParam");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetExcelExportRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
-    [System.SerializableAttribute()]
-    public partial class GetExcelExportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wReportTokenField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wReportToken {
-            get {
-                return this.wReportTokenField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wReportTokenField, value) != true)) {
-                    this.wReportTokenField = value;
-                    this.RaisePropertyChanged("wReportToken");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetOperateCompCreditRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
     [System.SerializableAttribute()]
     public partial class SetOperateCompCreditRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -7779,6 +7689,9 @@ namespace RollsMary.Operate.OperateDbService {
         private string pIntroducerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pNickNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7837,6 +7750,16 @@ namespace RollsMary.Operate.OperateDbService {
             }
             set {
                 this.pIntroducerField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pNickName {
+            get {
+                return this.pNickNameField;
+            }
+            set {
+                this.pNickNameField = value;
             }
         }
         
@@ -9504,6 +9427,9 @@ namespace RollsMary.Operate.OperateDbService {
         private RollsMary.Share.Models.OpKeyModel[] pCustomerListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pNickNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -9513,6 +9439,16 @@ namespace RollsMary.Operate.OperateDbService {
             }
             set {
                 this.pCustomerListField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pNickName {
+            get {
+                return this.pNickNameField;
+            }
+            set {
+                this.pNickNameField = value;
             }
         }
         
@@ -9885,6 +9821,9 @@ namespace RollsMary.Operate.OperateDbService {
         private string pIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pNickNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pStatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -9934,6 +9873,16 @@ namespace RollsMary.Operate.OperateDbService {
             }
             set {
                 this.pIDNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pNickName {
+            get {
+                return this.pNickNameField;
+            }
+            set {
+                this.pNickNameField = value;
             }
         }
         
@@ -10142,6 +10091,9 @@ namespace RollsMary.Operate.OperateDbService {
         private string wBirthNationalityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBlackListRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10197,6 +10149,9 @@ namespace RollsMary.Operate.OperateDbService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wImportRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsBlackListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsSetCustomerIDField;
@@ -10398,6 +10353,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((object.ReferenceEquals(this.wBirthNationalityField, value) != true)) {
                     this.wBirthNationalityField = value;
                     this.RaisePropertyChanged("wBirthNationality");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBlackListRemark {
+            get {
+                return this.wBlackListRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBlackListRemarkField, value) != true)) {
+                    this.wBlackListRemarkField = value;
+                    this.RaisePropertyChanged("wBlackListRemark");
                 }
             }
         }
@@ -10650,6 +10618,19 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsBlackList {
+            get {
+                return this.wIsBlackListField;
+            }
+            set {
+                if ((this.wIsBlackListField.Equals(value) != true)) {
+                    this.wIsBlackListField = value;
+                    this.RaisePropertyChanged("wIsBlackList");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<char> wIsSetCustomerID {
             get {
                 return this.wIsSetCustomerIDField;
@@ -10891,7 +10872,7 @@ namespace RollsMary.Operate.OperateDbService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> RowIDField;
+        private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAddressField;
@@ -10906,10 +10887,13 @@ namespace RollsMary.Operate.OperateDbService {
         private string wBirthNationalityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBlackListRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wCompNoField;
+        private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wCreateDateTimeField;
@@ -10951,6 +10935,9 @@ namespace RollsMary.Operate.OperateDbService {
         private System.Nullable<long> wImportRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsBlackListField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLikeRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10969,7 +10956,7 @@ namespace RollsMary.Operate.OperateDbService {
         private System.Nullable<char> wSexField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wStatusField;
+        private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wToUpdateRIDField;
@@ -10978,7 +10965,7 @@ namespace RollsMary.Operate.OperateDbService {
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wUpLvlCustomerRidField;
+        private long wUpLvlCustomerRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wUpdByField;
@@ -10997,7 +10984,7 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> RowID {
+        public long RowID {
             get {
                 return this.RowIDField;
             }
@@ -11062,6 +11049,19 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBlackListRemark {
+            get {
+                return this.wBlackListRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBlackListRemarkField, value) != true)) {
+                    this.wBlackListRemarkField = value;
+                    this.RaisePropertyChanged("wBlackListRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCageCodeIn {
             get {
                 return this.wCageCodeInField;
@@ -11075,7 +11075,7 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wCompNo {
+        public int wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -11257,6 +11257,19 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsBlackList {
+            get {
+                return this.wIsBlackListField;
+            }
+            set {
+                if ((this.wIsBlackListField.Equals(value) != true)) {
+                    this.wIsBlackListField = value;
+                    this.RaisePropertyChanged("wIsBlackList");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLikeRemark {
             get {
                 return this.wLikeRemarkField;
@@ -11335,7 +11348,7 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wStatus {
+        public char wStatus {
             get {
                 return this.wStatusField;
             }
@@ -11374,7 +11387,7 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wUpLvlCustomerRid {
+        public long wUpLvlCustomerRid {
             get {
                 return this.wUpLvlCustomerRidField;
             }
@@ -11841,26 +11854,6 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetExcelExportRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Report")]
-    [System.SerializableAttribute()]
-    public partial class GetExcelExportRp : RollsMary.Base.BaseService.BaseRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private byte[] pDataField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public byte[] pData {
-            get {
-                return this.pDataField;
-            }
-            set {
-                this.pDataField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetOperateCompRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.OperateDb")]
     [System.SerializableAttribute()]
     public partial class SetOperateCompRp : RollsMary.Base.BaseService.BaseRp {
@@ -12208,26 +12201,6 @@ namespace RollsMary.Operate.OperateDbService {
     [System.Runtime.Serialization.DataContractAttribute(Name="OnlyMsgRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     public partial class OnlyMsgRp : RollsMary.Base.BaseService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GenAccessTokenRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
-    [System.SerializableAttribute()]
-    public partial class GenAccessTokenRp : RollsMary.Base.BaseService.BaseRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string bTokenField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string bToken {
-            get {
-                return this.bTokenField;
-            }
-            set {
-                this.bTokenField = value;
-            }
-        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -25481,18 +25454,6 @@ namespace RollsMary.Operate.OperateDbService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GetOperateTranComp_Resend", ReplyAction="http://tempuri.org/IOperateDbService/GetOperateTranComp_ResendResponse")]
         System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetOperateTranComp_ResendRp> GetOperateTranComp_ResendAsync(RollsMary.Operate.OperateDbService.GetOperateTranComp_ResendRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GenAccessToken", ReplyAction="http://tempuri.org/IOperateDbService/GenAccessTokenResponse")]
-        RollsMary.Operate.OperateDbService.GenAccessTokenRp GenAccessToken(RollsMary.Operate.OperateDbService.GenAccessTokenRt rt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GenAccessToken", ReplyAction="http://tempuri.org/IOperateDbService/GenAccessTokenResponse")]
-        System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GenAccessTokenRp> GenAccessTokenAsync(RollsMary.Operate.OperateDbService.GenAccessTokenRt rt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/ExcelExport", ReplyAction="http://tempuri.org/IOperateDbService/ExcelExportResponse")]
-        RollsMary.Operate.OperateDbService.GetExcelExportRp ExcelExport(RollsMary.Operate.OperateDbService.GetExcelExportRt rt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/ExcelExport", ReplyAction="http://tempuri.org/IOperateDbService/ExcelExportResponse")]
-        System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetExcelExportRp> ExcelExportAsync(RollsMary.Operate.OperateDbService.GetExcelExportRt rt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -26088,22 +26049,6 @@ namespace RollsMary.Operate.OperateDbService {
         
         public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetOperateTranComp_ResendRp> GetOperateTranComp_ResendAsync(RollsMary.Operate.OperateDbService.GetOperateTranComp_ResendRt pRt) {
             return base.Channel.GetOperateTranComp_ResendAsync(pRt);
-        }
-        
-        public RollsMary.Operate.OperateDbService.GenAccessTokenRp GenAccessToken(RollsMary.Operate.OperateDbService.GenAccessTokenRt rt) {
-            return base.Channel.GenAccessToken(rt);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GenAccessTokenRp> GenAccessTokenAsync(RollsMary.Operate.OperateDbService.GenAccessTokenRt rt) {
-            return base.Channel.GenAccessTokenAsync(rt);
-        }
-        
-        public RollsMary.Operate.OperateDbService.GetExcelExportRp ExcelExport(RollsMary.Operate.OperateDbService.GetExcelExportRt rt) {
-            return base.Channel.ExcelExport(rt);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetExcelExportRp> ExcelExportAsync(RollsMary.Operate.OperateDbService.GetExcelExportRt rt) {
-            return base.Channel.ExcelExportAsync(rt);
         }
     }
 }

@@ -74,9 +74,9 @@
                                 Header="{x:Static lang:Lang.txtQueryHotelName}" />
                             <!--  英文名稱  -->
                             <GridViewColumn
-                                b:GridViewSort.PropertyName="wHotelEname"
-                                DisplayMemberBinding="{Binding wHotelEname}"
-                                Header="{x:Static lang:Lang.txtQueryHotelEname}" />
+                                b:GridViewSort.PropertyName="wEname"
+                                DisplayMemberBinding="{Binding wEname}"
+                                Header="{x:Static lang:Lang.txtQueryRoomEname}" />
                             <!--  房間編號  -->
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wRoomCode"

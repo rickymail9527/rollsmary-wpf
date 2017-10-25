@@ -1736,5 +1736,185 @@ namespace RollsMary.Base.Service {
 
             return _rtn;
         }
+
+        public async Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetByRowIdRt_Base pRt) {
+            GetAgentSummaryPhotoRp _rtn = new GetAgentSummaryPhotoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentSummaryPhotoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetCalendarInfoByDateRp> GetCalendarInfoByDate(GetCalendarInfoByDateRt pRt) {
+            GetCalendarInfoByDateRp _rtn = new GetCalendarInfoByDateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCalendarInfoByDateAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetCalendarInfoListRp> GetCalendarInfoList(GetCalendarInfoListRt pRt) {
+            GetCalendarInfoListRp _rtn = new GetCalendarInfoListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCalendarInfoListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetCalendarInfoRp> GetCalendarInfo(GetCalendarInfoRt pRt) {
+            GetCalendarInfoRp _rtn = new GetCalendarInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCalendarInfoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<OnlyMsgRp_Base> SetCalendarInfo(SetCalendarInfoRt pRt) {
+            OnlyMsgRp_Base _rtn = new OnlyMsgRp_Base();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetCalendarInfoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetFunctionSearchPanelRp GetFunctionSearchPanel(GetFunctionSearchPanelRt pRt) {
+            GetFunctionSearchPanelRp _rtn = new GetFunctionSearchPanelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetFunctionSearchPanel(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_BaseRp> GetMD_AgentDataAnalysis_Base(GetMD_AgentDataAnalysis_BaseRt pRt) {
+            GetMD_AgentDataAnalysis_BaseRp _rtn = new GetMD_AgentDataAnalysis_BaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_BaseAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<string> GetAgentMobileStatus(string apiName, string pAgentCodeIn) {
+            string _result = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _result = await _client.GetAgentMobileStatusAsync(apiName, pAgentCodeIn);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _result;
+        }
+
+        public async Task<GetMDAgentList_MDDRp> GetMDAgentList_MDD(GetMDAgentSearchRt pRt) {
+            GetMDAgentList_MDDRp _rp = new GetMDAgentList_MDDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDAgentList_MDDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetMDAgentNewAssignList_MDDRp> GetMDAgentNewAssignList_MDD(GetMDAgentSearchRt pRt) {
+            GetMDAgentNewAssignList_MDDRp _rp = new GetMDAgentNewAssignList_MDDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDAgentNewAssignList_MDDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetMDAgentTransferList_MDDRp> GetMDAgentTransferList_MDD(GetMDAgentSearchRt pRt) {
+            GetMDAgentTransferList_MDDRp _rp = new GetMDAgentTransferList_MDDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDAgentTransferList_MDDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetAgentTripListByRollInTimeRp> GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt) {
+            GetAgentTripListByRollInTimeRp _rp = new GetAgentTripListByRollInTimeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentTripListByRollInTimeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetMDAgentTripList_MonthSchedule_MDDRp> GetMDAgentTripList_MonthSchedule_MDD(GetMDAgentTripList_MonthSchedule_MDDRt pRt) {
+            GetMDAgentTripList_MonthSchedule_MDDRp _rp = new GetMDAgentTripList_MonthSchedule_MDDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDAgentTripList_MonthSchedule_MDDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+		
+		public async Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt) {
+            GetTeamMemberList_MDDRp _rp = new GetTeamMemberList_MDDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetTeamMemberList_MDDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

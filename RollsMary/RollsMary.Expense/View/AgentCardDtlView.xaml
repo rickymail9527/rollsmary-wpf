@@ -15,6 +15,9 @@
         mc:Ignorable="d ignore">
     
     <DockPanel x:Name="layout">
+        <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        </DockPanel.Resources>
         <!--消費->會員卡記錄-->
         <StackPanel Orientation="Vertical" DockPanel.Dock="Top">
             <TextBlock Text="{Binding TitleName}"  Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
@@ -57,7 +60,7 @@
                         <TextBlock Text="{x:Static lang:Lang.wAgentCardType}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="1">
-                        <TextBox Text="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" MinWidth="120" IsEnabled="False" Style="{StaticResource TextBoxStyle_Text}"/>
+                        <TextBox Text="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" MinWidth="120" IsEnabled="False" Style="{StaticResource TextBoxStyle_Text}"/>
                     </Border>
 
                     <!--Row 2-->

@@ -12,10 +12,15 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore"
         MinHeight="80"
         DataContext="{Binding ViewModelName, Source={StaticResource Locator}}">
+    
     <DockPanel>
+        <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Text="{x:Static lang:Lang.txtTelExtAgent}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
         </StackPanel>
@@ -33,7 +38,7 @@
                                                     Header="{x:Static lang:Lang.txtAgentName}" />
                         <GridViewColumn Width="180" DisplayMemberBinding="{Binding wAgentCode_Display}"
                                                     Header="{x:Static lang:Lang.txtAgentCode}" />
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAuthIdentity}" DisplayMemberBinding="{Binding wAuthIdentity,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAuthIdentity}" DisplayMemberBinding="{Binding wAuthIdentity,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AuthIdentityLst.Options}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wIVRPwd}" Width="100">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

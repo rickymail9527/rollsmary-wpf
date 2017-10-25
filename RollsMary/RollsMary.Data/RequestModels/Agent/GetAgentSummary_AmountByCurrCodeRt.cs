@@ -1,5 +1,6 @@
 ﻿using RollsMary.Share.Models;
 using System.Runtime.Serialization;
+using System.Xml.Linq;
 
 namespace RollsMary.Data.RequestModels.Agent {
 
@@ -36,5 +37,12 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public string pCageCodeIn { get; set; }
+
+        //[DataMember]
+        //public List<FilterModel> pFilter { get; set; }
+
+        [DataMember]
+        public XElement pFilter { get; set; }
+
     }
 }

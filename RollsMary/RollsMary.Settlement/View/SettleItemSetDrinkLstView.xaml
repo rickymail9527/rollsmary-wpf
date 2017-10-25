@@ -8,7 +8,7 @@
             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-            xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
@@ -21,6 +21,7 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyDefCtrl" />
+            <converter:StatusSymbolConverter x:Key="StatusSymbolConverter" />
         </DockPanel.Resources>
         <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeSETTLEITEMSETDRINKLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
         <StackPanel DockPanel.Dock="Top">
@@ -103,7 +104,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="cbCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wConfirm, Mode=TwoWay}"
-                                          IsEnabled="{Binding wDrinkStatus, Mode=OneWay, Converter={StaticResource IsContainedStrToTrueConverter}, ConverterParameter='O,OC,CC'}">
+                                          IsEnabled="{Binding wDrinkStatus, Mode=OneWay, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='O,OC,CC'}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="Click">
                                                     <i:InvokeCommandAction Command="{Binding DataContext.ChkCommand,RelativeSource={RelativeSource FindAncestor,
@@ -116,13 +117,13 @@
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                             <!--<GridViewColumn Header="{x:Static lang:Lang.mAgentCode}">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button Command="{Binding Path=DataContext.AgentInfoLiteCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-    Content="{Binding wAgentCode_Display}" Style="{StaticResource FlatButtonStyle}" CommandParameter="{Binding}" />
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>-->
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Command="{Binding Path=DataContext.AgentInfoLiteCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+Content="{Binding wAgentCode_Display}" Style="{StaticResource FlatButtonStyle}" CommandParameter="{Binding}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>-->
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCName}"
                                             DisplayMemberBinding="{Binding wAgentCName}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtDrinkPeriod}">
@@ -131,7 +132,7 @@
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                             <b:TextBoxEx x:Name="nuDrinkPeriod" MinTextValue="0"
                                                             Width="50" Text="{Binding wDrinkPeriod,Mode=TwoWay, TargetNullValue=''}"
-                                                             Foreground="{Binding wDrinkStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}">
+                                                             Foreground="{Binding wDrinkStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="TextChanged">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkPeriodChange,RelativeSource={RelativeSource FindAncestor,

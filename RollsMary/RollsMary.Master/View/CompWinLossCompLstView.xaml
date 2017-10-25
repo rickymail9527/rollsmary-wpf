@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
@@ -51,9 +52,9 @@
                                                     Header="{x:Static lang:Lang.txtCompWinLossCompCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wTitle}" 
                                                     Header="{x:Static lang:Lang.wCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wActive,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:ActiveStatusForMLookUpLst.Options}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wActive,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ActiveStatusForMLookUpLst.Options}}" 
                                                     Header="{x:Static lang:Lang.wStatus}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.wCreateDate}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 
                                                     Header="{x:Static lang:Lang.wUpdByCName}" />

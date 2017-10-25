@@ -176,7 +176,14 @@ namespace RollsMary.Place.ViewModel {
         private void OnSiteContactData(object pRecord) {
             try {
                 var obj = (GetPlaceNotifyTranLstResult)pRecord;
-                CreatePopup(typeof(MDContactNotesView).Module.Name, typeof(MDContactNotesView).FullName, "ONSITECONTACT", new ModelBase() { bRowID = obj.RowID, bFunctionCd = "ONSITECONTACT" }, true, ActionType.EDIT);
+                MDContactNotesModel _model = new MDContactNotesModel() {
+                    RowID = obj.RowID,
+                    pAgentCodeIn = obj.wAgentCodeIn,
+                    pLocationGrp = SysInfo.UcCompany.Where(s => s.wCompNo == obj.wCompNo).Select(s => s.wLocationGrp).FirstOrDefault(),
+                    pLineGrp = LoginInfo.wLineGrp,
+                    pStatus = 'O'
+                };
+                CreatePopup(typeof(MDContactNotesView).Module.Name, typeof(MDContactNotesView).FullName, "ONSITECONTACT", new ModelBase() { bRowID = obj.RowID, bData = _model, bFunctionCd = "ONSITECONTACT" }, true, ActionType.EDIT);
             } catch (Exception) {
             }
         }
@@ -184,7 +191,14 @@ namespace RollsMary.Place.ViewModel {
         private void FollowContactData(object pRecord) {
             try {
                 var obj = (GetPlaceNotifyTranLstResult)pRecord;
-                CreatePopup(typeof(MDContactNotesView).Module.Name, typeof(MDContactNotesView).FullName, "FOLLOWCONTACT", new ModelBase() { bRowID = obj.RowID, bFunctionCd = "FOLLOWCONTACT" }, true, ActionType.EDIT);
+                MDContactNotesModel _model = new MDContactNotesModel() {
+                    RowID = obj.RowID,
+                    pAgentCodeIn = obj.wAgentCodeIn,
+                    pLocationGrp = SysInfo.UcCompany.Where(s => s.wCompNo == obj.wCompNo).Select(s => s.wLocationGrp).FirstOrDefault(),
+                    pLineGrp = LoginInfo.wLineGrp,
+                    pStatus = 'O'
+                };
+                CreatePopup(typeof(MDContactNotesView).Module.Name, typeof(MDContactNotesView).FullName, "FOLLOWCONTACT", new ModelBase() { bRowID = obj.RowID, bData = _model, bFunctionCd = "FOLLOWCONTACT" }, true, ActionType.EDIT);
             } catch (Exception) {
             }
         }

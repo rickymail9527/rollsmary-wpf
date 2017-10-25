@@ -5,6 +5,7 @@ using System.Windows.Media.Imaging;
 namespace RollsMary.Data.DataContext.BaseContext {
 
     public partial class GetDocumentByCategoryTypeResult {
+        private byte[] __wFileDataByte;
         private BitmapSource __WateMarkPhoto;
 
         [DataMember]

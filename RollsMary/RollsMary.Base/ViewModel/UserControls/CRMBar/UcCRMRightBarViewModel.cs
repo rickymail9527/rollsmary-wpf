@@ -1,4 +1,5 @@
-﻿using RollsMary.Share.Global;
+﻿using RollsMary.Base.Model.Messages;
+using RollsMary.Share.Global;
 using System.Linq;
 using System.Windows;
 
@@ -10,6 +11,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcCRMRightBarViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<AuthorizedMessage>(this, OnSubAuthorized);
         }
 
         #region private properties
@@ -138,7 +140,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = "UCAGENTAUTH";
-
+            RegisterAuthorizedMessage();
 
         }
         public void LoadAgentCRMBar(string pAgentCodeIn) {
@@ -161,6 +163,27 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
 
-        #endregion 
+        #endregion
+
+        #region "private functions"
+        private void RegisterAuthorizedMessage() {
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<AuthorizedMessage>(this, OnSubAuthorized);
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<AuthorizedMessage>(this, OnSubAuthorized);
+        }
+        private void OnSubAuthorized(AuthorizedMessage pMessage) {
+            if (pMessage == null || pMessage.pAuthorized == null) {
+                return;
+            }
+            UcCRMBarAgentLastActivityViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentCheckinActivitiesViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentFavoriteVIPHotelViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentScheduleViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentCommentRequestViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentExpensesRecordViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentCommentComplainViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentPreferenceAndInterestViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentMeetUpViewModel.UpdateAuthorized(pMessage.pAuthorized);
+        }
+        #endregion "private functions"
     }
 }

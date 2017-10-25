@@ -7,20 +7,23 @@
         xmlns:local="clr-namespace:RollsMary.Base.View"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
-        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"        
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
 
-
     <Grid>
+        <Grid.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        </Grid.Resources>
         <Border BorderThickness="2" BorderBrush="{Binding ActionColor}">
             <StackPanel Orientation="Vertical" FocusManager.FocusedElement="{Binding ElementName=tbActionCode1st}">
                 <StackPanel>
                     <TextBlock Text="{x:Static lang:Lang.txtUploadFile}" Style="{StaticResource TextStyle_ModuleHeader}" />
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding wCategory, Converter={StaticResource ParamMatchToVisibilityConverter},ConverterParameter='AGENT'}">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding wCategory, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter='AGENT'}">
                     <uc:UcAgentView DataContext="{Binding UcAgentVM}"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="False" Visibility="{Binding wCategory, Converter={StaticResource ParamMatchToVisibilityConverter},ConverterParameter='BPLAY'}">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="False" Visibility="{Binding wCategory, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter='BPLAY'}">
                     <TextBlock Text="{x:Static lang:Lang.txtBPlayRefNo2}" Style="{StaticResource LabelStyle}" />
                     <TextBox Text="{Binding wBPlayRefNo}" Style="{StaticResource TextBoxStyle}" />
                 </StackPanel>
@@ -40,7 +43,7 @@
                     <TextBlock Text="{x:Static lang:Lang.global_txtRemark}" Style="{StaticResource LabelStyle}"></TextBlock>
                     <TextBox Width="300" Text="{Binding wDesc}"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding wCategory, Converter={StaticResource ParamMatchToVisibilityConverter},ConverterParameter='AGENT'}">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding wCategory, Converter={converter:ComparisonConverter CompareType=EqualsIgnoreCase}, ConverterParameter='AGENT'}">
                     <TextBlock Text="{x:Static lang:Lang.statusActive}" Style="{StaticResource LabelStyle}"></TextBlock>
                     <CheckBox Content="" VerticalAlignment="Center" HorizontalAlignment="Center" 
                               IsEnabled="{Binding IsEdit}"

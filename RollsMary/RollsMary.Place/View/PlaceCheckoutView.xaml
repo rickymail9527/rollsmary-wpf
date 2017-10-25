@@ -14,12 +14,14 @@
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-                Background="White"
+        Background="White"
         mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
             <bv:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
         </DockPanel.Resources>
         <AdornerDecorator>
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
@@ -33,7 +35,7 @@
                         <b:TextBoxEx x:Name="nbWinloseAmt" Style="{StaticResource TextBoxStyle}"
                                  TabIndex="0"  Width="150">
                             <TextBox.Text>
-                                <Binding Path="WinLoseAmt" Converter="{StaticResource Amount10kConvertorNoShowZero }" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" TargetNullValue="">
+                                <Binding Path="WinLoseAmt" Converter="{StaticResource AmountConvertor}" ConverterParameter="K0" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" TargetNullValue="">
                                 </Binding>
                             </TextBox.Text>
                         </b:TextBoxEx>

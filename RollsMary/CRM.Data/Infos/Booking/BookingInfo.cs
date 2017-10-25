@@ -985,7 +985,7 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public static XmlDocument ToXMLForActionPassengerDetails(ActionPassengerResult pTransferModel) {
+        public static XmlDocument ToXMLForActionPassengerDetails(ActionPassengerRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
@@ -1613,7 +1613,15 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAllotmentsofFerryRecord(pRt.pRouteRid, pRt.pTicketType, pRt.wStatus, pRt.bPageSize, pRt.bPageNum, pRt.pwLangCd, pRt.pwIsVisibleCnt, pRt.pwSvCtrCode, pRt.pwTicketNo, pRt.pInitialsTkt).ToList();
+                    string _pXMLStr;
+
+                    XElement _counterRidXML = null;
+                    if (pRt.pCounterRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pCounterRidXML).InnerXml;
+                        _counterRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetAllotmentsofFerryRecord(pRt.pRouteRid, pRt.pTicketType, pRt.pStatus, pRt.pIsVisibleCnt, _counterRidXML, pRt.pTicketNo, pRt.pInitialsTkt, pRt.pSort, pRt.pLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1711,7 +1719,7 @@ namespace CRM.Data.Infos.Booking {
 
                     _rtnList = _dc.GetBookingFerryLst(pRt.pOrderNo, pRt.pFromDebitDt, pRt.pToDebitDt, pRt.pFromDepartureDt, pRt.pToDepartureDt,
                         pRt.pRouteRid, pRt.pDebitDt, pRt.pDebitAgentCodeIn, _debitCounterRidXML, pRt.pReqDeptCode, pRt.pFollowUpDeptCode,
-                        pRt.pClassCd, _ticketCollectionCdXML, pRt.pIsTicketCollected, pRt.pRefNo, pRt.pReqAgentCodeIn, pRt.pTravelAgencyRid,
+                        pRt.pClassCd, _ticketCollectionCdXML, pRt.pIsTicketCollected, pRt.pWaived, pRt.pRefNo, pRt.pReqAgentCodeIn, pRt.pTravelAgencyRid,
                         _ticketTypeXML, pRt.pBookingRefRid, pRt.pSort, _bookingStatusXML, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
@@ -2042,7 +2050,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTicketPricing(pRt.wStatus, pRt.pwRouteRid, pRt.pwTicketType, pRt.pwTravelClassCd, pRt.wVehicleType, pRt.bPageSize, pRt.bPageNum, pRt.pwLangCd).ToList();
+                    _rtnList = _dc.GetTicketPricing(pRt.pStartDate, pRt.pEndDate, pRt.pIsSpecialPeriod, pRt.pRouteId, pRt.pTicketType, pRt.pClassCd, pRt.pVehicleType, pRt.pStatus, pRt.pSort, pRt.bPageSize, pRt.bPageNum, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2099,7 +2107,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetUpdateFerryHelicopterTicketsCost(pRt.pVehicleType, pRt.pTicType, pRt.pStatus, pRt.pFerryClass, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
+                    _rtnList = _dc.GetUpdateFerryHelicopterTicketsCost(pRt.pTicketType, pRt.pStartDate, pRt.pEndDate, pRt.pRoute, pRt.pClassCd, pRt.pStatus, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2377,13 +2385,13 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public static XmlDocument ToXMLRestaurantSetting(ActionBookingRestaurant pTransferModel) {
+        public static XmlDocument ToXMLRestaurantSetting(ActionBookingRestaurantSubRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionBookingRestaurant>(pTransferModel, "ActionBookingRestaurantResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionBookingRestaurantSubRt>(pTransferModel, "ActionBookingRestaurantResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {
@@ -3334,13 +3342,13 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
-        public static XmlDocument ToXML(ActionHotelRequestResult pTransferModel) {
+        public static XmlDocument ToXML(ActionHotelRequestRt pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionHotelRequestResult>(pTransferModel, "ActionHotelRequestResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionHotelRequestRt>(pTransferModel, "ActionHotelRequestResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {
@@ -4072,7 +4080,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetHotelChangeCheckInList(pRt.bLangCd, pRt.bPageSize, pRt.bPageNum, pRt.pAction).ToList();
+                    _rtnList = _dc.GetHotelChangeCheckInList(pRt.pAction, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -4168,8 +4176,8 @@ namespace CRM.Data.Infos.Booking {
                         Set_SubAttribute((SetBookingResult)_fld.GetValue(_rec, null), "SetBookingResult", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is GetCheckInServiceResult) {
                         Set_SubAttribute((GetCheckInServiceResult)_fld.GetValue(_rec, null), "Record", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<AdditionalExpensesServiceCounter>) {
-                        Set_SubAttribute((List<AdditionalExpensesServiceCounter>)_fld.GetValue(_rec, null), "AdditionalExpensesServiceCounter", _xdoc, _rootNode);
+                    } else if (_fld.GetValue(_rec, null) is List<AdditionalExpensesServiceCounterRt>) {
+                        Set_SubAttribute((List<AdditionalExpensesServiceCounterRt>)_fld.GetValue(_rec, null), "AdditionalExpensesServiceCounter", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is GetBookingLeadingResult) {
                         Set_SubAttribute((GetBookingLeadingResult)_fld.GetValue(_rec, null), "GetBookingLeadingResult", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is SetPassengerDetailsResult) {
@@ -4206,24 +4214,24 @@ namespace CRM.Data.Infos.Booking {
                         Set_SubAttribute((List<SetAllotmentTicketResult>)_fld.GetValue(_rec, null), "SetAllotmentTicketResult", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is GetBookingHeliResult) {
                         Set_SubAttribute((GetBookingHeliResult)_fld.GetValue(_rec, null), "Record", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<ActionHeliPassengerInfoResult>) {
-                        Set_SubAttribute((List<ActionHeliPassengerInfoResult>)_fld.GetValue(_rec, null), "ActionHeliPassengerInfoResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<ActionClientFerryBooking>) {
-                        Set_SubAttribute((List<ActionClientFerryBooking>)_fld.GetValue(_rec, null), "ActionClientFerryBooking", _xdoc, _rootNode);
+                    } else if (_fld.GetValue(_rec, null) is List<ActionHeliPassengerInfoRt>) {
+                        Set_SubAttribute((List<ActionHeliPassengerInfoRt>)_fld.GetValue(_rec, null), "ActionHeliPassengerInfoResult", _xdoc, _rootNode);
+                    } else if (_fld.GetValue(_rec, null) is List<ActionClientFerryBookingRt>) {
+                        Set_SubAttribute((List<ActionClientFerryBookingRt>)_fld.GetValue(_rec, null), "ActionClientFerryBooking", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is GetBookingRestaurantResult) {
                         Set_SubAttribute((GetBookingRestaurantResult)_fld.GetValue(_rec, null), "Record", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is GetBookingTravelPackageResult) {
                         Set_SubAttribute((GetBookingTravelPackageResult)_fld.GetValue(_rec, null), "Record", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<ActionClientTravelPackageResult>) {
-                        Set_SubAttribute((List<ActionClientTravelPackageResult>)_fld.GetValue(_rec, null), "ActionClientTravelPackageResult", _xdoc, _rootNode);
+                    } else if (_fld.GetValue(_rec, null) is List<ActionClientTravelPackageRt>) {
+                        Set_SubAttribute((List<ActionClientTravelPackageRt>)_fld.GetValue(_rec, null), "ActionClientTravelPackageResult", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is GetAdditionalExpenseResult) {
                         Set_SubAttribute((GetAdditionalExpenseResult)_fld.GetValue(_rec, null), "Record", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is GetBookingVisaResult) {
                         Set_SubAttribute((GetBookingVisaResult)_fld.GetValue(_rec, null), "Record", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is SetVisaCollectionResult) {
                         Set_SubAttribute((SetVisaCollectionResult)_fld.GetValue(_rec, null), "SetVisaCollectionResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is AdditionalExpensesServiceCounter) {
-                        Set_SubAttribute((AdditionalExpensesServiceCounter)_fld.GetValue(_rec, null), "AdditionalExpensesServiceCounterResult", _xdoc, _rootNode);
+                    } else if (_fld.GetValue(_rec, null) is AdditionalExpensesServiceCounterRt) {
+                        Set_SubAttribute((AdditionalExpensesServiceCounterRt)_fld.GetValue(_rec, null), "AdditionalExpensesServiceCounterResult", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is GetBookingPrivatePlaneResult) {
                         Set_SubAttribute((GetBookingPrivatePlaneResult)_fld.GetValue(_rec, null), "SetBookingPrivatePlaneResult", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is SetHotelBookingRequestResult) {
@@ -4953,6 +4961,23 @@ namespace CRM.Data.Infos.Booking {
         }
         #endregion
 
+        #region Check is RoomNumber existing 
+        public List<GetRoomNoResult> CheckRoomNo(GetRoomNoRt pRt, ref string pMsg) {
+            List<GetRoomNoResult> list = null;
+            try {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
+                    list = dc.GetRoomNo(pRt.pFromDt, pRt.pToDt, pRt.pHotelRid, pRt.pRoomNo, pRt.pBookingRoomId).ToList();
+                }
+                pMsg = "OK";
+                return list;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetPerson", e);
+                throw new Exception(e.Message);
+            }
+        }
+        #endregion
+
         public List<GetPerson_BookingResult> GetPerson(GetPersonRt pRt, ref string pMsg) {
             List<GetPerson_BookingResult> list = null;
             try {
@@ -5163,6 +5188,22 @@ namespace CRM.Data.Infos.Booking {
             } catch (Exception e) {
                 pMsg = e.Message;
                 AcsUtils.WriteEvtLog("GetTaskSheetLst_Base", e);
+            }
+
+            return list;
+        }
+
+        public List<GetHotelCheckInLstByHotelChangeRidResult> GetHotelCheckInLstByHotelChangeRid(GetHotelCheckInLstByHotelChangeRidRt pRt, ref string pMsg) {
+            List<GetHotelCheckInLstByHotelChangeRidResult> list = null;
+            try {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetHotelCheckInLstByHotelChangeRid(pRt.pHotelChangeRid, pRt.pRoomBookingRid, pRt.pLangCd).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("BookingInfo.GetHotelCheckInLstByHotelChangeRid", e);
             }
 
             return list;

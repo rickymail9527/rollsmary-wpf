@@ -9,10 +9,13 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d">
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="UcBusy"/>
+            <converter:CompStringConverter x:Key="CompStringConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         </DockPanel.Resources>
         <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeMonitorPhotoLst_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
         <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}"/>

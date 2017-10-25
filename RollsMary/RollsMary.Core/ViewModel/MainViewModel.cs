@@ -748,7 +748,7 @@ namespace RollsMary.Core.ViewModel {
                                                                     pdevice = LoginInfo.wDevice,
                                                                     ptoken = "",
                                                                     wAccountType = UcAgentCdVMCardReader.AgentData.wAccountType,
-                                                                    wAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn,
+                                                                    wAgentCodeIn = UcAgentCdVMCardReader.AgentData.wAgentCodeIn,
                                                                     wAgentCode = UcAgentCdVMCardReader.wAgentCode,
                                                                     wCName = UcAgentCdVMCardReader.AgentData.wCName,
                                                                     pGender = UcAgentCdVMCardReader.AgentData.wSex.ToString(),
@@ -837,7 +837,7 @@ namespace RollsMary.Core.ViewModel {
                     pdevice = LoginInfo.wDevice,
                     ptoken = "",
                     wAccountType = UcAgentCdVMCardReader.AgentData.wAccountType,
-                    wAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn,
+                    wAgentCodeIn = UcAgentCdVMCardReader.AgentData.wAgentCodeIn,
                     wAgentCode = UcAgentCdVMCardReader.wAgentCode,
                     wCName = UcAgentCdVMCardReader.AgentData.wCName,
                     pGender = UcAgentCdVMCardReader.AgentData.wSex.ToString(),
@@ -2138,7 +2138,11 @@ namespace RollsMary.Core.ViewModel {
                             }
 
                             if (pMessage.IsPopupAutoLocation) {
-                                PopupBaseWindowView _Popup = new PopupBaseWindowView();
+                                Window _Popup;
+                                if (pMessage.IsPopupCustomTitleBar)
+                                    _Popup = new PopupBaseCustomWindow();
+                                else
+                                    _Popup = new PopupBaseWindowView();
 
                                 // 用于Fix  Popup 可以跟番果 main page location (dual mon), e.g.查數易.
                                 // false即 SizeToContent="WidthAndHeight",  true即SizeToContent="Width",Height="700"
@@ -2154,8 +2158,10 @@ namespace RollsMary.Core.ViewModel {
                                     pParam = pMessage.pParam,
                                     pAuthorized = pMessage.pAuthorized,
                                     IsPopupButton = pMessage.IsPopupButton,
+                                    IsFullScreen = pMessage.IsPopupFullScreen,
                                     pActionType = pMessage.pActionType,
-                                    pTypeKey = _viewModel == null ? "" : _viewModel.TypeKey
+                                    pTypeKey = _viewModel == null ? "" : _viewModel.TypeKey,
+                                    pTitleBarText = pMessage.pTitleBarText
                                 });
 
                                 for (int i = 2; i <= Application.Current.Windows.Count; i++) {
@@ -2892,7 +2898,7 @@ namespace RollsMary.Core.ViewModel {
             string _msg = RollsMary.Share.Global.SysInfo.HelperPageInfo + "\n" + RollsMary.Share.Global.SysInfo.HelperCurrentMessage ?? string.Empty;
             //_msg += "\r\n" + SysInfo.StaffCardID + "(" + SysInfo.StaffCardCode + ")";
             MessageBox.Show(_msg);
-            Clipboard.SetText(_msg);
+            Clipboard.SetDataObject(_msg);
         }
 
         private void OnShowIVRCommand() {
@@ -3015,7 +3021,7 @@ namespace RollsMary.Core.ViewModel {
                             _GridView.Columns.Add(new GridViewColumn { Header = Lang.wSolution, CellTemplate = Application.Current.FindResource("Template_Solution") as DataTemplate });
                             _GridView.Columns.Add(new GridViewColumn { Header = Lang.wResponse, CellTemplate = Application.Current.FindResource("Template_Response") as DataTemplate });
                             _GridView.Columns.Add(new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_Remark") as DataTemplate });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.wAppointmentStatus, DisplayMemberBinding = new Binding("wAppointmentStatus") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CreditControlAppointmentStatusLst.Options } });
+                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.wAppointmentStatus, DisplayMemberBinding = new Binding("wAppointmentStatus") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CreditControlAppointmentStatusLst.Options } });
                             _GridView.Columns.Add(new GridViewColumn { Header = Lang.wUpdBy, DisplayMemberBinding = new Binding("wUpdByCName") });
 
                             CreatePopup_List(new PopupListModel() {

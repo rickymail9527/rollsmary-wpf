@@ -7,6 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
@@ -27,14 +28,15 @@
             <Setter Property="Width" Value="40" />
             <Setter Property="MinWidth" Value="40" />
             <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
 
             <Setter Property="Foreground" Value="DarkBlue" />
             <Setter Property="Background" Value="White" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type ToggleButton}">
-                        <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left" Height="30" VerticalAlignment="Top" >
-                            <TextBlock Text="CNY" x:Name="CNYText" Foreground="DarkBlue" Background="White"/>
+                        <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left" Height="30" VerticalAlignment="Center" >
+                            <TextBlock Text="CNY" x:Name="CNYText" Foreground="DarkBlue" Background="White" VerticalAlignment="Center"/>
                         </StackPanel>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -80,7 +82,8 @@
             <ToggleButton Grid.Column="0" Grid.Row="1" Content="CNY" Command="{Binding CNYCommand}" Style="{StaticResource ToggleButtonStyle_CNY}"/>
 
             <b:ListBoxEx Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="3" SelectedValue="{Binding ShowWinLossType}" ItemsSource="{x:Static opt:AgentGamingProductsTypeLst.Options}" 
-                         DisplayMemberPath="Title" SelectedValuePath="Key" HorizontalAlignment="Right" Style="{StaticResource CRMBarOptionListStyle}" Background="#EAFBFB"/>
+                         DisplayMemberPath="Title" SelectedValuePath="Key" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource CRMBarOptionListStyle}" Background="#EAFBFB">
+            </b:ListBoxEx>
 
             <!--</StackPanel>-->
 
@@ -91,10 +94,10 @@
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
                         <Style.Triggers>
-                            <DataTrigger Binding="{Binding wWinLossRatio_LastMth, Converter ={StaticResource IsNonZeroValueConverter}}"  Value="False">
+                            <DataTrigger Binding="{Binding wWinLossRatio_LastMth, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}"  Value="False">
                                 <Setter Property="Foreground" Value="Red"/>
                             </DataTrigger>
-                            <DataTrigger Binding="{Binding wWinLossRatio_LastMth, Converter ={StaticResource IsNonZeroValueConverter}}"  Value="True">
+                            <DataTrigger Binding="{Binding wWinLossRatio_LastMth, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}"  Value="True">
                                 <Setter Property="Foreground" Value="Green"/>
                             </DataTrigger>
                         </Style.Triggers>
@@ -111,10 +114,10 @@
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
                         <Style.Triggers>
-                            <DataTrigger Binding="{Binding wWinLossRatio, Converter ={StaticResource IsNonZeroValueConverter}}"  Value="False">
+                            <DataTrigger Binding="{Binding wWinLossRatio, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}"  Value="False">
                                 <Setter Property="Foreground" Value="Red"/>
                             </DataTrigger>
-                            <DataTrigger Binding="{Binding wWinLossRatio, Converter ={StaticResource IsNonZeroValueConverter}}"  Value="True">
+                            <DataTrigger Binding="{Binding wWinLossRatio, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}"  Value="True">
                                 <Setter Property="Foreground" Value="Green"/>
                             </DataTrigger>
                         </Style.Triggers>

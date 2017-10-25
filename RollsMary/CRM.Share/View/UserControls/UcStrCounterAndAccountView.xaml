@@ -25,8 +25,7 @@
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                </ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary.MergedDictionaries />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter" />
             </ResourceDictionary>
@@ -156,7 +155,7 @@
                                     Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wStaffReqForBooking}" />
                                 </TextBlock>
-                                <ComboBox
+                                <!--<ComboBox
                                     Width="220"
                                     DisplayMemberPath="wCName"
                                     IsEditable="True"
@@ -173,7 +172,33 @@
                                             <i:InvokeCommandAction Command="{Binding Path=GetStaffRequestedCommand}" CommandParameter="{Binding}" />
                                         </i:EventTrigger>
                                     </i:Interaction.Triggers>
-                                </ComboBox>
+                                </ComboBox>-->
+                                <editors:AutoCompleteTextBox
+                                    Width="220"
+                                    Height="26"
+                                    HorizontalAlignment="Left"
+                                    CharacterCasing="Upper"
+                                    DisplayMember="Title"
+                                    IsEnabled="{Binding IsStaffReqEnable}"
+                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                    MaxLength="50"
+                                    Provider="{Binding StaffReqLstProvide}"
+                                    Text=""
+                                    Visibility="{Binding IsUpdate, Converter={StaticResource InverseVisiblityConverter}}"
+                                    Watermark="">
+                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            Path="SelectedStaffReq"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True" />
+                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding Path=GetStaffRequestedCommand}" CommandParameter="{Binding}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </editors:AutoCompleteTextBox>
                                 <TextBlock Style="{StaticResource TextStyle_Data}" Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}">
                                     <Run Text="{Binding wStaffRequestedName}" />
                                 </TextBlock>
@@ -216,7 +241,7 @@
                                     Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wStaffFollowed}" />
                                 </TextBlock>
-                                <ComboBox
+                                <!--<ComboBox
                                     Width="220"
                                     DisplayMemberPath="wCName"
                                     IsEditable="True"
@@ -224,7 +249,26 @@
                                     ItemsSource="{Binding StaffFollLst}"
                                     SelectedValue="{Binding wStaffFollwedRid, Mode=TwoWay}"
                                     SelectedValuePath="RowID"
-                                    Text="{Binding StaffFollwedText, Mode=TwoWay}" />
+                                    Text="{Binding StaffFollwedText, Mode=TwoWay}" />-->
+                                <editors:AutoCompleteTextBox
+                                    Width="220"
+                                    Height="26"
+                                    HorizontalAlignment="Left"
+                                    CharacterCasing="Upper"
+                                    DisplayMember="Title"
+                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                    MaxLength="50"
+                                    Provider="{Binding StaffFollProvide}"
+                                    Text=""
+                                    Watermark="">
+                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            Path="SelectStaffFoll"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True" />
+                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                </editors:AutoCompleteTextBox>
                                 <TextBlock
                                     Width="160"
                                     VerticalAlignment="Center"
@@ -282,19 +326,19 @@
                             <StackPanel Orientation="Horizontal">
                                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsOwnerShow, Converter={StaticResource InverseVisiblityConverter}}">
                                     <TextBlock Width="160" Style="{StaticResource LabelStyle}">
-                                    <Run Text="{x:Static lang:Lang.wAccOwnerAuthorizer}" />
-                                    <Run Foreground="Red" Text="*" />
+                                        <Run Text="{x:Static lang:Lang.wAccOwnerAuthorizer}" />
+                                        <Run Foreground="Red" Text="*" />
                                     </TextBlock>
                                     <ComboBox
-                                    Width="220"
-                                    DisplayMemberPath="wCName"
-                                       IsEditable="False"
-                                    IsEnabled="{Binding IsOwnerEnable}"
-                                    ItemsSource="{Binding OwnerLst}"
-                                    SelectedValue="{Binding wOwnerName, Mode=TwoWay}"
-                                    SelectedValuePath="wCName"
-                                    Text="{Binding cmbOwnerText, Mode=TwoWay}"
-                                    Visibility="{Binding IsUpdate, Converter={StaticResource InverseVisiblityConverter}}">
+                                        Width="220"
+                                        DisplayMemberPath="wCName"
+                                        IsEditable="False"
+                                        IsEnabled="{Binding IsOwnerEnable}"
+                                        ItemsSource="{Binding OwnerLst}"
+                                        SelectedValue="{Binding wOwnerName, Mode=TwoWay}"
+                                        SelectedValuePath="wCName"
+                                        Text="{Binding cmbOwnerText, Mode=TwoWay}"
+                                        Visibility="{Binding IsUpdate, Converter={StaticResource InverseVisiblityConverter}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="LostFocus">
                                                 <i:InvokeCommandAction Command="{Binding Path=GetOwnerCommand}" CommandParameter="{Binding}" />
@@ -302,17 +346,17 @@
                                         </i:Interaction.Triggers>
                                     </ComboBox>
                                     <TextBlock Style="{StaticResource TextStyle_Data}" Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}">
-                                    <Run Text="{Binding wOwnerName}" />
+                                        <Run Text="{Binding wOwnerName}" />
                                     </TextBlock>
                                     <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleEBookingFields, Converter={StaticResource VisiblityConverter}}">
                                         <TextBlock Width="160" Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wOwnerAuthorizerTelephone}" />
+                                            <Run Text="{x:Static lang:Lang.wOwnerAuthorizerTelephone}" />
                                         </TextBlock>
                                         <TextBox
-                                        Width="220"
-                                        IsEnabled="{Binding IswOwnerAuthTelephoneEnable}"
-                                        Style="{StaticResource TextBoxStyle}"
-                                        Text="{Binding wOwnerAuthTelephone, Mode=TwoWay}" />
+                                            Width="220"
+                                            IsEnabled="{Binding IswOwnerAuthTelephoneEnable}"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding wOwnerAuthTelephone, Mode=TwoWay}" />
                                     </StackPanel>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleEventCode, Converter={StaticResource BoolToVisibilityConverter}}">

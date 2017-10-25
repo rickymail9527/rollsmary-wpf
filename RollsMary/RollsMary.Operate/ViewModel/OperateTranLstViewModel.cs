@@ -118,10 +118,14 @@ namespace RollsMary.Operate.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel,
                         pText_Text = Lang.wTranNo
                     });
+
+                    //別名 搜尋   Task #37422 別名 搜尋
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 5, pText_Text = Lang.wNickName, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+
                     //結算日期
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.Date,
-                        pSeq = 5,
+                        pSeq = 6,
                         pVisibility = true,
                         pDateIsShowDate = true,
                         pDate_DateText = Lang.txtFromDate,
@@ -132,7 +136,7 @@ namespace RollsMary.Operate.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList2,
                         pVisibility = true,
-                        pSeq = 6,
+                        pSeq = 7,
                         pUcList_ItemList = Share.Global.OptionLst.OperateStatusLst.OptionsAll,
                         pUcList_ItemListName = Lang.wStatusOperate,
                         pUcList_ShowType = UcListShowType.ComboBox,
@@ -143,12 +147,14 @@ namespace RollsMary.Operate.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList3,
                         pVisibility = true,
-                        pSeq = 7,
+                        pSeq = 8,
                         pUcList_ItemList = Share.Global.OptionLst.PlaceStatusLst.OptionsAll,
                         pUcList_ItemListName = Lang.wStatusPlace,
                         pUcList_ShowType = UcListShowType.ComboBox,
                         pParentPanel = ParentPanel.NormalPanel
                     });
+
+
                     InitControl();
                 }
                 return _spvm;
@@ -331,6 +337,7 @@ namespace RollsMary.Operate.ViewModel {
             _spvm.UcAgentCodeVM2.Reset();
             _spvm.UcDateTimePeriodVM.Reset();
             _spvm.wText1 = "";
+            _spvm.wText2 = "";
             _spvm.UcDateVM.wDate = null;
             _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList == null ? null : _spvm.UcList2VM.ItemList.Where(s => s.Key == "All").FirstOrDefault();
             _spvm.UcList3VM.SelectedItem = _spvm.UcList3VM.ItemList == null ? null : _spvm.UcList3VM.ItemList.Where(s => s.Key == "All").FirstOrDefault();
@@ -342,6 +349,7 @@ namespace RollsMary.Operate.ViewModel {
                     pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn,
                     pIntroducer = _spvm.UcAgentCodeVM2.wAgentCodeIn,
                     pRefNo = _spvm.wText1.Trim(),
+                    pNickName = _spvm.wText2.Trim(),
                     pEndDate = _spvm.UcDateVM.wDate,
                     pStatusOperate = _spvm.UcList2VM.SelectedValue == "All" ? "" : _spvm.UcList2VM.SelectedValue,
                     pStatusPlace = _spvm.UcList3VM.SelectedValue == "All" ? "" : _spvm.UcList3VM.SelectedValue,

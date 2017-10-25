@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
              xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
              xmlns:global="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
              xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
@@ -17,6 +17,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="800" d:DesignWidth="700">
     <local:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <Style  x:Key="styleShiftNormal" TargetType="ListBoxItem">
             <Setter Property="Margin" Value="3" />
             <Setter Property="Width" Value="60" />
@@ -25,6 +26,7 @@
 
         <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="{x:Type TextBox}"/>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <converter:AmountConvertor x:Key="AmountConvertor" />
     </local:BaseCore.Resources>
     <DockPanel x:Name="LayoutRoot">
         <StackPanel DockPanel.Dock="Top">
@@ -152,7 +154,7 @@
                 </ToggleButton>
                 <StackPanel x:Name="spNorm" Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding PanelNormVisibility}">
                     <TextBlock Text="{x:Static lang:Lang.wAmount}"  Style="{StaticResource LabelStyle}"/>
-                    <b:TextBoxEx x:Name="numAmount" MinWidth="80" Text="{Binding RollTranDtl.wRolling,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue=''}"  />
+                    <b:TextBoxEx x:Name="numAmount" MinWidth="80" Text="{Binding RollTranDtl.wRolling,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}"  />
                 </StackPanel>
 
 
@@ -193,10 +195,10 @@
 
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{x:Static lang:Lang.wCapitalAmt}"  Style="{StaticResource LabelStyle}"/>
-                        <b:TextBoxEx x:Name="numCapitalAmt" MinWidth="80" Text="{Binding RollTranDtl.wCapitalAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue=''}"/>
+                        <b:TextBoxEx x:Name="numCapitalAmt" MinWidth="80" Text="{Binding RollTranDtl.wCapitalAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}"/>
                         <TextBlock Text="{x:Static lang:Lang.wCashAmt}"  Style="{StaticResource LabelStyle}"/>
                         <b:TextBoxEx x:Name="numCashAmt" MinWidth="80" 
-                                 Text="{Binding RollTranDtl.wCashAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue=''}">
+                                 Text="{Binding RollTranDtl.wCashAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">
                                     <i:InvokeCommandAction Command="{Binding CashAmtLostFocusCommand}" CommandParameter="{Binding Text,ElementName=numCashAmt}"/>
@@ -206,14 +208,14 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                         <TextBlock Text="{x:Static lang:Lang.wIOUAmt}"  Style="{StaticResource LabelStyle}"/>
-                        <b:TextBoxEx x:Name="numIOUAmt" MinWidth="80"  Text="{Binding RollTranDtl.wIOUAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue=''}"/>
+                        <b:TextBoxEx x:Name="numIOUAmt" MinWidth="80"  Text="{Binding RollTranDtl.wIOUAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}"/>
                         <TextBlock Text="{x:Static lang:Lang.wCIOUAmt}"  Style="{StaticResource LabelStyle}"/>
-                        <b:TextBoxEx x:Name="numCIOUAmt" MinWidth="80" Text="{Binding RollTranDtl.wCIOUAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue=''}"/>
+                        <b:TextBoxEx x:Name="numCIOUAmt" MinWidth="80" Text="{Binding RollTranDtl.wCIOUAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}"/>
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                         <TextBlock Text="{x:Static lang:Lang.txtShowMthInt}" Style="{StaticResource LabelStyle}" />
-                        <b:TextBoxEx MinWidth="80" Text="{Binding RollTranDtl.wMIOAmt,Mode=TwoWay,Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        <b:TextBoxEx MinWidth="80" Text="{Binding RollTranDtl.wMIOAmt,Mode=TwoWay,Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                     </StackPanel>
 
 

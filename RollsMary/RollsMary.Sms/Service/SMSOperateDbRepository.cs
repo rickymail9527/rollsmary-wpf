@@ -16,11 +16,23 @@ namespace RollsMary.SMS.Service {
             return _client;
         }
 
-        public SetTransferSMSRp SetTransferSMS(SetTransferSMSRt pRt, bool pIsResend = false) {
+        public SetTransferSMSRp SetTransferSMS(SetTransferSMSRt pRt, bool pIsResend = false, bool pIsSMSPreview = false) {
             SetTransferSMSRp _rtn = new SetTransferSMSRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.SetTransferSMS(pRt, pIsResend);
+                    _rtn = _client.SetTransferSMS(pRt, pIsResend, pIsSMSPreview);
+                } catch (Exception e) {  
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetTransferSMSRp> SetTransferSMSAsync(SetTransferSMSRt pRt, bool pIsResend = false, bool pIsSMSPreview = false) {
+            SetTransferSMSRp _rtn = new SetTransferSMSRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTransferSMSAsync(pRt, pIsResend, pIsSMSPreview);
                 } catch (Exception e) {
                     throw;
                 }

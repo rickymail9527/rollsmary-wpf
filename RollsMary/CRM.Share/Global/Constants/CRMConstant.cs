@@ -18,7 +18,8 @@
         public const string ShowCategory = "SHOW_CATEGORY";
         public const string AirTicketType = "AIR_TICKET_TYPE";
         public const string FlightType = "FLIGHT_TYPE";
-
+        public const string GiftReason = "GIFT_REASON";
+        public const string StockSalesType = "INVENTORY_SALESTYPE";
         #endregion mLookup
     }
 }

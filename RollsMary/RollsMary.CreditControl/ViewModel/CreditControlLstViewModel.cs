@@ -1327,7 +1327,7 @@ namespace RollsMary.CreditControl.ViewModel {
                 var _GridView = new GridView();
 
                 _GridView.Columns.Add(new GridViewColumn() { Header = Lang.wCName, DisplayMemberBinding = new Binding("wCName") });
-                _GridView.Columns.Add(new GridViewColumn() { Header = Lang.wCName, DisplayMemberBinding = new Binding("wAuthIdentity") { Converter = new Share.Helper.Converters.StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.AuthIdentityLst.Options } });
+                _GridView.Columns.Add(new GridViewColumn() { Header = Lang.wCName, DisplayMemberBinding = new Binding("wAuthIdentity") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.AuthIdentityLst.Options } });
                 _GridView.Columns.Add(new GridViewColumn() { Header = Lang.global_txtPreferLang, DisplayMemberBinding = new Binding("wLang1") });
                 _GridView.Columns.Add(new GridViewColumn() { Header = Lang.wTel, DisplayMemberBinding = new Binding("wTel") });
 

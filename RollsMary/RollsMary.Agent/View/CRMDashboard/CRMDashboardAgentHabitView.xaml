@@ -23,6 +23,8 @@
         d:DesignWidth="1500" d:DesignHeight="2000">
     <base:BaseCore.Resources>
         <buc:UcBusyCtrl x:Key="AgentHabitBusyCtrl" />
+
+
     </base:BaseCore.Resources>
     <DockPanel>
 
@@ -42,31 +44,280 @@
                     </StackPanel>
                 </DockPanel>
             </Border>
-            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                <StackPanel>
-                    <AdornerDecorator>
-                        <StackPanel Visibility="{Binding IsShowAgentHabit, Converter={StaticResource BoolToVisibilityConverter}}" b:AdornerBehaviour.ShowAdorner="{Binding IsAgentHabitBusy}" b:AdornerBehaviour.Control="{StaticResource AgentHabitBusyCtrl}">
-                            <b:ListBoxEx Grid.Column="0" Grid.Row="0" ItemsSource="{x:Static opt:AgentHabitTypeLst.Options}"
-                                                DisplayMemberPath="Title" SelectedValuePath="Key"
-                                                SelectedValue="{Binding FilterAgentPerference,Mode=TwoWay}"  ScrollViewer.VerticalScrollBarVisibility="Hidden">
-                            </b:ListBoxEx>
-                            <StackPanel>
-                                <Grid>
-                                    <dxg:TreeListControl AutoGenerateColumns="AddNew" EnableSmartColumnsGeneration="True" ItemsSource="{Binding AgentPerferenceList}" MaxHeight="250" Height="250" >
-                                        <dxg:TreeListControl.View>
-                                            <dxg:TreeListView ShowColumnHeaders="False" AllowEditing="False" AllowPerPixelScrolling="True" ShowTotalSummary="True"  KeyFieldName="wPreferenceCd" ParentFieldName="wParentCd">
-                                                <dxg:TreeListView.UseLightweightTemplates>
-                                                    <dxg:UseLightweightTemplates>None</dxg:UseLightweightTemplates>
-                                                </dxg:TreeListView.UseLightweightTemplates>
-                                            </dxg:TreeListView>
-                                        </dxg:TreeListControl.View>
-                                    </dxg:TreeListControl>
+            <StackPanel>
+                <AdornerDecorator>
+                    <StackPanel Visibility="{Binding IsShowAgentHabit, Converter={StaticResource BoolToVisibilityConverter}}" b:AdornerBehaviour.ShowAdorner="{Binding IsAgentHabitBusy}" b:AdornerBehaviour.Control="{StaticResource AgentHabitBusyCtrl}">
+                        <!--食-->
+                        <StackPanel Orientation="Horizontal">
+                            <Button Command="{Binding EditPrefrenceCommand}" Style="{StaticResource ButtonStyle_ListView_Edit}"  VerticalAlignment="Top" Margin="10,0,0,0"/>
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border Style="{StaticResource CRMAgentPerference}" Background="#e2eaf1" >
+                                    <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.txtEat}" VerticalAlignment="Center" FontSize="70" FontWeight="Bold" Foreground="#9db5d0" />
+                                </Border>
+                            </StackPanel>
+                            <StackPanel MinWidth="1300">
+                                <Border Style="{StaticResource CRMDashboardBorderStyle_Header}"  Margin="0,10,0,10" >
+                                    <TextBlock Style="{StaticResource TextStyle_CRMDashboardHeader}" Cursor="Arrow" Text="{x:Static lang:Lang.txtEatPreference}">
+                                    </TextBlock>
+                                </Border>
+
+
+
+                                <Grid Margin="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ItemsControl ItemsSource="{Binding EatList }">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="3" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" MinWidth="200" Margin="10,20,0,0">
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{Binding wCName}" TextWrapping="Wrap" Width="80" VerticalAlignment="Top"/>
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : " VerticalAlignment="Top" />
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wValue}" Margin="20,0,0,0" TextWrapping="Wrap" Width="100" VerticalAlignment="Top"/>
+
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+
+                                    </ItemsControl>
                                 </Grid>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,30,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{x:Static lang:Lang.wUpdBy}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=" : "/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wEatUpdBy}" />
+                                    </StackPanel>
+
+                                    <StackPanel  Orientation="Horizontal" Margin="20,0,0,0">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{x:Static lang:Lang.txtUpdt}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=" : "/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wEatUpdt}" />
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
                         </StackPanel>
-                    </AdornerDecorator>
-                </StackPanel>
-            </ScrollViewer>
+                        <!--住-->
+                        <StackPanel Orientation="Horizontal">
+                            <Button Command="{Binding EditPrefrenceCommand}" Style="{StaticResource ButtonStyle_ListView_Edit}"  VerticalAlignment="Top" Margin="10,0,0,0"/>
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border Style="{StaticResource CRMAgentPerference}" Background="#e2eaf1" >
+                                    <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.txtLive}" VerticalAlignment="Center" FontSize="70" FontWeight="Bold" Foreground="#9db5d0" />
+                                </Border>
+                            </StackPanel>
+                            <StackPanel MinWidth="1300">
+                                <Border Style="{StaticResource CRMDashboardBorderStyle_Header}"  Margin="0,10,0,10" MaxWidth="1500">
+                                    <TextBlock Style="{StaticResource TextStyle_CRMDashboardHeader}" Cursor="Arrow" Text="{x:Static lang:Lang.txtAccomodationPreference}">
+                                    </TextBlock>
+                                </Border>
+                                <Grid Margin="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ItemsControl ItemsSource="{Binding StayList }">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="3" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" MinWidth="200" Margin="10,20,0,0">
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{Binding wCName}" TextWrapping="Wrap" Width="80" VerticalAlignment="Top"/>
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "  VerticalAlignment="Top"/>
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wValue}" Margin="20,0,0,0" TextWrapping="Wrap" Width="100" VerticalAlignment="Top"/>
+
+
+
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+
+                                    </ItemsControl>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,30,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{x:Static lang:Lang.wUpdBy}" VerticalAlignment="Top"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=" : " VerticalAlignment="Top"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wStayUpdBy}" VerticalAlignment="Top"/>
+                                    </StackPanel>
+
+                                    <StackPanel  Orientation="Horizontal" Margin="20,0,0,0">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{x:Static lang:Lang.txtUpdt}" VerticalAlignment="Top"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=" : " VerticalAlignment="Top"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wStayUpdt}" VerticalAlignment="Top"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <!--行-->
+                        <StackPanel Orientation="Horizontal">
+                            <Button Command="{Binding EditPrefrenceCommand}" Style="{StaticResource ButtonStyle_ListView_Edit}"  VerticalAlignment="Top" Margin="10,0,0,0"/>
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border Style="{StaticResource CRMAgentPerference}" Background="#e2eaf1" >
+                                    <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.txtWalk}" VerticalAlignment="Center" FontSize="70" FontWeight="Bold" Foreground="#9db5d0" />
+                                </Border>
+                            </StackPanel>
+                            <StackPanel MinWidth="1300">
+                                <Border Style="{StaticResource CRMDashboardBorderStyle_Header}"  Margin="0,10,0,10">
+                                    <TextBlock Style="{StaticResource TextStyle_CRMDashboardHeader}" Cursor="Arrow" Text="{x:Static lang:Lang.txtTravelPreference}">
+                                    </TextBlock>
+                                </Border>
+                                <Grid Margin="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ItemsControl ItemsSource="{Binding TravelList }">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="3" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" MinWidth="200" Margin="10,20,0,0">
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{Binding wCName}" TextWrapping="Wrap" Width="80" VerticalAlignment="Top"/>
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : " VerticalAlignment="Top"/>
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wValue}" Margin="20,0,0,0" TextWrapping="Wrap" Width="100" VerticalAlignment="Top"/>
+
+
+
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+
+                                    </ItemsControl>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,30,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{x:Static lang:Lang.wUpdBy}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=" : "/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wTravelUpdBy}" />
+                                    </StackPanel>
+
+                                    <StackPanel  Orientation="Horizontal" Margin="20,0,0,0">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{x:Static lang:Lang.txtUpdt}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=" : "/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wTravelUpdt}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <!--購-->
+                        <StackPanel Orientation="Horizontal">
+                            <Button Command="{Binding EditPrefrenceCommand}" Style="{StaticResource ButtonStyle_ListView_Edit}"  VerticalAlignment="Top" Margin="10,0,0,0"/>
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border Style="{StaticResource CRMAgentPerference}" Background="#e2eaf1" >
+                                    <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.txtShopping}" VerticalAlignment="Center" FontSize="70" FontWeight="Bold" Foreground="#9db5d0" />
+                                </Border>
+                            </StackPanel>
+                            <StackPanel MinWidth="1300">
+                                <Border Style="{StaticResource CRMDashboardBorderStyle_Header}"  Margin="0,10,0,10">
+                                    <TextBlock Style="{StaticResource TextStyle_CRMDashboardHeader}" Cursor="Arrow" Text="{x:Static lang:Lang.txtShoppingPreference}">
+                                    </TextBlock>
+                                </Border>
+                                <Grid Margin="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ItemsControl ItemsSource="{Binding ShoppingList }">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="3" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" MinWidth="200" Margin="10,20,0,0">
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{Binding wCName}" TextWrapping="Wrap" Width="80" VerticalAlignment="Top"/>
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : " VerticalAlignment="Top"/>
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wValue}" Margin="20,0,0,0" TextWrapping="Wrap" Width="100" VerticalAlignment="Top"/>
+
+
+
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+
+                                    </ItemsControl>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,30,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{x:Static lang:Lang.wUpdBy}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=" : "/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wShoppingUpdBy}" />
+                                    </StackPanel>
+
+                                    <StackPanel  Orientation="Horizontal" Margin="20,0,0,0">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{x:Static lang:Lang.txtUpdt}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=" : "/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wShoppingUpdt}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <!--樂-->
+                        <StackPanel Orientation="Horizontal">
+                            <Button Command="{Binding EditPrefrenceCommand}" Style="{StaticResource ButtonStyle_ListView_Edit}"  VerticalAlignment="Top" Margin="10,0,0,0"/>
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border Style="{StaticResource CRMAgentPerference}" Background="#e2eaf1" >
+                                    <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.txtFun}" VerticalAlignment="Center" FontSize="70" FontWeight="Bold" Foreground="#9db5d0" />
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel MinWidth="1300">
+                                <Border Style="{StaticResource CRMDashboardBorderStyle_Header}"  Margin="0,10,0,10">
+                                    <TextBlock Style="{StaticResource TextStyle_CRMDashboardHeader}" Cursor="Arrow" Text="{x:Static lang:Lang.txtEntertainmentPreference}">
+                                    </TextBlock>
+                                </Border>
+                                <Grid Margin="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ItemsControl ItemsSource="{Binding EntertainmentList }">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="3" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" MinWidth="200" Margin="10,20,0,0" >
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{Binding wCName}" TextWrapping="Wrap" Width="80" VerticalAlignment="Top"/>
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : " VerticalAlignment="Top"/>
+                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wValue}" Margin="20,0,0,0" TextWrapping="Wrap" Width="100" VerticalAlignment="Top"/>
+
+
+
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+
+                                    </ItemsControl>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,30,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{x:Static lang:Lang.wUpdBy}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=" : "/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wEntertainmentUpdBy}" />
+                                    </StackPanel>
+
+                                    <StackPanel  Orientation="Horizontal" Margin="20,0,0,0">
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{x:Static lang:Lang.txtUpdt}"/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=" : "/>
+                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wEntertainmentUpdt}" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </AdornerDecorator>
+            </StackPanel>
         </StackPanel>
     </DockPanel>
 </base:BaseCore>

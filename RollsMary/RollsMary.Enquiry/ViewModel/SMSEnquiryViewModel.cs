@@ -322,7 +322,10 @@ namespace RollsMary.Enquiry.ViewModel {
 
         private void InitControl() {
             if (LoginInfo.wLineGrp == "") {
-                _spvm.SearchPanelModel[4].pVisibility = false;
+                if (base.MenuFunctionCd == ViewModelCode.CRMSMSENQUIRY)
+                    _spvm.SearchPanelModel[4].pVisibility = true;
+                else
+                    _spvm.SearchPanelModel[4].pVisibility = false;
             } else {
                 _spvm.SearchPanelModel[4].pVisibility = true;
             }
@@ -339,6 +342,17 @@ namespace RollsMary.Enquiry.ViewModel {
                     _spvm.UcAgentCodeVM.IsShowAgentRemark = false;
                 }
 
+            }
+            //SMS查詢(CRM)
+            else if (base.MenuFunctionCd == ViewModelCode.CRMSMSENQUIRY) {
+                __smsType = "crm";
+                base.TitleName = Lang.typeCRMSMSENQUIRY_Core;
+                TitleName = Lang.typeCRMSMSENQUIRY_Core;
+                FunctionCd = ViewModelCode.CRMSMSENQUIRY;
+                _spvm.UcList1VM.ItemList = CRMSMSTypeLst.Options;
+                if (_spvm != null) {
+                    _spvm.UcAgentCodeVM.IsShowAgentRemark = false;
+                }
             }
             //SMS查詢(電投)
             else if (base.MenuFunctionCd == ViewModelCode.TELBSMSENQUIRY) {

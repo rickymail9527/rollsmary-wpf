@@ -293,7 +293,7 @@ namespace CRM.Master.ViewModel {
                         SelectedCounter = CounterLst.Where(obj => obj.Key == wCounterRID.ToString()).FirstOrDefault();
                     }
                     wRemark = _voucherResult.wRemark;
-                    wVoucherCurrCode = _voucherResult.wVoucherCurrCode;
+                    wVoucherCurrCode = _voucherResult.wCurrCode;
                     wVoucherType = _voucherResult.wVoucherType;
                     wVoucherValue = _voucherResult.wVoucherValue;
                     wVoucherRefNo = _voucherResult.wVoucherRefNo;
@@ -309,7 +309,7 @@ namespace CRM.Master.ViewModel {
                 wVoucherCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
                 _oldVoucherResult.wVoucherStatus = wVoucherStatus;
                 _oldVoucherResult.wStatus = 'A';
-                _oldVoucherResult.wVoucherCurrCode = wVoucherCurrCode;
+                _oldVoucherResult.wCurrCode = wVoucherCurrCode;
             }
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                 (string.Equals(this.wVoucherStatus.ToString(), "N", StringComparison.OrdinalIgnoreCase)));
@@ -477,7 +477,7 @@ namespace CRM.Master.ViewModel {
         private bool CompareVoucherDtl() {
             int FirstVoucherNumber = wFirstVoucherNumber;
             int FirstVoucherNumber1 = wLastVoucherNumber;
-            if (_oldVoucherResult.wVoucherCurrCode != wVoucherCurrCode)
+            if (_oldVoucherResult.wCurrCode != wVoucherCurrCode)
                 return true;
             else if (_oldVoucherResult.wCounterRID != wCounterRID)
                 return true;

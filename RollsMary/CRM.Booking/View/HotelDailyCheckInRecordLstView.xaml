@@ -14,7 +14,7 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMStatusConverter x:Key="StatusConverterKey" />
-                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                
             </ResourceDictionary>
         </DockPanel.Resources>
         <TextBlock
@@ -91,7 +91,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryExtent}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wExtent, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wExtent, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -99,7 +99,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryExtraRoom}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wExtraRoom, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wExtraRoom, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -107,7 +107,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryAgencyRoom}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wAgencyRoom, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wAgencyRoom, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -115,7 +115,14 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIncludeBreakfast}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wIncludeBreakfast, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                        <CheckBox IsChecked="{Binding wIncludeBreakfast, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wUseBlackCardFlag}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding wUseMemberCard, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

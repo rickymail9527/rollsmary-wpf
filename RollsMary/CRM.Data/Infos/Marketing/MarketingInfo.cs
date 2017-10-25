@@ -675,7 +675,7 @@ namespace CRM.Data.Infos.Marketing {
                 return _rtnList;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentRequestSet", _ex);
+                AcsUtils.WriteEvtLog("GetGift", _ex);
                 throw new Exception(_ex.Message);
             }
 
@@ -686,7 +686,7 @@ namespace CRM.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetGiftLst(pRt.pAgentCodeIn, pRt.pDate, pRt.pReqCounterRid, pRt.pType, pRt.pDeptCd, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnLst = _dc.GetGiftLst(pRt.pAgentCodeIn, pRt.pDate, pRt.pReqCounterRid, pRt.pType, pRt.pDeptCd, pRt.pReasonCd, pRt.pIsReceived, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;

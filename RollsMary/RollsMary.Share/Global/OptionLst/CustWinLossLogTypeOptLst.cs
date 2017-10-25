@@ -30,6 +30,17 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "16", Title = Lang.txtNickName });
             __lst.Add(new Option() { Key = "17", Title = Lang.global_btnDelete + Lang.wRefNo });
 
+            __lst.Add(new Option() { Key = "18", Title = Lang.global_New + Lang.txtCheckIn });
+            __lst.Add(new Option() { Key = "19", Title = Lang.txtOutSite });
+
+            //Task #38494 場面app修改ver3_寫log&&枱號跟單員工報表 20171016
+            __lst.Add(new Option() { Key = "20", Title = Lang.global_txtIpadWinLoss });
+            __lst.Add(new Option() { Key = "21", Title = Lang.global_txtIpadStatus });
+            __lst.Add(new Option() { Key = "22", Title = Lang.global_txtIpadEndTime });
+            __lst.Add(new Option() { Key = "23", Title = Lang.global_txtIpadRemark });
+            __lst.Add(new Option() { Key = "24", Title = Lang.global_txtIpadCapitalRemark });
+            __lst.Add(new Option() { Key = "25", Title = Lang.global_txtIpadLeaveRemark });
+
         }
 
         public static List<Option> Options { get { return __lst; } }

@@ -6,6 +6,7 @@
         xmlns:ignore="http://www.ignore.com"
         xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"               
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:bv="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -63,9 +64,9 @@
                                                     Header="{x:Static lang:Lang.global_txtComp}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
                                                     Header="{x:Static lang:Lang.global_txtInputDate}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wStartDateTime, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wStartDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" 
                                                     Header="{x:Static lang:Lang.global_txtStartTime}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding Path=wEndDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wEndDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
                                                     Header="{x:Static lang:Lang.global_txtCutDateTime}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wComplete}" 
                                                     Header="{x:Static lang:Lang.global_txtComplete}" />

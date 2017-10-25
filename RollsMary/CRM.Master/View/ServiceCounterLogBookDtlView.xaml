@@ -20,6 +20,7 @@
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <providers:NationalitySuggestionProvider x:Key="NationalitySuggestionProvider" />
         <convert:CRMStatusConverter x:Key="StatusConverterKey" />
         <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
@@ -56,8 +57,13 @@
 
             </ResourceDictionary>
         </DockPanel.Resources>
-        <StackPanel Margin="10,0,0,0" DockPanel.Dock="Top">
-            <!--<TextBlock Style="{StaticResource TextStyle_ModuleHeader}">
+        <StackPanel
+            Margin="10,0,0,0"
+            DockPanel.Dock="Top"
+            Orientation="Horizontal">
+            <DockPanel>
+                <StackPanel>
+                    <!--<TextBlock Style="{StaticResource TextStyle_ModuleHeader}">
                 <Run Text="{Binding ServiceDate}" />
                 <Run Text=" " />
                 <Run Text="{Binding ServiceCounter}" />
@@ -67,20 +73,22 @@
                 <Run Text="{x:Static lang:Lang.wStatus}" />
                 <Run Text=":" />
                 <Run Text="{Binding WStatusName, Converter={StaticResource StatusConverterKey}}"/>
-                --><!--<Button
+                    -->
+                    <!--<Button
                     Margin="5,0"
                     Command="{Binding Path=SwitchDepositAmtCommand}"
                     CommandParameter="{Binding}"
-                    Style="{StaticResource ButtonStyle_ListView_Edit}" ></Button>--><!--
+                    Style="{StaticResource ButtonStyle_ListView_Edit}" ></Button>-->
+                    <!--
             </TextBlock>-->
-            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}">
-                <Run Text="{Binding ServiceDate}" />
-                <Run Text=" " />
-                <Run Text="{Binding ServiceCounter}" />
-                <Run Text=" " />
-                <Run Text="{x:Static lang:Lang.typeSERVICE_COUNTER_LOGBOOK_Core}" />
-                <Run Text="                                    " />
-                <Run Text="{x:Static lang:Lang.wStatus}" />
+                    <TextBlock Style="{StaticResource TextStyle_ModuleHeader}">
+                        <Run Text="{Binding ServiceDate}" />
+                        <Run Text=" " />
+                        <Run Text="{Binding ServiceCounter}" />
+                        <Run Text=" " />
+                        <Run Text="{x:Static lang:Lang.typeSERVICE_COUNTER_LOGBOOK_Core}" />
+                        <Run Text="                                    " />
+                        <!--<Run Text="{x:Static lang:Lang.wStatus}" />
                 <Run Text=":" />
                 <ComboBox
                             Width="60"
@@ -94,8 +102,34 @@
                     Command="{Binding Path=SwitchCommand}"
                     CommandParameter="{Binding}"
                     IsEnabled="{Binding IsEnbleUse}"
-                    Style="{StaticResource ButtonStyle_ListView_Edit}" ></Button>
-            </TextBlock>
+                    Style="{StaticResource ButtonStyle_ListView_Edit}" ></Button>-->
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel
+                    HorizontalAlignment="Right"
+                    DockPanel.Dock="Right"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource TextStyle_Data}">
+                        <Run Text="{x:Static lang:Lang.wStatus}" />
+                        <Run Text=":" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="60"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding IsEnbleAllInfo}"
+                        ItemsSource="{Binding StatusNameLst}"
+                        SelectedValue="{Binding WStatusName, Mode=TwoWay}"
+                        SelectedValuePath="Key" />
+                    <Button
+                        Margin="5,0"
+                        Command="{Binding Path=SwitchCommand}"
+                        CommandParameter="{Binding}"
+                        IsEnabled="{Binding IsEnbleUse}"
+                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+
+                </StackPanel>
+
+            </DockPanel>
         </StackPanel>
         <AdornerDecorator>
             <DockPanel>
@@ -177,7 +211,17 @@
                                                 </GridViewColumn>
                                                 <GridViewColumn DisplayMemberBinding="{Binding wDeptCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='DEPARTMENT'}" Header="{x:Static lang:Lang.global_txtDept}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding wLookUpTitle}" Header="{x:Static lang:Lang.global_txtType}" />
-                                                <GridViewColumn DisplayMemberBinding="{Binding wTitle}" Header="{x:Static lang:Lang.wTitle}" />
+                                                <!--<GridViewColumn DisplayMemberBinding="{Binding wTitle}" Header="{x:Static lang:Lang.wTitle}" />-->
+                                                <GridViewColumn Header="{x:Static lang:Lang.wTitle}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock
+                                                                Width="200"
+                                                                Text="{Binding wTitle}"
+                                                                TextWrapping="Wrap" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
                                                 <GridViewColumn DisplayMemberBinding="{Binding wUserName}" Header="{x:Static lang:Lang.txtStaff}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding wEventDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wIncidentTime}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding wRelateAgentCode}" Header="{x:Static lang:Lang.wRelateToAccounts}" />

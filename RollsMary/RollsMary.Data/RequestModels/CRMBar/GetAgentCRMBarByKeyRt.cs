@@ -17,5 +17,8 @@ namespace RollsMary.Data.RequestModels.CRMBar {
 
         [DataMember]
         public string CommentType { get; set; }
+
+        [DataMember]
+        public string ShowLang { get; set; }
     }
 }

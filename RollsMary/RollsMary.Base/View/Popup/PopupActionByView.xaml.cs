@@ -15,20 +15,7 @@
                <add key="IsAutoInputActionForDev" value="true"/>
                 <add key="AutoInputActionForDev" value="*****"/>
             */
-            if (Share.Global.SysInfo.IsAutoInputActionForDev) {
-                try {
-                    var _paramIn = ((ViewModel.Popup.PopupActionByViewModel)this.DataContext).ParamIn;
-                    if (_paramIn!=null &&((Model.ActionByModel)_paramIn).pCheckAuth == true) {
-                        tbActionCode1st.Password = Share.Global.SysInfo.AutoInputActionAUTHForDev;
-                    } else {
-                        tbActionCode1st.Password = Share.Global.SysInfo.AutoInputActionForDev;
-                    }
-                }catch {
-                    tbActionCode1st.Password = Share.Global.SysInfo.AutoInputActionForDev;
-                }
-
-
-            }
+           
         }
 
         public PopupActionByView(string pKey = null) {
@@ -38,6 +25,22 @@
 
         private void BaseCore_Loaded(object sender, System.Windows.RoutedEventArgs e) {
             tbActionCode1st.Focus();
+            if (Share.Global.SysInfo.IsAutoInputActionForDev) {
+                try {
+                    var _paramIn = ((ViewModel.Popup.PopupActionByViewModel)this.DataContext).ParamIn;
+                    if (_paramIn != null && ((Model.ActionByModel)_paramIn).pCheckAuth == true) {
+                        tbActionCode1st.Password = Share.Global.SysInfo.AutoInputActionAUTHForDev;
+                    } else {
+                        tbActionCode1st.Password = Share.Global.SysInfo.AutoInputActionForDev;
+                    }
+                } catch {
+                    tbActionCode1st.Password = Share.Global.SysInfo.AutoInputActionForDev;
+                }
+
+
+            }
         }
+
+
     }
 }

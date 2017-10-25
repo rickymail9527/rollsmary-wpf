@@ -14,6 +14,7 @@
         xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
         xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
         xmlns:dxgt="http://schemas.devexpress.com/winfx/2008/xaml/grid/themekeys"
@@ -150,7 +151,7 @@
                                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                                 <StackPanel Orientation="Horizontal">
                                                     <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
-                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wBirthDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wBirthDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
                                                 </StackPanel>
                                             </Border>
                                         </Border>
@@ -193,7 +194,7 @@
                                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                                 <StackPanel Orientation="Horizontal">
                                                     <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
-                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wCreateDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wCreateDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
                                                 </StackPanel>
                                             </Border>
                                         </Border>
@@ -305,7 +306,7 @@
                                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                                 <StackPanel Orientation="Vertical">
                                                     <!--<TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wCName}" />-->
-                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wBackDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wBackDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" />
                                                     <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=GetMDWinLossInfoResult.wSolution}" />
                                                 </StackPanel>
                                             </Border>
@@ -399,17 +400,17 @@
                                     </i:Interaction.Triggers>
                                     <b:ListViewEx.View>
                                         <GridView>
-                                                <GridViewColumn DisplayMemberBinding="{Binding wSetAmtDate, Converter={StaticResource DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" 
+                                                <GridViewColumn DisplayMemberBinding="{Binding wSetAmtDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_YEAR_MONTH_DAY}}" 
                                                     Header="{x:Static lang:Lang.wCreditDate}" 
                                         b:GridViewSort.PropertyName="wSetAmtDate"/>
-                                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                     Header="{x:Static lang:Lang.wCurrCode}" 
                                         b:GridViewSort.PropertyName="wCurrCode"/>
 
                                                 <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Header="{x:Static lang:Lang.wCreditAmt_10k}" />
 
-                                                <GridViewColumn DisplayMemberBinding="{Binding wURemark, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranPresetURemarkOpt.Options}}"
+                                                <GridViewColumn DisplayMemberBinding="{Binding wURemark, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranPresetURemarkOpt.Options}}"
                                                      />
                                                 <GridViewColumn DisplayMemberBinding="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Header="{x:Static lang:Lang.txtShowUCredit_Share}" />

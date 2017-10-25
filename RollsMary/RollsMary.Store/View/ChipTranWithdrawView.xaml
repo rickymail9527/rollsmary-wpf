@@ -17,6 +17,9 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
     <DockPanel x:Name="LayoutRoot" Margin="0,0,0,30">
+        <DockPanel.Resources>
+            <converter:AmountConvertor x:Key="AmountConvertor" />
+        </DockPanel.Resources>            
         <StackPanel x:Name="spMarkerReturn" Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top">
             <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                 <TextBlock Text="{x:Static lang:Lang.txtWithdrawer}" Style="{StaticResource LabelStyle}" />
@@ -41,7 +44,7 @@
                 </ctc:NumericUpDownEx>-->
                 <b:TextBoxEx x:Name="numNNChip" Visibility="Collapsed" 
                          IsEnabled="{Binding IsEnableNNChip}" 
-                         Text="{Binding wNNChip,Converter={StaticResource Amount10kConvertorNoShowZero},NotifyOnValidationError=True,ValidatesOnExceptions=True, TargetNullValue=''}" Width="100">
+                         Text="{Binding wNNChip,Converter={StaticResource AmountConvertor}, ConverterParameter='K0',NotifyOnValidationError=True,ValidatesOnExceptions=True, TargetNullValue=''}" Width="100">
                 </b:TextBoxEx>
             </StackPanel>
             <StackPanel x:Name="spRefNo" Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsVisSpRefNo}">

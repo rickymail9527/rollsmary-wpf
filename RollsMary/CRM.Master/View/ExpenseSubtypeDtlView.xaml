@@ -111,7 +111,7 @@
                                     Margin="5,0,0,0"
                                     DisplayMemberPath="Title"
                                     ItemsSource="{Binding ExpenseCategoryLst}"
-                                    SelectedValue="{Binding ExpenseSubtypeResultData.wExpCatCode, Mode=TwoWay}"
+                                    SelectedValue="{Binding ExpenseSubtypeResultData.wExpCat, Mode=TwoWay}"
                                     SelectedValuePath="Key" />
                             </StackPanel>
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
@@ -137,7 +137,7 @@
                                     Margin="5,0,0,0"
                                     DisplayMemberPath="Title"
                                     ItemsSource="{Binding GiftSubtypeLst}"
-                                    SelectedValue="{Binding ExpenseSubtypeResultData.wGiftSubtypeCode, Mode=TwoWay}"
+                                    SelectedValue="{Binding ExpenseSubtypeResultData.wGiftSubtype, Mode=TwoWay}"
                                     SelectedValuePath="Key" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">

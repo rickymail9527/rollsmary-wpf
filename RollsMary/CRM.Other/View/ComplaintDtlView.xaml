@@ -37,7 +37,7 @@
                 </DataTemplate>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
-                <convert:StatusToStrConverter x:Key="StatusToStrConverter" />
+                <convert:OptionConverter x:Key="OptionConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -409,7 +409,7 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn DisplayMemberBinding="{Binding wTranDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wTranDt}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wFollowDeptCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.wFollowDeptCd}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wFollowDeptCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.wFollowDeptCd}" />
                                 <GridViewColumn CellTemplate="{StaticResource Template_Content}" Header="{x:Static lang:Lang.txtInvestContent}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wSolveDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wSolveDt}" />
                                 <GridViewColumn CellTemplate="{StaticResource Template_SolveContent}" Header="{x:Static lang:Lang.wSolveContent}" />

@@ -1,4 +1,5 @@
-﻿using RollsMary.Agent.AgentService;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel.UserControls;
@@ -6,7 +7,10 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows;
+using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel {
     public class CustomerDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -17,9 +21,7 @@ namespace RollsMary.Agent.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<CustomerDtlViewModel>(TypeKey);
         }
 
-        #region properties
         private AgentRepository _repository = new AgentRepository();
-        #endregion
 
         #region getters and setters
         private GetCustomer_ByRowIDResult _CustomerResult;
@@ -112,6 +114,42 @@ namespace RollsMary.Agent.ViewModel {
                 Set(() => TitleName, ref _TitleName, value);
             }
         }
+
+        private DataList<GetCustomerMemberClubResult> _CustomerMemberClubMapping;
+        public DataList<GetCustomerMemberClubResult> CustomerMemClubMapping {
+            get { return _CustomerMemberClubMapping; }
+            set {
+                Set(() => CustomerMemClubMapping, ref _CustomerMemberClubMapping, value);
+            }
+        }
+
+        private List<long> DelCustMemClubLst = new List<long>();
+        private ObservableCollection<CustMemberClubMappingModel> _CustomerMemberClubMapping_Display;
+        public ObservableCollection<CustMemberClubMappingModel> CustomerMemberClubMapping_Display {
+            get { return _CustomerMemberClubMapping_Display; }
+            set { Set(() => CustomerMemberClubMapping_Display, ref _CustomerMemberClubMapping_Display, value); }
+        }
+
+        public ICommand _DelCustMemClub;
+        public ICommand DelCustMemClub {
+            get {
+                if (_DelCustMemClub == null)
+                    _DelCustMemClub = new RelayCommand<CustMemberClubMappingModel>((param) => this.OnDelCustMemClub(param));
+                return _DelCustMemClub;
+            }
+        }
+
+        public ICommand _AddCustMemClub;
+        public ICommand AddCustMemClub {
+            get {
+                if (_AddCustMemClub == null) {
+                    _AddCustMemClub = new RelayCommand(
+                       () => this.OnAddCustMemClub(),
+                      () => true);
+                }
+                return _AddCustMemClub;
+            }
+        }
         #endregion
 
         #region public function
@@ -166,6 +204,10 @@ namespace RollsMary.Agent.ViewModel {
                 UcAgentCdVM.wIsEnabled = PageActionType.HasFlag(ActionType.INSERT);
             }
             _IsAgentRove = PageActionType.HasFlag(ActionType.EDIT);
+
+            CustomerMemClubMapping = new DataList<GetCustomerMemberClubResult>();
+            CustomerMemberClubMapping_Display = new ObservableCollection<CustMemberClubMappingModel>();
+
             base.Preload();
         }
         public override void Run_CloseCommand() {
@@ -185,8 +227,36 @@ namespace RollsMary.Agent.ViewModel {
                 UcPhotoVM2.wRefRID = CustomerResult.RowID;
                 UcPhotoVM3.wRefRID = CustomerResult.RowID;
                 UcPhotoVM4.wRefRID = CustomerResult.RowID;
+                LoadCustomerMemberClub();
             }
             UcAgentCdVM.GetAgentCommand.Execute(null);
+        }
+
+        public async void LoadCustomerMemberClub() {
+            GetCustomerMemberClubRp _rp = await _repository.GetCustomerMemberClub(new GetCustomerMemberClubRt() {
+                wCustomerRID = CustomerResult.RowID
+            });
+            if (_rp.msg == "OK") {
+                CustomerMemClubMapping = new DataList<GetCustomerMemberClubResult>(_rp.wLst);
+
+                CustomerMemberClubMapping_Display = new ObservableCollection<CustMemberClubMappingModel>();
+                foreach (var item in CustomerMemClubMapping) {
+                    var _DisplayData = CustomerMemberClubMapping_Display.Where(q => q.RowID == item.RowID);
+                    if (!_DisplayData.Any()) {
+                        CustomerMemberClubMapping_Display.Add(new CustMemberClubMappingModel() {
+                            wCustomerRID = item.wCustomerRID,
+                            wAgentCodeIn = item.wAgentCodeIn,
+                            wMemberClubID = item.wMemberClubID,
+                            wMemberClubRID = item.wMemberClubRID,
+                            wCName = item.wCName,
+                            wUpdDt = item.wUpdDt,
+                            RowID = item.RowID
+                        });
+                    }
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
         }
 
         private void SaveData() {
@@ -207,7 +277,6 @@ namespace RollsMary.Agent.ViewModel {
             if (_chkChangeName == true && CustomerResult.wCustCName != "") {
                 ChkDuplicatOrDoubleName();
             }
-
             if (CustomerResult.wStatus == 'A') {
                 _chkChangeName = true;
                 _chkAct = true;
@@ -252,6 +321,27 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private bool ChkMembershipClub() {
+            bool result = true;
+            var groupMemClub = from m in CustomerMemberClubMapping_Display
+                               group m by new { m.wMemberClubRID, m.wMemberClubID } into g
+                               where g.Skip(1).Any()
+                               from m in g
+                               select m;
+            if (CustomerMemberClubMapping_Display.Where(c => c.wMemberClubRID == 0).Any()) {
+                ShowMessage(DialogType.Error, Lang.txtMsgInfoPlsSelect_MembershipClub);
+                result = false;
+
+            } else if (CustomerMemberClubMapping_Display.Where(c => string.IsNullOrEmpty(c.wMemberClubID)).Any()) {
+                ShowMessage(DialogType.Error, Lang.txtMsgInfoPlsInput_MemberID);
+                result = false;
+            } else if (groupMemClub.Count() > 0) {
+                ShowMessage(DialogType.Error, Lang.txtMsgInfoDuplicate_MembershipClub);
+                result = false;
+            }
+            return result;
+        }
+
         private async void ChkUsingCustomerName() {
             GetCheckAllCustomerRt _rt = new GetCheckAllCustomerRt();
             _rt.pAgentCodeIn = CustomerResult.wAgentCodeIn;
@@ -268,6 +358,9 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private async void RealSaveData() {
+            if (!ChkMembershipClub()) {
+                return;
+            }
             if (_IsAgentRove == false) {//不是巨額用戶不能添加巨額客戶
                 GetAgentRoveCntByAgentCodeInRt _rt = new GetAgentRoveCntByAgentCodeInRt();
                 _rt.pAgentCodeIn = CustomerResult.wAgentCodeIn;
@@ -329,6 +422,27 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
                 if (_result) {
+                    SetCustomerMemberClubRt _rt = new SetCustomerMemberClubRt();
+                    List<GetCustomerMemberClubResult> tmpData = new List<GetCustomerMemberClubResult>();
+                    foreach (CustMemberClubMappingModel model in CustomerMemberClubMapping_Display) {
+                        if (model.RowID == null || model.RowID == 0) {
+                            tmpData.Add(new GetCustomerMemberClubResult() {
+                                RowID = 0, wAgentCodeIn = _wAgentCodeIn, wUpdBy = base.UpdateUserRid ?? 0, wCustomerRID = model.wCustomerRID, wMemberClubID = model.wMemberClubID,
+                                wMemberClubRID = model.wMemberClubRID, RecordState = "I"
+                            });
+                        } else {
+                            tmpData.Add(new GetCustomerMemberClubResult() {
+                                RowID = model.RowID, wAgentCodeIn = _wAgentCodeIn, wUpdBy = base.UpdateUserRid ?? 0, wCustomerRID = model.wCustomerRID, wMemberClubID = model.wMemberClubID,
+                                wMemberClubRID = model.wMemberClubRID, RecordState = "U"
+                            });
+                        }
+                    }
+                    foreach (long id in DelCustMemClubLst) {
+                        tmpData.Add(new GetCustomerMemberClubResult() { RowID = id, RecordState = "D" });
+                    }
+                    _rt.pData = tmpData.ToArray();
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn.msg = await _repository.SetCustomerMemberClub(_rt);
                     base.Run_CloseCommand();
                 }
             } else {
@@ -336,6 +450,15 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private void OnDelCustMemClub(CustMemberClubMappingModel item) {
+            CustomerMemberClubMapping_Display.Remove(item);
+            if (item.RowID != null)
+                DelCustMemClubLst.Add(item.RowID);
+        }
+
+        private void OnAddCustMemClub() {
+            CustomerMemberClubMapping_Display.Add(new CustMemberClubMappingModel() { wCustomerRID = CustomerResult.RowID, wAgentCodeIn = _wAgentCodeIn, wUpdDt = System.DateTime.Now });
+        }
         #endregion
     }
 }

@@ -797,7 +797,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void BookingBase_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (!IsInitState && !e.PropertyName.Contains("AgentRemark") && !e.PropertyName.Contains("IsBusy") && !e.PropertyName.Contains("BookingRelatedExpTran") && !e.PropertyName.Contains("IsInitState"))
+            if (!IsInitState && !e.PropertyName.Contains("AgentRemark") && !e.PropertyName.Contains("IsBusy") && !e.PropertyName.Contains("BookingRelatedExpTran") && !e.PropertyName.Contains("IsInitState")
+                && !e.PropertyName.Contains("AdditionalExpensesLst") && !e.PropertyName.Contains("TaskSheetLst"))
                 IsDirty = true;
         }
 

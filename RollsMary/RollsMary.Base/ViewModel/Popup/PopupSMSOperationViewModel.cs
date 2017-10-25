@@ -37,6 +37,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.SMSOPERATION;
             TitleName = "";
+            base.Set_ViewModel();
         }
 
         public override void Preload() {

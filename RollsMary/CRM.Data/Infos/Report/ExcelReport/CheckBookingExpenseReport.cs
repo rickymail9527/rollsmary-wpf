@@ -29,8 +29,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 msg = "The param of {pTDate} is empty or invalid";
             } else if (!@params.AllKeys.Contains("pDebitCounter") || string.IsNullOrWhiteSpace(@params["pDebitCounter"])) {
                 msg = "The param of {pDebitCounter} is required.";
-                //} else if (!@params.AllKeys.Contains("pRequestCounter") || string.IsNullOrWhiteSpace(@params["pRequestCounter"])) {
-                //    msg = "The param of {pRequestCounter} is required.";
+            } else if (!@params.AllKeys.Contains("pBookingType") || string.IsNullOrWhiteSpace(@params["pBookingType"])) {
+                msg = "The param of {pBookingType} is required.";
             } else {
                 //報表類型
                 string pReport = @params["pReport"];
@@ -44,6 +44,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 string pDebitCounter = @params["pDebitCounter"];
                 //要求服務櫃檯
                 string pRequestCounter = "";// @params["pRequestCounter"];
+                //預訂類型
+                string pBookingType = @params["pBookingType"];
                 //扣數日期開始
                 DateTime pFDate = DateTime.Parse(@params["pFDate"]).Date;
                 //扣數日期結束
@@ -53,18 +55,19 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 if (pTDate.Subtract(pFDate).TotalDays < 0) {
                     msg = "The {pTDate} must equal or greater than {pFDate}.";
                 } else {
-                    buffer = this.Export(pReport, pCompMainNo, pAgentCodeIn, pDebitCounter, pRequestCounter, pFDate, pTDate, pLangCode, ref msg);
+                    buffer = this.Export(pReport, pCompMainNo, pAgentCodeIn, pDebitCounter, pRequestCounter, pBookingType, pFDate, pTDate, pLangCode, ref msg);
                 }
             }
 
             return new Tuple<string, byte[]>(msg, buffer);
         }
 
-        private byte[] Export(string pReport, int pCompMainNo, string pAgentCodeIn, string pDebitCounter, string pRequestCounter, DateTime pFDate, DateTime pTDate, string pLangCode, ref string msg) {
+        private byte[] Export(string pReport, int pCompMainNo, string pAgentCodeIn, string pDebitCounter, string pRequestCounter, string pBookingType, DateTime pFDate, DateTime pTDate, string pLangCode, ref string msg) {
             var pRt = new GetRptCheckBookingExpenseRt {
                 pAgentCodeIn = pAgentCodeIn,
                 pDebitCounter = pDebitCounter,
                 pRequestCounter = pRequestCounter,
+                pBookingType = pBookingType,
                 pFDate = pFDate,
                 pTDate = pTDate,
                 pLangCode = pLangCode
@@ -120,9 +123,9 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     //現金單號
                     ws.Cells[row, 12].Value = item.wReceiptNo;
                     //總值
-                    ws.Cells[row, 13].Value = item.wAmount;
+                    ws.Cells[row, 13].Value = item.wAmountActual_CRM;
                     //消費額
-                    ws.Cells[row, 14].Value = item.wAmountActual_CRM;
+                    ws.Cells[row, 14].Value = item.wAmount;
                     //總成本
                     ws.Cells[row, 15].Value = item.wTotalCost;
                     //日期

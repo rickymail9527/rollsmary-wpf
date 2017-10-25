@@ -34,10 +34,7 @@ namespace CRM.Booking.Model {
             get { return __SelectedDepartureAirport; }
             set {
                 __SelectedDepartureAirport = value;
-                if (value != null && !string.IsNullOrEmpty(value.Key)) {
-                    wDepartureAirportRid = Int64.Parse(value.Key);
-                } else
-                    wDepartureAirportRid = 0;
+                wDepartureAirportRid = string.IsNullOrWhiteSpace(value?.Key) ? 0 : long.Parse(value.Key);
             }
         }
 
@@ -47,10 +44,7 @@ namespace CRM.Booking.Model {
             get { return __SelectedAirline; }
             set {
                 __SelectedAirline = value;
-                if (value != null && !string.IsNullOrEmpty(value.Key)) {
-                    wAirline = value.Key;
-                } else
-                    wAirline = string.Empty;
+                wAirline = string.IsNullOrWhiteSpace(value?.Key) ? string.Empty : value.Key;
             }
         }
 

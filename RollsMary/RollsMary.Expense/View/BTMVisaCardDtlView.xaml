@@ -17,6 +17,9 @@
         mc:Ignorable="d ignore">
 
     <DockPanel x:Name="layout">
+        <DockPanel.Resources>
+            <converter:StatusConverter x:Key="StatusConverter" />
+        </DockPanel.Resources>
 
         <!--消費->會員卡記錄-->
         <StackPanel Orientation="Vertical" DockPanel.Dock="Top">

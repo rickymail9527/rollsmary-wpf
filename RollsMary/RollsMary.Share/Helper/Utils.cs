@@ -28,9 +28,7 @@ using System.Windows.Media.Imaging;
 using System.Xml.Serialization;
 
 namespace RollsMary.Share {
-
     public static class Utils {
-
         public static bool HasTouchInput() {
             foreach (TabletDevice tabletDevice in Tablet.TabletDevices) {
                 //Only detect if it is a touch Screen not how many touches (i.e. Single touch or Multi-touch)
@@ -100,6 +98,7 @@ namespace RollsMary.Share {
                 for (int i = 0; i < array.Length; i++) {
                     copied.SetValue(ProcessDeepCopy(array.GetValue(i)), i);
                 }
+
                 return Convert.ChangeType(copied, source.GetType(), CultureInfo.InvariantCulture);
             } else if (type.IsClass) {
                 object destination = Activator.CreateInstance(source.GetType());
@@ -160,6 +159,7 @@ namespace RollsMary.Share {
                 if (value == null) {
                     continue;
                 }
+
                 if (dic.ContainsKey(memberInfo.Name)) {
                     dic[memberInfo.Name] = value == null ? "" : value.ToString();
                 } else {
@@ -222,7 +222,6 @@ namespace RollsMary.Share {
                     } catch { };
                 }
             }
-
             return _rtn;
         }
 
@@ -238,8 +237,8 @@ namespace RollsMary.Share {
                 drawingContext.DrawDrawing(group);
 
             var resizedImage = new RenderTargetBitmap(
-                width, height,         // Resized dimensions
-                96, 96,                // Default DPI values
+                width, height, // Resized dimensions
+                96, 96, // Default DPI values
                 PixelFormats.Default); // Default pixel format
             resizedImage.Render(drawingVisual);
 
@@ -262,7 +261,6 @@ namespace RollsMary.Share {
                 //using (var filestream = new System.IO.FileStream(photolocation, System.IO.FileMode.Create))
                 //    testencoder.Save(filestream);
                 //endsumtest
-
                 return stream.ToArray();
             }
         }
@@ -309,6 +307,7 @@ namespace RollsMary.Share {
             foreach (char item in str) {
                 _total += (int)Convert.ToChar(item);
             }
+
             return _total;
         }
 
@@ -384,6 +383,7 @@ namespace RollsMary.Share {
             } catch (Exception subEx) {
                 _errMsg = subEx.Message;
             }
+
             return _errMsg;
         }
 
@@ -477,6 +477,7 @@ namespace RollsMary.Share {
                         _message.To.Add(new MailAddress(_to));
                     }
                 }
+
                 if (_message.To.Count > 0) {
                     smtp.Send(_message);
                 }
@@ -512,6 +513,7 @@ namespace RollsMary.Share {
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
                     request.ProtocolVersion = HttpVersion.Version10;
                 }
+
                 using (var requestStream = request.GetRequestStream()) {
                     requestStream.Write(bytes, 0, bytes.Length);
                 }
@@ -522,12 +524,10 @@ namespace RollsMary.Share {
             } catch (WebException ex) {
                 using (WebResponse response = ex.Response) {
                     if (response != null) {
-
                         var httpResponse = (HttpWebResponse)response;
 
                         using (Stream data = response.GetResponseStream()) {
                             StreamReader sr = new StreamReader(data);
-
 
                             string _hostName = Dns.GetHostName();
                             IPHostEntry _heserver = Dns.GetHostEntry(_hostName);
@@ -536,14 +536,10 @@ namespace RollsMary.Share {
 
                             _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + sr.ReadToEnd() + "\r\n" + _responseStr;
                         }
-
                     } else {
                         _responseStr = "[Err]" + ex.Message + "\r\n" + "\r\n" + _responseStr + pTimeout.ToString();
-
                     }
                 }
-
-
             } catch (Exception ex) {
                 string _hostName = Dns.GetHostName();
                 IPHostEntry _heserver = Dns.GetHostEntry(_hostName);
@@ -551,7 +547,6 @@ namespace RollsMary.Share {
                 string _ip = _curAdd.ToString();
 
                 _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + _responseStr;
-
             }
 
             return _responseStr;
@@ -573,6 +568,7 @@ namespace RollsMary.Share {
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
                     request.ProtocolVersion = HttpVersion.Version10;
                 }
+
                 using (var requestStream = request.GetRequestStream()) {
                     requestStream.Write(bytes, 0, bytes.Length);
                 }
@@ -588,6 +584,7 @@ namespace RollsMary.Share {
                 _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + _responseStr;
                 //Add_ErrorLog(GetCompMainNo(), GetCompNo(), "Telebet_PostData", "endPoint:" + endPoint + ", paramters: " + paramters + ", " + _responseStr);
             }
+
             return _responseStr;
         }
 
@@ -607,6 +604,7 @@ namespace RollsMary.Share {
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
                     request.ProtocolVersion = HttpVersion.Version10;
                 }
+
                 using (var requestStream = request.GetRequestStream()) {
                     requestStream.Write(bytes, 0, bytes.Length);
                 }
@@ -630,6 +628,7 @@ namespace RollsMary.Share {
                 _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + _responseStr;
                 //Add_ErrorLog(GetCompMainNo(), GetCompNo(), "Telebet_PostData", "endPoint:" + endPoint + ", paramters: " + paramters + ", " + _responseStr);
             }
+
             return _responseStr;
         }
 
@@ -646,6 +645,7 @@ namespace RollsMary.Share {
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
                     request.ProtocolVersion = HttpVersion.Version10;
                 }
+
                 using (var requestStream = request.GetRequestStream()) {
                     requestStream.Write(bytes, 0, bytes.Length);
                 }
@@ -675,6 +675,7 @@ namespace RollsMary.Share {
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
                     request.ProtocolVersion = HttpVersion.Version10;
                 }
+
                 //using (var requestStream = request.GetRequestStream()) {
                 //    requestStream.Write(bytes, 0, bytes.Length);
                 //}
@@ -690,6 +691,7 @@ namespace RollsMary.Share {
                 _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + _responseStr;
                 //Add_ErrorLog(GetCompMainNo(), GetCompNo(), "Telebet_PostData", "endPoint:" + endPoint + ", paramters: " + paramters + ", " + _responseStr);
             }
+
             return _responseStr;
         }
 
@@ -760,7 +762,6 @@ namespace RollsMary.Share {
         #region "VBReplace"
 
         public enum StringCompareMethod {
-
             // Fields
             Binary = 0,
 
@@ -785,25 +786,32 @@ namespace RollsMary.Share {
                 if (Count < -1) {
                     throw new ArgumentException("Count 0", "Replace");
                 }
+
                 if (Start <= 0) {
                     throw new ArgumentException("Start 0", "Replace");
                 }
+
                 if ((Expression == null) || (Start > Expression.Length)) {
                     return null;
                 }
+
                 if (Start != 1) {
                     Expression = Expression.Substring(Start - 1);
                 }
+
                 if (((Find == null) || (Find.Length == 0)) || (Count == 0)) {
                     return Expression;
                 }
+
                 if (Count == -1) {
                     Count = Expression.Length;
                 }
+
                 text1 = Join(Split(Expression, Find, Count + 1, Compare), Replacement);
             } catch (Exception exception1) {
                 throw exception1;
             }
+
             return text1;
         }
 
@@ -813,13 +821,16 @@ namespace RollsMary.Share {
                 if (IsArrayEmpty(SourceArray)) {
                     return null;
                 }
+
                 if (SourceArray.Rank != 1) {
                     throw new ArgumentException("Rank not 1");
                 }
+
                 text1 = string.Join(Delimiter, SourceArray);
             } catch (Exception exception1) {
                 throw exception1;
             }
+
             return text1;
         }
 
@@ -827,6 +838,7 @@ namespace RollsMary.Share {
             if (ary == null) {
                 return true;
             }
+
             return (ary.Length == 0);
         }
 
@@ -837,21 +849,26 @@ namespace RollsMary.Share {
                 if ((Expression == null) || (Expression.Length == 0)) {
                     return new string[1] { "" };
                 }
+
                 if (Limit == -1) {
                     Limit = Expression.Length + 1;
                 }
+
                 if (Delimiter == null) {
                     num2 = 0;
                 } else {
                     num2 = Delimiter.Length;
                 }
+
                 if (num2 == 0) {
                     return new string[1] { Expression };
                 }
+
                 textArray1 = SplitHelper(Expression, Delimiter, Limit, (int)Compare);
             } catch (Exception exception1) {
                 throw exception1;
             }
+
             return textArray1;
         }
 
@@ -867,21 +884,26 @@ namespace RollsMary.Share {
             } else {
                 num3 = sFind.Length;
             }
+
             if (sSrc == null) {
                 num6 = 0;
             } else {
                 num6 = sSrc.Length;
             }
+
             if (num3 == 0) {
                 return new string[1] { sSrc };
             }
+
             if (num6 == 0) {
                 return new string[1] { sSrc };
             }
+
             int num1 = 20;
             if (num1 > cMaxSubStrings) {
                 num1 = cMaxSubStrings;
             }
+
             string[] textArray1 = new string[num1 + 1];
             if (Compare == 0) {
                 options1 = CompareOptions.Ordinal;
@@ -890,6 +912,7 @@ namespace RollsMary.Share {
                 info1 = Thread.CurrentThread.CurrentCulture.CompareInfo;
                 options1 = CompareOptions.IgnoreWidth | (CompareOptions.IgnoreKanaType | CompareOptions.IgnoreCase);
             }
+
             while (num5 < num6) {
                 string text1;
                 int num4 = info1.IndexOf(sSrc, sFind, num5, (int)(num6 - num5), options1);
@@ -898,13 +921,16 @@ namespace RollsMary.Share {
                     if (text1 == null) {
                         text1 = "";
                     }
+
                     textArray1[num2] = text1;
                     break;
                 }
+
                 text1 = sSrc.Substring(num5, num4 - num5);
                 if (text1 == null) {
                     text1 = "";
                 }
+
                 textArray1[num2] = text1;
                 num5 = num4 + num3;
                 num2++;
@@ -913,21 +939,26 @@ namespace RollsMary.Share {
                     if (num1 > cMaxSubStrings) {
                         num1 = cMaxSubStrings + 1;
                     }
+
                     textArray1 = (string[])CopyArray((Array)textArray1, new string[num1 + 1]);
                 }
+
                 textArray1[num2] = "";
                 if (num2 == cMaxSubStrings) {
                     text1 = sSrc.Substring(num5);
                     if (text1 == null) {
                         text1 = "";
                     }
+
                     textArray1[num2] = text1;
                     break;
                 }
             }
+
             if ((num2 + 1) == textArray1.Length) {
                 return textArray1;
             }
+
             return (string[])CopyArray((Array)textArray1, new string[num2 + 1]);
         }
 
@@ -937,18 +968,22 @@ namespace RollsMary.Share {
                 if (num2 == 0) {
                     return aryDest;
                 }
+
                 if (aryDest.Rank != arySrc.Rank) {
                     throw new InvalidCastException("");
                 }
+
                 int num9 = aryDest.Rank - 2;
                 for (int num1 = 0; num1 <= num9; num1++) {
                     if (aryDest.GetUpperBound(num1) != arySrc.GetUpperBound(num1)) {
                         throw new ArrayTypeMismatchException("");
                     }
                 }
+
                 if (num2 > aryDest.Length) {
                     num2 = aryDest.Length;
                 }
+
                 if (arySrc.Rank > 1) {
                     int num4 = arySrc.Rank;
                     int num7 = arySrc.GetLength(num4 - 1);
@@ -960,10 +995,13 @@ namespace RollsMary.Share {
                             Array.Copy(arySrc, (int)(num3 * num7), aryDest, (int)(num3 * num6), num5);
                         }
                     }
+
                     return aryDest;
                 }
+
                 Array.Copy(arySrc, aryDest, num2);
             }
+
             return aryDest;
         }
 
@@ -974,7 +1012,6 @@ namespace RollsMary.Share {
         public static ResourceManager GetResourceManager() {
             if (__manager != null) return __manager;
             __manager = new ResourceManager(typeof(Resources.Lang)) { IgnoreCase = true };
-
             return __manager;
         }
 
@@ -1001,6 +1038,7 @@ namespace RollsMary.Share {
             if (!string.IsNullOrEmpty(pLineGrp)) {
                 pItemCode = pItemCode + "_" + pLineGrp;
             }
+
             if (!CompControlDict.Keys.Contains(pItemCode))
                 return "";
             else
@@ -1050,7 +1088,6 @@ namespace RollsMary.Share {
             if (System.Configuration.ConfigurationManager.AppSettings[pName] != null) {
                 _rtn = System.Configuration.ConfigurationManager.AppSettings[pName].ToString();
             }
-
             return _rtn;
         }
 
@@ -1076,7 +1113,6 @@ namespace RollsMary.Share {
                     _rtn.IsCounter = "N";
                 }
             }
-
             return _rtn;
         }
 
@@ -1124,6 +1160,7 @@ namespace RollsMary.Share {
                 if (typeof(T) == (child.GetType())) {
                     yield return (T)child;
                 }
+
                 foreach (T descendant in GetVisualDescendants<T>(child)) {
                     yield return descendant;
                 }
@@ -1283,9 +1320,39 @@ namespace RollsMary.Share {
         private static readonly Dummy _dummy = new Dummy();
 
         private class Dummy : DependencyObject {
-
             public static readonly DependencyProperty ValueProperty =
                 DependencyProperty.Register("Value", typeof(object), typeof(Dummy), new UIPropertyMetadata(null));
+        }
+
+        public static void GetCalendarDate(DateTime datetime, ref DateTime startDateTime, ref DateTime endDateTime) {
+            if (datetime == null) {
+                return;
+            }
+
+            DateTime _dateBegin = new DateTime(datetime.Year, datetime.Month, 1);
+            DateTime _dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
+            startDateTime = _dateBegin;
+            endDateTime = _dateEnd;
+
+            int _dayOfWeekBegin = Convert.ToInt32(_dateBegin.DayOfWeek);
+            int _dayOfWeekEnd = Convert.ToInt32(_dateEnd.DayOfWeek);
+
+            if (_dayOfWeekBegin > 0) {
+                startDateTime = _dateBegin.AddDays(-Convert.ToInt32(_dateBegin.DayOfWeek));
+            }
+
+            if (_dayOfWeekEnd < 6) {
+                endDateTime = _dateEnd.AddDays(6 - Convert.ToInt32(_dateEnd.DayOfWeek));
+            }
+        }
+
+        public static void GetCalendarWeekDate(DateTime datetime, ref DateTime startDateTime, ref DateTime endDateTime) {
+            if (datetime == null) {
+                return;
+            }
+
+            startDateTime = datetime.AddDays(-Convert.ToInt32(datetime.DayOfWeek));
+            endDateTime = startDateTime.AddDays(6 - Convert.ToInt32(startDateTime.DayOfWeek));
         }
     }
 }

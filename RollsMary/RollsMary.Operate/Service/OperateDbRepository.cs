@@ -1012,32 +1012,5 @@ namespace RollsMary.Operate.Service {
         }
 
         #endregion
-
-        public async Task<GenAccessTokenRp> GenAccessToken(string pParam) {
-            GenAccessTokenRp _rtn = new GenAccessTokenRp();
-            using (var _client = CreateClient()) {
-                try {
-                    GenAccessTokenRt _rt = new GenAccessTokenRt() { pParam = pParam, bUsrId = LoginInfo.wUserId, bIp = LoginInfo.wCurrentIp };
-                    _rtn = await _client.GenAccessTokenAsync(_rt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetExcelExportRp> GetExcelExport(string pToken) {
-            GetExcelExportRp _rtn = new GetExcelExportRp();
-            try {
-                using (var _client = CreateClient()) {
-                    GetExcelExportRt _rt = new GetExcelExportRt();
-                    _rt.wReportToken = pToken;
-                    _rtn = await _client.ExcelExportAsync(_rt);
-                }
-            } catch (Exception ex) {
-                throw ex;
-            }
-            return _rtn;
-        }
     }
 }

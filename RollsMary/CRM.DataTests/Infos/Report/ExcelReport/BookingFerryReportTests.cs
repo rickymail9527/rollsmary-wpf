@@ -11,7 +11,7 @@ using RollsMary.UnitTest;
 
 namespace CRM.Data.Infos.Report.ExcelReport.Tests {
     [TestFixture()]
-    public class CRM_BookingFerryReportTests {
+    public class BookingFerryReportTests {
         private List<TestCaseModel> __testCaseList = null;
 
         [OneTimeSetUp]

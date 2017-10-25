@@ -13,10 +13,12 @@
                  xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
                  xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
                  xmlns:optBPlay="clr-namespace:RollsMary.Share.Global.OptionLst.BPlay;assembly=RollsMary.Share"
+                 xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
                  xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"             
                  Height="610">
 
     <local:BaseCore.Resources>
+        <converter:LangFunctionCdToCultureStrConverter x:Key="LangFunctionCdToCultureStrConverter" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <uc:UcBusyCtrl x:Key="BusyCtrl2" />
         <Style x:Key="flatButton" TargetType="Button">

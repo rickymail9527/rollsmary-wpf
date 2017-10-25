@@ -10,10 +10,10 @@ namespace CRM.Data.RequestModels.Master {
         public string pwCode { get; set; }
 
         [DataMember]
-        public string pName { get; set; }
+        public string pwName { get; set; }
 
         [DataMember]
-        public string pStatus { get; set; }
+        public char? pwStatus { get; set; }
 
         [DataMember]
         public string pwLangCd { get; set; }

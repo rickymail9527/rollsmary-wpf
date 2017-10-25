@@ -138,6 +138,7 @@
     <Compile Include="ViewModel\Popup\PopupOperateDtlSMSResendViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupOpSmsDemoViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRouteLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupSMSPreviewViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcOpGameSiteViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcOpCustomerViewModel.cs" />
@@ -224,6 +225,9 @@
     </Compile>
     <Compile Include="View\OperateSMSEnquiryView.xaml.cs">
       <DependentUpon>OperateSMSEnquiryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupOperateSMSPreviewView.xaml.cs">
+      <DependentUpon>PopupOperateSMSPreviewView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ShiftUserLstView.xaml.cs">
       <DependentUpon>ShiftUserLstView.xaml</DependentUpon>
@@ -379,6 +383,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\Popup\PopupOperateSMSPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -430,6 +438,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\OperateDbService\OperateDbService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService17.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\OperateDbService\OperateDbService2.xsd">
@@ -492,9 +503,6 @@
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.EOperateSettleProcessRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GenAccessTokenRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerFilterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -511,9 +519,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetEnquiryTranLogRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetIdentifyFaceRp.datasource">

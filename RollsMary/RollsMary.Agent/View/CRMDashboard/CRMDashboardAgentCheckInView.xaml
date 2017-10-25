@@ -1,5 +1,4 @@
-﻿
-<base:BaseCore x:Class="RollsMary.Agent.View.CRMDashboard.CRMDashboardAgentCheckInView"
+﻿<base:BaseCore x:Class="RollsMary.Agent.View.CRMDashboard.CRMDashboardAgentCheckInView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -36,517 +35,199 @@
 
     <DockPanel>
 
-
         <StackPanel>
-            <uc:UcAgentLabelMDView DataContext="{Binding UcAgentLabelMDViewModel}"/>
 
-            <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+            <!--入場數據-->
+            <AdornerDecorator>
 
-                <DockPanel LastChildFill="False">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
-
-                        <TextBlock Text="{x:Static lang:Lang.txtCheckInData}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" Cursor="Hand" Margin="10,0,40,0"> 
-                             <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="MouseLeftButtonDown">
-                                    <i:InvokeCommandAction Command="{Binding ShowAgentCheckInPanel_Command}" CommandParameter="SHOWAGENTCHECKIN" />
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                        </TextBlock>
-
-                        <TextBlock Text="{x:Static lang:Lang.txtAccountData}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" Cursor="Hand" Margin="10,0,40,0">
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="MouseLeftButtonDown">
-                                    <i:InvokeCommandAction Command="{Binding ShowAgentCheckInPanel_Command}" CommandParameter="SHOWACCOUNTDATA" />
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                        </TextBlock>
-
-                        <TextBlock Text="{x:Static lang:Lang.global_txtLastestWinLoss}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" Cursor="Hand" Margin="10,0,40,0">
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="MouseLeftButtonDown">
-                                    <i:InvokeCommandAction Command="{Binding ShowAgentCheckInPanel_Command}" CommandParameter="SHOWLASTESTWINLOSS" />
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                        </TextBlock>
-
-                        
-                    </StackPanel>
-                </DockPanel>
-
-            </Border>
-
-            <!--<ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">-->
                 <StackPanel>
-                    <!--入場數據-->
-                    <StackPanel Visibility="{Binding IsShowCheckInData, Converter={StaticResource BoolToVisibilityConverter}}" b:AdornerBehaviour.ShowAdorner="{Binding IsCheckInBusy}" b:AdornerBehaviour.Control="{StaticResource CheckInBusyCtrl}">
-                    <Grid DataContext="{Binding CRMCheckInResult}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="auto"></RowDefinition>
-                            <RowDefinition Height="auto"></RowDefinition>
-                            <RowDefinition Height="auto"></RowDefinition>
-                            <RowDefinition Height="auto"></RowDefinition>
-                            <RowDefinition Height="auto"></RowDefinition>
-                            <RowDefinition Height="auto"></RowDefinition>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="auto"/>
-                            <ColumnDefinition Width="auto"/>
-                        </Grid.ColumnDefinitions>
-                        <!-- Row 0 -->
-                        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtActivePeriod}" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
 
-                        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wActivePeriodInDays}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txtday}" Style="{StaticResource TextStyle_Data}"/>
+                    <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+
+                        <TextBlock Text="{x:Static lang:Lang.txtCheckInStatus}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}"  Margin="10,0,40,0"/>
+
+                    </Border>
+
+                    <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsCheckInBusy}" b:AdornerBehaviour.Control="{StaticResource CheckInBusyCtrl}">
+                        <Grid >
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40"></RowDefinition>
+                                <RowDefinition Height="40"></RowDefinition>
+                                <RowDefinition Height="40"></RowDefinition>
+                                <RowDefinition Height="40"></RowDefinition>
+
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition MinWidth="100" Width="*"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition MinWidth="100" Width="*"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition MinWidth="120" Width="*"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition MinWidth="100" Width="*"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition MinWidth="120" Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <!--Row 0-->
+
+                            <StackPanel Grid.Column="0" Grid.Row="0" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtActivePeriod}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path = CheckInInfoList.wActivePeriodInDays}" />
+
+                            <StackPanel Grid.Column="2" Grid.Row="0" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtAvgCheckinStayInDays}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="3" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wAvgCheckinStayInDays}" />
+
+                            <StackPanel Grid.Column="4" Grid.Row="0" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtRecentTranTime}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wRecentCheckInTime}" />
+
+                            <StackPanel Grid.Column="6" Grid.Row="0" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCurMthCustWinLossAmt}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="7" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wMthWinLoss}" Grid.ColumnSpan="2" Margin="5,0,121,0" Foreground="{Binding CheckInInfoList.wMthWinLossColor}"/>
+
+                            <StackPanel Grid.Column="8" Grid.Row="0" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCheckInTimeYear}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="9" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wCheckInTimeYear}" />
+
+                            <!--Row 1-->
+                            <StackPanel Grid.Column="0" Grid.Row="1" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCheckInInfo}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wCheckInInfo}" />
+
+                            <StackPanel Grid.Column="2" Grid.Row="1" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtAvgCheckinAmountHKD}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="3" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wAvgCheckinAmountHKD}" />
+
+                            <StackPanel Grid.Column="4" Grid.Row="1" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtRecentCheckInTime}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="5" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wRecentCheckInTime}" />
+
+                            <StackPanel Grid.Column="6" Grid.Row="1" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtMthRolling}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="7" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wMthRolling}" />
+
+                            <StackPanel Grid.Column="8" Grid.Row="1" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtRollingYear}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="9" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wRollingYear}" />
+
+                            <!--Row 2-->
+                            <StackPanel Grid.Column="0" Grid.Row="2" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtPredictNextCheckIn}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Grid.Row="2" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wPredictNextCheckIn}" />
+
+
+                            <StackPanel Grid.Column="2" Grid.Row="2" Orientation="Horizontal">
+                                <StackPanel Orientation="Vertical">
+                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCheckinCnt}"/>
+                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtDayAvg}" FontSize="11"/>
                                 </StackPanel>
-                            </Border>
-                        </Border>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="3" Grid.Row="2" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wCheckinCnt}" />
 
-                        <!-- Row 1 -->
-                        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtCheckInInfo}" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
+                            <StackPanel Grid.Column="4" Grid.Row="2" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtLastCheckInDays}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="5" Grid.Row="2" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wLastCheckInDays}" />
 
-                        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{Binding wCheckInInfo}" Style="{StaticResource TextStyle_Data}"/>
-                            </Border>
-                        </Border>
+                            <StackPanel Grid.Column="6" Grid.Row="2" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCurMthRollingKeyAmt}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="7" Grid.Row="2" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wCurMthRollingKeyAmt}" />
 
-                        <!-- Row 2 -->
-                        <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtPredictNextCheckIn}" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
 
-                        <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wNextCheckInDay}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txtday}" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
+                            <StackPanel Grid.Column="8" Grid.Row="2" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtWinLossYear}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="9" Grid.Row="2" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wWinLossYear}" />
 
-                        <!-- Row 3 -->
-                        <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtAvgCheckinStayInDays}" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
+                            <!--Row 3-->
+                            <!--<StackPanel Grid.Column="0" Grid.Row="3" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtAvgCheckInPeriod}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Grid.Row="3" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wAvgCheckInPeriod}" />-->
 
-                        <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wAvgCheckinStayInDays}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txtday}" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
+                            <StackPanel Grid.Column="2" Grid.Row="3" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCRMCompCnt}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="3" Grid.Row="3" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wCRMCompCnt}" />
 
-                        <!-- Row 4 -->
-                        <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtAvgCheckinAmountHKD}" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
+                            <StackPanel Grid.Column="4" Grid.Row="3" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCheckInType}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="5" Grid.Row="3" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wCheckInType}" />
 
-                        <Border Grid.Row="4" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wAvgCheckinAmountHKD}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txt10kHKD}" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <!-- Row 5 -->
-                        <Border Grid.Row="5" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtCheckinCnt}" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="5" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wCheckinCnt}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txtTimes}" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-                    </Grid>
+                            <StackPanel Grid.Column="8" Grid.Row="3" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtDWTimes}"/>
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="9" Grid.Row="3" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wDWTimes}" />
+                        </Grid>
                     </StackPanel>
-
-                    <!--戶口數據-->
-                    <StackPanel Visibility="{Binding IsShowAccountData, Converter={StaticResource BoolToVisibilityConverter}}" b:AdornerBehaviour.ShowAdorner="{Binding IsAccountDataBusy}" b:AdornerBehaviour.Control="{StaticResource AccountDataBusyCtrl}">
-                    <Grid DataContext="{Binding AgentActivity}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="auto"/>
-                            <ColumnDefinition Width="auto"/>
-                            <ColumnDefinition Width="auto"/>
-                            <ColumnDefinition Width="auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <!-- Row 0 -->
-                        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtRecentTrade}" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{Binding wLastTranDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Style="{StaticResource TextStyle_Data}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{Binding wLastTranAction_Title}" Foreground="{Binding wLastTranAction_TextColor}" Background="{Binding wLastTranAction_BGColor}" Style="{StaticResource TextStyle_Data}"/>
-                            </Border>
-                        </Border>
-
-                        <!-- Row 1 -->
-
-                        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtLastCheckin}" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtDatetime }" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{Binding wLastCheckinDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"  Style="{StaticResource TextStyle_Data}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                            </Border>
-                        </Border>
-
-                        <!-- Row 2 -->
-
-                        <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtLastCheckInDays }" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{Binding wLastCheckinDays}" Style="{StaticResource TextStyle_Data}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <!-- Row 3 -->
-
-                        <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.wAmount }" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="3" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wLastCheckinAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txt10kHKD}" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="3" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <!-- Row 4 -->
-
-                        <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="4" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtWinLoss }" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wLastCheckinWinLossHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txt10kHKD}" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="4" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <!-- Row 5 -->
-
-                        <Border Grid.Row="5" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="5" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtRolling }" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wLastCheckinRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txt10kHKD}" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="5" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <!-- Row 6 -->
-
-                        <Border Grid.Row="6" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtCRMComp }" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="6" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="6" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wCRMCompTimes}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txtTimes}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="|" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{Binding wCRMCompAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txt10kHKD}" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="6" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <!-- Row 7 -->
-
-                        <Border Grid.Row="7" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <TextBlock Text="{x:Static lang:Lang.txtDWTimes }" Style="{StaticResource LabelStyle}"/>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="7" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="7" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wDWTimesLastYear}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txtTimes}" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="7" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <!-- Row 8 -->
-
-                        <Border Grid.Row="8" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="{x:Static lang:Lang.txtCheckInTimes }" Style="{StaticResource LabelStyle}" />
-                                    <TextBlock  Text="{x:Static lang:Lang.txtAllYearCreateAcc}" Margin="5,0,0,0"  Style="{StaticResource TextStyle_Data_Small}" VerticalAlignment="Center" FontSize="9"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="8" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="8" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wCheckinTimesLastYear}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txtTimes}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="|"  HorizontalAlignment="Right" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{Binding wCheckinTimesAll}"  Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.txtTimes}" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="8" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-
-                        <!-- Row 9 -->
-
-                        <Border Grid.Row="9" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="{x:Static lang:Lang.txtRolling }" Style="{StaticResource LabelStyle}"/>
-                                    <TextBlock  Text="{x:Static lang:Lang.txtAllYearCreateAcc}" Margin="5,0,0,0"  Style="{StaticResource TextStyle_Data_Small}" FontSize="9"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="9" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="9" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wRollingHKDLastYear, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"  Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="HKD" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="|"  Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{Binding wRollingHKDAll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"  Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="HKD" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="9" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-
-                        <!-- Row 10 -->
-
-                        <Border Grid.Row="10" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="{x:Static lang:Lang.txtWinLoss }" Style="{StaticResource LabelStyle}"/>
-                                    <TextBlock  Text="{x:Static lang:Lang.txtAllYearCreateAcc}" Margin="5,0,0,0"  Style="{StaticResource TextStyle_Data_Small}" FontSize="9"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="10" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="10" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding wWinLossHKDLastYear, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"  Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="HKD" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="|"  Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{Binding wWinLossHKDAll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource TextStyle_Data}"/>
-                                    <TextBlock Text="HKD" Style="{StaticResource TextStyle_Data}"/>
-                                </StackPanel>
-                            </Border>
-                        </Border>
-
-                        <Border Grid.Row="10" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
-                            <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                            </Border>
-                        </Border>
-                    </Grid>
-
 
                 </StackPanel>
+                
+            </AdornerDecorator>
 
-                    <!--最近輸贏數-->
-                    <StackPanel Visibility="{Binding IsShowLastestWinLoss, Converter={StaticResource BoolToVisibilityConverter}}" b:AdornerBehaviour.ShowAdorner="{Binding IsLastestWinLossBusy}" b:AdornerBehaviour.Control="{StaticResource LastestWinLossBusyCtrl}">
+
+            <!--最近輸贏數-->
+
+            <AdornerDecorator>
+
+                <StackPanel>
+
+                    <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
                         <DockPanel LastChildFill="False">
-                            <StackPanel Orientation="Horizontal" DockPanel.Dock ="Left">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                                <TextBlock Text="{x:Static lang:Lang.global_txtLastestWinLoss}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+                            </StackPanel>
+
+                            <Button Style="{StaticResource ButtonStyle_Filter_CRM}" DockPanel.Dock="Right" Command="{Binding ShowLastWinLossFilterCommand}" />
+                        </DockPanel>
+                    </Border>
+
+
+                    <Border Style="{StaticResource CRMDashboardBorderStyle_Filter}"  Visibility="{Binding IsShowLastWinLossFilter , Converter={StaticResource BoolToVisibilityConverter}}" Height="Auto" >
+                        <!--<TextBlock Text="{x:Static lang:Lang.txtFilter}" Style="{StaticResource LabelStyle}" TextAlignment="Center" />-->
+
+                        <StackPanel Orientation="Vertical" Height="auto">
+                            <!--<StackPanel Orientation="Horizontal" DockPanel.Dock ="Right">
+                                <TextBlock Text="{x:Static lang:Lang.txtTotalWinLoss}" Style="{StaticResource TextStyle_AgentSummary_Label}" />
+                                <TextBlock Text="{Binding wTotalWinLoss}" Margin="10,0,10,0" VerticalAlignment="Center" />
+                            </StackPanel>-->
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <b:ListBoxEx SelectedValue="{Binding CustWinLossPeriodType}"
                                     ItemsSource="{x:Static opt:WinLossPeriodLst.Options}"
                                     DisplayMemberPath="Title" SelectedValuePath="Key"
@@ -561,41 +242,51 @@
                                     ItemsSource="{x:Static opt:WinLossPlayTypeList.Options}"
                                     DisplayMemberPath="Title" SelectedValuePath="Key"
                                     ItemContainerStyle="{StaticResource ListBoxItemStyle}" Margin="10,0,10,0" />
+                                <Button x:Name="btnSearch" Margin="20,0,0,0" Padding="2" Command="{Binding SearchLastWinLossByFilterCommand}" MinWidth="24" VerticalAlignment="top
+                                    " Cursor="Hand"  HorizontalAlignment="Center" IsEnabled="{Binding wIsEnabled}">
+                                    <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+                                </Button>
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" DockPanel.Dock ="Right">
-                                <TextBlock Text="{x:Static lang:Lang.txtTotalWinLoss}" Style="{StaticResource TextStyle_AgentSummary_Label}" />
-                                <TextBlock Text="{Binding wTotalWinLoss}" Margin="10,0,10,0" VerticalAlignment="Center" />
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                                <base:SearchPanelV2View  DataContext="{Binding SearchPanelV2VM}" HorizontalAlignment="Center" />
+
                             </StackPanel>
-                        </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel  b:AdornerBehaviour.ShowAdorner="{Binding IsLastestWinLossBusy}" b:AdornerBehaviour.Control="{StaticResource LastestWinLossBusyCtrl}">
                         <b:ListViewEx x:Name="lvAgentSummaryCusWinLoss" ItemsSource="{Binding CustWinLossTranDataList}" Tag="GetCustWinLossTranListResult" MaxHeight="500"
                                           b:GridViewSort.DataSort="True"
                                           b:GridViewSort.DataDetails="AGENTCRMDASHBOARD|GetCustWinLossTranList"
-                                          b:GridViewSort.PagerObj="{Binding ElementName=pvCustWinLoss}">
+                                          b:GridViewSort.PagerObj="{Binding ElementName=pvCustWinLoss}"
+                                            ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
                             <b:ListViewEx.View>
-                                <GridView>
+                                <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtCage}" DisplayMemberBinding="{Binding wCompCName}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtCustName}" DisplayMemberBinding="{Binding wCustName}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtCapitalRemark}" CellTemplate="{StaticResource Template_CapitalRemark}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtLeaveRemark}" CellTemplate="{StaticResource Template_LeaveRemark}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}" CellTemplate="{StaticResource Template_Remark}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wStartTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wEndTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wStartTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wEndTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wWinLossHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}" DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PlayTypeLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}" DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeLst.Options}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtBPlayRefNo2}" DisplayMemberBinding="{Binding wRefNoBPlay}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtCustWinLoss}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
-                        <uc:UcPagerView x:Name="pvCustWinLoss" DataContext="{Binding LastWinLoss_UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
+                            <uc:UcPagerView DataContext="{Binding LastWinLoss_UcPagerVM}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
                     </StackPanel>
-
-                   
-
                 </StackPanel>
+            </AdornerDecorator>
 
-            <!--</ScrollViewer>-->
+
         </StackPanel>
 
 

@@ -856,7 +856,7 @@ namespace RollsMary.Data.Infos.Store {
                 } catch (Exception ex) {
                     AcsUtils.WriteEvtLog("PreFundInComplete", ex);
                 }
-                if (!_res.StartsWith("[Err]")) {
+                if (!_res.StartsWith("{\"errCd\"")) {
                     SCMv2APIRespModel _resObj = JsonConvert.DeserializeObject<SCMv2APIRespModel>(_res);
                     if (_resObj != null) {
                         _rtn = _resObj;
@@ -865,6 +865,7 @@ namespace RollsMary.Data.Infos.Store {
                     if (!_res.Contains("Bad Request.")) {
                         //AddRetrySCMRequestToApiLog("FUNDIN_V2", _syncURL, Utils.CreateFormattedPostRequest(_dict), pTelebetTranDtlRid);
                     }
+                    _rtn.errCd = 999;
                 }
 
                 int? __errorCode = 0;
@@ -911,7 +912,7 @@ namespace RollsMary.Data.Infos.Store {
                         AcsUtils.WriteEvtLog("PreFundInUpdate", ex);
                     }
                 }
-                if (!_res.StartsWith("[Err]")) {
+                if (!_res.StartsWith("{\"errCd\"")) {
                     SCMv2APIRespModel _resObj = JsonConvert.DeserializeObject<SCMv2APIRespModel>(_res);
                     if (_resObj != null) {
                         _rtn = _resObj;
@@ -921,6 +922,79 @@ namespace RollsMary.Data.Infos.Store {
                     if (!_res.Contains("Bad Request.")) {
                         //AddRetrySCMRequestToApiLog("FUNDIN_V2", _syncURL, Utils.CreateFormattedPostRequest(_dict), pTelebetTranDtlRid);
                     }
+                    _rtn.errCd = 999;
+                }
+
+                int? __errorCode = 0;
+                string __errMsg = "";
+                _dc.WriteApiLog(99, "PreFundInUpdate", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, pTelebetTranDtlRowID, "C", DateTime.UtcNow.AddHours(8), "", ref __errorCode, ref __errMsg);
+                //WriteApiLog(99, "PreFundIn", _syncURL, CreateFormattedPostRequest(_dict), "O", "Rollex", _res, pRowID, "C");
+                return _rtn;
+            }
+        }
+
+        public SCMv2APIRespModel CallPreFundInComplete_EasyBet(long pTelebetTranDtlRowID, GetTelebetTranLstResult pTelebetTran) {
+            SCMv2APIRespModel _rtn = new SCMv2APIRespModel();
+            Dictionary<string, string> _dict = new Dictionary<string, string>();
+            GetTelebetTranDtl_ByRowIDResult _telebetTranDtl = new GetTelebetTranDtl_ByRowIDResult();
+            List<GetTelebetCompSet_TelebetResult> _telebetCompSetList = new List<GetTelebetCompSet_TelebetResult>();
+            GetTelebetTranInfo_StoreResult _telebetTranInfo = new GetTelebetTranInfo_StoreResult();
+
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            string _zoneCd = string.Empty;
+
+            using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                _syncURL = _dc.GetSysTable().Where(w => w.wItemCode == "Telebet_API_URL").Select(s => s.wValue).FirstOrDefault();
+                _telebetTranDtl = _dc.GetTelebetTranDtl_ByRowID(pTelebetTranDtlRowID).FirstOrDefault();
+                _telebetTranInfo = _dc.GetTelebetTranInfo_Store(pTelebetTran.wCustomerRid, pTelebetTran.wCompNo, pTelebetTran.wCageCodeIn, pTelebetTranDtlRowID).FirstOrDefault();
+
+                _telebetCompSetList = _dc.GetTelebetCompSet_Telebet(_telebetTranDtl.wCompNo, _telebetTranDtl.wCageCodeIn, "").ToList();
+                if (_telebetCompSetList.Any()) {
+                    _zoneCd = _telebetCompSetList.Select(s => s.wZoneCD).FirstOrDefault() ?? "";
+                }
+
+                if (_telebetTranDtl != null) {
+
+                    _syncURL += "/api/V2/Rollex/PreFundInComplete";
+
+                    try {
+                        _dict.Add("memberUserId", _telebetTranInfo.wCustomerID);
+                        _dict.Add("memberUserDesc", _telebetTranInfo.wCustCName);
+                        _dict.Add("zoneCd", _zoneCd);
+                        _dict.Add("rollexFundIOLongRowId", pTelebetTranDtlRowID.ToString());
+                        _dict.Add("memberSessionId", _telebetTranInfo.wSessionID.ToString());
+                        _dict.Add("rollingCreditAmt", _telebetTranDtl.wAmount.ToString());
+                        _dict.Add("currCode", _telebetTranInfo.wCurrCode);
+                        _dict.Add("chipCd", _telebetTranInfo.wChipCode);
+                        _dict.Add("openBal_S", _telebetTranDtl.wAmount_S.ToString());
+                        _dict.Add("openBal_MI", _telebetTranDtl.wAmount_MI.ToString());
+                        _dict.Add("openBal_C", _telebetTranDtl.wAmount_C.ToString());
+                        _dict.Add("openBal_I", _telebetTranDtl.wAmount_I.ToString());
+                        _dict.Add("openBal_CI", _telebetTranDtl.wAmount_CI.ToString());
+                        _dict.Add("telbBPlayRatio", _telebetTranDtl.wTelbBPlayRatio.ToString());
+                        _dict.Add("bPlayRatio", _telebetTranDtl.wBPlayRatio.ToString());
+                        _dict.Add("bPlayRatioHold", _telebetTranDtl.wBPlayRatioHold.ToString());
+                        _dict.Add("customerRid", _telebetTranInfo.wCustomerRid.ToString());
+                        _dict.Add("agentLoginId", _telebetTranInfo.wAgentCode_Old);
+                        _dict.Add("agentCodeIn", _telebetTranInfo.wAgentCodeIn);
+
+                        _res = Utils.PostDataToREST_SCMV2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+                    } catch (Exception ex) {
+                        AcsUtils.WriteEvtLog("PreFundInUpdate", ex);
+                    }
+                }
+                if (!_res.StartsWith("{\"errCd\"")) {
+                    SCMv2APIRespModel _resObj = JsonConvert.DeserializeObject<SCMv2APIRespModel>(_res);
+                    if (_resObj != null) {
+                        _rtn = _resObj;
+                        _rtn.errCd = 0;
+                    }
+                } else {
+                    if (!_res.Contains("Bad Request.")) {
+                        //AddRetrySCMRequestToApiLog("FUNDIN_V2", _syncURL, Utils.CreateFormattedPostRequest(_dict), pTelebetTranDtlRid);
+                    }
+                    _rtn.errCd = 999;
                 }
 
                 int? __errorCode = 0;

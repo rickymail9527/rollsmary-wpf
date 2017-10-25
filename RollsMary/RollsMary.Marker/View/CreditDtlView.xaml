@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
              xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
              xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -117,7 +117,7 @@
                                     <TextBlock Grid.Row="2" Grid.Column="7" Name="wCreditCapitalAmtSum" VerticalAlignment="Center" TextAlignment="Right"
                                            Text="{Binding wCreditCapitalAmt,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" />
                                     <TextBlock Grid.Row="3" Grid.Column="1" Name="wCreditCapitalOptOrg"  
-                                           Text="{Binding wURemark,Mode=OneWay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranURemarkOpt.Options}}" VerticalAlignment="Center" TextAlignment="Right" />
+                                           Text="{Binding wURemark,Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranURemarkOpt.Options}}" VerticalAlignment="Center" TextAlignment="Right" />
                                     <b:ListBoxEx Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="3" SelectedValuePath="Key" SelectionMode="Extended"
                                          ItemsSource="{Binding DataContext.CreditTranURemarkOptList, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" Margin="0,2,20,2">
                                         <b:ListBoxEx.ItemsPanel>
@@ -176,8 +176,8 @@
                                     <TextBlock Grid.Row="8" Grid.Column="7" Name="wCreditAmtYellowSum"  VerticalAlignment="Center" TextAlignment="Right"
                                            Text="{Binding Path=wCreditAmtYellow,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
                                     <TextBlock Grid.Row="9" Grid.Column="1" Name="wCreditYellowOptOrg" 
-                                           Text="{Binding wCreditYellow_TypeOrg,Mode=OneWay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditYellowTypeLst.Options}}"  VerticalAlignment="Center" TextAlignment="Right"/>
-                                    <b:ListBoxEx Grid.Row="9" Grid.Column="3" Grid.ColumnSpan="3" x:Name="lbYellowCreditType" Visibility="{Binding wCreditYellow_Type,Converter={StaticResource HideMatchedStrConverter},ConverterParameter=0}"
+                                           Text="{Binding wCreditYellow_TypeOrg,Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditYellowTypeLst.Options}}"  VerticalAlignment="Center" TextAlignment="Right"/>
+                                    <b:ListBoxEx Grid.Row="9" Grid.Column="3" Grid.ColumnSpan="3" x:Name="lbYellowCreditType" Visibility="{Binding wCreditYellow_Type,Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True},ConverterParameter=0}"
                                          ItemsSource="{x:Static opt:CreditYellowTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectionMode="Extended" Margin="0,2,50,2"
                                          SelectedValue="{Binding wCreditYellow_Type,Mode=TwoWay}" IsEnabled="False">
                                         <b:ListBoxEx.ItemsPanel>
@@ -205,8 +205,8 @@
                                     <TextBlock Grid.Row="10" Grid.Column="7" Name="wCreditAmtForeignSum"  VerticalAlignment="Center" TextAlignment="Right"
                                            Text="{Binding Path=wCreditAmtForeign,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
                                     <TextBlock Grid.Row="11" Name="wCreditForeignOptOrg" 
-                                           Text="{Binding wCreditForeign_TypeOrg,Mode=OneWay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditForeignTypeLst.Options}}" VerticalAlignment="Center" TextAlignment="Right" Grid.ColumnSpan="2" Margin="95,10,5,4" />
-                                    <b:ListBoxEx Grid.Row="11" Grid.Column="3" Grid.ColumnSpan="2" x:Name="lbForeignCreditType" Visibility="{Binding wCreditForeign_Type,Converter={StaticResource HideMatchedStrConverter},ConverterParameter=0}"
+                                           Text="{Binding wCreditForeign_TypeOrg,Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditForeignTypeLst.Options}}" VerticalAlignment="Center" TextAlignment="Right" Grid.ColumnSpan="2" Margin="95,10,5,4" />
+                                    <b:ListBoxEx Grid.Row="11" Grid.Column="3" Grid.ColumnSpan="2" x:Name="lbForeignCreditType" Visibility="{Binding wCreditForeign_Type,Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True},ConverterParameter=0}"
                                          ItemsSource="{x:Static opt:CreditForeignTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectionMode="Extended" Margin="0,2,60,2"
                                          SelectedValue="{Binding wCreditForeign_Type, Mode=TwoWay}">
                                         <b:ListBoxEx.ItemsPanel>
@@ -358,7 +358,7 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Button x:Name="btnEdit" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnEdit}" Width="20" Height="20" Style="{StaticResource ButtonStyle_ListView_Edit}"
-                                                                    Visibility="{Binding wStatus, ConverterParameter='P,A', Converter={StaticResource ShowMatchedStrConverter}}"
+                                                                    Visibility="{Binding wStatus, ConverterParameter='P,A', Converter={converter:ComparisonConverter CompareType=Contains}}"
                 									        Command="{Binding DataContext.EditCreditTranPresetCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" >
                                                             </Button>
                                                         </DataTemplate>
@@ -367,8 +367,8 @@
                                                 <GridViewColumn DisplayMemberBinding="{Binding wCreditStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtStartDate}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding wCreditEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtEndDate}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCreditCapitalAmt}" />
-                                                <GridViewColumn Header="" DisplayMemberBinding="{Binding wURemark,Mode=OneWay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranURemarkOpt.Options}}"/>
-                                                <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranPresetStatusLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
+                                                <GridViewColumn Header="" DisplayMemberBinding="{Binding wURemark,Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranURemarkOpt.Options}}"/>
+                                                <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranPresetStatusLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
                                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                                                 <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
                                             </GridView>
@@ -403,14 +403,14 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                 Header="{x:Static lang:Lang.wCurDateTime}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wRefNo}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wCompNo}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wDepositor}" Header="{x:Static lang:Lang.wDepositor}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCashChip_Tenk}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
-                                <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wUserName}" Header="{x:Static lang:Lang.wUpdBy}"/>
                             </GridView>
                         </b:ListViewEx.View>

@@ -15,8 +15,11 @@
     [wCrtBy]                BIGINT          NOT NULL,
     [wUpdDt]                DATETIME2 (7)   NOT NULL,
     [wUpdBy]                BIGINT          NOT NULL,
+    [wGiftReasonCd]         VARCHAR (30)    CONSTRAINT [DF_eStockSales_wGiftReasonCd] DEFAULT ('') NOT NULL,
     CONSTRAINT [PK_eStockSales] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

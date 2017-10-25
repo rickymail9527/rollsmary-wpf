@@ -23,6 +23,7 @@
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
+                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -110,6 +111,18 @@
                                             <CheckBox
                                                 HorizontalAlignment="Center"
                                                 IsChecked="{Binding wIsOthers, Converter={StaticResource CheckBoxValConverter}}"
+                                                IsEnabled="False" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtIsNegative}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <CheckBox
+                                                HorizontalAlignment="Center"
+                                                IsChecked="{Binding wIsNegative, Converter={StaticResource CheckBoxValConverter}}"
                                                 IsEnabled="False" />
                                         </StackPanel>
                                     </DataTemplate>

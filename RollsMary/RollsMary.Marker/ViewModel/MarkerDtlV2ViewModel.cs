@@ -1438,6 +1438,11 @@ namespace RollsMary.Marker.ViewModel {
                             UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
 
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
+
+                            if (((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" && ((MarkerModel)ParamIn).wHoldAmt > 0) {
+                                UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
+                                UcAmountVM.wAmount = ((MarkerModel)ParamIn).wHoldAmt;
+                            }
                         }
                     }
                 }//end new record

@@ -6,6 +6,7 @@
                     xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
                     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
                     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+                    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
                     >
 
     <ResourceDictionary.MergedDictionaries>
@@ -14,6 +15,7 @@
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Converter.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
+    <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
 
     <Style x:Key="BorderStyle_CreditLeftTop" TargetType="Border">
         <Setter Property="BorderBrush" Value="#FFFFFF" />
@@ -128,7 +130,7 @@
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCreditAmtU}" />
-                                <TextBlock Text="{Binding Row.wURemark, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" Margin="-12,0,0,0" />
+                                <TextBlock Text="{Binding Row.wURemark, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" Margin="-12,0,0,0" />
                             </StackPanel>
                         </Border>
                     </Border>

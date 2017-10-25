@@ -42,13 +42,32 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentRemarkHisForAgentSummay_MDD")]
+        GetAgentRemarkHisForAgentSummay_MDDRp GetAgentRemarkHisForAgentSummay_MDD(GetAgentRemarkHisForAgentSummay_MDDRt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTranList")]
+
         GetCustWinLossTranListRp GetCustWinLossTranList(GetCustWinLossTranListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTranList_MDD")]
+        GetCustWinLossTranList_MDDRp GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCardInfoList")]
         GetAgentCardInfoListRp GetAgentCardInfoList(GetAgentCardInfoListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCardInfo_MDDList")]
+        GetAgentCardInfo_MDDListRp GetAgentCardInfo_MDDList(GetAgentCardInfo_MDDRt pRt);
+
+
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -59,6 +78,16 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_ALLIOUTrace")]
         GetAgentSummary_ALLIOUTraceRp GetAgentSummary_ALLIOUTrace(GetAgentSummary_ALLIOUTraceRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_AllIOUTrace_MDD")]
+        GetAgentSummary_AllIOUTrace_MDDRp GetAgentSummary_AllIOUTrace_MDD(GetAgentSummary_AllIOUTrace_MDDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCreditTran_MDD")]
+        GetAgentCreditTran_MDDRp GetAgentCreditTran_MDDList(GetAgentCreditTran_MDDRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -104,6 +133,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ GetCustomerAgentCodeIn_MDD")]
+        GetCustomerAgentCodeIn_MDDRp GetCustomerAgentCodeIn_MDD(GetCustomerAgentCodeIn_MDDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCustomerMerger")]
         SetCustomerMergerRp SetCustomerMerger(SetCustomerMergerRt pRt);
 
@@ -126,6 +160,16 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentRoveCntByAgentCodeIn")]
         GetAgentRoveCntByAgentCodeInRp GetAgentRoveCntByAgentCodeIn(GetAgentRoveCntByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerMemberClub")]
+        GetCustomerMemberClubRp GetCustomerMemberClub(GetCustomerMemberClubRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustomerMemberClub")]
+        string SetCustomerMemberClub(SetCustomerMemberClubRt pRt);
 
         #endregion "Customer"
 
@@ -830,6 +874,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNCRM_GetAgentLastActivity")]
+        SUNCRM_GetAgentLastActivityRp SUNCRM_GetAgentLastActivity(GetAgentCRMDashboardByKeyRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCRMAgentCheckIn")]
         GetCRMAgentCheckInRp GetCRMAgentCheckIn(GetCRMAgentCheckInRt rt);
 
@@ -861,5 +910,111 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentContractLst")]
         GetAgentContractLstRp GetAgentContractLst(GetAgentContractLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAccountTypeTranList")]
+        GetAgentAccountTypeTranListRp GetAgentAccountTypeTranList(GetAgentAccountTypeTranListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetExpenseTotalAmount")]
+        GetExpenseTotalAmountRp GetExpenseTotalAmount(Data.RequestModels.GetByAgentCodeIn pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDAgentList_MDD")]
+        GetMDAgentList_MDDRp GetMDAgentList_MDD(GetMDAgentSearchRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDAgentNewAssignList_MDD")]
+        GetMDAgentNewAssignList_MDDRp GetMDAgentNewAssignList_MDD(GetMDAgentSearchRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDAgentTransferList_MDD")]
+        GetMDAgentTransferList_MDDRp GetMDAgentTransferList_MDD(GetMDAgentSearchRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_CheckInDetail")]
+        GetAgentSummary_CheckInDetailRp GetAgentSummary_CheckInDetail(Data.RequestModels.GetByAgentCodeIn pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentPreferenceByAgent")]
+        GetAgentPreferenceByAgentRp GetAgentPreferenceByAgent(Data.RequestModels.GetByAgentCodeIn pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentContactSituationByAgent")]
+        GetAgentContactSituationByAgentRp GetAgentContactSituationByAgent(Data.RequestModels.GetByAgentCodeIn pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentContactLst")]
+        GetAgentContactLstRp GetAgentContactLst(GetAgentContactLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentContactByAgent")]
+        GetAgentContactByAgentRp GetAgentContactByAgent(GetAgentContactByAgentRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCommentSituationByAgent")]
+        GetAgentCommentSituationByAgentRp GetAgentCommentSituationByAgent(Data.RequestModels.GetByAgentCodeIn pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetComplaintLst")]
+        GetComplaintLstRp GetComplaintLst(GetComplaintLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetComplaintByAgent")]
+        GetComplaintByAgentRp GetComplaintByAgent(GetComplaintByAgentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAdviceLst")]
+        GetAdviceLstRp GetAdviceLst(GetAdviceLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAdviceByAgent")]
+        GetAdviceByAgentRp GetAdviceByAgent(GetAdviceByAgentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByRefRid_MDD")]
+        GetDocumentByRefRid_MDDRp GetDocumentByRefRid_MDD(GetDocumentByRefRid_MDDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDWinLossMthDtl_MDD")]
+        GetMDWinLossMthDtl_MDDRp GetMDWinLossMthDtl_MDD(GetMDWinLossMthDtl_MDDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCreditLabel")]
+        GetAgentCreditLabelRp GetAgentCreditLabel(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentContactByAgentCodeIn")]
+        GetAgentContactByAgentCodeInRp GetAgentContactByAgentCodeIn(Data.RequestModels.GetByAgentCodeIn pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCRMAgentSMSPreference")]
+        GetCRMAgentSMSPreferenceRp GetCRMAgentSMSPreference(GetCRMAgentSMSPreferenceRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCRMAgentSMSPreference")]
+        SetCRMAgentSMSPreferenceRp SetCRMAgentSMSPreference(SetCRMAgentSMSPreferenceRt pRt);
     }
 }

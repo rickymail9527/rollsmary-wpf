@@ -337,12 +337,6 @@
     <None Include="Service References\CreditControlService\CreditControlService9.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\CreditControlService\CreditControlService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CreditControlService\CreditControlService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -352,16 +346,16 @@
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentFollowGroupDetailRp1.datasource">
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentFollowGroupDetailRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_BAmountByCurrCodeRp1.datasource">
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_BAmountByCurrCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_CapitalTran_DtlRp1.datasource">
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_CapitalTran_DtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_HoldChipAmtByCurrCodeRp1.datasource">
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_HoldChipAmtByCurrCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_MthInterestByCompRp.datasource">
@@ -556,7 +550,7 @@
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_CommDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_FreezeDtlRp1.datasource">
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_FreezeDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_FreezeRp.datasource">
@@ -574,7 +568,7 @@
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCurrListByDateRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetDocumentByRefRidRp1.datasource">
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetDocumentByRefRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetMonthlyInterestRp.datasource">

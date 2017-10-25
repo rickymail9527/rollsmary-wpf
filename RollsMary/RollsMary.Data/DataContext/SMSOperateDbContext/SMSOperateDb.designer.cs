@@ -101,6 +101,13 @@ namespace RollsMary.Data.DataContext.SMSOperateDbContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTemplateType, pOperateTranDtlRID, pSectionNo, pIsUpdateRatio);
 			return ((ISingleResult<GetSMSOperateCustStatus_ResendResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOpSMSShareTotalAmt")]
+		public ISingleResult<GetOpSMSShareTotalAmtResult> GetOpSMSShareTotalAmt([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pTemplateType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pOperateTranDtlRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCurrentSectionNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsUpdateRatio)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTemplateType, pOperateTranDtlRID, pCurrentSectionNo, pIsUpdateRatio);
+			return ((ISingleResult<GetOpSMSShareTotalAmtResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetOperateCompNoResult
@@ -3172,6 +3179,140 @@ namespace RollsMary.Data.DataContext.SMSOperateDbContext
 				if ((this._wCustCName != value))
 				{
 					this._wCustCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetOpSMSShareTotalAmtResult
+	{
+		
+		private System.Nullable<long> _wOperateTranCompRID;
+		
+		private System.Nullable<decimal> _wTotalRolling;
+		
+		private System.Nullable<decimal> _wTotalRollingHKD;
+		
+		private System.Nullable<decimal> _wTotalRollingHKD_Comp;
+		
+		private System.Nullable<decimal> _wTotalWinLoss;
+		
+		private System.Nullable<decimal> _wTotalWinLossHKD;
+		
+		private System.Nullable<decimal> _wTotalWinLossHKD_Comp;
+		
+		public GetOpSMSShareTotalAmtResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateTranCompRID", DbType="BigInt")]
+		public System.Nullable<long> wOperateTranCompRID
+		{
+			get
+			{
+				return this._wOperateTranCompRID;
+			}
+			set
+			{
+				if ((this._wOperateTranCompRID != value))
+				{
+					this._wOperateTranCompRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRolling", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalRolling
+		{
+			get
+			{
+				return this._wTotalRolling;
+			}
+			set
+			{
+				if ((this._wTotalRolling != value))
+				{
+					this._wTotalRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRollingHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalRollingHKD
+		{
+			get
+			{
+				return this._wTotalRollingHKD;
+			}
+			set
+			{
+				if ((this._wTotalRollingHKD != value))
+				{
+					this._wTotalRollingHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRollingHKD_Comp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalRollingHKD_Comp
+		{
+			get
+			{
+				return this._wTotalRollingHKD_Comp;
+			}
+			set
+			{
+				if ((this._wTotalRollingHKD_Comp != value))
+				{
+					this._wTotalRollingHKD_Comp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLoss", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalWinLoss
+		{
+			get
+			{
+				return this._wTotalWinLoss;
+			}
+			set
+			{
+				if ((this._wTotalWinLoss != value))
+				{
+					this._wTotalWinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLossHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalWinLossHKD
+		{
+			get
+			{
+				return this._wTotalWinLossHKD;
+			}
+			set
+			{
+				if ((this._wTotalWinLossHKD != value))
+				{
+					this._wTotalWinLossHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLossHKD_Comp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalWinLossHKD_Comp
+		{
+			get
+			{
+				return this._wTotalWinLossHKD_Comp;
+			}
+			set
+			{
+				if ((this._wTotalWinLossHKD_Comp != value))
+				{
+					this._wTotalWinLossHKD_Comp = value;
 				}
 			}
 		}

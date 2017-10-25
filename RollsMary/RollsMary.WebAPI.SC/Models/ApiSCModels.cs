@@ -1,4 +1,5 @@
 ﻿using RollsMary.Share.Helper;
+using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SC.Models {
@@ -25,6 +26,7 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wStatus { get; set; }
         public string wStatusMsg { get; set; }
         public int wMsgNo { get; set; }
+        public string wRtnStr { get; set; }
 
     }
 
@@ -145,7 +147,7 @@ namespace RollsMary.WebAPI.SC.Models {
 
     }
     public class SC_GetCompanyList_Data {
-        public int wCompNo { get; set; }        
+        public int wCompNo { get; set; }
         public string wName { get; set; }
         public int wSortSeq { get; set; }
     }
@@ -181,7 +183,93 @@ namespace RollsMary.WebAPI.SC.Models {
     public class SC_GetComplaintTypeAndChannel_Data {
         public string wType { get; set; }
         public string wCode { get; set; }
-        public string wName { get; set; }        
+        public string wName { get; set; }
+    }
+
+    // 2.8 Get Group Advice And Requirement (CRM) 取集團意見及需求
+    public class GetGrpAdviceAndReqRtn : WsMsg {
+        public List<AdviceReqList_Data> Advice_Req_Data { get; set; }
+        public List<TaskSheetList_Data> TaskSheet_Data { get; set; }
+        public int wMsgNo { get; set; }
+        public override void Reset() {
+            base.Reset();
+            Advice_Req_Data = new List<AdviceReqList_Data>();
+            TaskSheet_Data = new List<TaskSheetList_Data>();
+        }
+
+    }
+    public class AdviceReqList_Data {
+        public long RowID { get; set; }
+        public string wAim { get; set; }
+        public DateTime wDate { get; set; }
+        public char wIsHighPriority { get; set; }
+        public string wAgentCodeIn { get; set; }
+        public string wReceivedDeptCd { get; set; }
+        public long wReceivedBy { get; set; }
+        public string wType { get; set; }
+        public string wSubType { get; set; }
+        public string wContent { get; set; }
+        public string wAdviceStatus { get; set; }
+    }
+    public class TaskSheetList_Data {
+        public long RowID { get; set; }
+        public long wCounterRid { get; set; }
+        public string wDeptCd { get; set; }
+        public DateTime? wDate { get; set; }
+        public string wTaskType { get; set; }
+        public string wSubTaskType { get; set; }
+        public string wRelateAgentCodeIn { get; set; }
+        public char wIsInhouse { get; set; }
+        public string wContent { get; set; }
+        public string wRemark { get; set; }
+        public long wFollowUpBy { get; set; }
+        public long wUpdBy { get; set; }
+        public string wTaskSheetStatus { get; set; }
+    }
+
+    // 2.9 Get Complaint And Follow (CRM) 取投訴及跟進
+    public class GetComplaintAndFollowRtn : WsMsg {
+        public List<ComplaintList_Data> Complaint_Data { get; set; }
+        public List<FollowList_Data> Follow_Data { get; set; }
+        public int wMsgNo { get; set; }
+        public override void Reset() {
+            base.Reset();
+            Complaint_Data = new List<ComplaintList_Data>();
+            Follow_Data = new List<FollowList_Data>();
+        }
+    }
+    public class ComplaintList_Data {
+        public long RowID { get; set; }
+        public DateTime wTranDt { get; set; }
+        public string wAgentCodeIn { get; set; }
+        public string wComplainantName { get; set; }
+        public string wComplainantNickname { get; set; }
+        public string wComplainantTitle { get; set; }
+        public string wComplainantTel { get; set; }
+        public string wType { get; set; }
+        public string wChannel { get; set; }
+        public long wReceivedBy { get; set; }
+        public string wReceivedDeptCd { get; set; }
+        public string wReceivedLocation { get; set; }
+        public long wComplaintBy { get; set; }
+        public string wComplainDeptCd { get; set; }
+        public string wComplainLocation { get; set; }
+        public int wComplainCompNo { get; set; }
+        public string wContent { get; set; }
+        public string wComplaintStatus { get; set; }
+        public string wCancelRemark { get; set; }
+        public long wUpdBy { get; set; }
+    }
+    public class FollowList_Data {
+        public long RowID { get; set; }
+        public DateTime? wTranDt { get; set; }
+        public long wFollowBy { get; set; }
+        public string wFollowDeptCd { get; set; }
+        public string wContent { get; set; }
+        public string wSolveContent { get; set; }
+        public string wPreventContent { get; set; }
+        public char wStatus { get; set; }
+        public long wUpdBy { get; set; }
     }
 
 
@@ -201,6 +289,17 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wDataSetName { get; set; }
         public long wRefRowID { get; set; }
         public string wResponseType { get; set; }
+    }
+
+    // 10.1 GetCaller Info
+    public class SC_GetCallerInfoRtn {
+        public string wAgentCodeIn { get; set; }
+        public string wAgentCode_Display { get; set; }
+        public string wAgentCode { get; set; }
+        public string wCName { get; set; }
+        public string wNickName { get; set; }
+        public int wMsgNo { get; set; }
+        public string wMsg { get; set; }
     }
 
     /*

@@ -12,8 +12,10 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"  
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <buc:UcBusyCtrl x:Key="BusyCtrl" />
     </local:BaseCore.Resources>
 
@@ -57,7 +59,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wType,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DocumentTypeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DocumentTypeLst.Options}}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wRemark}" DisplayMemberBinding="{Binding wDesc}" />-->
                             <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="300">
                                 <GridViewColumn.CellTemplate>

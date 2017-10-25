@@ -84,6 +84,15 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtTotalExpenses.Text = __LangList.Where(w => w.wFieldName == "txtTotalExpenses").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtTotalInHKD.Text = __LangList.Where(w => w.wFieldName == "txtTotalInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
 
+            txtMacauExp.Text = __LangList.Where(w => w.wFieldName == "txtMacau").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtNormalExpense.Text = __LangList.Where(w => w.wFieldName == "txtNormalExpense").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtPhilippinesExp.Text = __LangList.Where(w => w.wFieldName == "txtPhilippines").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtAustraliaExp.Text = __LangList.Where(w => w.wFieldName == "txtAustralia").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtKoreaExp.Text = __LangList.Where(w => w.wFieldName == "txtKorea").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtVietnamExp.Text = __LangList.Where(w => w.wFieldName == "txtVietnam").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtCardExpense.Text = __LangList.Where(w => w.wFieldName == "txtCardExpense").Select(s => s.wValue).FirstOrDefault() ?? "";
+
+
             Title tHeader = new Title();
             // set the properties for the header
             tHeader.Alignment = Alignment.Center;
@@ -108,15 +117,15 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tHeader1.Visible = true;
             this.ccLocatonRatio.Titles.AddRange(new Title[] { tHeader1 });
 
-            if (__LangCode == "en-GB") {
-                txtMacauExp.Text = __LangList.Where(w => w.wFieldName == "txtMacau").Select(s => s.wValue).FirstOrDefault() ?? "";
-                txtPhilippinesExp.Text = __LangList.Where(w => w.wFieldName == "txtPhilippines").Select(s => s.wValue).FirstOrDefault() ?? "";
-                txtAustraliaExp.Text = __LangList.Where(w => w.wFieldName == "txtAustralia").Select(s => s.wValue).FirstOrDefault() ?? "";
-                txtKoreaExp.Text = __LangList.Where(w => w.wFieldName == "txtKorea").Select(s => s.wValue).FirstOrDefault() ?? "";
-                txtVietnamExp.Text = __LangList.Where(w => w.wFieldName == "txtVietnam").Select(s => s.wValue).FirstOrDefault() ?? "";
-                txtNormalExpense.Text = "Expenses";
-                txtCardExpense.Text = "Card Expenses";
-            }
+            //if (__LangCode == "en-GB") {
+            //    txtMacauExp.Text = __LangList.Where(w => w.wFieldName == "txtMacau").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //    txtPhilippinesExp.Text = __LangList.Where(w => w.wFieldName == "txtPhilippines").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //    txtAustraliaExp.Text = __LangList.Where(w => w.wFieldName == "txtAustralia").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //    txtKoreaExp.Text = __LangList.Where(w => w.wFieldName == "txtKorea").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //    txtVietnamExp.Text = __LangList.Where(w => w.wFieldName == "txtVietnam").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //    txtNormalExpense.Text = "Expenses";
+            //    txtCardExpense.Text = "Card Expenses";
+            //}
         }
 
         private void detail_Format(object sender, EventArgs e) {

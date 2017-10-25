@@ -123,6 +123,26 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetCustWinLossTranList_MDDRp GetCustWinLossTranList_MDD(GetCustWinLossTranList_MDDRt pRt) {
+            GetCustWinLossTranList_MDDRp _rp = new GetCustWinLossTranList_MDDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetCustWinLossTranList_MDD(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetCustWinLossTranList_MDDResult>();
+            }
+
+            return _rp;
+        }
+
+
+
+
         public GetAgentCardInfoListRp GetAgentCardInfoList(GetAgentCardInfoListRt pRt) {
             GetAgentCardInfoListRp _rp = new GetAgentCardInfoListRp();
 
@@ -139,6 +159,25 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetAgentCardInfo_MDDListRp GetAgentCardInfo_MDDList(GetAgentCardInfo_MDDRt pRt) {
+            GetAgentCardInfo_MDDListRp _rp = new GetAgentCardInfo_MDDListRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentCardInfo_MDDList(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetAgentCardInfo_MDDResult>();
+            }
+
+            return _rp;
+        }
+
+
 
         public GetAgentSummary_AmountByCageRp GetAgentSummary_AmountByCage(GetAgentSummary_AmountByCageRt pRt) {
             GetAgentSummary_AmountByCageRp _rp = new GetAgentSummary_AmountByCageRp();
@@ -197,6 +236,64 @@ namespace RollsMary.Wcf.Services {
                 _rp.msgInfo = AcsUtils.GetExceptionMsg(_ex);
                 _rp.mLst = null;
             }
+            return _rp;
+        }
+
+        public GetAgentRemarkHisForAgentSummay_MDDRp GetAgentRemarkHisForAgentSummay_MDD(GetAgentRemarkHisForAgentSummay_MDDRt pRt) {
+            GetAgentRemarkHisForAgentSummay_MDDRp _rp = new GetAgentRemarkHisForAgentSummay_MDDRp();
+            try {
+                string _msg = String.Empty;
+                AgentInfo _info = new AgentInfo();
+
+                _rp.mLst = _info.GetAgentRemarkHisForAgentSummay_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (RequestException _re) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "GetAgentRemarkHisForAgentSummay_MDD", _re, _exParam);
+                _rp.msg = _re.Message;
+                _rp.mLst = null;
+            } catch (Exception _ex) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "GetAgentRemarkHisForAgentSummay_MDD", _ex, _exParam);
+                _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                _rp.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                _rp.mLst = null;
+            }
+            return _rp;
+        }
+
+
+        public GetAgentSummary_AllIOUTrace_MDDRp GetAgentSummary_AllIOUTrace_MDD(GetAgentSummary_AllIOUTrace_MDDRt pRt) {
+            GetAgentSummary_AllIOUTrace_MDDRp _rp = new GetAgentSummary_AllIOUTrace_MDDRp();
+            string _msg = String.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentSummary_AllIOUTrace_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetAgentSummary_AllIOUTrace_MDDResult>();
+            }
+
+            return _rp;
+        }
+
+        public GetAgentCreditTran_MDDRp GetAgentCreditTran_MDDList(GetAgentCreditTran_MDDRt pRt) {
+            GetAgentCreditTran_MDDRp _rp = new GetAgentCreditTran_MDDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentCreditTran_MDDList(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetAgentCreditTran_MDDResult>();
+            }
+
             return _rp;
         }
 
@@ -427,6 +524,22 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        public GetCustomerAgentCodeIn_MDDRp GetCustomerAgentCodeIn_MDD(GetCustomerAgentCodeIn_MDDRt pRt) {
+            GetCustomerAgentCodeIn_MDDRp _rp = new GetCustomerAgentCodeIn_MDDRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetCustomerAgentCodeIn_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
 
         public SetCustomerMergerRp SetCustomerMerger(SetCustomerMergerRt pRt) {
             int? _ErrCode = 0;
@@ -586,12 +699,12 @@ namespace RollsMary.Wcf.Services {
             string _msg = string.Empty;
             try {
                 AgentInfo _info = new AgentInfo();
-                //_rp.wLst = _info.GetRoveTranList(pRt, ref _msg);
-                //_rp.wRecordCount = _rp.wLst.Count();
+                _rp.wLst = _info.GetRoveTranList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                //_rp.wLst = null;
+                _rp.wLst = null;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
             return _rp;
@@ -602,11 +715,11 @@ namespace RollsMary.Wcf.Services {
             string _msg = string.Empty;
             try {
                 AgentInfo _info = new AgentInfo();
-                //_rp.wLst = _info.GetRoveTran_ByRowID(pRt, ref _msg);
+                _rp.wLst = _info.GetRoveTran_ByRowID(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                //_rp.wLst = null;
+                _rp.wLst = null;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
             return _rp;
@@ -2861,6 +2974,25 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
+        public SUNCRM_GetAgentLastActivityRp SUNCRM_GetAgentLastActivity(GetAgentCRMDashboardByKeyRt pRt) {
+            SUNCRM_GetAgentLastActivityRp _rtn = new SUNCRM_GetAgentLastActivityRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rtn.wLst = _info.SUNCRM_GetAgentLastActivity(pRt, ref _msg);
+                _rtn.wRecordCount = _rtn.wLst.Count;
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.wLst = null;
+            }
+            return _rtn;
+        }
+
+
+
+
+
         public GetCRMAgentCheckInRp GetCRMAgentCheckIn(GetCRMAgentCheckInRt pRt) {
             GetCRMAgentCheckInRp _rtn = new GetCRMAgentCheckInRp();
             string _msg = string.Empty;
@@ -3004,6 +3136,413 @@ namespace RollsMary.Wcf.Services {
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
             return _rp;
+        }
+
+        public GetCustomerMemberClubRp GetCustomerMemberClub(GetCustomerMemberClubRt pRt) {
+            GetCustomerMemberClubRp _rp = new GetCustomerMemberClubRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetCustomerMemberClub(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public string SetCustomerMemberClub(SetCustomerMemberClubRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rtn.msg = _info.SetCustomerMemberClub(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+            }
+            Util.UpdateSetBaseRpReturn(_rtn);
+
+            return _msg;
+        }
+
+        public GetAgentAccountTypeTranListRp GetAgentAccountTypeTranList(GetAgentAccountTypeTranListRt pRt) {
+            GetAgentAccountTypeTranListRp _rp = new GetAgentAccountTypeTranListRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentAccountTypeTranList(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.FirstOrDefault().wRecordCount ?? 0;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetExpenseTotalAmountRp GetExpenseTotalAmount(GetByAgentCodeIn pRt) {
+            GetExpenseTotalAmountRp _rp = new GetExpenseTotalAmountRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetExpenseTotalAmount(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        //public GetAgentSummary_CheckInDetailRp GetAgentSummary_CheckInDetail(GetByAgentCodeIn pRt) {
+        //    GetExpenseTotalAmountRp _rp = new GetExpenseTotalAmountRp();
+        //    string _msg = string.Empty;
+        //    try {
+        //        AgentInfo _info = new AgentInfo();
+        //        _rp.wLst = _info.GetAgentSummary_CheckInDetail(pRt, ref _msg);
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //        AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+        //    }
+        //    return _rp;
+        //}
+
+        public GetMDAgentList_MDDRp GetMDAgentList_MDD(GetMDAgentSearchRt pRt) {
+            GetMDAgentList_MDDRp _rp = new GetMDAgentList_MDDRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetMDAgentList_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetMDAgentNewAssignList_MDDRp GetMDAgentNewAssignList_MDD(GetMDAgentSearchRt pRt) {
+            GetMDAgentNewAssignList_MDDRp _rp = new GetMDAgentNewAssignList_MDDRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetMDAgentNewAssignList_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetMDAgentTransferList_MDDRp GetMDAgentTransferList_MDD(GetMDAgentSearchRt pRt) {
+            GetMDAgentTransferList_MDDRp _rp = new GetMDAgentTransferList_MDDRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetMDAgentTransferList_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+        public GetAgentSummary_CheckInDetailRp GetAgentSummary_CheckInDetail(GetByAgentCodeIn pRt) {
+            GetAgentSummary_CheckInDetailRp _rp = new GetAgentSummary_CheckInDetailRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentSummary_CheckInDetail(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetAgentPreferenceByAgentRp GetAgentPreferenceByAgent(GetByAgentCodeIn pRt) {
+            GetAgentPreferenceByAgentRp _rp = new GetAgentPreferenceByAgentRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentPreferenceByAgent(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetAgentContactSituationByAgentRp GetAgentContactSituationByAgent(GetByAgentCodeIn pRt) {
+            GetAgentContactSituationByAgentRp _rp = new GetAgentContactSituationByAgentRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentContactSituationByAgent(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new Data.DataContext.AgentContext.GetAgentContactSituationByAgentResult();
+            }
+
+            return _rp;
+        }
+
+        public GetAgentContactLstRp GetAgentContactLst(GetAgentContactLstRt pRt) {
+            GetAgentContactLstRp _rp = new GetAgentContactLstRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentContactLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetAgentContactLstResult>();
+            }
+
+            return _rp;
+        }
+
+        public GetAgentContactByAgentRp GetAgentContactByAgent(GetAgentContactByAgentRt pRt) {
+            GetAgentContactByAgentRp _rp = new GetAgentContactByAgentRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentContactByAgent(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetAgentContactByAgentResult>();
+            }
+
+            return _rp;
+        }
+
+        public GetAgentCommentSituationByAgentRp GetAgentCommentSituationByAgent(GetByAgentCodeIn pRt) {
+            GetAgentCommentSituationByAgentRp _rp = new GetAgentCommentSituationByAgentRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentCommentSituationByAgent(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new Data.DataContext.AgentContext.GetAgentCommentSituationByAgentResult();
+            }
+
+            return _rp;
+        }
+
+        public GetComplaintLstRp GetComplaintLst(GetComplaintLstRt pRt) {
+            GetComplaintLstRp _rp = new GetComplaintLstRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetComplaintLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetComplaintLstResult>();
+            }
+
+            return _rp;
+        }
+
+        public GetComplaintByAgentRp GetComplaintByAgent(GetComplaintByAgentRt pRt) {
+            GetComplaintByAgentRp _rp = new GetComplaintByAgentRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetComplaintByAgent(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetComplaintByAgentResult>();
+            }
+
+            return _rp;
+        }
+
+        public GetAdviceLstRp GetAdviceLst(GetAdviceLstRt pRt) {
+            GetAdviceLstRp _rp = new GetAdviceLstRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAdviceLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetAdviceLstResult>();
+            }
+
+            return _rp;
+        }
+
+        public GetAdviceByAgentRp GetAdviceByAgent(GetAdviceByAgentRt pRt) {
+            GetAdviceByAgentRp _rp = new GetAdviceByAgentRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAdviceByAgent(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = new List<Data.DataContext.AgentContext.GetAdviceByAgentResult>();
+            }
+
+            return _rp;
+        }
+
+        public GetDocumentByRefRid_MDDRp GetDocumentByRefRid_MDD(GetDocumentByRefRid_MDDRt pRt) {
+            GetDocumentByRefRid_MDDRp _rp = new GetDocumentByRefRid_MDDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetDocumentByRefRid_MDD(pRt);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+
+        }
+
+        public GetMDWinLossMthDtl_MDDRp GetMDWinLossMthDtl_MDD(GetMDWinLossMthDtl_MDDRt pRt) {
+            GetMDWinLossMthDtl_MDDRp _rp = new GetMDWinLossMthDtl_MDDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetMDWinLossMthDtl_MDD(pRt);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentCreditLabelRp GetAgentCreditLabel(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt) {
+            GetAgentCreditLabelRp _rp = new GetAgentCreditLabelRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentCreditLabel(pRt);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+        public GetAgentContactByAgentCodeInRp GetAgentContactByAgentCodeIn(GetByAgentCodeIn pRt) {
+            GetAgentContactByAgentCodeInRp _rp = new GetAgentContactByAgentCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentContactByAgentCodeIn(pRt);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetCRMAgentSMSPreferenceRp GetCRMAgentSMSPreference(GetCRMAgentSMSPreferenceRt pRt) {
+            GetCRMAgentSMSPreferenceRp _rp = new GetCRMAgentSMSPreferenceRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetCRMAgentSMSPreference(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCRMAgentSMSPreferenceRp SetCRMAgentSMSPreference(SetCRMAgentSMSPreferenceRt pRt) {
+            SetCRMAgentSMSPreferenceRp _rtn = new SetCRMAgentSMSPreferenceRp();
+            int? _ErrCode = 0;
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rtn.wResult = _info.SetCRMAgentSMSPreference(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rtn.ErrCode = _ErrCode;
+
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtn;
         }
     }
 }

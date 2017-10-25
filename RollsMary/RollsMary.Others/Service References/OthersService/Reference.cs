@@ -15762,6 +15762,9 @@ namespace RollsMary.Others.OthersService {
         private decimal wCurTotRollinAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCurTotRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wLastContactDateCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15817,6 +15820,12 @@ namespace RollsMary.Others.OthersService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wYearMthField;
@@ -16035,6 +16044,19 @@ namespace RollsMary.Others.OthersService {
                 if ((this.wCurTotRollinAmtField.Equals(value) != true)) {
                     this.wCurTotRollinAmtField = value;
                     this.RaisePropertyChanged("wCurTotRollinAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCurTotRolling {
+            get {
+                return this.wCurTotRollingField;
+            }
+            set {
+                if ((this.wCurTotRollingField.Equals(value) != true)) {
+                    this.wCurTotRollingField = value;
+                    this.RaisePropertyChanged("wCurTotRolling");
                 }
             }
         }
@@ -16287,6 +16309,32 @@ namespace RollsMary.Others.OthersService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotRolling {
+            get {
+                return this.wTotRollingField;
+            }
+            set {
+                if ((this.wTotRollingField.Equals(value) != true)) {
+                    this.wTotRollingField = value;
+                    this.RaisePropertyChanged("wTotRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotWinLoss {
+            get {
+                return this.wTotWinLossField;
+            }
+            set {
+                if ((this.wTotWinLossField.Equals(value) != true)) {
+                    this.wTotWinLossField = value;
+                    this.RaisePropertyChanged("wTotWinLoss");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wYearMth {
             get {
                 return this.wYearMthField;
@@ -16421,6 +16469,15 @@ namespace RollsMary.Others.OthersService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wTotRollingCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wYearMthField;
@@ -16795,6 +16852,45 @@ namespace RollsMary.Others.OthersService {
                 if ((this.wRecordCountField.Equals(value) != true)) {
                     this.wRecordCountField = value;
                     this.RaisePropertyChanged("wRecordCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotRolling {
+            get {
+                return this.wTotRollingField;
+            }
+            set {
+                if ((this.wTotRollingField.Equals(value) != true)) {
+                    this.wTotRollingField = value;
+                    this.RaisePropertyChanged("wTotRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wTotRollingCnt {
+            get {
+                return this.wTotRollingCntField;
+            }
+            set {
+                if ((this.wTotRollingCntField.Equals(value) != true)) {
+                    this.wTotRollingCntField = value;
+                    this.RaisePropertyChanged("wTotRollingCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotWinLoss {
+            get {
+                return this.wTotWinLossField;
+            }
+            set {
+                if ((this.wTotWinLossField.Equals(value) != true)) {
+                    this.wTotWinLossField = value;
+                    this.RaisePropertyChanged("wTotWinLoss");
                 }
             }
         }

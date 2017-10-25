@@ -319,6 +319,7 @@ namespace CRM.Master.ViewModel {
                     pCode = __codeKey,
                     pCurrCode = __currCodeKey,
                     pStatus = __statusKey,
+                    pSort = SortedCustomQueryColumn,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize

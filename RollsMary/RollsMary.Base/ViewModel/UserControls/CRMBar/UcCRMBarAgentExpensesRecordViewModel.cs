@@ -1,7 +1,9 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -25,7 +27,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         //private string __wAuthAgentCodeIn = null;
 
         private Service.BaseRepository __repository = new Service.BaseRepository();
-
+        private AuthorizedModel __Authorized = null;
         public RelayCommand<object> ShowDtl_Command { get; private set; }
         #endregion private properties
 
@@ -165,17 +167,18 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         public async void GetAgentShoppingRecord(string pAgentCodeIn) {
             GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn
+                AgentCodeIn = pAgentCodeIn,
+                ShowLang = "zh-TW"
             };
             try {
                 GetAgentShoppingRecordRp _rtn = await __repository.GetAgentShoppingRecordAsync(_rt);
                 if (_rtn.wData != null) {
                     ObservableCollection<SUNCRM_GetAgentShoppingRecordResult> __AgentShoppingRecordResultLst = new ObservableCollection<SUNCRM_GetAgentShoppingRecordResult>(_rtn.wData);
-                    ActiveShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus == "OPEN").Select(s => new ShoppingRecordModel() {
+                    ActiveShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus != "CANCELLED" && s.wStatus != "COMPLETED").Select(s => new ShoppingRecordModel() {
                         wItemName = s.wItemName,
-                        wOrderDateTime = s.wOrderDateTime,
-                        wPurchaseOrderNo = s.wPurchaseOrderNo,
-                        wQty = s.wQty ?? 0,
+                        wOrderDateTime = s.wUpdDt,
+                        //wPurchaseOrderNo = s.wPurchaseOrderNo,
+                        wQty = s.wQty,
                         wStatus = s.wStatus,
                         wUpdByName = s.wUpdByName,
                         wUpdDt = s.wUpdDt,
@@ -183,11 +186,11 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     }).ToList();
                     wActiveCount = "(" + ActiveShoppingRecordList.Count + ")";
 
-                    ClosedShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus != "OPEN").Select(s => new ShoppingRecordModel() {
+                    ClosedShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus == "CANCELLED" || s.wStatus == "COMPLETED").Select(s => new ShoppingRecordModel() {
                         wItemName = s.wItemName,
-                        wOrderDateTime = s.wOrderDateTime,
-                        wPurchaseOrderNo = s.wPurchaseOrderNo,
-                        wQty = s.wQty ?? 0,
+                        wOrderDateTime = s.wUpdDt,
+                        //wPurchaseOrderNo = s.wPurchaseOrderNo,
+                        wQty = s.wQty,
                         wStatus = s.wStatus,
                         wUpdByName = s.wUpdByName,
                         wUpdDt = s.wUpdDt,
@@ -199,16 +202,48 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 ShowMessage(DialogType.Error, ex.Message);
             }
         }
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pFunctionCd) {
+                default:
+                    __Authorized = Authorized;
+                    GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    Show_Detail(pFunctionCd);
+                    break;
+            }
+        }
 
+        /// <summary>
+        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+        /// </summary>
+        /// <param name="pAuthorized"></param>
+        public void UpdateAuthorized(AuthorizedModel pAuthorized) {
+            __Authorized = pAuthorized;
+        }
         #endregion public functions
 
         #region private functions
+
         private void Check_Detail(string DetailTitle) {
+            switch (DetailTitle) {
+                // 
+                case "SHOWTAB":
+                    AuthorizedModel _Authorized = __Authorized;
+                    string _crmBarFunctionCd = "CRMBAR_EXPENSES";
+                    Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, _Authorized);
+                    break;
+                default:
+                    Show_Detail(DetailTitle);
+                    break;
+            }
+        }
+        private void Show_Detail(string DetailTitle) {
 
 
             switch (DetailTitle) {
                 // 個人資料
                 case "SHOWTAB":
+                case "CRMBAR_EXPENSES":
                     IsShowTab = !IsShowTab;
                     break;
                 case "SHOWACTIVE":
@@ -222,7 +257,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         void __UcSubHeaderActiveExpensesVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
-                case "IsShowActive":
+                case "IsShowSub":
                     Check_Detail("SHOWACTIVE");
                     break;
             }
@@ -230,7 +265,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         void __UcSubHeaderClosedExpensesVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
-                case "IsShowClosed":
+                case "IsShowSub":
                     Check_Detail("SHOWCLOSED");
                     break;
             }

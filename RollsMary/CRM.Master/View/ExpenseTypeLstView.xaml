@@ -22,7 +22,7 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:CRMStatusConverter x:Key="StatusConverterKey" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
             </ResourceDictionary>
         </DockPanel.Resources>
@@ -85,19 +85,19 @@
                                 Header="{x:Static lang:Lang.wName}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wExpenseCategory"
-                                DisplayMemberBinding="{Binding wExpenseTypeName}"
+                                DisplayMemberBinding="{Binding wExpenseCategory, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='EXPENSE_CATEGORY'}"
                                 Header="{x:Static lang:Lang.wExpenseCategory}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wGiftType"
-                                DisplayMemberBinding="{Binding wGiftTypeName}"
+                                DisplayMemberBinding="{Binding wGiftType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GIFT_TYPE'}"
                                 Header="{x:Static lang:Lang.wGiftType}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wGiftSubtype"
-                                DisplayMemberBinding="{Binding wSubGiftTypeName}"
+                                DisplayMemberBinding="{Binding wGiftSubtype, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GIFT_SUB_TYPE'}"
                                 Header="{x:Static lang:Lang.wGiftSubtype}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wStatus"
-                                DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}"
+                                DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMMON_STATUS'}"
                                 Header="{x:Static lang:Lang.wStatus}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wSeqNo"

@@ -24,21 +24,9 @@ using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-    public class BookingRestaurantLstViewModel : ViewModelBase {
-        private DateTime? __debitDtKey;
-        private DateTime? __fromDtKey = DateTime.MinValue;
-        private DateTime? __toDtKey = DateTime.MaxValue;
-        private DateTime? __bookingDtKey;
-        private IBookingRepository __repository;
-        private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
-        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
-        private string __debitAgentCodeInKey = string.Empty;
-        private string __followUpDeptCdKey = string.Empty;
-        private string __nonceGuid = Guid.NewGuid().ToString();
-        private string __refNoKey = string.Empty;
-        private string __reqAgentCodeInKey = string.Empty;
-        private string __reqDeptCdKey = string.Empty;
 
+    public class BookingRestaurantLstViewModel : ViewModelBase {
+        #region CLEANUP
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
@@ -52,76 +40,88 @@ namespace CRM.Booking.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<BookingRestaurantLstViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion CLEANUP
 
-        public override void Preload() {
-            //Set_CommandEnable(CommandLst.AddCommand, true);
-            //Set_CommandEnable(CommandLst.SearchCommand, true);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
-            Set_CommandEnable(CommandLst.DelCommand, false);
+        #region PRIVATE VARIABLES
+        private DateTime? __bookingDtKey;
+        private DateTime? __debitDtKey;
+        private DateTime? __fromDtKey = DateTime.MinValue;
+        private DateTime? __toDtKey = DateTime.MaxValue;
+        private IBookingRepository __repository;
+        private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
+        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
+        private string __debitAgentCodeInKey = string.Empty;
+        private string __followUpDeptCdKey = string.Empty;
+        private string __nonceGuid = Guid.NewGuid().ToString();
+        private string __refNoKey = string.Empty;
+        private string __reqAgentCodeInKey = string.Empty;
+        private string __reqDeptCdKey = string.Empty;
+        #endregion PRIVATE VARIABLES
 
-            #region Custom Query
-            CustomQueryData.VisibleColumn = new Option();
-            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList5VMItemPropertyChanged;
-            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList5VMItemPropertyChanged;
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingRestaurantLstResult));
-
-            //Avoid repeating property change after StartLoadingCustomQueryView
-            __spvm.PropertyChanged -= SPVM_PropertyChanged;
-            __spvm.PropertyChanged += SPVM_PropertyChanged;
-
-            if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
-                AddPropertyChangedForColumnCheckBox();
-
-            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
-            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
-            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
-
-            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
-            #endregion
-
-            LoadData();
-            base.Preload();
-        }
-
-        public async override void Run_ListViewExportAllCommand(object pListView) {
-            this.IsBusy = true;
-
-            var list = await this.LoadData(1, int.MaxValue);
-            if (list?.Any() == true) {
-                ExportToExcel.ExportFromListView<GetBookingRestaurantLstResult>(pListView as ListView, list);
+        #region PROPERTY    
+        private ActionBookingRestaurantSubRt __actionBookingRestaurantData;
+        public ActionBookingRestaurantSubRt ActionBookingRestaurantData {
+            get { return __actionBookingRestaurantData; }
+            set {
+                Set(() => ActionBookingRestaurantData, ref __actionBookingRestaurantData, value);
+                RaisePropertyChanged("ActionBookingRestaurantData ");
             }
-            base.Run_ListViewExportAllCommand(pListView);
-
-            this.IsBusy = false;
         }
 
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.BOOKINGRESTAURANTLIST;
-            ModuleTitle = "BOOKINGRESTAURANTLIST";
-            TitleName = Lang.typeRESTAURANTBOOKINGLIST_Core;
-
-            base.Set_ViewModel();
+        private DataList<Option> __followUpDeptCodeLst;
+        public DataList<Option> FollowUpDeptCodeLst {
+            get { return __followUpDeptCodeLst; }
+            set {
+                Set(() => FollowUpDeptCodeLst, ref __followUpDeptCodeLst, value);
+            }
         }
 
-        public BookingRestaurantLstViewModel(IBookingRepository pRepository) {
-            __repository = pRepository;
+        private DataList<Option> __reqDeptCodeLst;
+        public DataList<Option> ReqDeptCodeLst {
+            get { return __reqDeptCodeLst; }
+            set {
+                Set(() => ReqDeptCodeLst, ref __reqDeptCodeLst, value);
+            }
         }
 
-        private UcPagerViewModel __UcPagerVM;
-        public UcPagerViewModel UcPagerVM {
+        private DataList<Option> __serviceCounterLst;
+        public DataList<Option> ServiceCounterLst {
+            get { return __serviceCounterLst; }
+            set {
+                Set(() => ServiceCounterLst, ref __serviceCounterLst, value);
+            }
+        }
+
+        private ICommand __editBookingRestaurant;
+        public ICommand editBookingRestaurant {
             get {
-                if (__UcPagerVM == null) {
-                    __UcPagerVM = new UcPagerViewModel();
-                    __UcPagerVM.PageSize = 100;
-                    __UcPagerVM.PageNum = 1;
-                    __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                if (__editBookingRestaurant == null) {
+                    __editBookingRestaurant = new RelayCommand<object>((param) => EditBookingRestaurant(param));
                 }
-                return __UcPagerVM;
+                return __editBookingRestaurant;
             }
         }
 
-        #region Data Binding
+        private ICommand __removeBookingRestaurant;
+        public ICommand removeBookingRestaurant {
+            get {
+                if (__removeBookingRestaurant == null)
+                    __removeBookingRestaurant = new RelayCommand<object>((param) => RemoveBookingRestaurant(param));
+
+                return __removeBookingRestaurant;
+            }
+        }
+
+        private ICommand __sendSMS;
+        public ICommand sendSMS {
+            get {
+                if (__sendSMS == null)
+                    __sendSMS = new RelayCommand<object>((param) => SendSMS(param));
+
+                return __sendSMS;
+            }
+        }
+
         private ObservableCollection<GetBookingRestaurantLstResult> __restaurantData;
         public ObservableCollection<GetBookingRestaurantLstResult> BookingRestaurantData {
             get { return __restaurantData; }
@@ -137,248 +137,6 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        #region Custom Query
-        private CustomQueryView __customQueryData;
-        public CustomQueryView CustomQueryData {
-            get {
-                if (__customQueryData == null)
-                    __customQueryData = new CustomQueryView();
-                return __customQueryData;
-            }
-        }
-
-        private Option __visibleCustomQueryColumn;
-        public Option VisibleCustomColumn {
-            get { return __visibleCustomQueryColumn; }
-            set {
-                Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
-                RaisePropertyChanged("VisibleCustomColumn");
-            }
-        }
-
-        private string __sortedCustomQueryColumn = "";
-        public string SortedCustomQueryColumn {
-            get { return __sortedCustomQueryColumn; }
-            set {
-                Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value);
-            }
-        }
-
-        private bool __sortedCustomQueryColumnAcsc = false;
-        public bool SortedCustomQueryColumnAcsc {
-            get { return __sortedCustomQueryColumnAcsc; }
-            set {
-                Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value);
-            }
-        }
-
-        private string __sortedCustomQueryColumnName = "";
-        public string SortedCustomQueryColumnName {
-            get { return __sortedCustomQueryColumnName; }
-            set {
-                Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value);
-            }
-        }
-        #endregion
-
-        private DataList<Option> __serviceCounterLst;
-        public DataList<Option> ServiceCounterLst {
-            get { return __serviceCounterLst; }
-            set {
-                Set(() => ServiceCounterLst, ref __serviceCounterLst, value);
-            }
-        }
-
-        private DataList<Option> __reqDeptCodeLst;
-        public DataList<Option> ReqDeptCodeLst {
-            get { return __reqDeptCodeLst; }
-            set {
-                Set(() => ReqDeptCodeLst, ref __reqDeptCodeLst, value);
-            }
-        }
-
-        private DataList<Option> __followUpDeptCodeLst;
-        public DataList<Option> FollowUpDeptCodeLst {
-            get { return __followUpDeptCodeLst; }
-            set {
-                Set(() => FollowUpDeptCodeLst, ref __followUpDeptCodeLst, value);
-            }
-        }
-
-        #endregion
-
-        #region GridCommand
-
-        #region EditBookingRestaurantCommand
-        private ICommand __editBookingRestaurant;
-        public ICommand editBookingRestaurant {
-            get {
-                if (__editBookingRestaurant == null) {
-                    __editBookingRestaurant = new RelayCommand<object>((param) => EditBookingRestaurant(param));
-                }
-                return __editBookingRestaurant;
-            }
-        }
-
-        private void EditBookingRestaurant(object pRecord) {
-            GetBookingRestaurantLstResult result = pRecord as GetBookingRestaurantLstResult;
-            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGRESTAURANTLIST };
-            //if (result.wStatus != null)
-            //    if (result.wStatus.ToUpper().Equals("C") || result.wStatus.ToUpper().Equals("COMPLETED")) {
-            //        MessageBoxResult messageBoxResult = MessageBox.Show("Do you want to change order? ", "", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            //        if (messageBoxResult == MessageBoxResult.Yes) {
-            //            CreatePopup(typeof(BookingRestaurantDtlView), "", _param, true, ActionType.UPDATE);
-            //        }
-            //    } else {
-            CreatePopup(typeof(BookingRestaurantDtlView), "", _param, true, ActionType.UPDATE);
-            //  }
-            LoadData();
-        }
-        #endregion
-
-        #region Send SMS
-        private ICommand __sendSMS;
-        public ICommand sendSMS {
-            get {
-                if (__sendSMS == null)
-                    __sendSMS = new RelayCommand<object>((param) => SendSMS(param));
-
-                return __sendSMS;
-            }
-        }
-        private void SendSMS(object pRecord) {
-            try {
-                GetBookingRestaurantLstResult result = pRecord as GetBookingRestaurantLstResult;
-                // Send SMS
-                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
-                    bPageActionType = SMSTemplateType.SMS_CRM_RESTAURANTBOOKING,
-                    bRowID = result.wBookingRid,
-                    bRefNo = "SMS_CRM_RESTAURANTBOOKING"
-                }, true);
-                //-----------------------------------------------------------------
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Restaurant Booking", ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-        }
-        #endregion
-
-        #region RemoveBookingRestaurantCommand
-
-        private ActionBookingRestaurant __actionBookingRestaurantData;
-        public ActionBookingRestaurant ActionBookingRestaurantData {
-            get { return __actionBookingRestaurantData; }
-            set {
-                Set(() => ActionBookingRestaurantData, ref __actionBookingRestaurantData, value);
-                RaisePropertyChanged("ActionBookingRestaurantData ");
-            }
-        }
-
-        private ICommand __removeBookingRestaurant;
-        public ICommand removeBookingRestaurant {
-            get {
-                if (__removeBookingRestaurant == null)
-                    __removeBookingRestaurant = new RelayCommand<object>((param) => RemoveBookingRestaurant(param));
-
-                return __removeBookingRestaurant;
-            }
-        }
-
-        private void RemoveBookingRestaurant(object pRecord) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
-            }
-        }
-
-        private void OnDeleteData(GetBookingRestaurantLstResult pRecord) {
-            IsBusy = true;
-            try {
-                GetBookingRestaurantLstResult result = pRecord;
-                ActionBookingRestaurantRt _rt = new ActionBookingRestaurantRt();
-                ActionBookingRestaurantData = new ActionBookingRestaurant();
-                ActionBookingRestaurantData.pBookingResult = new SetBookingResult();
-                ActionBookingRestaurantData.pSetBookingRestaurantResult = new GetBookingRestaurantResult();
-
-
-                SetRestaurantBookingDetails(result);
-                SetBookingRestaurantActivityLogForDelete(result);
-
-                _rt.pResult = ActionBookingRestaurantData;
-                _rt.bActionType = 'D';
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                _rt.bNonceToken = __nonceGuid;
-
-                ActionBookingRestaurantRp _rp = __repository.ActionBookingRestaurant(_rt, result.wBookingRid, ActionType.DELETE);
-
-                if (!_rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Restaurant Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
-                }
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Restaurant  Delete", ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-            LoadData();
-        }
-
-        #region ProcessAction
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetBookingRestaurantLstResult);
-        }
-        #endregion
-
-        #endregion
-
-        #endregion
-
-        #region Command
-
-        public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-
-            #region Custom Query
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingRestaurantLstResult));
-
-            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
-            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
-            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
-
-            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
-            #endregion
-
-            LoadData();
-            base.Run_ResetCommand();
-        }
-
-        public override bool Before_SearchCommand() {
-            //SearchStr = __spvm.GetSearchStr();
-            //__PageAgentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn;
-
-            return base.Before_SearchCommand();
-        }
-
-        public override void Run_SearchCommand() {
-            SearchStr = __spvm.GetSearchStr();
-            GetFilterResult(false);
-            __UcPagerVM.PageNum = 1;
-            //LoadData(); This command is run inside __UcPagerVM Property Changed.
-            base.Run_SearchCommand();
-        }
-
-        public override void Run_AddCommand() {
-
-            ModelBase _param = new ModelBase() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGRESTAURANTDETAIL };
-            CreatePopup(typeof(BookingRestaurantDtlView), "", _param, true, ActionType.UPDATE);
-            //CreatePage(typeof(BookingFerryDtlView).Module.Name, typeof(BookingFerryDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
-            LoadData();
-        }
-        #endregion
-
-        #region UC
         //Search Panel Binding
         private SearchPanelViewModel __spvm;
         public SearchPanelViewModel SearchPanelVM {
@@ -534,22 +292,71 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        #endregion
-
-        #region UcPagerVM
-        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    LoadData();
-                    break;
+        private UcPagerViewModel __UcPagerVM;
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (__UcPagerVM == null) {
+                    __UcPagerVM = new UcPagerViewModel();
+                    __UcPagerVM.PageSize = 100;
+                    __UcPagerVM.PageNum = 1;
+                    __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                }
+                return __UcPagerVM;
             }
         }
 
-        #endregion
+        #region Custom Query
+        private bool __sortedCustomQueryColumnAcsc = false;
+        public bool SortedCustomQueryColumnAcsc {
+            get { return __sortedCustomQueryColumnAcsc; }
+            set {
+                Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value);
+            }
+        }
 
-        #region Function
+        private CustomQueryView __customQueryData;
+        public CustomQueryView CustomQueryData {
+            get {
+                if (__customQueryData == null)
+                    __customQueryData = new CustomQueryView();
+                return __customQueryData;
+            }
+        }
+
+        private Option __visibleCustomQueryColumn;
+        public Option VisibleCustomColumn {
+            get { return __visibleCustomQueryColumn; }
+            set {
+                Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
+                RaisePropertyChanged("VisibleCustomColumn");
+            }
+        }
+
+        private string __sortedCustomQueryColumn = "";
+        public string SortedCustomQueryColumn {
+            get { return __sortedCustomQueryColumn; }
+            set {
+                Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value);
+            }
+        }
+
+        private string __sortedCustomQueryColumnName = "";
+        public string SortedCustomQueryColumnName {
+            get { return __sortedCustomQueryColumnName; }
+            set {
+                Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value);
+            }
+        }
+        #endregion Custom Query
+        #endregion PROPERTY
+
+        #region CONSTRUCTOR
+        public BookingRestaurantLstViewModel(IBookingRepository pRepository) {
+            __repository = pRepository;
+        }
+        #endregion CONSTRUCTOR
+
+        #region ASYNC CALLS
         private async void LoadData() {
             this.IsBusy = true;
 
@@ -594,7 +401,6 @@ namespace CRM.Booking.ViewModel {
                 var response = await __repository.GetBookingRestaurantLstAsync(request);
 
                 if (response.msg == "OK") {
-
                     if (response.wRecordCount > 0) {
                         var list = response.wLst;
                         string _sort = __UcPagerVM.SortParam ?? "";
@@ -613,123 +419,131 @@ namespace CRM.Booking.ViewModel {
             return null;
         }
 
-        private void LoadStatus() {
-            IsBusy = true;
-            try {
-                StatusLst = Helper.Utils.GetLookupList("RESTAURANT_BOOKING_STATUS", false);
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
 
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
+            var list = await this.LoadData(1, int.MaxValue);
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetBookingRestaurantLstResult>(pListView as ListView, list);
             }
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
+        #endregion ASYNC CALLS
+
+        #region OVERRIDE FUNCTIONS
+        public override bool Before_SearchCommand() {
+            //SearchStr = __spvm.GetSearchStr();
+            //__PageAgentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn;
+
+            return base.Before_SearchCommand();
         }
 
-        #region Custom Query
-        /// <summary>
-        /// Event SPVM_PropertyChanged will handle spvm property notification
-        /// This must be created before event OnSPVMSelectedItemPropertyChanged so that category notification can be received
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void SPVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            SearchPanelViewModel _item = sender as SearchPanelViewModel;
-            if (e.PropertyName != "SelectedItem" || _item.SelectedItem == null)
-                return;
+        public override void Preload() {
+            //Set_CommandEnable(CommandLst.AddCommand, true);
+            //Set_CommandEnable(CommandLst.SearchCommand, true);
+            //Set_CommandEnable(CommandLst.ResetCommand, true);
+            Set_CommandEnable(CommandLst.DelCommand, false);
 
-            _item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
-            _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
+            #region Custom Query
+            CustomQueryData.VisibleColumn = new Option();
+            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList5VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList5VMItemPropertyChanged;
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingRestaurantLstResult));
+
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
+            if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
+                AddPropertyChangedForColumnCheckBox();
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion Custom Query
+
+            LoadData();
+            base.Preload();
         }
 
-        /// <summary>
-        /// Event OnSPVMSelectedItemPropertyChanged will handle category selection
-        /// However, reset will also trigger this method
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
-            try {
-                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingRestaurantLstResult), "", 0, (sender as Option).Key);
-                if ((sender as Option).Key != "")
-                    AddPropertyChangedForColumnCheckBox();
-
-                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
-                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
-                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
-
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
-                __spvm.RefreshLayout();
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
-            }
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            OnDeleteData(pParam.bData as GetBookingRestaurantLstResult);
         }
 
-        /// <summary>
-        /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
-        /// </summary>
-        private void AddPropertyChangedForColumnCheckBox() {
-            try {
-                foreach (Option _item in __spvm.UcList5VM.ItemList.ToList()) {
-                    _item.PropertyChanged -= OnUcList5VMItemPropertyChanged;
-                    _item.PropertyChanged += OnUcList5VMItemPropertyChanged;
-                }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
-            }
+        public override void Run_AddCommand() {
+            ModelBase _param = new ModelBase() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGRESTAURANTDETAIL };
+            CreatePopup(typeof(BookingRestaurantDtlView), "", _param, true, ActionType.UPDATE);
+            //CreatePage(typeof(BookingFerryDtlView).Module.Name, typeof(BookingFerryDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
+            LoadData();
         }
 
-        /// <summary>
-        /// Event OnUcList5VMItemPropertyChanged will listen to all column check boxes
-        /// It will also be useful when initialize the column check boxes list
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void OnUcList5VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
-            try {
-                VisibleCustomColumn = null;
-                VisibleCustomColumn = sender as Option;
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+        public override void Run_ResetCommand() {
+            if (__spvm != null) {
+                __spvm.Reset();
             }
-        }
-        #endregion
 
-        private void LoadServiceCounter() {
-            IsBusy = true;
-            try {
-                ServiceCounterLst = new DataList<Option>();
-                DataList<Option> _serviceCounterLst = new DataList<Option>();
+            #region Custom Query
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingRestaurantLstResult));
 
-                if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
-                    foreach (mServiceCounterModel _result in SysInfo.mServiceCounter.ToList())
-                        _serviceCounterLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() });
-                }
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                ServiceCounterLst = _serviceCounterLst;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion Custom Query
+
+            LoadData();
+            base.Run_ResetCommand();
         }
 
-        private void LoadDepartment() {
-            try {
-                DataList<Option> _departmentLst = new DataList<Option>();
-                _departmentLst.Add(new Option { Title = string.Empty, Key = string.Empty });
+        public override void Run_SearchCommand() {
+            SearchStr = __spvm.GetSearchStr();
+            GetFilterResult(false);
+            __UcPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside __UcPagerVM Property Changed.
+            base.Run_SearchCommand();
+        }
 
-                if (DepartmentLst.OptionsForRealDept != null && DepartmentLst.OptionsForRealDept.Count > 0) {
-                    foreach (Option _result in DepartmentLst.OptionsForRealDept.ToList())
-                        _departmentLst.Add(new Option { Title = _result.Key.Trim() + " - " + _result.Title.Trim(), Key = _result.Key.ToString() });
-                }
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.BOOKINGRESTAURANTLIST;
+            ModuleTitle = "BOOKINGRESTAURANTLIST";
+            TitleName = Lang.typeRESTAURANTBOOKINGLIST_Core;
 
-                ReqDeptCodeLst = _departmentLst;
-                FollowUpDeptCodeLst = _departmentLst;
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            base.Set_ViewModel();
+        }
+        #endregion OVERRIDE FUNCTIONS
+
+        #region EVENTS
+        private void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    LoadData();
+                    break;
             }
+        }
+        #endregion EVENTS
+
+        #region PRIVATE FUNCTIONS
+        private void EditBookingRestaurant(object pRecord) {
+            GetBookingRestaurantLstResult result = pRecord as GetBookingRestaurantLstResult;
+            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGRESTAURANTLIST };
+            //if (result.wStatus != null)
+            //    if (result.wStatus.ToUpper().Equals("C") || result.wStatus.ToUpper().Equals("COMPLETED")) {
+            //        MessageBoxResult messageBoxResult = MessageBox.Show("Do you want to change order? ", "", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            //        if (messageBoxResult == MessageBoxResult.Yes) {
+            //            CreatePopup(typeof(BookingRestaurantDtlView), "", _param, true, ActionType.UPDATE);
+            //        }
+            //    } else {
+            CreatePopup(typeof(BookingRestaurantDtlView), "", _param, true, ActionType.UPDATE);
+            //  }
+            LoadData();
         }
 
         private void GetFilterResult(bool pIsInit) {
@@ -770,7 +584,176 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        #endregion
+        private void LoadDepartment() {
+            try {
+                DataList<Option> _departmentLst = new DataList<Option>();
+                _departmentLst.Add(new Option { Title = string.Empty, Key = string.Empty });
+
+                if (DepartmentLst.OptionsForRealDept != null && DepartmentLst.OptionsForRealDept.Count > 0) {
+                    foreach (Option _result in DepartmentLst.OptionsForRealDept.ToList())
+                        _departmentLst.Add(new Option { Title = _result.Key.Trim() + " - " + _result.Title.Trim(), Key = _result.Key.ToString() });
+                }
+
+                ReqDeptCodeLst = _departmentLst;
+                FollowUpDeptCodeLst = _departmentLst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private void LoadServiceCounter() {
+            IsBusy = true;
+            try {
+                ServiceCounterLst = new DataList<Option>();
+                DataList<Option> _serviceCounterLst = new DataList<Option>();
+
+                if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
+                    foreach (mServiceCounterModel _result in SysInfo.mServiceCounter.ToList())
+                        _serviceCounterLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() });
+                }
+
+                ServiceCounterLst = _serviceCounterLst;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void LoadStatus() {
+            IsBusy = true;
+            try {
+                StatusLst = Helper.Utils.GetLookupList("RESTAURANT_BOOKING_STATUS", false);
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void OnDeleteData(GetBookingRestaurantLstResult pRecord) {
+            IsBusy = true;
+            try {
+                GetBookingRestaurantLstResult result = pRecord;
+                ActionBookingRestaurantRt _rt = new ActionBookingRestaurantRt();
+                ActionBookingRestaurantData = new ActionBookingRestaurantSubRt();
+                ActionBookingRestaurantData.pBookingResult = new SetBookingResult();
+                ActionBookingRestaurantData.pSetBookingRestaurantResult = new GetBookingRestaurantResult();
+
+                SetRestaurantBookingDetails(result);
+                SetBookingRestaurantActivityLogForDelete(result);
+
+                _rt.pResult = ActionBookingRestaurantData;
+                _rt.bActionType = 'D';
+                _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bNonceToken = __nonceGuid;
+
+                ActionBookingRestaurantRp _rp = __repository.ActionBookingRestaurant(_rt, result.wBookingRid, ActionType.DELETE);
+
+                if (!_rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Restaurant Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Restaurant  Delete", ex.Message));
+            } finally {
+                IsBusy = false;
+            }
+            LoadData();
+        }
+
+        private void RemoveBookingRestaurant(object pRecord) {
+            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
+            }
+        }
+
+        private void SendSMS(object pRecord) {
+            try {
+                GetBookingRestaurantLstResult result = pRecord as GetBookingRestaurantLstResult;
+                // Send SMS
+                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                    bPageActionType = SMSTemplateType.SMS_CRM_RESTAURANTBOOKING,
+                    bRowID = result.wBookingRid,
+                    bRefNo = "SMS_CRM_RESTAURANTBOOKING"
+                }, true);
+                //-----------------------------------------------------------------
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Restaurant Booking", ex.Message));
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        #region Custom Query
+        /// <summary>
+        /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
+        /// </summary>
+        private void AddPropertyChangedForColumnCheckBox() {
+            try {
+                foreach (Option _item in __spvm.UcList5VM.ItemList.ToList()) {
+                    _item.PropertyChanged -= OnUcList5VMItemPropertyChanged;
+                    _item.PropertyChanged += OnUcList5VMItemPropertyChanged;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Event OnSPVMSelectedItemPropertyChanged will handle category selection
+        /// However, reset will also trigger this method
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingRestaurantLstResult), "", 0, (sender as Option).Key);
+                if ((sender as Option).Key != "")
+                    AddPropertyChangedForColumnCheckBox();
+
+                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+                GetFilterResult(false);
+                __UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                __spvm.RefreshLayout();
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Event OnUcList5VMItemPropertyChanged will listen to all column check boxes
+        /// It will also be useful when initialize the column check boxes list
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnUcList5VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                VisibleCustomColumn = null;
+                VisibleCustomColumn = sender as Option;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Event SPVM_PropertyChanged will handle spvm property notification
+        /// This must be created before event OnSPVMSelectedItemPropertyChanged so that category notification can be received
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void SPVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            SearchPanelViewModel _item = sender as SearchPanelViewModel;
+            if (e.PropertyName != "SelectedItem" || _item.SelectedItem == null)
+                return;
+
+            _item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
+            _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
+        }
+        #endregion Custom Query
 
         private void SetBookingRestaurantActivityLogForDelete(GetBookingRestaurantLstResult result) {
             if (result == null) {
@@ -807,5 +790,6 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingRestaurantData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
             }
         }
+        #endregion PRIVATE FUNCTIONS
     }
 }

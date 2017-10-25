@@ -102,6 +102,10 @@ namespace RollsMary.Data.Infos {
                 case "RACCQUEFORMBYDATE": // 滿意度及問卷調查表 BY DATE
                     _rpt = new AtRptAccQueFormReportByDate(__valCollect);
                     break;
+                //case "ROVEREPORT":
+                //    _rtnArr = new ExRoveReport(__valCollect).ExportExcelReport();
+                //    //System.IO.File.WriteAllBytes("D:\\xxx.pdf", _rtnArr);
+                //    break;
 
                 #region NoUse In Report
 

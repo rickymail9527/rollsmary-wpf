@@ -19,6 +19,7 @@
         mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
+            <convert:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyDefCtrl" />
         </DockPanel.Resources>
@@ -112,10 +113,10 @@
                                             DisplayMemberBinding="{Binding wChipCode}"/>
                             <!-- 1 -->
                             <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}"                                           
-                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                             <!-- 2 -->
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}"                                            
-                                            DisplayMemberBinding="{Binding wPlayTypeCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PlayTypeCodeLst.OptionsAll }}"/>
+                                            DisplayMemberBinding="{Binding wPlayTypeCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeCodeLst.OptionsAll }}"/>
 
                             <!-- 3 -->
                             <GridViewColumn>
@@ -749,7 +750,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="cbCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wConfirm, Mode=TwoWay}"
-                                              IsEnabled="{Binding wStatus, Mode=OneWay, Converter={StaticResource IsContainedStrToTrueConverter}, ConverterParameter='O,OC,CC'}">
+                                              IsEnabled="{Binding wStatus, Mode=OneWay, Converter={convert:ComparisonConverter CompareType=Contains}, ConverterParameter='O,OC,CC'}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="Click">
                                                     <i:InvokeCommandAction Command="{Binding DataContext.ChkCommand,RelativeSource={RelativeSource FindAncestor,
@@ -767,11 +768,11 @@
 
                             <!-- 2 -->
                             <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}"
-                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
 
                             <!-- 3 -->
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}"
-                                            DisplayMemberBinding="{Binding wPlayTypeCode,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.OptionsAll}}"/>
+                                            DisplayMemberBinding="{Binding wPlayTypeCode,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.OptionsAll}}"/>
 
                             <!-- 4 -->
                             <GridViewColumn>
@@ -790,12 +791,12 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" >
                                             <TextBox x:Name="tbAgentCode" MaxLength="50" HorizontalAlignment="Stretch" IsReadOnly="True" Width="80"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                  ToolTipService.ToolTip="{Binding wAgentCode_Display, Mode=OneWay}"
                                                     Text="{Binding wAgentCode,Mode=TwoWay}">
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate" Text="{Binding wCommRate,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -819,7 +820,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate"  Text="{Binding wDrinkRate,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -864,8 +865,8 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode08" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 IsReadOnly="{Binding wAgentLevel08,Converter={StaticResource IsStrNotNullConverter}}"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
+                                                 IsReadOnly="{Binding wAgentLevel08, Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                  Text="{Binding wAgentCode08,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -883,7 +884,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate08" Text="{Binding wCommRate08,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -907,7 +908,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate08" Text="{Binding wDrinkRate08,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -951,8 +952,8 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode07" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 IsReadOnly="{Binding wAgentLevel07,Converter={StaticResource IsStrNotNullConverter}}"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
+                                                 IsReadOnly="{Binding wAgentLevel07, Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                      Text="{Binding wAgentCode07,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -970,7 +971,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate07" Text="{Binding wCommRate07,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -994,7 +995,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate07"  Text="{Binding wDrinkRate07,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1038,8 +1039,8 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode06" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 IsReadOnly="{Binding wAgentLevel06,Converter={StaticResource IsStrNotNullConverter}}"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
+                                                 IsReadOnly="{Binding wAgentLevel06,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                      Text="{Binding wAgentCode06,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1057,7 +1058,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate06" Text="{Binding wCommRate06,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1081,7 +1082,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate06" Text="{Binding wDrinkRate06,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1125,8 +1126,8 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode05" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 IsReadOnly="{Binding wAgentLevel05,Converter={StaticResource IsStrNotNullConverter}}"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
+                                                 IsReadOnly="{Binding wAgentLevel05,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                  Text="{Binding wAgentCode05,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1144,7 +1145,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate05"  Text="{Binding wCommRate05,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1168,7 +1169,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate05"  Text="{Binding wDrinkRate05,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"    
-                                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1212,8 +1213,8 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode04" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 IsReadOnly="{Binding wAgentLevel04,Converter={StaticResource IsStrNotNullConverter}}"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
+                                                 IsReadOnly="{Binding wAgentLevel04,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                  Text="{Binding wAgentCode04,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1231,7 +1232,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate04"  Text="{Binding wCommRate04,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1255,7 +1256,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate04"  Text="{Binding wDrinkRate04,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1299,15 +1300,15 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode03" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                             IsReadOnly="{Binding wAgentLevel03,Converter={StaticResource IsStrNotNullConverter}}"
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
+                                                             IsReadOnly="{Binding wAgentLevel03,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                              ToolTipService.ToolTip="{Binding wAgentCode03, Mode=OneWay}">
                                                 <TextBox.Text>
                                                     <Binding Mode="TwoWay" Path="wAgentCode03" NotifyOnValidationError="True" ValidatesOnExceptions="True"/>
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate03" Text="{Binding wCommRate03,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1331,7 +1332,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate03" Text="{Binding wDrinkRate03,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1375,15 +1376,15 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode02" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                                 IsReadOnly="{Binding wAgentLevel02,Converter={StaticResource IsStrNotNullConverter}}"
-                                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
+                                                                 IsReadOnly="{Binding wAgentLevel02,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                                  ToolTipService.ToolTip="{Binding wAgentCode02, Mode=OneWay}">
                                                 <TextBox.Text>
                                                     <Binding Mode="TwoWay" Path="wAgentCode02" NotifyOnValidationError="True" ValidatesOnExceptions="True"/>
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate02"  Text="{Binding wCommRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch" >
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch" >
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1407,7 +1408,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate02"  Text="{Binding wDrinkRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1451,14 +1452,14 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode01" MaxLength="50" HorizontalAlignment="Stretch" IsReadOnly="True" Width="40"
-                                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
+                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                                  ToolTipService.ToolTip="{Binding wAgentCode01, Mode=OneWay}">
                                                 <TextBox.Text>
                                                     <Binding Mode="TwoWay" Path="wAgentCode01" NotifyOnValidationError="True" ValidatesOnExceptions="True"/>
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate01"  Text="{Binding wCommRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1482,7 +1483,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate01" Text="{Binding wDrinkRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1525,14 +1526,14 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode00" MaxLength="50" HorizontalAlignment="Stretch" IsReadOnly="True" Width="40"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                  ToolTipService.ToolTip="{Binding wAgentCode00, Mode=OneWay}">
                                                 <TextBox.Text>
                                                     <Binding Mode="TwoWay" Path="wAgentCode00" NotifyOnValidationError="True" ValidatesOnExceptions="True"/>
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCompCommRate" Text="{Binding wCompCommRate,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1556,7 +1557,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuCompDrinkRate" Text="{Binding wCompDrinkRate,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1600,7 +1601,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Background="LightSteelBlue">
                                             <TextBox x:Name="tbIntroAgentCode01" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" 
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" 
                                                      Text="{Binding wIntroAgentCode01,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1618,7 +1619,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuIntroCommRate01" Text="{Binding wIntroCommRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1642,7 +1643,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuIntroDrinkRate01" Text="{Binding wIntroDrinkRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1686,7 +1687,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Background="LightSteelBlue">
                                             <TextBox x:Name="tbIntroAgentCode02" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" 
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" 
                                                      Text="{Binding wIntroAgentCode02,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1704,7 +1705,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuIntroCommRate02" Text="{Binding wIntroCommRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1728,7 +1729,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuIntroDrinkRate02" Text="{Binding wIntroDrinkRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1764,11 +1765,11 @@
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                             <b:TextBoxEx x:Name="nuCommRateTot" Width="35" IsReadOnly="True"
                                                             Text="{Binding wCommRateTot,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                            Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                            Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"  MinWidth="30" HorizontalAlignment="Stretch">
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRateTot" Width="35" IsReadOnly="True"
                                                          Text="{Binding wDrinkRateTot,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"  MinWidth="30" HorizontalAlignment="Stretch">
                                             </b:TextBoxEx>
                                         </StackPanel>
                                     </DataTemplate>
@@ -1897,13 +1898,13 @@
                 <!-- 2 -->
                 <!--
                             <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}"
-                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
 
                             -->
                 <!-- 3 -->
                 <!--
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}"
-                                            DisplayMemberBinding="{Binding wPlayTypeCode,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.OptionsAll}}"/>
+                                            DisplayMemberBinding="{Binding wPlayTypeCode,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:PlayTypeCodeLst.OptionsAll}}"/>
 
                             -->
                 <!-- 4 -->
@@ -1924,12 +1925,12 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" >
                                             <TextBox x:Name="tbAgentCode" MaxLength="50" HorizontalAlignment="Stretch" IsReadOnly="True" Width="80"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                  ToolTipService.ToolTip="{Binding wAgentCode_Display, Mode=OneWay}"
                                                     Text="{Binding wAgentCode,Mode=TwoWay}">
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate" Text="{Binding wCommRate,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1942,7 +1943,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate"  Text="{Binding wDrinkRate,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -1978,8 +1979,8 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode08" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 IsReadOnly="{Binding wAgentLevel08,Converter={StaticResource IsStrNotNullConverter}}"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
+                                                 IsReadOnly="{Binding wAgentLevel08,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                  Text="{Binding wAgentCode08,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -1993,7 +1994,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate08" Text="{Binding wCommRate08,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2006,7 +2007,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate08" Text="{Binding wDrinkRate08,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2041,8 +2042,8 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode07" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 IsReadOnly="{Binding wAgentLevel07,Converter={StaticResource IsStrNotNullConverter}}"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
+                                                 IsReadOnly="{Binding wAgentLevel07,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                      Text="{Binding wAgentCode07,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -2056,7 +2057,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate07" Text="{Binding wCommRate07,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2069,7 +2070,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate07"  Text="{Binding wDrinkRate07,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2104,8 +2105,8 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode06" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 IsReadOnly="{Binding wAgentLevel06,Converter={StaticResource IsStrNotNullConverter}}"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
+                                                 IsReadOnly="{Binding wAgentLevel06,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                      Text="{Binding wAgentCode06,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -2119,7 +2120,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate06" Text="{Binding wCommRate06,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2132,7 +2133,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate06" Text="{Binding wDrinkRate06,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2167,8 +2168,8 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode05" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 IsReadOnly="{Binding wAgentLevel05,Converter={StaticResource IsStrNotNullConverter}}"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
+                                                 IsReadOnly="{Binding wAgentLevel05,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                  Text="{Binding wAgentCode05,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -2182,7 +2183,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate05"  Text="{Binding wCommRate05,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2195,7 +2196,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate05"  Text="{Binding wDrinkRate05,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"    
-                                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2230,8 +2231,8 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  Background="LightSteelBlue">
                                             <TextBox x:Name="tbAgentCode04" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 IsReadOnly="{Binding wAgentLevel04,Converter={StaticResource IsStrNotNullConverter}}"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
+                                                 IsReadOnly="{Binding wAgentLevel04,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="True"
                                                  Text="{Binding wAgentCode04,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -2245,7 +2246,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate04"  Text="{Binding wCommRate04,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2258,7 +2259,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate04"  Text="{Binding wDrinkRate04,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2293,15 +2294,15 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode03" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                             IsReadOnly="{Binding wAgentLevel03,Converter={StaticResource IsStrNotNullConverter}}"
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
+                                                             IsReadOnly="{Binding wAgentLevel03,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                              ToolTipService.ToolTip="{Binding wAgentCode03, Mode=OneWay}">
                                                 <TextBox.Text>
                                                     <Binding Mode="TwoWay" Path="wAgentCode03" NotifyOnValidationError="True" ValidatesOnExceptions="True"/>
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate03" Text="{Binding wCommRate03,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2314,7 +2315,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate03" Text="{Binding wDrinkRate03,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2349,15 +2350,15 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode02" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                                 IsReadOnly="{Binding wAgentLevel02,Converter={StaticResource IsStrNotNullConverter}}"
-                                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
+                                                                 IsReadOnly="{Binding wAgentLevel02,Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
+                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                                  ToolTipService.ToolTip="{Binding wAgentCode02, Mode=OneWay}">
                                                 <TextBox.Text>
                                                     <Binding Mode="TwoWay" Path="wAgentCode02" NotifyOnValidationError="True" ValidatesOnExceptions="True"/>
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate02"  Text="{Binding wCommRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch" >
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" MinWidth="30" HorizontalAlignment="Stretch" >
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2370,7 +2371,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate02"  Text="{Binding wDrinkRate02,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2405,14 +2406,14 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode01" MaxLength="50" HorizontalAlignment="Stretch" IsReadOnly="True" Width="40"
-                                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
+                                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                                  ToolTipService.ToolTip="{Binding wAgentCode01, Mode=OneWay}">
                                                 <TextBox.Text>
                                                     <Binding Mode="TwoWay" Path="wAgentCode01" NotifyOnValidationError="True" ValidatesOnExceptions="True"/>
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCommRate01"  Text="{Binding wCommRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2425,7 +2426,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRate01" Text="{Binding wDrinkRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2459,14 +2460,14 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBox x:Name="tbAgentCode00" MaxLength="50" HorizontalAlignment="Stretch" IsReadOnly="True" Width="40"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"
                                                  ToolTipService.ToolTip="{Binding wAgentCode00, Mode=OneWay}">
                                                 <TextBox.Text>
                                                     <Binding Mode="TwoWay" Path="wAgentCode00" NotifyOnValidationError="True" ValidatesOnExceptions="True"/>
                                                 </TextBox.Text>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuCompCommRate" Text="{Binding wCompCommRate,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2479,7 +2480,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuCompDrinkRate" Text="{Binding wCompDrinkRate,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2514,7 +2515,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Background="LightSteelBlue">
                                             <TextBox x:Name="tbIntroAgentCode01" MaxLength="50" HorizontalAlignment="Stretch" Width="80"
-                                                 Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" 
+                                                 Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" 
                                                      Text="{Binding wIntroAgentCode01,Mode=TwoWay}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
@@ -2528,7 +2529,7 @@
                                                 </i:Interaction.Triggers>
                                             </TextBox>
                                             <b:TextBoxEx x:Name="nuIntroCommRate01" Text="{Binding wIntroCommRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualCommRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2541,7 +2542,7 @@
                                                 </i:Interaction.Triggers>
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuIntroDrinkRate01" Text="{Binding wIntroDrinkRate01,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
-                                                                Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                                Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}"  MinWidth="30" HorizontalAlignment="Stretch">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.IndivdualDrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
@@ -2567,11 +2568,11 @@
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                             <b:TextBoxEx x:Name="nuCommRateTot" Width="35" IsReadOnly="True"
                                                             Text="{Binding wCommRateTot,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                            Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                            Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"  MinWidth="30" HorizontalAlignment="Stretch">
                                             </b:TextBoxEx>
                                             <b:TextBoxEx x:Name="nuDrinkRateTot" Width="35" IsReadOnly="True"
                                                          Text="{Binding wDrinkRateTot,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                             Foreground="{Binding wStatus,Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                             Foreground="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:StatusToColorLst.Options_Set}}" IsTabStop="False"  MinWidth="30" HorizontalAlignment="Stretch">
                                             </b:TextBoxEx>
                                         </StackPanel>
                                     </DataTemplate>
@@ -2586,7 +2587,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                             <ComboBox x:Name="cbSettleCurrCode_I"  ItemsSource="{x:Static opt:MthEndSettleCurrCodeLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" 
-                                                      SelectedItem="{Binding wSettleCurrCode, ConverterParameter={x:Static opt:MthEndSettleCurrCodeLst.Options}, Converter={StaticResource StatusToStrConverter}, 
+                                                      SelectedItem="{Binding wSettleCurrCode, ConverterParameter={x:Static opt:MthEndSettleCurrCodeLst.Options}, Converter={StaticResource OptionConverter}, 
                                                                     Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}" Width="80">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="SelectionChanged">

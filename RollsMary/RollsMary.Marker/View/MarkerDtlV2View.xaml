@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:optMarker="clr-namespace:RollsMary.Share.Global.OptionLst.Marker;assembly=RollsMary.Share"
@@ -20,8 +20,9 @@
         mc:Ignorable="d ignore">
 
     <local:BaseCore.Resources>
+        <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
     </local:BaseCore.Resources>
 
     <ScrollViewer HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
@@ -850,7 +851,7 @@
                                             </ContentPresenter>
                                         </Border>
                                         <DataTemplate.Triggers>
-                                            <DataTrigger Binding="{Binding Content.wIsDirectCreditAcc, RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type TabItem}}, Converter={StaticResource CharYOrNToBoolConverter}}" Value="True">
+                                            <DataTrigger Binding="{Binding Content.wIsDirectCreditAcc, RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type TabItem}}, Converter={converter:BoolYNConverter}}" Value="True">
                                                 <Setter TargetName="grid" Property="Background" Value="LightGreen"/>
                                             </DataTrigger>
                                         </DataTemplate.Triggers>
@@ -945,7 +946,7 @@
                                         <Border Style="{StaticResource BorderStyle_Label}">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
                                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtCreditAmtU}" />
-                                                <TextBlock VerticalAlignment="Center" Text="{Binding wURemark, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" Margin="-12,0,0,0" />
+                                                <TextBlock VerticalAlignment="Center" Text="{Binding wURemark, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" Margin="-12,0,0,0" />
                                             </StackPanel>
                                         </Border>
                                     </Border>
@@ -1176,7 +1177,7 @@
                             <GridViewColumn Header="" Width="100">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wURemark,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:CreditTranURemarkLst.Options }}" Foreground="Red"></TextBlock>
+                                        <TextBlock Text="{Binding wURemark,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CreditTranURemarkLst.Options }}" Foreground="Red"></TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1278,7 +1279,7 @@
                 <StackPanel Visibility="{Binding Vis_ReturnRecord,Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,5,0,0">
                     <Grid Width="500" HorizontalAlignment="Left">
                         <TextBlock Text="{x:Static lang:Lang.txtReturnRecords}" VerticalAlignment="Center" FontWeight="Bold" />
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding TotalItemCount, Converter={StaticResource SmallerThanHiddenConverter}, ConverterParameter=0}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding TotalItemCount, Converter={converter:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0}">
                             <TextBlock Text="{x:Static lang:Lang.global_txtNumberOfRecord}" />
                             <TextBlock Text="{Binding ReturnLstRecordCount}" VerticalAlignment="Center" Margin="5, 0" />
                         </StackPanel>
@@ -1304,9 +1305,9 @@
                                             Header="{x:Static lang:Lang.txtIOUReturn_10K}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wPenaltyRtnAmount,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                             Header="{x:Static lang:Lang.txtPenaltyRtnAmount10k}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wReturnType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUReturnTypeOptLst.Options}}"
+                                <GridViewColumn DisplayMemberBinding="{Binding wReturnType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:IOUReturnTypeOptLst.Options}}"
                                             Header="{x:Static lang:Lang.wReturnType}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding  wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                                <GridViewColumn DisplayMemberBinding="{Binding  wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
                                             Header="{x:Static lang:Lang.global_txtCurDateTime}" />
                                 <GridViewColumn  DisplayMemberBinding="{Binding wBorrower}" sc:GridViewColumnVisibilityManager.IsVisible="{Binding Vis_MarkerBorrower, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" Header="{x:Static lang:Lang.wSettleMan}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}" />
@@ -1335,9 +1336,9 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.txtPenaltyRtnAmount10k}"
                                                     DisplayMemberBinding="{Binding wPenaltyRtnAmount,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wReturnType}"
-                                                    DisplayMemberBinding="{Binding wReturnType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SpIOUReturnTypeOptLst.OptionsAll}}"/>
+                                                    DisplayMemberBinding="{Binding wReturnType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SpIOUReturnTypeOptLst.OptionsAll}}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtCurDateTime}"
-                                                    DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                                    DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}"
                                                     DisplayMemberBinding="{Binding wRemark}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wComp}"

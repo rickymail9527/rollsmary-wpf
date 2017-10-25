@@ -6,7 +6,7 @@
             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-            xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
@@ -61,30 +61,30 @@
                                             <Button x:Name="btnPrint" Content="{x:Static lang:Lang.global_btnPrint}" 
                                                     Command="{Binding Path=DataContext.PrintCommand, RelativeSource={RelativeSource FindAncestor, 
                                                     AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Padding="1"
-                                                    Visibility="{Binding wStatus, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='O'}" />
+                                                    Visibility="{Binding wStatus, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='O'}" />
                                             <Button x:Name="btnReprint" Content="{x:Static lang:Lang.global_btnReprint}" 
                                                     Command="{Binding Path=DataContext.ReprintCommand, RelativeSource={RelativeSource FindAncestor, 
                                                     AncestorType={x:Type ListView}}}" Padding="5,0" CommandParameter="{Binding}"
-                                                    Visibility="{Binding wStatus, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='C'}" />
+                                                    Visibility="{Binding wStatus, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='C'}" />
                                             <Button x:Name="btnCancel" Content="{x:Static lang:Lang.global_btnCancel}" 
                                                     Command="{Binding Path=DataContext.CancelCommand, RelativeSource={RelativeSource FindAncestor, 
                                                     AncestorType={x:Type ListView}}}" Padding="5,0" Margin="5,0,0,0" CommandParameter="{Binding}"
-                                                    IsEnabled="{Binding wType, Converter={StaticResource MatchedStrToTrueConverter}, ConverterParameter='NORMAL'}" />
+                                                    IsEnabled="{Binding wType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='NORMAL'}" />
                                             <Button x:Name="btnPreview" Content="{x:Static lang:Lang.global_btnPreview}" 
                                                     Command="{Binding Path=DataContext.PreviewCommand, RelativeSource={RelativeSource FindAncestor, 
                                                     AncestorType={x:Type ListView}}}" Padding="5,0" Margin="5,0,0,0" CommandParameter="{Binding}"
-                                                    Visibility="{Binding wType, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='NORMAL'}" />
+                                                    Visibility="{Binding wType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='NORMAL'}" />
                                             <Button x:Name="btnViewRollDtl" Content="{x:Static lang:Lang.btn_RollingDtl}" 
                                                     Command="{Binding Path=DataContext.ViewRollDtlCommand, RelativeSource={RelativeSource FindAncestor, 
                                                     AncestorType={x:Type ListView}}}" Padding="5,0" Margin="5,0,0,0" CommandParameter="{Binding}"
-                                                    Visibility="{Binding wType, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='NORMAL'}" />
+                                                    Visibility="{Binding wType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='NORMAL'}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" 
-                                                DisplayMemberBinding="{Binding wSettleType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:SettleInstantTypeLst.Options }}"/>
+                                                DisplayMemberBinding="{Binding wSettleType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SettleInstantTypeLst.Options }}"/>
 
                             <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}"  CellTemplate="{StaticResource Template_AgentCode}"/>
 
@@ -113,7 +113,7 @@
                                                 DisplayMemberBinding="{Binding wPaidShift}"/>
 
                             <GridViewColumn Header="{x:Static lang:Lang.wPaidDt}" 
-                                                DisplayMemberBinding="{Binding wPaidDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                                DisplayMemberBinding="{Binding wPaidDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
 
                         </GridView>
                     </b:ListViewEx.View>

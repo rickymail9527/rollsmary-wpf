@@ -166,6 +166,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     case "COUNTERROLLING":
                     case "CAPITALTRANG_SETTLE":
                     case "TELEBETEXCHANGE":
+                    case "TELEBETFUNDOUT":
                         pTCM.pTM.wAuthBy = UpdateAuthRid;
                         ParamOut = pTCM;
                         Run_CloseCommand(true);

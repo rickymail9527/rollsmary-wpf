@@ -14,6 +14,7 @@ namespace RollsMary.Base.ViewModel {
 
                 SimpleIoc.Default.Register<Popup.PopupActionByViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupBaseWindowViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupIVRStatusViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupIVRViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSMSPreviewViewModel>();
@@ -35,11 +36,20 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupNameCardViewModel>();
                 SimpleIoc.Default.Register<Popup.PopCustomerRemarkViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupDeviceSelectorViewModel>();
+
+
+                SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListViewModel>();
+                SimpleIoc.Default.Register<CRMDashboard.UCMDNewAssignListViewModel>();
+                SimpleIoc.Default.Register<CRMDashboard.UCMDTransferListViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupScheduleInfoViewModel>();
+                SimpleIoc.Default.Register<UserControls.CRMDashboard.UCMDAgentTripListViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupTeamMemberListViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.IBaseRepository, Service.BaseRepository>();
 
                 SimpleIoc.Default.Register<Popup.PopupActionByViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupBaseWindowViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupIVRStatusViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupIVRViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSMSPreviewViewModel>();
@@ -62,6 +72,12 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<Popup.PrintLayoutViewModel>();
                 SimpleIoc.Default.Register<Popup.PopCustomerRemarkViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupDeviceSelectorViewModel>();
+                SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListViewModel>();
+                SimpleIoc.Default.Register<CRMDashboard.UCMDNewAssignListViewModel>();
+                SimpleIoc.Default.Register<CRMDashboard.UCMDTransferListViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupScheduleInfoViewModel>();
+                SimpleIoc.Default.Register<UserControls.CRMDashboard.UCMDAgentTripListViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupTeamMemberListViewModel>();
             }
         }
 
@@ -76,6 +92,13 @@ namespace RollsMary.Base.ViewModel {
         public static Popup.PopupBaseWindowViewModel PopupBaseWindow(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupBaseWindowViewModel>(pKey);
             Popup.PopupBaseWindowViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupBaseWindowViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupIVRStatusViewModel PopupIVRStatus(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupIVRStatusViewModel>(pKey);
+            Popup.PopupIVRStatusViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupIVRStatusViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -231,11 +254,48 @@ namespace RollsMary.Base.ViewModel {
 
         }
 
+        public static Popup.PopupScheduleInfoViewModel PopupScheduleInfo(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupScheduleInfoViewModel>(pKey);
+            Popup.PopupScheduleInfoViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupScheduleInfoViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+        public static CRMDashboard.UCMDAgentListViewModel UCMDAgentList(string pKey) {
+            string _key = Func.Get_RealKey<CRMDashboard.UCMDAgentListViewModel>(pKey);
+            CRMDashboard.UCMDAgentListViewModel _vm = ServiceLocator.Current.GetInstance<CRMDashboard.UCMDAgentListViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CRMDashboard.UCMDNewAssignListViewModel UCMDNewAssignList(string pKey) {
+            string _key = Func.Get_RealKey<CRMDashboard.UCMDNewAssignListViewModel>(pKey);
+            CRMDashboard.UCMDNewAssignListViewModel _vm = ServiceLocator.Current.GetInstance<CRMDashboard.UCMDNewAssignListViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CRMDashboard.UCMDTransferListViewModel UCMDTransferList(string pKey) {
+            string _key = Func.Get_RealKey<CRMDashboard.UCMDTransferListViewModel>(pKey);
+            CRMDashboard.UCMDTransferListViewModel _vm = ServiceLocator.Current.GetInstance<CRMDashboard.UCMDTransferListViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupTeamMemberListViewModel PopupTeamMemberList(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupTeamMemberListViewModel>(pKey);
+            Popup.PopupTeamMemberListViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupTeamMemberListViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.BaseRepository>();
 
             SimpleIoc.Default.Unregister<Popup.PopupActionByViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupBaseWindowViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupIVRStatusViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupIVRViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupListViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupSMSPreviewViewModel>();
@@ -257,6 +317,12 @@ namespace RollsMary.Base.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupNameCardViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopCustomerRemarkViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupDeviceSelectorViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupScheduleInfoViewModel>();
+            SimpleIoc.Default.Unregister<CRMDashboard.UCMDAgentListViewModel>();
+            SimpleIoc.Default.Unregister<CRMDashboard.UCMDNewAssignListViewModel>();
+            SimpleIoc.Default.Unregister<CRMDashboard.UCMDTransferListViewModel>();
+            SimpleIoc.Default.Unregister<UserControls.CRMDashboard.UCMDAgentTripListViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupTeamMemberListViewModel>();
         }
     }
 }

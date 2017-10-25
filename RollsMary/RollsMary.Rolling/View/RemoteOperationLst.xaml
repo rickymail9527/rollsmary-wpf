@@ -5,13 +5,14 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
              xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
              xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
              mc:Ignorable="d" 
              >
     <local:BaseCore.Resources>
+        <converter:ListViewItemBgClrConverter x:Key="ListViewItemBgClrConverter" />
         <Style x:Key="RightAlignStyle" TargetType="TextBlock">
             <Setter Property="TextAlignment" Value="Right" />
         </Style>
@@ -88,7 +89,7 @@
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:DbLang.wUpdBy}" DisplayMemberBinding="{Binding wRequestUpdByName}">
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:DbLang.wUpdDt}" DisplayMemberBinding="{Binding wRequestDtStr, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}">
+                        <GridViewColumn Header="{x:Static lang:DbLang.wUpdDt}" DisplayMemberBinding="{Binding wRequestDtStr, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}">
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:DbLang.wCompName}" DisplayMemberBinding="{Binding wCompName}" Width="80">
                         </GridViewColumn>

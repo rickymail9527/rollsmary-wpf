@@ -1,14 +1,16 @@
 ﻿using GalaSoft.MvvmLight.CommandWpf;
 using RollsMary.Agent.AgentService;
+using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-
+using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel.CRMDashboard {
     public class CRMDashboardAgentExpenseViewModel : RollsMary.Agent.ViewModel.UserControls.UcPopUpControlViewModel {
@@ -50,11 +52,70 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         #region commands
         public RelayCommand<object> ShowAgentExpensePanel_Command { get; private set; }
         public RelayCommand SearchExpenseCommand { get; set; }
+
+        private ICommand _ShowAgentCardFilterCommand;
+
+        public ICommand ShowAgentCardFilterCommand {
+            get {
+                if (_ShowAgentCardFilterCommand == null) {
+                    _ShowAgentCardFilterCommand = new RelayCommand(() => OnShowAgentCardFilterCommand());
+                }
+                return _ShowAgentCardFilterCommand;
+            }
+        }
+
+        private ICommand _ShowAgentExpenseFilterCommand;
+
+        public ICommand ShowAgentExpenseFilterCommand {
+            get {
+                if (_ShowAgentExpenseFilterCommand == null) {
+                    _ShowAgentExpenseFilterCommand = new RelayCommand(() => OnShowAgentExpenseFilterCommand());
+                }
+                return _ShowAgentExpenseFilterCommand;
+            }
+        }
+
+        private ICommand _searchAgentCardCommand;
+
+        public ICommand SearchAgentCardCommand {
+            get {
+                if (_searchAgentCardCommand == null) {
+                    _searchAgentCardCommand = new RelayCommand(() => OnSearchAgentCardCommand());
+                }
+                return _searchAgentCardCommand;
+            }
+        }
         #endregion commands
 
         #region getters and setters
+        private SearchPanelV2ViewModel __spvmV2;
+        public SearchPanelV2ViewModel SearchPanelV2VM {
+            get {
+                if (__spvmV2 == null) {
+                    __spvmV2 = new SearchPanelV2ViewModel("GetAgentCardInfo_MDD");
+                }
+                return __spvmV2;
+            }
+        }
+
+        private decimal _wEatAmt = 0;
+        public decimal wEatAmt { get { return _wEatAmt; } set { Set(() => wEatAmt, ref _wEatAmt, value); } }
+
+        private decimal _wLiveAmt = 0;
+        public decimal wLiveAmt { get { return _wLiveAmt; } set { Set(() => wLiveAmt, ref _wLiveAmt, value); } }
+
+        private decimal _wWalkAmt = 0;
+        public decimal wWalkAmt { get { return _wWalkAmt; } set { Set(() => wWalkAmt, ref _wWalkAmt, value); } }
+
+        private decimal _wShoppingAmt = 0;
+        public decimal wShoppingAmt { get { return _wShoppingAmt; } set { Set(() => wShoppingAmt, ref _wShoppingAmt, value); } }
+
+        private decimal _wFunAmt = 0;
+        public decimal wFunAmt { get { return _wFunAmt; } set { Set(() => wFunAmt, ref _wFunAmt, value); } }
 
 
+        private bool __IsShowAgentCardFilter = false;
+        public bool IsShowAgentCardFilter { get { return __IsShowAgentCardFilter; } set { Set(() => IsShowAgentCardFilter, ref __IsShowAgentCardFilter, value); } }
 
         private bool __IsShowPointsStatus = false;
         public bool IsShowPointsStatus { get { return __IsShowPointsStatus; } set { Set(() => IsShowPointsStatus, ref __IsShowPointsStatus, value); } }
@@ -67,8 +128,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         private string _btnDLAgentExpCredit = Lang.wDLAgentExpCredit;
 
-        private bool __IsAgentExpenseBusy;
+        private bool __IsShowAgentExpenseFilter = false;
+        public bool IsShowAgentExpenseFilter { get { return __IsShowAgentExpenseFilter; } set { Set(() => IsShowAgentExpenseFilter, ref __IsShowAgentExpenseFilter, value); } }
 
+
+        private bool __IsAgentExpenseBusy;
         public bool IsAgentExpenseBusy {
             get { return __IsAgentExpenseBusy; }
             set { Set(() => IsAgentExpenseBusy, ref __IsAgentExpenseBusy, value); }
@@ -104,17 +168,20 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+
+
+
         private bool __IsShowExpUnlimitedCredit = false;
 
         public bool IsShowExpUnlimitedCredit { get { return __IsShowExpUnlimitedCredit; } set { Set(() => IsShowExpUnlimitedCredit, ref __IsShowExpUnlimitedCredit, value); } }
 
         //積分概況
-        private UcCreditDescViewModel _UcCreditDescVM;
+        private UcCRMCreditDescViewModel _UcCreditDescVM;
 
-        public UcCreditDescViewModel UcCreditDescVM {
+        public UcCRMCreditDescViewModel UcCreditDescVM {
             get {
                 if (_UcCreditDescVM == null) {
-                    _UcCreditDescVM = new UcCreditDescViewModel();
+                    _UcCreditDescVM = new UcCRMCreditDescViewModel();
                     _UcCreditDescVM.PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
                 }
                 return _UcCreditDescVM;
@@ -129,7 +196,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             set { Set(() => IsPointsStatusBusy, ref __IsPointsStatusBusy, value); }
         }
 
-        private string __FilterExpCategory;
+        private string __FilterExpCategory = "";
 
         public string FilterExpCategory {
             get { return __FilterExpCategory; }
@@ -161,6 +228,14 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private ObservableCollection<GetAgentCardInfo_MDDResult> __agentCardInfoDataList = new ObservableCollection<GetAgentCardInfo_MDDResult>();
+        public ObservableCollection<GetAgentCardInfo_MDDResult> AgentCardInfoDataList {
+            get { return __agentCardInfoDataList; }
+            private set {
+                Set(() => AgentCardInfoDataList, ref __agentCardInfoDataList, value);
+            }
+        }
+
         private UcDateViewModel _UcDateVM;
         public UcDateViewModel UcDateVM {
             get {
@@ -173,12 +248,37 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private RollsMary.Base.ViewModel.UserControls.UcDateViewModel _UcMCardDateVM;
+
+        public RollsMary.Base.ViewModel.UserControls.UcDateViewModel UcMCardDateVM {
+            get {
+                if (_UcMCardDateVM == null) {
+                    _UcMCardDateVM = new UcDateViewModel();
+                    _UcMCardDateVM.IsShowDate = false;
+                    _UcMCardDateVM.IsShowYear = false;
+                    _UcMCardDateVM.IsShowYearMth = true;
+                    if (!String.IsNullOrWhiteSpace(LoginInfo.wPeriodCodeIn)) {
+                        var array = LoginInfo.wPeriodCodeIn.Split('_');
+                        if (array.Length > 1) {
+                            _UcMCardDateVM.wYearMth = array[1];
+                        }
+                    } else {
+                        _UcMCardDateVM.wYearMth = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATE_YEARMTH);
+                    }
+                }
+                return _UcMCardDateVM;
+            }
+        }
+
+
         private UcPagerViewModel _UcPagerVM;
 
         public UcPagerViewModel UcPagerVM {
             get {
                 if (_UcPagerVM == null) {
                     _UcPagerVM = new UcPagerViewModel();
+                    _UcPagerVM.PageSize = 10;
+                    _UcPagerVM.UseNewStyle = true;
                     _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
                 }
                 return _UcPagerVM;
@@ -190,9 +290,35 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 case "PageNum":
                 case "PageSize":
                     //LoadData();
+                    LoadAgentExpenseData();
                     break;
             }
         }
+
+        private UcPagerViewModel _AgentCard_UcPagerVM;
+
+        public UcPagerViewModel AgentCard_UcPagerVM {
+            get {
+                if (_AgentCard_UcPagerVM == null) {
+                    _AgentCard_UcPagerVM = new UcPagerViewModel();
+                    _AgentCard_UcPagerVM.PageSize = 10;
+                    _AgentCard_UcPagerVM.UseNewStyle = true;
+                    _AgentCard_UcPagerVM.PropertyChanged += _AgentCard_UcPagerVM_PropertyChanged;
+                }
+                return _AgentCard_UcPagerVM;
+            }
+        }
+
+        private bool __IsMemberCardBusy;
+
+        public bool IsMemberCardBusy {
+            get { return __IsMemberCardBusy; }
+            set { Set(() => IsMemberCardBusy, ref __IsMemberCardBusy, value); }
+        }
+
+
+
+
 
         private decimal __TotalAmount = 0;
         public decimal TotalAmount { get { return __TotalAmount; } set { Set(() => TotalAmount, ref __TotalAmount, value); } }
@@ -223,8 +349,55 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             LoadDLAgentExpCredit();
             LoadAgentExpCredit();
             LoadPointsStatus();
+            LoadExpenseTotal();
+            //Load_AgentCard();
+            //_AgentCard_UcPagerVM.PageNum = 1;
             IsShowPointsStatus = true;
 
+        }
+
+        private async void Load_AgentCard() {
+
+            try {
+                IsMemberCardBusy = true;
+                //GetAgentCardInfoListRp _agentCardInfoListRp = await __repository.GetAgentCardInfoList(new GetAgentCardInfoListRt() {
+                //    pAgentCodeIn = this.AgentCodeIn,
+                //    pCardCodeIn = "",
+                //    //pYear = UcTopDateVM.wYear,//__ucDateVM.wYear,
+                //    //pMonth = UcTopDateVM.wMonth,//__ucDateVM.wMonth
+                //    pYear = UcMCardDateVM.wYear,
+                //    pMonth = UcMCardDateVM.wMonth,
+                //    bSort = _AgentCard_UcPagerVM.SortParam,
+                //    bPageNum = _AgentCard_UcPagerVM.PageNum,
+                //    bPageSize = _AgentCard_UcPagerVM.PageSize
+                //});
+
+                GetAgentCardInfo_MDDListRp _agentCardInfoListRp = await __repository.GetAgentCardInfo_MDDList(new GetAgentCardInfo_MDDRt() {
+                    pAgentCodeIn = this.AgentCodeIn,
+                    pXML = SearchPanelV2VM.GetSearchXML(),
+                    bSort = _AgentCard_UcPagerVM.SortParam,
+                    bPageNum = _AgentCard_UcPagerVM.PageNum,
+                    bPageSize = _AgentCard_UcPagerVM.PageSize
+                });
+
+
+                //AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst.Where(p => p.wStatus == 'A'));
+                AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfo_MDDResult>(_agentCardInfoListRp.wLst);//wStatus == 'A'已經放到sp裡面
+                _AgentCard_UcPagerVM.RecordCount = AgentCardInfoDataList.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+            } finally {
+                IsMemberCardBusy = false;
+            }
+        }
+
+        //會員卡翻頁
+        private void _AgentCard_UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    Load_AgentCard();
+                    break;
+            }
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -371,6 +544,17 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     }
                     #endregion "PopCurrMTHDrink"
                     break;
+                case "PopGetExpTranByAgentCage_Int":
+
+                    this.UcPopUpControlObject.pObject = UcMCardDateVM.wYearMth;
+                    PopUp_page(UcPopUpControlObject);
+                    break;
+                case "PopGetExpTranByAgentCage_Ext":
+
+                    this.UcPopUpControlObject.pObject = UcMCardDateVM.wYearMth;
+                    PopUp_page(UcPopUpControlObject);
+
+                    break;
             }
 
             //PopUp_page(UcPopUpControlObject);
@@ -468,14 +652,59 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         }
 
+        private void OnShowAgentCardFilterCommand() {
+
+            IsShowAgentCardFilter = !IsShowAgentCardFilter;
+        }
+        private void OnShowAgentExpenseFilterCommand() {
+
+            IsShowAgentExpenseFilter = !IsShowAgentExpenseFilter;
+        }
+
+        private void OnSearchAgentCardCommand() {
+            Load_AgentCard();
+        }
 
         private void LoadPointsStatus() {
             UcCreditDescVM.AgentCodeIn = AgentCodeIn;
             UcCreditDescVM.OnSearchData();
         }
 
+
+        private async void LoadExpenseTotal() {
+            try {
+
+
+                GetExpenseTotalAmountRp _Rp = await __repository.GetExpenseTotalAmount(new GetByAgentCodeIn() {
+                    pAgentCodeIn = AgentCodeIn
+
+                });
+                if (_Rp.msg == "OK") {
+
+                    List<GetExpenseTotalAmountResult> GetExpenseTotalAmountResultList = new List<AgentService.GetExpenseTotalAmountResult>();
+
+                    GetExpenseTotalAmountResultList = _Rp.wLst.ToList();
+
+                    wEatAmt = GetExpenseTotalAmountResultList.Where(x => x.wExpCategory.Equals("DINE")).Select(x => x.wTotalAmount).FirstOrDefault() ?? 0;
+                    wLiveAmt = GetExpenseTotalAmountResultList.Where(x => x.wExpCategory.Equals("STAY")).Select(x => x.wTotalAmount).FirstOrDefault() ?? 0;
+                    wWalkAmt = GetExpenseTotalAmountResultList.Where(x => x.wExpCategory.Equals("TRAVEL")).Select(x => x.wTotalAmount).FirstOrDefault() ?? 0;
+                    wShoppingAmt = GetExpenseTotalAmountResultList.Where(x => x.wExpCategory.Equals("SHOPPING")).Select(x => x.wTotalAmount).FirstOrDefault() ?? 0;
+                    wFunAmt = GetExpenseTotalAmountResultList.Where(x => x.wExpCategory.Equals("ENTERTAINMENT")).Select(x => x.wTotalAmount).FirstOrDefault() ?? 0;
+
+
+
+                } else {
+
+                    ShowMessage(DialogType.Error, Lang.global_msgNoRecord + "\n" + _Rp.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            }
+
+        }
+
         private void OnSearchExpenseCommand() {
-            FilterExpCategory = string.Empty;
+            // FilterExpCategory = string.Empty;
             FilterExpTypeCode = string.Empty;
             _UcPagerVM.PageNum = 1;
             LoadAgentExpenseData();

@@ -43,7 +43,7 @@
                                     <Binding Mode="TwoWay" Path="CreditTranPresetData.wCreditCapitalAmt" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
                                 </TextBox.Text>
                             </TextBox>
-                            <TextBlock Text="{Binding CreditTranPresetData.wURemark,Mode=OneWay, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranPresetURemarkOpt.Options}}" VerticalAlignment="Center" TextAlignment="Right" Visibility="Collapsed" />
+                            <TextBlock Text="{Binding CreditTranPresetData.wURemark,Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranPresetURemarkOpt.Options}}" VerticalAlignment="Center" TextAlignment="Right" Visibility="Collapsed" />
                             <b:ListBoxEx SelectedValuePath="Key" SelectionMode="Extended" ItemsSource="{Binding CreditTranPresetURemarkOptList}" Margin="0,2,20,2">
                                 <b:ListBoxEx.ItemsPanel>
                                     <ItemsPanelTemplate>

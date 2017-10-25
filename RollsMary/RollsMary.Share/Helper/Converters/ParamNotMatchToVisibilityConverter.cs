@@ -14,7 +14,6 @@ namespace RollsMary.Share.Helper.Converters {
             if ((value ?? "").ToString().ToLower() == (parameter ?? "").ToString().ToLower()) {
                 return Visibility.Collapsed;
             }
-
             return Visibility.Visible;
         }
 

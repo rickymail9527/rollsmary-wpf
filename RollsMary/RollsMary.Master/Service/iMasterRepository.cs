@@ -91,6 +91,10 @@ namespace RollsMary.Master.Service {
 
         Task<string> SetUsrSMSTel(SetUsrSMSTelRt pRt);
 
+        Task<GetCompVIPMembershipClubRp> GetCompVIPMembershipClub(GetCompVIPMembershipClubRt pRt);
+
+        Task<string> SetCompVIPMembershipClub(SetCompVIPMembershipClubRt pRt);
+
         Task<GetSysTableLstRp> GetSysTableLst(GetSysTableLstRt pRt);
 
         Task<SetBaseRp> SetSysTable(List<GetSysTableLstResult> pData, char pActionType);

@@ -1,7 +1,9 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -23,7 +25,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         //private string __wAuthAgentCodeIn = null;
 
         private Service.BaseRepository __repository = new Service.BaseRepository();
-
+        private AuthorizedModel __Authorized = null;
+        private string __BarCommentType = string.Empty;
         public RelayCommand<object> ShowDtl_Command { get; private set; }
         #endregion private properties
         public UcCRMBarAgentCommentViewModel() {
@@ -80,6 +83,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 Set(() => wTitle, ref __wTitle, value);
             }
         }
+
+
 
         private string __wTitleImage;
         public string wTitleImage {
@@ -148,18 +153,49 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             //Set ViewModel Setting
             FunctionCd = "UCAGENTAUTH";
         }
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pFunctionCd) {
+                default:
+                    __Authorized = Authorized;
+                    GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    Show_Detail(pFunctionCd);
+                    break;
+            }
+        }
 
+        /// <summary>
+        /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
+        /// </summary>
+        /// <param name="pAuthorized"></param>
+        public void UpdateAuthorized(AuthorizedModel pAuthorized) {
+            __Authorized = pAuthorized;
+        }
         #endregion public functions
 
         #region private functions
-
-
         private void Check_Detail(string DetailTitle) {
+            switch (DetailTitle) {
+                // 
+                case "SHOWTAB":
+                    AuthorizedModel _Authorized = __Authorized;
+                    string _crmBarFunctionCd = (__BarCommentType == "R")? "CRMBAR_COMMENTREQUEST" : "CRMBAR_COMMENTCOMPLAIN";
+                    Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, _Authorized);
+                    break;
+                default:
+                    Show_Detail(DetailTitle);
+                    break;
+            }
+        }
+
+        private void Show_Detail(string DetailTitle) {
 
 
             switch (DetailTitle) {
 
                 case "SHOWTAB":
+                case "CRMBAR_COMMENTREQUEST":
+                case "CRMBAR_COMMENTCOMPLAIN":
                     IsShowTab = !IsShowTab;
 
                     break;
@@ -179,6 +215,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
 
         public async void GetAgentComment(string pAgentCodeIn, string pCommentType) {
+            __BarCommentType = pCommentType;
             string ImagePath = "/RollsMary.Share;Component/Resources/images/CRMBarImage/";
             wTitle = pCommentType == "R" ? Lang.txtCommentRequest : Lang.txtComplain;
             wTitleImage = pCommentType == "R" ? ImagePath + "icn-requirement.png" : ImagePath + "icn-complaints.png";
@@ -193,9 +230,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 GetAgentCommentRp _rtn = await __repository.GetAgentCommentAsync(_rt);
                 if (_rtn.wData != null) {
 
-                    RecentList = GetCommentItems(_rtn.wData.Where(x => x.wComplaintStatus.Equals("PENDING")).ToList());
+                    RecentList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("PENDING")).ToList());
                     wRecentCount = "(" + RecentList.Count().ToString() + ")";
-                    PastList = GetCommentItems(_rtn.wData.Where(x => x.wComplaintStatus.Equals("SETTLED") || x.wComplaintStatus.Equals("CANCELED")).ToList());
+                    PastList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("SETTLED") || x.wStatus.Equals("CANCELED")).ToList());
                     wPastCount = "(" + PastList.Count().ToString() + ")";
                 }
             } catch (Exception ex) {
@@ -210,8 +247,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     wSubject = item.wSubject != string.Empty ? item.wSubject + " | " : string.Empty,
                     wContent = item.wContent,
                     wUpdDt = Lang.txtLastUpdate + " : " + item.wUpdDt.ToString(ConstantString.STR_DATEMINUTE),
-                    wComplaintStatus = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wComplaintStatus)).FirstOrDefault().Title,
-                    wStatusColor = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wComplaintStatus)).FirstOrDefault().wDescr,
+                    wComplaintStatus = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).FirstOrDefault().Title,
+                    wStatusColor = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).FirstOrDefault().wDescr,
                     wUpdCName = Lang.global_txtActionCode + " : " + item.wUpdCName
                 });
             }

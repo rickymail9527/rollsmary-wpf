@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Agent.AgentService;
 using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -9,6 +10,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel.CRMDashboard {
     public class CRMDashboardAgentCheckInViewModel : RollsMary.Agent.ViewModel.UserControls.UcPopUpControlViewModel {
@@ -49,9 +51,40 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         #region commands
 
         public RelayCommand<object> ShowAgentCheckInPanel_Command { get; private set; }
+
+        private ICommand _ShowLastWinLossFilterCommand;
+
+        public ICommand ShowLastWinLossFilterCommand {
+            get {
+                if (_ShowLastWinLossFilterCommand == null) {
+                    _ShowLastWinLossFilterCommand = new RelayCommand(() => OnShowLastWinLossFilterCommand());
+                }
+                return _ShowLastWinLossFilterCommand;
+            }
+        }
+
+        private ICommand _SearchLastWinLossByFilterCommand;
+
+        public ICommand SearchLastWinLossByFilterCommand {
+            get {
+                if (_SearchLastWinLossByFilterCommand == null) {
+                    _SearchLastWinLossByFilterCommand = new RelayCommand(() => OnSearchLastWinLossByFilterCommand());
+                }
+                return _SearchLastWinLossByFilterCommand;
+            }
+        }
         #endregion commands
 
         #region getters and setters
+        private SearchPanelV2ViewModel __spvmV2;
+        public SearchPanelV2ViewModel SearchPanelV2VM {
+            get {
+                if (__spvmV2 == null) {
+                    __spvmV2 = new SearchPanelV2ViewModel("GetCustWinLossTranList_MDD");
+                }
+                return __spvmV2;
+            }
+        }
 
         private UcPagerViewModel _LastWinLoss_UcPagerVM;
 
@@ -59,6 +92,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             get {
                 if (_LastWinLoss_UcPagerVM == null) {
                     _LastWinLoss_UcPagerVM = new UcPagerViewModel();
+                    _LastWinLoss_UcPagerVM.UseNewStyle = true;
                     _LastWinLoss_UcPagerVM.PropertyChanged += _LastWinLoss_UcPagerVM_PropertyChanged;
                 }
                 return _LastWinLoss_UcPagerVM;
@@ -86,7 +120,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private bool __IsShowAccountData = false;
         public bool IsShowAccountData { get { return __IsShowAccountData; } set { Set(() => IsShowAccountData, ref __IsShowAccountData, value); } }
 
-        private string __custWinLossPeriodType = "";
+        private string __custWinLossPeriodType = "ALL";
         public string CustWinLossPeriodType { get { return __custWinLossPeriodType; } set { __custWinLossPeriodType = value; /*Load_CustWinLossTran();*/ _LastWinLoss_UcPagerVM.PageNum = 1; } }
 
         private string __custWinLossChipType = "";
@@ -95,9 +129,12 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private string __custWinLossPlayType = "";
         public string CustWinLossPlayType { get { return __custWinLossPlayType; } set { __custWinLossPlayType = value; /*Load_CustWinLossTran();*/ _LastWinLoss_UcPagerVM.PageNum = 1; } }
 
+        private bool __IsShowLastWinLossFilter = false;
+        public bool IsShowLastWinLossFilter { get { return __IsShowLastWinLossFilter; } set { Set(() => IsShowLastWinLossFilter, ref __IsShowLastWinLossFilter, value); } }
+
         //<!--最近輸贏數 LastestWinLoss-->
-        private ObservableCollection<GetCustWinLossTranListResult> __custWinLossTranDataList = new ObservableCollection<GetCustWinLossTranListResult>();
-        public ObservableCollection<GetCustWinLossTranListResult> CustWinLossTranDataList {
+        private ObservableCollection<GetCustWinLossTranList_MDDResult> __custWinLossTranDataList = new ObservableCollection<GetCustWinLossTranList_MDDResult>();
+        public ObservableCollection<GetCustWinLossTranList_MDDResult> CustWinLossTranDataList {
             get { return __custWinLossTranDataList; }
             private set {
                 Set(() => CustWinLossTranDataList, ref __custWinLossTranDataList, value);
@@ -119,12 +156,14 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private bool __IsAccountDataBusy;
         public bool IsAccountDataBusy { get { return __IsAccountDataBusy; } set { Set(() => IsAccountDataBusy, ref __IsAccountDataBusy, value); } }
 
-        private Base.BaseService.SUNCRM_GetAgentLastActivityResult __agentActivity;
-        public Base.BaseService.SUNCRM_GetAgentLastActivityResult AgentActivity { get { return __agentActivity; } set { Set(() => AgentActivity, ref __agentActivity, value); } }
+        //private SUNCRM_GetAgentLastActivityResult __agentActivity;
+        //public SUNCRM_GetAgentLastActivityResult AgentActivity { get { return __agentActivity; } set { Set(() => AgentActivity, ref __agentActivity, value); } }
 
-        private GetCRMAgentCheckInResult __CRMCheckInResult;
-        public GetCRMAgentCheckInResult CRMCheckInResult { get { return __CRMCheckInResult; } set { Set(() => CRMCheckInResult, ref __CRMCheckInResult, value); } }
+        //private GetCRMAgentCheckInResult __CRMCheckInResult;
+        //public GetCRMAgentCheckInResult CRMCheckInResult { get { return __CRMCheckInResult; } set { Set(() => CRMCheckInResult, ref __CRMCheckInResult, value); } }
 
+        private CheckInInfo __CheckInInfoList;
+        public CheckInInfo CheckInInfoList { get { return __CheckInInfoList; } set { Set(() => CheckInInfoList, ref __CheckInInfoList, value); } }
         #endregion
 
         #region public functions
@@ -206,12 +245,12 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                 case "SHOWAGENTCHECKIN":
                     IsShowCheckInData = true;
-                    Load_CheckInData();
+                    //Load_CheckInData();
                     break;
 
                 case "SHOWACCOUNTDATA":
                     IsShowAccountData = true;
-                    Load_AccountData();
+                    //Load_AccountData();
                     break;
 
 
@@ -228,26 +267,91 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             IsShowAccountData = DetailTitle == "SHOWACCOUNTDATA" ? IsShowAccountData : false;
         }
 
-        private async void Load_CheckInData() {
-            IsCheckInBusy = true;
-            var rtn = await __repository.GetCRMAgentCheckInAsync(new GetCRMAgentCheckInRt() {
-                pAgentCodeIn = AgentCodeIn
-            });
-            if (rtn.msg == "OK") {
-                CRMCheckInResult = rtn.wResult;
+        public async void LoadData() {
+
+            if (!string.IsNullOrEmpty(AgentCodeIn)) {
+                IsCheckInBusy = true;
+
+                CheckInInfo _info = new CheckInInfo();
+                this.CheckInInfoList = new CheckInInfo();
+                try {
+
+                    GetAgentSummary_CheckInDetailRp _rp = await __repository.GetAgentSummary_CheckInDetail(new GetByAgentCodeIn() {
+
+                        pAgentCodeIn = AgentCodeIn
+                    });
+
+                    if (_rp.msg == "OK") {
+
+                        _info.wActivePeriodInDays = (_rp.wLst.wActivePeriodInDays ?? 0).ToString() + Lang.txtday;
+                        _info.wAvgCheckinStayInDays = (_rp.wLst.wAvgCheckinStayInDays ?? 0).ToString() + Lang.txtday;
+                        _info.wRecentCheckInTime = _rp.wLst.wLastTranDt == null ? "" : _rp.wLst.wLastTranDt.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _info.wCheckInTimeYear = (_rp.wLst.wCheckinTimesLastYear ?? 0).ToString() + Lang.txtTimes + " | " + (_rp.wLst.wCheckinTimesAll ?? 0).ToString() + Lang.txtTimes;
+                        _info.wCheckInInfo = _rp.wLst.wCheckInInfo;  //Lang.txtMthCheckIn + CRMCheckInResult.wCheckInInfo + Lang.txtTimes;
+                        _info.wAvgCheckinAmountHKD = (_rp.wLst.wAvgCheckinAmountHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wRecentCheckInTime = _rp.wLst.wLastCheckinDt == null ? "" : _rp.wLst.wLastCheckinDt.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _info.wMthRolling = (_rp.wLst.wRollingHKDThisMonth ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wRollingYear = (_rp.wLst.wRollingHKDLastYear ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | " + (_rp.wLst.wRollingHKDAll ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wPredictNextCheckIn = (_rp.wLst.wNextCheckInDay ?? 0).ToString() + Lang.txtday;
+                        _info.wCheckinCnt = _rp.wLst.wCheckinTimesLastYear + Lang.txtTimes + " | " + _rp.wLst.wCheckinTimesAll + Lang.txtTimes;
+                        _info.wLastCheckInDays = (_rp.wLst.wLastCheckinDays ?? 0).ToString() + Lang.txtday;
+                        _info.wCurMthRollingKeyAmt = (_rp.wLst.wRollingKeyHKDThisMonth ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wWinLossYear = (_rp.wLst.wWinLossHKDLastYear ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | " + (_rp.wLst.wWinLossHKDAll ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wAvgCheckInPeriod = (_rp.wLst.wAvgCheckinStayInDays ?? 0).ToString() + Lang.txtday;
+                        _info.wCRMCompCnt = _rp.wLst.wCRMCompTimes + Lang.txtTimes + " | " + (_rp.wLst.wCRMCompAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wCheckInType = "0" + Lang.txtTimes + "()" + " | " + "0" + Lang.txtTimes + "()";
+                        _info.wDWTimes = (_rp.wLst.wDWTimesLastYear ?? 0) + Lang.txtTimes;
+                        _info.wMthWinLoss = (_rp.wLst.wWinLossHKDThisMonth ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        if (_rp.wLst.wWinLossHKDThisMonth < 0) { _info.wMthWinLossColor = "#278c59"; } else if (_rp.wLst.wWinLossHKDThisMonth > 0) { _info.wMthWinLossColor = "#d1150e"; } else { _info.wMthWinLossColor = "#525a66"; }
+
+                        this.CheckInInfoList = _info;
+
+                    }
+
+
+
+
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsCheckInBusy = false;
+                }
+
             }
-            IsCheckInBusy = false;
         }
 
-        private async void Load_AccountData() {
-            IsAccountDataBusy = true;
-            Base.BaseService.GetAgentLastActivityRp _GetAgentLastActivityRp = await new Base.Service.BaseRepository().GetAgentLastActivityAsync(new Base.BaseService.GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = AgentCodeIn
-            });
-            if (_GetAgentLastActivityRp.msg == "OK") {
-                AgentActivity = _GetAgentLastActivityRp.wData.FirstOrDefault();
-            }
-            IsAccountDataBusy = false;
+
+
+        //private async void Load_CheckInData() {
+        //    //IsCheckInBusy = true;
+        //    var rtn = await __repository.GetCRMAgentCheckInAsync(new GetCRMAgentCheckInRt() {
+        //        pAgentCodeIn = AgentCodeIn
+        //    });
+        //    if (rtn.msg == "OK") {
+        //        CRMCheckInResult = rtn.wResult;
+        //    }
+        //    //IsCheckInBusy = false;
+        //}
+
+        //private async void Load_AccountData() {
+        //    //IsAccountDataBusy = true;
+        //    SUNCRM_GetAgentLastActivityRp _GetAgentLastActivityRp = await __repository.SUNCRM_GetAgentLastActivityAsync(new GetAgentCRMDashboardByKeyRt() {
+        //        pAgentCodeIn = AgentCodeIn
+        //    });
+        //    if (_GetAgentLastActivityRp.msg == "OK") {
+        //        AgentActivity = _GetAgentLastActivityRp.wLst.FirstOrDefault();
+        //    }
+        //    //IsAccountDataBusy = false;
+        //}
+
+        private void OnShowLastWinLossFilterCommand() {
+
+            IsShowLastWinLossFilter = !IsShowLastWinLossFilter;
+        }
+
+        private void OnSearchLastWinLossByFilterCommand() {
+            LastWinLoss_UcPagerVM.PageNum = 1;
+
         }
 
         private async void Load_CustWinLossTran() {
@@ -268,12 +372,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     _startDate = null;
                 }
                 IsLastestWinLossBusy = true;
-                GetCustWinLossTranListRp _custWinLossTranRp = await __repository.GetCustWinLossTranList(new GetCustWinLossTranListRt() {
+                GetCustWinLossTranList_MDDRp _custWinLossTranRp = await __repository.GetCustWinLossTranList_MDD(new GetCustWinLossTranList_MDDRt() {
                     pAgentCodeIn = AgentCodeIn,
                     pStartDate = _startDate,
                     pEndDate = null,
                     pPlayType = CustWinLossPlayType,
                     pChipType = CustWinLossChipType,
+                    pConditionXML = SearchPanelV2VM.GetSearchXML(),
                     pLineGrp = Share.Global.LoginInfo.wLineGrp,
                     bSort = _LastWinLoss_UcPagerVM.SortParam,
                     bPageNum = _LastWinLoss_UcPagerVM.PageNum,
@@ -286,7 +391,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     _LastWinLoss_UcPagerVM.RecordCount = 0;
                 }
 
-                CustWinLossTranDataList = new ObservableCollection<GetCustWinLossTranListResult>(_custWinLossTranRp.wLst);
+                CustWinLossTranDataList = new ObservableCollection<GetCustWinLossTranList_MDDResult>(_custWinLossTranRp.wLst);
                 wTotalWinLoss = Func.GetValueByBase(CustWinLossTranDataList.Sum(e => e.wWinLossHKD) ?? 0).ToString(ConstantString.STR_AMT_FORMAT) + Lang.global_txtTenk;
             } finally {
                 IsLastestWinLossBusy = false;
@@ -306,5 +411,32 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
 
         #endregion
+    }
+    public class CheckInInfo {
+
+        public string wActivePeriodInDays { get; set; }
+        public string wAvgCheckinStayInDays { get; set; }
+        public string wRecentTranTime { get; set; }
+        public string wCurMthCustWinLossAmt { get; set; }
+        public string wCheckInTimeYear { get; set; }
+        public string wCheckInInfo { get; set; }
+        public string wAvgCheckinAmountHKD { get; set; }
+        public string wRecentCheckInTime { get; set; }
+        public string wMthRolling { get; set; }
+        public string wRollingYear { get; set; }
+        public string wPredictNextCheckIn { get; set; }
+        public string wCheckinCnt { get; set; }
+        public string wLastCheckInDays { get; set; }
+        public string wCurMthRollingKeyAmt { get; set; }
+        public string wWinLossYear { get; set; }
+        public string wAvgCheckInPeriod { get; set; }
+        public string wCRMCompCnt { get; set; }
+        public string wCheckInType { get; set; }
+        public string wDWTimes { get; set; }
+        public string wMthWinLoss { get; set; }
+
+        public string wMthWinLossColor { get; set; }
+
+
     }
 }

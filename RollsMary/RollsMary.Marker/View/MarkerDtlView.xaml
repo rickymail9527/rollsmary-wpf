@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -20,7 +20,8 @@
         mc:Ignorable="d ignore">
     <DockPanel x:Name="LayoutRoot">
         <DockPanel.Resources>
-
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <Style x:Key="RightAlignStyle" TargetType="TextBlock">
                 <Setter Property="TextAlignment" Value="Right" />
@@ -36,6 +37,7 @@
                 <Setter Property="BorderThickness" Value="1,1,0,0" />
                 <Setter Property="Height" Value="Auto" />
             </Style>
+            <converter:AmountConvertor x:Key="AmountConvertor" />
         </DockPanel.Resources>
         <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}" />
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
@@ -189,13 +191,13 @@
                             <StackPanel Orientation="Horizontal" Name="SPDate" Margin="0,0,0,5">
                                 <StackPanel x:Name="spMarkerDate" Visibility="{Binding IsVisMarkerDate}" Orientation="Horizontal">
                                     <TextBlock Text="{x:Static lang:Lang.txtIOUTime}"  Style="{StaticResource LabelStyle}" />
-                                    <TextBlock Text="{Binding IOUTranResult.wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"  Style="{StaticResource LabelStyle}" />
+                                    <TextBlock Text="{Binding IOUTranResult.wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"  Style="{StaticResource LabelStyle}" />
                                 </StackPanel>
                                 <StackPanel x:Name="spReturnAndOrgDate" Visibility="{Binding IsVisReturnAndOrgDate}" Orientation="Horizontal">
                                     <TextBlock Text="{x:Static lang:Lang.txtReturnDateTime}" Style="{StaticResource LabelStyle}" />
-                                    <TextBlock Text="{Binding IOUTranResult.wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"  Style="{StaticResource LabelStyle}" />
+                                    <TextBlock Text="{Binding IOUTranResult.wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"  Style="{StaticResource LabelStyle}" />
                                     <TextBlock Text="{x:Static lang:Lang.wOrgDate}" Style="{StaticResource LabelStyle}" />
-                                    <TextBlock Text="{Binding IOUTranResult.wOrgDate,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"  Style="{StaticResource LabelStyle}" />
+                                    <TextBlock Text="{Binding IOUTranResult.wOrgDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"  Style="{StaticResource LabelStyle}" />
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="Collapsed">
@@ -218,7 +220,7 @@
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                 <StackPanel x:Name="spRtnIOUPenalty" Visibility="{Binding IsVisRtnIOUPenalty}" Orientation="Horizontal" Margin="10,0,0,0">
                                     <TextBlock Text="{x:Static lang:Lang.txtPenaltyRtnAmount10k}"  Style="{StaticResource LabelStyle}" />
-                                    <b:TextBoxEx MinTextValue="0" Text="{Binding MarkerDtlResult.wPenaltyRtnAmount,Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue=''}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}">
+                                    <b:TextBoxEx MinTextValue="0" Text="{Binding MarkerDtlResult.wPenaltyRtnAmount,Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}">
                                     </b:TextBoxEx>
                                     <!--MinTextValue="{Binding MaxPenaltyRtnAmount}"-->
                                 </StackPanel>
@@ -389,7 +391,7 @@
                                         <GridViewColumn Header="" Width="100">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding wURemark,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:CreditTranURemarkLst.Options }}" Foreground="Red"></TextBlock>
+                                                    <TextBlock Text="{Binding wURemark,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CreditTranURemarkLst.Options }}" Foreground="Red"></TextBlock>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
@@ -397,7 +399,7 @@
                                         <!--跟舊版不一致<GridViewColumn Header="">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding wRefNo,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" FontSize="16"></TextBlock>
+                                                    <TextBlock Text="{Binding wRefNo,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CreditTranURemarkLst.Options}}" Foreground="Red" FontSize="16"></TextBlock>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>-->
@@ -544,7 +546,8 @@
                             <DockPanel Margin="5,10,0,0" Visibility="{Binding IsVisReturnRecords}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
                                 <Grid DockPanel.Dock="Top">
                                     <TextBlock Text="{x:Static lang:Lang.txtReturnRecords}" VerticalAlignment="Center" FontWeight="Bold" />
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding TotalItemCount, Converter={StaticResource SmallerThanHiddenConverter}, ConverterParameter=0}">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding TotalItemCount, 
+                                                Converter={converter:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0}">
                                         <TextBlock Text="{x:Static lang:Lang.global_txtNumberOfRecord}" />
                                         <TextBlock Text="{Binding ReturnLstRecordCount}" VerticalAlignment="Center" Margin="5, 0" />
                                     </StackPanel>
@@ -574,9 +577,9 @@
                                                     Header="{x:Static lang:Lang.txtIOUReturn_10K}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wPenaltyRtnAmount,Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Header="{x:Static lang:Lang.txtPenaltyRtnAmount10k}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wReturnType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUReturnTypeOptLst.Options}}"
+                                            <GridViewColumn DisplayMemberBinding="{Binding wReturnType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:IOUReturnTypeOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.wReturnType}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding  wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                                            <GridViewColumn DisplayMemberBinding="{Binding  wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
                                                     Header="{x:Static lang:Lang.global_txtCurDateTime}" />
                                             <GridViewColumn   DisplayMemberBinding="{Binding wBorrower}"
                                                           sc:GridViewColumnVisibilityManager.IsVisible="{Binding IsVisibleMarkerBorrower}"

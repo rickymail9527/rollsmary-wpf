@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -12,6 +13,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -34,6 +36,9 @@ namespace CRM.Master.ViewModel {
 
         #region private properties
         private IMasterRepository _repository;
+        private string __routeFromKey;
+        private string __routeToKey;
+        private string __statusKey;
         #endregion private properties
 
         private UcPagerViewModel _UcPagerVM;
@@ -66,6 +71,27 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
+
+            #region Custom Query
+            CustomQueryData.VisibleColumn = new Option();
+            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList4VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList4VMItemPropertyChanged;
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetRoute_MasterResult));
+
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
+            if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
+                AddPropertyChangedForColumnCheckBox();
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
             LoadRouteData();
             base.Preload();
         }
@@ -78,6 +104,7 @@ namespace CRM.Master.ViewModel {
                 RaisePropertyChanged("RouteLst");
             }
         }
+
         private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
             get { return this.__statusLst; }
@@ -94,9 +121,16 @@ namespace CRM.Master.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __key2 = "";
-            __key3 = "";
-            __statusKey4 = " ";
+
+            #region Custom Query
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetRoute_MasterResult));
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
 
             LoadRouteData();
             base.Run_ResetCommand();
@@ -110,10 +144,8 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
-            __key2 = __spvm.UcList2VM.Key;
-            __key3 = __spvm.UcList3VM.Key;
-            __statusKey4 = __spvm.UcList4VM.Key;
 
+            GetFilterResult(false);
             _UcPagerVM.PageNum = 1;
             //LoadRouteData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -224,22 +256,63 @@ namespace CRM.Master.ViewModel {
             set { Set(() => RouteData, ref __RouteData, value); }
         }
 
+        #region Custom Query
+        private CustomQueryView __customQueryData;
+        public CustomQueryView CustomQueryData {
+            get {
+                if (__customQueryData == null)
+                    __customQueryData = new CustomQueryView();
+                return __customQueryData;
+            }
+        }
+
+        private Option __visibleCustomQueryColumn;
+        public Option VisibleCustomColumn {
+            get { return __visibleCustomQueryColumn; }
+            set {
+                Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
+                RaisePropertyChanged("VisibleCustomColumn");
+            }
+        }
+
+        private string __sortedCustomQueryColumn = "";
+        public string SortedCustomQueryColumn {
+            get { return __sortedCustomQueryColumn; }
+            set {
+                Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value);
+            }
+        }
+
+        private bool __sortedCustomQueryColumnAcsc = false;
+        public bool SortedCustomQueryColumnAcsc {
+            get { return __sortedCustomQueryColumnAcsc; }
+            set {
+                Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value);
+            }
+        }
+
+        private string __sortedCustomQueryColumnName = "";
+        public string SortedCustomQueryColumnName {
+            get { return __sortedCustomQueryColumnName; }
+            set {
+                Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value);
+            }
+        }
+        #endregion
+
         #endregion
 
         #region Function
-        private string __key2 = "";
-        private string __key3 = "";
-        private string __statusKey4 = " ";
-
         private async void LoadRouteData() {
             IsBusy = true;
             try {
 
                 GetRouteRt _rt = new GetRouteRt() {
+                    pwRouteFrom = __routeFromKey,
+                    pwRouteTo = __routeToKey,
                     pwVehicle = "HELI",
-                    pwRouteFrom = string.IsNullOrEmpty(__key2) || __key2 == "0" ? "" : __key2,
-                    pwRouteTo = string.IsNullOrEmpty(__key3) || __key3 == "0" ? "" : __key3,
-                    pwStatus = string.IsNullOrEmpty(__statusKey4) ? "" : __statusKey4,
+                    pwStatus = __statusKey,
+                    pSort = SortedCustomQueryColumn,
                     pwLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize
@@ -307,6 +380,90 @@ namespace CRM.Master.ViewModel {
             RouteLst = Helper.Utils.GetLookupList("HELICOPTER_ROUTE_LOCATION");
             StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
         }
+
+        #region Custom Query
+        /// <summary>
+        /// Event SPVM_PropertyChanged will handle spvm property notification
+        /// This must be created before event OnSPVMSelectedItemPropertyChanged so that category notification can be received
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void SPVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            SearchPanelViewModel _item = sender as SearchPanelViewModel;
+            if (e.PropertyName != "SelectedItem" || _item.SelectedItem == null)
+                return;
+
+            _item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
+            _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
+        }
+
+        /// <summary>
+        /// Event OnSPVMSelectedItemPropertyChanged will handle category selection
+        /// However, reset will also trigger this method
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetRoute_MasterResult), "", 0, (sender as Option).Key);
+                if ((sender as Option).Key != "")
+                    AddPropertyChangedForColumnCheckBox();
+
+                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+                GetFilterResult(false);
+                _UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                __spvm.RefreshLayout();
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
+        /// </summary>
+        private void AddPropertyChangedForColumnCheckBox() {
+            try {
+                foreach (Option _item in __spvm.UcList4VM.ItemList.ToList()) {
+                    _item.PropertyChanged -= OnUcList4VMItemPropertyChanged;
+                    _item.PropertyChanged += OnUcList4VMItemPropertyChanged;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Event OnUcList4VMItemPropertyChanged will listen to all column check boxes
+        /// It will also be useful when initialize the column check boxes list
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnUcList4VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                VisibleCustomColumn = null;
+                VisibleCustomColumn = sender as Option;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+        #endregion
+
+        private void GetFilterResult(bool pIsInit) {
+            __routeFromKey = null;
+            __routeToKey = null;
+            __statusKey = null;
+
+            if (!pIsInit) {
+                __routeFromKey = __spvm.UcList1VM.Key;
+                __routeToKey = __spvm.UcList2VM.Key;
+                __statusKey = __spvm.UcList3VM.Key;
+            }
+        }
+
         #endregion
 
         #region UC
@@ -316,50 +473,72 @@ namespace CRM.Master.ViewModel {
         public SearchPanelViewModel SearchPanelVM {
             get {
                 if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
+                    // Assign ItemList later in Preload()
+                    __spvm = new SearchPanelViewModel(this.FunctionCd) {
+                        ItemList = new DataList<Option>(),
+                        SelectedItem = new Option(),
+                        ItemListConfig = true
+                    };
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
 
                     LoadFilterDropDown();
                     __spvm.SearchPanelModel.Add(
-                      new SearchPanelModel {
-                          pControl = SearchControl.UcList2,
-                          pUcList_ItemListName = Lang.wRouteFrom,
-                          pVisibility = true,
-                          pSeq = 2,
-                          pParentPanel = ParentPanel.NormalPanel,
-                          pUcList_ItemList = RouteLst.ToList(),
-                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                          pUcList_ShowType = UcListShowType.ComboBox
-                      });
+                        new SearchPanelModel {
+                            pName = "pwRouteFrom",
+                            pControl = SearchControl.UcList1,
+                            pUcList_ItemListName = Lang.wRouteFrom,
+                            pVisibility = true,
+                            pSeq = 1,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = RouteLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
 
                     __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList3,
-                           pUcList_ItemListName = Lang.wRouteTo,
-                           pVisibility = true,
-                           pSeq = 3,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = RouteLst.ToList(),
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
-                    __spvm.SearchPanelModel.Add(
-                    new SearchPanelModel {
-                        pControl = SearchControl.UcList4,
-                        pSeq = 4,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemListName = Lang.wStatus,
-                        pUcList_ItemList = StatusLst.ToList(),
-                        pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                        pUcList_ShowType = UcListShowType.ComboBox
+                        new SearchPanelModel {
+                            pName = "pwRouteTo",
+                            pControl = SearchControl.UcList2,
+                            pUcList_ItemListName = Lang.wRouteTo,
+                            pVisibility = true,
+                            pSeq = 2,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = RouteLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
 
-                    });
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pwStatus",
+                            pControl = SearchControl.UcList3,
+                            pSeq = 3,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemListName = Lang.wStatus,
+                            pUcList_ItemList = StatusLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+
+                    // Assign ItemList later in Preload()
+                    // Name must be CustomQueryView
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "CustomQueryView",
+                            pControl = SearchControl.UcList4,
+                            pUcList_ItemListName = Lang.txtVisibleColumn,
+                            pVisibility = true,
+                            pSeq = 4,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = new List<Option>(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.CheckBox
+                        });
                 }
                 return __spvm;
             }
         }
-
         #endregion
 
         #region UcPagerVM

@@ -9,6 +9,7 @@
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
@@ -36,7 +37,7 @@
                     <!--<uc:UcYearMth x:Name="ucYearMth" Margin="10,0,0,5"/>-->
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                         <TextBlock Text="{x:Static lang:Lang.global_txtCurrCode}" Style="{StaticResource LabelStyle}"/>
-                        <ComboBox x:Name="cbCurrCode" ItemsSource="{x:Static sysinfo:SysInfo.CurrencyList}" MinWidth="120" IsEnabled="{Binding SelectedNewCurrency, Converter={StaticResource InverseBoolConverter}, Mode=TwoWay}"
+                        <ComboBox x:Name="cbCurrCode" ItemsSource="{x:Static sysinfo:SysInfo.CurrencyList}" MinWidth="120" IsEnabled="{Binding SelectedNewCurrency, Converter={converter:BoolYNConverter IsInverse=True}, Mode=TwoWay}"
                                   DisplayMemberPath="wCName" SelectedValuePath="wCurrCode" SelectedIndex="0" SelectedValue="{Binding CurrencyRateData.wCurrCode}"/>
                         <CheckBox x:Name="ckNewCurr" Content="{x:Static lang:Lang.global_txtAddNewCurr}" IsChecked="{Binding SelectedNewCurrency}" Margin="5" Visibility="{Binding ShowNewCurrency, Converter={StaticResource BoolToVisibilityConverter}}" />
                     </StackPanel>

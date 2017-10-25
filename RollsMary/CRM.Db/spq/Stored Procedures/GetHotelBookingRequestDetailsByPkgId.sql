@@ -37,8 +37,7 @@ AS
         WITH    cteRollingAmt
                   AS ( SELECT   wAgentCodeIn ,
                                 wGroupRollingHKD = SUM(wRollingHKD - wRollingInstantSettledHKD) ,
-                                wCompRollingHKD = SUM(CASE WHEN wCompNo = @vCompNo
-                                                           THEN wRollingHKD - wRollingInstantSettledHKD
+                                wCompRollingHKD = SUM(CASE WHEN wCompNo = @vCompNo THEN wRollingHKD - wRollingInstantSettledHKD
                                                            ELSE 0
                                                       END)
                        FROM     RollsMary.dbo.mAgentBalRollingMth
@@ -87,44 +86,22 @@ AS
                                 ehr.wStaffTelephone ,
                                 ehr.wOwnerAuthTelephone ,
                                 ( CASE WHEN ( SELECT    COUNT(splitdata)
-                                              FROM      dbo.Split(ehr.wHotelCodeSCV,
-                                                              ',')
-                                            ) > 4
-                                       THEN ( SELECT    STUFF(( SELECT
-                                                              ', '
-                                                              + wDistrictCd
-                                                              + ' ('
-                                                              + CAST(COUNT(wCode) AS VARCHAR(5))
-                                                              + ')'
-                                                              FROM
-                                                              mHotel
-                                                              WHERE
-                                                              wCode IN (
-                                                              SELECT
-                                                              splitdata
-                                                              FROM
-                                                              dbo.Split(ehr.wHotelCodeSCV,
-                                                              ',') )
-                                                              GROUP BY wDistrictCd
+                                              FROM      dbo.Split(ehr.wHotelCodeSCV, ',')
+                                            ) > 4 THEN ( SELECT STUFF(( SELECT  ', ' + wDistrictCd + ' (' + CAST(COUNT(wCode) AS VARCHAR(5)) + ')'
+                                                                        FROM    mHotel
+                                                                        WHERE   wCode IN ( SELECT   splitdata
+                                                                                           FROM     dbo.Split(ehr.wHotelCodeSCV, ',') )
+                                                                        GROUP BY wDistrictCd
+                                                                      FOR
+                                                                        XML PATH('')
+                                                                      ), 1, 1, '')
+                                                       )
+                                       ELSE ( SELECT    STUFF(( SELECT  ', ' + wName
+                                                                FROM    mHotel
+                                                                WHERE   wCode IN ( SELECT   splitdata
+                                                                                   FROM     dbo.Split(ehr.wHotelCodeSCV, ',') )
                                                               FOR
-                                                              XML
-                                                              PATH('')
-                                                              ), 1, 1, '')
-                                            )
-                                       ELSE ( SELECT    STUFF(( SELECT
-                                                              ', ' + wName
-                                                              FROM
-                                                              mHotel
-                                                              WHERE
-                                                              wCode IN (
-                                                              SELECT
-                                                              splitdata
-                                                              FROM
-                                                              dbo.Split(ehr.wHotelCodeSCV,
-                                                              ',') )
-                                                              FOR
-                                                              XML
-                                                              PATH('')
+                                                                XML PATH('')
                                                               ), 1, 1, '')
                                             )
                                   END ) AS wHotelRequest ,
@@ -136,12 +113,10 @@ AS
                                 ehr.wCrtBy ,
                                 ehr.wUpdDt ,
                                 ehr.wUpdBy ,
-                                CAST(( SELECT   ( ehr.wNumberOfRoom
-                                                  - SUM(wTotalProvideRoomQty) )
+                                CAST(( SELECT   ( ehr.wNumberOfRoom - SUM(wTotalProvideRoomQty) )
                                        FROM     eHotelRequestDtl
                                        WHERE    wHotelRequestRid = ehr.RowID
-                                     ) AS VARCHAR(5)) + '/'
-                                + CAST(ehr.wNumberOfRoom AS VARCHAR(5)) AS wRoomAssigned ,
+                                     ) AS VARCHAR(5)) + '/' + CAST(ehr.wNumberOfRoom AS VARCHAR(5)) AS wRoomAssigned ,
                                 ehr.wLockCounterRid ,
 			--CASE WHEN (ehr.wLockCounterRid IS NOT NULL AND ehr.wLockCounterRid <> 0) THEN 'Yes' ELSE 'No' END AS wIsLock,
                                 CAST(CASE WHEN ( ehr.wLockCounterRid IS NOT NULL
@@ -160,12 +135,8 @@ AS
 			--(dbo.HasServiceCounterAccessToHotel(@pwCounterRid,ehr.wHotelCodeSCV)) AS wHasAccess
                                 CAST(1 AS BIT) AS wHasAccess
                        FROM     dbo.eHotelRequest ehr
-                                INNER JOIN dbo.mHotel mh ON mh.wCode IN (
-                                                            SELECT
-                                                              splitdata
-                                                            FROM
-                                                              [dbo].[Split](ehr.wHotelCodeSCV,
-                                                              ',') ) --= ehrdtl.wHotelCode 
+                                INNER JOIN dbo.mHotel mh ON mh.wCode IN ( SELECT    splitdata
+                                                                          FROM      [dbo].[Split](ehr.wHotelCodeSCV, ',') ) --= ehrdtl.wHotelCode 
                                 INNER JOIN dbo.mLookUp lr ON lr.wCode = ehr.wRegion
                                                              AND lr.wLangCd = @pwLangCd
                                                              AND lr.wType = 'REGION'
@@ -173,15 +144,14 @@ AS
                                                               AND lbt.wLangCd = @pwLangCd
                                                               AND lbt.wType = 'BED_TYPE'
                                 INNER JOIN dbo.mLookUp lhbs ON lhbs.wCode = ehr.wStatus
-                                                              AND lhbs.wLangCd = @pwLangCd
-                                                              AND lhbs.wType = 'HOTEL_BOOKING_STATUS'
+                                                               AND lhbs.wLangCd = @pwLangCd
+                                                               AND lhbs.wType = 'HOTEL_BOOKING_STATUS'
                                 INNER JOIN eBookingTravelPackage ebtp ON ebtp.RowID = ehr.wTravePkgRid
                                 LEFT JOIN eBookingHotel ebh ON ebh.wRequestRid = ehr.RowID
                                 LEFT JOIN eBooking eb ON eb.RowID = ebh.wBookingRid
                                 LEFT JOIN cteRollingAmt r ON ehr.wReqAgentCodeIn = r.wAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mAgent rq ON rq.RowID = ehr.wReqCustomerRid
                                 LEFT JOIN RollsMary.dbo.mAgent agnt ON agnt.wAgentCodeIn = ehr.wReqAgentCodeIn
-                                                              AND agnt.wType = 'AGENT'
                                 LEFT JOIN RollsMary.dbo.mUsr usr ON usr.RowID = ehr.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ehr.wCrtBy
                        WHERE    ( @pwHotelStatus = ''
@@ -205,9 +175,7 @@ AS
             FROM    tResult ,
                     tCount
             WHERE   ( tResult.wHasAccess = ( CASE WHEN @pwTempStatus = 'MA'
-                                                       OR @pwTempStatus = 'MR'
-                                                  THEN ( dbo.HasServiceCounterAccessToHotel(@pwCounterRid,
-                                                              tResult.wHotelCodeSCV) )
+                                                       OR @pwTempStatus = 'MR' THEN ( dbo.HasServiceCounterAccessToHotel(@pwCounterRid, tResult.wHotelCodeSCV) )
                                                   ELSE 1
                                              END )
 		   --AND tResult.wCounterRid IN (CASE WHEN @pwTempStatus = 'MR' THEN  

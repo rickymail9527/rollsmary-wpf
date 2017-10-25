@@ -846,7 +846,7 @@ namespace RollsMary.Foreign.ViewModel {
 
             GetForeignTranSettleRp _u = await __repository.GetForeignTranSettleAsync(new GetForeignRt() { pForeignTourNo = ParamIn.bRefNo });
             if (_u.wRecordCount > 0) {
-                txtSettleTitle = String.Format("{0}({1})", Lang.txtSettle, Lang.txtHKD);//, new Share.Helper.Converters.StatusToStrConverter().Convert(_u.wLst.FirstOrDefault().wCustCurrCode, null, Share.Global.OptionLst.CurrCodeLst.Options, null));
+                txtSettleTitle = String.Format("{0}({1})", Lang.txtSettle, Lang.txtHKD);//, new Share.Helper.Converters.OptionConverter().Convert(_u.wLst.FirstOrDefault().wCustCurrCode, null, Share.Global.OptionLst.CurrCodeLst.Options, null));
 
 
                 var _CalQuery = from item in _u.wLst

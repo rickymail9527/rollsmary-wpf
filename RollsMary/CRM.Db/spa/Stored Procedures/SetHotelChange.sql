@@ -44,7 +44,6 @@ AS
                                                                         AND c.wStatus = 'A'
                              WHERE  b.RowID = @pBookingRid
                            );
-
         SELECT  @pErrCode = 0 ,
                 @pErrMsg = '';
 
@@ -93,8 +92,13 @@ AS
 					   wTotalAmount           NUMERIC(18, 4),  --变动后总值
 					   wTotalCost			  NUMERIC(18, 4),  --变动后总成本
 					   RecordState            VARCHAR(1),
-						wDateChange            NVARCHAR(64));--變動日期
+					   wDateChange            NVARCHAR(64));--變動日期
 		
+        UPDATE  tmp
+        SET     tmp.wCurrCode = br.wCurrCode
+        FROM    #sDataSet_SetHotelChange AS tmp
+                INNER JOIN dbo.eBookingRoom AS br ON tmp.wRoomBookingRid = br.RowID;
+
         UPDATE  #sDataSet_SetHotelChange
         SET     wBookingRid = @pBookingRid
         WHERE   wBookingRid <= 0;
@@ -104,7 +108,8 @@ AS
                     FROM    #sDataSet_SetHotelChange tmp
                             INNER JOIN dbo.eHotelChange hc ON tmp.wRoomBookingRid = hc.wRoomBookingRid
                                                               AND tmp.wAction = hc.wAction
-                    WHERE   tmp.wAction IN ( 'C', 'RF' ) )
+                    WHERE   tmp.RecordState = 'I'
+                            AND tmp.wAction IN ( 'C', 'RF' ) )
             BEGIN
                 SET @pErrMsg = N'同一條房間預訂單不能重覆確認或退款';
                 THROW 50001, @pErrMsg, 1;
@@ -443,13 +448,17 @@ AS
                     IF EXISTS ( SELECT  1
                                 FROM    #sDataSet_SetHotelChange tmp
                                         INNER JOIN dbo.eHotelChange hc ON tmp.wBookingRid = hc.wBookingRid
-                                WHERE   tmp.wPaymentMethod = 'GC'
+                                WHERE   tmp.wPaymentMethod IN ('GC', 'RC0')
                                         AND ( tmp.wAction IN ( 'C', 'EX', 'RF' ) ) )
                         BEGIN                    
                             SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
-                                                        br.wBookingRid AS wRefBookingRid ,
+                                                        CASE WHEN tmp.wAction = 'EX' THEN hc.wBookingRid
+                                                             ELSE br.wBookingRid
+                                                        END AS wRefBookingRid ,
                                                         'eBooking' AS wRefTableName ,
-                                                        br.wBookingRid AS wRefTableRid ,
+                                                        CASE WHEN tmp.wAction = 'EX' THEN hc.wBookingRid
+                                                             ELSE br.wBookingRid
+                                                        END AS wRefTableRid ,
                                                         tmp.wAction AS wOriActionType ,
                                                         b.wReqCounterRid AS wReqCounterRid ,
                                                         sc.wRollexCompNo AS wCompNo ,
@@ -474,16 +483,28 @@ AS
                                                         tmp.wUpdBy ,
                                                         CASE WHEN ISNULL(g.wRefTableRid, 0) <= 0 THEN 'I'
                                                              ELSE 'U'
-                                                        END AS RecordState
+                                                        END AS RecordState ,
+                                                        CASE WHEN tmp.wAction = 'EX' THEN b.wGiftReasonCd
+                                                             ELSE rb.wGiftReasonCd
+                                                        END AS wReasonCd ,
+                                                        CASE WHEN tmp.wAction = 'EX'
+                                                                  AND ( g.RowID IS NOT NULL ) THEN g.wIsReceived
+                                                             WHEN tmp.wAction != 'EX'
+                                                                  AND ( rg.RowID IS NOT NULL ) THEN rg.wIsReceived
+                                                             ELSE 'N'
+                                                        END AS wIsReceived
                                                FROM     #sDataSet_SetHotelChange tmp
                                                         INNER JOIN dbo.eHotelChange hc ON tmp.wBookingRid = hc.wBookingRid
-                                                                                          AND tmp.wPaymentMethod = 'GC'
+                                                                                          AND tmp.wPaymentMethod IN ('GC', 'RC0')
                                                                                           AND ( tmp.wAction IN ( 'C', 'EX', 'RF' ) )
                                                         INNER JOIN dbo.eBookingRoom br ON br.RowID = hc.wRoomBookingRid
                                                         INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid
+                                                        INNER JOIN dbo.eBooking rb ON rb.RowID = br.wBookingRid
                                                         INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
                                                         LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRid
                                                                              AND g.wStatus = 'A'
+                                                        LEFT JOIN eGift rg ON rg.wRefTableRid = br.wBookingRid
+                                                                              AND rg.wStatus = 'A'
                                                         INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = b.wApprovalAgentCodeIn
                                                                                              AND a.wStatus = 'A'
                                              FOR
@@ -580,7 +601,7 @@ AS
             IF @sBeginTranCount = 0
                 AND @@TRANCOUNT > 0
                 BEGIN
-                    IF @pTestMode = 1
+                    IF @pTestMode = 1 
                         ROLLBACK;
                     ELSE
                         COMMIT;
@@ -609,15 +630,16 @@ AS
                 BEGIN
                     SET @pErrCode = 70001;
                 END;
-            SET @pErrMsg = CONCAT('(', @sErrorNum, ') ', @sCatchErrorMessage);
-            IF @sBeginTranCount = 0
-                BEGIN
-                    IF @xstate != 0
-                        ROLLBACK;
 
-				-- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
-                END;
+            PRINT '[spa].[SetHotelChange]'
+            SET @pErrMsg = CONCAT('(', @sErrorNum, ') ', @sCatchErrorMessage);
+			-- Write Log
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            IF @sBeginTranCount = 0
+            BEGIN
+                IF (@xstate = 1 OR @xstate = -1) AND @@TRANCOUNT > 0
+                    ROLLBACK;					
+            END;
             ELSE
                 THROW;
         END CATCH;

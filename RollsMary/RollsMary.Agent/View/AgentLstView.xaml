@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -32,7 +32,7 @@
             </StackPanel>
             <StackPanel DockPanel.Dock="Bottom">
                 <uc:UcPagerView DataContext="{Binding UcUnderPagerVM}" HorizontalAlignment="Right"  
-                                        Visibility="{Binding Path=SelectedIndex, ElementName=lvUpperAgent, Converter={StaticResource SmallerThanHiddenConverter}, ConverterParameter=0, FallbackValue=Collapsed}"></uc:UcPagerView>
+                        Visibility="{Binding Path=SelectedIndex, ElementName=lvUpperAgent, Converter={converter:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0, FallbackValue=Collapsed}"></uc:UcPagerView>
             </StackPanel>
             <AdornerDecorator>
                 <!--sub-->
@@ -62,15 +62,15 @@
 
                             <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
                                                     Header="{x:Static lang:Lang.wCName}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
+                            <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.wSex}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wTel}" 
                                                     Header="{x:Static lang:Lang.wTel}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}"
+                            <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.txtAgentType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" 
                                                     Header="{x:Static lang:Lang.wAgentLevel}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, ConverterParameter={x:Static opt:AgentStatusLst.Options}, Converter={StaticResource StatusToStrConverter}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, ConverterParameter={x:Static opt:AgentStatusLst.Options}, Converter={StaticResource OptionConverter}}" 
                                                     Header="{x:Static lang:Lang.wStatus}" />
                         </GridView>
                     </b:ListViewEx.View>
@@ -112,7 +112,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <Button x:Name="btnNewUnderAgent" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnNewUnderAgent}" Content="{x:Static lang:Lang.global_btnNewUnderAgent}"
-                                                        Visibility="{Binding wType, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='AGENT'}"
+                                                        Visibility="{Binding wType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='AGENT'}"
                                                         Command="{Binding DataContext.NewUnderAgentCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
 										                CommandParameter="{Binding}">
                                             </Button>
@@ -124,7 +124,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button x:Name="btnNewAuthorize" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnNewAuthorize}" Content="{x:Static lang:Lang.global_btnNewAuthorize}"
-												Visibility="{Binding wType, ConverterParameter=AGENT, Converter={StaticResource ShowMatchedStrConverter}}" DataContext="{Binding}"
+												Visibility="{Binding wType, ConverterParameter=AGENT, Converter={converter:ComparisonConverter CompareType=Contains}}" DataContext="{Binding}"
 												Command="{Binding DataContext.NewAuthorizeCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
 												CommandParameter="{Binding}" Padding="5,0" />
                                     </DataTemplate>
@@ -134,7 +134,7 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Button x:Name="btnAgentSummary" ToolTipService.ToolTip="{x:Static lang:Lang.global_txtAgentSummary}" Content="{x:Static lang:Lang.global_txtAgentSummary}"
-													Visibility="{Binding wType, ConverterParameter=AGENT, Converter={StaticResource ShowMatchedStrConverter}}" DataContext="{Binding}"
+													Visibility="{Binding wType, ConverterParameter=AGENT, Converter={converter:ComparisonConverter CompareType=Contains}}" DataContext="{Binding}"
 													Command="{Binding DataContext.AgentSummaryCommand, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}, Mode=FindAncestor}}"
 													CommandParameter="{Binding}" Style="{StaticResource GridAgentButton}">
                                                 </Button>
@@ -155,22 +155,22 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>-->
-                            <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode_PopAgentCodeIn}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
                                                     Header="{x:Static lang:Lang.wCName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wNickName}" 
                                                     Header="{x:Static lang:Lang.wNickName}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
+                            <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.wSex}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wTel}" 
                                                     Header="{x:Static lang:Lang.wTel}" Width="180"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}" 
                                                     Header="{x:Static lang:Lang.txtAgentType}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.wAccountType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" 
                                                     Header="{x:Static lang:Lang.wAgentLevel}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:AgentStatusLst.Options}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentStatusLst.Options}}" 
                                                     Header="{x:Static lang:Lang.wStatus}" Width="60" />
                         </GridView>
                     </b:ListViewEx.View>

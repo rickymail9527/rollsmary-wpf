@@ -15,6 +15,7 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Bottom">
@@ -79,7 +80,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wDeptCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='DEPARTMENT'}" Header="{x:Static lang:Lang.wDepartment}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wStaffName}" Header="{x:Static lang:Lang.txtStaff}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" Header="{x:Static lang:Lang.wComp}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" Header="{x:Static lang:Lang.wComp}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wTaskTypeTitle}" Header="{x:Static lang:Lang.wTaskType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wSubTaskTypeTitle}" Header="{x:Static lang:Lang.wSubTaskType}" />
                             <GridViewColumn CellTemplate="{StaticResource Template_RelateAgentCodeIn_Display}" Header="{x:Static lang:Lang.txtRequestAccount}" />

@@ -71,11 +71,13 @@ namespace CRM.Inventory.Service {
         GetStockSalesItemRp GetStockSalesItem(GetStockSalesItemRt pRt);
         GetStockSalesItemLstRp GetStockSalesItemLst(GetStockSalesItemLstRt pRt);
         GetStockSalesItemLstByItemRp GetStockSalesItemLstByItem(GetStockSalesItemLstByItemRt pRt);
+        GetStockSalesItemLstByAgentRp GetStockSalesItemLstByAgent(GetStockSalesItemLstByAgentRt pRt);
         GetStockSalesLstRp GetStockSalesLst(GetStockSalesLstRt pRt);
         Task<GetStockSalesLstRp> GetStockSalesLstAsync(GetStockSalesLstRt pRt);
         SetStockSalesRp SetStockSales(SetStockSalesRt pRt);
         SetStockSalesDtlRp SetStockSalesDtl(SetStockSalesDtlRt pRt);
         SetStockSalesItemRp SetStockSalesItem(SetStockSalesItemRt pRt);
+        ActionInventoryStockSalesRp ActionInventoryStockSales(ActionInventoryStockSalesRt pRt);
         #endregion
 
         #region Stock Movement Management

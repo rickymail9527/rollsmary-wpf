@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
              xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
              xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -112,8 +112,8 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wAgentCName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wCustName}" Header="{x:Static lang:Lang.wCustName}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wInDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wInDateTime}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wBookDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wBookDateTime}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wInDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wInDateTime}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wBookDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wBookDateTime}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                             </GridView>
                         </b:ListViewEx.View>
@@ -140,7 +140,7 @@
                                             <StackPanel Orientation="Horizontal">
                                                 <Button x:Name="btnBook" Width="24" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnBook}" Content="{x:Static lang:Lang.global_btnBook}"
                                                         Command="{Binding DataContext.NewTableTranCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
-                                                        CommandParameter="{Binding}" IsEnabled="{Binding wStatus,Converter={StaticResource IsTextNotMatchedConverter},ConverterParameter='C'}"/>
+                                                        CommandParameter="{Binding}" IsEnabled="{Binding wStatus,Converter={converter:ComparisonConverter CompareType=Equals,IsInverse=True},ConverterParameter='C'}"/>
                                                 <Button x:Name="btnEdit" Margin="10,0,0,0" Command="{Binding DataContext.EditTableCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                                         CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"/>
                                             </StackPanel>
@@ -156,12 +156,12 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" Header="{x:Static lang:Lang.txtTableFollower}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wTableStatus}" 
-                                                DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:TableStatusLst.Options}}"/>
+                                                DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:TableStatusLst.Options}}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wUsagedStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding wUsagedStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:TableBookingStatusLst.Options}}"
-                                                       Foreground="{Binding wUsagedStatus, Converter={StaticResource StatusToColorConverter}, ConverterParameter={x:Static opt:TableBookingStatusLst.Options}}" />
+                                            <TextBlock Text="{Binding wUsagedStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TableBookingStatusLst.Options}}"
+                                                       Foreground="{Binding wUsagedStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TableBookingStatusLst.Options}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>

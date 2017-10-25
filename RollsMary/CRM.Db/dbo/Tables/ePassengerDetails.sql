@@ -51,6 +51,8 @@
 
 
 
+
+
 GO
 
 
@@ -62,4 +64,9 @@ GO
 GO
 CREATE NONCLUSTERED INDEX [PI_ePassengerDetails_01]
     ON [dbo].[ePassengerDetails]([wRoomBookingRid] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_ePassengerDetails_02]
+    ON [dbo].[ePassengerDetails]([wBookingRid] ASC);
 

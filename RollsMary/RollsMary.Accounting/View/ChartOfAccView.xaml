@@ -40,13 +40,13 @@
                                     <TextBlock Text="{Binding ExpireStr}" FontSize="8" FontStyle="Italic" Foreground="Red" Margin="3,5,0,-1" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontWeight="Normal" Text="{Binding Path=Name}" Visibility="{Binding Path=Name,Converter={StaticResource HideEmptyStrConverter},Mode=TwoWay}" />
-                                    <TextBlock FontWeight="Light" FontSize="9" FontStyle="Italic" Text="{Binding Path=EName}" Margin="3,0,0,0" Visibility="{Binding Path=EName,Converter={StaticResource HideEmptyStrConverter},Mode=OneWay}"/>
+                                    <TextBlock FontWeight="Normal" Text="{Binding Path=Name}" Visibility="{Binding Path=Name,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=TwoWay}" />
+                                    <TextBlock FontWeight="Light" FontSize="9" FontStyle="Italic" Text="{Binding Path=EName}" Margin="3,0,0,0" Visibility="{Binding Path=EName,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=OneWay}"/>
                                 </StackPanel>
                             </StackPanel>
                             <!--最後一層不顯示按鈕-->
                             <!--<Button Content="{x:Static lang:Lang.global_btnAdd}" Command="{Binding Path=DataContext.AddLevelModelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TreeView}}}" CommandParameter="{Binding}"
-                                    Visibility="{Binding Path=Visible,Converter={StaticResource BoolToVisibilityConverter},Mode=TwoWay}" Margin="3,3,3,3"/>-->
+                                    Visibility="{Binding Path=Visible,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=TwoWay}" Margin="3,3,3,3"/>-->
                         </StackPanel>
                     </HierarchicalDataTemplate>
 
@@ -59,8 +59,8 @@
                                     <TextBlock Text="{Binding ExpireStr}" FontSize="8" FontStyle="Italic" Foreground="Red" Margin="3 5 0 -1" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontWeight="Normal" Text="{Binding Path=Name}" Visibility="{Binding Path=Name,Converter={StaticResource HideEmptyStrConverter},Mode=TwoWay}"/>
-                                    <TextBlock FontWeight="Normal" FontSize="9" FontStyle="Italic" Text="{Binding Path=EName}"  Margin="3,0,0,0" Visibility="{Binding Path=EName,Converter={StaticResource HideEmptyStrConverter},Mode=OneWay}"/>
+                                    <TextBlock FontWeight="Normal" Text="{Binding Path=Name}" Visibility="{Binding Path=Name,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=TwoWay}"/>
+                                    <TextBlock FontWeight="Normal" FontSize="9" FontStyle="Italic" Text="{Binding Path=EName}"  Margin="3,0,0,0" Visibility="{Binding Path=EName,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=OneWay}"/>
                                 </StackPanel>
                             </StackPanel>
                             <Button Content="{x:Static lang:Lang.global_btnAdd}" Command="{Binding Path=DataContext.AddLevelModelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TreeView}}}" CommandParameter="{Binding}"
@@ -77,8 +77,8 @@
                                     <TextBlock Text="{Binding ExpireStr}" FontSize="8" FontStyle="Italic" Foreground="Red" Margin="3 5 0 -1" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontWeight="Normal" Text="{Binding Path=Name}" Visibility="{Binding Path=Name,Converter={StaticResource HideEmptyStrConverter},Mode=TwoWay}"/>
-                                    <TextBlock FontWeight="Normal" FontSize="9" FontStyle="Italic" Text="{Binding Path=EName}" Margin="3,0,0,0" Visibility="{Binding Path=EName,Converter={StaticResource HideEmptyStrConverter},Mode=OneWay}"/>
+                                    <TextBlock FontWeight="Normal" Text="{Binding Path=Name}" Visibility="{Binding Path=Name,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=TwoWay}"/>
+                                    <TextBlock FontWeight="Normal" FontSize="9" FontStyle="Italic" Text="{Binding Path=EName}" Margin="3,0,0,0" Visibility="{Binding Path=EName,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=OneWay}"/>
                                 </StackPanel>
                             </StackPanel>
                             <Button Content="{x:Static lang:Lang.global_btnAdd}" Command="{Binding Path=DataContext.AddLevelModelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TreeView}}}" CommandParameter="{Binding}"
@@ -95,8 +95,8 @@
                                     <TextBlock Text="{Binding ExpireStr}" FontSize="8" FontStyle="Italic" Foreground="Red" Margin="3 5 0 -1" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontWeight="Bold" Text="{Binding Path=Name}" Visibility="{Binding Path=Name,Converter={StaticResource HideEmptyStrConverter},Mode=TwoWay}"/>
-                                    <TextBlock FontWeight="Normal" FontSize="9" FontStyle="Italic" Text="{Binding Path=EName}" Margin="3,0,0,0" Visibility="{Binding Path=EName,Converter={StaticResource HideEmptyStrConverter},Mode=OneWay}"/>
+                                    <TextBlock FontWeight="Bold" Text="{Binding Path=Name}" Visibility="{Binding Path=Name,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=TwoWay}"/>
+                                    <TextBlock FontWeight="Normal" FontSize="9" FontStyle="Italic" Text="{Binding Path=EName}" Margin="3,0,0,0" Visibility="{Binding Path=EName,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=OneWay}"/>
                                 </StackPanel>
                             </StackPanel>
                             <Button Content="{x:Static lang:Lang.global_btnAdd}" Command="{Binding Path=DataContext.AddLevelModelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TreeView}}}" CommandParameter="{Binding}"
@@ -113,8 +113,8 @@
                                     <TextBlock Text="{Binding ExpireStr}" FontSize="8" FontStyle="Italic" Foreground="Red" Margin="3 5 0 -1" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontWeight="Bold" Text="{Binding Path=Name}" Visibility="{Binding Path=Name,Converter={StaticResource HideEmptyStrConverter},Mode=TwoWay}"/>
-                                    <TextBlock FontWeight="Normal"  FontSize="9" FontStyle="Italic" Text="{Binding Path=EName}" Margin="3,0,0,0" Visibility="{Binding Path=EName,Converter={StaticResource HideEmptyStrConverter},Mode=OneWay}"/>
+                                    <TextBlock FontWeight="Bold" Text="{Binding Path=Name}" Visibility="{Binding Path=Name,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=TwoWay}"/>
+                                    <TextBlock FontWeight="Normal"  FontSize="9" FontStyle="Italic" Text="{Binding Path=EName}" Margin="3,0,0,0" Visibility="{Binding Path=EName,Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr,Mode=OneWay}"/>
                                 </StackPanel>
                             </StackPanel>
                             <Button Content="{x:Static lang:Lang.global_btnAdd}" Command="{Binding Path=DataContext.AddLevelModelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TreeView}}}" CommandParameter="{Binding}"

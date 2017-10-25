@@ -143,6 +143,16 @@
                             <StackPanel
                                 IsEnabled="{Binding IsActive}"
                                 Orientation="Horizontal"
+                                Visibility="{Binding IsTypeCT, Converter={StaticResource VisiblityConverter}}">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wRebatePrice}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding wRebatePrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+                            <StackPanel
+                                IsEnabled="{Binding IsActive}"
+                                Orientation="Horizontal"
                                 Visibility="{Binding IsType1, Converter={StaticResource VisiblityConverter}}">
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wRoute}" />
@@ -153,7 +163,22 @@
                                     Margin="5,0,0,0"
                                     DisplayMemberPath="Title"
                                     ItemsSource="{Binding RouteLst}"
-                                    SelectedValue="{Binding UpdateFerryHelicopterTicketsCostResultData.wRouteId, Mode=TwoWay}"
+                                    SelectedValue="{Binding UpdateFerryHelicopterTicketsCostResultData.wRouteID, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                            <StackPanel
+                                IsEnabled="{Binding IsActive}"
+                                Orientation="Horizontal"
+                                Visibility="{Binding IsTypeCT, Converter={StaticResource VisiblityConverter}}">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wRoute}" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="400"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding RouteLst}"
+                                    SelectedValue="{Binding UpdateFerryHelicopterTicketsCostResultData.wRouteID, Mode=TwoWay}"
                                     SelectedValuePath="Key" />
                             </StackPanel>
                             <StackPanel
@@ -163,6 +188,21 @@
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wFerryClass}" />
                                     <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding FerryClassLst}"
+                                    SelectedValue="{Binding UpdateFerryHelicopterTicketsCostResultData.wFerryClass, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                            <StackPanel
+                                IsEnabled="{Binding IsActive}"
+                                Orientation="Horizontal"
+                                Visibility="{Binding IsTypeCT, Converter={StaticResource VisiblityConverter}}">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wFerryClass}" />
                                 </TextBlock>
                                 <ComboBox
                                     Width="220"

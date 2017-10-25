@@ -1,4 +1,5 @@
-﻿CREATE PROCEDURE [util].[CheckHotelChange] @pUpdateData CHAR(1) -- 'Y'/'N' -> 'Y':Create Directly
+﻿CREATE PROCEDURE [util].[CheckHotelChange] @pUpdateData CHAR(1), -- 'Y'/'N' -> 'Y':Create Directly
+	@pHotelChangeRidString NVARCHAR(MAX)
 AS
     BEGIN
 ;
@@ -38,12 +39,9 @@ AS
                                 wAllotmentGroupRid
                        FROM     cteCustomizedAllotment
                      )
-            SELECT  hc.RowID ,
-                    --b.wRefNo ,
+            SELECT  hc.RowID ,                    
                     br.wCrtDt ,
-                    hc.wAction ,
-            --hci.wBookingDate AS wCheckInDate ,
-            --hci.wPrice AS wCheckInPrice ,
+                    hc.wAction ,            
                     hc.wAmountChange ,
                     ISNULL(( CASE WHEN DATEDIFF(DAY, hc.wNewStartDate,  --提前入住
                                                 hc.wOriStartDate) > 0
@@ -58,13 +56,6 @@ AS
                                                 AND cteA.wRoomRid = br.wHotelRoomRid
                                                 AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
                                        )
-         --          ELSE ( SELECT    -1 * SUM(hci.wPrice)  --延遲入住
-         --                 FROM      dbo.eHotelCheckIn hci
-         --                 WHERE     hc.wNewStartDate > hci.wBookingDate
-         --                           AND hc.wOriStartDate <= hci.wBookingDate
-         --                           AND hci.wRoomBookingRid = br.RowID
-									--AND hci.wStatus = 'A'
-         --               )
                                   ELSE ( SELECT -1 * SUM(cteA.wRoomPrice)  --延遲入住
                                          FROM   cteAllotment cteA
                                          WHERE  hc.wNewStartDate > cteA.wDate
@@ -86,20 +77,16 @@ AS
                                                         AND hc.wOriEndDate <= cteA.wDate
                                                         AND cteA.wRoomRid = br.wHotelRoomRid
                                                         AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
-                                              )
-                            --ELSE ( SELECT   -1 * SUM(hci.wPrice) --提早交房
-                            --       FROM     dbo.eHotelCheckIn hci
-                            --       WHERE    hc.wOriEndDate > hci.wBookingDate
-                            --                AND hc.wNewEndDate <= hci.wBookingDate
-                            --                AND hci.wRoomBookingRid = br.RowID
-                            --                AND hci.wStatus = 'A'
-                            --     )
-                                    ELSE ( SELECT   -1 * SUM(cteA.wRoomPrice) --提早交房
-                                           FROM     cteAllotment cteA
-                                           WHERE    hc.wOriEndDate > cteA.wDate
-                                                    AND hc.wNewEndDate <= cteA.wDate
-                                                    AND cteA.wRoomRid = br.wHotelRoomRid
-                                                    AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
+                                              )                          
+                                    ELSE (CASE WHEN hc.wAction = 'RF' 
+											THEN 0 
+											ELSE  (SELECT   -1 * SUM(cteA.wRoomPrice) --提早交房
+												   FROM     cteAllotment cteA
+												   WHERE    hc.wOriEndDate > cteA.wDate
+															AND hc.wNewEndDate <= cteA.wDate
+															AND cteA.wRoomRid = br.wHotelRoomRid
+															AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid)
+											END
                                          )
                                END ), 0)
                     + ISNULL(CASE WHEN hc.wAction = 'RF'
@@ -110,8 +97,8 @@ AS
                                                               ELSE 0
                                                            END ) )
                                          FROM   cteAllotment cteA
-                                         WHERE  hc.wNewEndDate > cteA.wDate
-                                                AND hc.wNewStartDate <= cteA.wDate
+                                         WHERE  hc.wOriEndDate > cteA.wDate
+                                                AND hc.wOriStartDate <= cteA.wDate
                                                 AND cteA.wRoomRid = br.wHotelRoomRid
                                                 AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
                                        )
@@ -127,13 +114,6 @@ AS
                                                 AND cteA.wRoomRid = br.wHotelRoomRid
                                                 AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
                                        )
-         --          ELSE ( SELECT    -1 * SUM(hci.wPrice)  --延遲入住
-         --                 FROM      dbo.eHotelCheckIn hci
-         --                 WHERE     hc.wNewStartDate > hci.wBookingDate
-         --                           AND hc.wOriStartDate <= hci.wBookingDate
-         --                           AND hci.wRoomBookingRid = br.RowID
-									--AND hci.wStatus = 'A'
-         --               )
                                   ELSE ( SELECT -1 * SUM(cteA.wRoomCost)  --延遲入住
                                          FROM   cteAllotment cteA
                                          WHERE  hc.wNewStartDate > cteA.wDate
@@ -151,19 +131,15 @@ AS
                                                         AND cteA.wRoomRid = br.wHotelRoomRid
                                                         AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
                                               )
-                            --ELSE ( SELECT   -1 * SUM(hci.wPrice) --提早交房
-                            --       FROM     dbo.eHotelCheckIn hci
-                            --       WHERE    hc.wOriEndDate > hci.wBookingDate
-                            --                AND hc.wNewEndDate <= hci.wBookingDate
-                            --                AND hci.wRoomBookingRid = br.RowID
-                            --                AND hci.wStatus = 'A'
-                            --     )
-                                    ELSE ( SELECT   -1 * SUM(cteA.wRoomCost) --提早交房
-                                           FROM     cteAllotment cteA
-                                           WHERE    hc.wOriEndDate > cteA.wDate
-                                                    AND hc.wNewEndDate <= cteA.wDate
-                                                    AND cteA.wRoomRid = br.wHotelRoomRid
-                                                    AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
+                                    ELSE ( CASE WHEN hc.wAction = 'RF' 
+											THEN 0 
+											ELSE  ( SELECT   -1 * SUM(cteA.wRoomCost) --提早交房
+												   FROM     cteAllotment cteA
+												   WHERE    hc.wOriEndDate > cteA.wDate
+															AND hc.wNewEndDate <= cteA.wDate
+															AND cteA.wRoomRid = br.wHotelRoomRid
+															AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid)
+											END
                                          )
                                END ), 0)
                     + ISNULL(CASE WHEN hc.wAction = 'RF'
@@ -174,8 +150,8 @@ AS
                                                               ELSE 0
                                                            END ) )
                                          FROM   cteAllotment cteA
-                                         WHERE  hc.wNewEndDate > cteA.wDate
-                                                AND hc.wNewStartDate <= cteA.wDate
+                                         WHERE  hc.wOriEndDate > cteA.wDate
+                                                AND hc.wOriStartDate <= cteA.wDate
                                                 AND cteA.wRoomRid = br.wHotelRoomRid
                                                 AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
                                        )
@@ -212,12 +188,7 @@ AS
                     br.wHotelRoomRid
             INTO    #TempRecalHotelChange
             FROM    dbo.eHotelChange hc
-                    INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
-            --INNER JOIN dbo.eHotelCheckIn hci ON br.RowID = hci.wRoomBookingRid
-            --                                    AND hci.wStatus = 'A'
-            --                                    AND br.wStatus = 'A'
-                    --INNER JOIN dbo.eBooking b ON b.RowID = br.wBookingRid
-                    --                             AND b.wBookingType = 'ROOM'
+                    INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID        
                     INNER JOIN dbo.mHotel h ON h.RowID = br.wHotelRid
                     INNER JOIN dbo.mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
             WHERE   ( ISNULL(( CASE WHEN DATEDIFF(DAY, hc.wNewStartDate,  --提前入住
@@ -233,13 +204,6 @@ AS
                                                     AND cteA.wRoomRid = br.wHotelRoomRid
                                                     AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
                                          )
-         --          ELSE ( SELECT    -1 * SUM(hci.wPrice)  --延遲入住
-         --                 FROM      dbo.eHotelCheckIn hci
-         --                 WHERE     hc.wNewStartDate > hci.wBookingDate
-         --                           AND hc.wOriStartDate <= hci.wBookingDate
-         --                           AND hci.wRoomBookingRid = br.RowID
-									--AND hci.wStatus = 'A'
-         --               )
                                     ELSE ( SELECT   -1 * SUM(cteA.wRoomPrice)  --延遲入住
                                            FROM     cteAllotment cteA
                                            WHERE    hc.wNewStartDate > cteA.wDate
@@ -262,19 +226,15 @@ AS
                                                             AND cteA.wRoomRid = br.wHotelRoomRid
                                                             AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
                                                 )
-                            --ELSE ( SELECT   -1 * SUM(hci.wPrice) --提早交房
-                            --       FROM     dbo.eHotelCheckIn hci
-                            --       WHERE    hc.wOriEndDate > hci.wBookingDate
-                            --                AND hc.wNewEndDate <= hci.wBookingDate
-                            --                AND hci.wRoomBookingRid = br.RowID
-                            --                AND hci.wStatus = 'A'
-                            --     )
-                                      ELSE ( SELECT -1 * SUM(cteA.wRoomPrice) --提早交房
-                                             FROM   cteAllotment cteA
-                                             WHERE  hc.wOriEndDate > cteA.wDate
-                                                    AND hc.wNewEndDate <= cteA.wDate
-                                                    AND cteA.wRoomRid = br.wHotelRoomRid
-                                                    AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
+                                      ELSE ( CASE WHEN hc.wAction = 'RF' 
+											THEN 0 
+											ELSE  (SELECT -1 * SUM(cteA.wRoomPrice) --提早交房
+													 FROM   cteAllotment cteA
+													 WHERE  hc.wOriEndDate > cteA.wDate
+															AND hc.wNewEndDate <= cteA.wDate
+															AND cteA.wRoomRid = br.wHotelRoomRid
+															AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid)
+											END
                                            )
                                  END ), 0)
                       + ISNULL(CASE WHEN hc.wAction = 'RF'
@@ -285,8 +245,8 @@ AS
                                                               ELSE 0
                                                               END ) )
                                            FROM     cteAllotment cteA
-                                           WHERE    hc.wNewEndDate > cteA.wDate
-                                                    AND hc.wNewStartDate <= cteA.wDate
+                                           WHERE    hc.wOriEndDate > cteA.wDate
+                                                    AND hc.wOriStartDate <= cteA.wDate
                                                     AND cteA.wRoomRid = br.wHotelRoomRid
                                                     AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
                                          )
@@ -298,11 +258,70 @@ AS
                                                      ELSE 0
                                                 END )
                                   FROM      cteAllotment cteA
-                                  WHERE     br.wEndtDate > cteA.wDate
-                                            AND br.wStartDate <= cteA.wDate
+                                  WHERE      hc.wNewEndDate > cteA.wDate
+											AND hc.wNewStartDate <= cteA.wDate
                                             AND cteA.wRoomRid = br.wHotelRoomRid
                                             AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
                                 ), 0) <> br.wTotalAmount
+						OR ISNULL(( CASE WHEN DATEDIFF(DAY, hc.wNewStartDate,  --提前入住
+                                                hc.wOriStartDate) > 0
+                                  THEN ( SELECT SUM(cteA.wRoomCost)
+                                         FROM   cteAllotment cteA
+                                         WHERE  hc.wOriStartDate > cteA.wDate
+                                                AND hc.wNewStartDate <= cteA.wDate
+                                                AND cteA.wRoomRid = br.wHotelRoomRid
+                                                AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
+                                       )
+                                  ELSE ( SELECT -1 * SUM(cteA.wRoomCost)  --延遲入住
+                                         FROM   cteAllotment cteA
+                                         WHERE  hc.wNewStartDate > cteA.wDate
+                                                AND hc.wOriStartDate <= cteA.wDate
+                                                AND cteA.wRoomRid = br.wHotelRoomRid
+                                                AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
+                                       )
+                             END ), 0)
+                    + ISNULL(( CASE WHEN DATEDIFF(DAY, hc.wOriEndDate,
+                                                  hc.wNewEndDate) > 0 --延遲交房
+                                         THEN ( SELECT  SUM(cteA.wRoomCost)
+                                                FROM    cteAllotment cteA
+                                                WHERE   hc.wNewEndDate > cteA.wDate
+                                                        AND hc.wOriEndDate <= cteA.wDate
+                                                        AND cteA.wRoomRid = br.wHotelRoomRid
+                                                        AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
+                                              )
+                                    ELSE ( CASE WHEN hc.wAction = 'RF' 
+											THEN 0 
+											ELSE  ( SELECT   -1 * SUM(cteA.wRoomCost) --提早交房
+												   FROM     cteAllotment cteA
+												   WHERE    hc.wOriEndDate > cteA.wDate
+															AND hc.wNewEndDate <= cteA.wDate
+															AND cteA.wRoomRid = br.wHotelRoomRid
+															AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid)
+											END
+                                         )
+                               END ), 0)
+                    + ISNULL(CASE WHEN hc.wAction = 'RF'
+                                  THEN ( SELECT -1 * ( SUM(cteA.wRoomCost)
+                                                       + ( CASE
+                                                              WHEN br.wIncludeBreakfast = 'Y'
+                                                              THEN SUM(cteA.wBreakfastPrice)
+                                                              ELSE 0
+                                                           END ) )
+                                         FROM   cteAllotment cteA
+                                         WHERE  hc.wOriEndDate > cteA.wDate
+                                                AND hc.wOriStartDate <= cteA.wDate
+                                                AND cteA.wRoomRid = br.wHotelRoomRid
+                                                AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
+                                       )
+                                  ELSE 0
+                             END, 0) <> hc.wCostChange
+						 OR ISNULL(( SELECT SUM(cteA.wRoomCost)
+                             FROM   cteAllotment cteA
+                             WHERE  hc.wNewEndDate > cteA.wDate
+                                    AND hc.wNewStartDate <= cteA.wDate
+                                    AND cteA.wRoomRid = br.wHotelRoomRid
+                                    AND cteA.wAllotmentGroupRid = br.wAllotmentGroupRid
+                           ), 0) <> hc.wTotalCost
                     )
                     AND hc.wAction <> 'C'
                     AND br.wUseAgencyAllotment <> 'Y'
@@ -435,36 +454,47 @@ AS
             FROM    cteConfirmPaymentByAllotmentHotelDaily cteCPBAHD;
 
 
-        SELECT  *
+        SELECT  b.wRefNo,hc.wAmountChange, temp.wSupposedAmount, hc.wCostChange , temp.wSupposedCostChange,  hc.wTotalAmount , temp.wSupposedTotalAmount, hc.wTotalCost, temp.wSupposedTotalCost, *
         FROM    dbo.eHotelChange hc
+				LEFT JOIN eBookingRoom br ON br.RowID = hc.wRoomBookingRid
+				LEFT JOIN dbo.eBooking b ON b.RowID = br.wBookingRid
                 INNER JOIN #TempRecalHotelChange temp ON hc.RowID = temp.RowID
         WHERE   hc.wAmountChange <> temp.wSupposedAmount
                 OR hc.wCostChange <> temp.wSupposedCostChange
                 OR hc.wTotalAmount <> temp.wSupposedTotalAmount
+				OR hc.wTotalCost <> temp.wSupposedTotalCost
         ORDER BY 1 ,
                 2 ,
                 3;
 
-        SELECT  *
+        SELECT  b.wRefNo, hc.wAmountChange , temp.wSupposedTotalAmount
+                  , hc.wCostChange , temp.wSupposedTotalCost
+				  , hc.wTotalAmount , temp.wSupposedTotalAmount
+                  , hc.wTotalCost , temp.wSupposedTotalCost, *
         FROM    dbo.eHotelChange hc
+				LEFT JOIN eBookingRoom br ON br.RowID = hc.wRoomBookingRid
+				LEFT JOIN dbo.eBooking b ON b.RowID = br.wBookingRid
                 INNER JOIN #TempRecalAgencyAllotmentHotelChange temp ON hc.RowID = temp.RowID
-        WHERE   ( hc.wTotalAmount <> temp.wSupposedTotalAmount
-                  OR hc.wTotalCost <> temp.wSupposedTotalCost
-                  OR hc.wAmountChange <> temp.wSupposedTotalAmount
+        WHERE   ( hc.wAmountChange <> temp.wSupposedTotalAmount
                   OR hc.wCostChange <> temp.wSupposedTotalCost
+				  OR hc.wTotalAmount <> temp.wSupposedTotalAmount
+                  OR hc.wTotalCost <> temp.wSupposedTotalCost
                 )
         ORDER BY 1 ,
                 2 ,
                 3;
 
-        SELECT  *
+        SELECT  b.wRefNo, hc.wAmountChange , temp.wSupposedTotalAmount
+                  , hc.wCostChange , temp.wSupposedTotalCost
+				  , hc.wTotalAmount , temp.wSupposedTotalAmount
+                  , hc.wTotalCost , temp.wSupposedTotalCost, *
         FROM    dbo.eHotelChange hc
                 INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
                 INNER JOIN dbo.eBooking b ON b.RowID = br.wBookingRid
                 INNER JOIN #TempRecalConfirmPaymentByAllotmentHotelDaily temp ON hc.RowID = temp.RowID
-        WHERE   ( hc.wTotalAmount <> temp.wSupposedTotalAmount
-                  OR hc.wTotalCost <> temp.wSupposedTotalCost
+        WHERE   ( hc.wTotalAmount <> temp.wSupposedTotalAmount                  
                   OR hc.wAmountChange <> temp.wSupposedTotalAmount
+				  OR hc.wTotalCost <> temp.wSupposedTotalCost
                   OR hc.wCostChange <> temp.wSupposedTotalCost
                 )
         ORDER BY 1 ,
@@ -472,6 +502,13 @@ AS
 
         IF @pUpdateData = 'Y'
             BEGIN
+				DECLARE @HotelChangeRidVariableTable TABLE ( wHotelChangeRid BIGINT );				
+
+				IF ( @pHotelChangeRidString != '' )
+					INSERT  INTO @HotelChangeRidVariableTable
+                    SELECT  item
+                    FROM    RollsMary.dbo.fnSplit(@pHotelChangeRidString, ',');
+
 				-----------Recal HotelChange-------------
                 UPDATE  hc
                 SET     hc.wAmountChange = temp.wSupposedAmount ,
@@ -479,10 +516,15 @@ AS
                         hc.wTotalAmount = temp.wSupposedTotalAmount ,
                         hc.wTotalCost = temp.wSupposedTotalCost
                 FROM    dbo.eHotelChange hc
+						INNER JOIN @HotelChangeRidVariableTable hcrvt ON hcrvt.wHotelChangeRid = hc.RowID
+						--INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
+						--INNER JOIN dbo.eBooking b ON b.RowID = br.wBookingRid
                         INNER JOIN #TempRecalHotelChange temp ON hc.RowID = temp.RowID
-                WHERE   hc.wAmountChange <> temp.wSupposedAmount
-                        OR hc.wCostChange <> temp.wSupposedCostChange
-                        OR hc.wTotalAmount <> temp.wSupposedTotalAmount;
+                WHERE   (hc.wAmountChange <> temp.wSupposedAmount
+							OR hc.wCostChange <> temp.wSupposedCostChange
+							OR hc.wTotalAmount <> temp.wSupposedTotalAmount
+							OR hc.wTotalCost <> temp.wSupposedTotalCost)
+						--AND (wRefNo = @pRefNo OR @pRefNo='');
 				
 				--------hc.wTotalCost = temp.wSupposedTotalCost---Recal HotelChange AgencyAllotment-------------
                 UPDATE  hc
@@ -491,6 +533,9 @@ AS
                         hc.wAmountChange = temp.wSupposedTotalAmount ,
                         hc.wCostChange = temp.wSupposedTotalCost
                 FROM    dbo.eHotelChange hc
+						INNER JOIN @HotelChangeRidVariableTable hcrvt ON hcrvt.wHotelChangeRid = hc.RowID
+						--INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
+						--INNER JOIN dbo.eBooking b ON b.RowID = br.wBookingRid
                         INNER JOIN #TempRecalAgencyAllotmentHotelChange temp ON hc.RowID = temp.RowID
                 WHERE   ( hc.wTotalAmount <> temp.wSupposedTotalAmount
                           OR hc.wTotalCost <> temp.wSupposedTotalCost
@@ -498,9 +543,13 @@ AS
                           OR hc.wCostChange <> temp.wSupposedTotalCost
                         )
                         AND temp.wSupposedTotalAmount IS NOT NULL
-                        AND temp.wSupposedTotalCost IS NOT NULL;
-												
-                WITH    cteHotelChangeNumber
+                        AND temp.wSupposedTotalCost IS NOT NULL
+						--AND (wRefNo = @pRefNo OR @pRefNo='');
+
+				-----------Recal BookingRoom-------------
+                IF(@pHotelChangeRidString = '')
+				BEGIN
+					 WITH    cteHotelChangeNumber
                           AS ( SELECT   hc.wAction ,
                                         hc.wRoomBookingRid ,
                                         hc.wNewStartDate ,
@@ -536,15 +585,14 @@ AS
                             OR cteLHC.wTotalCost <> br.wTotalCost
                     ORDER BY 1;
 
-
-				-----------Recal BookingRoom-------------
-                UPDATE  br
-                SET     br.wStartDate = temp.wNewStartDate ,
-                        br.wEndtDate = temp.wNewEndDate ,
-                        br.wTotalAmount = temp.wTotalAmount ,
-                        br.wTotalCost = temp.wTotalCost
-                FROM    dbo.eBookingRoom br
-                        INNER JOIN #TempRecalBookingRoom temp ON br.RowID = temp.wRoomBookingRid; 
+					UPDATE  br
+					SET     br.wStartDate = temp.wNewStartDate ,
+							br.wEndtDate = temp.wNewEndDate ,
+							br.wTotalAmount = temp.wTotalAmount ,
+							br.wTotalCost = temp.wTotalCost
+					FROM    dbo.eBookingRoom br
+							INNER JOIN #TempRecalBookingRoom temp ON br.RowID = temp.wRoomBookingRid; 
+				END
 
 
 				-----------Recal Confirm Payment by eHotelCheckIn-------------
@@ -590,6 +638,7 @@ AS
                         hc.wAmountChange = temp.wSupposedTotalAmount ,
                         hc.wCostChange = temp.wSupposedTotalCost
                 FROM    dbo.eHotelChange hc
+						INNER JOIN @HotelChangeRidVariableTable hcrvt ON hcrvt.wHotelChangeRid = hc.RowID
                         INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
                         INNER JOIN dbo.eBooking b ON b.RowID = br.wBookingRid
                         INNER JOIN #TempRecalConfirmPaymentByAllotmentHotelDaily temp ON hc.RowID = temp.RowID
@@ -599,8 +648,8 @@ AS
                               OR hc.wTotalCost <> temp.wSupposedTotalCost
                               OR hc.wAmountChange <> temp.wSupposedTotalAmount
                               OR hc.wCostChange <> temp.wSupposedTotalCost
-                            );
-
+                            )
+						--AND (wRefNo = @pRefNo OR @pRefNo='');
             END;
 
         IF OBJECT_ID('tempdb..#TempRecalHotelChange') IS NOT NULL

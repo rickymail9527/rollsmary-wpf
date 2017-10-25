@@ -53,14 +53,20 @@ namespace RollsMary.UnitTest {
                 if (_newDirectory)
                     Directory.CreateDirectory(_path);
 
+                string _allText = File.ReadAllText(_path + "\\TestSteps.txt");
+                _allText = _allText.Replace("</div>", "");
+                File.WriteAllText(_path + "\\TestSteps.txt", _allText);
+
                 using (StreamWriter _streamWriter = new StreamWriter(_path + "\\TestSteps.txt", currStepType != FLOW_STEP_TYPE.BEGIN)) {
                     _streamWriter.Flush();
 
                     if (_streamWriter.BaseStream.Length == 0) {
                         if (!string.IsNullOrEmpty(flowchart))
                             _streamWriter.WriteLine(flowchart);
-                        else
+                        else {
+                            _streamWriter.WriteLine("<div class=\"mermaid\">");
                             _streamWriter.WriteLine("graph TD");
+                        }
                     }
 
                     //Update flowchart steps
@@ -77,6 +83,8 @@ namespace RollsMary.UnitTest {
                             _streamWriter.WriteLine("style error_case " + Constant.NODE_ERROR_MSG);
                         }
                     }
+
+                    _streamWriter.WriteLine("</div>");
                 }
             } catch (Exception ex) {
             }
@@ -94,9 +102,15 @@ namespace RollsMary.UnitTest {
                 if (_newDirectory)
                     Directory.CreateDirectory(_path);
 
+                string _allText = File.ReadAllText(_path + "\\TestSteps.txt");
+                _allText = _allText.Replace("</div>", "");
+                File.WriteAllText(_path + "\\TestSteps.txt", _allText);
+
                 using (StreamWriter _streamWriter = new StreamWriter(_path + "\\TestSteps.txt", currStepType != FLOW_STEP_TYPE.BEGIN)) {
-                    if (_streamWriter.BaseStream.Length == 0)
-                        _streamWriter.WriteLine("graph TD");
+                    if (_streamWriter.BaseStream.Length == 0) {
+                        _streamWriter.WriteLine("<div class=\"mermaid\">");
+                        _streamWriter.WriteLine("graph TD");                        
+                    }
 
                     string _route = preStep + ((preStepType == FLOW_STEP_TYPE.BEGIN || preStepType == FLOW_STEP_TYPE.END) ? "(" : (preStepType == FLOW_STEP_TYPE.DECISION) ? "{" : "[")
                     + preStep
@@ -107,6 +121,8 @@ namespace RollsMary.UnitTest {
                     + ((currStepType == FLOW_STEP_TYPE.BEGIN || currStepType == FLOW_STEP_TYPE.END) ? ")" : (currStepType == FLOW_STEP_TYPE.DECISION) ? "}" : "]");
 
                     _streamWriter.WriteLine(_route);
+
+                    _streamWriter.WriteLine("</div>");
                 }
             } catch (Exception ex) {
             }
@@ -123,10 +139,10 @@ namespace RollsMary.UnitTest {
             return _rtnDict;
         }
 
-        public static List<string> CompareTypeToStoredProcedureResultSet(Dictionary<string, Type> typeDict, List<ResultSetModel> resultSetDataTable, List<string> ignoredColumnName) {           
+        public static List<string> CompareTypeToStoredProcedureResultSet(Dictionary<string, Type> typeDict, List<ResultSetModel> resultSetDataTable, List<string> ignoredColumnName) {
             List<string> _resultSetColList = resultSetDataTable.Select(s => s.wColumnName).ToList();
             List<string> _mismatchColList = typeDict.Keys.Select(s => s).Where(w => !_resultSetColList.Contains(w) && !ignoredColumnName.Contains(w)).ToList();
-            
+
             return _mismatchColList;
         }
     }

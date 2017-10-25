@@ -6,7 +6,7 @@
              mc:Ignorable="d" 
              xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base" 
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"   
              xmlns:helper="clr-namespace:RollsMary.Base.Helpers;assembly=RollsMary.Base"
              xmlns:pwd="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
@@ -17,6 +17,7 @@
              xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
              Width="auto" Height="auto">
     <local:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <opt:TableTypeLst x:Key="TableTypeLst" />
         <Style x:Key="RightAlignStyle" TargetType="TextBlock">
             <Setter Property="TextAlignment" Value="Right" />
@@ -155,7 +156,7 @@
                                    Visibility="{Binding VisDgCurrList}" Margin="5,0,0,5" >
                             <b:ListViewEx.View>
                                 <GridView>
-                                    <GridViewColumn Header="" DisplayMemberBinding="{Binding wTableType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={StaticResource TableTypeLst}}" Width="Auto">
+                                    <GridViewColumn Header="" DisplayMemberBinding="{Binding wTableType, Converter={StaticResource OptionConverter}, ConverterParameter={StaticResource TableTypeLst}}" Width="Auto">
 
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtCurrencyCode}" DisplayMemberBinding="{Binding wCurrCode}" Width="100" >
@@ -232,7 +233,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wCageCName}" DisplayMemberBinding="{Binding wCageCName}">
+                                    <GridViewColumn Header="{x:Static lang:DbLang.wCageCName}" DisplayMemberBinding="{Binding wCompCName}">
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtChip}" DisplayMemberBinding="{Binding wShowType_Display}" Width="50" >
                                     </GridViewColumn>
@@ -240,7 +241,7 @@
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtTableCurrency}" DisplayMemberBinding="{Binding wChipCode}" Width="80" >
                                     </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" >
+                                    <GridViewColumn Header="{x:Static lang:DbLang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" >
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:DbLang.wRolling_10K}" DisplayMemberBinding="{Binding w_TotalRoll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                     </GridViewColumn>
@@ -260,7 +261,7 @@
                                             <DataTemplate>
                                                 <StackPanel Margin="3">
                                                     <!--<ctc:NumericUpDownEx Value="{Binding wCommRate, StringFormat='#,##0', Mode=TwoWay}" Minimum="0" Maximum="200" LostFocus="gdtCommRate_LostFocus"  ValueChanged="gdtCommRate_ValueChanged" />-->
-                                                    <TextBox Text="{Binding wCommRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_THREE}, Mode=TwoWay}" IsEnabled="{Binding wIsEnableCommRate , Converter={StaticResource CharYOrNToBoolConverter}}">
+                                                    <TextBox Text="{Binding wCommRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_THREE}, Mode=TwoWay}" IsEnabled="{Binding wIsEnableCommRate , Converter={converter:BoolYNConverter}}">
                                                         <i:Interaction.Triggers>
                                                             <i:EventTrigger EventName="LostFocus">
                                                                 <i:InvokeCommandAction 
@@ -282,7 +283,7 @@
                                         <GridViewColumn.CellTemplate >
                                             <DataTemplate>
                                                 <StackPanel Margin="3">
-                                                    <TextBox Text="{Binding wCommRate_MI, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_THREE}, Mode=TwoWay}" IsEnabled="{Binding wIsEnableCommRate , Converter={StaticResource CharYOrNToBoolConverter}}" >
+                                                    <TextBox Text="{Binding wCommRate_MI, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_THREE}, Mode=TwoWay}" IsEnabled="{Binding wIsEnableCommRate , Converter={converter:BoolYNConverter}}" >
                                                         <i:Interaction.Triggers>
                                                             <i:EventTrigger EventName="LostFocus">
                                                                 <i:InvokeCommandAction 
@@ -318,7 +319,7 @@
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtTableCurrency}" DisplayMemberBinding="{Binding wChipCode}" Width="70" >
                                     </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCustomerCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" >
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCustomerCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" >
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:DbLang.wCommRate}" Width="Auto" >
                                         <GridViewColumn.CellTemplate >
@@ -380,7 +381,7 @@
                                     -->
                                     <GridViewColumn Header="{x:Static lang:Lang.txtLocation}" DisplayMemberBinding="{Binding wLocationName}" Width="100">
                                     </GridViewColumn>                                  
-                                    <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}">
+                                    <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}">
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:DbLang.wRolling_10K}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                     </GridViewColumn>                                   

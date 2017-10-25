@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
@@ -98,7 +99,7 @@ namespace CRM.Master.ViewModel {
             set {
                 Set(() => SelectedCity, ref __selectedCity, value);
                 if (AirportResultData != null) {
-                    AirportResultData.wCityCode = value != null ? value.Key : string.Empty;
+                    AirportResultData.wCity = value != null ? value.Key : string.Empty;
                 }
             }
         }
@@ -141,9 +142,8 @@ namespace CRM.Master.ViewModel {
                     AirportResultData.wEName = _getAirportResult.wEName;
                     AirportResultData.wCode = _getAirportResult.wCode;
                     AirportResultData.wCity = _getAirportResult.wCity;
-                    AirportResultData.wCityCode = _getAirportResult.wCityCode;
-                    if (AirportCityLst != null && AirportCityLst.Count > 0 && AirportResultData.wCityCode != null) {
-                        SelectedCity = AirportCityLst.Where(obj => obj.Key == AirportResultData.wCityCode).FirstOrDefault();
+                    if (AirportCityLst != null && AirportCityLst.Count > 0 && AirportResultData.wCity != null) {
+                        SelectedCity = AirportCityLst.Where(obj => obj.Key == AirportResultData.wCity).FirstOrDefault();
                     }
                     AirportResultData.wRemark = _getAirportResult.wRemark;
                     SequenceNo = _getAirportResult.wSeqNo;
@@ -194,7 +194,7 @@ namespace CRM.Master.ViewModel {
             } else if (string.IsNullOrEmpty(AirportResultData.wCode) || AirportResultData.wCode.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAirport, " " + Lang.wCode)));
                 return false;
-            } else if (string.IsNullOrEmpty(AirportResultData.wCityCode)) {
+            } else if (string.IsNullOrEmpty(AirportResultData.wCity)) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wAirport, " " + Lang.msgCityError)));
                 return false;
             } else if (AirportResultData.wStatus == null) {
@@ -242,7 +242,7 @@ namespace CRM.Master.ViewModel {
                     wCName = AirportResultData.wCName,
                     wEName = AirportResultData.wEName,
                     wCode = AirportResultData.wCode,
-                    wCity = AirportResultData.wCityCode,
+                    wCity = AirportResultData.wCity,
                     wRemark = string.IsNullOrEmpty(AirportResultData.wRemark) ? string.Empty : AirportResultData.wRemark,
                     wSeqNo = (int)SequenceNo,
                     wStatus = AirportResultData.wStatus,
@@ -259,9 +259,11 @@ namespace CRM.Master.ViewModel {
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 SetAirportRp _setAirportRp = __repository.SetAirport(rt, ParamIn.bActionType);
-                if (_setAirportRp.msg == "OK")
+                if (_setAirportRp.msg == "OK") {
+                    //机场更新 static AirportList 要重新Load 更新 AirportList
+                    Common.AirportList = null;
                     ShowMessage(DialogType.Information, string.Format("{0} {1} - {2}", "Airport ", ParamIn.bActionType.ToString(), Lang.Msg_SaveSuccess));
-                else
+                } else
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Airport ", ParamIn.bActionType.ToString(), _setAirportRp.msg));
 
             } catch (Exception ex) {
@@ -309,7 +311,7 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         private bool CompareAirportDtl() {
-            if (_oldGetAirportResult.wCityCode != AirportResultData.wCityCode)
+            if (_oldGetAirportResult.wCity != AirportResultData.wCity)
                 return true;
             else if (_oldGetAirportResult.wCode != AirportResultData.wCode)
                 return true;
@@ -341,9 +343,6 @@ namespace CRM.Master.ViewModel {
 
             try {
                 GetAirportRt _rt = new GetAirportRt() {
-                    pwCode = "",
-                    pwName = "",
-                    pwCity = "",
                     pLangcd = LoginInfo.wUsrSysLang,
                     bPageNum = 1,
                     bPageSize = 9999

@@ -3197,6 +3197,9 @@ namespace RollsMary.Base.IVRService {
         private string pRequestAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool pSC_ON_OFFField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3377,6 +3380,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pRequestAgentCodeInField, value) != true)) {
                     this.pRequestAgentCodeInField = value;
                     this.RaisePropertyChanged("pRequestAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool pSC_ON_OFF {
+            get {
+                return this.pSC_ON_OFFField;
+            }
+            set {
+                if ((this.pSC_ON_OFFField.Equals(value) != true)) {
+                    this.pSC_ON_OFFField = value;
+                    this.RaisePropertyChanged("pSC_ON_OFF");
                 }
             }
         }

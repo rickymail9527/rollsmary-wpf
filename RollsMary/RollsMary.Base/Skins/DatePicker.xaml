@@ -161,113 +161,104 @@
         </Style.Triggers>
     </Style>
 
+    <Style x:Key="CRM_DatePickerStyle" TargetType="{x:Type DatePicker}">
+        <Setter Property="MinWidth" Value="100" />
+        <!--<Setter Property="Background" Value="{StaticResource TransparentBrush}" />-->
+        <Setter Property="Margin" Value="0,0,5,0"/>
+        <Setter Property="CalendarStyle" Value="{StaticResource {x:Type Calendar}}" />
+        <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}" />
+        <Setter Property="FontSize" Value="{Binding RelativeSource={RelativeSource Self}, Path=(params:General.TextFontSize), Mode=OneWay}" />
+        <Setter Property="FontStretch" Value="Medium" />
+        <Setter Property="FontStyle" Value="Normal" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType" />
+        <Setter Property="RenderOptions.ClearTypeHint" Value="Enabled" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource {x:Static SystemParameters.FocusVisualStyleKey}}" />
+        <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst" />
+        <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="{Binding RelativeSource={RelativeSource Self}, Path=(params:General.DefaultPadding), Mode=OneWay}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="IsTodayHighlighted" Value="True" />
+        <Setter Property="MinWidth" Value="160" />
+        <Setter Property="SelectedDateFormat" Value="Short" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DatePicker}">
+                    <Border BorderBrush="LightGray" Background="{StaticResource TransparentBrush}" BorderThickness="1" CornerRadius="5,5,5,5">
+                        <Grid x:Name="PART_Root"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                            <DatePickerTextBox x:Name="PART_TextBox" Style="{StaticResource DatePickerTextBoxStyle}"
+                                           Background="{TemplateBinding Background}"
+                                           BorderBrush="{TemplateBinding BorderBrush}"
+                                           BorderThickness="0"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           Focusable="{TemplateBinding Focusable}"
+                                           HorizontalContentAlignment="Stretch" />
+                            <Button x:Name="PART_Button"
+                                Focusable="True"
+                                HorizontalAlignment="Right"
+                                MinWidth="20"
+                                Padding="5,0,5,0" Style="{StaticResource FlatButtonStyle}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="{x:Type Button}">
+                                        <Border
+                                        x:Name="border"
+                                        Background="Transparent"
+                                        CornerRadius="2">
+                                            <ContentPresenter
+                                            Margin="5,5,5,5"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            TextElement.FontWeight="Light">
+                                                <ContentPresenter.Content>
+                                                    <TextBlock
+                                                    FontSize="16"
+                                                    Foreground="{StaticResource CRMBrush}"
+                                                    Style="{DynamicResource FontAwesome}"
+                                                    Text="&#xf073;" />
+                                                </ContentPresenter.Content>
+                                            </ContentPresenter>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Cursor" Value="Hand" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Popup x:Name="PART_Popup"
+                               AllowsTransparency="True"
+                               Placement="Bottom"
+                               PlacementTarget="{Binding ElementName=PART_TextBox}"
+                               StaysOpen="False" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="SelectedDateFormat" Value="Short">
+                <Setter Property="MinWidth" Value="110" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="BorderBrush" Value="{StaticResource DisabledBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource DisabledBrush}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <Style x:Key="TransparentDatePickerStyle" BasedOn="{StaticResource {x:Type DatePicker}}" TargetType="{x:Type DatePicker}">
         <Setter Property="Background" Value="{StaticResource TransparentBrush}" />
         <Setter Property="BorderThickness" Value="0" />
     </Style>
 
-    <!--<Style TargetType="{x:Type local:TimePicker}">
-        <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
-        <Setter Property="BorderThickness" Value="1,1,0,1" />
-        <Setter Property="Focusable" Value="False" />
-        <Setter Property="Foreground" Value="Black" />
-        <Setter Property="HorizontalContentAlignment" Value="Right" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="TextAlignment" Value="Right" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type local:TimePicker}">
-                    <Grid x:Name="root">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <local:ButtonSpinner x:Name="PART_Spinner"
-                                       IsTabStop="False"
-                                       Background="{TemplateBinding Background}"
-                                       BorderBrush="{TemplateBinding BorderBrush}"
-                                       BorderThickness="{TemplateBinding BorderThickness}"
-                                       HorizontalContentAlignment="Stretch"
-                                       VerticalContentAlignment="Stretch"
-                                       AllowSpin="{TemplateBinding AllowSpin}"
-                                       ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}">
-                            <local:WatermarkTextBox x:Name="PART_TextBox"
-                                             BorderThickness="0"
-                                             Background="Transparent"
-                                             FontFamily="{TemplateBinding FontFamily}"
-                                             FontSize="{TemplateBinding FontSize}"
-                                             FontStretch="{TemplateBinding FontStretch}"
-                                             FontStyle="{TemplateBinding FontStyle}"
-                                             FontWeight="{TemplateBinding FontWeight}"
-                                             Foreground="{TemplateBinding Foreground}"
-                                             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                             VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                             IsUndoEnabled="{Binding IsUndoEnabled, RelativeSource={RelativeSource TemplatedParent}}"
-                                             MinWidth="20"
-                                             AcceptsReturn="False"
-                                             Padding="{TemplateBinding Padding}"
-                                             TextAlignment="{TemplateBinding TextAlignment}"
-                                             TextWrapping="NoWrap"
-                                             Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}"
-                                             TabIndex="{TemplateBinding TabIndex}"
-                                             Watermark="{TemplateBinding Watermark}"
-                                             WatermarkTemplate="{TemplateBinding WatermarkTemplate}" />
-                        </local:ButtonSpinner>
-                        <ToggleButton x:Name="_timePickerToggleButton"
-                                Grid.Column="1"
-                                Background="White"
-                                Focusable="False"
-                                IsChecked="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}}"
-                                IsHitTestVisible="{Binding IsOpen, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource InverseBoolConverter}}"
-                                IsEnabled="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource InverseBoolConverter}}" />
-                        <Popup x:Name="PART_Popup"
-                         IsOpen="{Binding IsChecked, ElementName=_timePickerToggleButton}"
-                         AllowsTransparency="True"
-                         StaysOpen="False">
-                            <Border BorderThickness="1"
-                             MinWidth="{Binding ActualWidth, ElementName=root}"
-                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                             Background="White"
-                             BorderBrush="LightGray">
-                                <Grid>
-                                    <b:ListBoxEx x:Name="PART_TimeListItems"
-                                    BorderThickness="0"
-                                    DisplayMemberPath="Display"
-                                    SnapsToDevicePixels ="true" 
-                                    OverridesDefaultStyle ="true"
-                                    ScrollViewer.HorizontalScrollBarVisibility="Auto" 
-                                    ScrollViewer.VerticalScrollBarVisibility="Auto" 
-                                    ScrollViewer.CanContentScroll="true" />
-                                </Grid>
-                            </Border>
-                        </Popup>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <MultiDataTrigger>
-                            <MultiDataTrigger.Conditions>
-                                <Condition Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}"
-                                   Value="False" />
-                                <Condition Binding="{Binding AllowTextInput, RelativeSource={RelativeSource Self}}"
-                                   Value="False" />
-                            </MultiDataTrigger.Conditions>
-                            <Setter Property="IsReadOnly"
-                             Value="True"
-                             TargetName="PART_TextBox" />
-                        </MultiDataTrigger>
-                        <DataTrigger Binding="{Binding IsReadOnly, RelativeSource={RelativeSource Self}}"
-                               Value="True">
-                            <Setter Property="IsReadOnly"
-                             Value="True"
-                             TargetName="PART_TextBox" />
-                        </DataTrigger>
-                        <Trigger Property="IsEnabled"
-                           Value="False">
-                            <Setter Property="Foreground"
-                             Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>-->
 </ResourceDictionary>

@@ -4,7 +4,7 @@
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-            xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
             xmlns:opts="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share" 
             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
@@ -82,13 +82,13 @@
                         <GridViewColumn Header="{x:Static lang:DbLang.wName}" DisplayMemberBinding="{Binding wTitleField}">
                         </GridViewColumn>
 
-                        <GridViewColumn  Header="{x:Static lang:DbLang.wStatus}" DisplayMemberBinding="{Binding wActiveField,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opts:LocationGrpStatusLst.Options}}">
+                        <GridViewColumn  Header="{x:Static lang:DbLang.wStatus}" DisplayMemberBinding="{Binding wActiveField,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opts:LocationGrpStatusLst.Options}}">
                         </GridViewColumn>
 
                         <GridViewColumn Header="{x:Static lang:DbLang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCNameField}">
                         </GridViewColumn>
 
-                        <GridViewColumn Header="{x:Static lang:DbLang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDtField, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
+                        <GridViewColumn Header="{x:Static lang:DbLang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDtField, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
                         </GridViewColumn>
                     </GridView>
                 </b:ListViewEx.View>

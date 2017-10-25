@@ -30,6 +30,7 @@ namespace CRM.Share.ViewModel.Popup {
         private string __SmsLang = string.Empty;
         private string __langStr = "HKG";
         private Int64 __ReferRid = 0;
+        private string __ReferData = string.Empty;
 
         //private DateTime? __SMSActionDt;
         private string __action = string.Empty;
@@ -274,8 +275,16 @@ namespace CRM.Share.ViewModel.Popup {
                 //------------------------------------------------------
                 LoadTemplateType(__SmsTemplateMainTypeKey);
                 if (ParamIn.bRefNo == "SMS_CRM_HOTELCHANGE") {
-                    _templateType = ((RollsMary.Share.Models.SMS.SetSMSPreviewModel)ParamIn.bData).pExtNo;
+                    if (ParamIn.bData != null) {
+                        _templateType = ((RollsMary.Share.Models.SMS.SetSMSPreviewModel)ParamIn.bData).pExtNo;
+                        __ReferData = ((RollsMary.Share.Models.SMS.SetSMSPreviewModel)ParamIn.bData).pTelNo;
+                    }
                     SelectedTemplateType = _templateType;
+                } else if (ParamIn.bRefNo == "SMS_CRM_ROOMBOOKING") {
+                    if (ParamIn.bData != null) {
+                        __ReferData = ((RollsMary.Share.Models.SMS.SetSMSPreviewModel)ParamIn.bData).pTelNo;
+                    }
+                    SelectedTemplateType = __SmsTemplateType.ToString();
                 } else {
                     SelectedTemplateType = __SmsTemplateType.ToString();
                 }
@@ -362,13 +371,17 @@ namespace CRM.Share.ViewModel.Popup {
             if (ParamIn.bRefNo == "SMS_CRM_HOTELCHANGE") {
                 _smsModel.SMSType = SMSTemplateType.SMS_CRM_HOTELCHANGE;
                 _smsModel.pExtNo = SelectedTemplateType.Replace("SMS_CRM_HOTELCHANGE_", "");
+                _smsModel.pGuid = ParamIn.bGuid;
+                _smsModel.pRefNoBPlay = __ReferData;
+
             } else if (ParamIn.bRefNo == "SMS_CRM_AIRTICKETCLIENT" || ParamIn.bRefNo == "SMS_CRM_HELICLIENT") {
                 _smsModel.SMSType = SelectedTemplateType;
                 _smsModel.pExtNo = ParamIn.bType;
-                _smsModel.pGuid = (string) ParamIn.bData;            
+                _smsModel.pGuid = (string)ParamIn.bData;
             } else {
                 _smsModel.SMSType = SelectedTemplateType;      //  __SmsTemplateType;
                 _smsModel.pGuid = ParamIn.bGuid;
+                _smsModel.pRefNoBPlay = __ReferData;
             }
 
             _smsModel.MainCompNo = LoginInfo.wCompMainNo;
@@ -398,40 +411,44 @@ namespace CRM.Share.ViewModel.Popup {
             //-----------------------------------------------
 
             smsModelList.Add(_smsModel);
-            var _smsList = BaseSetSMSCRMSync(smsModelList);
-            IList _SMSResultList = (IList)(_smsList);
-            if (_SMSResultList.Count > 0 && _SMSResultList[0] is RollsMary.Share.Models.SMS.SMSResultModel) {
-                RollsMary.Share.Models.SMS.SMSResultModel _sms = (RollsMary.Share.Models.SMS.SMSResultModel)_SMSResultList[0];
+            try {
+                var _smsList = BaseSetSMSCRMSync(smsModelList);
+                IList _SMSResultList = (IList)(_smsList);
+                if (_SMSResultList.Count > 0 && _SMSResultList[0] is RollsMary.Share.Models.SMS.SMSResultModel) {
+                    RollsMary.Share.Models.SMS.SMSResultModel _sms = (RollsMary.Share.Models.SMS.SMSResultModel)_SMSResultList[0];
 
-                // insert for first Time
-                if (string.IsNullOrEmpty(__agentCodeIn))
-                    __agentCodeIn = _sms.wAgentCodeIn;
+                    // insert for first Time
+                    if (string.IsNullOrEmpty(__agentCodeIn))
+                        __agentCodeIn = _sms.wAgentCodeIn;
 
-                if (string.IsNullOrEmpty(wExtraNumber))
-                    wExtraNumber = _sms.wTelNo;
+                    if (string.IsNullOrEmpty(wExtraNumber))
+                        wExtraNumber = _sms.wTelNo;
 
-                // Show Warning By Flag 
-                //----------------------------------------------------------------------------------
-                GetAgentSMSPreferenceRp _rp = __repository.GetAgentSMSPreference(new GetAgentSMSPreferenceRt() { pAgentCodeIn = __agentCodeIn, pSmsType = SelectedTemplateType });
-                if (_rp != null && _rp.wRecordCount > 0) {
-                    if (_rp.wLst != null && _rp.wLst.FirstOrDefault().wIsIgnore == 'Y') {
-                        IsVisWarningMsg = Visibility.Visible;
+                    // Show Warning By Flag 
+                    //----------------------------------------------------------------------------------
+                    GetAgentSMSPreferenceRp _rp = __repository.GetAgentSMSPreference(new GetAgentSMSPreferenceRt() { pAgentCodeIn = __agentCodeIn, pSmsType = SelectedTemplateType });
+                    if (_rp != null && _rp.wRecordCount > 0) {
+                        if (_rp.wLst != null && _rp.wLst.FirstOrDefault().wIsIgnore == 'Y') {
+                            IsVisWarningMsg = Visibility.Visible;
+                        } else {
+                            IsVisWarningMsg = Visibility.Collapsed;
+                        }
                     } else {
                         IsVisWarningMsg = Visibility.Collapsed;
                     }
-                } else {
-                    IsVisWarningMsg = Visibility.Collapsed;
+                    //-----------------------------------
+
+
+                    wMessage = _sms.wMessage;
+                    GetAgentByAgentCodeResult _agent = new GetAgentByAgentCodeResult();
+                    _agent.wCName = _sms.wAgentCName;
+                    _agent.wEName = _sms.wAgentEName;
+                    _agent.wAgentCodeIn = _sms.wAgentCodeIn;
+                    _agent.wAgentCode = _sms.wAgentCode;
+                    _agent.wTelSMS = _sms.wTelNo;
                 }
-                //-----------------------------------
-
-
-                wMessage = _sms.wMessage;
-                GetAgentByAgentCodeResult _agent = new GetAgentByAgentCodeResult();
-                _agent.wCName = _sms.wAgentCName;
-                _agent.wEName = _sms.wAgentEName;
-                _agent.wAgentCodeIn = _sms.wAgentCodeIn;
-                _agent.wAgentCode = _sms.wAgentCode;
-                _agent.wTelSMS = _sms.wTelNo;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgErrSMS + ex.Message);
             }
         }
 

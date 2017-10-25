@@ -65,7 +65,7 @@
                                             <Button
                                                 Command="{Binding Path=DataContext.sendSMS, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                 CommandParameter="{Binding}"
-                                                IsEnabled="{Binding wDepartureCityCd, Converter={StaticResource IsStrNotNullConverter}}"
+                                                IsEnabled="{Binding wDepartureCityCd, Converter={convert:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}"
                                                 Style="{StaticResource ButtonStyle_ListView_SMS}" />
                                         </StackPanel>
                                     </DataTemplate>
@@ -86,7 +86,7 @@
                             <!--  扣數戶口名稱  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryAgentCodeByName}" />
                             <!--  要求部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
                             <!--  要求同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wReqUserRidByCName}" Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" />
                             <!--  代訂人名稱  -->
@@ -96,7 +96,9 @@
                             <!--  預訂類型  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wFlightType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='AIR_TICKET_TYPE'}" Header="{x:Static lang:Lang.txtQueryFlightType}" />
                             <!--  第一程出發地  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryFirstDepartureAirport}">
+                            <!--  自定義的額外屬性，fix匯出的時候無法匯出這列  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartureAirportAndCity}" Header="{x:Static lang:Lang.txtQueryFirstDepartureAirport}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryFirstDepartureAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -108,13 +110,14 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  第一程出發日期/時間  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wFirstTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryFirstTakeOffDt}" />
                             <!--  第一程出發航班  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryFirstDepartFlightNo}" />
                             <!--  第二程/回程目的地  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQuerySecondArrivalAirport}">
+                            <GridViewColumn DisplayMemberBinding="{Binding wSecondArrivalAirportAndCity}" Header="{x:Static lang:Lang.txtQuerySecondArrivalAirport}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQuerySecondArrivalAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -126,7 +129,7 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
                             <!--  第二程/回程出發日期/時間  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wSecondTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQuerySecondTakeOffDt}" />
                             <!--  第二程/回程航班  -->
@@ -148,7 +151,7 @@
                             <!--  要求場館  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRequestedServiceCounter}" Header="{x:Static lang:Lang.txtQueryRequestedServiceCounter}" />
                             <!--  跟進部門  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" />
                             <!--  跟進同事  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                             <!--  消費按金  -->

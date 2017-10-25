@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
              xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
              xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -19,6 +19,7 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl1" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
             <uc:UcBusyCtrl x:Key="BusyCtrl3" />
+            <converter:DecimalMoneyConverter x:Key="DecimalMoneyConverter" />
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top" Name="gHeader" Margin="0,0,0,3">
             <TextBlock x:Name="txtTitle" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"  />
@@ -53,7 +54,7 @@
                             <!--<GridViewColumn DisplayMemberBinding="{Binding wCompCName}"  Header="{x:Static lang:Lang.wComp}"/>-->
                             <GridViewColumn DisplayMemberBinding="{Binding wCageCName}"  Header="{x:Static lang:Lang.wComp}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" Header="{x:Static lang:Lang.wYearMth}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding Path=wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDateTime}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDateTime}"/>
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -65,7 +66,7 @@
                                     </GridViewColumn>-->
                             <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wCName}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wOutAmt, Converter={StaticResource DecimalMoneyConverter}, ConverterParameter=N2}" Header="{x:Static lang:Lang.txtPenaltyRtnAmt}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wPen_RefNo}"  Header="{x:Static lang:Lang.wRefNo}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
@@ -86,7 +87,7 @@
                     <b:ListViewEx.View>
                         <GridView>
                             <GridViewColumn DisplayMemberBinding="{Binding wSettleYearMth}" Header="{x:Static lang:Lang.wYearMth}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding Path=wSettleDateTime, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDateTime}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wSettleDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDateTime}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource DecimalMoneyConverter}, ConverterParameter=N2}"  Header="{x:Static lang:Lang.txtReturnAmount}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                         </GridView>
@@ -139,11 +140,11 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wCName}" Width="100"/>
                             <GridViewColumn CellTemplate="{StaticResource Template_IOURefNo}"  Header="{x:Static lang:Lang.global_txtRefNo}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding Path=wPenaltyStartDate, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"   Header="{x:Static lang:Lang.txtPenaltyDate}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"  Header="{x:Static lang:Lang.wCurrCode}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wPenaltyStartDate, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"   Header="{x:Static lang:Lang.txtPenaltyDate}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"  Header="{x:Static lang:Lang.wCurrCode}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wBFRemain, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtOutstandAmt10K}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wRtnAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Header="{x:Static lang:Lang.txtRtnAmt10K}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding Path=wRtnDate, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"  Header="{x:Static lang:Lang.wRtnDate}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wRtnDate, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"  Header="{x:Static lang:Lang.wRtnDate}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wPenaltyDays, Converter={StaticResource DecimalMoneyConverter}, ConverterParameter=N0}" Header="{x:Static lang:Lang.wPenaltyDay}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wPenaltyRate, Converter={StaticResource DecimalMoneyConverter}, ConverterParameter=N2}" Header="{x:Static lang:Lang.wPenaltyRate}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wInAmt, Converter={StaticResource DecimalMoneyConverter}, ConverterParameter=N2}" Header="{x:Static lang:Lang.txtPenaltyAmt}"/>

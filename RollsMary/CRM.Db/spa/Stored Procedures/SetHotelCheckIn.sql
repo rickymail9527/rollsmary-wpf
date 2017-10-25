@@ -15,7 +15,8 @@ BEGIN
 	SET NOCOUNT ON;
 
 	DECLARE @sThisTableName VARCHAR(50) = 'eHotelCheckIn', @sBeginTranCount INT = 0,@sRecCount INT =0,@sRuningIndex INT = 1,
-	@sRowID BIGINT = 0,@sDocHandle INT,@updatedBy BIGINT=0;
+	@sRowID BIGINT = 0,@sDocHandle INT,@updatedBy BIGINT=0,
+	@sCurrCode CHAR(3);
 
 	SET @sBeginTranCount = @@trancount;
 
@@ -55,6 +56,10 @@ BEGIN
 	SELECT @sRoomBookingStatus=wBookingStatus FROM dbo.eBookingRoom WHERE RowID=@pRoomBookingDetailRid;
 
 	IF ISNULL(@pRoomBookingStatus, '') = '' SET @pRoomBookingStatus = @sRoomBookingStatus;
+
+	SELECT TOP 1 @sCurrCode = br.wCurrCode 
+			FROM dbo.eBookingRoom AS br
+			WHERE br.RowID = @pRoomBookingDetailRid;
 
 	BEGIN TRY
 			-- Try to make the transaction scope as small as possible to reduce locking
@@ -128,7 +133,7 @@ BEGIN
 				   ,wAllotmentGroupRid
 				   ,wRoomNo
 				   ,wBookingDate
-				   ,wCurrCode
+				   ,@sCurrCode
 				   ,wPrice
 				   ,wCost
 				   ,wIncludeBreakfast
@@ -248,21 +253,19 @@ BEGIN
 				BEGIN
 					SET @pErrCode = 999;
 				END;
-			SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
-								  @vCatchErrorMessage);
+			SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
 			
-			IF @sBeginTranCount = 0 BEGIN
-				IF @xstate != 0
-					ROLLBACK;
-				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
-			END
-			ELSE
-				THROW;
-
+			EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+            IF @sBeginTranCount = 0
+            BEGIN
+                IF (@xstate = 1 OR @xstate = -1) AND @@TRANCOUNT > 0
+                    ROLLBACK;					
+            END;
+            ELSE
+                THROW;
 		END CATCH;
 	
 		EXEC sp_xml_removedocument @sDocHandle;
 
 		IF OBJECT_ID('tempdb..#DataSet_SetHotelCheckIn') IS NOT NULL DROP TABLE #DataSet_SetHotelCheckIn;
-
 END;

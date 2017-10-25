@@ -276,6 +276,16 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetUsrSMSTel")]
         string SetUsrSMSTel(SetUsrSMSTelRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompVIPMembershipClub")]
+        GetCompVIPMembershipClubRp GetCompVIPMembershipClub(GetCompVIPMembershipClubRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCompVIPMembershipClub")]
+        string SetCompVIPMembershipClub(SetCompVIPMembershipClubRt pRt);
+
         //[OperationInspectorBehavior]
         //[OperationContract]
         //[WebInvoke(Method = "POST", UriTemplate = "/SetQueProcs")]

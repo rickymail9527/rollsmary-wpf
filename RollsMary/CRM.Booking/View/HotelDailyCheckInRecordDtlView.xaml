@@ -17,7 +17,7 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMStatusConverter x:Key="StatusConverterKey" />
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
-                <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+                
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -114,7 +114,7 @@
                             </TextBlock>
                             <CheckBox
                                 Width="220"
-                                IsChecked="{Binding HotelDailyCheckInResultData.wExtraRoom, Converter={StaticResource CharYOrNToBoolConverter}}"
+                                IsChecked="{Binding HotelDailyCheckInResultData.wExtraRoom, Converter={convert:BoolYNConverter}}"
                                 IsEnabled="False" />
                         </StackPanel>
 
@@ -130,7 +130,7 @@
                             </TextBlock>
                             <CheckBox
                                 Width="220"
-                                IsChecked="{Binding HotelDailyCheckInResultData.wIncludeBreakfast, Converter={StaticResource CharYOrNToBoolConverter}}"
+                                IsChecked="{Binding HotelDailyCheckInResultData.wIncludeBreakfast, Converter={convert:BoolYNConverter}}"
                                 IsEnabled="False" />
                         </StackPanel>
 
@@ -145,7 +145,7 @@
                             </TextBlock>
                             <CheckBox
                                 Width="220"
-                                IsChecked="{Binding HotelDailyCheckInResultData.wExtent, Converter={StaticResource CharYOrNToBoolConverter}}"
+                                IsChecked="{Binding HotelDailyCheckInResultData.wExtent, Converter={convert:BoolYNConverter}}"
                                 IsEnabled="False" />
                         </StackPanel>
 
@@ -161,7 +161,7 @@
                             </TextBlock>
                             <CheckBox
                                 Width="220"
-                                IsChecked="{Binding HotelDailyCheckInResultData.wDismiss, Converter={StaticResource CharYOrNToBoolConverter}}"
+                                IsChecked="{Binding HotelDailyCheckInResultData.wDismiss, Converter={convert:BoolYNConverter}}"
                                 IsEnabled="False" />
                         </StackPanel>
 
@@ -170,6 +170,13 @@
                                 <Run Text="{x:Static lang:Lang.wRoomNo}" />
                             </TextBlock>
                             <TextBlock Style="{StaticResource LabelValueStyle}" Text="{Binding HotelDailyCheckInResultData.wRoomNo}" />
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wUseBlackCardFlag}" />
+                            </TextBlock>
+                            <CheckBox
+                                Width="220"
+                                IsChecked="{Binding HotelDailyCheckInResultData.wUseMemberCard, Converter={convert:BoolYNConverter}}"
+                                IsEnabled="False" />
                         </StackPanel>
 
                         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">

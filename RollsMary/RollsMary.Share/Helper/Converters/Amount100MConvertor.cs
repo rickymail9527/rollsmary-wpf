@@ -9,13 +9,21 @@ namespace RollsMary.Share.Helper.Converters {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
             if (value == null) return "";
             try {
-                if (value is decimal) {
-                    return ((decimal)value) / 100000000;
+                if (parameter == null) {
+                    if (value is decimal) {
+                        return ((decimal)value) / 100000000;
+                    } else
+                        return (double)value / 100000000.0;
+                } else {
+                    int _count = 0;
+                    int.TryParse(parameter.ToString(), out _count);
+                    if (value is decimal) {
+                        return Math.Round((decimal)(value) / 100000000, _count);
+                    } else
+                        return Math.Round((double)(value) / 100000000.0, _count);
                 }
-                else
-                    return (double)value / 100000000.0;
-            }
-            catch (Exception e) {
+
+            } catch (Exception e) {
                 return "";
             }
         }
@@ -29,8 +37,7 @@ namespace RollsMary.Share.Helper.Converters {
                 //}
                 //else
                 //    return (double)value * 10000.0;
-            }
-            catch (Exception e) {
+            } catch (Exception e) {
                 return "";
             }
         }

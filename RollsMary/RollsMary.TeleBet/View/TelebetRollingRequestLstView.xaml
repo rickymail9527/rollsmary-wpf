@@ -74,8 +74,8 @@
                                                     Header="{x:Static lang:Lang.global_txtCustName}"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" 
                                                     Header="{x:Static lang:Lang.wTelbCustomerID}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wChipCode}" DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CounterBalChipCodeTypeOptLst.Options}}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                            <GridViewColumn Header="{x:Static lang:Lang.wChipCode}" DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CounterBalChipCodeTypeOptLst.Options}}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                 Header="{x:Static lang:Lang.wCurrCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAmount,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                 Header="{x:Static lang:Lang.global_txtAmount10k}"/>

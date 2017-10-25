@@ -6,7 +6,7 @@ namespace RollsMary.Data.DataContext.TelebetContext {
         [DataMember]
         public string wIsOutSiteVis {
             get {
-                if ((wSysStage == '2' || wSysStage == '3') || wStatus == 'O') {
+                if ((wSysStage == "202" || wSysStage == "203") || wStatus == 'O') {
                     return "Y";
                 }
 

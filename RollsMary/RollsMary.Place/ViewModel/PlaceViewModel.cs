@@ -1346,7 +1346,30 @@ namespace RollsMary.Place.ViewModel {
 
         private void OnNotifyCommand() {
             try {
-                CreatePopup(typeof(PlaceNotifyApprovalView), "", new ModelBase() { bData = __ucCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : __ucCompanyVM.SelectedCompany.wCompNo }, true);
+                if (LoginInfo.wIsPlaceNotifyTranMD) {
+                    // CreatePopup(typeof(PopUpCustomerTravelMeetUpView), "", new ModelBase() { bData = __ucCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : __ucCompanyVM.SelectedCompany.wCompNo }, true);
+                    ////
+
+
+
+                    //CreatePopupCustom(typeof(PopUpCustomerTravelMeetUpView), this.FunctionCd, new ModelBase() { bData = __ucCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : __ucCompanyVM.SelectedCompany.wCompNo },
+                    //    false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtCustomerTravelMeetUp);
+
+                    //CreatePopupCustom(typeof(PopUpCustomeInfoView), this.FunctionCd, new ModelBase() { bData = __ucCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : __ucCompanyVM.SelectedCompany.wCompNo },
+                    //    false, ActionType.NONE, true, true, true, ScrollBarVisibility.Auto, Lang.txtCustomerTravelMeetUp);
+
+                    //CreatePopupCustom(typeof(PopUpCustomerAddTravelView), this.FunctionCd, new ModelBase() { bData = __ucCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : __ucCompanyVM.SelectedCompany.wCompNo },
+                    //   false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtAddNewCustomerTravel);
+
+                    CreatePopupCustom(typeof(PlaceManagementView), this.FunctionCd, new ModelBase() { bData = __ucCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : __ucCompanyVM.SelectedCompany.wCompNo },
+                       false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtAddNewCustomerTravel);
+
+                } else {
+
+                    CreatePopup(typeof(PlaceNotifyApprovalView), "", new ModelBase() { bData = __ucCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : __ucCompanyVM.SelectedCompany.wCompNo }, true);
+                }
+
+
             } catch (Exception) {
             }
         }

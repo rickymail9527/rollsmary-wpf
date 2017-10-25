@@ -596,6 +596,10 @@ namespace CRM.Booking.Service {
 
         #endregion AirtTicket Details By Order No
 
+        #region Check is RoomNumber existing 
+        GetRoomNoRp CheckRoomNo(GetRoomNoRt pRt);
+        #endregion
+
         GetPassengerDetailsByBookingIdRp GetPassengerDetailsId(GetPassengerDetailsByBookingIdRt pRt);
 
         Task<GetPassengerDetailsByBookingIdRp> GetPassengerDetailsIdAsync(GetPassengerDetailsByBookingIdRt pRt);
@@ -684,5 +688,7 @@ namespace CRM.Booking.Service {
         Task<GetServiceCounterRp> GetServiceCounterAsync(GetServiceCounterRt GetServiceCounterRt);
         GetServiceCounterRp GetServiceCounter(GetServiceCounterRt GetServiceCounterRt);
         GetAssignedRoomTaskSheetLstRp GetAssignedRoomTaskSheetLst(GetAssignedRoomTaskSheetLstRt pRt);
+
+        GetHotelCheckInLstByHotelChangeRidRp GetHotelCheckInLstByHotelChangeRid(GetHotelCheckInLstByHotelChangeRidRt pRt);
     }
 }

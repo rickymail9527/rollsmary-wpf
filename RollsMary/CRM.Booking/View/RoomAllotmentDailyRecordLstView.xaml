@@ -31,6 +31,7 @@
                 <DockPanel.Resources>
                     <convert:CRMStatusConverter x:Key="StatusConverterKey" />
                     <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
+                    <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 </DockPanel.Resources>
                 <b:ListViewEx
                     x:Name="lvRoomAllotmentDailyRecord"
@@ -105,7 +106,7 @@
                                 Header="{x:Static lang:Lang.wPriceOfBreakfast}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wStatus"
-                                DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}"
+                                DisplayMemberBinding="{Binding wAllotmentStatus, Converter={StaticResource CRMLookupConverterKey},ConverterParameter='ROOM_BOOKING_STATUS'}"
                                 Header="{x:Static lang:Lang.wStatus}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
                             <GridViewColumn

@@ -94,6 +94,8 @@
 
 
 
+
+
 GO
 
 
@@ -157,4 +159,14 @@ GO
 GO
 CREATE NONCLUSTERED INDEX [PI_eBookingRoom_01]
     ON [dbo].[eBookingRoom]([wHotelBookingRid] ASC, [wStatus] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_03]
+    ON [dbo].[eBookingRoom]([wOrderNo] ASC, [wStatus] ASC, [wStartDate] ASC, [wEndtDate] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_02]
+    ON [dbo].[eBookingRoom]([wRoomNo] ASC, [wStatus] ASC, [wStartDate] ASC, [wEndtDate] ASC);
 

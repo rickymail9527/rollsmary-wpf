@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -17,6 +18,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 
 namespace CRM.Master.ViewModel {
     public sealed class WorkLogLstViewModel : MvvmObserver {
@@ -335,7 +337,7 @@ namespace CRM.Master.ViewModel {
                     pFromDate = __fromDateKey,
                     pToDate = __toDateKey,
                     pTaskSheetStatusXML = __taskSheetStatusXMLKeys.ToArray(),
-                    pSort = null,
+                    pSort = SortedCustomQueryColumn,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageSize = this.PageBarDataContext.PageSize,
                     bPageNum = this.PageBarDataContext.PageNum,
@@ -361,6 +363,40 @@ namespace CRM.Master.ViewModel {
             } finally {
                 this.IsBusy = false;
             }
+        }
+        private async Task<GetTaskSheetLstResult[]> LoadWorkLog(int pageNum, int pageSize) {
+            var request = new GetWorkLogRt() {
+                pDeptCd = __deptCdKey,
+                pCounterRidXML = __counterRidXMLKeys.ToArray(),
+                pRelatedAgentCodeIn = __relatedAgentCodeInKey,
+                pFromDate = __fromDateKey,
+                pToDate = __toDateKey,
+                pTaskSheetStatusXML = __taskSheetStatusXMLKeys.ToArray(),
+                pSort = null,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bPageSize = pageSize,
+                bPageNum = pageNum,
+            };
+
+            try {
+                var response = await repository.GetWorkLogAsync(request);
+
+                if (response.msg == "OK") {
+                    if (response.wRecordCount > 0) {
+                        var list = response.wLst;
+
+                        return list;
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + response.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+
+            return null;
         }
 
         //get task sheet related info
@@ -863,6 +899,21 @@ namespace CRM.Master.ViewModel {
             }
         }
         #endregion
+        #endregion
+
+        #region 匯出全部
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+
+            var list = await this.LoadWorkLog(1, int.MaxValue);
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetTaskSheetLstResult>(pListView as ListView, list);
+            }
+
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
         #endregion
     }
 }

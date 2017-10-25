@@ -1,20 +1,21 @@
-﻿<local:BaseCore  x:Class="RollsMary.Base.View.UserControls.UcMthEndFxRateView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:RollsMary.Base.View"
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:ignore="http://www.ignore.com"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-        xmlns:design="clr-namespace:RollsMary.Base.Design"
-        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
-        xmlns:base="clr-namespace:RollsMary.Base"
-        mc:Ignorable="d ignore">
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcMthEndFxRateView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:base="clr-namespace:RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    mc:Ignorable="d ignore">
 
     <Grid>
         <Grid.Resources>
@@ -24,55 +25,101 @@
             <StackPanel Orientation="Vertical">
                 <!--<TextBlock Text="{Binding wDateShiftText}" Style="{StaticResource LabelStyle}" />-->
                 <StackPanel Orientation="Horizontal" Visibility="{Binding VisYearMth}">
-                    <TextBlock Text="{Binding wYearMthText}" Style="{StaticResource LabelStyle}" />
-                    <ComboBox MinWidth="80" SelectedValue="{Binding wYear}" ItemsSource="{Binding YearLstResult}" DisplayMemberPath="Title" SelectedValuePath="Key"
-                          IsEnabled="{Binding wIsEnabled}" />
-                    <ComboBox MinWidth="40" SelectedValue="{Binding wMonth}" ItemsSource="{Binding MonthLstResult}" DisplayMemberPath="Title" SelectedValuePath="Key" 
-                          IsEnabled="{Binding wIsEnabled}" Margin="10,0,0,0" />
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wYearMthText}" />
+                    <ComboBox
+                        MinWidth="80"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding wIsEnabled}"
+                        ItemsSource="{Binding YearLstResult}"
+                        SelectedValue="{Binding wYear}"
+                        SelectedValuePath="Key" />
+                    <ComboBox
+                        MinWidth="40"
+                        Margin="10,0,0,0"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding wIsEnabled}"
+                        ItemsSource="{Binding MonthLstResult}"
+                        SelectedValue="{Binding wMonth}"
+                        SelectedValuePath="Key" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisComboCurrency}"/>
-                    <ComboBox x:Name="cbCurrency" ItemsSource="{x:Static opt:CurrCodeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key"  Width="120" Margin="0,0,10,5" IsEnabled="{Binding IsCurrCodeEnable}"
-                              SelectedValue="{Binding wCurrCode,Mode=TwoWay}" Visibility="{Binding VisComboCurrency}">
-                    </ComboBox>
-                    <Button x:Name="btnSearch" Margin="5,0,0,0" Padding="2" Command="{Binding SearchCommand}" MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center" IsEnabled="{Binding wIsEnabled}"  Visibility="{Binding VisSeachBtn}">
-                        <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+                    <TextBlock
+                        Style="{StaticResource LabelStyle}"
+                        Text="{x:Static lang:Lang.wCurrCode}"
+                        Visibility="{Binding VisComboCurrency}" />
+                    <ComboBox
+                        x:Name="cbCurrency"
+                        Width="120"
+                        Margin="0,0,10,5"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding IsCurrCodeEnable}"
+                        ItemsSource="{x:Static opt:CurrCodeLst.Options}"
+                        SelectedValue="{Binding wCurrCode, Mode=TwoWay}"
+                        SelectedValuePath="Key"
+                        Visibility="{Binding VisComboCurrency}" />
+                    <Button
+                        x:Name="btnSearch"
+                        MinWidth="24"
+                        Margin="5,0,0,0"
+                        Padding="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding SearchCommand}"
+                        IsEnabled="{Binding wIsEnabled}"
+                        Visibility="{Binding VisSeachBtn}">
+                        <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
                     </Button>
-                    <Button Content="{x:Static lang:Lang.global_btnSave}" Command="{Binding SaveCommand}" IsEnabled="{Binding IsSalCreEnalble}" Padding="2" MinWidth="80" IsTabStop="False" VerticalAlignment="Center" HorizontalAlignment="Center"  Margin="5,0,0,0"/>
+                    <Button
+                        MinWidth="80"
+                        Margin="5,0,0,0"
+                        Padding="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding SaveCommand}"
+                        Content="{x:Static lang:Lang.global_btnSave}"
+                        IsEnabled="{Binding IsSalCreEnalble}"
+                        IsTabStop="False" />
                 </StackPanel>
                 <AdornerDecorator>
-                    <b:ListViewEx ItemsSource="{Binding MthEndFxRateLst}" SelectionMode="Single"
-                                  base:ListViewBehavior.HideColumns="{Binding HideColumns}"
-                                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                  ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                                  Height="{Binding ListViewHeight}"        
-                                  VerticalAlignment="Stretch"
-                                  b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                                  b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"                                  
-                                  Margin="0,0,0,5" 
-                                  >
+                    <b:ListViewEx
+                        Height="{Binding ListViewHeight}"
+                        Margin="0,0,0,5"
+                        VerticalAlignment="Stretch"
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                        base:ListViewBehavior.HideColumns="{Binding HideColumns}"
+                        ItemsSource="{Binding MthEndFxRateLst}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                        SelectionMode="Single">
                         <b:ListViewEx.View>
                             <GridView>
-                                <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrencyCode}"
-                                                    DisplayMemberBinding="{Binding wCurrCode}"/>
-                                <GridViewColumn Header="{x:Static lang:Lang.global_txtExchangeCurrCode}"
-                                                    DisplayMemberBinding="{Binding wToCurrCode}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.global_txtCurrencyCode}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wToCurrCode}" Header="{x:Static lang:Lang.global_txtExchangeCurrCode}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateProduct}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                <b:TextBoxEx HorizontalAlignment="Center" Margin="2,5,2,0" 
-                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRate, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
+                                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                                <b:TextBoxEx
+                                                    Width="70"
+                                                    Margin="2,5,2,0"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalContentAlignment="Center"
+                                                    Text="{Binding wFxRate, Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateDivide}" >
+                                <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateDivide}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                <b:TextBoxEx HorizontalAlignment="Center" Margin="2,5,2,0"
-                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDivide, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}"/>
+                                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                                <b:TextBoxEx
+                                                    Width="70"
+                                                    Margin="2,5,2,0"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalContentAlignment="Center"
+                                                    Text="{Binding wFxRateDivide, Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
@@ -81,9 +128,13 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wCurrRateProductDaily}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                <b:TextBoxEx HorizontalAlignment="Center"  Margin="2,5,2,0"
-                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDaily, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
+                                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                                <b:TextBoxEx
+                                                    Width="70"
+                                                    Margin="2,5,2,0"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalContentAlignment="Center"
+                                                    Text="{Binding wFxRateDaily, Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
@@ -91,9 +142,13 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wCurrRateDivideDaily}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                <b:TextBoxEx HorizontalAlignment="Center" Margin="2,5,2,0"
-                                                  VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDivideDaily, Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
+                                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                                <b:TextBoxEx
+                                                    Width="70"
+                                                    Margin="2,5,2,0"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalContentAlignment="Center"
+                                                    Text="{Binding wFxRateDivideDaily, Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SIXZERO}}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>

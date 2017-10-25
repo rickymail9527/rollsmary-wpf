@@ -25,6 +25,7 @@
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:StatusConverter x:Key="StatusConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -50,13 +51,9 @@
         <!--  To load Booking Passenger data in Grid format using User Control  -->
         <AdornerDecorator>
             <DockPanel>
-                <DockPanel.Resources>
-                    <convert:CRMAdviceStatusConverter x:Key="AdviceStatusConverter" />
-                    <convert:StatusToStrConverter x:Key="StatusToStrConverter" />
-                </DockPanel.Resources>
                 <b:ListViewEx
                     x:Name="lvList"
-                    HorizontalAlignment="Left"
+                    HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"

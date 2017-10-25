@@ -157,11 +157,16 @@ namespace CRM.Inventory.ViewModel {
             Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
         }
         #endregion
-
+        #region AddCommand
+        public override void Run_AddCommand() {
+            NewItemDtl();
+            base.Run_AddCommand();
+        }
+        #endregion
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
             Set_CommandEnable(CommandLst.ResetCommand, false);
-            Set_CommandEnable(CommandLst.AddCommand, false);
+            //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
 

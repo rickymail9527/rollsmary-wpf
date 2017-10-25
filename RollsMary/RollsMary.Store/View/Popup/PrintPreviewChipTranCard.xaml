@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:tbe="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
@@ -29,18 +29,18 @@
                 Canvas.Left="{Binding EleStyle[wCurDateTime1].Left,Mode=TwoWay}"
                 Canvas.Top="{Binding EleStyle[wCurDateTime1].Top,Mode=TwoWay}"            
                 FontSize="{Binding EleStyle[wCurDateTime1].FontSize,Mode=TwoWay}"
-                Content="{Binding Msg.wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat='MM-dd'}" />
+                Content="{Binding Msg.wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat='MM-dd'}" />
             <tbe:TextBlockMoveable Width="63"
                 Canvas.Left="{Binding EleStyle[wCurDateTime2].Left,Mode=TwoWay}"
                 Canvas.Top="{Binding EleStyle[wCurDateTime2].Top,Mode=TwoWay}"            
                 FontSize="{Binding EleStyle[wCurDateTime2].FontSize,Mode=TwoWay}"
-                Content="{Binding Msg.wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat='HH:mm'}" />
-            <tbe:TextBlockMoveable Visibility="{Binding wTranType, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter=CR}" Width="71"
+                Content="{Binding Msg.wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat='HH:mm'}" />
+            <tbe:TextBlockMoveable Visibility="{Binding wTranType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=CR}" Width="71"
                 Canvas.Left="{Binding EleStyle[wCashChip1].Left,Mode=TwoWay}"
                 Canvas.Top="{Binding EleStyle[wCashChip1].Top,Mode=TwoWay}"            
                 FontSize="{Binding EleStyle[wCashChip1].FontSize,Mode=TwoWay}"
                 Content="{Binding Msg.wCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-            <tbe:TextBlockMoveable Visibility="{Binding wTranType, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter=CS}" Width="71"
+            <tbe:TextBlockMoveable Visibility="{Binding wTranType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=CS}" Width="71"
                 Canvas.Left="{Binding EleStyle[wCashChip2].Left,Mode=TwoWay}"
                 Canvas.Top="{Binding EleStyle[wCashChip2].Top,Mode=TwoWay}"            
                 FontSize="{Binding EleStyle[wCashChip2].FontSize,Mode=TwoWay}"
@@ -76,10 +76,10 @@
                             
                         </StackPanel>
                         <StackPanel x:Name="spPrintCardContent" Orientation="Horizontal">
-                            <TextBlock Text="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat='MM-dd'}" Width="63" />
-                            <TextBlock Text="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat='HH:mm'}" Width="63" />
-                            <TextBlock Text="{Binding wCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding wTranType, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter=CR}" Width="71" Margin="0,0,71,0" />
-                            <TextBlock Text="{Binding wCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding wTranType, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter=CS}" Width="71" Margin="71,0,0,0" />
+                            <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat='MM-dd'}" Width="63" />
+                            <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat='HH:mm'}" Width="63" />
+                            <TextBlock Text="{Binding wCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding wTranType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=CR}" Width="71" Margin="0,0,71,0" />
+                            <TextBlock Text="{Binding wCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding wTranType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=CS}" Width="71" Margin="71,0,0,0" />
                             <TextBlock Text="{Binding wTotSetAmt_Cash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="71" />
                             <TextBlock Text="{Binding wClientSign}" Width="71" />
                             <TextBlock Text="{Binding wCompanySign}" Width="73" />

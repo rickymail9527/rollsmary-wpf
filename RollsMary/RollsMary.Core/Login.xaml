@@ -7,6 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
     xmlns:helper="clr-namespace:RollsMary.Core"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"    
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ignore="http://www.ignore.com"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
@@ -131,7 +132,7 @@
                     <StackPanel
                         Margin="0,0,0,5"
                         Orientation="Horizontal"
-                        Visibility="{Binding SysEnableCRM, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='Y'}">
+                        Visibility="{Binding SysEnableCRM, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}">
                         <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtServiceCounter}" />
                         <ComboBox
                             MinWidth="100"
@@ -228,7 +229,7 @@
                             ItemsSource="{Binding BindServiceCounter}"
                             SelectedValue="{Binding wServiceCounterRid, Mode=TwoWay}"
                             SelectedValuePath="RowID"
-                            Visibility="{Binding SysEnableCRM, Converter={StaticResource ShowMatchedStrConverter}, ConverterParameter='Y'}" />
+                            Visibility="{Binding SysEnableCRM, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
                     </StackPanel>
                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtFixCurrCode}" />

@@ -81,6 +81,25 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private bool _isShowYearText = true;
+        public bool IsShowYearText {
+            get { return _isShowYearText; }
+            set {
+                Set(() => IsShowYearText, ref _isShowYearText, value);
+                RaisePropertyChanged("VisYearText");
+            }
+        }
+
+        private bool _isShowYearMthText = true;
+        public bool IsShowYearMthText {
+            get { return _isShowYearMthText; }
+            set {
+                Set(() => IsShowYearMthText, ref _isShowYearMthText, value);
+                RaisePropertyChanged("VisYearMthText");
+            }
+        }
+
+
         private bool _hasAllYearMthLst = false;
         public bool HasAllYearMthLst {
             get { return _hasAllYearMthLst; }
@@ -163,6 +182,20 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 return IsShowDateText ? Visibility.Visible : Visibility.Collapsed;
             }
         }
+
+        public Visibility VisYearText {
+            get {
+                return IsShowYearText ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
+
+        public Visibility VisYearMthText {
+            get {
+                return IsShowYearMthText ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
 
         public string wYearMth {
             get { return string.Format("{0}{1}", wYear, wMonth); }

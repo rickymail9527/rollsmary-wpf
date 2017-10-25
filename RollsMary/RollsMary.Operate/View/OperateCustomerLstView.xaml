@@ -68,9 +68,9 @@
                                                     Header="{x:Static lang:Lang.wHavePic}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
                                                     Header="{x:Static lang:Lang.wUpdByCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" 
                                                     Header="{x:Static lang:Lang.wStatus}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wGroup,Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:CustomerGroupOptLst.OptionsAll}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wGroup,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CustomerGroupOptLst.OptionsAll}}" 
                                                     Header="{x:Static lang:Lang.wType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wRemark}"
                                                     Header="{x:Static lang:Lang.wCustomerRemark}" />

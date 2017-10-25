@@ -2978,5 +2978,19 @@ namespace CRM.Booking.Service {
                 return _client.GetAssignedRoomTaskSheetLst(pRt);
             }
         }
+
+        public GetHotelCheckInLstByHotelChangeRidRp GetHotelCheckInLstByHotelChangeRid(GetHotelCheckInLstByHotelChangeRidRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetHotelCheckInLstByHotelChangeRid(pRt);
+            }
+        }
+
+        #region Check is RoomNumber existing 
+        public GetRoomNoRp CheckRoomNo(GetRoomNoRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.CheckRoomNo(pRt);
+            }
+        }
+        #endregion
     }
 }

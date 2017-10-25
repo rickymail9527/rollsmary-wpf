@@ -1,25 +1,27 @@
 ﻿
-CREATE PROCEDURE [spa].[SetBookingRoomByHotelChange] (@pXML        XML,
-                                                      @pMainCompNo INT,
-                                                      @pErrCode    INT = 0 OUTPUT,
-                                                      @pErrMsg     NVARCHAR(200) = '' OUTPUT)
+CREATE PROCEDURE [spa].[SetBookingRoomByHotelChange]
+    (
+      @pXML XML ,
+	  @pActionType CHAR(1) , -- I/U
+      @pMainCompNo INT ,
+      @pErrCode INT = 0 OUTPUT ,
+      @pErrMsg NVARCHAR(200) = '' OUTPUT
+    )
 AS
-  BEGIN
-      SET NOCOUNT ON;
+    BEGIN
+        SET NOCOUNT ON;
 
-      IF Object_id('tempdb..#DataSet_SetHotelChange') IS NOT NULL
-        DROP TABLE #DataSet_SetHotelChange
-	  DECLARE @sRowID BIGINT = 0,@sDocHandle INT,@wSeqNo INT=0;
-      EXEC Sp_xml_preparedocument
-        @sDocHandle OUTPUT,
-        @pXML;
+        IF OBJECT_ID('tempdb..#DataSet_SetHotelChange') IS NOT NULL
+            DROP TABLE #DataSet_SetHotelChange;
+        DECLARE @sRowID BIGINT = 0 ,
+            @sDocHandle INT ,
+            @wSeqNo INT= 0;
+        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
 
-      SELECT wRowNum = Row_number()
-                         OVER (
-                           ORDER BY RowID ),
-             *
-      INTO   #DataSet_SetHotelChange
-      FROM   OPENXML (@sDocHandle, 'DataSet/GetHotelChangeDateCheckInByBookingRoomIdResult', 1)
+        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
+                *
+        INTO    #DataSet_SetHotelChange
+        FROM    OPENXML (@sDocHandle, 'DataSet/GetHotelChangeDateCheckInByBookingRoomIdResult', 1)
                 WITH( RowID                  BIGINT,
                       wHotelBookingRid       BIGINT,
                       wRoomBookingRid        BIGINT,
@@ -65,82 +67,86 @@ AS
                       wAssBookerTel          VARCHAR(100),
                       wApprovalAgentCodeIn   VARCHAR(14) );
 
-      DECLARE @dayOfStay      INT=0,
-              @roomPrice      NUMERIC(18, 4)=0,
-              @roomCoast      NUMERIC(18, 4)=0,
-              @totalAmount    NUMERIC(18, 4)=0,
-              @totalCost      NUMERIC(18, 4)=0,
-              @breakFastCoast NUMERIC(18, 4)=0;
-      DECLARE @newStartDate DATE,
-              @newEndDate   DATE,
-              @startDate    DATE,
-              @endDate      DATE,
-              @updateBy     BIGINT,
-              @reGetKey     CHAR(1);
-      DECLARE @roomBookingRowId     BIGINT,
-              @wIsHotelChangeRecord CHAR(1),
-              @includeBreakfast     CHAR(1),
-              @updateCheckInPass    CHAR(1),
-              @action               VARCHAR(5);
-      DECLARE @keyPasscode   VARCHAR(8) = 1000000 - Ceiling(Rand() * 100000),
-              @paymentMethod VARCHAR(30)='';
-      DECLARE @pwRequestIRId    BIGINT=-1,
-              @sHotelBookingRid BIGINT=-1,
-              @sOriAmount       NUMERIC(18, 4)=0;
+        DECLARE @dayOfStay INT= 0 ,
+            @roomPrice NUMERIC(18, 4)= 0 ,
+            @roomCoast NUMERIC(18, 4)= 0 ,
+            @totalAmount NUMERIC(18, 4)= 0 ,
+            @totalCost NUMERIC(18, 4)= 0 ,
+            @breakFastCoast NUMERIC(18, 4)= 0;
+        DECLARE @newStartDate DATE ,
+            @newEndDate DATE ,
+            @startDate DATE ,
+            @endDate DATE ,
+            @updateBy BIGINT ,
+            @reGetKey CHAR(1);
+        DECLARE @roomBookingRowId BIGINT ,
+            @wIsHotelChangeRecord CHAR(1) ,
+            @includeBreakfast CHAR(1) ,
+            @updateCheckInPass CHAR(1) ,
+            @action VARCHAR(5);
+        DECLARE @keyPasscode VARCHAR(8) = 1000000 - CEILING(RAND() * 100000) ,
+            @paymentMethod VARCHAR(30)= '';
+        DECLARE @pwRequestIRId BIGINT= -1 ,
+            @sHotelBookingRid BIGINT= -1 ,
+            @sOriAmount NUMERIC(18, 4)= 0;
 
-      SELECT @startDate = wStartDate,
-             @endDate = wEndtDate,
-             @newStartDate = wNewStartDate,
-             @newEndDate = wNewEndDate,
-             @roomBookingRowId = wRoomBookingRid,
-             @dayOfStay = DATEDIFF(DAY, wNewStartDate, wNewEndDate),
-             @includeBreakfast = wIncludeBreakfast,
-             @wIsHotelChangeRecord = wIsHotelChangeRecord,
-             @updateCheckInPass = UpdateCheckInPass,
-             @totalAmount = wTotalAmount,
-             @totalCost = wTotalCost,
-             @action = wAction,
-             @updateBy = wUpdBy,
-             @paymentMethod = wPaymentMethod,
-             @reGetKey = wReGetKey
-      FROM   #DataSet_SetHotelChange
+        SELECT  @startDate = wStartDate ,
+                @endDate = wEndtDate ,
+                @newStartDate = wNewStartDate ,
+                @newEndDate = wNewEndDate ,
+                @roomBookingRowId = wRoomBookingRid ,
+                @dayOfStay = DATEDIFF(DAY, wNewStartDate, wNewEndDate) ,
+                @includeBreakfast = wIncludeBreakfast ,
+                @wIsHotelChangeRecord = wIsHotelChangeRecord ,
+                @updateCheckInPass = UpdateCheckInPass ,
+                @totalAmount = wTotalAmount ,
+                @totalCost = wTotalCost ,
+                @action = wAction ,
+                @updateBy = wUpdBy ,
+                @paymentMethod = wPaymentMethod ,
+                @reGetKey = wReGetKey
+        FROM    #DataSet_SetHotelChange;
 
-      DECLARE @roomBookingStatus VARCHAR(3)= 'C';
-	  DECLARE @hasGetKey CHAR(1) = CASE @reGetKey WHEN 'Y' THEN 'N' ELSE 'Y' END;
-      IF @action = 'CL'
-        SET @roomBookingStatus='RF';
+        DECLARE @roomBookingStatus VARCHAR(3)= 'C';
+        DECLARE @hasGetKey CHAR(1) = CASE @reGetKey
+                                       WHEN 'Y' THEN 'N'
+                                       ELSE 'Y'
+                                     END;
+        IF @action = 'CL'
+            SET @roomBookingStatus = 'RF';
 
-	  IF @action != 'CL'
-	  BEGIN
-		  UPDATE BKR
-		  SET    BKR.wTotalAmount = @totalAmount,
-				 BKR.wActualTotalAmount = ( CASE
-											  WHEN ( @paymentMethod = 'DA'
-													  OR @paymentMethod = 'RC'
-													  OR @paymentMethod = 'GC' ) THEN @totalAmount
-											  ELSE 0
-											END ),
-				 BKR.wStartDate = @newStartDate,
-				 BKR.wEndtDate = @newEndDate,
-				 BKR.wDayOfStay = @dayOfStay,
-				 BKR.wTotalCost = @totalCost,
-				 BKR.wIncludeBreakfast = @includeBreakfast,
-				 BKR.wBookingStatus = @roomBookingStatus,
-				 BKR.wUpdDt = dbo.Fnutc8now(),
-				 BKR.wUpdBy = @updateBy,
-				 BKR.wReqCounterRid = TMP.wReqCounterRid,
-				 BKR.wReqDepartment = TMP.wReqDepartment,
-				 BKR.wReqUserRid = TMP.wReqUserRid,
-				 BKR.wAsstBooker = TMP.wAsstBooker,
-				 BKR.wAssBookerTel = TMP.wAssBookerTel,
-				 BKR.wApprovalAgentCodeIn = TMP.wApprovalAgentCodeIn,
-				 BKR.wOrderNo=TMP.wOrderNo,
-				 BKR.wCashReceiptNo = TMP.wCashReceiptNo,
-				 BKR.wHasStaffGetKey = @hasGetKey,
-				 BKR.wHasClientGetKey = @hasGetKey,
-				 BKR.wGetKeyPasscode=RIGHT(CAST((rand() + 1) * 1000000 AS INT), 6)--更改動作: 每次都要做更改作都要生成一個新的取房密碼
-		  FROM   dbo.eBookingRoom BKR
-		  INNER JOIN #DataSet_SetHotelChange TMP ON BKR.RowID = TMP.wRoomBookingRid
-		  WHERE  BKR.RowID = @roomBookingRowId
-	  END
-  END
+        IF @action != 'CL'
+            BEGIN
+                UPDATE  BKR
+                SET     BKR.wTotalAmount = @totalAmount ,
+                        BKR.wActualTotalAmount = ( CASE WHEN ( @paymentMethod = 'DA'
+                                                              OR @paymentMethod = 'RC'
+                                                              OR @paymentMethod = 'GC'
+                                                             )
+                                                        THEN @totalAmount
+                                                        ELSE 0
+                                                   END ) ,
+                        BKR.wStartDate = @newStartDate ,
+                        BKR.wEndtDate = @newEndDate ,
+                        BKR.wDayOfStay = @dayOfStay ,
+                        BKR.wTotalCost = @totalCost ,
+                        BKR.wIncludeBreakfast = @includeBreakfast ,
+                        BKR.wBookingStatus = @roomBookingStatus ,
+                        BKR.wUpdDt = dbo.fnUTC8Now() ,
+                        BKR.wUpdBy = @updateBy ,
+                        BKR.wReqCounterRid = TMP.wReqCounterRid ,
+                        BKR.wReqDepartment = TMP.wReqDepartment ,
+                        BKR.wReqUserRid = TMP.wReqUserRid ,
+                        BKR.wAsstBooker = TMP.wAsstBooker ,
+                        BKR.wAssBookerTel = TMP.wAssBookerTel ,
+                        BKR.wApprovalAgentCodeIn = TMP.wApprovalAgentCodeIn ,
+                        BKR.wOrderNo = TMP.wOrderNo ,
+                        BKR.wCashReceiptNo = TMP.wCashReceiptNo ,
+                        BKR.wHasStaffGetKey = @hasGetKey ,
+                        BKR.wHasClientGetKey = @hasGetKey ,
+                        BKR.wGetKeyPasscode = CASE @pActionType WHEN 'I' THEN RIGHT(CAST(( RAND() + 1 ) * 1000000 AS INT), 6) ELSE BKR.wGetKeyPasscode END --更改動作: 更改入住日期Edit時不更改取房密碼
+                FROM    dbo.eBookingRoom BKR
+                        INNER JOIN #DataSet_SetHotelChange TMP ON BKR.RowID = TMP.wRoomBookingRid
+                WHERE   BKR.RowID = @roomBookingRowId;
+            END;
+    END;

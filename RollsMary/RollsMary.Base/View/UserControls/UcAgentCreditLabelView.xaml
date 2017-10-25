@@ -11,9 +11,11 @@
         xmlns:design="clr-namespace:RollsMary.Base.Design"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:basebehav="clr-namespace:RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
         <Style x:Key="ListBoxStyle_AgentLabel" TargetType="{x:Type b:ListBoxEx}">
             <Setter Property="SnapsToDevicePixels" Value="true" />
             <Setter Property="OverridesDefaultStyle" Value="true" />

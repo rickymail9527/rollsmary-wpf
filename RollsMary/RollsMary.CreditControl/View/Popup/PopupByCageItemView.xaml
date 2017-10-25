@@ -8,6 +8,7 @@
              xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
              xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
              xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"                
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"   
              xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
              xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
@@ -15,6 +16,7 @@
              xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
              mc:Ignorable="d" Height="500">
     <local:BaseCore.Resources>
+        <converter:StatusListToStrConverter x:Key="StatusListToStrConverter" />
         <buc:UcBusyCtrl x:Key="UcBusy"/>
         <Style x:Key="RightAlignStyle" TargetType="TextBlock">
             <Setter Property="TextAlignment" Value="Right" />
@@ -54,7 +56,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wCName}"
                                         DisplayMemberBinding="{Binding wCName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" 
-                                        DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+                                        DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wURemark, Converter={StaticResource StatusListToStrConverter},ConverterParameter={x:Static opt:RemarkForFuncOptLst.Options}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wCreditAmt_10k}"
                                         DisplayMemberBinding="{Binding wCreditAmt,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
@@ -74,9 +76,9 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}" 
                                         CellTemplate="{StaticResource Template_Remark}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtStatus}" 
-                                        DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditTranStatusLst.Options}}"/>
+                                        DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranStatusLst.Options}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}"
-                                        DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                        DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
                                         DisplayMemberBinding="{Binding wUserCName}"/>
                     </GridView>

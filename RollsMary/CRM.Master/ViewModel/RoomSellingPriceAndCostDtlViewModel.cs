@@ -293,17 +293,17 @@ namespace CRM.Master.ViewModel {
                     HotelRoomPricingResult.wSunBreakfastPrice = _hotelRoomPricingResult.wSunBreakfastPrice;
                     HotelRoomPricingResult.wSunRoomCost = _hotelRoomPricingResult.wSunRoomCost;
                     HotelRoomPricingResult.wSunRoomPrice = _hotelRoomPricingResult.wSunRoomPrice;
-                    HotelRoomPricingResult.wName = _hotelRoomPricingResult.wName;
+                    HotelRoomPricingResult.wHotelName = _hotelRoomPricingResult.wHotelName;
                     HotelRoomPricingResult.wRecordCount = _hotelRoomPricingResult.wRecordCount;
                     HotelRoomPricingResult.wSeqNo = _hotelRoomPricingResult.wSeqNo;
                     HotelRoomPricingResult.wStatus = _hotelRoomPricingResult.wStatus;
-                    wStartDate = _hotelRoomPricingResult.wStartDate;
-                    wEndDate = _hotelRoomPricingResult.wEndDate;
-                    wIsSPeriod = _hotelRoomPricingResult.wIsSpecialPeriod == 'Y';
+                    wStartDate = _hotelRoomPricingResult.wStartDt;
+                    wEndDate = _hotelRoomPricingResult.wEndDt;
+                    wIsSPeriod = _hotelRoomPricingResult.wIsSpecialDate == 'Y';
                     HotelRoomPricingResult.wUpdBy = _hotelRoomPricingResult.wUpdBy;
                     HotelRoomPricingResult.wUpdDt = _hotelRoomPricingResult.wUpdDt;
                     RoomId = _hotelRoomPricingResult.wHotelRoomRid;
-                    TitleName = string.Format("{0} - {1} - {2}", HotelRoomPricingResult.wHotelName, HotelRoomPricingResult.wName, ((DateTime)wStartDate).ToShortDateString());
+                    TitleName = string.Format("{0} - {1} - {2}", HotelRoomPricingResult.wHotelName, HotelRoomPricingResult.wHotelName, ((DateTime)wStartDate).ToShortDateString());
 
                     UcUpdatedbyVM.wUpdByCName = _hotelRoomPricingResult.wUpdByCName;
                     UcUpdatedbyVM.wUpdDt = _hotelRoomPricingResult.wUpdDt;
@@ -325,7 +325,7 @@ namespace CRM.Master.ViewModel {
                 _oldHotelRoomPricingResult.wCurrCode = HotelRoomPricingResult.wCurrCode;
                 _oldHotelRoomPricingResult.wStatus = HotelRoomPricingResult.wStatus;
                 _oldHotelRoomPricingResult.wSeqNo = HotelRoomPricingResult.wSeqNo;
-                _oldHotelRoomPricingResult.wIsSpecialPeriod = 'N';
+                _oldHotelRoomPricingResult.wIsSpecialDate = 'N';
                 wStartDate = DateTime.Now;
                 wEndDate = DateTime.Now;
             }
@@ -377,7 +377,7 @@ namespace CRM.Master.ViewModel {
                 GetHotelRoomPricingResult getHotelRoomPricingResult = GetRecord();
                 if (getHotelRoomPricingResult != null) {
                     ShowMessage(DialogType.Caution, string.Format("{0} : {1}  -  {2} {3} {0} : {4}  -  {5} {6}", Lang.wSpecialPeriod,
-                       getHotelRoomPricingResult.wStartDate.ToShortDateString(), ((DateTime)getHotelRoomPricingResult.wEndDate).ToShortDateString(), Lang.wAnd,
+                       getHotelRoomPricingResult.wStartDt.ToShortDateString(), ((DateTime)getHotelRoomPricingResult.wEndDt).ToShortDateString(), Lang.wAnd,
                        ((DateTime)wStartDate).ToShortDateString(), ((DateTime)wEndDate).ToShortDateString(),
                        Lang.global_msgInfoCannotBeExistedAtTheSameTime));
                     return false;
@@ -388,14 +388,14 @@ namespace CRM.Master.ViewModel {
 
         private GetHotelRoomPricingResult GetRecord() {
             GetHotelRoomPricingRt _rt = new GetHotelRoomPricingRt() {
-                pStatus = ' ',
+                pwStatus = ' ',
                 bPageNum = 1,
                 bPageSize = 999
             };
             GetHotelRoomPricingRp _u = __repository.GetHotelRoomPricing(_rt);
             if (_u != null && _u.wLst.Length > 0) {
-                return (_u.wLst.FirstOrDefault(hr => hr.wHotelRoomRid == RoomId && hr.wIsSpecialPeriod == 'Y' && hr.wStatus == 'A' &&
-                DateTime.Compare(hr.wStartDate, (DateTime)wEndDate) <= 0 && DateTime.Compare((DateTime)hr.wEndDate, (DateTime)wStartDate) >= 0
+                return (_u.wLst.FirstOrDefault(hr => hr.wHotelRoomRid == RoomId && hr.wIsSpecialDate == 'Y' && hr.wStatus == 'A' &&
+                DateTime.Compare(hr.wStartDt, (DateTime)wEndDate) <= 0 && DateTime.Compare((DateTime)hr.wEndDt, (DateTime)wStartDate) >= 0
                 && hr.RowID != HotelRoomPricingResult.RowID));
             }
             return null;
@@ -404,7 +404,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_SaveCommand() {
             try {
                 if (wEndDate != null)
-                    HotelRoomPricingResult.wEndDate = (DateTime)wEndDate;
+                    HotelRoomPricingResult.wEndDt = (DateTime)wEndDate;
 
                 List<SetHotelRoomPricingResult> list = new List<SetHotelRoomPricingResult>();
                 list.Add(
@@ -414,7 +414,7 @@ namespace CRM.Master.ViewModel {
                          wCrtBy = HotelRoomPricingResult.wCrtBy,
                          wCrtDt = HotelRoomPricingResult.wCrtDt,
                          wCurrCode = HotelRoomPricingResult.wCurrCode,
-                         wEndDate = HotelRoomPricingResult.wEndDate,
+                         wEndDate = HotelRoomPricingResult.wEndDt,
                          wStartDate = (DateTime)wStartDate,
                          wMonBreakfastPrice = HotelRoomPricingResult.wMonBreakfastPrice,
                          wMonRoomCost = HotelRoomPricingResult.wMonRoomCost,
@@ -479,7 +479,7 @@ namespace CRM.Master.ViewModel {
                         RowID = result.RowID,
                         wHotelRoomRid = result.wHotelRoomRid,
                         wUpdBy = base.UpdateUserRid ?? 0,
-                        wIsSpecialDate = result.wIsSpecialPeriod,
+                        wIsSpecialDate = result.wIsSpecialDate,
                         wStatus = result.wStatus
                     });
                 SetHotelRoomPricingRt rt = new SetHotelRoomPricingRt();
@@ -504,11 +504,11 @@ namespace CRM.Master.ViewModel {
                 return true;
             if (RoomId != _oldHotelRoomPricingResult.wHotelRoomRid)
                 return true;
-            else if (IsSpecialPeriod != _oldHotelRoomPricingResult.wIsSpecialPeriod)
+            else if (IsSpecialPeriod != _oldHotelRoomPricingResult.wIsSpecialDate)
                 return true;
             else if (HotelRoomPricingResult.wStatus != _oldHotelRoomPricingResult.wStatus)
                 return true;
-            else if (wStartDate != null && wStartDate != _oldHotelRoomPricingResult.wStartDate)
+            else if (wStartDate != null && wStartDate != _oldHotelRoomPricingResult.wStartDt)
                 return true;
             else if (HotelRoomPricingResult.wMonRoomPrice != _oldHotelRoomPricingResult.wMonRoomPrice)
                 return true;

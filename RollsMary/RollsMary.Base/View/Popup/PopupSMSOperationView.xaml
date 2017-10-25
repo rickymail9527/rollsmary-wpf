@@ -6,8 +6,12 @@
         xmlns:ignore="http://www.galasoft.ch/ignore"
         mc:Ignorable="d ignore"
         xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
        >
+    <local:BaseCore.Resources>
+        <converter:GridViewColomnConverter x:Key="GridViewColomnConverter" />
+    </local:BaseCore.Resources>
     <Grid>
         <StackPanel>
             <ListView ItemsSource="{Binding Path=SMSResultData.SMSDataList}" View="{Binding Path=SMSResultData.FieldModelList, Converter={StaticResource GridViewColomnConverter}}"/>

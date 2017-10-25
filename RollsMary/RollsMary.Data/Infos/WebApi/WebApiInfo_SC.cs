@@ -1,6 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
-using RollsMary.Data.DataContext.WebApiContext;
 using RollsMary.Data.DataContext.CRMWebApiContext;
+using RollsMary.Data.DataContext.WebApiContext;
 using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share.Global;
 using RollsMary.Share.Helper;
@@ -698,6 +698,80 @@ namespace RollsMary.Data.Infos.WebApi {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SC_GetCompanyList", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+        public List<SC_GetAdviceAndReqResult> SC_GetAdviceAndReq(SC_GetAdviceAndReqRt pRt, ref int? pCode, ref string pMsg) {
+            List<SC_GetAdviceAndReqResult> _rtn = new List<SC_GetAdviceAndReqResult>();
+            try {
+                using (CRMWebApiDataContext _dc = new CRMWebApiDataContext(CRMConnectionString)) {
+                    _rtn = _dc.SC_GetAdviceAndReq(pRt.RowID, ref pCode, ref pMsg).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SC_GetAdviceAndReq", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SC_GetTaskSheetByRelatedRidResult> SC_GetTaskSheetByRelatedRid(SC_GetTaskSheetByRelatedRidRt pRt, ref int? pCode, ref string pMsg) {
+            List<SC_GetTaskSheetByRelatedRidResult> _rtn = new List<SC_GetTaskSheetByRelatedRidResult>();
+            try {
+                using (CRMWebApiDataContext _dc = new CRMWebApiDataContext(CRMConnectionString)) {
+                    _rtn = _dc.SC_GetTaskSheetByRelatedRid(pRt.pRelatedType, pRt.pRelatedRid, ref pCode, ref pMsg).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SC_GetTaskSheetByRelatedRid", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SC_GetComplaintResult> SC_GetComplaint(SC_GetComplaintRt pRt, ref int? pCode, ref string pMsg) {
+            List<SC_GetComplaintResult> _rtn = new List<SC_GetComplaintResult>();
+            try {
+                using (CRMWebApiDataContext _dc = new CRMWebApiDataContext(CRMConnectionString)) {
+                    _rtn = _dc.SC_GetComplaint(pRt.RowID, ref pCode, ref pMsg).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SC_GetComplaint", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SC_GetComplaintFollowByComplaintRidResult> SC_GetComplaintFollowByComplaintRid(SC_GetComplaintFollowByComplaintRidRt pRt, ref int? pCode, ref string pMsg) {
+            List<SC_GetComplaintFollowByComplaintRidResult> _rtn = new List<SC_GetComplaintFollowByComplaintRidResult>();
+            try {
+                using (CRMWebApiDataContext _dc = new CRMWebApiDataContext(CRMConnectionString)) {
+                    _rtn = _dc.SC_GetComplaintFollowByComplaintRid(pRt.pComplaintRid, ref pCode, ref pMsg).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SC_GetComplaintFollowByComplaintRid", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SC_GetCallerInfoResult> SC_GetCallerInfo(SC_GetCallerInfoRt pRt, ref int? pCode, ref string pMsg) {
+            List<SC_GetCallerInfoResult> _rtn = new List<SC_GetCallerInfoResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtn = _dc.SC_GetCallerInfo(pRt.dial_code, pRt.Tel).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SC_GetCallerInfo", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtn;

@@ -110,7 +110,7 @@
                             <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsPrivatePlanePassenger}" Header="{x:Static lang:Lang.wStatus}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wStatusCode, Mode=OneWay, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMMON_STATUS'}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wStatusCode, Mode=OneWay, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PRIVATE_PLANE_PASSENGER_STATUS'}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

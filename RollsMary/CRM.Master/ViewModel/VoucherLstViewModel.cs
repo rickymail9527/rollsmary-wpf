@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -12,6 +13,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -36,7 +38,12 @@ namespace CRM.Master.ViewModel {
         }
 
         #region private properties
+        private char? __statusKey;
         private IMasterRepository _repository;
+        private long? __corporateRIDKey;
+        private long? __counterRIDKey;
+        private long? __voucherRefNoKey;
+        private string __voucherTypeKey;
         #endregion private properties
 
         private UcPagerViewModel __UcPagerVM;
@@ -71,6 +78,27 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
+
+            #region Custom Query
+            CustomQueryData.VisibleColumn = new Option();
+            CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList5VMItemPropertyChanged;
+            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList5VMItemPropertyChanged;
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetVoucher_MasterResult));
+
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.PropertyChanged -= SPVM_PropertyChanged;
+            __spvm.PropertyChanged += SPVM_PropertyChanged;
+
+            if (__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
+                AddPropertyChangedForColumnCheckBox();
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
             LoadVoucherData();
             base.Preload();
         }
@@ -82,6 +110,17 @@ namespace CRM.Master.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
+
+            #region Custom Query
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetVoucher_MasterResult));
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            #endregion
+
             LoadVoucherData();
             base.Run_ResetCommand();
         }
@@ -96,6 +135,7 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            GetFilterResult(false);
             __UcPagerVM.PageNum = 1;
             //LoadVoucherData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -235,6 +275,51 @@ namespace CRM.Master.ViewModel {
             get { return __VoucherData; }
             set { Set(() => VoucherData, ref __VoucherData, value); }
         }
+
+        #region Custom Query
+        private CustomQueryView __customQueryData;
+        public CustomQueryView CustomQueryData {
+            get {
+                if (__customQueryData == null)
+                    __customQueryData = new CustomQueryView();
+                return __customQueryData;
+            }
+        }
+
+        private Option __visibleCustomQueryColumn;
+        public Option VisibleCustomColumn {
+            get { return __visibleCustomQueryColumn; }
+            set {
+                Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
+                RaisePropertyChanged("VisibleCustomColumn");
+            }
+        }
+
+        private string __sortedCustomQueryColumn = "";
+        public string SortedCustomQueryColumn {
+            get { return __sortedCustomQueryColumn; }
+            set {
+                Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value);
+            }
+        }
+
+        private bool __sortedCustomQueryColumnAcsc = false;
+        public bool SortedCustomQueryColumnAcsc {
+            get { return __sortedCustomQueryColumnAcsc; }
+            set {
+                Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value);
+            }
+        }
+
+        private string __sortedCustomQueryColumnName = "";
+        public string SortedCustomQueryColumnName {
+            get { return __sortedCustomQueryColumnName; }
+            set {
+                Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value);
+            }
+        }
+        #endregion
+
         #endregion
 
         char CurrentLineGrp {
@@ -243,19 +328,20 @@ namespace CRM.Master.ViewModel {
 
         #region Function
         private async void LoadVoucherData() {
-
             IsBusy = true;
             try {
-
                 GetVoucherRp _u = await _repository.GetVoucherAsync(new GetVoucherRt {
-                    pCounterRID = Convert.ToInt64(string.IsNullOrEmpty(__spvm.UcList1VM.Key) ? "0" : __spvm.UcList1VM.Key),
-                    pCorpordateRID = Convert.ToInt64(string.IsNullOrEmpty(__spvm.UcList2VM.Key) ? "0" : __spvm.UcList2VM.Key),
-                    pVoucherRefNo = Convert.ToInt64(string.IsNullOrEmpty(__spvm.wText2) ? "0" : __spvm.wText2),
-                    pVoucherType = __spvm.UcList3VM.Key,
-                    pStatus = Convert.ToChar(string.IsNullOrEmpty(__spvm.UcList4VM.Key) ? " " : __spvm.UcList4VM.Key),
+                    pCounterRID = __counterRIDKey,
+                    pCorpordateRID = __corporateRIDKey,
+                    pVoucherRefNo = __voucherRefNoKey,
+                    pVoucherType = __voucherTypeKey,
+                    pStatus = __statusKey,
                     bPageSize = __UcPagerVM.PageSize,
                     bPageNum = __UcPagerVM.PageNum,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    pFromVoucherRefNo = null,
+                    pToVoucherRefNo = null,
+                    pSort = SortedCustomQueryColumn
                 });
 
                 if (_u.msg == "OK") {
@@ -263,14 +349,14 @@ namespace CRM.Master.ViewModel {
                         GetVoucher_MasterResult[] _lst = _u.wLst;
                         string _sort = __UcPagerVM.SortParam ?? "";
                         if (!string.IsNullOrEmpty(_sort)) {
-                            if (_sort.IndexOf("|wSellingCounter_DESC|") == 0) {//wCounterCName
-                                _lst = _lst.OrderByDescending(s => s.wCounterCName).ToArray();
-                            } else if (_sort.IndexOf("|wSellingCounter|") == 0) {
-                                _lst = _lst.OrderBy(s => s.wCounterCName).ToArray();
-                            } else if (_sort.IndexOf("|wLineGrp_DESC|") == 0) {//wCorporateCName
-                                _lst = _lst.OrderByDescending(s => s.wCorporateCName).ToArray();
-                            } else if (_sort.IndexOf("|wLineGrp|") == 0) {
-                                _lst = _lst.OrderBy(s => s.wCorporateCName).ToArray();
+                            if (_sort.IndexOf("|wVoucherCounterCName_DESC|") == 0) {//wVoucherCounterCName
+                                _lst = _lst.OrderByDescending(s => s.wVoucherCounterCName).ToArray();
+                            } else if (_sort.IndexOf("|wVoucherCounterCName|") == 0) {
+                                _lst = _lst.OrderBy(s => s.wVoucherCounterCName).ToArray();
+                            } else if (_sort.IndexOf("|wVoucherCorporateCName_DESC|") == 0) {//wVoucherCorporateCName
+                                _lst = _lst.OrderByDescending(s => s.wVoucherCorporateCName).ToArray();
+                            } else if (_sort.IndexOf("|wVoucherCorporateCName|") == 0) {
+                                _lst = _lst.OrderBy(s => s.wVoucherCorporateCName).ToArray();
                             } else if (_sort.IndexOf("|txtNumber_DESC|") == 0) { //wVoucherRefNo
                                 _lst = _lst.OrderByDescending(s => s.wVoucherRefNo).ToArray();
                             } else if (_sort.IndexOf("|txtNumber|") == 0) {
@@ -382,8 +468,99 @@ namespace CRM.Master.ViewModel {
         }
 
         private void LoadStatus() {
-            StatusLst = Helper.Utils.GetLookupList("VOUCHER_STATUS", true);
+            StatusLst = Helper.Utils.GetLookupList("VOUCHER_STATUS", false);
+            StatusLst.Insert(0, new Option() { Title = string.Empty, Key = " " });
         }
+
+        #region Custom Query
+        /// <summary>
+        /// Event SPVM_PropertyChanged will handle spvm property notification
+        /// This must be created before event OnSPVMSelectedItemPropertyChanged so that category notification can be received
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void SPVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            SearchPanelViewModel _item = sender as SearchPanelViewModel;
+            if (e.PropertyName != "SelectedItem" || _item.SelectedItem == null)
+                return;
+
+            _item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
+            _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
+        }
+
+        /// <summary>
+        /// Event OnSPVMSelectedItemPropertyChanged will handle category selection
+        /// However, reset will also trigger this method
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetVoucher_MasterResult), "", 0, (sender as Option).Key);
+                if ((sender as Option).Key != "")
+                    AddPropertyChangedForColumnCheckBox();
+
+                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+                GetFilterResult(false);
+                __UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                __spvm.RefreshLayout();
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
+        /// </summary>
+        private void AddPropertyChangedForColumnCheckBox() {
+            try {
+                foreach (Option _item in __spvm.UcList5VM.ItemList.ToList()) {
+                    _item.PropertyChanged -= OnUcList5VMItemPropertyChanged;
+                    _item.PropertyChanged += OnUcList5VMItemPropertyChanged;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Event OnUcList5VMItemPropertyChanged will listen to all column check boxes
+        /// It will also be useful when initialize the column check boxes list
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnUcList5VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                VisibleCustomColumn = null;
+                VisibleCustomColumn = sender as Option;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+        #endregion
+
+        private void GetFilterResult(bool pIsInit) {
+            long _tmpVoucherRefNoKey = 0;
+            __statusKey = null;
+            __corporateRIDKey = null;
+            __counterRIDKey = null;
+            __voucherRefNoKey = null;
+            __voucherTypeKey = null;
+
+            if (!pIsInit) {
+                __counterRIDKey = long.Parse(__spvm.UcList1VM.Key);
+                __corporateRIDKey = long.Parse(__spvm.UcList2VM.Key);
+                if (long.TryParse(__spvm.wText1, out _tmpVoucherRefNoKey))
+                    __voucherRefNoKey = _tmpVoucherRefNoKey;
+                __voucherTypeKey = __spvm.UcList3VM.Key;
+                __statusKey = char.Parse(__spvm.UcList4VM.Key);
+            }
+        }
+
         #endregion
 
         #region UC
@@ -393,70 +570,95 @@ namespace CRM.Master.ViewModel {
         public SearchPanelViewModel SearchPanelVM {
             get {
                 if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
+                    // Assign ItemList later in Preload()
+                    __spvm = new SearchPanelViewModel(this.FunctionCd) {
+                        ItemList = new DataList<Option>(),
+                        SelectedItem = new Option(),
+                        ItemListConfig = true
+                    };
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
 
                     LoadCounterData();
                     LoadCompanyLineGrp();
                     LoadVoucherTypeList();
                     LoadStatus();
+
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
+                            pName = "pCounterRID",
                             pControl = SearchControl.UcList1,
                             pSeq = 1,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
-                            pUcList_ItemListName = Lang.wSellingCounter,
                             pUcList_ItemList = CounterLst.ToList(),
+                            pUcList_ItemListName = Lang.txtQueryVoucherCounterCName,
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                             pUcList_ShowType = UcListShowType.ComboBox
-
                         });
 
                     __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList2,
-                           pSeq = 2,
-                           pVisibility = true,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemListName = Lang.wLineGrp,
-                           pUcList_ItemList = CompLineGrpLst.ToList(),
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
+                        new SearchPanelModel {
+                            pName = "pCorporateRID",
+                            pControl = SearchControl.UcList2,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = CompLineGrpLst.ToList(),
+                            pUcList_ItemListName = Lang.txtQueryVoucherCorporateCName,
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
 
-                       });
-
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.Text2,
-                           pSeq = 3,
-                           pVisibility = true,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pText_Text = Lang.wVoucher + " " + Lang.txtNumber
-
-                       });
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
+                            pName = "pVoucherRefNo",
+                            pControl = SearchControl.Text1,
+                            pSeq = 3,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.txtQueryVoucherRefNo
+                        });
+
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pVoucherType",
                             pControl = SearchControl.UcList3,
                             pSeq = 4,
                             pVisibility = true,
-                            pUcList_ItemListName = string.Concat(Lang.wVoucher, " ", Lang.wType),
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemListName = Lang.txtQueryVoucherType,
+                            pUcList_ItemList = VoucherTypeLst.ToList(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                            pUcList_ItemList = VoucherTypeLst.ToList(),//CRMVoucherTypeLst.OptionsAll,
                             pUcList_ShowType = UcListShowType.ComboBox
                         });
 
                     __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList4,
-                           pUcList_ItemListName = Lang.wStatus,
-                           pVisibility = true,
-                           pSeq = 5,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = StatusLst.ToList(),
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
+                        new SearchPanelModel {
+                            pName = "pwStatus",
+                            pControl = SearchControl.UcList4,
+                            pSeq = 5,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemListName = Lang.txtQueryVoucherStatus,
+                            pUcList_ItemList = StatusLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
+
+                    // Assign ItemList later in Preload()
+                    // Name must be CustomQueryView
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "CustomQueryView",
+                            pControl = SearchControl.UcList5,
+                            pUcList_ItemListName = Lang.txtVisibleColumn,
+                            pVisibility = true,
+                            pSeq = 6,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = new List<Option>(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                            pUcList_ShowType = UcListShowType.CheckBox
+                        });
                 }
                 return __spvm;
             }

@@ -20,14 +20,11 @@ namespace RollsMary.Share.Helper.Converters {
             }
             if (wType == ENUM_REMOTE_OPERATION_TYPE.CHIP_B.ToString()) {
                 return __colorChipTranBDesc;
-            }
-            else if (wType == ENUM_REMOTE_OPERATION_TYPE.STORE_M.ToString()) {
+            } else if (wType == ENUM_REMOTE_OPERATION_TYPE.STORE_M.ToString()) {
                 return __colorStoreMarkerDesc;
-            }
-            else if (wType == ENUM_REMOTE_OPERATION_TYPE.COMM.ToString()) {
+            } else if (wType == ENUM_REMOTE_OPERATION_TYPE.COMM.ToString()) {
                 return __colorPayDesc;
-            }
-            else {
+            } else {
                 return Brushes.White;
             }
         }

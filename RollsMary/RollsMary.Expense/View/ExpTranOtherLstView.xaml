@@ -34,7 +34,7 @@
                 <uc:UcCompanyView  DataContext="{Binding UcCompanyVM}"/>
                 <StackPanel x:Name="spCurDateTime" Orientation="Horizontal" Visibility="{Binding EditVisable}">
                     <TextBlock Text="{x:Static lang:Lang.wDate}" Style="{StaticResource LabelStyle}" />
-                    <TextBox x:Name="tbCurDateTime" Text="{Binding Path=BFTranDtlResult.wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Width="185" IsEnabled="False"/>
+                    <TextBox x:Name="tbCurDateTime" Text="{Binding Path=BFTranDtlResult.wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Width="185" IsEnabled="False"/>
                     <TextBlock Text="{x:Static lang:Lang.typeSYSTEM_Core}" Margin="10,0,0,0" Style="{StaticResource LabelStyle}"/>
                     <TextBox x:Name="tbSystem" Text="{Binding BFTranDtlResult.wSettleTranNo,Converter={StaticResource StringNotEmptyToYNConverter}}" Width="30" IsEnabled="False"/>
                 </StackPanel>
@@ -89,7 +89,7 @@
                                                     Header="{x:Static lang:Lang.wComp}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" 
                                                     Header="{x:Static lang:Lang.wYearMth}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
                                                     Header="{x:Static lang:Lang.wDate}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" 
@@ -125,13 +125,13 @@
                             <GridView>
                                 <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" 
                                                 Header="{x:Static lang:Lang.wYearMth}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wSettleDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wSettleDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
                                                 Header="{x:Static lang:Lang.wDateTime}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" 
                                                 Header="{x:Static lang:Lang.wCurrCode}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" 
                                                 Header="{x:Static lang:Lang.txtReturnAmount}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource StatusToStrConverter},ConverterParameter={x:Static opt:ExpRtnTypeLst.Options}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ExpRtnTypeLst.Options}}" 
                                                 Header="{x:Static lang:Lang.wExpType}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                             </GridView>
@@ -179,7 +179,7 @@
                                 <!--Header="{x:Static lang:Lang.wComp}" />-->
                                 <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" 
                                                     Header="{x:Static lang:Lang.txtInputPeriod}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
                                                     Header="{x:Static lang:Lang.wDateTime}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" 
                                                 CellTemplate="{StaticResource Template_AgentCode}"/>
@@ -187,7 +187,7 @@
                                                     Header="{x:Static lang:Lang.wAgentCode}" />-->
                                 <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" 
                                                     Header="{x:Static lang:Lang.wCName}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                     Header="{x:Static lang:Lang.wCurrCode}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wInAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" 
                                                     Header="{x:Static lang:Lang.txtBFAmt}" />

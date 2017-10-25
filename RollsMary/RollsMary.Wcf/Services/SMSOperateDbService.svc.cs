@@ -21,12 +21,12 @@ namespace RollsMary.Wcf.Services {
             return _rtnList;
         }
 
-        public SetTransferSMSRp SetTransferSMS(SetTransferSMSRt pRt, bool pIsResend = false) {
+        public SetTransferSMSRp SetTransferSMS(SetTransferSMSRt pRt, bool pIsResend = false, bool pIsSMSPreview = false) {
             SetTransferSMSRp _rp = new SetTransferSMSRp();
             string _msg = String.Empty;
             try {
                 SMSOperateDbInfo _info = new SMSOperateDbInfo();
-                _rp.wData = _info.SetTransferSMS_Operate(pRt, ref _msg, pIsResend);
+                _rp.wData = _info.SetTransferSMS_Operate(pRt, ref _msg, pIsResend, pIsSMSPreview);
 
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

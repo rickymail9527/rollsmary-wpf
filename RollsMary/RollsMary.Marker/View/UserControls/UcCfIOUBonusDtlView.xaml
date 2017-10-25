@@ -14,7 +14,6 @@
              mc:Ignorable="d" >
     <DockPanel>
         <DockPanel.Resources>
-
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <Style x:Key="RightAlignStyle" TargetType="TextBlock">
                 <Setter Property="TextAlignment" Value="Right" />
@@ -52,7 +51,7 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
 
-                                <GridViewColumn DisplayMemberBinding="{Binding wTranType,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:IOUTranTypeLst.Options_IOU}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wTranType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:IOUTranTypeLst.Options_IOU}}" 
                                                     Header="{x:Static lang:Lang.wType}"/>
 
                                 <GridViewColumn DisplayMemberBinding="{Binding wCreditDay}" 
@@ -63,14 +62,14 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.txtIOUTime}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding wBorrowDatetime, Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"></TextBlock>
+                                            <TextBlock Text="{Binding wBorrowDatetime, Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"></TextBlock>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <!--<GridViewColumn Header="{x:Static lang:Lang.txtReturnDateTime}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding wReturnDatetime, Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"></TextBlock>
+                                            <TextBlock Text="{Binding wReturnDatetime, Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"></TextBlock>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>-->
@@ -99,8 +98,10 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding wCurDateTime, Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
-                                                Foreground="{Binding wIsOver24Hours, Converter={StaticResource MatchedInGreenElseRedConverter}, ConverterParameter='O'}"></TextBlock>
+                                                <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                                                Foreground="{Binding wIsOver24Hours, 
+                                                    Converter={converter:ComparisonToValueConverter CompareType=Equals, 
+                                                    TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource RedColorBrush}}, ConverterParameter='O'}"></TextBlock>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>

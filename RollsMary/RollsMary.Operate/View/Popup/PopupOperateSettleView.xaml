@@ -10,6 +10,9 @@
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base" >
     <DockPanel x:Name="spRoot">
+        <DockPanel.Resources>
+            <converters:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top" Orientation="Vertical" HorizontalAlignment="Center"  Margin="0,0,50,0">
                 <CheckBox Content="{x:Static lang:Lang.txtOperateDelete}" IsChecked="{Binding IsCheckedOpDelete, Converter={StaticResource CheckBoxValConverter}}"  Visibility="{Binding IsVisOpDelete}" Margin="80,0,0,5"/>
                 <CheckBox Content="{x:Static lang:Lang.txtOperateReSettle}"  IsChecked="{Binding IsCheckedOpReSettle, Converter={StaticResource CheckBoxValConverter}}"  Visibility="{Binding IsVisReSettle}" Margin="80,0,0,0"/>

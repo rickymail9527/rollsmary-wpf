@@ -40,7 +40,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Content="{x:Static lang:Lang.btnApprove}" Command="{Binding Path=DataContext.ApproveGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-    CommandParameter="{Binding}" Visibility="{Binding wStatusPlace, ConverterParameter='1', Converter={StaticResource ShowMatchedUnitStrConverter}}"/>
+    CommandParameter="{Binding}" Visibility="{Binding wStatusPlace, ConverterParameter='1', Converter={converters:ComparisonConverter CompareType=Equals}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -49,7 +49,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Content="{x:Static lang:Lang.btnReject}" Command="{Binding Path=DataContext.RejectGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-    CommandParameter="{Binding}" Visibility="{Binding wStatusPlace, ConverterParameter='1', Converter={StaticResource ShowMatchedUnitStrConverter}}"/>
+    CommandParameter="{Binding}" Visibility="{Binding wStatusPlace, ConverterParameter='1', Converter={converters:ComparisonConverter CompareType=Equals}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -61,7 +61,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wStatusOperate}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wStatusOperate, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:OperateStatusLst.Options}}" MinWidth="80"/>
+                                    <TextBlock Text="{Binding wStatusOperate, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateStatusLst.Options}}" MinWidth="80"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -69,7 +69,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wStatusPlace}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wStatusPlace, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.Options}}" MinWidth="80"/>
+                                    <TextBlock Text="{Binding wStatusPlace, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.Options}}" MinWidth="80"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -77,7 +77,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wGameStatus}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wGameStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.Options}}" MinWidth="80"/>
+                                    <TextBlock Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.Options}}" MinWidth="80"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -94,14 +94,15 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wRollingAmt}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBox sc:TextBoxMaskBehavior.Mask="Decimal" Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}}" IsEnabled="{Binding wStatusOperate, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='6'}" Width="80"/>
+                                    <TextBox sc:TextBoxMaskBehavior.Mask="Decimal" Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}}" 
+                                             IsEnabled="{Binding wStatusOperate, Converter={converters:ComparisonConverter CompareType=Equals}, ConverterParameter='6'}" Width="80"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.wWinLossAmt}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBox sc:TextBoxMaskBehavior.Mask="Decimal" Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}}" IsEnabled="{Binding wStatusOperate, Converter={StaticResource IsStrMatchedConverter}, ConverterParameter='6'}" Width="80"/>
+                                    <TextBox sc:TextBoxMaskBehavior.Mask="Decimal" Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}}" IsEnabled="{Binding wStatusOperate, Converter={converters:ComparisonConverter CompareType=Equals}, ConverterParameter='6'}" Width="80"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

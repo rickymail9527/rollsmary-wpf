@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[eTravelAgencyInvoice] (
+CREATE TABLE [dbo].[eTravelAgencyInvoice] (
     [RowID]            BIGINT         NOT NULL,
     [wHotelBookingRid] BIGINT         NOT NULL,
     [wInvoiceNo]       VARCHAR (50)   NOT NULL,
@@ -23,10 +23,13 @@
 
 
 
+
+
 GO
 
 
 
 GO
-
+CREATE NONCLUSTERED INDEX [PI_eTravelAgencyInvoice_01]
+    ON [dbo].[eTravelAgencyInvoice]([wHotelBookingRid] ASC);
 

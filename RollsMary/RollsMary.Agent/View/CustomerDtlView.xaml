@@ -10,6 +10,7 @@
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
     <DockPanel>
         <!--戶口資料 > 客人管理-->
@@ -184,6 +185,67 @@
                             <uc:UcPhotoView DataContext="{Binding UcPhotoVM4}"></uc:UcPhotoView>
                         </Border>
                     </WrapPanel>
+                    <Border Style="{StaticResource BorderStyle_Header}" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.wCustomerMemberClubID}" Style="{StaticResource TextStyle_Header}" />
+                    </Border>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel>
+                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
+                                        HorizontalAlignment="Right" Command="{Binding AddCustMemClub}" Margin="5,0" MinWidth="24">
+                                <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" Margin="0" Width="20" Height="20"/>
+                            </Button>
+                        </StackPanel>
+                        <ListView ItemsSource="{Binding CustomerMemberClubMapping_Display}" base:ListViewBehavior.HideColumns="{Binding HideColumns}" >
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Style="{StaticResource ButtonStyle_ListView_Del}"                                                                   
+                                                    Command="{Binding DataContext.DelCustMemClub, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" CommandParameter="{Binding}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wMemberClubName}" Width="230" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <ComboBox SelectedValue="{Binding wMemberClubRID}" DisplayMemberPath="Title" SelectedValuePath="KeyID" ItemsSource="{x:Static opt:VIPMembershipClubOptLst.Options}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wNumber}" Width="230">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBox Text="{Binding wMemberClubID}" Style="{StaticResource TextBoxStyle_Text}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wHandleBy}" Width="230">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding wCName}"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" Width="230">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding wUpdDt}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </StackPanel>
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>

@@ -277,7 +277,7 @@
         <Setter Property="ItemsPanel">
             <Setter.Value>
                 <ItemsPanelTemplate>
-                    <WrapPanel Orientation="Horizontal" />
+                    <WrapPanel Orientation="Horizontal"/>
                 </ItemsPanelTemplate>
             </Setter.Value>
         </Setter>
@@ -285,7 +285,7 @@
             <Setter.Value>
                 <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource SelectorsItemsBaseStyle}">
                     <Setter Property="HorizontalAlignment" Value="Center" />
-                    <!--<Setter Property="Padding" Value="10, 3" />-->
+                    <Setter Property="Padding" Value="3,0" />
                     <Setter Property="MinWidth" Value="20" />
                     <Style.Triggers>
                         <!--<Trigger Property="IsEnabled" Value="False">

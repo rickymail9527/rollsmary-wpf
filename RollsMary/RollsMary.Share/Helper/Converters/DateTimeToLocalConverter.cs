@@ -7,8 +7,10 @@ namespace RollsMary.Share.Helper.Converters {
     public sealed class DateTimeToLocalConverter : IValueConverter {
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
-            if (!(value is DateTime)) return null;
-            if (((DateTime)value) == DateTime.MinValue) return DateTime.MinValue;
+            if (!(value is DateTime))
+                return null;
+            if (((DateTime)value) == DateTime.MinValue)
+                return DateTime.MinValue;
             string format = parameter as string;
 
             DateTime _utcData = ((DateTime)value).AddHours(-8);

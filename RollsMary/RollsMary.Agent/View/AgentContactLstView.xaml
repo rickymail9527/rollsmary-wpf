@@ -7,6 +7,7 @@
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
 	    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
@@ -54,23 +55,23 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" CellTemplate="{StaticResource Template_AgentCode}" />
-                                <!--<GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />-->
+                                <!--<GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />-->
                                 <GridViewColumn Header="{x:Static lang:Lang.txtDept}" DisplayMemberBinding="{Binding wDepartmentCName}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.txtTeamName}" DisplayMemberBinding="{Binding wTeamName}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wContactPersonCName}" DisplayMemberBinding="{Binding wContactPersonCName}"/>
-                                <GridViewColumn DisplayMemberBinding="{Binding wContactMethod, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentContactMethodLst.Options}}"  
+                                <GridViewColumn DisplayMemberBinding="{Binding wContactMethod, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentContactMethodLst.Options}}"  
                                                     Header="{x:Static lang:Lang.wContactMethod}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wContactCategory, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentContactCategoryLst.Options}}"  
+                                <GridViewColumn DisplayMemberBinding="{Binding wContactCategory, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentContactCategoryLst.Options}}"  
                                                     Header="{x:Static lang:Lang.global_GroupBy}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtTelNo}" DisplayMemberBinding="{Binding wContactNumber}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wContactLocation}" DisplayMemberBinding="{Binding wContactLocation}"/>
-                                <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wContactDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wContactDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.txtPreparation}" DisplayMemberBinding="{Binding wRemark}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.txtResult}" DisplayMemberBinding="{Binding wContactContent}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.txtExpenseAmt}" DisplayMemberBinding="{Binding wExpenseAmt}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
-                                <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>

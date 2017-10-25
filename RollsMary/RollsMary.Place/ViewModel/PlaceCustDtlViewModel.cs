@@ -32,7 +32,7 @@ namespace RollsMary.Place.ViewModel {
             if (CustWinLossData != null) {
                 CustWinLossData.PropertyChanged -= CustWinLossData_PropertyChanged;
             }
-
+            Messenger.Default.Unregister<PopupReturnMessage>(this, OnPopupReturnMessage);
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PlaceCustDtlViewModel>(TypeKey);
@@ -130,6 +130,24 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private RelayCommand __IpadCapitalRemarkCommand;
+        public RelayCommand IpadCapitalRemarkCommand {
+            get {
+                if (__IpadCapitalRemarkCommand == null)
+                    __IpadCapitalRemarkCommand = new RelayCommand(OnIpadCapitalRemarkCommand);
+                return __IpadCapitalRemarkCommand;
+            }
+        }
+
+        private RelayCommand __IpadLeaveRemarkCommand;
+        public RelayCommand IpadLeaveRemarkCommand {
+            get {
+                if (__IpadLeaveRemarkCommand == null)
+                    __IpadLeaveRemarkCommand = new RelayCommand(OnIpadLeaveRemarkCommand);
+                return __IpadLeaveRemarkCommand;
+            }
+        }
+
         private RelayCommand __checkOutCommand;
         public RelayCommand CheckOutCommand {
             get {
@@ -173,6 +191,16 @@ namespace RollsMary.Place.ViewModel {
                 if (__followStaffCommand == null)
                     __followStaffCommand = new RelayCommand(OnFollowStaffCommand);
                 return __followStaffCommand;
+            }
+        }
+
+        private RelayCommand<string> __IpadRemarkCopyCommand;
+
+        public RelayCommand<string> IpadRemarkCopyCommand {
+            get {
+                if (__IpadRemarkCopyCommand == null)
+                    __IpadRemarkCopyCommand = new RelayCommand<string>(OnIpadRemarkCopyCommand);
+                return __IpadRemarkCopyCommand;
             }
         }
 
@@ -575,6 +603,18 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => CapitalPrefix, ref __capitalPrefix, value); }
         }
 
+        private string __IpadCapitalRemark = "";
+        public string IpadCapitalRemark {
+            get { return __IpadCapitalRemark; }
+            set { Set(() => IpadCapitalRemark, ref __IpadCapitalRemark, value); }
+        }
+
+        private string __IpadLeaveRemark = "";
+        public string IpadLeaveRemark {
+            get { return __IpadLeaveRemark; }
+            set { Set(() => IpadLeaveRemark, ref __IpadLeaveRemark, value); }
+        }
+
         private string __operateType = "";
         public string OperateType {
             get { return __operateType; }
@@ -714,6 +754,14 @@ namespace RollsMary.Place.ViewModel {
             ShowPLCTopBar = !ShowPLCTopBar;
         }
 
+        private ObservableCollection<GetCustomerMemberClub_CompanyResult> __CustomerMemberClubLst;
+        public ObservableCollection<GetCustomerMemberClub_CompanyResult> CustomerMemberClubLst {
+            get { return __CustomerMemberClubLst; }
+            set {
+                Set(() => CustomerMemberClubLst, ref __CustomerMemberClubLst, value);
+            }
+        }
+
         #endregion getters and setters
 
         #region public functions
@@ -776,7 +824,8 @@ namespace RollsMary.Place.ViewModel {
             LoadData();
 
             GameCName = CustWinLossData.wGameCName;
-
+            Messenger.Default.Unregister<PopupReturnMessage>(this, OnPopupReturnMessage);
+            Messenger.Default.Register<PopupReturnMessage>(this, OnPopupReturnMessage);
             base.Preload();
         }
 
@@ -1115,6 +1164,12 @@ namespace RollsMary.Place.ViewModel {
                 }
 
                 CustName = pCustName;
+                GetCustomerMemberClub_CompanyRt _rt = new GetCustomerMemberClub_CompanyRt();
+                _rt.pCustomerRID = CustWinLossData.wCustomerRid ?? 0;
+                _rt.pCompNo = CustWinLossData.wCompNo;
+                _rt.pAgentCodeIn = CustWinLossData.wAgentCodeIn;
+                GetCustomerMemberClub_CompanyRp _memClubRp = await __repository.GetCustomerMemberClub_CompanyAsync(_rt);
+                CustomerMemberClubLst = new ObservableCollection<GetCustomerMemberClub_CompanyResult>(_memClubRp.wLst);
             } catch (Exception ex) {
                 throw ex;
             } finally {
@@ -1191,9 +1246,11 @@ namespace RollsMary.Place.ViewModel {
                     EndUcDateVM.wTime = CustWinLossData.wEndTime;
                     // remove duplicate (營運) / # / * (previous 私營sign)
                     CapitalRemark = (string.IsNullOrEmpty(CustWinLossData.wCapitalRemark)) ? "" : CustWinLossData.wCapitalRemark.Replace(EXPO_PREFIX, string.Empty).Replace(__opPrefixStr, string.Empty).Replace("*", string.Empty) ?? "";
+                    IpadCapitalRemark = (string.IsNullOrEmpty(CustWinLossData.wIpadCapitalRemark)) ? "" : CustWinLossData.wIpadCapitalRemark.Replace(EXPO_PREFIX, string.Empty).Replace(__opPrefixStr, string.Empty).Replace("*", string.Empty) ?? "";
                     //__capitalRemarkStr = CapitalRemark;
                     //CapitalRemark = __capitalRemarkStr;
                     LeaveRemark = CustWinLossData.wLeaveRemark ?? "";
+                    IpadLeaveRemark = CustWinLossData.wIpadLeaveRemark ?? "";
                     //if (__capitalRemarkStr == string.Empty) __capitalRemarkStr = tbCapitalRemark.Text ?? "";
                     CapitalPrefix = (CustWinLossData.wOperateType == null) ? ""
                         : (CustWinLossData.wOperateType == "EXOP") ? EXPO_PREFIX
@@ -1307,9 +1364,15 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wAgentCodeIn = __ucAgentVM.wAgentCodeIn;
                 CustWinLossData.wCapitalRemark = CapitalPrefix + CapitalRemark;
                 CustWinLossData.wLeaveRemark = LeaveRemark;
+                CustWinLossData.wIpadCapitalRemark = CapitalPrefix + IpadCapitalRemark;
+                CustWinLossData.wIpadLeaveRemark = IpadLeaveRemark;
+
             } else if (pParam.bActionType.HasFlag(ActionType.UPDATE)) {
                 CustWinLossData.wCapitalRemark = CapitalPrefix + CapitalRemark;
                 CustWinLossData.wLeaveRemark = LeaveRemark;
+                CustWinLossData.wIpadCapitalRemark = CapitalPrefix + IpadCapitalRemark;
+                CustWinLossData.wIpadLeaveRemark = IpadLeaveRemark;
+
             }
 
             if (CustWinLossData.wStartTime == CustWinLossData.wRealStartTime)
@@ -1355,6 +1418,12 @@ namespace RollsMary.Place.ViewModel {
 
             if (_spActionType != '\0') {
                 SetCustWinLossData(_spActionType);
+            }
+
+            if (pActionType == "COPY") {
+                if (!string.IsNullOrEmpty(pParam.bMsg)) {
+                    UpdateCustWinLossRemark_CopyAll(pParam.bMsg);
+                }
             }
         }
 
@@ -1487,12 +1556,13 @@ namespace RollsMary.Place.ViewModel {
                         if (PrevStatus == 'C') {
                             GetCustWinLossDataDiff();
                             if (IsUpdateDiffWithSMS()) {
-                                GetCustWinLossSMSDiff();
+                                _diffStr = await GetCustWinLossSMSDiff();
+                                ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr);
                             }
+                        } else {
+                            //if (pSPActionType != 'U' || (pSPActionType == 'U' && IsUpdateDiffWithSMS())) //OP#9140, R#31577
+                            ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr);
                         }
-
-                        //if (pSPActionType != 'U' || (pSPActionType == 'U' && IsUpdateDiffWithSMS())) //OP#9140, R#31577
-                        ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr);
                     }
 
                     if ((CustWinLossData.wStatus == 'C' || pSPActionType != 'D') && IsCalAgentTypeV2 == "Y")
@@ -1568,15 +1638,15 @@ namespace RollsMary.Place.ViewModel {
 
                     if (!string.IsNullOrEmpty(wOperateType))
                         _returnStr += "[" + "<wtxt" + wOperateType + ">" + "]" + Environment.NewLine;
-                    else
-                        _returnStr += Environment.NewLine;
+                    //else
+                    //    _returnStr += Environment.NewLine;
                 }
 
                 var wAgentType = GetOrgValueByProp("wAgentType") as string;
                 if (!string.IsNullOrEmpty(wAgentType))
                     _returnStr += "<wtxtAgentIdentity>" + "：" + "<wtxtCustAgentType_" + wAgentType + ">" + Environment.NewLine;
-                else
-                    _returnStr += "<wtxtAgentIdentity>" + "：" + Environment.NewLine;
+                //else
+                //    _returnStr += "<wtxtAgentIdentity>" + "：" + Environment.NewLine;
 
                 var wIsGambleTableUp = GetOrgValueByProp("wIsGambleTableUp") ?? '\0';
                 var wIsShareGame = GetOrgValueByProp("wIsShareGame") ?? '\0';
@@ -1894,6 +1964,8 @@ namespace RollsMary.Place.ViewModel {
 
         private List<GetRemark_PLACEResult> __capitalRemarkChangeList = new List<GetRemark_PLACEResult>();
         private List<GetRemark_PLACEResult> __leaveRemarkChangeList = new List<GetRemark_PLACEResult>();
+        private List<GetRemark_PLACEResult> __IpadCapitalRemarkChangeList = new List<GetRemark_PLACEResult>();
+        private List<GetRemark_PLACEResult> __IpadLeaveRemarkChangeList = new List<GetRemark_PLACEResult>();
         private GetCustWinLossStaffResult __custWinLossStaffResult = new GetCustWinLossStaffResult();
 
         private async void OnCapitalRemarkCommand() {
@@ -1909,22 +1981,24 @@ namespace RollsMary.Place.ViewModel {
                 }
             });
 
+            // Task #38387 場面app修改ver3_場面管理->客人詳細 複製後,點擊需要重新load 20171018
             if (__capitalRemarkChangeList == null || __capitalRemarkChangeList.Count() == 0) {
-                IsBusy = true;
-                try {
-                    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
-                    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "CAPITAL", 99999, 1);
+                //IsBusy = true;
+                //try {
+                //    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                //    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "CAPITAL", string.Empty, 99999, 1);
 
-                    if (_rp != null && _rp.msg == "OK")
-                        _lst = _rp.wLst.ToList();
+                //    if (_rp != null && _rp.msg == "OK")
+                //        _lst = _rp.wLst.ToList();
 
-                    __capitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
-                } finally {
-                    IsBusy = false;
-                }
+                //    __capitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                //} finally {
+                //    IsBusy = false;
+                //}
+                LoadRemark("CAPITAL", string.Empty);
             }
 
-            CreatePopup(typeof(PlaceRemarkView), TypeKey + "_CAPITAL", new RemarkDataModel() { pType = "CAPITAL", pCustWinLossRID = CustWinLossData.RowID, bData = __capitalRemarkChangeList }, true, ActionType.EDIT, true);
+            CreatePopup(typeof(PlaceRemarkView), TypeKey + "_CAPITAL", new RemarkDataModel() { pType = "CAPITAL", pInputType = string.Empty, pCustWinLossRID = CustWinLossData.RowID, bData = __capitalRemarkChangeList }, true, ActionType.EDIT, true);
         }
 
         private async void OnLeaveRemarkCommand() {
@@ -1940,23 +2014,116 @@ namespace RollsMary.Place.ViewModel {
                 }
             });
 
+            // Task #38387 場面app修改ver3_場面管理->客人詳細 複製後,點擊需要重新load 20171018
             if (__leaveRemarkChangeList == null || __leaveRemarkChangeList.Count() == 0) {
-                IsBusy = true;
-                try {
-                    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
-                    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "LEAVE", 99999, 1);
+                //IsBusy = true;
+                //try {
+                //    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                //    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "LEAVE", string.Empty, 99999, 1);
 
-                    if (_rp != null && _rp.msg == "OK")
-                        _lst = _rp.wLst.ToList();
+                //    if (_rp != null && _rp.msg == "OK")
+                //        _lst = _rp.wLst.ToList();
 
-                    __leaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
-                } finally {
-                    IsBusy = false;
-                }
+                //    __leaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                //} finally {
+                //    IsBusy = false;
+                //}
+                LoadRemark("LEAVE", string.Empty);
             }
 
-            CreatePopup(typeof(PlaceRemarkView), TypeKey + "_LEAVE", new RemarkDataModel() { pType = "LEAVE", pCustWinLossRID = CustWinLossData.RowID, bData = __leaveRemarkChangeList }, true, ActionType.EDIT, true);
+            CreatePopup(typeof(PlaceRemarkView), TypeKey + "_LEAVE", new RemarkDataModel() { pType = "LEAVE", pInputType = string.Empty, pCustWinLossRID = CustWinLossData.RowID, bData = __leaveRemarkChangeList }, true, ActionType.EDIT, true);
             //CreatePopup(typeof(PlaceRemarkView), TypeKey + "_LEAVE", new RemarkDataModel() { pType = "LEAVE", pCustWinLossRID = CustWinLossData.RowID }, true, ActionType.EDIT, true);
+        }
+
+        private void LoadRemark(string pRemarkType, string pInputType) {
+            IsBusy = true;
+            try {
+                List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                GetRemarkRp _rp = __repository.GetRemark(CustWinLossData.RowID, pRemarkType, pInputType, 99999, 1);
+
+                if (_rp != null && _rp.msg == "OK")
+                    _lst = _rp.wLst.ToList();
+                if (string.IsNullOrEmpty(pInputType)) {
+                    if (pRemarkType == "CAPITAL")
+                        __capitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                    else
+                        __leaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                } else if (pInputType == "IPAD") {
+                    if (pRemarkType == "CAPITAL")
+                        __IpadCapitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                    else
+                        __IpadLeaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                }
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private async void OnIpadCapitalRemarkCommand() {
+            //Messenger.Default.Register<PopupReturnMessage>(this, TypeKey + "_IPADCAPITAL", m => {
+            //    Messenger.Default.Unregister<PopupReturnMessage>(this, TypeKey + "_IPADCAPITAL");
+            //    if (m.pResult == PopupResultType.Success) {
+            //        if (m.pResultModel != null) {
+            //            IpadCapitalRemark = m.pResultModel.bMsg;
+
+            //            //if (m.pResultModel.bData is List<GetRemark_PLACEResult>)
+            //            //    __IpadCapitalRemarkChangeList = m.pResultModel.bData as List<GetRemark_PLACEResult>;
+            //        }
+            //    }
+            //});
+
+            if (__IpadCapitalRemarkChangeList == null || __IpadCapitalRemarkChangeList.Count() == 0) {
+                //IsBusy = true;
+                //try {
+                //    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                //    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "CAPITAL", "IPAD", 99999, 1);
+
+                //    if (_rp != null && _rp.msg == "OK")
+                //        _lst = _rp.wLst.ToList();
+
+                //    __IpadCapitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+
+                //} finally {
+                //    IsBusy = false;
+                //}
+                LoadRemark("CAPITAL", "IPAD");
+            }
+
+            CreatePopup(typeof(PlaceRemarkView), TypeKey + "_IPADCAPITAL", new RemarkDataModel() { pType = "CAPITAL", pInputType = "IPAD", pCustWinLossRID = CustWinLossData.RowID, bData = __IpadCapitalRemarkChangeList, pCapitalPrefix = CapitalPrefix }, true, ActionType.EDIT, true);
+        }
+
+        private async void OnIpadLeaveRemarkCommand() {
+            //Messenger.Default.Register<PopupReturnMessage>(this, TypeKey + "_IPADLEAVE", m => {
+            //    Messenger.Default.Unregister<PopupReturnMessage>(this, TypeKey + "_IPADLEAVE");
+            //    if (m.pResult == PopupResultType.Success) {
+            //        if (m.pResultModel != null) {
+            //            IpadLeaveRemark = m.pResultModel.bMsg;
+
+            //            //if (m.pResultModel.bData is List<GetRemark_PLACEResult>)
+            //            //    __IpadLeaveRemarkChangeList = m.pResultModel.bData as List<GetRemark_PLACEResult>;
+            //        }
+            //    }
+            //});
+
+            if (__IpadLeaveRemarkChangeList == null || __IpadLeaveRemarkChangeList.Count() == 0) {
+                //IsBusy = true;
+                //try {
+                //    List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                //    GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, "LEAVE", "IPAD", 99999, 1);
+
+                //    if (_rp != null && _rp.msg == "OK")
+                //        _lst = _rp.wLst.ToList();
+
+                //    __IpadLeaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+
+                //} finally {
+                //    IsBusy = false;
+                //}
+                LoadRemark("LEAVE", "IPAD");
+            }
+
+            CreatePopup(typeof(PlaceRemarkView), TypeKey + "_IPADLEAVE", new RemarkDataModel() { pType = "LEAVE", pInputType = "IPAD", pCustWinLossRID = CustWinLossData.RowID, pCapitalPrefix = CapitalPrefix, bData = __IpadLeaveRemarkChangeList }, true, ActionType.EDIT, true);
+            //CreatePopup(typeof(PlaceRemarkView), TypeKey + "_IpadLeave", new RemarkDataModel() { pType = "IpadLeave", pCustWinLossRID = CustWinLossData.RowID }, true, ActionType.EDIT, true);
         }
 
         //private async void OnLeaveRemarkCommand() {
@@ -2132,6 +2299,73 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private void OnPopupReturnMessage(PopupReturnMessage message) {
+            if (message != null && message.pFunctionCd == "PLACE_REMARK" && message.pResult == PopupResultType.Success) {
+                if (message.pResultModel != null) {
+                    string _remarkType = message.pResultModel.bFunctionCd;
+                    string _remarkString = message.pResultModel.bMsg;
+                    ReloadRemarkData(_remarkType, _remarkString);
+                }
+            }
+
+        }
+
+        private async void ReloadRemarkData(string remarkType, string remarkString) {
+            IsBusy = true;
+            try {
+                List<GetRemark_PLACEResult> _lst = new List<GetRemark_PLACEResult>();
+                GetRemarkRp _rp = await __repository.GetRemarkAsync(CustWinLossData.RowID, remarkType, string.Empty, 99999, 1);
+
+                if (_rp != null && _rp.msg == "OK")
+                    _lst = _rp.wLst.ToList();
+
+                switch (remarkType) {
+                    case "LEAVE":
+                        __leaveRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                        LeaveRemark = remarkString;
+                        break;
+                    case "CAPITAL":
+                        __capitalRemarkChangeList = new List<GetRemark_PLACEResult>(_lst.OrderBy(o => o.wDate).OrderBy(o => o.wSeqNo));
+                        CapitalRemark = remarkString;
+                        break;
+                    default:
+                        break;
+                }
+
+            } finally {
+                IsBusy = false;
+            }
+
+        }
+
+        private void OnIpadRemarkCopyCommand(string param) {
+            //if (!string.IsNullOrEmpty(param)) {
+            //    UpdateCustWinLossRemark_CopyAll(param);
+            //}
+            Check_ActionCodeProcess("COPY", new ModelBase() { bMsg = param });
+        }
+
+        private async void UpdateCustWinLossRemark_CopyAll(string remarkType) {
+
+            try {
+                IsBusy = true;
+                UpdateCustWinLossRemark_CopyAllRt _rt = new UpdateCustWinLossRemark_CopyAllRt() { pCustWinLossTranRID = CustWinLossData.RowID, pRemarkType = remarkType, bMainCompNo = LoginInfo.wCompMainNo };
+                SetBaseRp _rp = await __repository.UpdateCustWinLossRemark_CopyAll(_rt);
+
+                if (_rp.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                    LoadCustWinLoss(CustWinLossData.RowID);
+                    LoadRemark("LEAVE", string.Empty);
+                    LoadRemark("CAPITAL", string.Empty);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + ":" + _rp.msg);
+                }
+            } finally {
+                IsBusy = false;
+
+            }
+
+        }
         #endregion private functions
     }
 }

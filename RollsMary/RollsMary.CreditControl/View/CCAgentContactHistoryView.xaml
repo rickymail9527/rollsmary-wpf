@@ -5,6 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ignore="http://www.ignore.com"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
@@ -14,6 +15,7 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"  
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <buc:UcBusyCtrl x:Key="BusyCtrl" />
     </local:BaseCore.Resources>
     <AdornerDecorator>
@@ -30,9 +32,9 @@
                     <b:ListViewEx.View>
                         <GridView>
                             <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wContactDate}" DisplayMemberBinding="{Binding wContactDate,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wContactDate}" DisplayMemberBinding="{Binding wContactDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wContactPerson}" DisplayMemberBinding="{Binding wContactCName}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wContactMethod}" DisplayMemberBinding="{Binding wType, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreidtControlContactsTypeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wContactMethod}" DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreidtControlContactsTypeLst.Options}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wResponse}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -51,8 +53,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wSolutionExpDate}" DisplayMemberBinding="{Binding wSolutionExpDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wDelayDays}" DisplayMemberBinding="{Binding wSolutionExtDay}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wFollowDateTime}" DisplayMemberBinding="{Binding wFollowDateTime, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wAppointmentStatus}" DisplayMemberBinding="{Binding wAppointmentStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CreditControlAppointmentStatusLst.Options}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wAppointmentDate}" DisplayMemberBinding="{Binding wAppointmentDate,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wAppointmentStatus}" DisplayMemberBinding="{Binding wAppointmentStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditControlAppointmentStatusLst.Options}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wAppointmentDate}" DisplayMemberBinding="{Binding wAppointmentDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                             <GridViewColumn Width="200" Header="{x:Static lang:Lang.wLabel}" >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>

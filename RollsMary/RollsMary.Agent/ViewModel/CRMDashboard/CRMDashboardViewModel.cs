@@ -54,6 +54,15 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             if (__CRMDashboardAgentMeetUpViewModel != null) {
                 __CRMDashboardAgentMeetUpViewModel.Cleanup();
             }
+            if (__CRMDashboardAgentCalendarViewModel != null) {
+                __CRMDashboardAgentCalendarViewModel.Cleanup();
+            }
+            if (__CRMDashboardAgentCustomerViewModel != null) {
+                __CRMDashboardAgentCustomerViewModel.Cleanup();
+            }
+            if (__CRMDashboardAgentDocumentViewModel != null) {
+                __CRMDashboardAgentDocumentViewModel.Cleanup();
+            }
 
             base.Cleanup();
 
@@ -134,6 +143,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public RelayCommand RightURLBarClickCommand { get; private set; }
         public RelayCommand TopURLBarClickCommand { get; private set; }
         public RelayCommand SwitchPageCommand { get; private set; }
+
 
 
         #endregion
@@ -232,6 +242,18 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private bool __IsShowAgentHabitDtl = false;
         public bool IsShowAgentHabitDtl { get { return __IsShowAgentHabitDtl; } set { Set(() => IsShowAgentHabitDtl, ref __IsShowAgentHabitDtl, value); } }
 
+        private bool __IsShowAgentCustomer = false;
+        public bool IsShowAgentCustomer { get { return __IsShowAgentCustomer; } set { Set(() => IsShowAgentCustomer, ref __IsShowAgentCustomer, value); } }
+
+        private bool __IsShowAgentCustomerDtl = false;
+        public bool IsShowAgentCustomerDtl { get { return __IsShowAgentCustomerDtl; } set { Set(() => IsShowAgentCustomerDtl, ref __IsShowAgentCustomerDtl, value); } }
+
+        private bool __IsShowAgentDocument = false;
+        public bool IsShowAgentDocument { get { return __IsShowAgentDocument; } set { Set(() => IsShowAgentDocument, ref __IsShowAgentDocument, value); } }
+
+        private bool __IsShowAgentDocumentDtl = false;
+        public bool IsShowAgentDocumentDtl { get { return __IsShowAgentDocumentDtl; } set { Set(() => IsShowAgentDocumentDtl, ref __IsShowAgentDocumentDtl, value); } }
+
         private bool __IsAgentInfoBusy = false;
         public bool IsAgentInfoBusy { get { return __IsAgentInfoBusy; } set { Set(() => IsAgentInfoBusy, ref __IsAgentInfoBusy, value); } }
 
@@ -262,26 +284,32 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private bool __IsAgentHabitBusy = false;
         public bool IsAgentHabitBusy { get { return __IsAgentHabitBusy; } set { Set(() => IsAgentHabitBusy, ref __IsAgentHabitBusy, value); } }
 
+        private bool __IsAgentCustomerBusy = false;
+        public bool IsAgentCustomerBusy { get { return __IsAgentCustomerBusy; } set { Set(() => IsAgentCustomerBusy, ref __IsAgentCustomerBusy, value); } }
+
+        private bool __IsAgentDocumentBusy = false;
+        public bool IsAgentDocumentBusy { get { return __IsAgentDocumentBusy; } set { Set(() => IsAgentDocumentBusy, ref __IsAgentDocumentBusy, value); } }
+
+        private bool _IsShowAgentCalendar = false;
+        public bool IsShowAgentCalendar { get { return _IsShowAgentCalendar; } set { Set(() => IsShowAgentCalendar, ref _IsShowAgentCalendar, value); } }
+
+        private bool _IsAgentCalendarBusy = false;
+        public bool IsAgentCalendarBusy { get { return _IsAgentCalendarBusy; } set { Set(() => IsAgentCalendarBusy, ref _IsAgentCalendarBusy, value); } }
+
+        private bool _IsShowAgentCalendarDtl = false;
+        public bool IsShowAgentCalendarDtl { get { return _IsShowAgentCalendarDtl; } set { Set(() => IsShowAgentCalendarDtl, ref _IsShowAgentCalendarDtl, value); } }
 
         private CRMDashboardAgentIdentityViewModel __CRMDashboardAgentIdentityViewModel;
         public CRMDashboardAgentIdentityViewModel CRMDashboardAgentIdentityViewModel {
             get {
-                //if (__CRMDashboardAgentIdentityViewModel == null) {
-                //    __CRMDashboardAgentIdentityViewModel = new CRMDashboardAgentIdentityViewModel(__repository) { TypeKey = TypeKey };
-                //    __CRMDashboardAgentIdentityViewModel.PropertyChanged += __CRMDashboardAgentIdentityViewModel_PropertyChanged;
-                //}
                 return __CRMDashboardAgentIdentityViewModel;
             }
         }
 
-        private void __CRMDashboardAgentIdentityViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-
-            //CRMDashboardAgentIdentityViewModel.LoadCRMDashboardAgentIdentity(GetAgentSummaryRt);
-            //CRMDashboardAgentIdentityViewModel.Load_AgentSummary(GetAgentSummaryRt);
-            //CRMDashboardAgentIdentityViewModel.IsShowAgentData = true;
-            if (CRMDashboardAgentIdentityViewModel.AgentSummaryData.wAgentCodeIn != null) {
-                this.AgentSummaryData = CRMDashboardAgentIdentityViewModel.AgentSummaryData;
-                ShowHeadingButton();
+        private CRMDashboardAgentCalendarViewModel __CRMDashboardAgentCalendarViewModel;
+        public CRMDashboardAgentCalendarViewModel CRMDashboardAgentCalendarViewModel {
+            get {
+                return __CRMDashboardAgentCalendarViewModel;
             }
         }
 
@@ -381,27 +409,26 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-        //private UcCRMTopBarViewModel _UcCRMTopBarVM;
+        private CRMDashboardAgentCustomerViewModel __CRMDashboardAgentCustomerViewModel;
+        public CRMDashboardAgentCustomerViewModel CRMDashboardAgentCustomerViewModel {
+            get {
+                if (__CRMDashboardAgentCustomerViewModel == null) {
+                    __CRMDashboardAgentCustomerViewModel = new CRMDashboardAgentCustomerViewModel(__repository) { TypeKey = TypeKey };
+                }
+                return __CRMDashboardAgentCustomerViewModel;
+            }
+        }
 
-        //public UcCRMTopBarViewModel UcCRMTopBarVM {
-        //    get {
-        //        if (_UcCRMTopBarVM == null) {
-        //            _UcCRMTopBarVM = new UcCRMTopBarViewModel();
-        //        }
-        //        return _UcCRMTopBarVM;
-        //    }
-        //}
+        private CRMDashboardAgentDocumentViewModel __CRMDashboardAgentDocumentViewModel;
+        public CRMDashboardAgentDocumentViewModel CRMDashboardAgentDocumentViewModel {
+            get {
+                if (__CRMDashboardAgentDocumentViewModel == null) {
+                    __CRMDashboardAgentDocumentViewModel = new CRMDashboardAgentDocumentViewModel(__repository) { TypeKey = TypeKey };
+                }
+                return __CRMDashboardAgentDocumentViewModel;
+            }
+        }
 
-        //private UcCRMRightBarViewModel _UcCRMRightBarVM;
-
-        //public UcCRMRightBarViewModel UcCRMRightBarVM {
-        //    get {
-        //        if (_UcCRMRightBarVM == null) {
-        //            _UcCRMRightBarVM = new UcCRMRightBarViewModel();
-        //        }
-        //        return _UcCRMRightBarVM;
-        //    }
-        //}
 
         private UcAgentCreditLabelViewModel __UcAgentCreditLabelVM;
 
@@ -421,17 +448,6 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
 
         private GetAgentSummaryResult __agentSummaryData = new GetAgentSummaryResult();
-        //public GetAgentSummaryResult AgentSummaryData {
-        //    get {
-        //        if (__agentSummaryData == null)
-        //            __agentSummaryData = new GetAgentSummaryResult();
-
-        //        return __agentSummaryData;
-        //    }
-
-        //    set { Set(() => AgentSummaryData, ref __agentSummaryData, value); }
-
-        //}
         public GetAgentSummaryResult AgentSummaryData {
             get {
                 if (__agentSummaryData == null)
@@ -658,6 +674,9 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 case "CRMDASH_AGENTHABIT":
                 case "CRMDASH_AGENTIOU":
                 case "CRMDASH_AGENTMEETUP":
+                case "CRMDASH_AGENTCUSTOMER":
+                case "CRMDASH_AGENTDOCUMENT":
+                case "CRMDASH_AGENTCALENDAR":
 
                     __Authorized = Authorized;
 
@@ -692,30 +711,23 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             //Load Agent Identity
             IsShowAgentInfoDtl = true;
 
-            //if (__CRMDashboardAgentIdentityViewModel == null) {
-            //        __CRMDashboardAgentIdentityViewModel = new CRMDashboardAgentIdentityViewModel(__repository) { TypeKey = TypeKey };
-            //        __CRMDashboardAgentIdentityViewModel.PropertyChanged += __CRMDashboardAgentIdentityViewModel_PropertyChanged;
-            //    }
+            AgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+            LoadAgentSummary();
 
             if (__CRMDashboardAgentIdentityViewModel == null) {
                 __CRMDashboardAgentIdentityViewModel = new CRMDashboardAgentIdentityViewModel(__repository) { TypeKey = TypeKey };
-                __CRMDashboardAgentIdentityViewModel.PropertyChanged += __CRMDashboardAgentIdentityViewModel_PropertyChanged;
             }
 
-            CRMDashboardAgentIdentityViewModel.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
-            AgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+            CRMDashboardAgentIdentityViewModel.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
             CRMDashboardAgentIdentityViewModel.Load_AgentSummary(GetAgentSummaryRt);
+
             UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
             UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
             CRMDashboardAgentIdentityViewModel.IsShowAgentData = true;
 
             RaisePropertyChanged("CRMDashboardAgentIdentityViewModel");
-
-            ////Load Bar
-            //UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
-            //UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
 
         }
 
@@ -736,7 +748,9 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             IsShowAgentMeetUp = Check_RoleFunction("VIEW", "CRMDASH_AGENTMEETUP");
             IsShowAgentComment = Check_RoleFunction("VIEW", "CRMDASH_AGENTCOMMENT");
             IsShowAgentHabit = Check_RoleFunction("VIEW", "CRMDASH_AGENTHABIT");
-
+            IsShowAgentCustomer = Check_RoleFunction("VIEW", "CRMDASH_AGENTCUSTOMER");
+            IsShowAgentDocument = Check_RoleFunction("VIEW", "CRMDASH_AGENTDOCUMENT");
+            IsShowAgentCalendar = Check_RoleFunction("VIEW", "CRMDASH_AGENTCALENDAR");
 
         }
         private void Check_Detail(string DetailTitle) {
@@ -791,7 +805,15 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 case "CRMDASH_AGENTHABIT":
                     result = IsShowAgentHabitDtl;
                     break;
-
+                case "CRMDASH_AGENTCUSTOMER":
+                    result = IsShowAgentCustomerDtl;
+                    break;
+                case "CRMDASH_AGENTDOCUMENT":
+                    result = IsShowAgentDocumentDtl;
+                    break;
+                case "CRMDASH_AGENTCALENDAR":
+                    result = IsShowAgentCalendarDtl;
+                    break;
 
             }
 
@@ -821,6 +843,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         CRMDashboardAgentAchieveViewModel.LoadCRMDashboardAgentIdentity(GetAgentSummaryRt, AgentSummaryData.wAgentType);
                         CRMDashboardAgentAchieveViewModel.IsShowAgentCompAllStatus = true;
                         CRMDashboardAgentAchieveViewModel.Load_AgentSummary_CompAll();
+                        CRMDashboardAgentAchieveViewModel.Load_AgentPerformance();
+                        CRMDashboardAgentAchieveViewModel.Load_Agent_Gambling();
+
+
                         CRMDashboardAgentAchieveViewModel.UcAgentLabelMDViewModel.wAgentCodeIn = AgentSummaryData.wAgentCodeIn;
                         RaisePropertyChanged("CRMDashboardAgentAchieveViewModel");
                     }
@@ -832,7 +858,9 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                             __CRMDashboardAgentCheckInViewModel = new CRMDashboardAgentCheckInViewModel(__repository) { TypeKey = TypeKey };
                         }
                         CRMDashboardAgentCheckInViewModel.AgentCodeIn = AgentSummaryData.wAgentCodeIn;
-                        CRMDashboardAgentCheckInViewModel.UcAgentLabelMDViewModel.wAgentCodeIn = AgentSummaryData.wAgentCodeIn;
+                        // CRMDashboardAgentCheckInViewModel.UcAgentLabelMDViewModel.wAgentCodeIn = AgentSummaryData.wAgentCodeIn;
+                        CRMDashboardAgentCheckInViewModel.LoadData();
+                        CRMDashboardAgentCheckInViewModel.LastWinLoss_UcPagerVM.PageNum = 1;
                         RaisePropertyChanged("CRMDashboardAgentCheckInViewModel");
                     }
                     break;
@@ -853,7 +881,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         if (__CRMDashboardAgentCreditViewModel == null) {
                             __CRMDashboardAgentCreditViewModel = new CRMDashboardAgentCreditViewModel(__repository) { TypeKey = TypeKey };
                         }
-                        CRMDashboardAgentCreditViewModel.Load_AgentSummary_CreditInfo_V2(AgentSummaryData.wAgentCodeIn);
+                        CRMDashboardAgentCreditViewModel.AgentCodeIn = AgentSummaryData.wAgentCodeIn;
+                        CRMDashboardAgentCreditViewModel.Load_AgentSummary_CreditInfo_V2(AgentSummaryData.wAgentCodeIn, AgentSummaryData.wCreditExpiryDate, AgentSummaryData.wCommCondition);
+                        //CRMDashboardAgentCreditViewModel.LoadAgentPaymentSolution(AgentSummaryData.wAgentCodeIn);
+                        //CRMDashboardAgentCreditViewModel.Load_AgentSummary_ALLIOUTrace(AgentSummaryData.wAgentCodeIn);
+                        //CRMDashboardAgentCreditViewModel.LoadAgentCreditControl(AgentSummaryData.wAgentCodeIn);
                         CRMDashboardAgentCreditViewModel.UcAgentLabelMDViewModel.wAgentCodeIn = AgentSummaryData.wAgentCodeIn;
                         RaisePropertyChanged("CRMDashboardAgentCreditViewModel");
                     }
@@ -877,6 +909,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                             __CRMDashboardAgentExpenseViewModel = new CRMDashboardAgentExpenseViewModel(__repository) { TypeKey = TypeKey };
                         }
                         CRMDashboardAgentExpenseViewModel.LoadCRMDashboardAgentExpense(AgentSummaryData.wAgentCodeIn, AgentSummaryData.wType);
+                        CRMDashboardAgentExpenseViewModel.AgentCard_UcPagerVM.PageNum = 1;
                         RaisePropertyChanged("CRMDashboardAgentExpenseViewModel");
                     }
                     break;
@@ -886,7 +919,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         __CRMDashboardAgentMeetUpViewModel = new CRMDashboardAgentMeetUpViewModel(__repository) { TypeKey = TypeKey };
                     }
                     CRMDashboardAgentMeetUpViewModel.wAgentCodeIn = AgentSummaryData.wAgentCodeIn;
-                    CRMDashboardAgentMeetUpViewModel.UcAgentLabelMDViewModel.wAgentCodeIn = AgentSummaryData.wAgentCodeIn;
+                    CRMDashboardAgentMeetUpViewModel.LoadData();
                     RaisePropertyChanged("CRMDashboardAgentMeetUpViewModel");
                     break;
                 case "CRMDASH_AGENTCOMMENT":
@@ -895,6 +928,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         __CRMDashboardAgentCommentViewModel = new CRMDashboardAgentCommentViewModel(__repository) { TypeKey = TypeKey };
                     }
                     CRMDashboardAgentCommentViewModel.wAgentCodeIn = AgentSummaryData.wAgentCodeIn;
+                    CRMDashboardAgentCommentViewModel.LoadData();
                     RaisePropertyChanged("CRMDashboardAgentCommentViewModel");
                     break;
                 case "CRMDASH_AGENTHABIT":
@@ -904,12 +938,48 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                             __CRMDashboardAgentHabitViewModel = new CRMDashboardAgentHabitViewModel(__repository) { TypeKey = TypeKey };
                         }
                         CRMDashboardAgentHabitViewModel.AgentCodeIn = AgentSummaryData.wAgentCodeIn;
-                        CRMDashboardAgentHabitViewModel.Load_Agent_Habit();
+                        CRMDashboardAgentHabitViewModel.Load_AgentPerference();
                         RaisePropertyChanged("CRMDashboardAgentHabitViewModel");
                     }
                     break;
-
-
+                case "CRMDASH_AGENTCUSTOMER":
+                    IsShowAgentCustomerDtl = !IsShowAgentCustomerDtl;
+                    if (IsShowAgentCustomerDtl) {
+                        if (__CRMDashboardAgentCustomerViewModel == null) {
+                            __CRMDashboardAgentCustomerViewModel = new CRMDashboardAgentCustomerViewModel(__repository) { TypeKey = TypeKey };
+                        }
+                        CRMDashboardAgentCustomerViewModel.AgentCodeIn = AgentSummaryData.wAgentCodeIn;
+                        //CRMDashboardAgentCustomerViewModel.Check_Detail("SHOWAGENTRELATECUSTOMER");
+                        CRMDashboardAgentCustomerViewModel.OnSearchCommand();
+                        RaisePropertyChanged("CRMDashboardAgentCustomerViewModel");
+                    }
+                    break;
+                case "CRMDASH_AGENTDOCUMENT":
+                    IsShowAgentDocumentDtl = !IsShowAgentDocumentDtl;
+                    if (IsShowAgentDocumentDtl) {
+                        if (__CRMDashboardAgentDocumentViewModel == null) {
+                            __CRMDashboardAgentDocumentViewModel = new CRMDashboardAgentDocumentViewModel(__repository) { TypeKey = TypeKey };
+                        }
+                        CRMDashboardAgentDocumentViewModel.RowID = AgentSummaryData.RowID;
+                        CRMDashboardAgentDocumentViewModel.OnSearchCommand();
+                        RaisePropertyChanged("CRMDashboardAgentDocumentViewModel");
+                    }
+                    break;
+                case "CRMDASH_AGENTCALENDAR":
+                    IsShowAgentCalendarDtl = !IsShowAgentCalendarDtl;
+                    if (IsShowAgentCalendarDtl) {
+                        if (__CRMDashboardAgentCalendarViewModel == null) {
+                            __CRMDashboardAgentCalendarViewModel = new CRMDashboardAgentCalendarViewModel(__repository) { TypeKey = TypeKey };
+                        }
+                        CRMDashboardAgentCalendarViewModel.AgentCodeIn = AgentSummaryData.wAgentCodeIn;
+                        CRMDashboardAgentCalendarViewModel.AgentCode_Display = AgentSummaryData.wAgentCode_Display;
+                        CRMDashboardAgentCalendarViewModel.AgentCName = AgentSummaryData.wCName;
+                        CRMDashboardAgentCalendarViewModel.VisUcWeekSchlVM = Visibility.Collapsed;
+                        CRMDashboardAgentCalendarViewModel.VisUcWeekSumSchlVM = Visibility.Collapsed;
+                        CRMDashboardAgentCalendarViewModel.Load_Agent_Calendar();
+                        RaisePropertyChanged("CRMDashboardAgentCalendarViewModel");
+                    }
+                    break;
 
             }
         }
@@ -1194,6 +1264,19 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                               "AGENT_SUMMARY",
                               new ModelBase() { bRt = GetAgentSummaryRt },
                               ActionType.SWITCH);
+        }
+
+        public async void LoadAgentSummary() {
+
+            GetAgentSummaryRp _agentSummaryRp = await __repository.GetAgentSummary(new GetAgentSummaryRt {
+                pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn
+            });
+            if (_agentSummaryRp.msg == "OK") {
+                this.AgentSummaryData = _agentSummaryRp.wData;
+
+                ShowHeadingButton();
+            }
+
         }
         #endregion
     }

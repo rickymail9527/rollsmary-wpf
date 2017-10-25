@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace RollsMary.Place.ViewModel {
 
@@ -76,6 +77,21 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => IsAddCapital, ref __isAddCapital, value); }
         }
 
+        private bool __IsActionEnabled = true;
+
+        public bool IsActionEnabled {
+            get { return __IsActionEnabled; }
+            set { Set(() => IsActionEnabled, ref __IsActionEnabled, value); }
+        }
+
+        private bool __IsAmtTypeEnabled = true;
+
+        public bool IsAmtTypeEnabled {
+            get { return __IsAmtTypeEnabled; }
+            set { Set(() => IsAmtTypeEnabled, ref __IsAmtTypeEnabled, value); }
+        }
+
+
         public string RemarkType {
             get { return __remarkType; }
             set { Set(() => RemarkType, ref __remarkType, value); }
@@ -105,7 +121,12 @@ namespace RollsMary.Place.ViewModel {
             get { return __remarkResult; }
             set { Set(() => RemarkString, ref __remarkResult, value); }
         }
+        private string __InputType = string.Empty;
 
+        public string InputType {
+            get { return __InputType; }
+            set { Set(() => InputType, ref __InputType, value); }
+        }
         private int __recordCnt = 0;
 
         public int RecordCnt {
@@ -122,6 +143,13 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private Visibility __VisTopPanel = Visibility.Visible;
+
+        public Visibility VisTopPanel {
+            get { return __VisTopPanel; }
+            set { Set(() => VisTopPanel, ref __VisTopPanel, value); }
+        }
+
         #endregion getters and setters
 
         #region public functions
@@ -129,8 +157,9 @@ namespace RollsMary.Place.ViewModel {
         public override void Preload() {
             if (this.ParamIn is Model.RemarkDataModel) {
                 RemarkType = (this.ParamIn as Model.RemarkDataModel).pType;
+                InputType = (this.ParamIn as Model.RemarkDataModel).pInputType;
                 __custWinLossRID = (this.ParamIn as Model.RemarkDataModel).pCustWinLossRID;
-
+                SetTitleName();
                 LoadData();
             }
 
@@ -214,11 +243,11 @@ namespace RollsMary.Place.ViewModel {
 
             switch (RemarkType) {
                 case "LEAVE":
-                    HideColumns = "3,7";
+                    HideColumns = InputType == "IPAD" ? "3,7,8,9" : "3,7";
                     break;
 
                 case "CAPITAL":
-                    HideColumns = "0,4";
+                    HideColumns = InputType == "IPAD" ? "0,4,8,9" : "0,4";
                     break;
             }
 
@@ -237,6 +266,7 @@ namespace RollsMary.Place.ViewModel {
             //ReloadRemarkString();
             LoadPreviousShiftRemarkString();
             ReloadRemarkString();
+            SetControl();
         }
 
         private void LoadPreviousShiftRemarkString() {
@@ -383,6 +413,7 @@ namespace RollsMary.Place.ViewModel {
                                 : (CapitalType != null && RemarkType == "CAPITAL") ? CapitalType
                                 : null,
                     wSeqNo = _seqNo,
+                    wInputType = "",
                     wUpdDt = DateTime.UtcNow.AddHours(8),
                     wDate = null,
                     wIsAddCapital = this.IsAddCapital ? 'Y' : 'N'
@@ -417,7 +448,39 @@ namespace RollsMary.Place.ViewModel {
             RemarkString = RemarkListToString();
             RecordCnt = RemarkDataList.Count();
         }
+        private void SetTitleName() {
+            switch (RemarkType) {
+                case "CAPITAL":
+                    TitleName = InputType == "IPAD" ? Lang.global_txtIpadCapitalRemark : Lang.global_txtCapitalRemark;
+                    break;
+                case "LEAVE":
+                    TitleName = InputType == "IPAD" ? Lang.global_txtIpadLeaveRemark : Lang.global_txtLeaveRemark;
+                    break;
+                default:
+                    break;
+            }
+        }
 
+        /// <summary>
+        /// Task #38387 場面app修改ver3_場面管理->客人詳細 增加Ipad本金備註和Ipad離枱備註
+        /// </summary>
+        private void SetControl() {
+            if (InputType == "IPAD") {
+                VisTopPanel = Visibility.Collapsed;
+                IsActionEnabled = false;
+                IsAmtTypeEnabled = false;
+
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+
+            } else {
+                VisTopPanel = Visibility.Visible;
+                IsActionEnabled = true;
+                IsAmtTypeEnabled = true;
+                Set_CommandEnable(CommandLst.SaveCommand, true);
+
+            }
+
+        }
         #endregion private functions
     }
 }

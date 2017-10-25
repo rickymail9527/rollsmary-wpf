@@ -1332,13 +1332,13 @@ namespace RollsMary.CreditControl.ViewModel {
             #region Define GridViewColumn
             // Template
             GridViewColumn _Col_wFxRate = new GridViewColumn { Header = Lang.global_txtDayRate, DisplayMemberBinding = new Binding("wFxRate") { StringFormat = ConstantString.STR_RATE_FORMAT } };
-            GridViewColumn _Col_wFrmCurrCode = new GridViewColumn { Header = Lang.txtFr, DisplayMemberBinding = new Binding("wCurr") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
-            GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.txtTo, DisplayMemberBinding = new Binding("wToCurr") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wFrmCurrCode = new GridViewColumn { Header = Lang.txtFr, DisplayMemberBinding = new Binding("wCurr") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.txtTo, DisplayMemberBinding = new Binding("wToCurr") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
 
             GridViewColumn _Col_wAgentCode = new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCode") as DataTemplate };
             GridViewColumn _Col_wAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wCName") };
             GridViewColumn _Col_wFreezeAmt = new GridViewColumn { Header = Lang.wFreezeAmt, DisplayMemberBinding = new Binding("wFreezeAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             #endregion Define GridViewColumn
 
             CreditAgent = UcCreditControlDtlVM.CreditControlAgent;

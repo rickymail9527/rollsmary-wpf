@@ -3,6 +3,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel.UserControls {
 
@@ -30,6 +31,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private List<object> __AppData;
         public List<object> AppData { get { return __AppData; } set { Set(() => AppData, ref __AppData, value); } }
 
+        private List<object> __SMSCRMData;
+        public List<object> SMSCRMData { get { return __SMSCRMData; } set { Set(() => SMSCRMData, ref __SMSCRMData, value); } }
 
         public List<Share.Models.CountryCodeModel> CountryData { get { return SysInfo.CountryCode; } }
 
@@ -52,6 +55,36 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 return _DelCommand;
             }
         }
+
+        private ICommand _CheckAllCommand;
+        public ICommand CheckAllCommand {
+            get {
+                if (_CheckAllCommand == null) {
+                    _CheckAllCommand = new RelayCommand(() => OnCheckAllCommand());
+                }
+                return _CheckAllCommand;
+            }
+        }
+
+        private ICommand _UncheckAllCommand;
+        public ICommand UncheckAllCommand {
+            get {
+                if (_UncheckAllCommand == null) {
+                    _UncheckAllCommand = new RelayCommand(() => OnUnCheckAllCommand());
+                }
+                return _UncheckAllCommand;
+            }
+        }
+
+        private void OnUnCheckAllCommand() {
+            SetCheckAll = false;
+        }
+        private void OnCheckAllCommand() {
+            SetCheckAll = true;
+        }
+
+        private bool __SetCheckAll=false;
+        public bool SetCheckAll { get { return __SetCheckAll; } set { Set(() => SetCheckAll, ref __SetCheckAll, value); } }
 
         #endregion
 

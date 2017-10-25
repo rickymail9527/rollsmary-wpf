@@ -63,8 +63,8 @@ AS
                                 INNER JOIN cteHotelCheckIn hc ON hc.wRoomBookingRid = br.RowID
                                 INNER JOIN #sData_BookingRoomRid rmbkg ON rmbkg.wRoomBookingRid = br.RowID
                                                                           AND rmbkg.wCheckInDate = br.wStartDate
-                                INNER JOIN eBookingHotel bh ON bh.RowID = br.wHotelBookingRid
-                                INNER JOIN eBooking b ON b.RowID = bh.wBookingRid
+                                --INNER JOIN eBookingHotel bh ON bh.RowID = br.wHotelBookingRid
+                                INNER JOIN eBooking b ON b.RowID = br.wBookingRid
                                 LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
                                 LEFT JOIN mHotel h ON h.RowID = br.wHotelRid
                        WHERE    b.wApprovalAgentCodeIn <> ''

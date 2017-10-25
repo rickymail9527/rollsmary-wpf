@@ -18,14 +18,18 @@
         xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:ucOp="clr-namespace:RollsMary.Operate.View.UserControls"
         mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <converter:AmountConvertor x:Key="AmountConvertor" />
+        <converter:AverageValue10KNoLangConverter x:Key="AverageValue10KNoLangConverter" />
+        <converter:SumValue10KNoLangConverter x:Key="SumValue10KNoLangConverter"/>
+		<converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
     </local:BaseCore.Resources>
     <DockPanel>
         <DockPanel.Resources>
-
             <Style x:Key="ButtonStyle_ShowDetail" TargetType="Button">
                 <Setter Property="Width" Value="25" />
                 <Setter Property="Template">
@@ -467,7 +471,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="12">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding TxtCurSectionOrgCapital, Converter={StaticResource Amount10kConvertorNoShowZero},TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding TxtCurSectionOrgCapital, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnableNumAmountCapital}">
                                         </b:TextBoxEx>
                                     </Border>
@@ -479,7 +483,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="12">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding OperateTranDtl.wOnTableCapitalAmt, Converter={StaticResource Amount10kConvertorNoShowZero},TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding OperateTranDtl.wOnTableCapitalAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnableNumOnTableCapitalAmt}">
                                         </b:TextBoxEx>
                                     </Border>
@@ -491,7 +495,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="12">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding OperateTranDtl.wCurSectionOnTableCapitalAmt, Converter={StaticResource Amount10kConvertorNoShowZero},TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding OperateTranDtl.wCurSectionOnTableCapitalAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnableLastSectionOnTableCapitalAmt}">
                                         </b:TextBoxEx>
                                     </Border>
@@ -505,7 +509,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="13" Visibility="{Binding VisAddSpecialCapital}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding TxtAddSpecialCapital, Converter={StaticResource Amount10kConvertorNoShowZero},TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}">
+                                        <b:TextBoxEx Text="{Binding TxtAddSpecialCapital, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}">
                                         </b:TextBoxEx>
                                     </Border>
                                 </Border>
@@ -517,7 +521,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="13" Visibility="Collapsed">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding OperateTranDtl.wCurSectionCapital, Converter={StaticResource Amount10kConvertorNoShowZero},TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <b:TextBoxEx Text="{Binding OperateTranDtl.wCurSectionCapital, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                              IsEnabled="{Binding IsEnableNumAmountCapital}">
                                         </b:TextBoxEx>
                                     </Border>
@@ -529,7 +533,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="13">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding OperateTranDtl.wCurSectionRealCapital, Converter={StaticResource Amount10kConvertorNoShowZero},TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="false">
+                                        <b:TextBoxEx Text="{Binding OperateTranDtl.wCurSectionRealCapital, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="false">
                                         </b:TextBoxEx>
                                     </Border>
                                 </Border>
@@ -689,9 +693,9 @@
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="20">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
                                         <!--<StackPanel Orientation="Horizontal" VerticalAlignment="Stretch">
-                                            <TextBlock Text="{Binding OperateTranDtl.wSettleCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
+                                            <TextBlock Text="{Binding OperateTranDtl.wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
                                             -->
-                                        <!--<b:TextBoxEx Text="{Binding ForeignTranDtlData.wAmount, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                        <!--<b:TextBoxEx Text="{Binding ForeignTranDtlData.wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                                  IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledConverter}, ConverterParameter='wAmount'}">
                                             </b:TextBoxEx>-->
                                         <!--
@@ -817,7 +821,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="24" Visibility="{Binding VisCapitalTemp}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <b:TextBoxEx Text="{Binding OperateTranDtl.wCapitalTemp, Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}">
+                                        <b:TextBoxEx Text="{Binding OperateTranDtl.wCapitalTemp, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}">
                                         </b:TextBoxEx>
                                     </Border>
                                 </Border>
@@ -840,7 +844,7 @@
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="25">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <TextBlock Text="{Binding OperateTranDtl.wStatusPlace,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.OptionsAll}}" Style="{StaticResource TextStyle_Data}"/>
+                                        <TextBlock Text="{Binding OperateTranDtl.wStatusPlace,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.OptionsAll}}" Style="{StaticResource TextStyle_Data}"/>
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="25">
@@ -1070,8 +1074,8 @@
                                     <GridView>
                                         <GridViewColumn Header="{x:Static lang:Lang.txtOperateCompany}"  DisplayMemberBinding="{Binding wCName}"/>
                                         <GridViewColumn Header="{x:Static lang:Lang.wBPlayRatio}"  DisplayMemberBinding="{Binding wRatio}"/>
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtCommExpense_10k}"  DisplayMemberBinding="{Binding wCommissionHKD, Converter={StaticResource Amount10kConvertorNoShowZero}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
-                                        <GridViewColumn Header="{x:Static lang:Lang.wNetAmt_10K}"  DisplayMemberBinding="{Binding wRealWinLossHKD_Total, Converter={StaticResource Amount10kConvertorNoShowZero}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtCommExpense_10k}"  DisplayMemberBinding="{Binding wCommissionHKD, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.wNetAmt_10K}"  DisplayMemberBinding="{Binding wRealWinLossHKD_Total, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>-->
@@ -1316,7 +1320,7 @@
                                                 <GridViewColumn Header="{x:Static lang:Lang.wCIOUAmt}"  DisplayMemberBinding="{Binding wCIOURatioAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                 <GridViewColumn Header="{x:Static lang:Lang.wDailyBal}"  DisplayMemberBinding="{Binding wDailyBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                 <GridViewColumn Header="{x:Static lang:Lang.wMthBal}"  DisplayMemberBinding="{Binding wMthBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
-                                                <GridViewColumn Header="{x:Static lang:Lang.wRollDateTime}"  DisplayMemberBinding="{Binding wRollDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATETIME_SHORT}}"/>
+                                                <GridViewColumn Header="{x:Static lang:Lang.wRollDateTime}"  DisplayMemberBinding="{Binding wRollDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME_SHORT}}"/>
                                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}"  DisplayMemberBinding="{Binding wRemark}"/>
                                             </GridView>
                                         </b:ListViewEx.View>
@@ -1465,7 +1469,7 @@
                                                 <GridView.Columns>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtGame}" DisplayMemberBinding="{Binding wSeqNo}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtGameSeq}" DisplayMemberBinding="{Binding wSectionNo}"/>
-                                                    <GridViewColumn Width="170" Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                                    <GridViewColumn Width="170" Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.wCapital}" DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtGrpPlace_10k}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Width="100" Header="{x:Static lang:Lang.wRollingAmt}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
@@ -1552,7 +1556,7 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal" Margin="3">
-                                                                <b:TextBoxEx Text="{Binding wCapitalHKD,Converter={StaticResource Amount10kConvertorNoShowZero}}" MinWidth="100"/>
+                                                                <b:TextBoxEx Text="{Binding wCapitalHKD,Converter={StaticResource AmountConvertor}, ConverterParameter='K0'}" MinWidth="100"/>
                                                             </StackPanel>
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
@@ -1562,7 +1566,7 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal" Margin="3">
-                                                                <b:TextBoxEx Text="{Binding wRollingHKD,Converter={StaticResource Amount10kConvertorNoShowZero}}" MinWidth="100"/>
+                                                                <b:TextBoxEx Text="{Binding wRollingHKD,Converter={StaticResource AmountConvertor}, ConverterParameter='K0'}" MinWidth="100"/>
                                                             </StackPanel>
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
@@ -1572,7 +1576,7 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal" Margin="3">
-                                                                <b:TextBoxEx Text="{Binding wWinLossHKD,Converter={StaticResource Amount10kConvertorNoShowZero}}" MinWidth="100"/>
+                                                                <b:TextBoxEx Text="{Binding wWinLossHKD,Converter={StaticResource AmountConvertor}, ConverterParameter='K0'}" MinWidth="100"/>
                                                             </StackPanel>
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>

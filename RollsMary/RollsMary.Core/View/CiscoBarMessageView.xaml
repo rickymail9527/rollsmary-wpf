@@ -23,7 +23,7 @@
         <StackPanel Orientation="Horizontal">
             <uc:CiscoBarView DataContext="{Binding CiscoBarVM}" />
             <Button Command="{Binding CloseCommand}" Style="{StaticResource ButtonStyle_CoreFooter}" Foreground="#FFFFFFFF" Background="#FF6677FF"
-                          Height="35" MaxWidth="280" Width="Auto" Visibility="{Binding TelExtDisplayStr, Converter={StaticResource HideEmptyStrConverter}}" Margin="13 0 0 0">
+                          Height="35" MaxWidth="280" Width="Auto" Visibility="{Binding TelExtDisplayStr, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" Margin="13 0 0 0">
                 <Button.Triggers>
                 </Button.Triggers>
                 <Button.Content>

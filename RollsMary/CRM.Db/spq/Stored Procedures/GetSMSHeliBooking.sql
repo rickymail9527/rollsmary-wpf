@@ -18,11 +18,11 @@ AS
 
         SELECT  @sChangeTicketFeeRid = RowID
         FROM    dbo.mExpenseSubtype
-        WHERE   wCode = '10031';
+        WHERE   wCode = '031';
 
         SELECT  @sCancelTicketFeeRid = RowID
         FROM    dbo.mExpenseSubtype
-        WHERE   wCode = '10032';
+        WHERE   wCode = '032';
 
         WITH    ctePassengerData
                   AS ( SELECT   CASE WHEN @pLangCd = 'en-gb' THEN p.wEName
@@ -35,11 +35,13 @@ AS
                 cteAdditionExpensesData
                   AS ( SELECT   ae.wExpAmt ,
                                 ae.wBookingRid ,
-                                ae.wExpenseType
+                                ae.wExpenseSubtype
                        FROM     dbo.eAdditionalExpense ae
                                 INNER JOIN dbo.eActionAffectedTableLog aatl ON aatl.wRefTableName = 'eAdditionalExpense'
-                                                              AND aatl.wNonceToken = @pGuid
-                                                              AND ae.wBookingStatus = 'A'
+                                                                               AND aatl.wNonceToken = @pGuid
+																			   AND ae.RowID = aatl.wRefRid
+                                                                               AND ae.wBookingStatus = 'C'
+																			   AND aatl.wActionType = 'I'
                      )
             SELECT  bh.RowID ,
                     bh.wBookingRid ,
@@ -119,8 +121,8 @@ AS
                           ), 1, 1, '') AS wPassengerName ,
                     ae_cancel.wExpAmt AS wCancelHandlingFee ,
                     ae_change.wExpAmt AS wChangeHandlingFee ,
-                    scc.wTel AS wServiceCounterTel,
-					sc_debit.wSMSName AS wServiceCounterName
+                    scc.wTel AS wServiceCounterTel ,
+                    sc_debit.wSMSName AS wServiceCounterName
             FROM    dbo.eBookingHeli bh
                     LEFT JOIN CRM.dbo.eBooking b ON bh.wBookingRid = b.RowID
                     LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
@@ -129,12 +131,14 @@ AS
                     LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
                     LEFT JOIN CRM.dbo.mRoute r ON r.RowID = bh.wRouteRid
-                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
-					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
-					LEFT JOIN CRM.dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
-                    LEFT JOIN cteAdditionExpensesData ae_cancel ON ae_cancel.wExpenseType = @sCancelTicketFeeRid
-                                                              AND ae_cancel.wBookingRid = @pBookingRid
-                    LEFT JOIN cteAdditionExpensesData ae_change ON ae_change.wExpenseType = @sChangeTicketFeeRid
-                                                              AND ae_change.wBookingRid = @pBookingRid
+                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
+                                                            AND sc.wStatus = 'A'
+                    LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
+                                                                    AND scc.wContactType = 'CSSMS'
+                    LEFT JOIN CRM.dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
+                    LEFT JOIN cteAdditionExpensesData ae_cancel ON ae_cancel.wExpenseSubType = @sCancelTicketFeeRid
+                                                                   AND ae_cancel.wBookingRid = @pBookingRid
+                    LEFT JOIN cteAdditionExpensesData ae_change ON ae_change.wExpenseSubType = @sChangeTicketFeeRid
+                                                                   AND ae_change.wBookingRid = @pBookingRid
             WHERE   b.RowID = @pBookingRid;
     END;

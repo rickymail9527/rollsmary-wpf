@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -60,6 +61,8 @@ namespace RollsMary.Store.ViewModel {
             base.Set_ViewModel();
         }
         public override void Preload() {
+            IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
+
             GenTransferGuid();
 
             if (ParamIn != null) {
@@ -395,6 +398,9 @@ namespace RollsMary.Store.ViewModel {
             get { return !IsInsertMode; }
         }
 
+        private string __isEasyBetNewFlow;
+        public string IsEastBetNewFlow { get { return __isEasyBetNewFlow; } set { Set(() => IsEastBetNewFlow, ref __isEasyBetNewFlow, value); } }
+
 
         //Command Function
         //Just override the command which you use.
@@ -526,7 +532,7 @@ namespace RollsMary.Store.ViewModel {
         }
 
 
-        private void Save(bool isPrint = false) {
+        private async void Save(bool isPrint = false) {
             if (!__SaveImage) {
                 TransferCentreModel pTCM = new Base.Model.TransferCentreModel();
                 pTCM.pGUID = TransferGuid;
@@ -761,9 +767,9 @@ namespace RollsMary.Store.ViewModel {
 
                 if (IsFlow && _RtnResult) {
                     // SCM V2 Update RefNo to TranDtl record
-                    if ((((Model.CapitalModel)ParamIn).bFlowCd) == "Telebet_V2" || (((Model.CapitalModel)ParamIn).bFlowCd) == "TelebetB_V2") {
+                    if ((((Model.CapitalModel)ParamIn).bFlowCd) == "Telebet_V2" || (((Model.CapitalModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((Model.CapitalModel)ParamIn).bFlowCd) == "EasyBet") {
                         string _HoldRefNo = pTCM.TransferCentreResult.Select(s => s.wRefNo).FirstOrDefault() ?? "";
-                        UpdateTelebetTranDtl(_HoldRefNo);
+                        await UpdateTelebetTranDtl(_HoldRefNo);
                     }
                 }
 
@@ -809,14 +815,14 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        private async void UpdateTelebetTranDtl(string pRefNo) {
+        private async Task UpdateTelebetTranDtl(string pRefNo) {
             GetTelebetTranDtlRp _u = await __repository.GetTelebetTranDtl(new GetTelebetTranDtlRt() { pRowID = wTelebetTranDtlRowID });
 
             if (_u.wRecordCount > 0) {
                 GetTelebetTranDtlResult _tranDtldata = _u.wLst.FirstOrDefault();
                 _tranDtldata.wHoldRefNo = pRefNo;
 
-                SetTelebetTranDtlRp _setTranDtlRp = await __repository.SetTelebetTranDtl(_tranDtldata, base.FunctionCd, 'U');
+                SetTelebetTranDtlRp _setTranDtlRp = await __repository.SetTelebetTranDtl(_tranDtldata, base.FunctionCd,IsEastBetNewFlow, 'U');
 
                 SendSMS();
             }

@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
              xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
              xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base" 
@@ -14,6 +14,7 @@
              mc:Ignorable="d" >
     <UserControl.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <converter:AmountConvertor x:Key="AmountConvertor" />
     </UserControl.Resources>
     <DockPanel Margin="0 0 0 30">
         <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeBONUSPOINTSAPPROVE_Core}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
@@ -35,8 +36,8 @@
                                     <Setter Property="Background" Value="{Binding wStatus, Converter={StaticResource BonusPointsStatusColourConverter}}" />
                                 </Style>-->
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wStatus, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opts:BonusPointsStatusLst.Options}}"
-                                               Background="{Binding wStatus, Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opts:StatusToColorLst.Options}}"></TextBlock>
+                                        <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opts:BonusPointsStatusLst.Options}}"
+                                               Background="{Binding wStatus, Converter={StaticResource OptionConverter},ConverterParameter={x:Static opts:StatusToColorLst.Options}}"></TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -47,8 +48,8 @@
                                     <Setter Property="Background" Value="{Binding wStatus, Converter={StaticResource BonusPointsStatusColourConverter}}" />
                                 </Style>-->
                                     <DataTemplate>
-                                        <StackPanel Background="{Binding wStatusA, Converter={StaticResource StatusToColorConverter},ConverterParameter={x:Static opts:StatusToColorLst.Options}}">
-                                            <TextBlock Text="{Binding wStatusA, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opts:BonusPointsStatusLst.Options}}"></TextBlock>
+                                        <StackPanel Background="{Binding wStatusA, Converter={StaticResource OptionConverter},ConverterParameter={x:Static opts:StatusToColorLst.Options}}">
+                                            <TextBlock Text="{Binding wStatusA, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opts:BonusPointsStatusLst.Options}}"></TextBlock>
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -68,7 +69,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtName}" DisplayMemberBinding="{Binding wCName}">
                             </GridViewColumn>
 
-                            <GridViewColumn Header="{x:Static lang:Lang.wRolling_100M}" DisplayMemberBinding="{Binding wLineRolling,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount100MConvertor}}" >
+                            <GridViewColumn Header="{x:Static lang:Lang.wRolling_100M}" DisplayMemberBinding="{Binding wLineRolling,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource AmountConvertor}, ConverterParameter='M'}" >
                             </GridViewColumn>
 
                             <GridViewColumn Header="{x:Static lang:Lang.txtBonusPoints}" DisplayMemberBinding="{Binding wPoints ,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}" >
@@ -93,7 +94,7 @@
                                             <TextBox x:Name="txtwRemark"  MaxLength="400"  Width="200" 
                                                      Text="{Binding wRemark, Mode=TwoWay}"  VerticalScrollBarVisibility="Visible" 
                                                      AcceptsReturn="True" TextWrapping="Wrap"
-                                                     IsEnabled="{Binding wStatusA, Converter={StaticResource IsContainedStrToTrueConverter}, ConverterParameter='N'}">
+                                                     IsEnabled="{Binding wStatusA, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}">
                                             </TextBox>
                                         </StackPanel>
                                     </DataTemplate>
@@ -103,7 +104,7 @@
                             <GridViewColumn Header="{x:Static lang:DbLang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}">
                             </GridViewColumn>
 
-                            <GridViewColumn Header="{x:Static lang:DbLang.wModifiedDate}" DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
+                            <GridViewColumn Header="{x:Static lang:DbLang.wModifiedDate}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
                             </GridViewColumn>
 
                         </GridView>

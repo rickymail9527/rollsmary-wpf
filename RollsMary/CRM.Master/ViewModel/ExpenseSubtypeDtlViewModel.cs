@@ -182,11 +182,8 @@ namespace CRM.Master.ViewModel {
                         SelectedExpenseType = ExpenseTypeLst.Where(obj => obj.Key == ExpenseSubtypeResultData.wExpenseTypeId.ToString()).FirstOrDefault();
                     }
                     ExpenseSubtypeResultData.wExpCat = _expenseSubtypeResult.wExpCat;
-                    ExpenseSubtypeResultData.wExpCatCode = _expenseSubtypeResult.wExpCatCode;
-                    ExpenseSubtypeResultData.wGiftType = _expenseSubtypeResult.wGiftType;
-                    GiftTypeCode = ExpenseSubtypeResultData.wGiftTypeCode = _expenseSubtypeResult.wGiftTypeCode;
+                    GiftTypeCode = ExpenseSubtypeResultData.wGiftType = _expenseSubtypeResult.wGiftType;
                     ExpenseSubtypeResultData.wGiftSubtype = _expenseSubtypeResult.wGiftSubtype;
-                    ExpenseSubtypeResultData.wGiftSubtypeCode = _expenseSubtypeResult.wGiftSubtypeCode;
                     ExpenseSubtypeResultData.wStatus = _expenseSubtypeResult.wStatus;
                     ExpenseSubtypeResultData.wSeqNo = _expenseSubtypeResult.wSeqNo;
                     SequenceNo = _expenseSubtypeResult.wSeqNo;
@@ -250,13 +247,13 @@ namespace CRM.Master.ViewModel {
             } else if (ExpenseSubtypeResultData.wExpenseTypeId <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wExpenseSubtype, " " + Lang.msgExpenseTypeError)));
                 return false;
-            } else if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wExpCatCode) || ExpenseSubtypeResultData.wExpCatCode.Trim() == "") {
+            } else if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wExpCat) || ExpenseSubtypeResultData.wExpCat.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wExpenseCategory)));
                 return false;
             } else if (string.IsNullOrEmpty(GiftTypeCode) || GiftTypeCode.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wGiftType)));
                 return false;
-            } else if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wGiftSubtypeCode) || ExpenseSubtypeResultData.wGiftSubtypeCode.Trim() == "") {
+            } else if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wGiftSubtype) || ExpenseSubtypeResultData.wGiftSubtype.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wExpenseSubtype, " " + Lang.msgGiftSubtypeError)));
                 return false;
             } else if (ExpenseSubtypeResultData.wStatus == '\0') {
@@ -275,7 +272,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SaveCommand() {
             try {
-                ExpenseSubtypeResultData.wGiftTypeCode = GiftTypeCode;
+                ExpenseSubtypeResultData.wGiftType = GiftTypeCode;
                 List<SetExpenseSubtypeResult> list = new List<SetExpenseSubtypeResult>();
                 list.Add(
                      new SetExpenseSubtypeResult {
@@ -283,9 +280,9 @@ namespace CRM.Master.ViewModel {
                          wCode = ExpenseSubtypeResultData.wCode,
                          wName = ExpenseSubtypeResultData.wName,
                          wExpenseTypeId = ExpenseSubtypeResultData.wExpenseTypeId,
-                         wExpCat = ExpenseSubtypeResultData.wExpCatCode,
-                         wGiftType = ExpenseSubtypeResultData.wGiftTypeCode,
-                         wGiftSubtype = ExpenseSubtypeResultData.wGiftSubtypeCode,
+                         wExpCat = ExpenseSubtypeResultData.wExpCat,
+                         wGiftType = ExpenseSubtypeResultData.wGiftType,
+                         wGiftSubtype = ExpenseSubtypeResultData.wGiftSubtype,
                          wStatus = ExpenseSubtypeResultData.wStatus,
                          //wSeqNo = ExpenseSubtypeResultData.wSeqNo,
                          wSeqNo = (int)SequenceNo,
@@ -354,13 +351,13 @@ namespace CRM.Master.ViewModel {
         private bool CompareExpenseSubTypeDtl() {
             if (ExpenseSubtypeResultData.wCode != _oldExpenseSubtypeResult.wCode)
                 return true;
-            if (ExpenseSubtypeResultData.wExpCatCode != _oldExpenseSubtypeResult.wExpCatCode)
+            if (ExpenseSubtypeResultData.wExpCat != _oldExpenseSubtypeResult.wExpCat)
                 return true;
             if (ExpenseSubtypeResultData.wExpenseTypeId != _oldExpenseSubtypeResult.wExpenseTypeId)
                 return true;
-            if (ExpenseSubtypeResultData.wGiftSubtypeCode != _oldExpenseSubtypeResult.wGiftSubtypeCode)
+            if (ExpenseSubtypeResultData.wGiftSubtype != _oldExpenseSubtypeResult.wGiftSubtype)
                 return true;
-            if (GiftTypeCode != _oldExpenseSubtypeResult.wGiftTypeCode)
+            if (GiftTypeCode != _oldExpenseSubtypeResult.wGiftType)
                 return true;
             if (ExpenseSubtypeResultData.wName != _oldExpenseSubtypeResult.wName)
                 return true;
@@ -378,7 +375,7 @@ namespace CRM.Master.ViewModel {
         private void LoadExpenseTypeData() {
             IsBusy = true;
             try {
-                GetExpenseTypeRp _u = _repository.GetExpenseType(new GetExpenseTypeRt { bPageSize = int.MaxValue, pwExpenseCategory = "", pwCode = "", pName = "", pStatus = "" });
+                GetExpenseTypeRp _u = _repository.GetExpenseType(new GetExpenseTypeRt { bPageSize = int.MaxValue, pwExpenseCategory = "", pwCode = "", pwName = "", pwStatus = ' ' });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     ExpenseTypeResultData = new ObservableCollection<GetExpenseType_MasterResult>(_u.wLst.OrderBy(q => q.wCode));
                     ObservableCollection<Option> expenseTypeLst = new ObservableCollection<Option>();

@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:s="clr-namespace:System;assembly=mscorlib"
         xmlns:tbe="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -12,6 +12,8 @@
     <StackPanel>
         <StackPanel.Resources>
             <s:Double x:Key="fontsizeLarge">24</s:Double>
+            <converter:AmountWordConvertor x:Key="AmountWordConvertor" />
+            <converter:DecimalMoneyConverter x:Key="DecimalMoneyConverter" />
         </StackPanel.Resources>
 
         <StackPanel x:Name="spPrint">
@@ -51,7 +53,7 @@
                     Canvas.Left="{Binding EleStyle[wAmount1].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wAmount1].Top, Mode=TwoWay}"            
                     FontSize="{Binding EleStyle[wAmount1].FontSize, Mode=TwoWay}"
-                    Content="{Binding Path=Msg.wAmount,Converter={StaticResource AmountWordConvertorDec}}" />
+                    Content="{Binding Path=Msg.wAmount,Converter={StaticResource AmountWordConvertor}}" />
                 <tbe:TextBlockMoveable 
                     Canvas.Left="{Binding EleStyle[wAmount2].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wAmount2].Top, Mode=TwoWay}"            
@@ -83,7 +85,7 @@
                     Canvas.Left="{Binding EleStyle[wEmpty2].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wEmpty2].Top, Mode=TwoWay}"            
                     FontSize="{Binding EleStyle[wEmpty2].FontSize, Mode=TwoWay}"
-                    Content="{Binding Path=Msg.wEmpty,Converter={StaticResource AmountWordConvertorDec},StringFormat=N2}" />
+                    Content="{Binding Path=Msg.wEmpty,Converter={StaticResource AmountWordConvertor},StringFormat=N2}" />
                 <tbe:TextBlockMoveable 
                     Canvas.Left="{Binding EleStyle[wEmpty3].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wEmpty3].Top, Mode=TwoWay}"            
@@ -93,12 +95,12 @@
                     Canvas.Left="{Binding EleStyle[wCurDateTime1].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wCurDateTime1].Top, Mode=TwoWay}"            
                     FontSize="{Binding EleStyle[wCurDateTime1].FontSize, Mode=TwoWay}"
-                    Content="{Binding Path=Msg.wCurDateTime, Converter={StaticResource DateTimeToLocalConverter},ConverterParameter={x:Static const:ConstantString.STR_DATE} }" />
+                    Content="{Binding Path=Msg.wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True},ConverterParameter={x:Static const:ConstantString.STR_DATE} }" />
                 <tbe:TextBlockMoveable Width="160"
                     Canvas.Left="{Binding EleStyle[wCurDateTime2].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wCurDateTime2].Top, Mode=TwoWay}"            
                     FontSize="{Binding EleStyle[wCurDateTime2].FontSize, Mode=TwoWay}"
-                    Content="{Binding Path=Msg.wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter='HH:mm'}" />
+                    Content="{Binding Path=Msg.wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter='HH:mm'}" />
 
             </Canvas>
             <Canvas x:Name="cvPrintSuncityWynn" Visibility="Collapsed"
@@ -114,7 +116,7 @@
                     Canvas.Left="{Binding EleStyle[wCurDateTimeSW1].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wCurDateTimeSW1].Top, Mode=TwoWay}"            
                     FontSize="{Binding EleStyle[wCurDateTimeSW1].FontSize, Mode=TwoWay}"
-                    Content="{Binding Path=Msg.wCurDateTime, Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATE}}" Height="20" />
+                    Content="{Binding Path=Msg.wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATE}}" Height="20" />
                 <tbe:TextBlockMoveable Width="400" 
                     Canvas.Left="{Binding EleStyle[wCNameSW].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wCNameSW].Top, Mode=TwoWay}"            
@@ -124,7 +126,7 @@
                     Canvas.Left="{Binding EleStyle[wCurDateTimeSW2].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wCurDateTimeSW2].Top, Mode=TwoWay}"            
                     FontSize="{Binding EleStyle[wCurDateTimeSW2].FontSize, Mode=TwoWay}"
-                    Content="{Binding Path=Msg.wCurDateTime, Converter={StaticResource DateTimeToLocalConverter}, StringFormat=HH:mm}"/>
+                    Content="{Binding Path=Msg.wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat=HH:mm}"/>
                 <tbe:TextBlockMoveable Width="272" Height="30"
                     Canvas.Left="{Binding EleStyle[wAgentCodeSW].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wAgentCodeSW].Top, Mode=TwoWay}"            
@@ -139,7 +141,7 @@
                     Canvas.Left="{Binding EleStyle[wAmountSW1].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wAmountSW1].Top, Mode=TwoWay}"            
                     FontSize="{Binding EleStyle[wAmountSW1].FontSize, Mode=TwoWay}"
-                    Content="{Binding Path=Msg.wAmount,Converter={StaticResource AmountWordConvertorDec}}" />
+                    Content="{Binding Path=Msg.wAmount,Converter={StaticResource AmountWordConvertor}}" />
                 <tbe:TextBlockMoveable Width="190" 
                    Canvas.Left="{Binding EleStyle[wAmountSW2].Left, Mode=TwoWay}"
                     Canvas.Top="{Binding EleStyle[wAmountSW2].Top, Mode=TwoWay}"            

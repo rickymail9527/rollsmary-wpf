@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Windows.Data;
 
 namespace RollsMary.Share.Helper.Converters {
-    /**此converter 已经修改为 StatusToStrConverter**/
+    /**此converter 已经修改为 OptionConverter**/
 
 
     //public class StatusStrConverter : IValueConverter {

@@ -107,7 +107,8 @@ AS
                     h.wSmsRemark
             FROM    eBookingRoom br
                     INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
-                    INNER JOIN eBooking b ON bh.wBookingRid = b.RowID
+                    --INNER JOIN eBooking b ON bh.wBookingRid = b.RowID
+					INNER JOIN eBooking b ON br.wBookingRid = b.RowID
                     LEFT JOIN mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
                     LEFT JOIN mHotel h ON h.RowID = hr.wHotelRid
                     LEFT JOIN mHotel h_ag ON h_ag.RowID = br.wHotelRid

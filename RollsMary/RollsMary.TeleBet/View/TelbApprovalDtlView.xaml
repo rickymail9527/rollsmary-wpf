@@ -7,7 +7,7 @@
             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-            xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -18,7 +18,8 @@
             mc:Ignorable="d">
     <DockPanel>
         <DockPanel.Resources>
-
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyCtrl1" />
             <uc:UcBusyCtrl x:Key="BusyCtrl2" />
@@ -59,13 +60,13 @@
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button Content="{x:Static lang:Lang.txtOneTimeBuyChip}" Command="{Binding Path=DataContext.ApproveBuyChipOnceCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" DataContext="{Binding}"
-                                                        Visibility="{Binding wRequestStatus, Converter={StaticResource ShowMatchedUnitStrConverter},ConverterParameter='I'}">
+                                                        Visibility="{Binding wRequestStatus, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter='I'}">
                                                     </Button>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
 
-                                        <GridViewColumn DisplayMemberBinding="{Binding wActivationDt,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
+                                        <GridViewColumn DisplayMemberBinding="{Binding wActivationDt,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
                                                     Header="{x:Static lang:Lang.txtTelbReservationDateTime}"/>
 
                                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
@@ -106,7 +107,7 @@
                                                 <DataTemplate>
                                                     <CheckBox Content="" VerticalAlignment="Center" Margin="30,0,0,0" 
                                                         IsChecked="{Binding wIsReserved , Converter={StaticResource CheckBoxValConverter}}" 
-                                                        IsEnabled="{Binding wIsReserved , Converter={StaticResource MatchedStrToTrueConverter}, ConverterParameter= 'N' }" 
+                                                        IsEnabled="{Binding wIsReserved , Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter= 'N' }" 
                                                         Command="{Binding Path=DataContext.ReserveCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
@@ -149,7 +150,7 @@
                                                                     <MultiDataTrigger>
                                                                         <MultiDataTrigger.Conditions>
                                                                             <Condition Binding="{Binding wIsBPlay}" Value="Y" />
-                                                                            <Condition Binding ="{Binding wType, Converter={StaticResource IsStrMatchedConverter},ConverterParameter='ADDCAPITAL'}" Value="true" />
+                                                                            <Condition Binding ="{Binding wType, Converter={converter:ComparisonConverter CompareType=Equals},ConverterParameter='ADDCAPITAL'}" Value="true" />
                                                                         </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Button.IsEnabled" Value="False" />
                                                                     </MultiDataTrigger>
@@ -203,7 +204,7 @@
                                                                     <MultiDataTrigger>
                                                                         <MultiDataTrigger.Conditions>
                                                                             <Condition Binding="{Binding wIsBPlay}" Value="N" />
-                                                                            <Condition Binding ="{Binding wType, Converter={StaticResource IsStrMatchedConverter},ConverterParameter='ADDCAPITAL'}" Value="true" />
+                                                                            <Condition Binding ="{Binding wType, Converter={converter:ComparisonConverter CompareType=Equals},ConverterParameter='ADDCAPITAL'}" Value="true" />
                                                                         </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Button.IsEnabled" Value="False" />
                                                                     </MultiDataTrigger>
@@ -224,7 +225,7 @@
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button Content="{x:Static lang:Lang.btnCapitalTranG_Cfrm}" Command="{Binding Path=DataContext.Call_GroupMarkerInfoCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" DataContext="{Binding}"
-                                                        IsEnabled="{Binding wIsExtGrp, Converter={StaticResource MatchedStrToTrueConverter},ConverterParameter='Y'}">
+                                                        IsEnabled="{Binding wIsExtGrp, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='Y'}">
                                                     </Button>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
@@ -234,16 +235,16 @@
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button Content="{x:Static lang:Lang.global_btnPrint}" Command="{Binding Path=DataContext.PrintTelebetTranCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" DataContext="{Binding}"
-                                                        Visibility="{Binding wRequestStatus, Converter={StaticResource ShowMatchedUnitStrConverter},ConverterParameter='I'}">
+                                                        Visibility="{Binding wRequestStatus, Converter={converter:ComparisonConverter CompareType=Equals}, ConverterParameter='I'}">
                                                     </Button>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
 
                                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
-                                        <GridViewColumn DisplayMemberBinding="{Binding  wType,Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options}}" 
+                                        <GridViewColumn DisplayMemberBinding="{Binding  wType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbTypeOptLst.Options}}" 
                                                     Header="{x:Static lang:Lang.global_GroupBy}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={StaticResource DateTimeToLocalConverter},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" 
                                                     Header="{x:Static lang:Lang.wTelebetDateTime}"/>
                                         <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" 
                                                     Header="{x:Static lang:Lang.wTelbCustomerID}"/>

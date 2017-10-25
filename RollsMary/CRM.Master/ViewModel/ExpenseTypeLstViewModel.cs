@@ -82,7 +82,7 @@ namespace CRM.Master.ViewModel {
                 __spvm.Reset();
             }
             __key1 = "";
-            __statusKey2 = " ";
+            __statusKey2 = ' ';
             __txt1 = "";
             __txt2 = "";
             LoadExpenseTypeData();
@@ -101,7 +101,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             __key1 = __spvm.UcList1VM.Key;
-            __statusKey2 = __spvm.UcList3VM.Key;
+            __statusKey2 = char.Parse(__spvm.UcList2VM.Key);
             __txt1 = __spvm.wText1;
             __txt2 = __spvm.wText2;
 
@@ -237,7 +237,7 @@ namespace CRM.Master.ViewModel {
         #region Function
 
         private string __key1 = "";
-        private string __statusKey2 = " ";
+        private char? __statusKey2 = ' ';
         private string __txt1 = "";
         private string __txt2 = "";
 
@@ -247,12 +247,13 @@ namespace CRM.Master.ViewModel {
                 GetExpenseTypeRt _rt = new GetExpenseTypeRt() {
                     pwExpenseCategory = __key1,
                     pwCode = string.IsNullOrEmpty(__txt1) ? "" : __txt1,
-                    pName = string.IsNullOrEmpty(__txt2) ? "" : __txt2,
-                    pStatus = string.IsNullOrEmpty(__statusKey2) ? "" : __statusKey2,
+                    pwName = string.IsNullOrEmpty(__txt2) ? "" : __txt2,
+                    pwStatus = __statusKey2,
                     pwLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize
                 };
+
                 GetExpenseTypeRp _u = await _repository.GetExpenseTypeAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
@@ -327,8 +328,8 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
                 ExpenseCategoryLst = Helper.Utils.GetLookupList("EXPENSE_CATEGORY");
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-
+                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
+                StatusLst.Insert(0, new Option() { Title = string.Empty, Key = " " });
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -349,6 +350,7 @@ namespace CRM.Master.ViewModel {
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
 
                     LoadExpense_CategoryData();
+
                     __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
                            pControl = SearchControl.UcList1,
@@ -362,37 +364,34 @@ namespace CRM.Master.ViewModel {
                        });
 
                     __spvm.SearchPanelModel.Add(
-                   new SearchPanelModel {
-                       pControl = SearchControl.Text1,
-                       pSeq = 2,
-                       pVisibility = true,
-                       pParentPanel = ParentPanel.NormalPanel,
-                       pText_Text = Lang.wCode
-
-                   });
-
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.Text2,
-                           pSeq = 3,
-                           pVisibility = true,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pText_Text = Lang.wName
-
-                       });
+                        new SearchPanelModel {
+                            pControl = SearchControl.Text1,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.wCode
+                        });
 
                     __spvm.SearchPanelModel.Add(
-                      new SearchPanelModel {
-                          pControl = SearchControl.UcList3,
-                          pSeq = 4,
-                          pVisibility = true,
-                          pParentPanel = ParentPanel.NormalPanel,
-                          pUcList_ItemListName = Lang.wStatus,
-                          pUcList_ItemList = StatusLst.ToList(),
-                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                          pUcList_ShowType = UcListShowType.ComboBox
+                        new SearchPanelModel {
+                            pControl = SearchControl.Text2,
+                            pSeq = 3,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pText_Text = Lang.wName
+                        });
 
-                      });
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pControl = SearchControl.UcList2,
+                            pSeq = 4,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemListName = Lang.wStatus,
+                            pUcList_ItemList = StatusLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
                 }
                 return __spvm;
             }
@@ -411,7 +410,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-      
+
         #endregion
 
     }

@@ -1144,5 +1144,23 @@ namespace CRM.Data.Infos.Share {
             return list;
         }
         #endregion
+
+        #region get static AirportList
+        public List<GetAirportListForShareResult> GetAirportListForShare(GetAirportListForShareRt pRt, ref string pMsg) {
+            List<GetAirportListForShareResult> _rtnList = null;
+            try {
+                using (var _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAirportListForShare(pRt.pwName, pRt.pwCode, pRt.pwCity).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAirportListForBooking", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
     }
 }

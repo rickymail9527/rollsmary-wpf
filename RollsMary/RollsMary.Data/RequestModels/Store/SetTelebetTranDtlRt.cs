@@ -9,7 +9,10 @@ namespace RollsMary.Data.RequestModels.Store {
         public GetTelebetTranDtlResult pData { get; set; }
 
         [DataMember]
-
         public string pFunctionCD { get; set; }
+
+
+        [DataMember]
+        public string pIsEastBetNewFlow { get; set; }
     }
 }

@@ -11,7 +11,7 @@ using CRM.Data.DataContext.ReportDataContext;
 
 namespace CRM.Data.Infos.Report.ExcelReport.Tests {
     [TestFixture()]
-    public class CRM_BookingPrivatePlaneReportTests {
+    public class BookingPrivatePlaneReportTests {
         private List<TestCaseModel> __testCaseList = null;
 
         [OneTimeSetUp]

@@ -26,7 +26,7 @@ namespace RollsMary.Share.Helper.Converters {
                         if (_opt.Key == _statusStr) return _opt.Color ?? new SolidColorBrush(Colors.Black);
                     }
                 }
-                if (value == null && _optionLst.Where(q=>q.Key == null).Any()) {
+                if (value == null && _optionLst.Where(q => q.Key == null).Any()) {
                     return _optionLst.Where(q => q.Key == null).FirstOrDefault().Color;
                 }
             }

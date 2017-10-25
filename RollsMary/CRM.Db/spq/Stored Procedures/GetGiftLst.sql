@@ -5,6 +5,8 @@ CREATE PROCEDURE [spq].[GetGiftLst]
     @pReqCounterRid BIGINT ,
     @pType VARCHAR(30) ,
     @pDeptCd VARCHAR(30) ,
+    @pReasonCd VARCHAR(30) ,
+    @pIsReceived CHAR(1) ,
     @pStatus CHAR(1) ,
     @pLangCd VARCHAR(30) ,
     @pPageNum INT = 1 ,
@@ -51,6 +53,7 @@ AS
                                 g_t.wType ,
                                 g_t.wSubType ,
                                 g_t.wReasonCd ,
+                                g_t.wIsReceived ,
                                 g_t.wRemark ,
                                 g_t.wEventCodeRid ,
                                 g_t.wStatus ,
@@ -105,6 +108,13 @@ AS
                                 AND ( @pDeptCd = ''
                                       OR g_t.wReqDeptCd = @pDeptCd
                                     )
+                                AND ( @pReasonCd = ''
+                                      OR g_t.wReasonCd = @pReasonCd
+                                    )
+                                AND ( @pIsReceived = ' '
+                                      OR g_t.wIsReceived = @pIsReceived
+                                    )
+
 						--AND g_t.wStatus = 'A'
                      ),
                 cteCount

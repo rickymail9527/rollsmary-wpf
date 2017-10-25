@@ -12,8 +12,8 @@ AS
                 ss_t.wRefNo ,
                 ss_t.wPaymentMethod ,
                 ss_t.wSalesDt ,
-				ss_t.wSalesDeptCd ,             
-				ss_t.wSalesmanRid ,
+                ss_t.wSalesDeptCd ,
+                ss_t.wSalesmanRid ,
                 ss_t.wDebitAgentCodeIn ,
                 ss_t.wRecipientAgentCodeIn ,
                 ss_t.wSalesTotalPrice ,
@@ -23,6 +23,7 @@ AS
                 ss_t.wCrtBy ,
                 ss_t.wUpdDt ,
                 ss_t.wUpdBy ,
+                ss_t.wGiftReasonCd ,
                 'N' AS RecordState
         FROM    dbo.eStockSales ss_t
         WHERE   @pRowID = ss_t.RowID;                                                 

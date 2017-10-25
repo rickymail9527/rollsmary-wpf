@@ -350,6 +350,60 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
+        private Provider.StaffSuggestionProvider __staffReqLstProvide;
+        public Provider.StaffSuggestionProvider StaffReqLstProvide {
+            get { return this.__staffReqLstProvide; }
+            set {
+                Set(() => StaffReqLstProvide, ref __staffReqLstProvide, value);
+            }
+        }
+        private Option __selectedStaffReq;
+        public Option SelectedStaffReq {
+            get { return this.__selectedStaffReq; }
+            set {
+                Set(() => SelectedStaffReq, ref __selectedStaffReq, value);
+                if (__selectedStaffReq != null) {
+                    wStaffRequestedName = __selectedStaffReq.Key;
+                    wStaffRequested = __selectedStaffReq.KeyID.ToString();
+                    if (!string.IsNullOrEmpty(wStaffRequested) && __tmpStaffReqLst != null && !IsEditMode) {
+                        if (__tmpStaffReqLst.FirstOrDefault(obj => obj.RowID == __selectedStaffReq.KeyID) != null) {
+                            wAssistantBooker = __tmpStaffReqLst.FirstOrDefault(obj => obj.RowID == __selectedStaffReq.KeyID).wCName;
+                            string _assistantBookerPhn = __tmpStaffReqLst.FirstOrDefault(obj => obj.RowID == __selectedStaffReq.KeyID).wPrivateTel;
+                            if (!string.IsNullOrWhiteSpace(_assistantBookerPhn)) {
+                                wAssistantBookerPhn = _assistantBookerPhn;
+                            } else {
+                                wAssistantBookerPhn = string.Empty;
+                            }
+                            ComboText = wAssistantBooker;
+                        }
+                    }
+                    IsEditMode = false;
+                } else {
+                    wAssistantBooker = string.Empty;
+                    wAssistantBookerPhn = string.Empty;
+                    ComboText = string.Empty;
+                }
+                wStaffRequestedName = value != null ? value.Key : string.Empty;
+                cmbStaffReqText = value != null ? value.Key : string.Empty;
+            }
+        }
+
+        private Provider.StaffSuggestionProvider __staffFollstProvide;
+        public Provider.StaffSuggestionProvider StaffFollProvide {
+            get { return this.__staffFollstProvide; }
+            set {
+                Set(() => StaffFollProvide, ref __staffFollstProvide, value);
+            }
+        }
+        private Option __selectStaffFoll;
+        public Option SelectStaffFoll {
+            get { return this.__selectStaffFoll; }
+            set {
+                Set(() => SelectStaffFoll, ref __selectStaffFoll, value);
+                wStaffFollwedRid = value != null ? Convert.ToInt64(value.KeyID) : 0;
+                StaffFollwedText = value != null ? value.Key : string.Empty;
+            }
+        }
         #region input commands
 
         private ICommand __searchDebitAccountCommand;
@@ -517,6 +571,7 @@ namespace CRM.Share.ViewModel.UserControls {
             get { return this.__staffReqLst; }
             set {
                 Set(() => StaffReqLst, ref __staffReqLst, value);
+                this.StaffReqLstProvide = new Provider.StaffSuggestionProvider(value?.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList());
                 if (StaffReqLst != null)
                     System.Diagnostics.Debug.WriteLine("####StaffReqLst" + StaffReqLst.Count().ToString() + cmbStaffReqText);
             }
@@ -1616,6 +1671,8 @@ namespace CRM.Share.ViewModel.UserControls {
                 if (_rpMUsr.msg.Equals("OK") && _rpMUsr.wRecordCount > 0 && _rpMUsr.wLst != null && _rpMUsr.wLst.Length > 0) {
                     cmbStaffReqText = _rpMUsr.wLst[0].wCName;
                     wStaffRequestedName = _rpMUsr.wLst[0].wCName;
+                    if (StaffReqLst != null && StaffReqLst.Count > 0 && !string.IsNullOrEmpty(wStaffRequestedName))
+                        SelectedStaffReq = StaffReqLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.Key == wStaffRequestedName).FirstOrDefault();
                 } else {
                     cmbStaffReqText = String.Empty;
                     wStaffRequestedName = string.Empty;
@@ -1647,6 +1704,8 @@ namespace CRM.Share.ViewModel.UserControls {
             }
 
             wStaffFollwedRid = pStaffFollowRid;
+            if (StaffFollLst != null && StaffFollLst.Count > 0 && wStaffFollwedRid > 0)
+                SelectStaffFoll = StaffFollLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.KeyID == wStaffFollwedRid).FirstOrDefault();
             wStaffTelephone = pStaffTelephone;
             wOwnerAuthTelephone = pOwnerAuthTelephone;
             wAssistantBookerPhn = pAssBookerTel;
@@ -1705,7 +1764,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 CompareStringAndString(_oldStrValues.pDepositAmt.ToString(), wDepositAmt.ToString()) ||
                 _oldStrValues.pStaffFollwedRid != wStaffFollwedRid ||
                 _oldStrValues.pEventCodeRid != wEventCodeRid ||
-                CompareLongAndString(_oldStrValues.pDebitCounterRid, wDebitStrCounter) ||
+                CompareLongAndString(_oldStrValues.pDebitCounterRid, string.IsNullOrEmpty(wDebitStrCounter) ? "-1" : wDebitStrCounter) ||
                 CompareLongAndString(_oldStrValues.pDebitCustomerRid, wDebitClientAccount) ||
                 CompareLongAndString(_oldStrValues.pReqCounterRid, wReqStrCounter) ||
                 CompareLongAndString(_oldStrValues.pReqCustomerRid, wClientRequested) ||
@@ -1803,6 +1862,7 @@ namespace CRM.Share.ViewModel.UserControls {
             get { return this.__staffFollLst; }
             set {
                 Set(() => StaffFollLst, ref __staffFollLst, value);
+                this.StaffFollProvide = new Provider.StaffSuggestionProvider(value?.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList());
             }
         }
 
@@ -1822,6 +1882,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 GetDeptFollowUserResult _result = _rp.wLst[0];
                 FollowUpDeptCd = DepartmentLst.Where(dl => dl.Key == _result.wDeptCode).FirstOrDefault();
                 wStaffFollwedRid = _result.wUsrRid;
+
             } else {
                 FollowUpDeptCd = null;
                 wStaffFollwedRid = 0;

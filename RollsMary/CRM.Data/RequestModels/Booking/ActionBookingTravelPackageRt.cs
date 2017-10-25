@@ -14,7 +14,7 @@ namespace CRM.Data.RequestModels.Booking {
         public GetBookingTravelPackageResult pBookingTravelPackageResult { get; set; }
 
         [DataMember]
-        public List<ActionClientTravelPackageResult> pActionClientTravelPackageResult { get; set; }
+        public List<ActionClientTravelPackageRt> pActionClientTravelPackageResult { get; set; }
 
         [DataMember]
         public List<SetPassengerDetailsResult> pPassengerDetailsResult { get; set; }

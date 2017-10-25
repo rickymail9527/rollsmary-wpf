@@ -461,20 +461,20 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             var _GridView = new GridView();
 
             GridViewColumn _Col_wType = new GridViewColumn { Header = Lang.wType, DisplayMemberBinding = new Binding("wType") };
-            GridViewColumn _Col_wTranType_IOU = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wTranType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.IOUTranTypeLst.Options_IOU } };
+            GridViewColumn _Col_wTranType_IOU = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wTranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.IOUTranTypeLst.Options_IOU } };
             GridViewColumn _Col_wDate = new GridViewColumn { Header = Lang.global_txtInputDate, DisplayMemberBinding = new Binding("wDate") { StringFormat = ConstantString.STR_DATE } };
             GridViewColumn _Col_wRefNo = new GridViewColumn { Header = Lang.wRefNo, CellTemplate = Application.Current.FindResource("Template_IOURefNo") as DataTemplate };
-            GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             GridViewColumn _Col_wIOUAmount = new GridViewColumn { Header = Lang.txtCapital, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wReturAmount = new GridViewColumn { Header = Lang.wReturMarker, DisplayMemberBinding = new Binding("wReturnAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wReturnPenalty = new GridViewColumn { Header = Lang.txtReturnPenalty, DisplayMemberBinding = new Binding("wPenalty") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wOutstanding = new GridViewColumn { Header = Lang.txtOutStandingPrint, DisplayMemberBinding = new Binding("wOutStanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wReturnType = new GridViewColumn { Header = Lang.txtRepaymentType, DisplayMemberBinding = new Binding("wReturnType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.IOUReturnTypeOptLst.OptionsAll } };
+            GridViewColumn _Col_wReturnType = new GridViewColumn { Header = Lang.txtRepaymentType, DisplayMemberBinding = new Binding("wReturnType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.IOUReturnTypeOptLst.OptionsAll } };
             GridViewColumn _Col_wReturMarker = new GridViewColumn { Header = Lang.wReturMarker, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             GridViewColumn _Col_wPaidAmt = new GridViewColumn { Header = Lang.wPaidAmt, DisplayMemberBinding = new Binding("wTtlReturn") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wContactDate = new GridViewColumn { Header = Lang.wContactDate, DisplayMemberBinding = new Binding("wContactDate") { StringFormat = ConstantString.STR_DATE } };
-            GridViewColumn _Col_wContactMethod = new GridViewColumn { Header = Lang.wContactMethod, DisplayMemberBinding = new Binding("wType") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CreidtControlContactsV2TypeLst.Options } };
+            GridViewColumn _Col_wContactMethod = new GridViewColumn { Header = Lang.wContactMethod, DisplayMemberBinding = new Binding("wType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CreidtControlContactsV2TypeLst.Options } };
             GridViewColumn _Col_wIOUOutstadningTTL = new GridViewColumn { Header = Lang.wTotalCreditDebit, DisplayMemberBinding = new Binding("wIOUOutstadningTTL") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wIOUOutstandingF = new GridViewColumn { Header = Lang.global_txtForeign, DisplayMemberBinding = new Binding("wIOUOutstandingF") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wIOUOutstandingY = new GridViewColumn { Header = Lang.global_txtOperate, DisplayMemberBinding = new Binding("wIOUOutstandingY") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -482,7 +482,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             GridViewColumn _Col_wResponse = new GridViewColumn { Header = Lang.wResponse, CellTemplate = Application.Current.FindResource("Template_Response") as DataTemplate };
             GridViewColumn _Col_wSolution = new GridViewColumn { Header = Lang.wSolution, CellTemplate = Application.Current.FindResource("Template_Solution") as DataTemplate };
             GridViewColumn _Col_wSolutionExpDate = new GridViewColumn { Header = Lang.wSolutionExpDate, DisplayMemberBinding = new Binding("wSolutionExpDate") { StringFormat = ConstantString.STR_DATE } };
-            GridViewColumn _Col_wAppointmentStatus = new GridViewColumn { Header = Lang.wAppointmentStatus, DisplayMemberBinding = new Binding("wAppointmentStatus") { Converter = new StatusToStrConverter(), ConverterParameter = Share.Global.OptionLst.CreditControlAppointmentStatusLst.Options } };
+            GridViewColumn _Col_wAppointmentStatus = new GridViewColumn { Header = Lang.wAppointmentStatus, DisplayMemberBinding = new Binding("wAppointmentStatus") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CreditControlAppointmentStatusLst.Options } };
             GridViewColumn _Col_wRemark = new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_Remark") as DataTemplate };
             GridViewColumn _Col_wLabel_Display = new GridViewColumn { Header = Lang.wLabel, DisplayMemberBinding = new Binding("wLabel_Display") };
             GridViewColumn _Col_wUpdByCName = new GridViewColumn { Header = Lang.wUpdBy, DisplayMemberBinding = new Binding("wUpdByCName") };

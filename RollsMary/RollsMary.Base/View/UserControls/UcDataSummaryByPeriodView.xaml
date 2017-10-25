@@ -10,9 +10,12 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
              xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
+             xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
              mc:Ignorable="d" FontSize="14">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:VisDataSummaryPeriodConverter x:Key="VisDataSummaryPeriodConverter" />
+        <convert:ValueDataSummaryPeriodConverter x:Key="ValueDataSummaryPeriodConverter" />        
         <!--TextBlock Style-->
         <Style x:Key="TextStyle_RedHeader" TargetType="TextBlock">
             <Setter Property="FontSize" Value="18" />

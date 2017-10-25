@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using RollsMary.Data.DataContext.MarketingContext;
+using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Marketing;
 //using RollsMary.Data.RequestModels.Marketing;
 using System;
@@ -172,6 +173,161 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
+
+        #region "Trip行程管理"
+        public List<GetTripListResult> GetTripList(GetTripListRt pRt, ref string pMsg) {
+            List<GetTripListResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTripList(pRt.pAgentCodeIn, pRt.pTripTitle, pRt.pLocationGrp, pRt.pStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLineGrp, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetTrip_ByRowIDResult> GetTrip_ByRowID(GetByRowIdRt pRt, ref string pMsg) {
+            List<GetTrip_ByRowIDResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTrip_ByRowID(pRt.RowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetTripDtlLst_ByTripRidResult> GetTripDtlLst_ByTripRid(GetTripDtlLst_ByTripRidRt pRt, ref string pMsg) {
+            List<GetTripDtlLst_ByTripRidResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTripDtlLst_ByTripRid(pRt.pTripRid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetProcessTrip(SetProcessTripRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _tripXML = null;
+                    XElement _tripDtlXML = null;
+                    string _tripXMLStr = Transform.ToXML<GetTrip_ByRowIDResult>(pRt.pTripData).InnerXml;
+                    string _tripXMLDtlStr = Transform.ToXML<GetTripDtlLst_ByTripRidResult>(pRt.pTripDtlListData).InnerXml;
+                    _tripXML = XElement.Parse(_tripXMLStr);
+                    _dc.SetProcessTrip(_tripXML, _tripDtlXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetTripDtl(SetTripDtlRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTripDtlResult>(pRt.pTripDtlList).InnerXml;
+                    _pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetTripDtl(_pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTripDtlResult> GetTripDtl(GetTripDtlRt pRt, ref string pMsg) {
+            List<GetTripDtlResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTripDtl(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #endregion "Trip行程管理"
+
+        #region "MD客戶數據分析"
+        /// <summary>
+        /// MD客戶數據分析 取得Top 數據 &  Pie Chart、bar Chart 數據
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public List<GetMD_AgentDataAnalysisResult> GetMD_AgentDataAnalysis(GetMD_AgentDataAnalysisRt pRt,ref string pMsg) {
+            List<GetMD_AgentDataAnalysisResult> _rtnList = new List<GetMD_AgentDataAnalysisResult>();
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext()) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetMD_AgentDataAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp,pRt.pTabType).ToList();
+                    pMsg = "OK";
+
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        /// <summary>
+        /// MD客戶數據分析 ->轉碼和輸贏數 Bar Chart Data
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public List<GetMD_AgentRollingAndWinLossRankResult> GetMD_AgentRollingAndWinLossRank(GetMD_AgentRollingAndWinLossRankRt pRt,ref string pMsg) {
+            List<GetMD_AgentRollingAndWinLossRankResult> _rtnList = new List<GetMD_AgentRollingAndWinLossRankResult>();
+            try {
+                using (MarketingDataContext _dc  = new MarketingDataContext()) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetMD_AgentRollingAndWinLossRank(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pDataTye, pRt.bPageNum, pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentRollingAndWinLossRank", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion "MD客戶數據分析"
     }
 
 }

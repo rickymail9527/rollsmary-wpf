@@ -8,7 +8,7 @@
             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-            xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
@@ -131,13 +131,13 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:CurrCodeLst.OptionsAll}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.OptionsAll}}" 
                                                     Header="{x:Static lang:Lang.wCurrCode}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wRollSource, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:RollSource.Options_RollSource_IOUPenalty}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding wRollSource, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollSource.Options_RollSource_IOUPenalty}}" 
                                                     Header="{x:Static lang:Lang.wRollSource}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}"
-                                                DisplayMemberBinding="{Binding wUpdDt, Converter={StaticResource DateTimeToLocalConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                                DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
                                                 DisplayMemberBinding="{Binding wUserCName}"/>
                         </GridView>
