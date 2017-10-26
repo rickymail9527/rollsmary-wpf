@@ -14,6 +14,7 @@
     <DockPanel MinHeight="500" Margin="0,0,0,10">
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:LangKeyToCultureStrConverter x:Key="LangKeyToCultureStrConverter" />
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Text="{Binding TitleName}"  Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
