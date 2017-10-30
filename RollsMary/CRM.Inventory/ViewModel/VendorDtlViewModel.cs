@@ -75,6 +75,8 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private GetVendorResult __oldVendorResultData;
+
         private ObservableCollection<GetVendorLstResult> __VendorLstData;
         public ObservableCollection<GetVendorLstResult> VendorLstData {
             get { return __VendorLstData; }
@@ -105,16 +107,22 @@ namespace CRM.Inventory.ViewModel {
 
 
             VendorResultData = new GetVendorResult();
+            __oldVendorResultData = new GetVendorResult();
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
                     LoadVendor(ParamIn.bRowID);
                     VendorRid = ParamIn.bRowID;
+                    GetVendorResult temp = new GetVendorResult();
+                    RollsMary.Share.Utils.CopyClassProperties(VendorResultData, ref temp);
+                    __oldVendorResultData = temp;
                 } else {
                     VendorResultData.wStatus = 'A';
+                    __oldVendorResultData.wStatus = 'A';
                 }
             } else {
                 VendorResultData.wStatus = 'A';
+                __oldVendorResultData.wStatus = 'A';
                 SelectedStatus = "A";
             }
             LoadStatus();
@@ -205,6 +213,9 @@ namespace CRM.Inventory.ViewModel {
                         //    LoadVendor(_rp.wLst.FirstOrDefault().RowID);
                         // }
                     }
+                    GetVendorResult temp = new GetVendorResult();
+                    RollsMary.Share.Utils.CopyClassProperties(VendorResultData, ref temp);
+                    __oldVendorResultData = temp;
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
             } catch (Exception ex) {
@@ -230,6 +241,34 @@ namespace CRM.Inventory.ViewModel {
                 //IsBusy = false;
             }
         }
+        #region CloseCommand
+        public override bool Before_CloseCommand() {
+            if (!IsDirty) {
+                IsDirty = CompareVendorDtl();
+            }
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
+        }
+        private bool CompareVendorDtl() {
+            if (VendorResultData.wCName != __oldVendorResultData.wCName)
+                return true;
+            else if (VendorResultData.wEName != __oldVendorResultData.wEName)
+                return true;
+            else if (VendorResultData.wAddress != __oldVendorResultData.wAddress)
+                return true;
+            else if (VendorResultData.wGracePeriod != __oldVendorResultData.wGracePeriod)
+                return true;
+            else if (VendorResultData.wTel != __oldVendorResultData.wTel)
+                return true;
+            else if (SelectedStatus != __oldVendorResultData.wStatus.ToString())
+                return true;
+
+            return false;
+        }
+        #endregion
     }
 
 }

@@ -46,7 +46,7 @@
     <Reference Include="FaceProcess.Share, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\FaceProcess.Share.dll</HintPath>
-    </Reference>
+    </Reference>   
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Data.Edm, Version=5.6.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -322,6 +322,7 @@
     <Content Include="ExcelTemplate\RptRoveReport_Sands.xlsx" />
     <Content Include="ExcelTemplate\RptRoveReport_Wynn.xlsx" />
     <Content Include="ExcelTemplate\RptRoveCODReport.xlsx" />
+    <Content Include="ExcelTemplate\RptMDWinLossFormV2.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -464,6 +465,9 @@
     <Compile Include="ResponseModels\Base\GetAddressListRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_AgentCodeRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_ByCNameRp.cs" />
+    <Compile Include="ResponseModels\Base\GetDocumentLstByRefRIDRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMDAgentTripDtlList_Month_MDDRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMDAgentTripList_Month_MDDRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentTripList_MonthSchedule_MDDRp.cs" />
     <Compile Include="ResponseModels\Base\GetCalendarInfoRp.cs" />
     <Compile Include="ResponseModels\Base\GetCalendarInfoListRp.cs" />
@@ -965,6 +969,8 @@
     <Compile Include="ResponseModels\Place\CheckCustWinLossSeatRp.cs" />
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgentTripListByRollInTimeRp.cs" />
     <Compile Include="ResponseModels\Place\GetAllShiftUser_PlaceRp.cs" />
     <Compile Include="ResponseModels\Place\GetCapitalLeaveAmtRp.cs" />
     <Compile Include="ResponseModels\Place\GetCompWinLossTranDtl_ByCompWLTranRIDRp.cs" />
@@ -984,7 +990,9 @@
     <Compile Include="ResponseModels\Place\GetPlaceNotifyTranMDLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetQuickTranRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\Place\GetQuickTranRequestByStaffRp.cs" />
+    <Compile Include="ResponseModels\Place\GetRollTranDtlByTranV2Rp.cs" />
     <Compile Include="ResponseModels\Place\GetRollTranInForPlaceByCageV2Rp.cs" />
+    <Compile Include="ResponseModels\Place\GetRollTranPlaceAgentPhotoRp.cs" />
     <Compile Include="ResponseModels\Place\GetSMSCustWinLossRemarkRp.cs" />
     <Compile Include="ResponseModels\Place\GetLastPlaceShiftRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossStaffRp.cs" />

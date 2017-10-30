@@ -361,7 +361,7 @@ namespace CRM.Master.ViewModel {
                 else
                     RoomAllotmentQuantityResultData.wIsSpecialDate = 'N';
 
-                ActionAllotHotelResult actionResult = new ActionAllotHotelResult();
+                ActionAllotmentHotelSubRt actionResult = new ActionAllotmentHotelSubRt();
                 actionResult.pAllotmentHotelResult = new SetAllotmentHotelResult {
                     RowID = RoomAllotmentQuantityResultData.RowID,
                     wHotelRid = RoomAllotmentQuantityResultData.wHotelRid,
@@ -400,6 +400,7 @@ namespace CRM.Master.ViewModel {
 
                     ParamIn.bActionType = ActionType.UPDATE;
                     Set_ViewModel();
+                    _oldAllotmentHotelResult = RoomAllotmentQuantityResultData;
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     //Run_CloseCommand();
                 }
@@ -425,7 +426,11 @@ namespace CRM.Master.ViewModel {
                 IsDirty = CompareRoomAllotmentQuantity();
             }
 
-            return base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
 
         #endregion
@@ -462,7 +467,7 @@ namespace CRM.Master.ViewModel {
             try {
                 GetAllotmentHotelResult result = _oldAllotmentHotelResult;
 
-                ActionAllotHotelResult actionResult = new ActionAllotHotelResult();
+                ActionAllotmentHotelSubRt actionResult = new ActionAllotmentHotelSubRt();
                 actionResult.pAllotmentHotelResult = new SetAllotmentHotelResult {
                     RowID = result.RowID,
                     wHotelRid = result.wHotelRid,
@@ -505,7 +510,7 @@ namespace CRM.Master.ViewModel {
 
         private bool CompareRoomAllotmentQuantity() {
             char IsSpecialDate = IsSPeriod == true ? 'Y' : 'N';
-            if (_oldAllotmentHotelResult.wEndDt != RoomAllotmentQuantityResultData.wEndDt)
+            if (_oldAllotmentHotelResult.wEndDt != wEndDate)
                 return true;
             else if (_oldAllotmentHotelResult.wHotelRid != HotelId)
                 return true;

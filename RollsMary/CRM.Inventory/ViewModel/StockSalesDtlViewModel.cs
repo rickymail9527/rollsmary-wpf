@@ -345,7 +345,7 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => SelectedSalesType, ref _SelectedSalesType, value);
                 IsVisNormal = _SelectedSalesType == "NORMAL" ? Visibility.Visible : Visibility.Collapsed;
                 IsVisPickup = _SelectedSalesType == "PICKUP" ? Visibility.Visible : Visibility.Collapsed;
-                IsEnable_GridDel = _SelectedSalesType == "NORMAL" ? true: false;
+                IsEnable_GridDel = _SelectedSalesType == "NORMAL" ? true : false;
             }
         }
 
@@ -355,7 +355,7 @@ namespace CRM.Inventory.ViewModel {
             set {
                 Set(() => IsVisPickup, ref _IsVisPickup, value);
             }
-        }      
+        }
 
         private Visibility _IsVisNormal = Visibility.Collapsed;
         public Visibility IsVisNormal {
@@ -412,7 +412,23 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => IsEnable_SalesType, ref __IsEnable_SalesType, value);
             }
         }
-        
+
+        private bool __IsEnable_CancelDate;
+        public bool IsEnable_CancelDate {
+            get { return __IsEnable_CancelDate; }
+            set {
+                Set(() => IsEnable_CancelDate, ref __IsEnable_CancelDate, value);
+            }
+        }
+
+        private bool __IsEnable_CancelDebitDate;
+        public bool IsEnable_CancelDebitDate {
+            get { return __IsEnable_CancelDebitDate; }
+            set {
+                Set(() => IsEnable_CancelDebitDate, ref __IsEnable_CancelDebitDate, value);
+            }
+        }
+
         private bool __IsEnable_CancelVoidReason;
         public bool IsEnable_CancelVoidReason {
             get { return __IsEnable_CancelVoidReason; }
@@ -421,11 +437,11 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private bool __IsEnable_CancelRefund;
-        public bool IsEnable_CancelRefund {
-            get { return __IsEnable_CancelRefund; }
+        private bool __IsEnable_DebitDate;
+        public bool IsEnable_DebitDate {
+            get { return __IsEnable_DebitDate; }
             set {
-                Set(() => IsEnable_CancelRefund, ref __IsEnable_CancelRefund, value);
+                Set(() => IsEnable_DebitDate, ref __IsEnable_DebitDate, value);
             }
         }
 
@@ -436,7 +452,7 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => IsEnable_DeptReq, ref __IsEnable_DeptReq, value);
             }
         }
-        
+
         private bool _IsEnable_GridDel = false;
         public bool IsEnable_GridDel {
             get { return _IsEnable_GridDel; }
@@ -518,7 +534,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private string _SelectedSalesStatus="OPEN";
+        private string _SelectedSalesStatus = "OPEN";
         public string SelectedSalesStatus {
             get { return this._SelectedSalesStatus; }
             set {
@@ -997,7 +1013,7 @@ namespace CRM.Inventory.ViewModel {
 
             if (StockSalesDtlLstData.Count > 0) {
                 IsEnable_Warehouse = false;
-                IsEnable_SalesType = false;                
+                IsEnable_SalesType = false;
             }
 
             // Reset Input           
@@ -1180,17 +1196,26 @@ namespace CRM.Inventory.ViewModel {
                             IsEnable_CancelVoidReason = false;
                             IsEnable_SetA = false;
                             IsEnable_SetB = false;
+                            IsVisNormal = Visibility.Collapsed;
+                            IsVisPickup = Visibility.Collapsed;
+                            IsVisCancelStatus = Visibility.Collapsed;
+                            IsVisCancelDebitStatus = Visibility.Collapsed;
+
                         } else if (SelectedSalesStatus == "VOID" || SelectedSalesStatus == "REFUND") {
+                            IsVisNormal = Visibility.Collapsed;
+                            IsVisPickup = Visibility.Collapsed;
                             IsVisCancelVoidReason = Visibility.Visible;
-                            IsEnable_CancelRefund = false;
-                            IsEnable_CancelVoidReason = false;
+                            IsEnable_CancelDate = false;
+                            IsEnable_CancelDebitDate = false;
+                            IsEnable_CancelVoidReason = true;
                             IsEnable_SetA = false;
                             IsEnable_SetB = false;
-                            if (SelectedSalesStatus=="VOID")
+                            if (SelectedSalesStatus == "VOID") {
                                 IsVisCancelStatus = Visibility.Visible;
-
-                            if (SelectedSalesStatus == "REFUND")
+                            } else if (SelectedSalesStatus == "REFUND") {
+                                IsVisCancelStatus = Visibility.Visible;
                                 IsVisCancelDebitStatus = Visibility.Visible;
+                            }
                         }
                     }
                     //LoadUsers();
@@ -1298,7 +1323,22 @@ namespace CRM.Inventory.ViewModel {
             } else if (IsExistItemTran()) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.msgWarehouseChanged, string.Concat(Lang.btnProcItemLotNo)));
                 return false;
-            } else if ((SelectedSalesStatus =="VOID" || SelectedSalesStatus == "REFUND") && string.IsNullOrEmpty(StockSalesResultData.wCancelReasonCd)) {
+            } else if ((SelectedSalesStatus == "VOID" || SelectedSalesStatus == "REFUND") && (StockSalesResultData.wCancelDt == null || StockSalesResultData.wCancelDt <= DateTime.MinValue)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCancelDate)));
+                return false;
+            } else if ((SelectedSalesStatus == "REFUND") && (StockSalesResultData.wCancelDebitDt == null || StockSalesResultData.wCancelDebitDt <= DateTime.MinValue)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCancelDate)));
+                return false;
+            } else if (SelectedSalesStatus == "VOID" && StockSalesResultData.wCancelDt < StockSalesResultData.wDebitDt) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_ANotLessThanB, string.Concat(Lang.wCancelDate), string.Concat(Lang.wDebitDate)));
+                return false;
+            } else if (SelectedSalesStatus == "REFUND" && StockSalesResultData.wCancelDt < StockSalesResultData.wDebitDt) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_ANotLessThanB, string.Concat(Lang.wCancelDate), string.Concat(Lang.wDebitDate)));
+                return false;
+            } else if (SelectedSalesStatus == "REFUND" && StockSalesResultData.wCancelDebitDt < StockSalesResultData.wDebitDt) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_ANotLessThanB, string.Concat(Lang.wCancelDebitDate), string.Concat(Lang.wDebitDate)));
+                return false;
+            } else if ((SelectedSalesStatus == "VOID" || SelectedSalesStatus == "REFUND") && string.IsNullOrEmpty(StockSalesResultData.wCancelReasonCd)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtCancelRefundReason)));
                 return false;
             }
@@ -1311,31 +1351,34 @@ namespace CRM.Inventory.ViewModel {
                     SelectedSalesStatus = "COMPLETE";
                     Set_CommandEnable(CommandLst.Ext1Command, false);
                     Set_CommandEnable(CommandLst.Ext2Command, false);
-                    break;                
+                    break;
                 case "REFUND":
                     SelectedSalesStatus = "REFUND";
                     Set_CommandEnable(CommandLst.DelCommand, false);
                     Set_CommandEnable(CommandLst.Ext1Command, false);
-                    IsEnable_CancelVoidReason = true;
                     IsVisCancelVoidReason = Visibility.Visible;
+                    IsVisCancelStatus = Visibility.Visible;
                     IsVisCancelDebitStatus = Visibility.Visible;
+                    IsEnable_CancelVoidReason = true;
+                    IsEnable_CancelDate = true;
+                    IsEnable_CancelDebitDate = true;
+                    StockSalesResultData.wCancelDt = DateTime.Now;
                     StockSalesResultData.wCancelDebitDt = DateTime.Now;
-                    IsEnable_CancelRefund = true;
                     break;
             }
         }
         public override void Run_Ext2Command() {
             switch (Ext2ActionType) {
                 case "VOID":
-                    SelectedSalesStatus = "VOID";                    
+                    SelectedSalesStatus = "VOID";
                     Set_CommandEnable(CommandLst.Ext1Command, false);
                     Set_CommandEnable(CommandLst.Ext2Command, false);
                     IsVisCancelVoidReason = Visibility.Visible;
-                    IsEnable_CancelVoidReason = true;
                     IsVisCancelStatus = Visibility.Visible;
+                    IsEnable_CancelVoidReason = true;
+                    IsEnable_CancelDate = true;
                     StockSalesResultData.wCancelDt = DateTime.Now;
-                    IsEnable_CancelRefund = true;
-                    break;                
+                    break;
             }
         }
         public override void Run_SaveCommand() {
@@ -1385,7 +1428,7 @@ namespace CRM.Inventory.ViewModel {
                 StockSalesResultData.wPaymentMethod = SelectedPaymentMethod;
                 StockSalesResultData.wGiftReasonCd = SelectedGiftReasonCd;
                 StockSalesResultData.wDebitAgentCodeIn = UcAgentVM.wAgentCodeIn;
-                StockSalesResultData.wRecipientAgentCodeIn = SelectedSalesType=="PICKUP" ? UcAgentVM_Recipient.wAgentCodeIn: "";
+                StockSalesResultData.wRecipientAgentCodeIn = SelectedSalesType == "PICKUP" ? UcAgentVM_Recipient.wAgentCodeIn : "";
                 //StockSalesResultData.wSalesTotalPrice = UcAmountVM.wAmount;
                 StockSalesResultData.wSalesStatus = SelectedSalesStatus;
                 StockSalesResultData.wStatus = Convert.ToChar(SelectedStatus);

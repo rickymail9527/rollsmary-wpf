@@ -1194,6 +1194,7 @@ namespace CRM.Booking.ViewModel {
                             //加载户口和场馆数据
                             LoadUcStrCounterAndAccountCopy(tempActionBookingHelicopterResultDataCopy);
                             //加载旅游套票
+                            UcTravelPackageVM.IsUseTravelPackage = tempActionBookingHelicopterResultDataCopy.pBookingResult.wUseTravelPkg == 'Y' ? true : false;
                             UcTravelPackageVM.wTravePkgRid = tempActionBookingHelicopterResultDataCopy.pBookingResult.wTravePkgRid.ToString();
                             UcTravelPackageVM.wEventCodeRid = tempActionBookingHelicopterResultDataCopy.pBookingResult.wEventCodeRid;
                             if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -1202,6 +1203,7 @@ namespace CRM.Booking.ViewModel {
                             //预订资料
                             LoadHeliBookingDetailDataCopy(tempActionBookingHelicopterResultDataCopy);
                         }
+                        BookingStatus = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "P";
                         StatusName = "P";
                         ParamIn.bActionType = ActionType.INSERT;
                     }
@@ -2633,6 +2635,7 @@ namespace CRM.Booking.ViewModel {
                     UcTravelPackageVM.SelectedEventCode = UcTravelPackageVM.EventCodeLst.Where(obj => obj.Key == UcTravelPackageVM.wEventCodeRid.ToString()).FirstOrDefault();
                 }
                 UcTravelPackageVM.wTravePkgRid = BookingResultData.wTravePkgRid.ToString();
+                UcTravelPackageVM.IsUseTravelPackage = BookingResultData.wUseTravelPkg == 'Y' ? true : false;
 
                 ActionBookingHelicopterResultData.pBookingResult.RowID = BookingResultData.RowID;
                 ActionBookingHelicopterResultData.pBookingResult.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode;
@@ -2771,6 +2774,7 @@ namespace CRM.Booking.ViewModel {
             PaymentMethod = tempActionBookingHelicopterResultDataCopy.pBookingHeliResult.wPaymentMethod;
             ActionBookingHelicopterResultData.pBookingHeliResult.wUseBlackCardFlag = tempActionBookingHelicopterResultDataCopy.pBookingHeliResult.wUseBlackCardFlag;
             ActionBookingHelicopterResultData.pBookingHeliResult.wRouteRid = RouteRID = tempActionBookingHelicopterResultDataCopy.pBookingHeliResult.wRouteRid;
+            ActionBookingHelicopterResultData.pBookingHeliResult.wBookingLocation = tempActionBookingHelicopterResultDataCopy.pBookingHeliResult.wBookingLocation;
             if (RouteRID >= 0 && RouteLst != null && RouteLst.Count > 0) {
                 SelectedRoute = RouteLst.Where(dl => dl.Key == RouteRID.ToString()).FirstOrDefault();
             }
@@ -2789,6 +2793,8 @@ namespace CRM.Booking.ViewModel {
             ActionBookingHelicopterResultData.pBookingHeliResult.wSeqNo = tempActionBookingHelicopterResultDataCopy.pBookingHeliResult.wSeqNo;
             ActionBookingHelicopterResultData.pBookingHeliResult.wTicketId = tempActionBookingHelicopterResultDataCopy.pBookingHeliResult.wTicketId;
             Cost = 0; //tempActionBookingHelicopterResultDataCopy.pBookingHeliResult.wCost;
+            IsCharteredFlight = ActionBookingHelicopterResultData.pBookingHeliResult.wIsCharteredFlight == 'Y' ? true : false;
+            ActionBookingHelicopterResultData.pBookingHeliResult.wBookingLocation = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingLocation;
         }
 
         private void LoadHeliBookingDetailsByTravelPkg(GetHeliDetailsByPackageIdResult objTravelPackage) {
@@ -3463,6 +3469,7 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingHelicopterResultData.pBookingResult.wCancelDebitDt = UCDebitDateVM.wCancelDebitDate;
                 }
             }
+            ActionBookingHelicopterResultData.pBookingResult.wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N';
             ActionBookingHelicopterResultData.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
             ActionBookingHelicopterResultData.pBookingResult.wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid;
             ActionBookingHelicopterResultData.pBookingResult.wDeptFollwedCd = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDeptFollwedCd) ? string.Empty : UcStrCounterAndAccountVM.wDeptFollwedCd;
@@ -3729,6 +3736,9 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if (UCDebitDateVM.wDebitDate == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingHelicopter, " " + Lang.txtDebitDate)));
+                    return false;
+                } else if ((!((!string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcTravelPackageVM.IsUseTravelPackage)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingHelicopter, " " + Lang.wTravelPackage)));
                     return false;
                 }
                 if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.DeptFollwedCdText)) {

@@ -8323,6 +8323,57 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
+        public int LIMO_SetProcessTrainOperation(LIMO_SetProcessTrainOperationRt pRt, ref string pMsg) {
+            int? _errCode = -1;
+            int _rtn = 0;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+                    _dc.CommandTimeout = 180;
+
+                    List<LIMO_SetProcessTrainOperationModel> _lst = new List<LIMO_SetProcessTrainOperationModel>();
+                    _lst.Add(new LIMO_SetProcessTrainOperationModel() {
+                        RowID = pRt.RowID,
+                        wRefRID = pRt.wRefRID,
+                        wAgentCodeIn = pRt.wAgentCodeIn,
+                        wBookingDateTime = pRt.wBookingDateTime,
+                        wOnDateTime = pRt.wOnDateTime,
+                        wOffDateTime = pRt.wOffDateTime,
+                        wCarNum = pRt.wCarNum,
+                        wCustNameLst = pRt.wCustNameLst,
+                        wCustCount = pRt.wCustCount,
+                        wStatus = pRt.wStatus,
+                        wCreateDateTime = pRt.wCreateDateTime,
+                        wUpdDt = pRt.wUpdDt,
+                        wUpdBy = pRt.wUpdBy,
+                        wRecordState = pRt.wRecordState
+                    });
+
+                    XElement _pXml;
+                    XElement _pXmlLocation;
+                    string _pXmlStr = Transform.ToXML<LIMO_SetProcessTrainOperationModel>(_lst).InnerXml;
+                    if (pRt.wLocationLst == null) {
+                        pRt.wLocationLst = new List<LIMO_SetProcessTrainOperationLocationModel>();
+                    }
+                    pRt.wLocationLst.ForEach(s => s.wCreateDateTime = pRt.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                    pRt.wLocationLst.ForEach(s => s.wUpdDt = pRt.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                    pRt.wLocationLst.ForEach(s => s.wUpdBy = pRt.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                    string _pXmlLocationStr = Transform.ToXML<LIMO_SetProcessTrainOperationLocationModel>(pRt.wLocationLst).InnerXml;
+                    _pXml = XElement.Parse(_pXmlStr);
+                    _pXmlLocation = XElement.Parse(_pXmlLocationStr);
+                    _rtn = _dc.LIMO_SetProcessTrainOperation(_pXml, _pXmlLocation, pRt.wMainCompNo, "", ref _errCode, ref pMsg);
+                    if (string.IsNullOrEmpty(pMsg)) {
+                        pMsg = "OK";
+                    }
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                _rtn = -1;
+                AcsUtils.WriteEvtLog("LIMO_SetProcessTrainOperation", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         public int OP_SetExt_EOPTranDtlSection(OP_SetExt_EOPTranDtlSectionRt pRt, ref string pMsg) {
             var _rtn = 0;

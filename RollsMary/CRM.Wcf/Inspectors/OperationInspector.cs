@@ -53,11 +53,14 @@ namespace CRM.Wcf.Inspectors {
 
             new Thread(() => {
                 _info.WriteRequestLog(
-                     _moduleName,//Environment.MachineName,
+                    "CRM",
+                    Environment.MachineName,
                      __threadID,
                      "RESPONSE",
+                     _moduleName,
                      operationName,
                      (returnValue != null) ? theEvent.Properties["queryParms"].ToString() : "",
+                     (returnValue != null) ? long.Parse(theEvent.Properties["length"].ToString()) : 0,
                      correlationState is DateTime ? TimeSpan.Parse(theEvent.Properties["timeSpent"].ToString()) : new TimeSpan()
                 );
             }).Start();
@@ -95,11 +98,14 @@ namespace CRM.Wcf.Inspectors {
             LogInfo _info = new LogInfo();
             new Thread(() => {
                 _info.WriteRequestLog(
-                    _moduleName,//Environment.MachineName,
-                    __threadID,
+                    "CRM",
+                    Environment.MachineName,
+                     __threadID,
                     "REQUEST",
-                    operationName,
+                     _moduleName,
+                     operationName,
                     (inputs != null && inputs.Length > 0) ? JsonConvert.SerializeObject(inputs[0]) : "",
+                    (inputs != null && inputs.Length > 0) ? long.Parse(theEvent.Properties["length"].ToString()) : 0,
                     new TimeSpan()
                 );
             }).Start();

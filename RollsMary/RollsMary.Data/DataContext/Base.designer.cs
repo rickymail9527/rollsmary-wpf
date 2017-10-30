@@ -853,13 +853,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetAgentSummaryPhotoResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.WriteRequestLog")]
-		public int WriteRequestLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pIISName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pThreadID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pOperateName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pParams, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Time")] System.Nullable<System.TimeSpan> pTimeSpent)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pIISName, pThreadID, pType, pOperateName, pParams, pTimeSpent);
-			return ((int)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCalendarInfo")]
 		public ISingleResult<GetCalendarInfoResult> GetCalendarInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
@@ -944,6 +937,41 @@ namespace RollsMary.Data.DataContext.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRID);
 			return ((ISingleResult<GetTeamMemberList_MDDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.WriteRequestLog")]
+		public int WriteRequestLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pDBName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pIISName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pThreadID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pModuleName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pOperateName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pParams, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDuration, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDataLength, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Time")] System.Nullable<System.TimeSpan> pTimeSpent)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDBName, pIISName, pThreadID, pType, pModuleName, pOperateName, pParams, pDuration, pDataLength, pTimeSpent);
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDocumentByRefRid")]
+		public ISingleResult<GetDocumentByRefRidResult> GetDocumentByRefRid([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pCategory)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefRID, pCategory);
+			return ((ISingleResult<GetDocumentByRefRidResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentTripDtlList_Month_MDD")]
+		public ISingleResult<GetMDAgentTripDtlList_Month_MDDResult> GetMDAgentTripDtlList_Month_MDD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pCurrDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pYearMth, pCurrDate);
+			return ((ISingleResult<GetMDAgentTripDtlList_Month_MDDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentTripList_Month_MDD")]
+		public ISingleResult<GetMDAgentTripList_Month_MDDResult> GetMDAgentTripList_Month_MDD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pTripType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pCurrDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLineGrp)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pTripType, pYearMth, pCurrDate, pCompNo, pLineGrp);
+			return ((ISingleResult<GetMDAgentTripList_Month_MDDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDocumentLstByRefRID")]
+		public ISingleResult<GetDocumentLstByRefRIDResult> GetDocumentLstByRefRID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pCategory, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pCategory, pType, pPageSize, pPageNum);
+			return ((ISingleResult<GetDocumentLstByRefRIDResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -40454,6 +40482,938 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wRole != value))
 				{
 					this._wRole = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDocumentByRefRidResult
+	{
+		
+		private long _RowID;
+		
+		private int _wCompNo;
+		
+		private string _wCageCodeIn;
+		
+		private string _wRefTable;
+		
+		private long _wRefRID;
+		
+		private System.Guid _wFileDataStreamID;
+		
+		private System.Data.Linq.Binary _wFileData;
+		
+		private string _wDocName;
+		
+		private string _wDocExt;
+		
+		private string _wType;
+		
+		private string _wCategory;
+		
+		private string _wDesc;
+		
+		private char _wStatus;
+		
+		private System.Nullable<long> _wUpdBy;
+		
+		private System.Nullable<System.DateTime> _wUpdDt;
+		
+		private string _wSysRemark;
+		
+		private string _wUpdByCName;
+		
+		public GetDocumentByRefRidResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wCageCodeIn
+		{
+			get
+			{
+				return this._wCageCodeIn;
+			}
+			set
+			{
+				if ((this._wCageCodeIn != value))
+				{
+					this._wCageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefTable", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wRefTable
+		{
+			get
+			{
+				return this._wRefTable;
+			}
+			set
+			{
+				if ((this._wRefTable != value))
+				{
+					this._wRefTable = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRID", DbType="BigInt NOT NULL")]
+		public long wRefRID
+		{
+			get
+			{
+				return this._wRefRID;
+			}
+			set
+			{
+				if ((this._wRefRID != value))
+				{
+					this._wRefRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileDataStreamID", DbType="UniqueIdentifier NOT NULL")]
+		public System.Guid wFileDataStreamID
+		{
+			get
+			{
+				return this._wFileDataStreamID;
+			}
+			set
+			{
+				if ((this._wFileDataStreamID != value))
+				{
+					this._wFileDataStreamID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		public System.Data.Linq.Binary wFileData
+		{
+			get
+			{
+				return this._wFileData;
+			}
+			set
+			{
+				if ((this._wFileData != value))
+				{
+					this._wFileData = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDocName", DbType="NVarChar(100)")]
+		public string wDocName
+		{
+			get
+			{
+				return this._wDocName;
+			}
+			set
+			{
+				if ((this._wDocName != value))
+				{
+					this._wDocName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDocExt", DbType="VarChar(5)")]
+		public string wDocExt
+		{
+			get
+			{
+				return this._wDocExt;
+			}
+			set
+			{
+				if ((this._wDocExt != value))
+				{
+					this._wDocExt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(20)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategory", DbType="VarChar(20)")]
+		public string wCategory
+		{
+			get
+			{
+				return this._wCategory;
+			}
+			set
+			{
+				if ((this._wCategory != value))
+				{
+					this._wCategory = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDesc", DbType="NVarChar(100)")]
+		public string wDesc
+		{
+			get
+			{
+				return this._wDesc;
+			}
+			set
+			{
+				if ((this._wDesc != value))
+				{
+					this._wDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
+		public System.Nullable<long> wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSysRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string wSysRemark
+		{
+			get
+			{
+				return this._wSysRemark;
+			}
+			set
+			{
+				if ((this._wSysRemark != value))
+				{
+					this._wSysRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
+		public string wUpdByCName
+		{
+			get
+			{
+				return this._wUpdByCName;
+			}
+			set
+			{
+				if ((this._wUpdByCName != value))
+				{
+					this._wUpdByCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMDAgentTripDtlList_Month_MDDResult
+	{
+		
+		private System.Nullable<long> _wTripRid;
+		
+		private string _wLocation;
+		
+		private System.Nullable<System.DateTime> _wDateTime;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wTableType;
+		
+		private string _wTitle1;
+		
+		private string _wTitle2;
+		
+		private string _wTitle3;
+		
+		public GetMDAgentTripDtlList_Month_MDDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripRid", DbType="BigInt")]
+		public System.Nullable<long> wTripRid
+		{
+			get
+			{
+				return this._wTripRid;
+			}
+			set
+			{
+				if ((this._wTripRid != value))
+				{
+					this._wTripRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="NVarChar(100)")]
+		public string wLocation
+		{
+			get
+			{
+				return this._wLocation;
+			}
+			set
+			{
+				if ((this._wLocation != value))
+				{
+					this._wLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDateTime
+		{
+			get
+			{
+				return this._wDateTime;
+			}
+			set
+			{
+				if ((this._wDateTime != value))
+				{
+					this._wDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableType", DbType="VarChar(30)")]
+		public string wTableType
+		{
+			get
+			{
+				return this._wTableType;
+			}
+			set
+			{
+				if ((this._wTableType != value))
+				{
+					this._wTableType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle1", DbType="NVarChar(100)")]
+		public string wTitle1
+		{
+			get
+			{
+				return this._wTitle1;
+			}
+			set
+			{
+				if ((this._wTitle1 != value))
+				{
+					this._wTitle1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle2", DbType="NVarChar(100)")]
+		public string wTitle2
+		{
+			get
+			{
+				return this._wTitle2;
+			}
+			set
+			{
+				if ((this._wTitle2 != value))
+				{
+					this._wTitle2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle3", DbType="NVarChar(100)")]
+		public string wTitle3
+		{
+			get
+			{
+				return this._wTitle3;
+			}
+			set
+			{
+				if ((this._wTitle3 != value))
+				{
+					this._wTitle3 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMDAgentTripList_Month_MDDResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCName;
+		
+		private string _wTripTitle;
+		
+		private string _wTripDateStr;
+		
+		private string _wTripType;
+		
+		private string _wReason;
+		
+		private string _wReasonStr;
+		
+		public GetMDAgentTripList_Month_MDDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTitle", DbType="NVarChar(30)")]
+		public string wTripTitle
+		{
+			get
+			{
+				return this._wTripTitle;
+			}
+			set
+			{
+				if ((this._wTripTitle != value))
+				{
+					this._wTripTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripDateStr", DbType="NVarChar(50)")]
+		public string wTripDateStr
+		{
+			get
+			{
+				return this._wTripDateStr;
+			}
+			set
+			{
+				if ((this._wTripDateStr != value))
+				{
+					this._wTripDateStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripType", DbType="VarChar(10)")]
+		public string wTripType
+		{
+			get
+			{
+				return this._wTripType;
+			}
+			set
+			{
+				if ((this._wTripType != value))
+				{
+					this._wTripType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReason", DbType="VarChar(5)")]
+		public string wReason
+		{
+			get
+			{
+				return this._wReason;
+			}
+			set
+			{
+				if ((this._wReason != value))
+				{
+					this._wReason = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReasonStr", DbType="NVarChar(3000)")]
+		public string wReasonStr
+		{
+			get
+			{
+				return this._wReasonStr;
+			}
+			set
+			{
+				if ((this._wReasonStr != value))
+				{
+					this._wReasonStr = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDocumentLstByRefRIDResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private string _wCageCodeIn;
+		
+		private string _wRefTable;
+		
+		private System.Nullable<long> _wRefRID;
+		
+		private System.Nullable<System.Guid> _wFileDataStreamID;
+		
+		private System.Data.Linq.Binary _wFileData;
+		
+		private string _wDocName;
+		
+		private string _wDocExt;
+		
+		private string _wType;
+		
+		private string _wCategory;
+		
+		private string _wDesc;
+		
+		private System.Nullable<char> _wStatus;
+		
+		private System.Nullable<long> _wUpdBy;
+		
+		private System.Nullable<System.DateTime> _wUpdDt;
+		
+		private string _wSysRemark;
+		
+		public GetDocumentLstByRefRIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14)")]
+		public string wCageCodeIn
+		{
+			get
+			{
+				return this._wCageCodeIn;
+			}
+			set
+			{
+				if ((this._wCageCodeIn != value))
+				{
+					this._wCageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefTable", DbType="VarChar(50)")]
+		public string wRefTable
+		{
+			get
+			{
+				return this._wRefTable;
+			}
+			set
+			{
+				if ((this._wRefTable != value))
+				{
+					this._wRefTable = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRID", DbType="BigInt")]
+		public System.Nullable<long> wRefRID
+		{
+			get
+			{
+				return this._wRefRID;
+			}
+			set
+			{
+				if ((this._wRefRID != value))
+				{
+					this._wRefRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileDataStreamID", DbType="UniqueIdentifier")]
+		public System.Nullable<System.Guid> wFileDataStreamID
+		{
+			get
+			{
+				return this._wFileDataStreamID;
+			}
+			set
+			{
+				if ((this._wFileDataStreamID != value))
+				{
+					this._wFileDataStreamID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(1)")]
+		public System.Data.Linq.Binary wFileData
+		{
+			get
+			{
+				return this._wFileData;
+			}
+			set
+			{
+				if ((this._wFileData != value))
+				{
+					this._wFileData = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDocName", DbType="NVarChar(200)")]
+		public string wDocName
+		{
+			get
+			{
+				return this._wDocName;
+			}
+			set
+			{
+				if ((this._wDocName != value))
+				{
+					this._wDocName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDocExt", DbType="VarChar(5)")]
+		public string wDocExt
+		{
+			get
+			{
+				return this._wDocExt;
+			}
+			set
+			{
+				if ((this._wDocExt != value))
+				{
+					this._wDocExt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(20)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategory", DbType="VarChar(20)")]
+		public string wCategory
+		{
+			get
+			{
+				return this._wCategory;
+			}
+			set
+			{
+				if ((this._wCategory != value))
+				{
+					this._wCategory = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDesc", DbType="NVarChar(200)")]
+		public string wDesc
+		{
+			get
+			{
+				return this._wDesc;
+			}
+			set
+			{
+				if ((this._wDesc != value))
+				{
+					this._wDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1)")]
+		public System.Nullable<char> wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
+		public System.Nullable<long> wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSysRemark", DbType="NVarChar(400)")]
+		public string wSysRemark
+		{
+			get
+			{
+				return this._wSysRemark;
+			}
+			set
+			{
+				if ((this._wSysRemark != value))
+				{
+					this._wSysRemark = value;
 				}
 			}
 		}

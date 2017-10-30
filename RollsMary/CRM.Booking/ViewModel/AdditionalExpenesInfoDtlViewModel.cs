@@ -969,6 +969,9 @@ namespace CRM.Booking.ViewModel {
                 } else if (ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.txtDebitDate)));
                     return false;
+                } else if ((!((!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) : 0) > 0) && ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.wTravelPackage)));
+                    return false;
                 }
 
                 if (!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DeptFollwedCdText)) {
@@ -1053,6 +1056,7 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
+            ActionAdditionalExpensesResultData.pBookingResult.wUseTravelPkg = ((ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N';
             ActionAdditionalExpensesResultData.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) || !ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid);
             ActionAdditionalExpensesResultData.pBookingResult.wEventCodeRid = ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid == 0 ? 0 : ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid;
 
@@ -1277,6 +1281,7 @@ namespace CRM.Booking.ViewModel {
                 ActionAdditionalExpensesResultData.pBookingResult.wCancelReasonCd = BookingResultData.wCancelReasonCd;
 
                 //Assign Travel Package Id
+                ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage = BookingResultData.wUseTravelPkg == 'Y' ? true : false;
                 ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid = BookingResultData.wTravePkgRid.ToString();
                 ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid = BookingResultData.wEventCodeRid;
                 if (ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst != null && ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst.Count > 0 && ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid > 0) {
@@ -2309,6 +2314,7 @@ namespace CRM.Booking.ViewModel {
                 wAsstBooker = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText,
                 wAssBookerTel = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn,
                 wDepositAmt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt,
+                wUseTravelPkg = ((ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N',
                 wTravePkgRid = (string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) || !ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid),
                 wEventCodeRid = ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid,
                 wDeptFollwedCd = string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDeptFollwedCd) ? string.Empty : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDeptFollwedCd,

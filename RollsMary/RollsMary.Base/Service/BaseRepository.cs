@@ -1904,8 +1904,20 @@ namespace RollsMary.Base.Service {
             }
             return _rp;
         }
-		
-		public async Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt) {
+
+        public async Task<GetMDAgentTripList_Month_MDDRp> GetMDAgentTripList_Month_MDD(GetMDAgentTripList_Month_MDDRt pRt) {
+            GetMDAgentTripList_Month_MDDRp _rp = new GetMDAgentTripList_Month_MDDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDAgentTripList_Month_MDDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt) {
             GetTeamMemberList_MDDRp _rp = new GetTeamMemberList_MDDRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1916,5 +1928,31 @@ namespace RollsMary.Base.Service {
             }
             return _rp;
         }
+
+        public async Task<GetMDAgentTripDtlList_Month_MDDRp> GetMDAgentTripDtlList_Month_MDD(GetMDAgentTripDtlList_Month_MDDRt pRt) {
+            GetMDAgentTripDtlList_Month_MDDRp _rp = new GetMDAgentTripDtlList_Month_MDDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDAgentTripDtlList_Month_MDDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetDocumentLstByRefRIDRp> GetDocumentLstByRefRID(GetDocumentLstByRefRIDRt pRt) {
+            GetDocumentLstByRefRIDRp _rp = new GetDocumentLstByRefRIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetDocumentLstByRefRIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+
     }
 }

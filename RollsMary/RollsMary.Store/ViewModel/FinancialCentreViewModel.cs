@@ -134,7 +134,7 @@ namespace RollsMary.Store.ViewModel {
             if (ParamIn != null) {
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
-                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2") {
+                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
                         UcAgentVM.wIsEnabled = true;
                     } else {
                         UcAgentVM.wIsEnabled = false;
@@ -243,6 +243,7 @@ namespace RollsMary.Store.ViewModel {
                             break;
                         case "Telebet_V2":
                         case "TelebetB_V2":
+                        case "EasyBet":
                             FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
 
                             wTelebetTranDtlRowID = ((FinancialCentreModel)ParamIn).wTelebetTranDtlRowID;
@@ -1819,7 +1820,8 @@ namespace RollsMary.Store.ViewModel {
                             IsBusy3 = true;
 
                             decimal _transferAmt = 0;
-                            if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
+                            if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
+                                || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
                                 _transferAmt = ((FinancialCentreModel)ParamIn).wAmount;
                             }
 
@@ -1835,9 +1837,14 @@ namespace RollsMary.Store.ViewModel {
                             IsBusy3 = false;
                         }
                     }
+                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
+                        UcAgentVM_Transfer.Reset();
+                    }
                 }
-            } else if (e.PropertyName == "wAgentCodeIn") {
-                UcAgentVM_Transfer.Reset();
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet") {
+                if (e.PropertyName == "wAgentCodeIn") {
+                    UcAgentVM_Transfer.Reset();
+                }
             }
         }
 

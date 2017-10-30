@@ -339,11 +339,11 @@ namespace RollsMary.Place.ViewModel {
                     if (_a.wRecordCount > 0) {
                         List<GetMDContactNotesDtlLstResult> wLst = _a.wLst.ToList();
                         MDContactNotesDtlLstResult = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst);
-                        FatorLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wType == "MD_VISFATOR").ToList());//到訪因素
-                        TranFollowLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wType == "MD_TRANFOLLOW").ToList());//轉介原跟進
-                        SerCounterLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wType == "MD_SERCOUNTER").ToList());//服務接觸
-                        IdentityLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wType == "MD_IDENTITY").ToList());//本場接觸戶口身份
-                        SwitchedCommLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wType == "MD_SWITCHEDCOMM").ToList());//已交換通訊
+                        FatorLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_VISFATOR").ToList());//到訪因素
+                        TranFollowLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_TRANFOLLOW").ToList());//轉介原跟進
+                        SerCounterLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_SERCOUNTER").ToList());//服務接觸
+                        IdentityLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_IDENTITY").ToList());//本場接觸戶口身份
+                        SwitchedCommLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_SWITCHEDCOMM").ToList());//已交換通訊
 
                     }
                 } else {
@@ -385,8 +385,8 @@ namespace RollsMary.Place.ViewModel {
             pDtlLst.AddRange(SwitchedCommLst.ToList());
 
             pDtlLst.ForEach(r => r.wMDContactNotesRid = __refRowId);
-            pDtlLst.ForEach(r => r.wCategory = string.IsNullOrEmpty(r.wCategory) ? r.wType : r.wCategory);
-            pDtlLst.ForEach(r => r.wOption = string.IsNullOrEmpty(r.wOption) ? r.wCode : r.wOption);
+           // pDtlLst.ForEach(r => r.wCategory = string.IsNullOrEmpty(r.wCategory) ? r.wType : r.wCategory);
+          //  pDtlLst.ForEach(r => r.wOption = string.IsNullOrEmpty(r.wOption) ? r.wCode : r.wOption);
 
 
             SetProcessMDContactNotesRt _rt = new SetProcessMDContactNotesRt();

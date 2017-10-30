@@ -410,8 +410,11 @@ namespace CRM.Booking.ViewModel {
 
         #region CloseCommand
         public override bool Before_CloseCommand() {
-            if (!CheckCommand_Enable(CommandLst.SaveCommand))
-                return base.Before_CloseCommand();
+            //if (!CheckCommand_Enable(CommandLst.SaveCommand))
+            //    return base.Before_CloseCommand();
+            if (!IsDirty) {
+                IsDirty = CompareFerryTicketPriceDtl();
+            }
 
             bool result = base.Before_CloseCommand();
             if (!result) {

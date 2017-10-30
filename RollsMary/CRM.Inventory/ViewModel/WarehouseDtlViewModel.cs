@@ -84,6 +84,8 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private GetWarehouseResult __oldWarehouseResultData;
+
         private ObservableCollection<GetWarehouseLstResult> __WarehouseLstData;
         public ObservableCollection<GetWarehouseLstResult> WarehouseLstData {
             get { return __WarehouseLstData; }
@@ -122,19 +124,25 @@ namespace CRM.Inventory.ViewModel {
 
 
             WarehouseResultData = new GetWarehouseResult();
+            __oldWarehouseResultData = new GetWarehouseResult();
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
                     LoadWarehouse(ParamIn.bRowID);
                     WarehouseRid = ParamIn.bRowID;
+                    GetWarehouseResult temp = new GetWarehouseResult();
+                    RollsMary.Share.Utils.CopyClassProperties(WarehouseResultData, ref temp);
+                    __oldWarehouseResultData = temp;
                 } else {
                     WarehouseResultData.wStatus = 'A';
+                    __oldWarehouseResultData.wStatus = 'A';
                 }
             } else {
                 WarehouseResultData.wStatus = 'A';
                 WarehouseResultData.wDepartmentCode = LoginInfo.wDept;
                 SelectedStatus = "A";
                 SelectedDepartment = LoginInfo.wDept;
+                __oldWarehouseResultData.wStatus = 'A';
             }
             LoadStatus();
             LoadDepartment();
@@ -236,6 +244,9 @@ namespace CRM.Inventory.ViewModel {
                         //    LoadWarehouse(_rp.wLst.FirstOrDefault().RowID);
                         // }
                     }
+                    GetWarehouseResult temp = new GetWarehouseResult();
+                    RollsMary.Share.Utils.CopyClassProperties(WarehouseResultData, ref temp);
+                    __oldWarehouseResultData = temp;
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
             } catch (Exception ex) {
@@ -269,6 +280,31 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
         }
+
+        #region CloseCommand
+        public override bool Before_CloseCommand() {
+            if (!IsDirty) {
+                IsDirty = CompareWarehouseDtl();
+            }
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
+        }
+        private bool CompareWarehouseDtl() {
+            if (WarehouseResultData.wCName != __oldWarehouseResultData.wCName)
+                return true;
+            else if (WarehouseResultData.wEName != __oldWarehouseResultData.wEName)
+                return true;
+            else if (SelectedDepartment != __oldWarehouseResultData.wDepartmentCode)
+                return true;
+            else if (SelectedStatus != __oldWarehouseResultData.wStatus.ToString())
+                return true;
+
+            return false;
+        }
+        #endregion
     }
 
 }

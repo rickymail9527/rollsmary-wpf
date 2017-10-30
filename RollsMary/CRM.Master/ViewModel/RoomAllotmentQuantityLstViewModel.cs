@@ -199,7 +199,7 @@ namespace CRM.Master.ViewModel {
             try {
                 GetAllotmentHotelResult result = pRecord;
 
-                ActionAllotHotelResult actionResult = new ActionAllotHotelResult();
+                ActionAllotmentHotelSubRt actionResult = new ActionAllotmentHotelSubRt();
                 actionResult.pAllotmentHotelResult = new SetAllotmentHotelResult {
                     RowID = result.RowID,
                     wHotelRid = result.wHotelRid,

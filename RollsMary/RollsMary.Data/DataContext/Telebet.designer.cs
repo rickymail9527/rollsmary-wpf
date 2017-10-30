@@ -515,13 +515,6 @@ namespace RollsMary.Data.DataContext.TelebetContext
 			return ((ISingleResult<GetCustomerTelbV2Result>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCustomerTelb")]
-		public ISingleResult<GetCustomerTelbResult> GetCustomerTelb([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pCustCName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pTelbCustomerID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pUserLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pTelbSMS, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pStatus, pCustCName, pTelbCustomerID, pUserLineGrp, pTelbSMS, pSort, pPageNum, pPageSize);
-			return ((ISingleResult<GetCustomerTelbResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBPlayComm")]
 		public ISingleResult<GetBPlayCommResult> GetBPlayComm([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pCapitalType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pCustType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAgentRatio, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pCurDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pChipCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pPlayType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsSecretPlay)
 		{
@@ -572,6 +565,13 @@ namespace RollsMary.Data.DataContext.TelebetContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustomerRid);
 			return ((ISingleResult<GetCustomerTelbInfoResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCustomerTelb")]
+		public ISingleResult<GetCustomerTelbResult> GetCustomerTelb([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pCustCName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pTelbCustomerID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pUserLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pTelbSMS, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pStatus, pCustCName, pTelbCustomerID, pUserLineGrp, pTelbSMS, pSort, pPageNum, pPageSize);
+			return ((ISingleResult<GetCustomerTelbResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -14831,464 +14831,6 @@ namespace RollsMary.Data.DataContext.TelebetContext
 		}
 	}
 	
-	public partial class GetCustomerTelbResult
-	{
-		
-		private long _RowID;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wCustCName;
-		
-		private string _wTelbCustomerID;
-		
-		private string _wTelbSMS;
-		
-		private string _wTelbCreditType;
-		
-		private string _wTelbCurrCode;
-		
-		private decimal _wTelbBPlayRatio;
-		
-		private char _wStatus;
-		
-		private System.Nullable<long> _wUpdBy;
-		
-		private string _wCName;
-		
-		private string _wTelbCashTypeStr;
-		
-		private System.Nullable<decimal> _wTelBChip;
-		
-		private decimal _wAmountPoint;
-		
-		private System.Nullable<decimal> _wTelbCreditAvaliable;
-		
-		private long _wTelebetTranRid;
-		
-		private long _wTelebetTranDtlRid;
-		
-		private char _wTelbStatus;
-		
-		private long _wSessionID;
-		
-		private string _wSysStage;
-		
-		private string _wCapitalType;
-		
-		private System.Nullable<char> _wCapLimit;
-		
-		private string _wRollSource;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetCustomerTelbResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(30)")]
-		public string wCustCName
-		{
-			get
-			{
-				return this._wCustCName;
-			}
-			set
-			{
-				if ((this._wCustCName != value))
-				{
-					this._wCustCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="VarChar(30)")]
-		public string wTelbCustomerID
-		{
-			get
-			{
-				return this._wTelbCustomerID;
-			}
-			set
-			{
-				if ((this._wTelbCustomerID != value))
-				{
-					this._wTelbCustomerID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbSMS", DbType="VarChar(200)")]
-		public string wTelbSMS
-		{
-			get
-			{
-				return this._wTelbSMS;
-			}
-			set
-			{
-				if ((this._wTelbSMS != value))
-				{
-					this._wTelbSMS = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCreditType", DbType="VarChar(10)")]
-		public string wTelbCreditType
-		{
-			get
-			{
-				return this._wTelbCreditType;
-			}
-			set
-			{
-				if ((this._wTelbCreditType != value))
-				{
-					this._wTelbCreditType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCurrCode", DbType="VarChar(3)")]
-		public string wTelbCurrCode
-		{
-			get
-			{
-				return this._wTelbCurrCode;
-			}
-			set
-			{
-				if ((this._wTelbCurrCode != value))
-				{
-					this._wTelbCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbBPlayRatio", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wTelbBPlayRatio
-		{
-			get
-			{
-				return this._wTelbBPlayRatio;
-			}
-			set
-			{
-				if ((this._wTelbBPlayRatio != value))
-				{
-					this._wTelbBPlayRatio = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
-		public System.Nullable<long> wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCashTypeStr", DbType="NVarChar(2) NOT NULL", CanBeNull=false)]
-		public string wTelbCashTypeStr
-		{
-			get
-			{
-				return this._wTelbCashTypeStr;
-			}
-			set
-			{
-				if ((this._wTelbCashTypeStr != value))
-				{
-					this._wTelbCashTypeStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelBChip", DbType="Decimal(38,6)")]
-		public System.Nullable<decimal> wTelBChip
-		{
-			get
-			{
-				return this._wTelBChip;
-			}
-			set
-			{
-				if ((this._wTelBChip != value))
-				{
-					this._wTelBChip = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountPoint", DbType="Decimal(38,10) NOT NULL")]
-		public decimal wAmountPoint
-		{
-			get
-			{
-				return this._wAmountPoint;
-			}
-			set
-			{
-				if ((this._wAmountPoint != value))
-				{
-					this._wAmountPoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCreditAvaliable", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wTelbCreditAvaliable
-		{
-			get
-			{
-				return this._wTelbCreditAvaliable;
-			}
-			set
-			{
-				if ((this._wTelbCreditAvaliable != value))
-				{
-					this._wTelbCreditAvaliable = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelebetTranRid", DbType="BigInt NOT NULL")]
-		public long wTelebetTranRid
-		{
-			get
-			{
-				return this._wTelebetTranRid;
-			}
-			set
-			{
-				if ((this._wTelebetTranRid != value))
-				{
-					this._wTelebetTranRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelebetTranDtlRid", DbType="BigInt NOT NULL")]
-		public long wTelebetTranDtlRid
-		{
-			get
-			{
-				return this._wTelebetTranDtlRid;
-			}
-			set
-			{
-				if ((this._wTelebetTranDtlRid != value))
-				{
-					this._wTelebetTranDtlRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbStatus", DbType="Char(1) NOT NULL")]
-		public char wTelbStatus
-		{
-			get
-			{
-				return this._wTelbStatus;
-			}
-			set
-			{
-				if ((this._wTelbStatus != value))
-				{
-					this._wTelbStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSessionID", DbType="BigInt NOT NULL")]
-		public long wSessionID
-		{
-			get
-			{
-				return this._wSessionID;
-			}
-			set
-			{
-				if ((this._wSessionID != value))
-				{
-					this._wSessionID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSysStage", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wSysStage
-		{
-			get
-			{
-				return this._wSysStage;
-			}
-			set
-			{
-				if ((this._wSysStage != value))
-				{
-					this._wSysStage = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalType", DbType="VarChar(15)")]
-		public string wCapitalType
-		{
-			get
-			{
-				return this._wCapitalType;
-			}
-			set
-			{
-				if ((this._wCapitalType != value))
-				{
-					this._wCapitalType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapLimit", DbType="Char(1)")]
-		public System.Nullable<char> wCapLimit
-		{
-			get
-			{
-				return this._wCapLimit;
-			}
-			set
-			{
-				if ((this._wCapLimit != value))
-				{
-					this._wCapLimit = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollSource", DbType="VarChar(15)")]
-		public string wRollSource
-		{
-			get
-			{
-				return this._wRollSource;
-			}
-			set
-			{
-				if ((this._wRollSource != value))
-				{
-					this._wRollSource = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetBPlayCommResult
 	{
 		
@@ -18706,6 +18248,266 @@ namespace RollsMary.Data.DataContext.TelebetContext
 				if ((this._wTelbCreditAvaliable != value))
 				{
 					this._wTelbCreditAvaliable = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCustomerTelbResult
+	{
+		
+		private long _RowID;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wCustCName;
+		
+		private string _wTelbCustomerID;
+		
+		private string _wTelbSMS;
+		
+		private string _wTelbCurrCode;
+		
+		private char _wStatus;
+		
+		private string _wCName;
+		
+		private string _wTelbCashTypeStr;
+		
+		private long _wTelebetTranDtlRid;
+		
+		private long _wSessionID;
+		
+		private string _wSysStage;
+		
+		private System.Nullable<int> _wRecordCount;
+		
+		public GetCustomerTelbResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(30)")]
+		public string wCustCName
+		{
+			get
+			{
+				return this._wCustCName;
+			}
+			set
+			{
+				if ((this._wCustCName != value))
+				{
+					this._wCustCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="VarChar(30)")]
+		public string wTelbCustomerID
+		{
+			get
+			{
+				return this._wTelbCustomerID;
+			}
+			set
+			{
+				if ((this._wTelbCustomerID != value))
+				{
+					this._wTelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbSMS", DbType="VarChar(200)")]
+		public string wTelbSMS
+		{
+			get
+			{
+				return this._wTelbSMS;
+			}
+			set
+			{
+				if ((this._wTelbSMS != value))
+				{
+					this._wTelbSMS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCurrCode", DbType="VarChar(3)")]
+		public string wTelbCurrCode
+		{
+			get
+			{
+				return this._wTelbCurrCode;
+			}
+			set
+			{
+				if ((this._wTelbCurrCode != value))
+				{
+					this._wTelbCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCashTypeStr", DbType="NVarChar(2) NOT NULL", CanBeNull=false)]
+		public string wTelbCashTypeStr
+		{
+			get
+			{
+				return this._wTelbCashTypeStr;
+			}
+			set
+			{
+				if ((this._wTelbCashTypeStr != value))
+				{
+					this._wTelbCashTypeStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelebetTranDtlRid", DbType="BigInt NOT NULL")]
+		public long wTelebetTranDtlRid
+		{
+			get
+			{
+				return this._wTelebetTranDtlRid;
+			}
+			set
+			{
+				if ((this._wTelebetTranDtlRid != value))
+				{
+					this._wTelebetTranDtlRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSessionID", DbType="BigInt NOT NULL")]
+		public long wSessionID
+		{
+			get
+			{
+				return this._wSessionID;
+			}
+			set
+			{
+				if ((this._wSessionID != value))
+				{
+					this._wSessionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSysStage", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wSysStage
+		{
+			get
+			{
+				return this._wSysStage;
+			}
+			set
+			{
+				if ((this._wSysStage != value))
+				{
+					this._wSysStage = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
 				}
 			}
 		}

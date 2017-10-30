@@ -319,7 +319,7 @@ namespace CRM.Inventory.ViewModel {
         private void NewItemDtl() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKMOVEMENTDTL };
             _param.bPageActionType = "StockMovementDetail";
-            _param.bData = StockMovementDtlLstData;
+            _param.bData = StockMovementResultData;
             _param.bRowID = CurrentRid;
             CreatePopup(typeof(StockMovementItemDtlView), "", _param, true, ActionType.INSERT, true, false);
             LoadDtlLstData(CurrentRid);
@@ -336,8 +336,8 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         private void EditData(object pRecord) {
-            GetStockMovementDtlLstResult result = pRecord as GetStockMovementDtlLstResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKMOVEMENTDTL };
+            GetStockMovementDtlLstResult result = pRecord as GetStockMovementDtlLstResult;            
+            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = StockMovementResultData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKMOVEMENTDTL };
             CreatePopup(typeof(StockMovementItemDtlView), "", _param, true, ActionType.UPDATE, true, false);
             LoadDtlLstData(CurrentRid);
         }

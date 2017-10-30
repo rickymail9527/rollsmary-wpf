@@ -71,19 +71,19 @@
                             <!--Details-->
                             <StackPanel>
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                        <TextBlock Style="{StaticResource LabelStyle}" IsEnabled="True" Text="{x:Static lang:Lang.wLotNo}"></TextBlock>
+                                    <StackPanel Orientation="Horizontal" Margin="15,0,0,5">
+                                        <TextBlock Style="{StaticResource LabelStyle}" IsEnabled="True" Text="{x:Static lang:Lang.txtLotNoAndBatchNo}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding LotNoLst}" SelectedValue="{Binding SelectedLotNo, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" Visibility="Collapsed" Margin="20,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUnitCost}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockMovementItemResultData.wUnitCostHKD, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" Margin="20,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wQuantity}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockMovementItemResultData.wQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" Margin="20,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding StatusLst}" SelectedValue="{Binding SelectedStatus, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>                                    

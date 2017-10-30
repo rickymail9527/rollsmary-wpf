@@ -123,6 +123,7 @@
                                 IsHitTestVisible="True"
                                 SnapsToDevicePixels="True">
                                 <TextBlock Padding="2" Text="{Binding IntervalStart, Converter={StaticResource ResourceKey=DateTimeConverter}, ConverterParameter='dd'}" />
+
                             </Grid>
                             <ContentControl
                                 x:Name="PART_CONTENT"
@@ -163,7 +164,7 @@
                         Grid.Column="1"
                         HorizontalAlignment="Left"
                         Orientation="Horizontal">
-                        <Image Margin="3,0,0,0" Source="{Binding Status, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINTMENT_STATUS_TO_IMAGE'}" />
+                        <Image Margin="5,0,0,0" Source="{Binding AppointmentStatusId, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINTMENT_STATUS_TO_IMAGE'}" />
                         <TextBlock Margin="5,0,0,0" Text="{Binding Subject}" />
 
                     </StackPanel>
@@ -242,12 +243,12 @@
                         Padding="0"
                         dxsch:SchedulerControl.HitTestType="AppointmentContent"
                         dxsch:SchedulerControl.SelectableIntervalViewInfo="{TemplateBinding ViewInfo}"
-                        BorderBrush="#F4A522"
+                        BorderBrush="White"
                         BorderThickness="1"
                         CornerRadius="15"
                         Opacity="0.7">
                         <Border.Background>
-                            <SolidColorBrush Color="{Binding ViewInfo.Status, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINT_COLOR'}" />
+                            <SolidColorBrush Color="{Binding ViewInfo.AppointmentStatusId, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINT_COLOR'}" />
                         </Border.Background>
                     </Border>
 

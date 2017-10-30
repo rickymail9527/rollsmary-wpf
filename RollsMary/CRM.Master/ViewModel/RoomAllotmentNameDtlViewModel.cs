@@ -237,7 +237,7 @@ namespace CRM.Master.ViewModel {
                 if (RoomAllotmentResultData.wRemarks == null)
                     RoomAllotmentResultData.wRemarks = "";
 
-                ActionRoomAllotResult actionResult = new ActionRoomAllotResult();
+                ActionRoomAllotSubRt actionResult = new ActionRoomAllotSubRt();
                 actionResult.pRoomAllotmentResult = new SetRoomAllotmentResult() {
                     RowID = RoomAllotmentResultData.RowID,
                     wCode = RoomAllotmentResultData.wCode,
@@ -287,7 +287,11 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareRoomAllotment();
             }
-            return base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
 
@@ -322,7 +326,7 @@ namespace CRM.Master.ViewModel {
             try {
                 GetRoomAllotment_MasterResult result = _oldRoomAllotmentResult;
 
-                ActionRoomAllotResult actionResult = new ActionRoomAllotResult();
+                ActionRoomAllotSubRt actionResult = new ActionRoomAllotSubRt();
                 actionResult.pRoomAllotmentResult = new SetRoomAllotmentResult();
                 actionResult.pRoomAllotmentResult.RowID = result.RowID;
                 actionResult.pRoomAllotmentResult.wCode = result.wCode;

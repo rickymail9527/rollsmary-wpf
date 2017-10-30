@@ -204,7 +204,6 @@ namespace CRM.Booking.ViewModel {
 
         //Search Panel Binding
         private SearchPanelViewModel __spvm;
-
         public SearchPanelViewModel SearchPanelVM {
             get {
                 if (__spvm == null) {

@@ -23,7 +23,7 @@ namespace CRM.Share.ViewModel.UserControls {
     /// CRM > ucAdditionalExpensesLstViewModel
     /// </summary>
     public class ucAdditionalExpensesDtlViewModel : ViewModelBase {
-
+        #region CLEANUP
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
@@ -62,67 +62,889 @@ namespace CRM.Share.ViewModel.UserControls {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ucAdditionalExpensesDtlViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion CLEANUP
 
-        #region private properties
-
-        private IShareRepository __shareRepository;
+        #region PRIVATE VARIABLES
         private AdditionalExpensesModel __oldAdditionalExpensesData;
+        private IShareRepository __shareRepository;
         private ObservableCollection<VoucherDetails> __oldVoucherLstData;
+        #endregion PRIVATE VARIABLES
 
-        #endregion private properties
+        #region PUBLIC VARIABLES
+        public ObservableCollection<Option> __currencyList;
+        #endregion PUBLIC VARIABLES
 
+        #region PROPERTY
+        private AdditionalExpensesModel __additionalExpensesModel;
+        public AdditionalExpensesModel AdditionalExpensesModel {
+            get {
+                if (__additionalExpensesModel == null) {
+                    __additionalExpensesModel = new AdditionalExpensesModel();
+                    __additionalExpensesModel.pAdditionalExpensesDetails = new AdditionalExpensesDetails();
+                    __additionalExpensesModel.pAdditionalExpensesServiceCounter = new AdditionalExpenseServiceCounter();
+                }
+                return __additionalExpensesModel;
+            }
+            set {
+                Set(() => AdditionalExpensesModel, ref __additionalExpensesModel, value);
+            }
+        }
+
+        private bool __isBookingDetailsEnable = true;
+        public bool IsBookingDetailsEnable {
+            get {
+                return __isBookingDetailsEnable;
+            }
+            set {
+                Set(() => IsBookingDetailsEnable, ref __isBookingDetailsEnable, value);
+            }
+        }
+
+        private bool __isBookingEnable = true;
+        public bool IsBookingEnable {
+            get { return this.__isBookingEnable; }
+            set {
+                Set(() => IsBookingEnable, ref __isBookingEnable, value);
+            }
+        }
+
+        private bool __isBookingRelatedExpTranEnable = true;
+        public bool IsBookingRelatedExpTranEnable {
+            get { return this.__isBookingRelatedExpTranEnable; }
+            set {
+                Set(() => IsBookingRelatedExpTranEnable, ref __isBookingRelatedExpTranEnable, value);
+            }
+        }
+
+        private bool __isEnable = false;
+        public bool IsEnable {
+            get {
+                return __isEnable;
+            }
+            set {
+                Set(() => IsEnable, ref __isEnable, value);
+            }
+        }
+
+        private bool __isEnableCostField = true;
+        public bool IsEnableCostField {
+            get { return this.__isEnableCostField; }
+            set {
+                Set(() => IsEnableCostField, ref __isEnableCostField, value);
+            }
+        }
+
+        private bool __isEnableCurrency = true;
+        public bool IsEnableCurrency {
+            get { return this.__isEnableCurrency; }
+            set {
+                Set(() => IsEnableCurrency, ref __isEnableCurrency, value);
+            }
+        }
+
+        private bool __isEnableVoucherGrid = true;
+        public bool IsEnableVoucherGrid {
+            get { return this.__isEnableVoucherGrid; }
+            set {
+                Set(() => IsEnableVoucherGrid, ref __isEnableVoucherGrid, value);
+            }
+        }
+
+        private bool __isExpenseTypeRestaurant;
+        public bool IsExpenseTypeRestaurant {
+            get { return this.__isExpenseTypeRestaurant; }
+            set {
+                Set(() => IsExpenseTypeRestaurant, ref __isExpenseTypeRestaurant, value);
+            }
+        }
+
+        private bool __isExpenseTypeSpa;
+        public bool IsExpenseTypeSpa {
+            get { return this.__isExpenseTypeSpa; }
+            set {
+                Set(() => IsExpenseTypeSpa, ref __isExpenseTypeSpa, value);
+            }
+        }
+
+        private bool __isNotCancelled;
+        public bool IsNotCancelled {
+            get { return __isNotCancelled; }
+            set {
+                Set(() => IsNotCancelled, ref __isNotCancelled, value);
+            }
+        }
+
+        private bool __isOrderEnable = false;
+        public bool IsOrderEnable {
+            get {
+                return __isOrderEnable;
+            }
+            set {
+                Set(() => IsOrderEnable, ref __isOrderEnable, value);
+            }
+        }
+
+        private bool __isPaymentInProgress;
+        public bool IsPaymentInProgress {
+            get { return __isPaymentInProgress; }
+            set {
+                Set(() => IsPaymentInProgress, ref __isPaymentInProgress, value);
+            }
+        }
+
+        private bool __isReceiptShow;
+        public bool IsReceiptShow {
+            get { return this.__isReceiptShow; }
+            set {
+                Set(() => IsReceiptShow, ref __isReceiptShow, value);
+            }
+        }
+
+        private bool __isRelatedBookingEnable = true;
+        public bool IsRelatedBookingEnable {
+            get { return this.__isRelatedBookingEnable; }
+            set {
+                Set(() => IsRelatedBookingEnable, ref __isRelatedBookingEnable, value);
+            }
+        }
+
+        private bool __isRelatedBookingVisible = false;
+        public bool IsRelatedBookingVisible {
+            get { return this.__isRelatedBookingVisible; }
+            set {
+                Set(() => IsRelatedBookingVisible, ref __isRelatedBookingVisible, value);
+            }
+        }
+
+        private bool __isRelatedDocumentEnable = true;
+        public bool IsRelatedDocumentEnable {
+            get { return this.__isRelatedDocumentEnable; }
+            set {
+                Set(() => IsRelatedDocumentEnable, ref __isRelatedDocumentEnable, value);
+            }
+        }
+
+        private bool __isShowExpenseTypeSetting;
+        public bool IsShowExpenseTypeSetting {
+            get { return this.__isShowExpenseTypeSetting; }
+            set {
+                Set(() => IsShowExpenseTypeSetting, ref __isShowExpenseTypeSetting, value);
+            }
+        }
+
+        private bool __isShowRoomBookingRelatedSection;
+        public bool IsShowRoomBookingRelatedSection {
+            get {
+                return __isShowRoomBookingRelatedSection;
+            }
+            set {
+                Set(() => IsShowRoomBookingRelatedSection, ref __isShowRoomBookingRelatedSection, value);
+            }
+        }
+
+        private bool __isucCounterEnable = true;
+        public bool IsucCounterEnable {
+            get { return this.__isucCounterEnable; }
+            set {
+                Set(() => IsucCounterEnable, ref __isucCounterEnable, value);
+            }
+        }
+
+        private bool __isVoucherAddVisibility = true;
+        public bool IsVoucherAddVisibility {
+            get {
+                return __isVoucherAddVisibility;
+            }
+            set {
+                Set(() => IsVoucherAddVisibility, ref __isVoucherAddVisibility, value);
+            }
+        }
+
+        private bool __isVoucherDeleteVisibility = true;
+        public bool IsVoucherDeleteVisibility {
+            get {
+                return __isVoucherDeleteVisibility;
+            }
+            set {
+                Set(() => IsVoucherDeleteVisibility, ref __isVoucherDeleteVisibility, value);
+            }
+        }
+
+        private bool __isVoucherEditVisibility = true;
+        public bool IsVoucherEditVisibility {
+            get {
+                return __isVoucherEditVisibility;
+            }
+            set {
+                Set(() => IsVoucherEditVisibility, ref __isVoucherEditVisibility, value);
+            }
+        }
+
+        private bool __isVoucherEnable = false;
+        public bool IsVoucherEnable {
+            get {
+                return __isVoucherEnable;
+            }
+            set {
+                Set(() => IsVoucherEnable, ref __isVoucherEnable, value);
+            }
+        }
+
+        private bool __isVoucherInfoEnable = true;
+        public bool IsVoucherInfoEnable {
+            get { return this.__isVoucherInfoEnable; }
+            set {
+                Set(() => IsVoucherInfoEnable, ref __isVoucherInfoEnable, value);
+            }
+        }
+
+        private char __isUseBlackCard;
+        public char IsUseBlackCard {
+            get { return this.__isUseBlackCard; }
+            set {
+                Set(() => IsUseBlackCard, ref __isUseBlackCard, value);
+            }
+        }
+
+        private decimal __cost;
+        public decimal Cost {
+            get { return __cost; }
+            set {
+                Set(() => Cost, ref __cost, value);
+            }
+        }
+
+        private decimal __expAmount;
+        public decimal ExpAmount {
+            get { return __expAmount; }
+            set {
+                Set(() => ExpAmount, ref __expAmount, value);
+            }
+        }
+
+        private decimal _totalAmoumt;
+        public decimal TotalAmoumt {
+            get { return _totalAmoumt; }
+            set {
+                Set(() => TotalAmoumt, ref _totalAmoumt, value);
+                PaymentMethodAction();
+            }
+        }
+
+        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
+        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+            get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstViewModel.GetDocumentByRefTableRt); }
+        }
+
+        private GetPassengerDetailsByBookingId_ShareResult[] __relatedPassengerBookingTicketNo;
+        public GetPassengerDetailsByBookingId_ShareResult[] RelatedPassengerBookingTicketNo {
+            get { return __relatedPassengerBookingTicketNo; }
+            set {
+                Set(() => RelatedPassengerBookingTicketNo, ref __relatedPassengerBookingTicketNo, value);
+            }
+        }
+
+        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
+        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+            get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
+        }
+
+        private ICommand __addVoucherCmd;
+        public ICommand AddVoucherCmd {
+            get {
+                if (__addVoucherCmd == null) {
+                    __addVoucherCmd = new RelayCommand(() => AddVoucher());
+                }
+                return __addVoucherCmd;
+            }
+        }
+
+        private ICommand __copyOrder;
+        public ICommand CopyOrder {
+            get {
+                return __copyOrder;
+            }
+            set {
+                Set(() => CopyOrder, ref __copyOrder, value);
+            }
+        }
+
+        private ICommand __openBookingCmd;
+        public ICommand OpenBookingCmd {
+            get {
+                return __openBookingCmd;
+            }
+            set {
+                Set(() => OpenBookingCmd, ref __openBookingCmd, value);
+            }
+        }
+
+        private ICommand __openPassengerBookingCmd;
+        public ICommand OpenPassengerBookingCmd {
+            get {
+                return __openPassengerBookingCmd;
+            }
+            set {
+                Set(() => OpenPassengerBookingCmd, ref __openPassengerBookingCmd, value);
+            }
+        }
+
+        private ICommand __removeVoucher;
+        public ICommand removeVoucher {
+            get {
+                if (__removeVoucher == null)
+                    __removeVoucher = new RelayCommand<object>((param) => RemoveVoucher(param));
+                return __removeVoucher;
+            }
+        }
+
+        private Int64 __bookingId;
+        public Int64 BookingId {
+            get { return __bookingId; }
+            set {
+                Set(() => BookingId, ref __bookingId, value);
+            }
+        }
+
+        private Int64 __expenseSubTypeId;
+        public Int64 ExpenseSubTypeId {
+            get { return __expenseSubTypeId; }
+            set {
+                Set(() => ExpenseSubTypeId, ref __expenseSubTypeId, value);
+                if (__expenseSubTypeId > 0 && ExpenseSubTypeLst != null && ExpenseSubTypeLst.Count > 0) {
+                    if (ExpenseSubTypeLst.Where(objExpenseSubType => objExpenseSubType.Key.Equals(__expenseSubTypeId.ToString())).FirstOrDefault() != null) {
+                        ExpenseSubTypeName = ExpenseSubTypeLst.Where(objExpenseSubType => objExpenseSubType.Key.Equals(__expenseSubTypeId.ToString())).FirstOrDefault().Title;
+                    } else {
+                        ExpenseSubTypeName = string.Empty;
+                    }
+                }
+            }
+        }
+
+        private Int64 __expenseTypeId;
+        public Int64 ExpenseTypeId {
+            get { return __expenseTypeId; }
+            set {
+                if (__expenseTypeId == value)
+                    return;
+
+                Set(() => ExpenseTypeId, ref __expenseTypeId, value);
+
+                if (__expenseTypeId > 0 && ExpenseTypeLst != null && ExpenseTypeLst.Count > 0) {
+                    if (ExpenseTypeLst.Where(w => w.Key.Equals(__expenseTypeId.ToString())).FirstOrDefault() != null) {
+                        Option _etOpt = ExpenseTypeLst.Where(w => w.Key.Equals(__expenseTypeId.ToString())).FirstOrDefault();
+
+                        if (_etOpt != null) {
+                            ExpenseTypeName = _etOpt.Title;
+
+                            if (ExpenseTypeOption == null || ExpenseTypeOption.Key != _etOpt.Key) {
+                                ExpenseTypeOption = _etOpt;
+                            }
+                        }
+                    } else {
+                        ExpenseTypeName = string.Empty;
+                    }
+                }
+
+                LoadExpenseSubType(__expenseTypeId);
+            }
+        }
+
+        private Int64 __travelAgencyRid;
+        public Int64 TravelAgencyRid {
+            get { return this.__travelAgencyRid; }
+            set {
+                Set(() => TravelAgencyRid, ref __travelAgencyRid, value);
+            }
+        }
+
+        private List<GetExpenseSubtypeResult> __expenseSubTypeResultLst;
+        public List<GetExpenseSubtypeResult> ExpenseSubTypeResultLst {
+            get { return __expenseSubTypeResultLst; }
+            set { Set(() => ExpenseSubTypeResultLst, ref __expenseSubTypeResultLst, value); }
+        }
+
+        private List<GetExpenseType_ShareResult> __expenseTypeResultLst;
+        public List<GetExpenseType_ShareResult> ExpenseTypeResultLst {
+            get { return __expenseTypeResultLst; }
+            set { Set(() => ExpenseTypeResultLst, ref __expenseTypeResultLst, value); }
+        }
+
+        private long __expenseTypeSettingId;
+        public long ExpenseTypeSettingId {
+            get { return __expenseTypeSettingId; }
+            set {
+                if (__expenseTypeSettingId == value)
+                    return;
+
+                Set(() => ExpenseTypeSettingId, ref __expenseTypeSettingId, value);
+
+                SpaOptionProvider _spaTypeList = new SpaOptionProvider();
+                RestaurantOptionProvider _restauranOptionLst = new RestaurantOptionProvider();
+
+                if (IsExpenseTypeRestaurant && _restauranOptionLst.RestaurantTypeList.Where(w => w.Key == value.ToString()).Any())
+                    RestaurantOption = _restauranOptionLst.RestaurantTypeList.Where(w => w.Key == value.ToString()).FirstOrDefault();
+                else if (!IsExpenseTypeRestaurant && _spaTypeList.SpaTypeList.Where(w => w.Key == value.ToString()).Any())
+                    SpaOption = _spaTypeList.SpaTypeList.Where(w => w.Key == value.ToString()).FirstOrDefault();
+            }
+        }
+
+        private ObservableCollection<GetRestaurantSettings_ShareResult> __restaurantSettingsData;
+        public ObservableCollection<GetRestaurantSettings_ShareResult> RestaurantSettingsData {
+            get { return this.__restaurantSettingsData; }
+            set {
+                Set(() => RestaurantSettingsData, ref __restaurantSettingsData, value);
+            }
+        }
+
+        private ObservableCollection<GetSpaListResult> __spaListResult;
+        public ObservableCollection<GetSpaListResult> SpaListResult {
+            get { return this.__spaListResult; }
+            set {
+                Set(() => SpaListResult, ref __spaListResult, value);
+            }
+        }
+
+        private ObservableCollection<Option> __currencyLst;
+        public ObservableCollection<Option> CurrencyLst {
+            get { return this.__currencyLst; }
+            set {
+                Set(() => CurrencyLst, ref __currencyLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __expenseSubTypeLst;
+        public ObservableCollection<Option> ExpenseSubTypeLst {
+            get { return this.__expenseSubTypeLst; }
+            set {
+                Set(() => ExpenseSubTypeLst, ref __expenseSubTypeLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __expenseTypeLst;
+        public ObservableCollection<Option> ExpenseTypeLst {
+            get { return this.__expenseTypeLst; }
+            set {
+                Set(() => ExpenseTypeLst, ref __expenseTypeLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __expenseTypeSettingList;
+        public ObservableCollection<Option> ExpenseTypeSettingList {
+            get { return this.__expenseTypeSettingList; }
+            set {
+                Set(() => ExpenseTypeSettingList, ref __expenseTypeSettingList, value);
+            }
+        }
+
+        private ObservableCollection<Option> __expenseTypeSettingLst;
+        public ObservableCollection<Option> ExpenseTypeSettingLst {
+            get { return this.__expenseTypeSettingLst; }
+            set {
+                Set(() => ExpenseTypeSettingLst, ref __expenseTypeSettingLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __giftReasonLst;
+        public ObservableCollection<Option> GiftReasonLst {
+            get { return this.__giftReasonLst; }
+            set {
+                Set(() => GiftReasonLst, ref __giftReasonLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __paymentMethodLst;
+        public ObservableCollection<Option> PaymentMethodLst {
+            get { return this.__paymentMethodLst; }
+            set {
+                Set(() => PaymentMethodLst, ref __paymentMethodLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return this.__statusLst; }
+            set {
+                Set(() => StatusLst, ref __statusLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __supplierLst;
+        public ObservableCollection<Option> SupplierLst {
+            get { return this.__supplierLst; }
+            set {
+                Set(() => SupplierLst, ref __supplierLst, value);
+            }
+        }
+
+        // Voucher List
+        private ObservableCollection<VoucherDetails> __VoucherLstData;
+        public ObservableCollection<VoucherDetails> VoucherLstData {
+            get {
+                return __VoucherLstData;
+            }
+            set {
+                Set(() => VoucherLstData, ref __VoucherLstData, value);
+            }
+        }
+
+        private Option __expenseTypeOption;
+        public Option ExpenseTypeOption {
+            get { return __expenseTypeOption; }
+            set {
+                if (__expenseTypeOption == value)
+                    return;
+
+                Set(() => ExpenseTypeOption, ref __expenseTypeOption, value);
+
+                if (ExpenseTypeResultLst != null && value != null) {
+                    if (ExpenseTypeResultLst.Where(w => w.wCode == value.Key).Any()) {
+                        ExpenseTypeId = ExpenseTypeResultLst.Where(w => w.wCode == value.Key).Select(s => s.RowID).FirstOrDefault();
+                    }
+                } else {
+                    ExpenseTypeId = 0;
+                }
+            }
+        }
+
+        private Option __restuarantOption;
+        public Option RestaurantOption {
+            get { return __restuarantOption; }
+            set {
+                if (__restuarantOption == value)
+                    return;
+
+                Set(() => RestaurantOption, ref __restuarantOption, value);
+
+                if (value != null) {
+                    long _id = 0;
+                    if (long.TryParse(value.Key, out _id))
+                        ExpenseTypeSettingId = _id;
+                }
+            }
+        }
+
+        private Option __selectedSupplier;
+        public Option SelectedSupplier {
+            get { return this.__selectedSupplier; }
+            set {
+                Set(() => SelectedSupplier, ref __selectedSupplier, value);
+                TravelAgencyRid = value != null ? Convert.ToInt64(value.Key) : 0;
+            }
+        }
+
+        private Option __spaOption;
+        public Option SpaOption {
+            get { return __spaOption; }
+            set {
+                if (__spaOption == value)
+                    return;
+
+                Set(() => SpaOption, ref __spaOption, value);
+
+                if (value != null) {
+                    long _id = 0;
+                    if (long.TryParse(value.Key, out _id))
+                        ExpenseTypeSettingId = _id;
+                }
+            }
+        }
+
+        private string __bookingRefNo;
+        public string BookingRefNo {
+            get { return __bookingRefNo; }
+            set {
+                Set(() => BookingRefNo, ref __bookingRefNo, value);
+            }
+        }
+
+        private string __bookingType;
+        public string BookingType {
+            get { return __bookingType; }
+            set {
+                Set(() => BookingType, ref __bookingType, value);
+            }
+        }
+
+        private string __checkInDate;
+        public string CheckInDate {
+            get {
+                return __checkInDate;
+            }
+            set {
+                Set(() => CheckInDate, ref __checkInDate, value);
+            }
+        }
+
+        private string __checkOutDate;
+        public string CheckOutDate {
+            get {
+                return __checkOutDate;
+            }
+            set {
+                Set(() => CheckOutDate, ref __checkOutDate, value);
+            }
+        }
+
+        private string __currency;
+        public string Currency {
+            get { return __currency; }
+            set {
+                Set(() => Currency, ref __currency, value);
+            }
+        }
+
+        private string __expenseStatusId;
+        public string ExpenseStatusId {
+            get { return __expenseStatusId; }
+            set {
+                Set(() => ExpenseStatusId, ref __expenseStatusId, value);
+            }
+        }
+
+        private string __expenseSubTypeName;
+        public string ExpenseSubTypeName {
+            get { return __expenseSubTypeName; }
+            set {
+                Set(() => ExpenseSubTypeName, ref __expenseSubTypeName, value);
+            }
+        }
+
+        private string __expenseTypeName;
+        public string ExpenseTypeName {
+            get { return __expenseTypeName; }
+            set {
+                Set(() => ExpenseTypeName, ref __expenseTypeName, value);
+            }
+        }
+
+        private string __orderNo;
+        public string OrderNo {
+            get { return this.__orderNo; }
+            set {
+                Set(() => OrderNo, ref __orderNo, value);
+            }
+        }
+
+        private string __paymentMethod;
+        public string PaymentMethod {
+            get { return __paymentMethod; }
+            set {
+                Set(() => PaymentMethod, ref __paymentMethod, value);
+                if (!string.IsNullOrEmpty(__paymentMethod) && !string.IsNullOrEmpty(__paymentMethod.Trim()) && PaymentMethodLst != null && PaymentMethodLst.Count > 0) {
+                    if (PaymentMethodLst.Where(objPaymentMethod => objPaymentMethod.Key.Equals(__paymentMethod)).FirstOrDefault() != null) {
+                        PaymentMethodName = PaymentMethodLst.Where(objPaymentMethod => objPaymentMethod.Key.Equals(__paymentMethod)).FirstOrDefault().Title;
+                    }
+                }
+                PaymentMethodAction();
+            }
+        }
+
+        private string __paymentMethodName;
+        public string PaymentMethodName {
+            get { return __paymentMethodName; }
+            set {
+                Set(() => PaymentMethodName, ref __paymentMethodName, value);
+            }
+        }
+
+        private string __receiptNo;
+        public string ReceiptNo {
+            get { return this.__receiptNo; }
+            set {
+                Set(() => ReceiptNo, ref __receiptNo, value);
+            }
+        }
+
+        private string __relatedBookingTicketNo;
+        public string RelatedBookingTicketNo {
+            get { return __relatedBookingTicketNo; }
+            set {
+                Set(() => RelatedBookingTicketNo, ref __relatedBookingTicketNo, value);
+            }
+        }
+
+        private string __remarks;
+        public string Remarks {
+            get { return this.__remarks; }
+            set {
+                Set(() => Remarks, ref __remarks, value);
+            }
+        }
+
+        private string __roomNo;
+        public string RoomNo {
+            get {
+                return __roomNo;
+            }
+            set {
+                Set(() => RoomNo, ref __roomNo, value);
+            }
+        }
+
+        private string __selectedGiftReasonCd = "";
+        public string SelectedGiftReasonCd {
+            get { return this.__selectedGiftReasonCd; }
+            set {
+                Set(() => SelectedGiftReasonCd, ref __selectedGiftReasonCd, value);
+            }
+        }
+
+        private string __ticketPassengerNo;
+        public string TicketPassengerNo {
+            get { return __ticketPassengerNo; }
+            set {
+                Set(() => TicketPassengerNo, ref __ticketPassengerNo, value);
+            }
+        }
+
+        private UcBookingRelatedExpTranLstViewModel __ucBookingRelatedExpTranLstVM;
+        public UcBookingRelatedExpTranLstViewModel UcBookingRelatedExpTranVM {
+            get {
+                //Load when using control
+                if (__ucBookingRelatedExpTranLstVM == null) {
+                    __ucBookingRelatedExpTranLstVM = new UcBookingRelatedExpTranLstViewModel();
+                    __ucBookingRelatedExpTranLstVM.PropertyChanged += __ucBookingRelatedExpTranLstVM_PropertyChanged;
+                }
+                return __ucBookingRelatedExpTranLstVM;
+            }
+        }
+        
+        private UcDebitDateViewModel __UcDebitDateVM;
+        public UcDebitDateViewModel UcDebitDateVM {
+            get {
+                //Load when using control
+                if (__UcDebitDateVM == null) {
+                    __UcDebitDateVM = new UcDebitDateViewModel();
+                    __UcDebitDateVM.PropertyChanged += __UcDebitDateVM_PropertyChanged;
+                }
+                return __UcDebitDateVM;
+            }
+        }
+
+        private UcDocumentLstViewModel __ucDocumentLstViewModel;
+        public UcDocumentLstViewModel UcDocumentLstViewModel {
+            get {
+                if (__ucDocumentLstViewModel == null) {
+                    __ucDocumentLstViewModel = new UcDocumentLstViewModel(__shareRepository);
+                    __ucDocumentLstViewModel.PropertyChanged += __ucDocumentLstViewModel_PropertyChanged;
+                }
+
+                return __ucDocumentLstViewModel;
+            }
+        }
+
+        private UcStrCounterAndAccountViewModel __ucStrCounterAndAccountVM;
+        public UcStrCounterAndAccountViewModel UcStrCounterAndAccountVM {
+            get {
+                //Load when using control
+                if (__ucStrCounterAndAccountVM == null) {
+                    __ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
+                    __ucStrCounterAndAccountVM.PropertyChanged += __ucStrCounterAndAccountVM_PropertyChanged;
+                }
+                return __ucStrCounterAndAccountVM;
+            }
+            set {
+                Set(() => UcStrCounterAndAccountVM, ref __ucStrCounterAndAccountVM, value);
+            }
+        }
+        
+        //UC TaskSheetLst
+        private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
+        public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
+            get {
+                if (__ucTaskSheetLstViewModel == null) {
+                    __ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(__shareRepository);
+                    __ucTaskSheetLstViewModel.PropertyChanged += __ucTaskSheetLstViewModel_PropertyChanged;
+                }
+
+                return __ucTaskSheetLstViewModel;
+            }
+        }
+
+        private UcTravelPackageViewModel __ucTravelPackageVM;
+        public UcTravelPackageViewModel UcTravelPackageVM {
+            get {
+                if (__ucTravelPackageVM == null) {
+                    __ucTravelPackageVM = new UcTravelPackageViewModel();
+                    __ucTravelPackageVM.PropertyChanged += __ucTravelPackageVM_PropertyChanged;
+                }
+                return __ucTravelPackageVM;
+            }
+            set {
+                Set(() => UcTravelPackageVM, ref __ucTravelPackageVM, value);
+            }
+        }
+
+        private Visibility __IsVisAddMode;
+        public Visibility IsVisAddMode {
+            get { return __IsVisAddMode; }
+            set {
+                Set(() => IsVisAddMode, ref __IsVisAddMode, value);
+            }
+        }
+
+        // Not finished, Pls don't delete, by Alfred
+        private Visibility _isShowCopy;
+        public Visibility IsShowCopy {
+            get { return _isShowCopy; }
+            set { Set(() => IsShowCopy, ref _isShowCopy, value); }
+        }
+
+        private Visibility _isVisPaymentMethod_GC = Visibility.Hidden;
+        public Visibility IsVisPaymentMethod_GC {
+            get { return _isVisPaymentMethod_GC; }
+            set { Set(() => IsVisPaymentMethod_GC, ref _isVisPaymentMethod_GC, value); }
+        }        
+        #endregion PROPERTY
+
+        #region CONSTRUCTOR
         public ucAdditionalExpensesDtlViewModel() {
             __shareRepository = new ShareRepository();
             __oldAdditionalExpensesData = new AdditionalExpensesModel();
         }
+        #endregion CONSTRUCTOR
 
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.ADDITIONALEXPENSEDTL;
-            ModuleTitle = Lang.typeADDITIONALEXPENSESDTL_Core;
-            TitleName = Lang.typeADDITIONALEXPENSESDTL_Core;
+        #region OVERRIDE FUNCTIONS
+        public override bool Before_CloseCommand() {
+            IsDirty = UcStrCounterAndAccountVM.CheckChange();
+            if (IsDirty)
+                return base.Before_CloseCommand();
 
-            if (AdditionalExpensesModel != null && AdditionalExpensesModel.pAdditionalExpensesDetails != null && !string.IsNullOrEmpty(AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus)) {
-                LabelExt1 = LabelExt2 = LabelExt3 = LabelExt4 = LabelExt5 = string.Empty;
+            // check booking Details
+            IsDirty = CheckBookingDetailChanges();
+            if (IsDirty)
+                return base.Before_CloseCommand();
 
-                //Set Voucher Add/Delete Command Visibility
-                SetVoucherCommandVisibility(AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus);
+            // check Voucher Details
+            IsDirty = CheckVoucherChanges();
+            if (IsDirty)
+                return base.Before_CloseCommand();
 
-                if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus.ToLower().Equals("p")) { // In progress
-                    var uriSourceCP = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
-                    ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCP);
-                    LabelExt1 = Lang.Action_ConfirmPayment;
-                    Ext1ActionType = "CONFIRMPAYMENT";
-                    Set_CommandVisibilty(CommandLst.Ext1Command);
+            return base.Before_CloseCommand();
+        }
 
-                    var uriSourceCL = new Uri(@"/RollsMary.Share;Component/Resources/images/cancel_booking.png", UriKind.Relative);
-                    ImageSourceExt2 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCL);
-                    LabelExt2 = Lang.Action_CancelBooking;
-                    Ext2ActionType = "CANCELBOOKING";
-                    Set_CommandVisibilty(CommandLst.Ext2Command);
+        public override bool Before_SaveCommand() {
+            if (!ValidateAdditionalExpenses()) {
+                return false;
+            }
+            if (!ValidateServiceCounterAndAccountObject()) {
+                return false;
+            }
 
-                    var uriSourceUQ = new Uri(@"/RollsMary.Share;Component/Resources/images/Unqualified.png", UriKind.Relative);
-                    ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSourceUQ);
-                    LabelExt3 = Lang.Action_Unqualified;
-                    Ext3ActionType = "UNQUALIFIED";
-                    Set_CommandVisibilty(CommandLst.Ext3Command);
-                } else if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus.ToLower().Equals("c")) { // Completed
-                    var uriSourceRF = new Uri(@"/RollsMary.Share;Component/Resources/images/refund.png", UriKind.Relative);
-                    ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceRF);
-                    LabelExt1 = Lang.Action_Refund;
-                    Ext1ActionType = "REFUND";
-                    Set_CommandVisibilty(CommandLst.Ext1Command);
+            return base.Before_SaveCommand();
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (!pRtnType.Equals(PopupResultType.Cancel)) {
+                if (pFunctionCd.ToUpper().Equals("VOUCHERLST")) {
+                    AddVoucherLstData(pRtn);
+
+                    if (VoucherLstData != null && VoucherLstData.Count > 0) {
+                        AdditionalExpensesModel.pVoucherDetails = VoucherLstData.ToList();
+                    }
                 }
             }
-
-            if (AdditionalExpensesModel != null)
-                LockUnLockFields(AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus);
-            if (AdditionalExpensesModel != null && AdditionalExpensesModel.pAdditionalExpensesDetails != null
-                && AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus != null
-                && AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus.ToLower().Equals("rf")) {
-                UcDebitDateVM.IsEnableCancelDebitDate = false;
-            }
-            base.Set_ViewModel();
         }
 
         public override void Preload() {
@@ -193,7 +1015,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 BindServiceCounterAndDebiDate(AdditionalExpensesModel);
                 PaymentMethod = AdditionalExpensesModel.pAdditionalExpensesDetails.wPaymentMethod;
 
-                // Get eBooking 
+                // Get eBooking
                 GetBooking_ShareRp _rp = __shareRepository.GetBooking(new GetBooking_ShareRt() { pBookingRid = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingId });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     SelectedGiftReasonCd = _rp.wLst.Select(s => s.wGiftReasonCd).FirstOrDefault();
@@ -218,155 +1040,9 @@ namespace CRM.Share.ViewModel.UserControls {
             base.Preload();
         }
 
-        public void SetExpenseTypeValue(string pMsg) {
-            string _expenseTypeCode = string.Empty;
-            switch (pMsg) {
-                case "Heli":
-                    _expenseTypeCode = "005";
-                    break;
-
-                case "Ferry":
-                    _expenseTypeCode = "002";
-                    break;
-
-                case "Show Ticket":
-                    _expenseTypeCode = "006";
-                    break;
-
-                case "Private Plane":
-                    _expenseTypeCode = "008";
-                    break;
-
-                case "Tour":
-                    _expenseTypeCode = "011";
-                    break;
-
-                case "Visa":
-                    _expenseTypeCode = "012";
-                    break;
-
-                case "Air Ticket":
-                    _expenseTypeCode = "003";
-                    break;
-
-                case "Check In Services":
-                    _expenseTypeCode = "022";
-                    break;
-
-                case "Pick Up":
-                    _expenseTypeCode = "023";
-                    break;
-
-                case "SPA":
-                    _expenseTypeCode = "017";
-                    break;
-
-                case "Leading":
-                    _expenseTypeCode = "020";
-                    break;
-
-                case "Room":
-                    _expenseTypeCode = "013";
-                    break;
-
-                case "Restaurant":
-                    _expenseTypeCode = "REST";
-                    break;
-
-                default:
-                    _expenseTypeCode = "0";
-                    break;
-            }
-            if (ExpenseTypeResultLst != null && ExpenseTypeResultLst.Count > 0) {
-                var _expenseType = ExpenseTypeResultLst.FirstOrDefault(e => e.wCode == _expenseTypeCode);
-                if (_expenseType != null)
-                    ExpenseTypeId = _expenseType.RowID;
-
-                if (ExpenseTypeLst != null && ExpenseTypeLst.Count > 0 && _expenseType != null && _expenseType.RowID > 0) {
-                    ExpenseTypeOption = ExpenseTypeLst.Where(obj => obj.Key == _expenseType.RowID.ToString()).FirstOrDefault();
-                }
-            }
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            OnDeleteData(pParam.bData as VoucherDetails);
         }
-
-        #region commands
-
-        #region Save Command
-
-        public override bool Before_SaveCommand() {
-            if (!ValidateAdditionalExpenses()) {
-                return false;
-            }
-            if (!ValidateServiceCounterAndAccountObject()) {
-                return false;
-            }
-
-            return base.Before_SaveCommand();
-        }
-
-        public override void Run_SaveCommand() {
-            SetExpenseDetails();
-
-            try {
-                ParamIn.bData = null;
-                PaymentMethodAction();
-                ParamIn.bPageActionType = "AdditionalExpense";
-                SetAdditionalExpensesServiceCounter();
-                AdditionalExpensesModel.pAdditionalExpensesDetails.pAdditionalExpensesServiceCounter = AdditionalExpensesModel.pAdditionalExpensesServiceCounter;
-                ParamIn.bData = AdditionalExpensesModel;
-                if (!ParamIn.IsDirty)
-                    ParamIn.IsDirty = CheckChanges();
-                ParamOut = ParamIn;
-                __oldAdditionalExpensesData = (AdditionalExpensesModel)RollsMary.Share.Utils.CloneObject(AdditionalExpensesModel);
-                BindServiceCounterAndDebiDate(AdditionalExpensesModel);
-                LoadVoucherList(AdditionalExpensesModel);
-                Set_ViewModel();
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeADDITIONALEXPENSESDTL_Core, ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-
-            UcBookingRelatedExpTranVM.Preload();
-            base.Run_SaveCommand();
-        }
-
-        #endregion Save Command
-
-        #region Close Command
-
-        public override bool Before_CloseCommand() {
-            IsDirty = UcStrCounterAndAccountVM.CheckChange();
-            if (IsDirty)
-                return base.Before_CloseCommand();
-
-            // check booking Details
-            IsDirty = CheckBookingDetailChanges();
-            if (IsDirty)
-                return base.Before_CloseCommand();
-
-            // check Voucher Details
-            IsDirty = CheckVoucherChanges();
-            if (IsDirty)
-                return base.Before_CloseCommand();
-
-            return base.Before_CloseCommand();
-        }
-
-        #endregion Close Command
-
-        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (!pRtnType.Equals(PopupResultType.Cancel)) {
-                if (pFunctionCd.ToUpper().Equals("VOUCHERLST")) {
-                    AddVoucherLstData(pRtn);
-
-                    if (VoucherLstData != null && VoucherLstData.Count > 0) {
-                        AdditionalExpensesModel.pVoucherDetails = VoucherLstData.ToList();
-                    }
-                }
-            }
-        }
-
-        #region Action Bar Status Button Command
 
         public override void Run_Ext1Command() {
             switch (Ext1ActionType) {
@@ -409,270 +1085,102 @@ namespace CRM.Share.ViewModel.UserControls {
             base.Run_Ext3Command();
         }
 
-        #endregion Action Bar Status Button Command
+        public override void Run_SaveCommand() {
+            SetExpenseDetails();
 
-        #endregion commands
+            try {
+                ParamIn.bData = null;
+                PaymentMethodAction();
+                ParamIn.bPageActionType = "AdditionalExpense";
+                SetAdditionalExpensesServiceCounter();
+                AdditionalExpensesModel.pAdditionalExpensesDetails.pAdditionalExpensesServiceCounter = AdditionalExpensesModel.pAdditionalExpensesServiceCounter;
+                ParamIn.bData = AdditionalExpensesModel;
+                if (!ParamIn.IsDirty)
+                    ParamIn.IsDirty = CheckChanges();
+                ParamOut = ParamIn;
+                __oldAdditionalExpensesData = (AdditionalExpensesModel)RollsMary.Share.Utils.CloneObject(AdditionalExpensesModel);
+                BindServiceCounterAndDebiDate(AdditionalExpensesModel);
+                LoadVoucherList(AdditionalExpensesModel);
+                Set_ViewModel();
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeADDITIONALEXPENSESDTL_Core, ParamIn.bActionType.ToString(), ex.Message));
+            } finally {
+                IsBusy = false;
+            }
 
-        #region voucher Commands
+            UcBookingRelatedExpTranVM.Preload();
+            base.Run_SaveCommand();
+        }
 
-        private ICommand __addVoucherCmd;
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.ADDITIONALEXPENSEDTL;
+            ModuleTitle = Lang.typeADDITIONALEXPENSESDTL_Core;
+            TitleName = Lang.typeADDITIONALEXPENSESDTL_Core;
 
-        public ICommand AddVoucherCmd {
-            get {
-                if (__addVoucherCmd == null) {
-                    __addVoucherCmd = new RelayCommand(() => AddVoucher());
+            if (AdditionalExpensesModel != null && AdditionalExpensesModel.pAdditionalExpensesDetails != null && !string.IsNullOrEmpty(AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus)) {
+                LabelExt1 = LabelExt2 = LabelExt3 = LabelExt4 = LabelExt5 = string.Empty;
+
+                //Set Voucher Add/Delete Command Visibility
+                SetVoucherCommandVisibility(AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus);
+
+                if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus.ToLower().Equals("p")) { // In progress
+                    var uriSourceCP = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
+                    ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCP);
+                    LabelExt1 = Lang.Action_ConfirmPayment;
+                    Ext1ActionType = "CONFIRMPAYMENT";
+                    Set_CommandVisibilty(CommandLst.Ext1Command);
+
+                    var uriSourceCL = new Uri(@"/RollsMary.Share;Component/Resources/images/cancel_booking.png", UriKind.Relative);
+                    ImageSourceExt2 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCL);
+                    LabelExt2 = Lang.Action_CancelBooking;
+                    Ext2ActionType = "CANCELBOOKING";
+                    Set_CommandVisibilty(CommandLst.Ext2Command);
+
+                    var uriSourceUQ = new Uri(@"/RollsMary.Share;Component/Resources/images/Unqualified.png", UriKind.Relative);
+                    ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSourceUQ);
+                    LabelExt3 = Lang.Action_Unqualified;
+                    Ext3ActionType = "UNQUALIFIED";
+                    Set_CommandVisibilty(CommandLst.Ext3Command);
+                } else if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus.ToLower().Equals("c")) { // Completed
+                    var uriSourceRF = new Uri(@"/RollsMary.Share;Component/Resources/images/refund.png", UriKind.Relative);
+                    ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceRF);
+                    LabelExt1 = Lang.Action_Refund;
+                    Ext1ActionType = "REFUND";
+                    Set_CommandVisibilty(CommandLst.Ext1Command);
                 }
-                return __addVoucherCmd;
             }
+
+            if (AdditionalExpensesModel != null)
+                LockUnLockFields(AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus);
+            if (AdditionalExpensesModel != null && AdditionalExpensesModel.pAdditionalExpensesDetails != null
+                && AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus != null
+                && AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus.ToLower().Equals("rf")) {
+                UcDebitDateVM.IsEnableCancelDebitDate = false;
+            }
+            base.Set_ViewModel();
         }
+        #endregion OVERRIDE FUNCTIONS
 
-        private ICommand __removeVoucher;
-
-        public ICommand removeVoucher {
-            get {
-                if (__removeVoucher == null)
-                    __removeVoucher = new RelayCommand<object>((param) => RemoveVoucher(param));
-                return __removeVoucher;
-            }
-        }
-
-        private void AddVoucher() {
-            if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingId > 0) {
-                ModelBase _param = new ModelBase();
-                _param.bFunctionCd = FunctionCd;
-                _param.bData = GeTempUsedVoucherNo();
-                CreatePopup(typeof(eVoucherLstView), "", _param, true);
-            } else {
-                ShowMessage(DialogType.Information, Lang.msg_saveAdditionalExpensesBookingFirst);
-                return;
-            }
-        }
-
-        private void RemoveVoucher(object pRecord) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "VOUCHERLST");
-            }
-        }
-
-        private void OnDeleteData(VoucherDetails pRecord) {
-            if (VoucherLstData != null && pRecord != null) {
-                VoucherLstData.Remove(pRecord);
-                if (ParamIn != null)
-                    ParamIn.IsDirty = true;
-                //_temp.wStatus = "T";
-                //VoucherLstData.Add(_temp);
-                if (AdditionalExpensesModel != null && AdditionalExpensesModel.pVoucherDetails != null && AdditionalExpensesModel.pVoucherDetails.Count > 0) {
-                    AdditionalExpensesModel.pVoucherDetails = VoucherLstData.ToList();
-                    //_temp.wStatus = "T";
-                    //AdditionalExpensesModel.pVoucherDetails.Add(_temp);
-                }
-            }
-        }
-
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as VoucherDetails);
-        }
-
-        private List<string> GeTempUsedVoucherNo() {
-            List<string> usedVoucherNo = new List<string>();
-            if (VoucherLstData != null && VoucherLstData.Count > 0) {
-                usedVoucherNo = VoucherLstData.Where(x => x.RowID == 0).Select(x => x.wVoucherNo).ToList();
-            }
-            if (AdditionalExpensesModel.pUsedVoucherNoLst != null) {
-                usedVoucherNo.AddRange(AdditionalExpensesModel.pUsedVoucherNoLst);
-            }
-            return usedVoucherNo;
-        }
-
-        #endregion voucher Commands
-
-        #region Data Binding
-
-        private AdditionalExpensesModel __additionalExpensesModel;
-
-        public AdditionalExpensesModel AdditionalExpensesModel {
-            get {
-                if (__additionalExpensesModel == null) {
-                    __additionalExpensesModel = new AdditionalExpensesModel();
-                    __additionalExpensesModel.pAdditionalExpensesDetails = new AdditionalExpensesDetails();
-                    __additionalExpensesModel.pAdditionalExpensesServiceCounter = new AdditionalExpenseServiceCounter();
-                }
-                return __additionalExpensesModel;
-            }
-            set {
-                Set(() => AdditionalExpensesModel, ref __additionalExpensesModel, value);
-            }
-        }
-
-        private UcStrCounterAndAccountViewModel __ucStrCounterAndAccountVM;
-
-        public UcStrCounterAndAccountViewModel UcStrCounterAndAccountVM {
-            get {
-                //Load when using control
-                if (__ucStrCounterAndAccountVM == null) {
-                    __ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
-                    __ucStrCounterAndAccountVM.PropertyChanged += __ucStrCounterAndAccountVM_PropertyChanged;
-                }
-                return __ucStrCounterAndAccountVM;
-            }
-            set {
-                Set(() => UcStrCounterAndAccountVM, ref __ucStrCounterAndAccountVM, value);
-            }
-        }
-
-        private void __ucStrCounterAndAccountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
-        }
-
-        #region Booking Popup
-
-        private ICommand __openBookingCmd;
-
-        public ICommand OpenBookingCmd {
-            get {
-                return __openBookingCmd;
-            }
-            set {
-                Set(() => OpenBookingCmd, ref __openBookingCmd, value);
-            }
-        }
-
-        private ICommand __openPassengerBookingCmd;
-
-        public ICommand OpenPassengerBookingCmd {
-            get {
-                return __openPassengerBookingCmd;
-            }
-            set {
-                Set(() => OpenPassengerBookingCmd, ref __openPassengerBookingCmd, value);
-            }
-        }
-
-        #endregion Booking Popup
-
-        private bool __isEnable = false;
-
-        public bool IsEnable {
-            get {
-                return __isEnable;
-            }
-            set {
-                Set(() => IsEnable, ref __isEnable, value);
-            }
-        }
-
-        private bool __isOrderEnable = false;
-
-        public bool IsOrderEnable {
-            get {
-                return __isOrderEnable;
-            }
-            set {
-                Set(() => IsOrderEnable, ref __isOrderEnable, value);
-            }
-        }
-
-        private bool __isBookingDetailsEnable = true;
-
-        public bool IsBookingDetailsEnable {
-            get {
-                return __isBookingDetailsEnable;
-            }
-            set {
-                Set(() => IsBookingDetailsEnable, ref __isBookingDetailsEnable, value);
-            }
-        }
-
-        private bool __isVoucherEnable = false;
-
-        public bool IsVoucherEnable {
-            get {
-                return __isVoucherEnable;
-            }
-            set {
-                Set(() => IsVoucherEnable, ref __isVoucherEnable, value);
-            }
-        }
-
-        #region voucher visibility
-
-        private bool __isVoucherAddVisibility = true;
-
-        public bool IsVoucherAddVisibility {
-            get {
-                return __isVoucherAddVisibility;
-            }
-            set {
-                Set(() => IsVoucherAddVisibility, ref __isVoucherAddVisibility, value);
-            }
-        }
-
-        private bool __isVoucherDeleteVisibility = true;
-
-        public bool IsVoucherDeleteVisibility {
-            get {
-                return __isVoucherDeleteVisibility;
-            }
-            set {
-                Set(() => IsVoucherDeleteVisibility, ref __isVoucherDeleteVisibility, value);
-            }
-        }
-
-        private bool __isVoucherEditVisibility = true;
-
-        public bool IsVoucherEditVisibility {
-            get {
-                return __isVoucherEditVisibility;
-            }
-            set {
-                Set(() => IsVoucherEditVisibility, ref __isVoucherEditVisibility, value);
-            }
-        }
-
-        #endregion voucher visibility
-
-        // Voucher List
-        private ObservableCollection<VoucherDetails> __VoucherLstData;
-
-        public ObservableCollection<VoucherDetails> VoucherLstData {
-            get {
-                return __VoucherLstData;
-            }
-            set {
-                Set(() => VoucherLstData, ref __VoucherLstData, value);
-            }
-        }
-
-        private UcDebitDateViewModel __UcDebitDateVM;
-
-        public UcDebitDateViewModel UcDebitDateVM {
-            get {
-                //Load when using control
-                if (__UcDebitDateVM == null) {
-                    __UcDebitDateVM = new UcDebitDateViewModel();
-                    __UcDebitDateVM.PropertyChanged += __UcDebitDateVM_PropertyChanged;
-                }
-                return __UcDebitDateVM;
-            }
+        #region EVENTS
+        private void __ucBookingRelatedExpTranLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            RaisePropertyChanged("UcBookingRelatedExpTranLstViewModel" + "_" + e.PropertyName);
         }
 
         private void __UcDebitDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcDebitDateViewModel" + "_" + e.PropertyName);
         }
 
-        private UcTravelPackageViewModel __ucTravelPackageVM;
+        private void __ucDocumentLstViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            RaisePropertyChanged("UcDocumentLstViewModel" + "_" + e.PropertyName);
+        }
 
-        public UcTravelPackageViewModel UcTravelPackageVM {
-            get {
-                if (__ucTravelPackageVM == null) {
-                    __ucTravelPackageVM = new UcTravelPackageViewModel();
-                    __ucTravelPackageVM.PropertyChanged += __ucTravelPackageVM_PropertyChanged;
-                }
-                return __ucTravelPackageVM;
-            }
-            set {
-                Set(() => UcTravelPackageVM, ref __ucTravelPackageVM, value);
-            }
+        private void __ucStrCounterAndAccountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
+        }
+
+        private void __ucTaskSheetLstViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            RaisePropertyChanged("UcTaskSheetLstViewModel" + "_" + e.PropertyName);
         }
 
         private void __ucTravelPackageVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -690,625 +1198,307 @@ namespace CRM.Share.ViewModel.UserControls {
             }
             RaisePropertyChanged("UcTravelPackageViewModel" + "_" + e.PropertyName);
         }
+        #endregion EVENTS
 
-        private ObservableCollection<Option> __statusLst;
-
-        public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
+        #region PRIVATE FUNCTIONS
+        private void AddVoucher() {
+            if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingId > 0) {
+                ModelBase _param = new ModelBase();
+                _param.bFunctionCd = FunctionCd;
+                _param.bData = GeTempUsedVoucherNo();
+                CreatePopup(typeof(eVoucherLstView), "", _param, true);
+            } else {
+                ShowMessage(DialogType.Information, Lang.msg_saveAdditionalExpensesBookingFirst);
+                return;
             }
         }
 
-        private ObservableCollection<Option> __paymentMethodLst;
+        private void AddVoucherLstData(ModelBase pRtn) {
+            List<GetVoucherResult> result = pRtn.bData as List<GetVoucherResult>;
 
-        public ObservableCollection<Option> PaymentMethodLst {
-            get { return this.__paymentMethodLst; }
-            set {
-                Set(() => PaymentMethodLst, ref __paymentMethodLst, value);
+            if (VoucherLstData == null) {
+                VoucherLstData = new ObservableCollection<VoucherDetails>();
             }
-        }
+            VoucherDetails _rt;
+            if (result != null && result.Count > 0) {
+                foreach (GetVoucherResult item in result) {
+                    _rt = new VoucherDetails();
+                    _rt.wVoucherRid = item.RowID;
+                    _rt.wVoucherNo = item.wVoucherRefNo.ToString();
+                    _rt.wBookingRid = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid == 0 ? AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingId : AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid;
+                    _rt.wVoucherType = item.wVoucherType;
+                    _rt.wAmount = item.wVoucherValue;
+                    _rt.wServiceCounterName = item.wCounterCName;
+                    _rt.wServiceCounterRid = item.wCounterRID;
+                    _rt.wLineGrp = item.wCorporateCName;
+                    _rt.wCurrCode = item.wVoucherCurrCode;
+                    _rt.wRemark = item.wRemark;
+                    _rt.wTicketType = "ADDITIONALEXPENSES";
+                    _rt.wSeqNo = 1;
+                    _rt.wStatus = "I";
+                    _rt.wCrtDt = DateTime.Now;
+                    _rt.wCrtBy = base.UpdateUserRid ?? 0;
+                    //_rt.wUpdBy = (long)LoginInfo.wUserRid;
+                    //_rt.wUpdBy = (long)base.UpdateUserRid;
+                    _rt.wUpdBy = base.UpdateUserRid ?? 0;
+                    _rt.wUpdDt = DateTime.Now;
 
-        private ObservableCollection<Option> __currencyLst;
+                    if (_rt.wLineGrp == null)
+                        _rt.wLineGrp = string.Empty;
 
-        public ObservableCollection<Option> CurrencyLst {
-            get { return this.__currencyLst; }
-            set {
-                Set(() => CurrencyLst, ref __currencyLst, value);
-            }
-        }
-
-        public ObservableCollection<Option> __currencyList;
-
-        private ObservableCollection<Option> __supplierLst;
-
-        public ObservableCollection<Option> SupplierLst {
-            get { return this.__supplierLst; }
-            set {
-                Set(() => SupplierLst, ref __supplierLst, value);
-            }
-        }
-
-        private ObservableCollection<GetRestaurantSettings_ShareResult> __restaurantSettingsData;
-
-        public ObservableCollection<GetRestaurantSettings_ShareResult> RestaurantSettingsData {
-            get { return this.__restaurantSettingsData; }
-            set {
-                Set(() => RestaurantSettingsData, ref __restaurantSettingsData, value);
-            }
-        }
-
-        private ObservableCollection<Option> __expenseTypeLst;
-
-        public ObservableCollection<Option> ExpenseTypeLst {
-            get { return this.__expenseTypeLst; }
-            set {
-                Set(() => ExpenseTypeLst, ref __expenseTypeLst, value);
-            }
-        }
-
-        private ObservableCollection<Option> __expenseTypeSettingList;
-
-        public ObservableCollection<Option> ExpenseTypeSettingList {
-            get { return this.__expenseTypeSettingList; }
-            set {
-                Set(() => ExpenseTypeSettingList, ref __expenseTypeSettingList, value);
-            }
-        }
-
-        private bool __isExpenseTypeSpa;
-
-        public bool IsExpenseTypeSpa {
-            get { return this.__isExpenseTypeSpa; }
-            set {
-                Set(() => IsExpenseTypeSpa, ref __isExpenseTypeSpa, value);
-            }
-        }
-
-        private bool __isExpenseTypeRestaurant;
-
-        public bool IsExpenseTypeRestaurant {
-            get { return this.__isExpenseTypeRestaurant; }
-            set {
-                Set(() => IsExpenseTypeRestaurant, ref __isExpenseTypeRestaurant, value);
-            }
-        }
-
-        private bool __isShowExpenseTypeSetting;
-
-        public bool IsShowExpenseTypeSetting {
-            get { return this.__isShowExpenseTypeSetting; }
-            set {
-                Set(() => IsShowExpenseTypeSetting, ref __isShowExpenseTypeSetting, value);
-            }
-        }
-
-        private ObservableCollection<GetSpaListResult> __spaListResult;
-
-        public ObservableCollection<GetSpaListResult> SpaListResult {
-            get { return this.__spaListResult; }
-            set {
-                Set(() => SpaListResult, ref __spaListResult, value);
-            }
-        }
-
-        private ObservableCollection<Option> __expenseSubTypeLst;
-
-        public ObservableCollection<Option> ExpenseSubTypeLst {
-            get { return this.__expenseSubTypeLst; }
-            set {
-                Set(() => ExpenseSubTypeLst, ref __expenseSubTypeLst, value);
-            }
-        }
-
-        private ObservableCollection<Option> __expenseTypeSettingLst;
-
-        public ObservableCollection<Option> ExpenseTypeSettingLst {
-            get { return this.__expenseTypeSettingLst; }
-            set {
-                Set(() => ExpenseTypeSettingLst, ref __expenseTypeSettingLst, value);
-            }
-        }
-
-        private long __expenseTypeSettingId;
-
-        public long ExpenseTypeSettingId {
-            get { return __expenseTypeSettingId; }
-            set {
-                if (__expenseTypeSettingId == value)
-                    return;
-
-                Set(() => ExpenseTypeSettingId, ref __expenseTypeSettingId, value);
-
-                SpaOptionProvider _spaTypeList = new SpaOptionProvider();
-                RestaurantOptionProvider _restauranOptionLst = new RestaurantOptionProvider();
-
-                if (IsExpenseTypeRestaurant && _restauranOptionLst.RestaurantTypeList.Where(w => w.Key == value.ToString()).Any())
-                    RestaurantOption = _restauranOptionLst.RestaurantTypeList.Where(w => w.Key == value.ToString()).FirstOrDefault();
-                else if (!IsExpenseTypeRestaurant && _spaTypeList.SpaTypeList.Where(w => w.Key == value.ToString()).Any())
-                    SpaOption = _spaTypeList.SpaTypeList.Where(w => w.Key == value.ToString()).FirstOrDefault();
-            }
-        }
-
-        private Option __restuarantOption;
-
-        public Option RestaurantOption {
-            get { return __restuarantOption; }
-            set {
-                if (__restuarantOption == value)
-                    return;
-
-                Set(() => RestaurantOption, ref __restuarantOption, value);
-
-                if (value != null) {
-                    long _id = 0;
-                    if (long.TryParse(value.Key, out _id))
-                        ExpenseTypeSettingId = _id;
-                }
-            }
-        }
-
-        private Option __spaOption;
-
-        public Option SpaOption {
-            get { return __spaOption; }
-            set {
-                if (__spaOption == value)
-                    return;
-
-                Set(() => SpaOption, ref __spaOption, value);
-
-                if (value != null) {
-                    long _id = 0;
-                    if (long.TryParse(value.Key, out _id))
-                        ExpenseTypeSettingId = _id;
-                }
-            }
-        }
-
-        private string __expenseStatusId;
-
-        public string ExpenseStatusId {
-            get { return __expenseStatusId; }
-            set {
-                Set(() => ExpenseStatusId, ref __expenseStatusId, value);
-            }
-        }
-
-        private Int64 __expenseTypeId;
-
-        public Int64 ExpenseTypeId {
-            get { return __expenseTypeId; }
-            set {
-                if (__expenseTypeId == value)
-                    return;
-
-                Set(() => ExpenseTypeId, ref __expenseTypeId, value);
-
-                if (__expenseTypeId > 0 && ExpenseTypeLst != null && ExpenseTypeLst.Count > 0) {
-                    if (ExpenseTypeLst.Where(w => w.Key.Equals(__expenseTypeId.ToString())).FirstOrDefault() != null) {
-                        Option _etOpt = ExpenseTypeLst.Where(w => w.Key.Equals(__expenseTypeId.ToString())).FirstOrDefault();
-
-                        if (_etOpt != null) {
-                            ExpenseTypeName = _etOpt.Title;
-
-                            if (ExpenseTypeOption == null || ExpenseTypeOption.Key != _etOpt.Key) {
-                                ExpenseTypeOption = _etOpt;
-                            }
-                        }
-                    } else {
-                        ExpenseTypeName = string.Empty;
+                    var q = VoucherLstData.ToList().IndexOf(VoucherLstData.Where(obj => obj.wVoucherRid == item.RowID).FirstOrDefault());
+                    if (!(q > -1)) {
+                        VoucherLstData.Add(_rt);
                     }
-                }
-
-                LoadExpenseSubType(__expenseTypeId);
-            }
-        }
-
-        private Option __expenseTypeOption;
-
-        public Option ExpenseTypeOption {
-            get { return __expenseTypeOption; }
-            set {
-                if (__expenseTypeOption == value)
-                    return;
-
-                Set(() => ExpenseTypeOption, ref __expenseTypeOption, value);
-
-                if (ExpenseTypeResultLst != null && value != null) {
-                    if (ExpenseTypeResultLst.Where(w => w.wCode == value.Key).Any()) {
-                        ExpenseTypeId = ExpenseTypeResultLst.Where(w => w.wCode == value.Key).Select(s => s.RowID).FirstOrDefault();
-                    }
-                } else {
-                    ExpenseTypeId = 0;
+                    AdditionalExpensesModel.pVoucherDetails = VoucherLstData.ToList();
                 }
             }
         }
 
-        private List<GetExpenseType_ShareResult> __expenseTypeResultLst;
-
-        public List<GetExpenseType_ShareResult> ExpenseTypeResultLst {
-            get { return __expenseTypeResultLst; }
-            set { Set(() => ExpenseTypeResultLst, ref __expenseTypeResultLst, value); }
+        private void BindDefaultData() {
+            // ExpenseStatusId = "P";
+            PaymentMethod = "DA";
+            Currency = "HKD";
         }
 
-        private List<GetExpenseSubtypeResult> __expenseSubTypeResultLst;
+        private void BindServiceCounterAndDebiDate(AdditionalExpensesModel additionalExpensesModel) {
+            EnableServiceCounterField();
 
-        public List<GetExpenseSubtypeResult> ExpenseSubTypeResultLst {
-            get { return __expenseSubTypeResultLst; }
-            set { Set(() => ExpenseSubTypeResultLst, ref __expenseSubTypeResultLst, value); }
-        }
+            if (additionalExpensesModel != null) {
+                long _wDebitStrCounter;
+                long _wReqStrCounter;
+                long _wClientRequested;
+                long _wStaffRequested;
+                long _wDebitClientAccount;
 
-        private string __expenseTypeName;
+                Int64.TryParse(additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitStrCounter, out _wDebitStrCounter);
+                Int64.TryParse(additionalExpensesModel.pAdditionalExpensesServiceCounter.wReqStrCounter, out _wReqStrCounter);
+                Int64.TryParse(additionalExpensesModel.pAdditionalExpensesServiceCounter.wClientRequested, out _wClientRequested);
+                Int64.TryParse(additionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffRequested, out _wStaffRequested);
+                Int64.TryParse(additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitClientAccount, out _wDebitClientAccount);
 
-        public string ExpenseTypeName {
-            get { return __expenseTypeName; }
-            set {
-                Set(() => ExpenseTypeName, ref __expenseTypeName, value);
+                UcStrCounterAndAccountVM.SetServiceCounterAndAccount(_wDebitStrCounter, _wReqStrCounter, additionalExpensesModel.pAdditionalExpensesServiceCounter.wAccountRequested,
+                   additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitAccount, additionalExpensesModel.pAdditionalExpensesServiceCounter.wAssistantBooker,
+                   additionalExpensesModel.pAdditionalExpensesServiceCounter.wAssistantBookerPhn, _wClientRequested, additionalExpensesModel.pAdditionalExpensesServiceCounter.wDepartmentRequested,
+                   _wStaffRequested, _wDebitClientAccount, additionalExpensesModel.pAdditionalExpensesServiceCounter.wOwnerCode,
+                   additionalExpensesModel.pAdditionalExpensesServiceCounter.wAsstBookerEmail, additionalExpensesModel.pAdditionalExpensesServiceCounter.wDeptFollwedCd, additionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffFollwedRid, additionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffTelephone, additionalExpensesModel.pAdditionalExpensesServiceCounter.wOwnerAuthTelephone);
+
+                UcStrCounterAndAccountVM.IsEditMode = true;
+                UcDebitDateVM.wDebitDate = additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate == null ? DateTime.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate;
+                UcDebitDateVM.wExpenseDateTime = additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt == null ? DateTime.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt;
+
+                UcDebitDateVM.wCancelDate = additionalExpensesModel.pAdditionalExpensesDetails.wCancelDt;
+                UcDebitDateVM.wCancelReason = additionalExpensesModel.pAdditionalExpensesDetails.wCancelReason;
+                UcDebitDateVM.wOtherReason = (additionalExpensesModel.pAdditionalExpensesDetails.wOtherReason == null ? string.Empty : additionalExpensesModel.pAdditionalExpensesDetails.wOtherReason);
+                UcDebitDateVM.wCancelDebitDate = additionalExpensesModel.pAdditionalExpensesDetails.wCancelDebitDt;
+
+                UcTravelPackageVM.wEventCodeRid = additionalExpensesModel.pAdditionalExpensesServiceCounter != null ? additionalExpensesModel.pAdditionalExpensesServiceCounter.wEventCodeRid : -1;
+                if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
+                    UcTravelPackageVM.SelectedEventCode = UcTravelPackageVM.EventCodeLst.Where(obj => obj.Key == UcTravelPackageVM.wEventCodeRid.ToString()).FirstOrDefault();
+                }
+                UcTravelPackageVM.wTravePkgRid = additionalExpensesModel.pAdditionalExpensesDetails.pAdditionalExpensesServiceCounter != null ? additionalExpensesModel.pAdditionalExpensesDetails.pAdditionalExpensesServiceCounter.wTravePkgRid.ToString() : "0";
             }
         }
 
-        private Int64 __expenseSubTypeId;
+        private bool CheckBookingDetailChanges() {
+            if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.RowID != AdditionalExpensesModel.pAdditionalExpensesDetails.RowID)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wCancelReason != AdditionalExpensesModel.pAdditionalExpensesDetails.wCancelReason)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wTravelAgencyRid != AdditionalExpensesModel.pAdditionalExpensesDetails.wTravelAgencyRid)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wOtherReason != AdditionalExpensesModel.pAdditionalExpensesDetails.wOtherReason)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wCost != AdditionalExpensesModel.pAdditionalExpensesDetails.wCost)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wCurrcode != Currency)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wExpAmt != ExpAmount)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wExpenseSubtype != ExpenseSubTypeId)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wExpenseType != ExpenseTypeId)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wIsUseBlackCard != AdditionalExpensesModel.pAdditionalExpensesDetails.wIsUseBlackCard)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wOrderNo != AdditionalExpensesModel.pAdditionalExpensesDetails.wOrderNo)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wPaymentMethod != PaymentMethod)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wReceiptNo != AdditionalExpensesModel.pAdditionalExpensesDetails.wReceiptNo)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wRemarks != AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wSeqNo != AdditionalExpensesModel.pAdditionalExpensesDetails.wSeqNo)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wBookingStatus != ExpenseStatusId)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wTotalAmt != TotalAmoumt)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wSpaRid != AdditionalExpensesModel.pAdditionalExpensesDetails.wSpaRid)
+                return true;
+            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wRestaurantRid != AdditionalExpensesModel.pAdditionalExpensesDetails.wRestaurantRid)
+                return true;
+            return false;
+        }
 
-        public Int64 ExpenseSubTypeId {
-            get { return __expenseSubTypeId; }
-            set {
-                Set(() => ExpenseSubTypeId, ref __expenseSubTypeId, value);
-                if (__expenseSubTypeId > 0 && ExpenseSubTypeLst != null && ExpenseSubTypeLst.Count > 0) {
-                    if (ExpenseSubTypeLst.Where(objExpenseSubType => objExpenseSubType.Key.Equals(__expenseSubTypeId.ToString())).FirstOrDefault() != null) {
-                        ExpenseSubTypeName = ExpenseSubTypeLst.Where(objExpenseSubType => objExpenseSubType.Key.Equals(__expenseSubTypeId.ToString())).FirstOrDefault().Title;
-                    } else {
-                        ExpenseSubTypeName = string.Empty;
-                    }
+        private bool CheckChanges() {
+            bool isDirty = false;
+            isDirty = UcStrCounterAndAccountVM.CheckChange();
+            if (isDirty)
+                return isDirty;
+
+            // check booking Details
+            isDirty = CheckBookingDetailChanges();
+            if (isDirty)
+                return isDirty;
+
+            // check Voucher Details
+            isDirty = CheckVoucherChanges();
+            if (isDirty)
+                return isDirty;
+
+            return isDirty;
+        }
+
+        private bool CheckVoucherChanges() {
+            // Voucher check
+            if (__oldVoucherLstData != null && VoucherLstData != null && __oldVoucherLstData.Count != VoucherLstData.Count)
+                return true;
+            return false;
+        }
+
+        private void EnableServiceCounterField() {
+            //Service Counter Fields
+            IsEnable = true;
+            UcStrCounterAndAccountVM.IsEnable = true;
+            UcStrCounterAndAccountVM.IsEnableClientReqDetail = true;
+            UcStrCounterAndAccountVM.IsEnableActReqDetail = true;
+            UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = true;
+            UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true;
+            UcStrCounterAndAccountVM.IsAccReqEnable = true;
+            UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = true;
+            UcStrCounterAndAccountVM.IsAsstBookerEnable = true;
+            UcStrCounterAndAccountVM.IsAsstBookerPhoneEnable = true;
+            UcStrCounterAndAccountVM.IsClientReqEnable = true;
+            UcStrCounterAndAccountVM.IsDebitClientEnable = true;
+            UcStrCounterAndAccountVM.IsDeptReqEnable = true;
+            UcStrCounterAndAccountVM.IsStaffReqEnable = true;
+            UcStrCounterAndAccountVM.IsOwnerEnable = true;
+            UcStrCounterAndAccountVM.IsUpdate = false;
+        }
+
+        private List<string> GeTempUsedVoucherNo() {
+            List<string> usedVoucherNo = new List<string>();
+            if (VoucherLstData != null && VoucherLstData.Count > 0) {
+                usedVoucherNo = VoucherLstData.Where(x => x.RowID == 0).Select(x => x.wVoucherNo).ToList();
+            }
+            if (AdditionalExpensesModel.pUsedVoucherNoLst != null) {
+                usedVoucherNo.AddRange(AdditionalExpensesModel.pUsedVoucherNoLst);
+            }
+            return usedVoucherNo;
+        }
+
+        private void LoadAdditionalExpenseDetails(AdditionalExpensesModel result) {
+            if (result == null || result.pAdditionalExpensesDetails == null) {
+                return;
+            }
+            ExpAmount = result.pAdditionalExpensesDetails.wExpAmt;
+            TotalAmoumt = result.pAdditionalExpensesDetails.wTotalAmt;
+            ExpenseStatusId = result.pAdditionalExpensesDetails.wBookingStatus;
+            PaymentMethod = result.pAdditionalExpensesDetails.wPaymentMethod;
+            ExpenseTypeId = result.pAdditionalExpensesDetails.wExpenseType;
+            if (ExpenseTypeResultLst != null) {
+                if (ExpenseTypeResultLst.Where(w => w.RowID == result.pAdditionalExpensesDetails.wExpenseType).Any()) {
+                    string _etrStr = ExpenseTypeResultLst.Where(w => w.RowID == result.pAdditionalExpensesDetails.wExpenseType).Select(s => s.wCode).FirstOrDefault();
+                    ExpenseTypeOption = ExpenseTypeLst.Where(w => w.Key == _etrStr).FirstOrDefault();
                 }
             }
+            ExpenseSubTypeId = result.pAdditionalExpensesDetails.wExpenseSubtype;
+            ReceiptNo = result.pAdditionalExpensesDetails.wReceiptNo;
+            Currency = result.pAdditionalExpensesDetails.wCurrcode;
+            if (IsShowExpenseTypeSetting) {
+                ExpenseTypeSettingId = IsExpenseTypeRestaurant ? result.pAdditionalExpensesDetails.wRestaurantRid : result.pAdditionalExpensesDetails.wSpaRid;
+            }
+            OrderNo = result.pAdditionalExpensesDetails.wOrderNo;
+            TravelAgencyRid = result.pAdditionalExpensesDetails.wTravelAgencyRid;
+            if (SupplierLst != null && SupplierLst.Count > 0 && TravelAgencyRid > 0) {
+                SelectedSupplier = SupplierLst.Where(obj => obj.Key == TravelAgencyRid.ToString()).FirstOrDefault();
+            }
+            Remarks = result.pAdditionalExpensesDetails.wRemarks;
+            IsUseBlackCard = result.pAdditionalExpensesDetails.wIsUseBlackCard;
+            Cost = result.pAdditionalExpensesDetails.wCost;
         }
 
-        private string __expenseSubTypeName;
+        private void LoadServiceCounter(AdditionalExpensesModel bookingResult) {
+            if (bookingResult != null && bookingResult.pAdditionalExpensesServiceCounter != null) {
+                UcStrCounterAndAccountVM.wAccountRequested = bookingResult.pAdditionalExpensesServiceCounter.wAccountRequested;
+                UcStrCounterAndAccountVM.wAssistantBooker = bookingResult.pAdditionalExpensesServiceCounter.wAssistantBooker;
+                UcStrCounterAndAccountVM.wAssistantBookerPhn = bookingResult.pAdditionalExpensesServiceCounter.wAssistantBookerPhn;
+                UcStrCounterAndAccountVM.wClientRequested = bookingResult.pAdditionalExpensesServiceCounter.wClientRequested;
+                UcStrCounterAndAccountVM.wClientRequestedName = bookingResult.pAdditionalExpensesServiceCounter.wClientRequestedName;
+                UcStrCounterAndAccountVM.wDebitAccount = bookingResult.pAdditionalExpensesServiceCounter.wDebitAccount;
+                UcStrCounterAndAccountVM.wDebitAccountName = bookingResult.pAdditionalExpensesServiceCounter.wDebitAccountName;
+                UcStrCounterAndAccountVM.wDebitClientAccount = bookingResult.pAdditionalExpensesServiceCounter.wDebitClientAccount;
+                UcStrCounterAndAccountVM.wDebitClientAccountName = bookingResult.pAdditionalExpensesServiceCounter.wDebitClientAccountName;
+                UcStrCounterAndAccountVM.wDebitStrCounter = bookingResult.pAdditionalExpensesServiceCounter.wDebitStrCounter;
+                UcStrCounterAndAccountVM.wDepartmentRequested = bookingResult.pAdditionalExpensesServiceCounter.wDepartmentRequested;
+                UcStrCounterAndAccountVM.wReqStrCounter = bookingResult.pAdditionalExpensesServiceCounter.wReqStrCounter;
+                UcStrCounterAndAccountVM.wStaffRequested = bookingResult.pAdditionalExpensesServiceCounter.wStaffRequested;
+                UcStrCounterAndAccountVM.wStaffRequestedName = bookingResult.pAdditionalExpensesServiceCounter.wStaffRequestedName;
 
-        public string ExpenseSubTypeName {
-            get { return __expenseSubTypeName; }
-            set {
-                Set(() => ExpenseSubTypeName, ref __expenseSubTypeName, value);
+                UcStrCounterAndAccountVM.UcAgentVM.wAgentCode = bookingResult.pAdditionalExpensesServiceCounter.wAgentCode1;
+                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = bookingResult.pAdditionalExpensesServiceCounter.wAgentCode2;
+                UcStrCounterAndAccountVM.UcAgentVM.wAgentCName = bookingResult.pAdditionalExpensesServiceCounter.wAgentCName1;
+                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = bookingResult.pAdditionalExpensesServiceCounter.wAgentCName2;
+
+                UcDebitDateVM.wDebitDate = bookingResult.pAdditionalExpensesServiceCounter.wDebitDate;
+                UcDebitDateVM.wExpenseDateTime = bookingResult.pAdditionalExpensesServiceCounter.wExpDt;
             }
         }
 
-        private string __currency;
-
-        public string Currency {
-            get { return __currency; }
-            set {
-                Set(() => Currency, ref __currency, value);
+        private void LoadSupplier() {
+            ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
+            GetTravelAgencyListForShare_ShareRp _u = __shareRepository.GetTravelAgencyListForShare(new GetTravelAgencyList_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+            travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
+            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+                foreach (GetTravelAgencyListForShareResult result in _u.wLst)
+                    travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
             }
+            SupplierLst = travelAgencyList;
         }
 
-        private decimal _totalAmoumt;
-
-        public decimal TotalAmoumt {
-            get { return _totalAmoumt; }
-            set {
-                Set(() => TotalAmoumt, ref _totalAmoumt, value);
-                PaymentMethodAction();
-            }
-        }
-
-        private decimal __expAmount;
-
-        public decimal ExpAmount {
-            get { return __expAmount; }
-            set {
-                Set(() => ExpAmount, ref __expAmount, value);
-            }
-        }
-
-        private bool __isReceiptShow;
-
-        public bool IsReceiptShow {
-            get { return this.__isReceiptShow; }
-            set {
-                Set(() => IsReceiptShow, ref __isReceiptShow, value);
-            }
-        }
-
-        private string __receiptNo;
-
-        public string ReceiptNo {
-            get { return this.__receiptNo; }
-            set {
-                Set(() => ReceiptNo, ref __receiptNo, value);
-            }
-        }
-
-        private string __paymentMethod;
-
-        public string PaymentMethod {
-            get { return __paymentMethod; }
-            set {
-                Set(() => PaymentMethod, ref __paymentMethod, value);
-                if (!string.IsNullOrEmpty(__paymentMethod) && !string.IsNullOrEmpty(__paymentMethod.Trim()) && PaymentMethodLst != null && PaymentMethodLst.Count > 0) {
-                    if (PaymentMethodLst.Where(objPaymentMethod => objPaymentMethod.Key.Equals(__paymentMethod)).FirstOrDefault() != null) {
-                        PaymentMethodName = PaymentMethodLst.Where(objPaymentMethod => objPaymentMethod.Key.Equals(__paymentMethod)).FirstOrDefault().Title;
-                    }
-                }
-                PaymentMethodAction();
-            }
-        }
-
-        private string __paymentMethodName;
-
-        public string PaymentMethodName {
-            get { return __paymentMethodName; }
-            set {
-                Set(() => PaymentMethodName, ref __paymentMethodName, value);
-            }
-        }
-
-        private bool __isRelatedBookingVisible = false;
-
-        public bool IsRelatedBookingVisible {
-            get { return this.__isRelatedBookingVisible; }
-            set {
-                Set(() => IsRelatedBookingVisible, ref __isRelatedBookingVisible, value);
-            }
-        }
-
-        private string __relatedBookingTicketNo;
-
-        public string RelatedBookingTicketNo {
-            get { return __relatedBookingTicketNo; }
-            set {
-                Set(() => RelatedBookingTicketNo, ref __relatedBookingTicketNo, value);
-            }
-        }
-
-        private string __bookingRefNo;
-
-        public string BookingRefNo {
-            get { return __bookingRefNo; }
-            set {
-                Set(() => BookingRefNo, ref __bookingRefNo, value);
-            }
-        }
-
-        private string __ticketPassengerNo;
-
-        public string TicketPassengerNo {
-            get { return __ticketPassengerNo; }
-            set {
-                Set(() => TicketPassengerNo, ref __ticketPassengerNo, value);
-            }
-        }
-
-        private GetPassengerDetailsByBookingId_ShareResult[] __relatedPassengerBookingTicketNo;
-
-        public GetPassengerDetailsByBookingId_ShareResult[] RelatedPassengerBookingTicketNo {
-            get { return __relatedPassengerBookingTicketNo; }
-            set {
-                Set(() => RelatedPassengerBookingTicketNo, ref __relatedPassengerBookingTicketNo, value);
-            }
-        }
-
-        //UC TaskSheetLst
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
-            get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
-        }
-
-        private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
-
-        public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
-            get {
-                if (__ucTaskSheetLstViewModel == null) {
-                    __ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(__shareRepository);
-                    __ucTaskSheetLstViewModel.PropertyChanged += __ucTaskSheetLstViewModel_PropertyChanged;
+        private void LoadVoucherList(AdditionalExpensesModel result) {
+            VoucherLstData = new ObservableCollection<VoucherDetails>();
+            if (result != null && result.pVoucherDetails != null) {
+                foreach (var item in result.pVoucherDetails) {
+                    VoucherDetails pVoucherDetail = new VoucherDetails();
+                    pVoucherDetail.RowID = item.RowID;
+                    pVoucherDetail.wServiceCounterRid = item.wServiceCounterRid;
+                    pVoucherDetail.wServiceCounterName = item.wServiceCounterName;
+                    pVoucherDetail.wVoucherNo = item.wVoucherNo;
+                    pVoucherDetail.wVoucherType = item.wVoucherType;
+                    pVoucherDetail.wAmount = item.wAmount;
+                    pVoucherDetail.wRemark = item.wRemark;
+                    pVoucherDetail.wLineGrp = item.wLineGrp;
+                    pVoucherDetail.wVoucherRid = item.wVoucherRid;
+                    pVoucherDetail.wBookingRid = item.wBookingRid;
+                    pVoucherDetail.wCurrCode = item.wCurrCode;
+                    pVoucherDetail.wTicketType = item.wTicketType;
+                    pVoucherDetail.wSeqNo = item.wSeqNo;
+                    pVoucherDetail.wStatus = item.wStatus;
+                    pVoucherDetail.wCrtDt = item.wCrtDt;
+                    pVoucherDetail.wCrtBy = item.wCrtBy;
+                    pVoucherDetail.wUpdDt = item.wUpdDt;
+                    pVoucherDetail.wUpdBy = item.wUpdBy;
+                    VoucherLstData.Add(pVoucherDetail);
                 }
 
-                return __ucTaskSheetLstViewModel;
+                __oldVoucherLstData = new ObservableCollection<VoucherDetails>(VoucherLstData);
+            } else {
+                return;
             }
         }
-
-        private void __ucTaskSheetLstViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            RaisePropertyChanged("UcTaskSheetLstViewModel" + "_" + e.PropertyName);
-        }
-
-        private Visibility __IsVisAddMode;
-
-        public Visibility IsVisAddMode {
-            get { return __IsVisAddMode; }
-            set {
-                Set(() => IsVisAddMode, ref __IsVisAddMode, value);
-            }
-        }
-
-        private string __bookingType;
-
-        public string BookingType {
-            get { return __bookingType; }
-            set {
-                Set(() => BookingType, ref __bookingType, value);
-            }
-        }
-
-        private Int64 __bookingId;
-
-        public Int64 BookingId {
-            get { return __bookingId; }
-            set {
-                Set(() => BookingId, ref __bookingId, value);
-            }
-        }
-
-        private bool __isPaymentInProgress;
-
-        public bool IsPaymentInProgress {
-            get { return __isPaymentInProgress; }
-            set {
-                Set(() => IsPaymentInProgress, ref __isPaymentInProgress, value);
-            }
-        }
-
-        private bool __isNotCancelled;
-
-        public bool IsNotCancelled {
-            get { return __isNotCancelled; }
-            set {
-                Set(() => IsNotCancelled, ref __isNotCancelled, value);
-            }
-        }
-
-        private bool __isEnableVoucherGrid = true;
-
-        public bool IsEnableVoucherGrid {
-            get { return this.__isEnableVoucherGrid; }
-            set {
-                Set(() => IsEnableVoucherGrid, ref __isEnableVoucherGrid, value);
-            }
-        }
-
-        private bool __isEnableCostField = true;
-
-        public bool IsEnableCostField {
-            get { return this.__isEnableCostField; }
-            set {
-                Set(() => IsEnableCostField, ref __isEnableCostField, value);
-            }
-        }
-
-        private bool __isEnableCurrency = true;
-
-        public bool IsEnableCurrency {
-            get { return this.__isEnableCurrency; }
-            set {
-                Set(() => IsEnableCurrency, ref __isEnableCurrency, value);
-            }
-        }
-
-        #region Booking Related Expenses Transaction
-
-        private UcBookingRelatedExpTranLstViewModel __ucBookingRelatedExpTranLstVM;
-
-        public UcBookingRelatedExpTranLstViewModel UcBookingRelatedExpTranVM {
-            get {
-                //Load when using control
-                if (__ucBookingRelatedExpTranLstVM == null) {
-                    __ucBookingRelatedExpTranLstVM = new UcBookingRelatedExpTranLstViewModel();
-                    __ucBookingRelatedExpTranLstVM.PropertyChanged += __ucBookingRelatedExpTranLstVM_PropertyChanged;
-                }
-                return __ucBookingRelatedExpTranLstVM;
-            }
-        }
-
-        private void __ucBookingRelatedExpTranLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            RaisePropertyChanged("UcBookingRelatedExpTranLstViewModel" + "_" + e.PropertyName);
-        }
-
-        #endregion Booking Related Expenses Transaction
-
-        private string __orderNo;
-
-        public string OrderNo {
-            get { return this.__orderNo; }
-            set {
-                Set(() => OrderNo, ref __orderNo, value);
-            }
-        }
-
-        private Int64 __travelAgencyRid;
-
-        public Int64 TravelAgencyRid {
-            get { return this.__travelAgencyRid; }
-            set {
-                Set(() => TravelAgencyRid, ref __travelAgencyRid, value);
-            }
-        }
-
-        private string __remarks;
-
-        public string Remarks {
-            get { return this.__remarks; }
-            set {
-                Set(() => Remarks, ref __remarks, value);
-            }
-        }
-
-        private char __isUseBlackCard;
-
-        public char IsUseBlackCard {
-            get { return this.__isUseBlackCard; }
-            set {
-                Set(() => IsUseBlackCard, ref __isUseBlackCard, value);
-            }
-        }
-
-        private decimal __cost;
-
-        public decimal Cost {
-            get { return __cost; }
-            set {
-                Set(() => Cost, ref __cost, value);
-            }
-        }
-
-        private Option __selectedSupplier;
-
-        public Option SelectedSupplier {
-            get { return this.__selectedSupplier; }
-            set {
-                Set(() => SelectedSupplier, ref __selectedSupplier, value);
-                TravelAgencyRid = value != null ? Convert.ToInt64(value.Key) : 0;
-            }
-        }
-
-        private string __selectedGiftReasonCd = "";
-        public string SelectedGiftReasonCd {
-            get { return this.__selectedGiftReasonCd; }
-            set {
-                Set(() => SelectedGiftReasonCd, ref __selectedGiftReasonCd, value);
-            }
-        }
-
-        private ObservableCollection<Option> __giftReasonLst;
-        public ObservableCollection<Option> GiftReasonLst {
-            get { return this.__giftReasonLst; }
-            set {
-                Set(() => GiftReasonLst, ref __giftReasonLst, value);
-            }
-        }
-
-        private Visibility _isVisPaymentMethod_GC = Visibility.Hidden;
-        public Visibility IsVisPaymentMethod_GC {
-            get { return _isVisPaymentMethod_GC; }
-            set { Set(() => IsVisPaymentMethod_GC, ref _isVisPaymentMethod_GC, value); }
-        }
-
-        // Not finished, Pls don't delete, by Alfred
-
-        #region Copy Order
-
-        private Visibility _isShowCopy;
-
-        public Visibility IsShowCopy {
-            get { return _isShowCopy; }
-            set { Set(() => IsShowCopy, ref _isShowCopy, value); }
-        }
-
-        private ICommand __copyOrder;
-
-        public ICommand CopyOrder {
-            get {
-                return __copyOrder;
-            }
-            set {
-                Set(() => CopyOrder, ref __copyOrder, value);
-            }
-        }
-
-        #endregion Copy Order
-
-        #endregion Data Binding
-
-        #region Functions
 
         private void LockUnLockFields(string status) {
             IsNotCancelled = false;
@@ -1483,6 +1673,21 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
+        private void OnDeleteData(VoucherDetails pRecord) {
+            if (VoucherLstData != null && pRecord != null) {
+                VoucherLstData.Remove(pRecord);
+                if (ParamIn != null)
+                    ParamIn.IsDirty = true;
+                //_temp.wStatus = "T";
+                //VoucherLstData.Add(_temp);
+                if (AdditionalExpensesModel != null && AdditionalExpensesModel.pVoucherDetails != null && AdditionalExpensesModel.pVoucherDetails.Count > 0) {
+                    AdditionalExpensesModel.pVoucherDetails = VoucherLstData.ToList();
+                    //_temp.wStatus = "T";
+                    //AdditionalExpensesModel.pVoucherDetails.Add(_temp);
+                }
+            }
+        }
+
         private void PaymentMethodAction() {
             if (AdditionalExpensesModel.pAdditionalExpensesDetails == null)
                 AdditionalExpensesModel.pAdditionalExpensesDetails = new AdditionalExpensesDetails();
@@ -1522,176 +1727,136 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
-        private void BindDefaultData() {
-            // ExpenseStatusId = "P";
-            PaymentMethod = "DA";
-            Currency = "HKD";
-        }
-
-        public void LoadData() {
-            ObservableCollection<Option> statusList = new ObservableCollection<Option>();
-            statusList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "ADDITIONAL_EXPENSES_STATUS").ToList())
-                    statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-            }
-            StatusLst = statusList;
-
-            ObservableCollection<Option> paymentMethodList = new ObservableCollection<Option>();
-            paymentMethodList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PAYMENT_TYPE").ToList())
-                    paymentMethodList.Add(new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode.ToString() });
-            }
-            PaymentMethodLst = paymentMethodList;
-
-            ObservableCollection<Option> currencyList = new ObservableCollection<Option>();
-            currencyList.Add(new Option { Title = string.Empty, Key = "" });
-            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "CURRENCY").ToList())
-                    currencyList.Add(new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode.ToString() });
-            }
-            CurrencyLst = currencyList;
-
-            __currencyList = new ObservableCollection<Option>();
-            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "CURRENCY").ToList())
-                    __currencyList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-            }
-
-            ObservableCollection<Option> expenseTypeList = new ObservableCollection<Option>();
-            GetExpenseType_ShareRp expenseType = __shareRepository.GetExpenseType(new GetExpenseType_ShareRt() { pName = null, pwCode = null, bPageSize = int.MaxValue, pwExpenseCategory = null, pStatus = "A" });
-            expenseTypeList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (expenseType.msg.Equals("OK") && expenseType.wRecordCount > 0) {
-                ExpenseTypeResultLst = new List<GetExpenseType_ShareResult>();
-                foreach (GetExpenseType_ShareResult result in expenseType.wLst) {
-                    ExpenseTypeResultLst.Add(result);
-                    expenseTypeList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-                }
-            }
-            ExpenseTypeLst = expenseTypeList;
-            GetSpaList_ShareRt _rt = new GetSpaList_ShareRt() {
-                pStatus = string.Empty
-            };
-            GetSpaList_ShareRp _u = __shareRepository.GetSpaList(_rt);
-            if (_u.msg == "OK") {
-                if (_u.wLst != null && _u.wLst.Count() > 0) {
-                    SpaListResult = new ObservableCollection<GetSpaListResult>(_u.wLst);
-                }
-            }
-
-            GetRestaurantSettings_ShareRt _pRt = new GetRestaurantSettings_ShareRt() {
-                pStatus = "A",
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageNum = 1,
-                bPageSize = int.MaxValue
-            };
-            GetRestaurantSettings_ShareRp _rp = __shareRepository.GetRestaurantSetting(_pRt);
-            if (_rp.msg == "OK") {
-                if (_rp.wRecordCount > 0) {
-                    RestaurantSettingsData = new ObservableCollection<GetRestaurantSettings_ShareResult>(_rp.wLst);
-                }
-            }
-            GiftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason);
-
-            LoadSupplier();
-            if (SupplierLst != null && SupplierLst.Count > 0 && TravelAgencyRid > 0) {
-                SelectedSupplier = SupplierLst.Where(obj => obj.Key == TravelAgencyRid.ToString()).FirstOrDefault();
-            }
-
-        }
-
-        private void LoadSupplier() {
-            ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-            GetTravelAgencyListForShare_ShareRp _u = __shareRepository.GetTravelAgencyListForShare(new GetTravelAgencyList_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
-            travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                foreach (GetTravelAgencyListForShareResult result in _u.wLst)
-                    travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-            SupplierLst = travelAgencyList;
-        }
-
-        public void LoadExpenseSubType(Int64 expenseTypeId) {
-            if (expenseTypeId > 0) {
-                ObservableCollection<Option> expenseSubTypeList = new ObservableCollection<Option>();
-                Share.ShareService.GetExpenseSubType_ShareRp _expenseSubType = __shareRepository.GetExpenseSubtype(new Share.ShareService.GetExpenseSubtype_ShareRt() { wExpenseTypeId = expenseTypeId, bPageNum = 1, bPageSize = int.MaxValue });
-                expenseSubTypeList.Add(new Option { Title = string.Empty, Key = "0" });
-                if (_expenseSubType.msg.Equals("OK") && _expenseSubType.wRecordCount > 0) {
-                    ExpenseSubTypeResultLst = _expenseSubType.wLst.ToList();
-                    foreach (Share.ShareService.GetExpenseSubtypeResult result in ExpenseSubTypeResultLst.Where(obj => obj.wStatus == 'A'))
-                        expenseSubTypeList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-                }
-                ExpenseSubTypeLst = expenseSubTypeList;
-            }
-
-            IsShowExpenseTypeSetting = false;
-            if (!string.IsNullOrWhiteSpace(ExpenseTypeName)) {
-                string _expenseType = string.Empty;
-                string[] type = ExpenseTypeName.Split('-');
-                if (type != null && type.Count() > 1)
-                    _expenseType = type[0].Trim();
-                ExpenseTypeSettingLst = new ObservableCollection<Option>();
-
-                if (_expenseType.ToUpper().Equals(Global.Constants.ConstantString.SPA)) {
-                    IsShowExpenseTypeSetting = true;
-                    IsExpenseTypeRestaurant = false;
-                    if (SpaListResult != null && SpaListResult.Count > 0) {
-                        foreach (var item in SpaListResult) {
-                            ExpenseTypeSettingLst.Add(new Option { Title = item.wName, Key = item.RowID.ToString() });
-                        }
-                    }
-                } else if ((_expenseType.ToUpper().Equals(Global.Constants.ConstantString.MEALINVOICE))
-                    || (_expenseType.ToUpper().Equals(Global.Constants.ConstantString.CARTERINGINVOICE))) {
-                    IsShowExpenseTypeSetting = IsExpenseTypeRestaurant = true;
-                    if (RestaurantSettingsData != null && RestaurantSettingsData.Count > 0) {
-                        foreach (var item in RestaurantSettingsData) {
-                            ExpenseTypeSettingLst.Add(new Option { Title = item.wName, Key = item.RowID.ToString() });
-                        }
-                    }
-                } else {
-                    IsShowExpenseTypeSetting = false;
-                }
+        private void RemoveVoucher(object pRecord) {
+            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "VOUCHERLST");
             }
         }
 
-        private void BindServiceCounterAndDebiDate(AdditionalExpensesModel additionalExpensesModel) {
-            EnableServiceCounterField();
+        private void SetAdditionalExpensesServiceCounter() {
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAccountRequested = UcStrCounterAndAccountVM.wAccountRequested;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitStrCounter = UcStrCounterAndAccountVM.wDebitStrCounter;
 
-            if (additionalExpensesModel != null) {
-                long _wDebitStrCounter;
-                long _wReqStrCounter;
-                long _wClientRequested;
-                long _wStaffRequested;
-                long _wDebitClientAccount;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAssistantBooker = UcStrCounterAndAccountVM.ComboText;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAssistantBookerPhn = UcStrCounterAndAccountVM.wAssistantBookerPhn;
 
-                Int64.TryParse(additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitStrCounter, out _wDebitStrCounter);
-                Int64.TryParse(additionalExpensesModel.pAdditionalExpensesServiceCounter.wReqStrCounter, out _wReqStrCounter);
-                Int64.TryParse(additionalExpensesModel.pAdditionalExpensesServiceCounter.wClientRequested, out _wClientRequested);
-                Int64.TryParse(additionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffRequested, out _wStaffRequested);
-                Int64.TryParse(additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitClientAccount, out _wDebitClientAccount);
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitAccount = UcStrCounterAndAccountVM.wDebitAccount;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitAccountName = UcStrCounterAndAccountVM.wDebitAccountName;
 
-                UcStrCounterAndAccountVM.SetServiceCounterAndAccount(_wDebitStrCounter, _wReqStrCounter, additionalExpensesModel.pAdditionalExpensesServiceCounter.wAccountRequested,
-                   additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitAccount, additionalExpensesModel.pAdditionalExpensesServiceCounter.wAssistantBooker,
-                   additionalExpensesModel.pAdditionalExpensesServiceCounter.wAssistantBookerPhn, _wClientRequested, additionalExpensesModel.pAdditionalExpensesServiceCounter.wDepartmentRequested,
-                   _wStaffRequested, _wDebitClientAccount, additionalExpensesModel.pAdditionalExpensesServiceCounter.wOwnerCode,
-                   additionalExpensesModel.pAdditionalExpensesServiceCounter.wAsstBookerEmail, additionalExpensesModel.pAdditionalExpensesServiceCounter.wDeptFollwedCd, additionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffFollwedRid, additionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffTelephone, additionalExpensesModel.pAdditionalExpensesServiceCounter.wOwnerAuthTelephone);
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wClientRequested = UcStrCounterAndAccountVM.wClientRequested;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wClientRequestedName = UcStrCounterAndAccountVM.wClientRequestedName;
 
-                UcStrCounterAndAccountVM.IsEditMode = true;
-                UcDebitDateVM.wDebitDate = additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate == null ? DateTime.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate;
-                UcDebitDateVM.wExpenseDateTime = additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt == null ? DateTime.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitClientAccount = UcStrCounterAndAccountVM.wDebitClientAccount;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitClientAccountName = UcStrCounterAndAccountVM.wDebitClientAccountName;
 
-                UcDebitDateVM.wCancelDate = additionalExpensesModel.pAdditionalExpensesDetails.wCancelDt;
-                UcDebitDateVM.wCancelReason = additionalExpensesModel.pAdditionalExpensesDetails.wCancelReason;
-                UcDebitDateVM.wOtherReason = (additionalExpensesModel.pAdditionalExpensesDetails.wOtherReason == null ? string.Empty : additionalExpensesModel.pAdditionalExpensesDetails.wOtherReason);
-                UcDebitDateVM.wCancelDebitDate = additionalExpensesModel.pAdditionalExpensesDetails.wCancelDebitDt;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDepartmentRequested = UcStrCounterAndAccountVM.wDepartmentRequested;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wReqStrCounter = UcStrCounterAndAccountVM.wReqStrCounter;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffRequested = UcStrCounterAndAccountVM.wStaffRequested;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffRequestedName = UcStrCounterAndAccountVM.wStaffRequestedName;
 
-                UcTravelPackageVM.wEventCodeRid = additionalExpensesModel.pAdditionalExpensesServiceCounter != null ? additionalExpensesModel.pAdditionalExpensesServiceCounter.wEventCodeRid : -1;
-                if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
-                    UcTravelPackageVM.SelectedEventCode = UcTravelPackageVM.EventCodeLst.Where(obj => obj.Key == UcTravelPackageVM.wEventCodeRid.ToString()).FirstOrDefault();
-                }
-                UcTravelPackageVM.wTravePkgRid = additionalExpensesModel.pAdditionalExpensesDetails.pAdditionalExpensesServiceCounter != null ? additionalExpensesModel.pAdditionalExpensesDetails.pAdditionalExpensesServiceCounter.wTravePkgRid.ToString() : "0";
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAgentCode1 = UcStrCounterAndAccountVM.UcAgentVM.wAgentCode;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAgentCode2 = UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAgentCName1 = UcStrCounterAndAccountVM.UcAgentVM.wAgentCName;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAgentCName2 = UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName;
+
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate = UcDebitDateVM.wDebitDate;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid;//UcStrCounterAndAccountVM.wEventCodeRid;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
+
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDeptFollwedCd = UcStrCounterAndAccountVM.wDeptFollwedCd;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffTelephone = UcStrCounterAndAccountVM.wStaffTelephone;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wOwnerAuthTelephone = UcStrCounterAndAccountVM.wOwnerAuthTelephone;
+            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAsstBookerEmail = UcStrCounterAndAccountVM.wAsstBookerEmail;
+        }
+
+        private void SetExpenseDetails() {
+            // Set temp id for Additional Expenses Details.
+            if (AdditionalExpensesModel.pAdditionalExpensesDetails.RowID == 0) {
+                AdditionalExpensesModel.pAdditionalExpensesDetails.RowID = SetTempRowId();
             }
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wCurrcode = Currency;
+            Option _currency = __currencyList.FirstOrDefault(x => x.Key == Currency);
+            if (_currency != null)
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wCurrencyName = _currency.Title;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus = ExpenseStatusId;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseType = ExpenseTypeId;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseSubtype = ExpenseSubTypeId;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wTotalAmt = TotalAmoumt;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wPaymentMethod = PaymentMethod;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = ExpAmount;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks = (AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks == null ? "" : AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks);
+            if (IsShowExpenseTypeSetting) {
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wSpaRid = IsExpenseTypeRestaurant ? -1 : ExpenseTypeSettingId;
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wRestaurantRid = IsExpenseTypeRestaurant ? ExpenseTypeSettingId : -1;
+            } else {
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wSpaRid = -1;
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wRestaurantRid = -1;
+            }
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtDt = DateTime.Now;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtBy = base.UpdateUserRid ?? 0;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdDt = DateTime.Now;
+            //AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdBy = (long)LoginInfo.wUserRid;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdBy = (long)base.UpdateUserRid;
+
+            if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == "CL" || AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == "RF") {
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wCancelDt = Convert.ToDateTime(UcDebitDateVM.wCancelDate);
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wCancelReason = UcDebitDateVM.wCancelReason;
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wOtherReason = string.IsNullOrWhiteSpace(UcDebitDateVM.wOtherReason) ? string.Empty : UcDebitDateVM.wOtherReason;
+                if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == "RF")
+                    AdditionalExpensesModel.pAdditionalExpensesDetails.wCancelDebitDt = Convert.ToDateTime(UcDebitDateVM.wCancelDebitDate);
+            }
+
+            if (PaymentMethodLst.Where(objPaymentMethod => objPaymentMethod.Key.Equals(PaymentMethod.ToString())).FirstOrDefault() != null) {
+                PaymentMethodName = PaymentMethodLst.Where(objPaymentMethod => objPaymentMethod.Key.Equals(PaymentMethod.ToString())).FirstOrDefault().Title;
+                AdditionalExpensesModel.pAdditionalExpensesDetails.PaymentMethodName = PaymentMethodName;
+            }
+
+            if (ExpenseSubTypeLst != null && ExpenseSubTypeLst.Where(objExpenseSubType => objExpenseSubType.Key.Equals(ExpenseSubTypeId.ToString())).FirstOrDefault() != null) {
+                ExpenseSubTypeName = ExpenseSubTypeLst.Where(objExpenseSubType => objExpenseSubType.Key.Equals(ExpenseSubTypeId.ToString())).FirstOrDefault().Title;
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseSubtypeName = ExpenseSubTypeName;
+            }
+
+            if (ExpenseTypeLst.Where(objExpenseType => objExpenseType.Key.Equals(ExpenseTypeId.ToString())).FirstOrDefault() != null) {
+                ExpenseTypeName = ExpenseTypeLst.Where(objExpenseType => objExpenseType.Key.Equals(ExpenseTypeId.ToString())).FirstOrDefault().Title;
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseTypeName = ExpenseTypeName;
+            }
+
+            if (StatusLst.Where(objStatus => objStatus.Key.Equals(ExpenseStatusId.ToString())).FirstOrDefault() != null) {
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wStatusName = CRM.Share.Helper.Utils.GetLookupList("ADDITIONAL_EXPENSES_STATUS").Where(q => q.Key == ExpenseStatusId).Select(q => q.Title).FirstOrDefault();
+            }
+
+            if (IsUseBlackCard == '\0') {
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wIsUseBlackCard = 'F';
+            }
+
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitAccount = UcStrCounterAndAccountVM.wDebitAccountName;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wAgentCode_Display = UcStrCounterAndAccountVM.wDebitAccountName;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitClient = UcStrCounterAndAccountVM.wDebitClientAccountName;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitDate = UcDebitDateVM.wDebitDate;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitServiceCounter = UcStrCounterAndAccountVM.wDebitStrCounter;
+            if (ReceiptNo == null || string.IsNullOrWhiteSpace(ReceiptNo))
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wReceiptNo = string.Empty;
+            else
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wReceiptNo = ReceiptNo;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitServiceCounter = UcStrCounterAndAccountVM.SelectedDebitStrCounter.Title;
+
+            if (OrderNo == null || string.IsNullOrWhiteSpace(OrderNo))
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wOrderNo = string.Empty;
+            else
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wOrderNo = OrderNo;
+
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wTravelAgencyRid = TravelAgencyRid;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks = Remarks;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wCost = Cost;
+        }
+
+        private long SetTempRowId() {
+            Guid g = Guid.NewGuid();
+            int pos = g.ToString().LastIndexOf('-');
+            string part = g.ToString().Substring(pos + 1);
+            long result = Convert.ToInt64(part, 16);
+            return result;
         }
 
         private bool ValidateAdditionalExpenses() {
@@ -1795,224 +1960,197 @@ namespace CRM.Share.ViewModel.UserControls {
             }
             return true;
         }
+        #endregion PRIVATE FUNCTIONS
 
-        private void SetExpenseDetails() {
-            // Set temp id for Additional Expenses Details.
-            if (AdditionalExpensesModel.pAdditionalExpensesDetails.RowID == 0) {
-                AdditionalExpensesModel.pAdditionalExpensesDetails.RowID = SetTempRowId();
+        #region PUBLIC FUNCTIONS
+        public void LoadData() {
+            ObservableCollection<Option> statusList = new ObservableCollection<Option>();
+            statusList.Add(new Option { Title = string.Empty, Key = "0" });
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "ADDITIONAL_EXPENSES_STATUS").ToList())
+                    statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wCurrcode = Currency;
-            Option _currency = __currencyList.FirstOrDefault(x => x.Key == Currency);
-            if (_currency != null)
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wCurrencyName = _currency.Title;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus = ExpenseStatusId;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseType = ExpenseTypeId;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseSubtype = ExpenseSubTypeId;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wTotalAmt = TotalAmoumt;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wPaymentMethod = PaymentMethod;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = ExpAmount;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks = (AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks == null ? "" : AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks);
-            if (IsShowExpenseTypeSetting) {
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wSpaRid = IsExpenseTypeRestaurant ? -1 : ExpenseTypeSettingId;
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wRestaurantRid = IsExpenseTypeRestaurant ? ExpenseTypeSettingId : -1;
-            } else {
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wSpaRid = -1;
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wRestaurantRid = -1;
-            }
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtDt = DateTime.Now;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtBy = base.UpdateUserRid ?? 0;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdDt = DateTime.Now;
-            //AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdBy = (long)LoginInfo.wUserRid;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdBy = (long)base.UpdateUserRid;
+            StatusLst = statusList;
 
-            if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == "CL" || AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == "RF") {
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wCancelDt = Convert.ToDateTime(UcDebitDateVM.wCancelDate);
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wCancelReason = UcDebitDateVM.wCancelReason;
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wOtherReason = string.IsNullOrWhiteSpace(UcDebitDateVM.wOtherReason) ? string.Empty : UcDebitDateVM.wOtherReason;
-                if (AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus == "RF")
-                    AdditionalExpensesModel.pAdditionalExpensesDetails.wCancelDebitDt = Convert.ToDateTime(UcDebitDateVM.wCancelDebitDate);
+            ObservableCollection<Option> paymentMethodList = new ObservableCollection<Option>();
+            paymentMethodList.Add(new Option { Title = string.Empty, Key = "0" });
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PAYMENT_TYPE").ToList())
+                    paymentMethodList.Add(new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode.ToString() });
+            }
+            PaymentMethodLst = paymentMethodList;
+
+            ObservableCollection<Option> currencyList = new ObservableCollection<Option>();
+            currencyList.Add(new Option { Title = string.Empty, Key = "" });
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "CURRENCY").ToList())
+                    currencyList.Add(new Option { Title = result.wCode + " - " + result.wTitle, Key = result.wCode.ToString() });
+            }
+            CurrencyLst = currencyList;
+
+            __currencyList = new ObservableCollection<Option>();
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "CURRENCY").ToList())
+                    __currencyList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
 
-            if (PaymentMethodLst.Where(objPaymentMethod => objPaymentMethod.Key.Equals(PaymentMethod.ToString())).FirstOrDefault() != null) {
-                PaymentMethodName = PaymentMethodLst.Where(objPaymentMethod => objPaymentMethod.Key.Equals(PaymentMethod.ToString())).FirstOrDefault().Title;
-                AdditionalExpensesModel.pAdditionalExpensesDetails.PaymentMethodName = PaymentMethodName;
-            }
-
-            if (ExpenseSubTypeLst != null && ExpenseSubTypeLst.Where(objExpenseSubType => objExpenseSubType.Key.Equals(ExpenseSubTypeId.ToString())).FirstOrDefault() != null) {
-                ExpenseSubTypeName = ExpenseSubTypeLst.Where(objExpenseSubType => objExpenseSubType.Key.Equals(ExpenseSubTypeId.ToString())).FirstOrDefault().Title;
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseSubtypeName = ExpenseSubTypeName;
-            }
-
-            if (ExpenseTypeLst.Where(objExpenseType => objExpenseType.Key.Equals(ExpenseTypeId.ToString())).FirstOrDefault() != null) {
-                ExpenseTypeName = ExpenseTypeLst.Where(objExpenseType => objExpenseType.Key.Equals(ExpenseTypeId.ToString())).FirstOrDefault().Title;
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wExpenseTypeName = ExpenseTypeName;
-            }
-
-            if (StatusLst.Where(objStatus => objStatus.Key.Equals(ExpenseStatusId.ToString())).FirstOrDefault() != null) {
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wStatusName = CRM.Share.Helper.Utils.GetLookupList("ADDITIONAL_EXPENSES_STATUS").Where(q => q.Key == ExpenseStatusId).Select(q => q.Title).FirstOrDefault();
-            }
-
-            if (IsUseBlackCard == '\0') {
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wIsUseBlackCard = 'F';
-            }
-
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitAccount = UcStrCounterAndAccountVM.wDebitAccountName;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wAgentCode_Display = UcStrCounterAndAccountVM.wDebitAccountName;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitClient = UcStrCounterAndAccountVM.wDebitClientAccountName;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitDate = UcDebitDateVM.wDebitDate;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitServiceCounter = UcStrCounterAndAccountVM.wDebitStrCounter;
-            if (ReceiptNo == null || string.IsNullOrWhiteSpace(ReceiptNo))
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wReceiptNo = string.Empty;
-            else
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wReceiptNo = ReceiptNo;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wDebitServiceCounter = UcStrCounterAndAccountVM.SelectedDebitStrCounter.Title;
-
-            if (OrderNo == null || string.IsNullOrWhiteSpace(OrderNo))
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wOrderNo = string.Empty;
-            else
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wOrderNo = OrderNo;
-
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wTravelAgencyRid = TravelAgencyRid;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks = Remarks;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wCost = Cost;
-        }
-
-        private long SetTempRowId() {
-            Guid g = Guid.NewGuid();
-            int pos = g.ToString().LastIndexOf('-');
-            string part = g.ToString().Substring(pos + 1);
-            long result = Convert.ToInt64(part, 16);
-            return result;
-        }
-
-        private void LoadServiceCounter(AdditionalExpensesModel bookingResult) {
-            if (bookingResult != null && bookingResult.pAdditionalExpensesServiceCounter != null) {
-                UcStrCounterAndAccountVM.wAccountRequested = bookingResult.pAdditionalExpensesServiceCounter.wAccountRequested;
-                UcStrCounterAndAccountVM.wAssistantBooker = bookingResult.pAdditionalExpensesServiceCounter.wAssistantBooker;
-                UcStrCounterAndAccountVM.wAssistantBookerPhn = bookingResult.pAdditionalExpensesServiceCounter.wAssistantBookerPhn;
-                UcStrCounterAndAccountVM.wClientRequested = bookingResult.pAdditionalExpensesServiceCounter.wClientRequested;
-                UcStrCounterAndAccountVM.wClientRequestedName = bookingResult.pAdditionalExpensesServiceCounter.wClientRequestedName;
-                UcStrCounterAndAccountVM.wDebitAccount = bookingResult.pAdditionalExpensesServiceCounter.wDebitAccount;
-                UcStrCounterAndAccountVM.wDebitAccountName = bookingResult.pAdditionalExpensesServiceCounter.wDebitAccountName;
-                UcStrCounterAndAccountVM.wDebitClientAccount = bookingResult.pAdditionalExpensesServiceCounter.wDebitClientAccount;
-                UcStrCounterAndAccountVM.wDebitClientAccountName = bookingResult.pAdditionalExpensesServiceCounter.wDebitClientAccountName;
-                UcStrCounterAndAccountVM.wDebitStrCounter = bookingResult.pAdditionalExpensesServiceCounter.wDebitStrCounter;
-                UcStrCounterAndAccountVM.wDepartmentRequested = bookingResult.pAdditionalExpensesServiceCounter.wDepartmentRequested;
-                UcStrCounterAndAccountVM.wReqStrCounter = bookingResult.pAdditionalExpensesServiceCounter.wReqStrCounter;
-                UcStrCounterAndAccountVM.wStaffRequested = bookingResult.pAdditionalExpensesServiceCounter.wStaffRequested;
-                UcStrCounterAndAccountVM.wStaffRequestedName = bookingResult.pAdditionalExpensesServiceCounter.wStaffRequestedName;
-
-                UcStrCounterAndAccountVM.UcAgentVM.wAgentCode = bookingResult.pAdditionalExpensesServiceCounter.wAgentCode1;
-                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = bookingResult.pAdditionalExpensesServiceCounter.wAgentCode2;
-                UcStrCounterAndAccountVM.UcAgentVM.wAgentCName = bookingResult.pAdditionalExpensesServiceCounter.wAgentCName1;
-                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = bookingResult.pAdditionalExpensesServiceCounter.wAgentCName2;
-
-                UcDebitDateVM.wDebitDate = bookingResult.pAdditionalExpensesServiceCounter.wDebitDate;
-                UcDebitDateVM.wExpenseDateTime = bookingResult.pAdditionalExpensesServiceCounter.wExpDt;
-            }
-        }
-
-        private void LoadAdditionalExpenseDetails(AdditionalExpensesModel result) {
-            if (result == null || result.pAdditionalExpensesDetails == null) {
-                return;
-            }
-            ExpAmount = result.pAdditionalExpensesDetails.wExpAmt;
-            TotalAmoumt = result.pAdditionalExpensesDetails.wTotalAmt;
-            ExpenseStatusId = result.pAdditionalExpensesDetails.wBookingStatus;
-            PaymentMethod = result.pAdditionalExpensesDetails.wPaymentMethod;
-            ExpenseTypeId = result.pAdditionalExpensesDetails.wExpenseType;
-            if (ExpenseTypeResultLst != null) {
-                if (ExpenseTypeResultLst.Where(w => w.RowID == result.pAdditionalExpensesDetails.wExpenseType).Any()) {
-                    string _etrStr = ExpenseTypeResultLst.Where(w => w.RowID == result.pAdditionalExpensesDetails.wExpenseType).Select(s => s.wCode).FirstOrDefault();
-                    ExpenseTypeOption = ExpenseTypeLst.Where(w => w.Key == _etrStr).FirstOrDefault();
+            ObservableCollection<Option> expenseTypeList = new ObservableCollection<Option>();
+            GetExpenseType_ShareRp expenseType = __shareRepository.GetExpenseType(new GetExpenseType_ShareRt() { pName = null, pwCode = null, bPageSize = int.MaxValue, pwExpenseCategory = null, pStatus = "A" });
+            expenseTypeList.Add(new Option { Title = string.Empty, Key = "0" });
+            if (expenseType.msg.Equals("OK") && expenseType.wRecordCount > 0) {
+                ExpenseTypeResultLst = new List<GetExpenseType_ShareResult>();
+                foreach (GetExpenseType_ShareResult result in expenseType.wLst) {
+                    ExpenseTypeResultLst.Add(result);
+                    expenseTypeList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
                 }
             }
-            ExpenseSubTypeId = result.pAdditionalExpensesDetails.wExpenseSubtype;
-            ReceiptNo = result.pAdditionalExpensesDetails.wReceiptNo;
-            Currency = result.pAdditionalExpensesDetails.wCurrcode;
-            if (IsShowExpenseTypeSetting) {
-                ExpenseTypeSettingId = IsExpenseTypeRestaurant ? result.pAdditionalExpensesDetails.wRestaurantRid : result.pAdditionalExpensesDetails.wSpaRid;
+            ExpenseTypeLst = expenseTypeList;
+            GetSpaList_ShareRt _rt = new GetSpaList_ShareRt() {
+                pStatus = string.Empty
+            };
+            GetSpaList_ShareRp _u = __shareRepository.GetSpaList(_rt);
+            if (_u.msg == "OK") {
+                if (_u.wLst != null && _u.wLst.Count() > 0) {
+                    SpaListResult = new ObservableCollection<GetSpaListResult>(_u.wLst);
+                }
             }
-            OrderNo = result.pAdditionalExpensesDetails.wOrderNo;
-            TravelAgencyRid = result.pAdditionalExpensesDetails.wTravelAgencyRid;
+
+            GetRestaurantSettings_ShareRt _pRt = new GetRestaurantSettings_ShareRt() {
+                pStatus = "A",
+                bLangCd = LoginInfo.wUsrSysLang,
+                bPageNum = 1,
+                bPageSize = int.MaxValue
+            };
+            GetRestaurantSettings_ShareRp _rp = __shareRepository.GetRestaurantSetting(_pRt);
+            if (_rp.msg == "OK") {
+                if (_rp.wRecordCount > 0) {
+                    RestaurantSettingsData = new ObservableCollection<GetRestaurantSettings_ShareResult>(_rp.wLst);
+                }
+            }
+            GiftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason);
+
+            LoadSupplier();
             if (SupplierLst != null && SupplierLst.Count > 0 && TravelAgencyRid > 0) {
                 SelectedSupplier = SupplierLst.Where(obj => obj.Key == TravelAgencyRid.ToString()).FirstOrDefault();
             }
-            Remarks = result.pAdditionalExpensesDetails.wRemarks;
-            IsUseBlackCard = result.pAdditionalExpensesDetails.wIsUseBlackCard;
-            Cost = result.pAdditionalExpensesDetails.wCost;
         }
 
-        private void LoadVoucherList(AdditionalExpensesModel result) {
-            VoucherLstData = new ObservableCollection<VoucherDetails>();
-            if (result != null && result.pVoucherDetails != null) {
-                foreach (var item in result.pVoucherDetails) {
-                    VoucherDetails pVoucherDetail = new VoucherDetails();
-                    pVoucherDetail.RowID = item.RowID;
-                    pVoucherDetail.wServiceCounterRid = item.wServiceCounterRid;
-                    pVoucherDetail.wServiceCounterName = item.wServiceCounterName;
-                    pVoucherDetail.wVoucherNo = item.wVoucherNo;
-                    pVoucherDetail.wVoucherType = item.wVoucherType;
-                    pVoucherDetail.wAmount = item.wAmount;
-                    pVoucherDetail.wRemark = item.wRemark;
-                    pVoucherDetail.wLineGrp = item.wLineGrp;
-                    pVoucherDetail.wVoucherRid = item.wVoucherRid;
-                    pVoucherDetail.wBookingRid = item.wBookingRid;
-                    pVoucherDetail.wCurrCode = item.wCurrCode;
-                    pVoucherDetail.wTicketType = item.wTicketType;
-                    pVoucherDetail.wSeqNo = item.wSeqNo;
-                    pVoucherDetail.wStatus = item.wStatus;
-                    pVoucherDetail.wCrtDt = item.wCrtDt;
-                    pVoucherDetail.wCrtBy = item.wCrtBy;
-                    pVoucherDetail.wUpdDt = item.wUpdDt;
-                    pVoucherDetail.wUpdBy = item.wUpdBy;
-                    VoucherLstData.Add(pVoucherDetail);
+        public void LoadExpenseSubType(Int64 expenseTypeId) {
+            if (expenseTypeId > 0) {
+                ObservableCollection<Option> expenseSubTypeList = new ObservableCollection<Option>();
+                Share.ShareService.GetExpenseSubType_ShareRp _expenseSubType = __shareRepository.GetExpenseSubtype(new Share.ShareService.GetExpenseSubtype_ShareRt() { wExpenseTypeId = expenseTypeId, bPageNum = 1, bPageSize = int.MaxValue });
+                expenseSubTypeList.Add(new Option { Title = string.Empty, Key = "0" });
+                if (_expenseSubType.msg.Equals("OK") && _expenseSubType.wRecordCount > 0) {
+                    ExpenseSubTypeResultLst = _expenseSubType.wLst.ToList();
+                    foreach (Share.ShareService.GetExpenseSubtypeResult result in ExpenseSubTypeResultLst.Where(obj => obj.wStatus == 'A'))
+                        expenseSubTypeList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
                 }
+                ExpenseSubTypeLst = expenseSubTypeList;
+            }
 
-                __oldVoucherLstData = new ObservableCollection<VoucherDetails>(VoucherLstData);
-            } else {
-                return;
+            IsShowExpenseTypeSetting = false;
+            if (!string.IsNullOrWhiteSpace(ExpenseTypeName)) {
+                string _expenseType = string.Empty;
+                string[] type = ExpenseTypeName.Split('-');
+                if (type != null && type.Count() > 1)
+                    _expenseType = type[0].Trim();
+                ExpenseTypeSettingLst = new ObservableCollection<Option>();
+
+                if (_expenseType.ToUpper().Equals(Global.Constants.ConstantString.SPA)) {
+                    IsShowExpenseTypeSetting = true;
+                    IsExpenseTypeRestaurant = false;
+                    if (SpaListResult != null && SpaListResult.Count > 0) {
+                        foreach (var item in SpaListResult) {
+                            ExpenseTypeSettingLst.Add(new Option { Title = item.wName, Key = item.RowID.ToString() });
+                        }
+                    }
+                } else if ((_expenseType.ToUpper().Equals(Global.Constants.ConstantString.MEALINVOICE))
+                    || (_expenseType.ToUpper().Equals(Global.Constants.ConstantString.CARTERINGINVOICE))) {
+                    IsShowExpenseTypeSetting = IsExpenseTypeRestaurant = true;
+                    if (RestaurantSettingsData != null && RestaurantSettingsData.Count > 0) {
+                        foreach (var item in RestaurantSettingsData) {
+                            ExpenseTypeSettingLst.Add(new Option { Title = item.wName, Key = item.RowID.ToString() });
+                        }
+                    }
+                } else {
+                    IsShowExpenseTypeSetting = false;
+                }
             }
         }
 
-        private void AddVoucherLstData(ModelBase pRtn) {
-            List<GetVoucherResult> result = pRtn.bData as List<GetVoucherResult>;
-
-            if (VoucherLstData == null) {
-                VoucherLstData = new ObservableCollection<VoucherDetails>();
+        public void RefreshAdditionalExpensesDtlModel(AdditionalExpensesModel additionalExpensesModel) {
+            if (AdditionalExpensesModel == null) {
+                AdditionalExpensesModel = new AdditionalExpensesModel();
             }
-            VoucherDetails _rt;
-            if (result != null && result.Count > 0) {
-                foreach (GetVoucherResult item in result) {
-                    _rt = new VoucherDetails();
-                    _rt.wVoucherRid = item.RowID;
-                    _rt.wVoucherNo = item.wVoucherRefNo.ToString();
-                    _rt.wBookingRid = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid == 0 ? AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingId : AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid;
-                    _rt.wVoucherType = item.wVoucherType;
-                    _rt.wAmount = item.wVoucherValue;
-                    _rt.wServiceCounterName = item.wCounterCName;
-                    _rt.wServiceCounterRid = item.wCounterRID;
-                    _rt.wLineGrp = item.wCorporateCName;
-                    _rt.wCurrCode = item.wVoucherCurrCode;
-                    _rt.wRemark = item.wRemark;
-                    _rt.wTicketType = "ADDITIONALEXPENSES";
-                    _rt.wSeqNo = 1;
-                    _rt.wStatus = "I";
-                    _rt.wCrtDt = DateTime.Now;
-                    _rt.wCrtBy = base.UpdateUserRid ?? 0;
-                    //_rt.wUpdBy = (long)LoginInfo.wUserRid;
-                    //_rt.wUpdBy = (long)base.UpdateUserRid;
-                    _rt.wUpdBy = base.UpdateUserRid ?? 0;
-                    _rt.wUpdDt = DateTime.Now;
+            AdditionalExpensesModel = additionalExpensesModel;
+        }
 
-                    if (_rt.wLineGrp == null)
-                        _rt.wLineGrp = string.Empty;
+        public void SetExpenseTypeValue(string pMsg) {
+            string _expenseTypeCode = string.Empty;
+            switch (pMsg) {
+                case "Heli":
+                    _expenseTypeCode = "005";
+                    break;
 
-                    var q = VoucherLstData.ToList().IndexOf(VoucherLstData.Where(obj => obj.wVoucherRid == item.RowID).FirstOrDefault());
-                    if (!(q > -1)) {
-                        VoucherLstData.Add(_rt);
-                    }
-                    AdditionalExpensesModel.pVoucherDetails = VoucherLstData.ToList();
+                case "Ferry":
+                    _expenseTypeCode = "002";
+                    break;
+
+                case "Show Ticket":
+                    _expenseTypeCode = "006";
+                    break;
+
+                case "Private Plane":
+                    _expenseTypeCode = "008";
+                    break;
+
+                case "Tour":
+                    _expenseTypeCode = "011";
+                    break;
+
+                case "Visa":
+                    _expenseTypeCode = "012";
+                    break;
+
+                case "Air Ticket":
+                    _expenseTypeCode = "003";
+                    break;
+
+                case "Check In Services":
+                    _expenseTypeCode = "022";
+                    break;
+
+                case "Pick Up":
+                    _expenseTypeCode = "023";
+                    break;
+
+                case "SPA":
+                    _expenseTypeCode = "017";
+                    break;
+
+                case "Leading":
+                    _expenseTypeCode = "020";
+                    break;
+
+                case "Room":
+                    _expenseTypeCode = "013";
+                    break;
+
+                case "Restaurant":
+                    _expenseTypeCode = "REST";
+                    break;
+
+                default:
+                    _expenseTypeCode = "0";
+                    break;
+            }
+            if (ExpenseTypeResultLst != null && ExpenseTypeResultLst.Count > 0) {
+                var _expenseType = ExpenseTypeResultLst.FirstOrDefault(e => e.wCode == _expenseTypeCode);
+                if (_expenseType != null)
+                    ExpenseTypeId = _expenseType.RowID;
+
+                if (ExpenseTypeLst != null && ExpenseTypeLst.Count > 0 && _expenseType != null && _expenseType.RowID > 0) {
+                    ExpenseTypeOption = ExpenseTypeLst.Where(obj => obj.Key == _expenseType.RowID.ToString()).FirstOrDefault();
                 }
             }
         }
@@ -2026,281 +2164,6 @@ namespace CRM.Share.ViewModel.UserControls {
                 IsVoucherDeleteVisibility = true;
             }
         }
-
-        private bool CheckChanges() {
-            bool isDirty = false;
-            isDirty = UcStrCounterAndAccountVM.CheckChange();
-            if (isDirty)
-                return isDirty;
-
-            // check booking Details
-            isDirty = CheckBookingDetailChanges();
-            if (isDirty)
-                return isDirty;
-
-            // check Voucher Details
-            isDirty = CheckVoucherChanges();
-            if (isDirty)
-                return isDirty;
-
-            return isDirty;
-        }
-
-        private bool CheckVoucherChanges() {
-            // Voucher check
-            if (__oldVoucherLstData != null && VoucherLstData != null && __oldVoucherLstData.Count != VoucherLstData.Count)
-                return true;
-            return false;
-        }
-
-        private bool CheckBookingDetailChanges() {
-            if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.RowID != AdditionalExpensesModel.pAdditionalExpensesDetails.RowID)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wCancelReason != AdditionalExpensesModel.pAdditionalExpensesDetails.wCancelReason)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wTravelAgencyRid != AdditionalExpensesModel.pAdditionalExpensesDetails.wTravelAgencyRid)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wOtherReason != AdditionalExpensesModel.pAdditionalExpensesDetails.wOtherReason)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wCost != AdditionalExpensesModel.pAdditionalExpensesDetails.wCost)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wCurrcode != Currency)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wExpAmt != ExpAmount)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wExpenseSubtype != ExpenseSubTypeId)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wExpenseType != ExpenseTypeId)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wIsUseBlackCard != AdditionalExpensesModel.pAdditionalExpensesDetails.wIsUseBlackCard)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wOrderNo != AdditionalExpensesModel.pAdditionalExpensesDetails.wOrderNo)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wPaymentMethod != PaymentMethod)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wReceiptNo != AdditionalExpensesModel.pAdditionalExpensesDetails.wReceiptNo)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wRemarks != AdditionalExpensesModel.pAdditionalExpensesDetails.wRemarks)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wSeqNo != AdditionalExpensesModel.pAdditionalExpensesDetails.wSeqNo)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wBookingStatus != ExpenseStatusId)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wTotalAmt != TotalAmoumt)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wSpaRid != AdditionalExpensesModel.pAdditionalExpensesDetails.wSpaRid)
-                return true;
-            else if (__oldAdditionalExpensesData.pAdditionalExpensesDetails.wRestaurantRid != AdditionalExpensesModel.pAdditionalExpensesDetails.wRestaurantRid)
-                return true;
-            return false;
-        }
-
-        #endregion Functions
-
-        #region public functions
-
-        public void RefreshAdditionalExpensesDtlModel(AdditionalExpensesModel additionalExpensesModel) {
-            if (AdditionalExpensesModel == null) {
-                AdditionalExpensesModel = new AdditionalExpensesModel();
-            }
-            AdditionalExpensesModel = additionalExpensesModel;
-        }
-
-        #endregion public functions
-
-        #region Additional Service Counter
-
-        private void EnableServiceCounterField() {
-            //Service Counter Fields
-            IsEnable = true;
-            UcStrCounterAndAccountVM.IsEnable = true;
-            UcStrCounterAndAccountVM.IsEnableClientReqDetail = true;
-            UcStrCounterAndAccountVM.IsEnableActReqDetail = true;
-            UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = true;
-            UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true;
-            UcStrCounterAndAccountVM.IsAccReqEnable = true;
-            UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = true;
-            UcStrCounterAndAccountVM.IsAsstBookerEnable = true;
-            UcStrCounterAndAccountVM.IsAsstBookerPhoneEnable = true;
-            UcStrCounterAndAccountVM.IsClientReqEnable = true;
-            UcStrCounterAndAccountVM.IsDebitClientEnable = true;
-            UcStrCounterAndAccountVM.IsDeptReqEnable = true;
-            UcStrCounterAndAccountVM.IsStaffReqEnable = true;
-            UcStrCounterAndAccountVM.IsOwnerEnable = true;
-            UcStrCounterAndAccountVM.IsUpdate = false;
-        }
-
-        private void SetAdditionalExpensesServiceCounter() {
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAccountRequested = UcStrCounterAndAccountVM.wAccountRequested;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitStrCounter = UcStrCounterAndAccountVM.wDebitStrCounter;
-
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAssistantBooker = UcStrCounterAndAccountVM.ComboText;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAssistantBookerPhn = UcStrCounterAndAccountVM.wAssistantBookerPhn;
-
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitAccount = UcStrCounterAndAccountVM.wDebitAccount;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitAccountName = UcStrCounterAndAccountVM.wDebitAccountName;
-
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wClientRequested = UcStrCounterAndAccountVM.wClientRequested;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wClientRequestedName = UcStrCounterAndAccountVM.wClientRequestedName;
-
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitClientAccount = UcStrCounterAndAccountVM.wDebitClientAccount;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitClientAccountName = UcStrCounterAndAccountVM.wDebitClientAccountName;
-
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDepartmentRequested = UcStrCounterAndAccountVM.wDepartmentRequested;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wReqStrCounter = UcStrCounterAndAccountVM.wReqStrCounter;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffRequested = UcStrCounterAndAccountVM.wStaffRequested;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffRequestedName = UcStrCounterAndAccountVM.wStaffRequestedName;
-
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAgentCode1 = UcStrCounterAndAccountVM.UcAgentVM.wAgentCode;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAgentCode2 = UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAgentCName1 = UcStrCounterAndAccountVM.UcAgentVM.wAgentCName;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAgentCName2 = UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName;
-
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate = UcDebitDateVM.wDebitDate;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid;//UcStrCounterAndAccountVM.wEventCodeRid;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
-
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDeptFollwedCd = UcStrCounterAndAccountVM.wDeptFollwedCd;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffTelephone = UcStrCounterAndAccountVM.wStaffTelephone;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wOwnerAuthTelephone = UcStrCounterAndAccountVM.wOwnerAuthTelephone;
-            AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wAsstBookerEmail = UcStrCounterAndAccountVM.wAsstBookerEmail;
-        }
-
-        #endregion Additional Service Counter
-
-        #region Display room booking related section
-
-        private bool __isShowRoomBookingRelatedSection;
-
-        public bool IsShowRoomBookingRelatedSection {
-            get {
-                return __isShowRoomBookingRelatedSection;
-            }
-            set {
-                Set(() => IsShowRoomBookingRelatedSection, ref __isShowRoomBookingRelatedSection, value);
-            }
-        }
-
-        private string __roomNo;
-
-        public string RoomNo {
-            get {
-                return __roomNo;
-            }
-            set {
-                Set(() => RoomNo, ref __roomNo, value);
-            }
-        }
-
-        private string __checkInDate;
-
-        public string CheckInDate {
-            get {
-                return __checkInDate;
-            }
-            set {
-                Set(() => CheckInDate, ref __checkInDate, value);
-            }
-        }
-
-        private string __checkOutDate;
-
-        public string CheckOutDate {
-            get {
-                return __checkOutDate;
-            }
-            set {
-                Set(() => CheckOutDate, ref __checkOutDate, value);
-            }
-        }
-
-        #endregion Display room booking related section
-
-        #region Related Document
-
-        private UcDocumentLstViewModel __ucDocumentLstViewModel;
-
-        public UcDocumentLstViewModel UcDocumentLstViewModel {
-            get {
-                if (__ucDocumentLstViewModel == null) {
-                    __ucDocumentLstViewModel = new UcDocumentLstViewModel(__shareRepository);
-                    __ucDocumentLstViewModel.PropertyChanged += __ucDocumentLstViewModel_PropertyChanged;
-                }
-
-                return __ucDocumentLstViewModel;
-            }
-        }
-
-        private void __ucDocumentLstViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            RaisePropertyChanged("UcDocumentLstViewModel" + "_" + e.PropertyName);
-        }
-
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
-            get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstViewModel.GetDocumentByRefTableRt); }
-        }
-
-        #endregion Related Document
-
-        #region ControlEnable
-
-        private bool __isucCounterEnable = true;
-
-        public bool IsucCounterEnable {
-            get { return this.__isucCounterEnable; }
-            set {
-                Set(() => IsucCounterEnable, ref __isucCounterEnable, value);
-            }
-        }
-
-        private bool __isBookingEnable = true;
-
-        public bool IsBookingEnable {
-            get { return this.__isBookingEnable; }
-            set {
-                Set(() => IsBookingEnable, ref __isBookingEnable, value);
-            }
-        }
-
-        private bool __isRelatedBookingEnable = true;
-
-        public bool IsRelatedBookingEnable {
-            get { return this.__isRelatedBookingEnable; }
-            set {
-                Set(() => IsRelatedBookingEnable, ref __isRelatedBookingEnable, value);
-            }
-        }
-
-        private bool __isVoucherInfoEnable = true;
-
-        public bool IsVoucherInfoEnable {
-            get { return this.__isVoucherInfoEnable; }
-            set {
-                Set(() => IsVoucherInfoEnable, ref __isVoucherInfoEnable, value);
-            }
-        }
-
-        private bool __isRelatedDocumentEnable = true;
-
-        public bool IsRelatedDocumentEnable {
-            get { return this.__isRelatedDocumentEnable; }
-            set {
-                Set(() => IsRelatedDocumentEnable, ref __isRelatedDocumentEnable, value);
-            }
-        }
-
-        private bool __isBookingRelatedExpTranEnable = true;
-
-        public bool IsBookingRelatedExpTranEnable {
-            get { return this.__isBookingRelatedExpTranEnable; }
-            set {
-                Set(() => IsBookingRelatedExpTranEnable, ref __isBookingRelatedExpTranEnable, value);
-            }
-        }
-
-
-        #endregion ControlEnable
+        #endregion PUBLIC FUNCTIONS
     }
 }

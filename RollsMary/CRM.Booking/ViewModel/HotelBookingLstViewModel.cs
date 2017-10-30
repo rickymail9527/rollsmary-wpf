@@ -292,14 +292,14 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            LoadHotelDetails();
+            LoadData();
             base.Preload();
         }
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bRowID = -1, bData = null, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
             CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.INSERT);
-            LoadHotelDetails();
+            LoadData();
             base.Run_AddCommand();
         }
 
@@ -318,7 +318,7 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            LoadHotelDetails();
+            LoadData();
             //Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
@@ -346,17 +346,17 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadHotelDetails();
+                    LoadData();
                     break;
             }
         }
         #endregion EVENTS
 
         #region ASYNC CALLS
-        private async void LoadHotelDetails() {
+        private async void LoadData() {
             this.IsBusy = true;
 
-            var list = await this.LoadHotelDetails(UcPagerVM.PageNum, UcPagerVM.PageSize);
+            var list = await this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 HotelBookingDetailsResult = new ObservableCollection<GetBookingHotelLstResult>(list);
                 __UcPagerVM.RecordCount = HotelBookingDetailsResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
@@ -373,7 +373,7 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = false;
         }
 
-        private async Task<GetBookingHotelLstResult[]> LoadHotelDetails(int pageNum, int pageSize) {
+        private async Task<GetBookingHotelLstResult[]> LoadData(int pageNum, int pageSize) {
             GetBookingHotelLstRt request = new GetBookingHotelLstRt() {
                 pRefNo = __refNoKey,
                 pRegion = __regionKey,
@@ -412,7 +412,7 @@ namespace CRM.Booking.ViewModel {
         public async override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
 
-            var list = await this.LoadHotelDetails(1, int.MaxValue);
+            var list = await this.LoadData(1, int.MaxValue);
             if (list?.Any() == true) {
                 ExportToExcel.ExportFromListView<GetBookingHotelLstResult>(pListView as ListView, list);
             }
@@ -433,7 +433,7 @@ namespace CRM.Booking.ViewModel {
             hotelRequestResult.RowID = result.wHotelRequestRid.GetValueOrDefault(-1);
             ModelBase _param = new ModelBase() { bRowID = result.wBookingHotelRid, bData = hotelRequestResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
             CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.UPDATE);
-            LoadHotelDetails();
+            LoadData();
         }
 
         private void GetFilterResult(bool pIsInit) {

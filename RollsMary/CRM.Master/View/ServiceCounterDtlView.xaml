@@ -7,16 +7,16 @@
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ignore="http://www.ignore.com"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:providers="clr-namespace:CRM.Master.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
-    xmlns:editors="http://wpfcontrols.com/"
-    xmlns:providers="clr-namespace:CRM.Master.Provider"
     mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
@@ -24,12 +24,12 @@
                 <ResourceDictionary.MergedDictionaries>
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
-                <providers:EvenCodeRegionSuggestionProvider x:Key="EvenCodeRegionSuggestionProvider"/>
-                <providers:RollexCompRegionSuggestionProvider x:Key="RollexCompRegionSuggestionProvider"/>
-                <providers:HotelCodeSuggestionProvider x:Key="HotelCodeSuggestionProvider"/>
+                <providers:EvenCodeRegionSuggestionProvider x:Key="EvenCodeRegionSuggestionProvider" />
+                <providers:RollexCompRegionSuggestionProvider x:Key="RollexCompRegionSuggestionProvider" />
+                <providers:HotelCodeSuggestionProvider x:Key="HotelCodeSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
-                        <TextBlock Text="{Binding Path=Title}"></TextBlock>
+                        <TextBlock Text="{Binding Path=Title}" />
                     </Grid>
                 </DataTemplate>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
@@ -70,30 +70,32 @@
                         <StackPanel Margin="10,0,0,0" Orientation="Vertical">
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wCode}" />
-                                        <Run Foreground="Red" Text="*" />
+                                    <Run Text="{x:Static lang:Lang.wCode}" />
+                                    <Run Foreground="Red" Text="*" />
                                 </TextBlock>
                                 <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding ServiceCounterResultData.wCode,StringFormat='#,#'.}" />
 
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wName}" />
-                                        <Run Foreground="Red" Text="*" />
+                                    <Run Text="{x:Static lang:Lang.wName}" />
+                                    <Run Foreground="Red" Text="*" />
                                 </TextBlock>
                                 <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding ServiceCounterResultData.wName,StringFormat='#,#'.}" />
                             </StackPanel>
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wSmsRoomID}" />
+                                    <Run Text="{x:Static lang:Lang.wSmsRoomID}" />
                                 </TextBlock>
-                                <ComboBox Margin="5,0,0,0" Width="220"
-                                        DisplayMemberPath="Title"
-                                        ItemsSource="{Binding RoomsIDLst}"
-                                        SelectedValue="{Binding ServiceCounterResultData.wSmsRoomID, Mode=TwoWay}"
-                                        SelectedValuePath="Key"/>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding RoomsIDLst}"
+                                    SelectedValue="{Binding ServiceCounterResultData.wSmsRoomID, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
 
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wRollexCompNo}" />
-                                        <Run Foreground="Red" Text="*" />
+                                    <Run Text="{x:Static lang:Lang.wRollexCompNo}" />
+                                    <Run Foreground="Red" Text="*" />
                                 </TextBlock>
                                 <!--<ComboBox Margin="5,0,0,0" Width="220"
                                         DisplayMemberPath="Title"
@@ -101,26 +103,30 @@
                                         SelectedValue="{Binding ServiceCounterResultData.wRollexCompNo, Mode=TwoWay}"
                                         SelectedValuePath="Key"
                                         IsEditable="True" IsTextSearchEnabled="True"/>-->
-                                <editors:AutoCompleteTextBox HorizontalAlignment="Left"                                                                         
-                                                                         Watermark=""
-                                                                         Text=""
-                                                                         MaxLength="50"                         
-                                                                         CharacterCasing="Upper"
-                                                                         DisplayMember="Title"
-                                                                         Height="26"
-                                                                         Width="220"                                                                     
-                                                                         Provider="{StaticResource ResourceKey=RollexCompRegionSuggestionProvider}"
-                                                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                                                         >
+                                <editors:AutoCompleteTextBox
+                                    Width="220"
+                                    Height="26"
+                                    HorizontalAlignment="Left"
+                                    CharacterCasing="Upper"
+                                    DisplayMember="Title"
+                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                    MaxLength="50"
+                                    Provider="{StaticResource ResourceKey=RollexCompRegionSuggestionProvider}"
+                                    Text=""
+                                    Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
-                                        <Binding Path="SelectedRollexComp" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True"/>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            Path="SelectedRollexComp"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True" />
                                     </editors:AutoCompleteTextBox.SelectedItem>
                                 </editors:AutoCompleteTextBox>
                             </StackPanel>
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wRegion}" />
-                                        <Run Foreground="Red" Text="*" />
+                                    <Run Text="{x:Static lang:Lang.wRegion}" />
+                                    <Run Foreground="Red" Text="*" />
                                 </TextBlock>
                                 <!--<ComboBox Margin="5,0,0,0" Width="220"
                                         DisplayMemberPath="Title"
@@ -128,93 +134,110 @@
                                         SelectedValue="{Binding ServiceCounterResultData.wRegion, Mode=TwoWay}"
                                         SelectedValuePath="Key"
                                         IsEditable="True" IsTextSearchEnabled="True"/>-->
-                                <editors:AutoCompleteTextBox HorizontalAlignment="Left"                                                                         
-                                                                         Watermark=""
-                                                                         Text=""
-                                                                         MaxLength="50"                         
-                                                                         CharacterCasing="Upper"
-                                                                         DisplayMember="Title"
-                                                                         Height="26"
-                                                                         Width="220"                                                                     
-                                                                         Provider="{StaticResource ResourceKey=EvenCodeRegionSuggestionProvider}"
-                                                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                                                         >
+                                <editors:AutoCompleteTextBox
+                                    Width="220"
+                                    Height="26"
+                                    HorizontalAlignment="Left"
+                                    CharacterCasing="Upper"
+                                    DisplayMember="Title"
+                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                    MaxLength="50"
+                                    Provider="{StaticResource ResourceKey=EvenCodeRegionSuggestionProvider}"
+                                    Text=""
+                                    Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
-                                        <Binding Path="SelectedRegion" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True"/>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            Path="SelectedRegion"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True" />
                                     </editors:AutoCompleteTextBox.SelectedItem>
                                 </editors:AutoCompleteTextBox>
 
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wDefaultHotelCode}" />
+                                    <Run Text="{x:Static lang:Lang.wDefaultHotelCode}" />
                                 </TextBlock>
                                 <!--<ComboBox Margin="5,0,0,0" Width="220"
                                         DisplayMemberPath="Title"
                                         ItemsSource="{Binding HotelCodeLst}"
                                         SelectedValue="{Binding ServiceCounterResultData.wDefaultHotelCode, Mode=TwoWay}"
                                         SelectedValuePath="Key"/>-->
-                                <editors:AutoCompleteTextBox HorizontalAlignment="Left"                                                                         
-                                                                         Watermark=""
-                                                                         Text=""
-                                                                         MaxLength="50"                         
-                                                                         CharacterCasing="Upper"
-                                                                         DisplayMember="Title"
-                                                                         Height="26"
-                                                                         Width="220"                                                                     
-                                                                         Provider="{StaticResource ResourceKey=HotelCodeSuggestionProvider}"
-                                                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                                                         >
+                                <editors:AutoCompleteTextBox
+                                    Width="220"
+                                    Height="26"
+                                    HorizontalAlignment="Left"
+                                    CharacterCasing="Upper"
+                                    DisplayMember="Title"
+                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                    MaxLength="50"
+                                    Provider="{StaticResource ResourceKey=HotelCodeSuggestionProvider}"
+                                    Text=""
+                                    Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
-                                        <Binding Path="SelectedHotelCode" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True"/>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            Path="SelectedHotelCode"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True" />
                                     </editors:AutoCompleteTextBox.SelectedItem>
                                 </editors:AutoCompleteTextBox>
                             </StackPanel>
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wCurrCode}" />
-                                        <Run Foreground="Red" Text="*" />
+                                    <Run Text="{x:Static lang:Lang.wCurrCode}" />
+                                    <Run Foreground="Red" Text="*" />
                                 </TextBlock>
-                                <ComboBox Margin="5,0,0,0" Width="220"
-                                        DisplayMemberPath="Title"
-                                        ItemsSource="{Binding CurrencyLst}"
-                                        SelectedValue="{Binding ServiceCounterResultData.wCurrCode, Mode=TwoWay}"
-                                        SelectedValuePath="Key"/>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding CurrencyLst}"
+                                    SelectedValue="{Binding ServiceCounterResultData.wCurrCode, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
 
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
                                 <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding ServiceCounterResultData.wRemark, Mode=TwoWay}" />
                             </StackPanel>
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wStatus}" />
-                                        <Run Foreground="Red" Text="*" />
+                                    <Run Text="{x:Static lang:Lang.wStatus}" />
+                                    <Run Foreground="Red" Text="*" />
                                 </TextBlock>
-                                <ComboBox Margin="5,0,0,0" Width="220"
-                                        DisplayMemberPath="Title"
-                                        ItemsSource="{Binding StatusLst}"
-                                        SelectedValue="{Binding ServiceCounterResultData.wStatus, Mode=TwoWay}"
-                                        SelectedValuePath="Key"/>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding StatusLst}"
+                                    SelectedValue="{Binding ServiceCounterResultData.wStatus, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wSeqNo}" />
-                                        <Run Foreground="Red" Text="*" />
+                                    <Run Text="{x:Static lang:Lang.wSeqNo}" />
+                                    <Run Foreground="Red" Text="*" />
                                 </TextBlock>
                                 <b:TextBoxEx
-                                        RegularText="[0-9]"
-                                        Style="{StaticResource TextBoxDerivedStyle}"
-                                        Text="{Binding SequenceNo, Mode=TwoWay, TargetNullValue=''}" />
+                                    RegularText="[0-9]"
+                                    Style="{StaticResource TextBoxDerivedStyle}"
+                                    Text="{Binding SequenceNo, Mode=TwoWay, TargetNullValue=''}" />
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
                             </StackPanel>
                         </StackPanel>
                         <!--  Updated By User Control  -->
-                        <DockPanel DockPanel.Dock="Top" Margin="10,2,10,0">
-                            <TextBlock DockPanel.Dock="Top" 
-                                            FontWeight="Bold"
-                                            Margin="10,0,0,0"
-                                            Style="{StaticResource TextStyle_Data}"
-                                            Text="{x:Static lang:Lang.wCreateDate}" />
-                            <Border DockPanel.Dock="Top" 
-                                            Width="auto"
-                                            Margin="10,5,0,0"
-                                            BorderBrush="Black"
-                                            BorderThickness="1" />
-                            <ucShare:UcUpdatedbyView DockPanel.Dock="Top" DataContext="{Binding UcUpdatedbyVM}" />
+                        <DockPanel Margin="10,2,10,0" DockPanel.Dock="Top">
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                DockPanel.Dock="Top"
+                                FontWeight="Bold"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wCreateDate}" />
+                            <Border
+                                Width="auto"
+                                Margin="10,5,0,0"
+                                BorderBrush="Black"
+                                BorderThickness="1"
+                                DockPanel.Dock="Top" />
+                            <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" DockPanel.Dock="Top" />
                         </DockPanel>
                     </DockPanel>
                     <DockPanel Margin="10,10,10,5" IsEnabled="{Binding IsActive}">
@@ -225,7 +248,10 @@
                                     FontWeight="Bold"
                                     Style="{StaticResource TextStyle_Data}"
                                     Text="{x:Static lang:Lang.wDepartmentContact}" />
-                                <Button HorizontalAlignment="Right" Command="{Binding AddContactDetailCmd}" Style="{StaticResource GridAddButton}" />
+                                <Button
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding AddContactDetailCmd}"
+                                    Style="{StaticResource GridAddButton}" />
                             </Grid>
                             <Border BorderBrush="Black" BorderThickness="0,2,0,0">
                                 <b:ListViewEx
@@ -246,13 +272,13 @@
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
                                                             <Button
-                                                        Command="{Binding Path=DataContext.editServiceCounterContact, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                                Command="{Binding Path=DataContext.editServiceCounterContact, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                             <Button
-                                                        Command="{Binding Path=DataContext.removeServiceCounterContact, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                                Command="{Binding Path=DataContext.removeServiceCounterContact, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>

@@ -12,7 +12,6 @@ namespace RollsMary.Data.Helpers {
 
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
 
-
         public void Ipad3Bo_PostAgentPasswordAction(Ipad3Bo_PostAgentPasswordActionModel _request, ref int? pErrCode, ref string pErrMsg) {
             string _res = string.Empty;
             string _syncURL = string.Empty;
@@ -369,7 +368,6 @@ namespace RollsMary.Data.Helpers {
             }
         }
 
-
         public class IPAD3BO_ApiResponseObj {
             public int code { get; set; }
             public string message { get; set; }
@@ -432,6 +430,7 @@ namespace RollsMary.Data.Helpers {
 
             return _rtn;
         }
+
 
         public string ConvertErrMsg(string pErrMsg, string pPath) {
             if (pErrMsg.Contains("The operation has timed") ||

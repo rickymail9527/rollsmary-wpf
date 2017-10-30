@@ -2189,7 +2189,11 @@ namespace RollsMary.Core.ViewModel {
                                     }, pMessage.pRtnToken);
                                 }
                             } else {
-                                PopupBaseWindowView_Manual _Popup = new PopupBaseWindowView_Manual();
+                                Window _Popup;
+                                if (pMessage.IsPopupCustomTitleBar)
+                                    _Popup = new PopupBaseCustomWindow();
+                                else
+                                    _Popup = new PopupBaseWindowView_Manual();
                                 Messenger.Default.Send(new PopupBindingMessage() {
                                     pView = _view,
                                     pWindow = _Popup,
@@ -2198,7 +2202,8 @@ namespace RollsMary.Core.ViewModel {
                                     IsPopupButton = pMessage.IsPopupButton,
                                     IsFullScreen = pMessage.IsPopupFullScreen,
                                     pScrollBarVisibility = pMessage.pScrollBarVisibility,
-                                    pActionType = pMessage.pActionType
+                                    pActionType = pMessage.pActionType,
+                                    pTitleBarText = pMessage.pTitleBarText
                                 });
 
                                 for (int i = 2; i <= Application.Current.Windows.Count; i++) {

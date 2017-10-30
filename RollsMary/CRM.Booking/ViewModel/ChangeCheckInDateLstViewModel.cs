@@ -19,7 +19,9 @@ using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-    class ChangeCheckInDateLstViewModel : ViewModelBase {
+
+    internal class ChangeCheckInDateLstViewModel : ViewModelBase {
+        #region CLEANUP
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
@@ -32,22 +34,79 @@ namespace CRM.Booking.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ChangeCheckInDateLstViewModel>(TypeKey);
             /**************************************************************/
         }
-        #region private properties
-        private IBookingRepository __repository;
-        #endregion
+        #endregion CLEANUP
 
-        #region Constructor
+        #region PRIVATE VARIABLES
+        private IBookingRepository __repository;
+        #endregion PRIVATE VARIABLES
+
+        #region CONSTRUCTOR
         public ChangeCheckInDateLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
         }
-        #endregion
+        #endregion CONSTRUCTOR
 
-        #region public properties
+        #region PROPERTY
+        private ICommand __editDetail;
+        public ICommand EditDetail {
+            get {
+                if (__editDetail == null) {
+                    __editDetail = new RelayCommand<object>((param) => EditDetails(param));
+                }
+                return __editDetail;
+            }
+        }
+
+        private ICommand __sendSMS;
+        public ICommand sendSMS {
+            get {
+                if (__sendSMS == null)
+                    __sendSMS = new RelayCommand<object>((param) => SendSMS(param));
+
+                return __sendSMS;
+            }
+        }
 
         private ObservableCollection<GetHotelChangeCheckInListResult> __hotelChangeCheckInDateData;
         public ObservableCollection<GetHotelChangeCheckInListResult> HotelChangeCheckInDateData {
             get { return __hotelChangeCheckInDateData; }
             set { Set(() => HotelChangeCheckInDateData, ref __hotelChangeCheckInDateData, value); }
+        }
+
+        private ObservableCollection<Option> __actionList;
+        public ObservableCollection<Option> ActionList {
+            get { return this.__actionList; }
+            set {
+                Set(() => ActionList, ref __actionList, value);
+                RaisePropertyChanged("ActionList");
+            }
+        }
+
+        //Search Panel Binding
+        private SearchPanelViewModel __spvm;
+
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (__spvm == null) {
+                    __spvm = new SearchPanelViewModel(this.FunctionCd);
+                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
+
+                    ActionList = Helper.Utils.GetLookupList("HOTEL_BOOKING_ACTION", true, false);
+
+                    __spvm.SearchPanelModel.Add(
+                       new SearchPanelModel {
+                           pControl = SearchControl.UcList1,
+                           pUcList_ItemListName = Lang.wAction,
+                           pVisibility = true,
+                           pSeq = 1,
+                           pParentPanel = ParentPanel.NormalPanel,
+                           pUcList_ItemList = ActionList.ToList(),
+                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                           pUcList_ShowType = UcListShowType.ComboBox
+                       });
+                }
+                return __spvm;
+            }
         }
 
         private UcPagerViewModel __ucPagerVM;
@@ -62,98 +121,13 @@ namespace CRM.Booking.ViewModel {
                 return __ucPagerVM;
             }
         }
+        #endregion PROPERTY
 
-        #endregion
-
-        #region Commands
-
-        public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            LoadData();
-            base.Run_ResetCommand();
-        }
-
+        #region OVERRIDE FUNCTIONS
         public override bool Before_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
 
             return base.Before_SearchCommand();
-        }
-
-        public override void Run_SearchCommand() {
-            __ucPagerVM.PageNum = 1;
-            //LoadData(); This command is run inside __UcPagerVM Property Changed.
-            base.Run_SearchCommand();
-        }
-
-
-        #endregion
-
-        #region Send SMS
-        private ICommand __sendSMS;
-        public ICommand sendSMS {
-            get {
-                if (__sendSMS == null)
-                    __sendSMS = new RelayCommand<object>((param) => SendSMS(param));
-
-                return __sendSMS;
-            }
-        }
-        private void SendSMS(object pRecord) {
-            try {
-                GetHotelChangeCheckInListResult result = pRecord as GetHotelChangeCheckInListResult;
-                // Send SMS
-                RollsMary.Share.Models.SMS.SetSMSPreviewModel _smsPreviewModel = new RollsMary.Share.Models.SMS.SetSMSPreviewModel();
-                // Assume Counter to get Key and Early Check In as Default Action
-
-                // SMS ==> Early Check -in, Early Check-out, Late Check-in and Extend 
-                // wAction == "ECI" || wAction == "ECO" || wAction == "LC" || wAction == "EX")
-                string _action = "ECI";
-                if (result.wAction=="ECI" || result.wAction == "ECO" || result.wAction == "LC" || result.wAction == "EX") {
-                    _action = result.wAction;
-                }
-                _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_COUNTERCOLLECTKEY_" + _action;
-                CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
-                    bData = _smsPreviewModel,
-                    bPageActionType = SMSTemplateType.SMS_CRM_HOTELCHANGE,
-                    bRowID = result.RowID,
-                    bRefNo = "SMS_CRM_HOTELCHANGE"
-                }, true);
-                //-----------------------------------------------------------------
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Room Change Check In Date Booking", ex.Message));
-            } 
-        }
-        #endregion
-
-        #region Edit Command
-        private ICommand __editDetail;
-        public ICommand EditDetail {
-            get {
-                if (__editDetail == null) {
-                    __editDetail = new RelayCommand<object>((param) => EditDetails(param));
-                }
-                return __editDetail;
-            }
-        }
-
-        private void EditDetails(object pRecord) {
-            GetHotelChangeCheckInListResult result = pRecord as GetHotelChangeCheckInListResult;
-            ModelBase _param = new ModelBase() { bRowID = result.wRoomBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.CHANGECHECKINDATEDTL };
-            CreatePopup(typeof(ChangeCheckinDateDtlView), "", _param, true, ActionType.UPDATE);
-            LoadData();
-        }
-
-        #endregion
-
-        #region public function
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.CHANGECHECKINDATELST;
-            ModuleTitle = "CHANGECHECKINDATELST";
-            TitleName = Lang.typeCHANGECHECKINDATELST_Core;
-            base.Set_ViewModel();
         }
 
         public override void Preload() {
@@ -166,21 +140,42 @@ namespace CRM.Booking.ViewModel {
             base.Preload();
         }
 
-        public async override void Run_ListViewExportAllCommand(object pListView) {
-            this.IsBusy = true;
-
-            var list = await this.LoadData(1, int.MaxValue);
-            if (list?.Any() == true) {
-                ExportToExcel.ExportFromListView<GetHotelChangeCheckInListResult>(pListView as ListView, list);
+        public override void Run_ResetCommand() {
+            if (__spvm != null) {
+                __spvm.Reset();
             }
-
-            base.Run_ListViewExportAllCommand(pListView);
-
-            this.IsBusy = false;
+            LoadData();
+            base.Run_ResetCommand();
         }
-        #endregion
 
-        #region Function
+        public override void Run_SearchCommand() {
+            __ucPagerVM.PageNum = 1;
+            //LoadData(); This command is run inside __UcPagerVM Property Changed.
+            base.Run_SearchCommand();
+        }
+
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.CHANGECHECKINDATELST;
+            ModuleTitle = "CHANGECHECKINDATELST";
+            TitleName = Lang.typeCHANGECHECKINDATELST_Core;
+            base.Set_ViewModel();
+        }
+        #endregion OVERRIDE FUNCTIONS
+
+        #region EVENTS
+        private void _ucPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    LoadData();
+                    break;
+            }
+        }
+        #endregion EVENTS
+
+        #region ASYNC CALLS
         private async void LoadData() {
             var list = await this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize);
             if (list?.Any() == true) {
@@ -275,59 +270,54 @@ namespace CRM.Booking.ViewModel {
 
             return null;
         }
-        #endregion
 
-        #region UC
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
 
-        private ObservableCollection<Option> __actionList;
-        public ObservableCollection<Option> ActionList {
-            get { return this.__actionList; }
-            set {
-                Set(() => ActionList, ref __actionList, value);
-                RaisePropertyChanged("ActionList");
+            var list = await this.LoadData(1, int.MaxValue);
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetHotelChangeCheckInListResult>(pListView as ListView, list);
             }
+
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
+        #endregion ASYNC CALLS
+
+        #region PRIVATE FUNCTIONS
+        private void EditDetails(object pRecord) {
+            GetHotelChangeCheckInListResult result = pRecord as GetHotelChangeCheckInListResult;
+            ModelBase _param = new ModelBase() { bRowID = result.wRoomBookingRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.CHANGECHECKINDATEDTL };
+            CreatePopup(typeof(ChangeCheckinDateDtlView), "", _param, true, ActionType.UPDATE);
+            LoadData();
         }
 
-        //Search Panel Binding
-        private SearchPanelViewModel __spvm;
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
-                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
+        private void SendSMS(object pRecord) {
+            try {
+                GetHotelChangeCheckInListResult result = pRecord as GetHotelChangeCheckInListResult;
+                // Send SMS
+                RollsMary.Share.Models.SMS.SetSMSPreviewModel _smsPreviewModel = new RollsMary.Share.Models.SMS.SetSMSPreviewModel();
+                // Assume Counter to get Key and Early Check In as Default Action
 
-                    ActionList = Helper.Utils.GetLookupList("HOTEL_BOOKING_ACTION", true, false);
-
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList1,
-                           pUcList_ItemListName = Lang.wAction,
-                           pVisibility = true,
-                           pSeq = 1,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = ActionList.ToList(),
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
-
+                // SMS ==> Early Check -in, Early Check-out, Late Check-in and Extend
+                // wAction == "ECI" || wAction == "ECO" || wAction == "LC" || wAction == "EX")
+                string _action = "ECI";
+                if (result.wAction == "ECI" || result.wAction == "ECO" || result.wAction == "LC" || result.wAction == "EX") {
+                    _action = result.wAction;
                 }
-                return __spvm;
+                _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_COUNTERCOLLECTKEY_" + _action;
+                CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
+                    bData = _smsPreviewModel,
+                    bPageActionType = SMSTemplateType.SMS_CRM_HOTELCHANGE,
+                    bRowID = result.RowID,
+                    bRefNo = "SMS_CRM_HOTELCHANGE"
+                }, true);
+                //-----------------------------------------------------------------
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Room Change Check In Date Booking", ex.Message));
             }
         }
-
-        #endregion
-
-        #region UcPagerVM
-        void _ucPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    LoadData();
-                    break;
-            }
-        }
-
-        #endregion
+        #endregion PRIVATE FUNCTIONS
     }
 }

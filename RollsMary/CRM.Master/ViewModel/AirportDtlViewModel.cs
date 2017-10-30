@@ -278,10 +278,14 @@ namespace CRM.Master.ViewModel {
 
         #region CloseCommand
         public override bool Before_CloseCommand() {
-            //if (!IsDirty) {
-            //    IsDirty = CompareAirportDtl();
-            //}
-            return base.Before_CloseCommand();
+            if (!IsDirty) {
+                IsDirty = CompareAirportDtl();
+            }
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
 

@@ -665,6 +665,10 @@ namespace RollsMary.Data.Infos {
                 case "RMDWINLOSSRPT":
                     _rpt = new ExRptMDWinLoss(__valCollect);
                     break;
+                // MD - 殺數報表V2 RMDWINLOSSRPTV2
+                case "RMDWINLOSSRPTV2":
+                    _rpt = new ExRptMDWinLossV2(__valCollect);
+                    break;
                 // MD - 客戶數據表 
                 case "RAGENTDATARPT":
                     _rpt = new ExRptAgentData(__valCollect);

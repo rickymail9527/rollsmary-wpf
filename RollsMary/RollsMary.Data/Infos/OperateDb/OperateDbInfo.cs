@@ -3681,6 +3681,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                             wIDNationality="",
                             wEliteCodeIn="",
                             wIsBlackList='N'
+
                         } };
 
                         _pXMLStr = Transform.ToXML<GetCustomerResult>(_customer).InnerXml;

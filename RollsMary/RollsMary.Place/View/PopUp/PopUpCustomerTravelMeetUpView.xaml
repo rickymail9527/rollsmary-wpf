@@ -11,6 +11,8 @@
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         
         mc:Ignorable="d ignore"  d:DesignHeight="1000"
     d:DesignWidth="1100">
@@ -29,61 +31,79 @@
 
                 </Style>
 
+                <Style x:Key="ListBoxItemPlaceTypeStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                    <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=IsSelected}" />
+                    <Setter Property="Background" Value="#838383" />
+                    <Setter Property="FontSize" Value="16" />
+                    <Setter Property="Foreground" Value="White" />
+                    <Setter Property="MinWidth" Value="100" />
+
+
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="true">
+                            <Setter Property="Background" Value="#347bcc" />
+
+                        </Trigger>
+
+                    </Style.Triggers>
+
+                </Style>
+
             </StackPanel.Resources>
-            <StackPanel Orientation="Vertical">
-                <Border BorderThickness="0,0,0,1" BorderBrush="#347bcc">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="120" />
-                            <ColumnDefinition Width="*" MinWidth="250" />
-                            <ColumnDefinition Width="120" />
-                            <ColumnDefinition Width="*" MinWidth="250" />
-                            <ColumnDefinition Width="120" />
-                            <ColumnDefinition Width="*" MinWidth="250" />
-                            <ColumnDefinition Width="*" MinWidth="250" />
+            <StackPanel Orientation="Vertical" >
+                <StackPanel Orientation="Vertical" Visibility="{Binding IsShowCheckInList, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Border BorderThickness="0,0,0,1" BorderBrush="#347bcc">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <!--<ColumnDefinition Width="120" />-->
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="50" />
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="50" />
+                                <ColumnDefinition Width="*" />
 
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions  >
-                            <RowDefinition Height="*" MinHeight="30"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions  >
+                                <RowDefinition Height="*" MinHeight="30"/>
 
-                        </Grid.RowDefinitions>
-                        <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static lang:Lang.txtMDPlaceMeetUp}" Style="{StaticResource TextStyle_Label_V2_Bold}" />
+                            </Grid.RowDefinitions>
+                            <!--<TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static lang:Lang.txtMDPlaceMeetUp}" Style="{StaticResource TextStyle_Label_V2_Bold}" />-->
 
-                        <TextBlock Grid.Column="2" Grid.Row="0" Text="{x:Static lang:Lang.txtMDPlaceMthCount}" Style="{StaticResource TextStyle_Label_V2_Bold}" />
-                        <TextBlock Grid.Column="3" Grid.Row="0" Text="{Binding wMDPlaceMthCount}" Style="{StaticResource TextStyle_Label_V2_Bold}"/>
+                            <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static lang:Lang.txtMDPlaceMthCount}" Style="{StaticResource TextStyle_Label_V2_Bold}" />
+                            <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wMthRollCount}" Style="{StaticResource TextStyle_Label_V2_Bold}"/>
 
-                        <TextBlock Grid.Column="4" Grid.Row="0" Text="{x:Static lang:Lang.txtMeetUpRatio}" Style="{StaticResource TextStyle_Label_V2_Bold}" />
-                        <TextBlock Grid.Column="5" Grid.Row="0" Text="{Binding wtxtMeetUpRatio}" Style="{StaticResource TextStyle_Label_V2_Bold}"/>
+                            <TextBlock Grid.Column="2" Grid.Row="0" Text="{x:Static lang:Lang.txtMeetUpRatio}" Style="{StaticResource TextStyle_Label_V2_Bold}" />
+                            <TextBlock Grid.Column="3" Grid.Row="0" Text="{Binding wtxtMeetUpRatio}" Style="{StaticResource TextStyle_Label_V2_Bold}"/>
+                            <TextBlock Grid.Column="4" Grid.Row="0" Text="{Binding wAgentDisplay}" Style="{StaticResource TextStyle_Label_V2_Bold}" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                        </Grid>
+                    </Border>
 
-                        <TextBlock Grid.Column="6" Grid.Row="0" Text="{Binding wAgentDisplay}" Style="{StaticResource TextStyle_Label_V2_Bold}"/>
-                    </Grid>
-                </Border>
+                    <b:ListViewEx x:Name="lvCustomerCheckIn" Tag="GetRollTranInForPlaceByCageV2Result" ItemsSource="{Binding GetRollTranInForPlaceByCageV2Data}"
+                                                b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}" Margin="10">
+                        <b:ListViewEx.View>
+                            <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
 
-                <b:ListViewEx x:Name="lvCustomerCheckIn" Tag="GetAgentAccountTypeTranListResult" ItemsSource="{Binding GetAgentAccountTypeTranList}"
-                                            b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}" Margin="10">
-                    <b:ListViewEx.View>
-                        <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                <!--<GridViewColumn Width="150" Header="{x:Static lang:Lang.txtDatetime}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
 
-                            <!--<GridViewColumn Width="150" Header="{x:Static lang:Lang.txtDatetime}" DisplayMemberBinding="{Binding wUpdDt,Converter={StaticResource DateTimeToLocalConverter}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                            <GridViewColumn Width="90" Header="{x:Static lang:Lang.txUpDownLevelRecord}" DisplayMemberBinding="{Binding  wAccountTypeFm, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" />-->
 
-                        <GridViewColumn Width="90" Header="{x:Static lang:Lang.txUpDownLevelRecord}" DisplayMemberBinding="{Binding  wAccountTypeFm, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" />-->
-
-                            <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.global_txtCustName}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.txtAPIdentity}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.txtOpenAmount_10k}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wHabit}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wOutDateTime}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.txtMDOnSiteContacter}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.txtMDFollower}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.txtFollower}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-
+                                <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding  wInDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wAgentName}" DisplayMemberBinding="{Binding  wCName}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.txtAPIdentity}" DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.txtOpenAmount_10k}" DisplayMemberBinding="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding  wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wOutDateTime}" DisplayMemberBinding="{Binding  wOutDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.txtMDOnSiteContacter}" DisplayMemberBinding="{Binding  wOnSitContactByCName}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.txtMDFollower}" DisplayMemberBinding="{Binding  wFollowByCName}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.txtFollower}" DisplayMemberBinding="{Binding  wContactUpdByCName}" />
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
+                
                 <!--Travel List-->
-                <Border BorderThickness="0,0,0,1" BorderBrush="#347bcc">
+                <StackPanel Orientation="Vertical" Visibility="{Binding IsShowTravelList, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Border BorderThickness="0,0,0,1" BorderBrush="#347bcc">
 
                     <DockPanel LastChildFill="False">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
@@ -94,32 +114,153 @@
                     </DockPanel>
                 </Border>
 
-                <b:ListViewEx x:Name="lvCustomerTravelList" Tag="GetAgentAccountTypeTranListResult" ItemsSource="{Binding GetAgentAccountTypeTranList}"
+                <b:ListViewEx x:Name="lvCustomerTravelList" Tag="GetAgentTripListByRollInTimeResult" ItemsSource="{Binding GetAgentTripListByRollInTimeData}" 
                                             b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}" Margin="10">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding AgentTripDtl_SelectionChangedCommand}" CommandParameter="{Binding SelectedItem}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
                     <b:ListViewEx.View>
                         <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
 
-                            <GridViewColumn  DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.txtTravelTitle}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.txtNumOfDay}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.txtTravelDate}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />
+                            <GridViewColumn >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel HorizontalAlignment="Center" Width="50">
+                                            <CheckBox IsChecked="{Binding wIsSelected, Converter={StaticResource CheckBoxValConverter},Mode=OneWay}" Height="20" IsEnabled="False" Style="{StaticResource CheckBoxStyle_CRM}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtTravelTitle}" DisplayMemberBinding="{Binding  wTripTitle}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtNumOfDay}" DisplayMemberBinding="{Binding  wTripDay}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtTravelDate}" DisplayMemberBinding="{Binding  wTripDateStr}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding  wType}" />
 
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
+                
+                <!--Travel-->
+               
+                  
+                    <Border BorderThickness="0,0,0,1" BorderBrush="#347bcc" Margin="0,15,0,0">
+
+                        <DockPanel LastChildFill="False">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                                <TextBlock Text="{x:Static lang:Lang.txtCustomerTravel}" Style="{StaticResource TextStyle_Label_V2_Bold}" />
+                            </StackPanel>
+
+                            <Button Style="{StaticResource ButtonStyle_ListView_Save_V2}" DockPanel.Dock="Right" Command="{Binding SaveTravelCommand}" />
+                        </DockPanel>
+                    </Border>
+
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"></RowDefinition>
+                            <RowDefinition Height="Auto"></RowDefinition>
+
+
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
+
+                        </Grid.ColumnDefinitions>
+
+                        <!--Row 0 -->
+                        <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtTravelTitle}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                            </StackPanel>
+                            <TextBox Text="{Binding curAgentTripDtlByTranData.wTripTitle}" BorderBrush="LightGray" Width="170" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
+
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="0" >
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtTravelDays}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                            </StackPanel>
+                            <TextBox Text="{Binding curAgentTripDtlByTranData.wTripDay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
+
+                        </StackPanel>
+
+
+                        <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="0" >
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.wStartDate}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                            </StackPanel>
+                            <TextBox Text="{Binding curAgentTripDtlByTranData.wStartDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
+
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="0" >
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.wEndDate}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                            </StackPanel>
+                            <TextBox Text="{Binding curAgentTripDtlByTranData.wEndDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
+
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="0" >
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.global_txtTypeCode}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                            </StackPanel>
+                            <TextBox Text="{Binding curAgentTripDtlByTranData.wType}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
+
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical" Grid.Column="5" Grid.Row="0" >
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtMeetUpAgentType}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                            </StackPanel>
+                            <ComboBox ItemsSource="{x:Static opt:ReferralFollowOptLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" IsEnabled="True" SelectedIndex="0"
+                               Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>
+
+                        </StackPanel>
+
+
+
+
+                    </Grid>
+
+                </StackPanel>
 
                 <!--Travel Edit-->
+                <StackPanel Orientation="Vertical" Visibility="{Binding IsShowTravelEdit, Converter={StaticResource BoolToVisibilityConverter}}">
 
                 <Border BorderThickness="0,0,0,1" BorderBrush="#347bcc" Margin="0,15,0,0">
 
                     <DockPanel LastChildFill="False">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
-                            <TextBlock Text="{x:Static lang:Lang.txtCustomerTravel}" Style="{StaticResource TextStyle_Label_V2_Bold}" />
+                            <TextBlock Text="{x:Static lang:Lang.txtAgentMeetUp}" Style="{StaticResource TextStyle_Label_V2_Bold}" />
                         </StackPanel>
+                        
+                        
 
                         <Button Style="{StaticResource ButtonStyle_ListView_Save_V2}" DockPanel.Dock="Right" Command="{Binding SaveTravelCommand}" />
-                    </DockPanel>
+
+                            <b:ListBoxEx ItemsSource="{Binding MDTypeLst}"  SelectionMode="Single" SelectedIndex="0"
+                                 SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding SelectedMDType}"
+                                 ItemContainerStyle="{StaticResource ListBoxItemPlaceTypeStyle}" b:IgnoreMouseWheelBehavior.IgnoreMouseWheel="True" DockPanel.Dock="Right" Cursor="Hand">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding MDTypeSelectedChangedCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </b:ListBoxEx>
+                        </DockPanel>
                 </Border>
 
                 <Grid Margin="10">
@@ -129,136 +270,83 @@
 
 
                     </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="180"/>
-                        <ColumnDefinition Width="180"/>
-                        <ColumnDefinition Width="180"/>
-                        <ColumnDefinition Width="180"/>
-                        <ColumnDefinition Width="180"/>
-                        <ColumnDefinition Width="180"/>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
 
-                    </Grid.ColumnDefinitions>
+                        </Grid.ColumnDefinitions>
 
-                    <!--Row 0 -->
-                    <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static lang:Lang.txtTravelTitle}" Style="{StaticResource TextStyle_Label_V2}" />
-                            <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                        <!--Row 1-->
+                        <StackPanel Visibility="{Binding IsShowStay, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <uc:UcListV2View DataContext="{Binding MeetUpReasonCB}" Grid.Column="0" Grid.Row="0" Margin="0,10,0,0" />
                         </StackPanel>
-                        <TextBox Text="{Binding wAgentStaff}" BorderBrush="LightGray" Width="300" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
-
-                    </StackPanel>
-
-                    <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="0" >
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static lang:Lang.txtTravelDays}" Style="{StaticResource TextStyle_Label_V2}" />
-                            <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                        <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="0" Margin="0,10,0,0"  Visibility="{Binding IsShowFollow, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="{x:Static lang:Lang.txtVisitReasonChoice}" Style="{StaticResource TextStyle_Label_V2}" />
+                        <TextBox Text="{Binding curAgentTripDtlByTranData.wContactRemark}" TextWrapping="Wrap" Width="170" Height="50" MaxLength="50" HorizontalAlignment="Left" BorderBrush="LightGray" VerticalAlignment="Top"/>
                         </StackPanel>
-                        <TextBox Text="{Binding wAgentStaff}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
-
-                    </StackPanel>
 
 
-                    <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="0" >
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static lang:Lang.wStartDate}" Style="{StaticResource TextStyle_Label_V2}" />
-                            <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
-                        </StackPanel>
-                        <TextBox Text="{Binding wAgentStaff}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
-
-                    </StackPanel>
-
-                    <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="0" >
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static lang:Lang.wEndDate}" Style="{StaticResource TextStyle_Label_V2}" />
-                            <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
-                        </StackPanel>
-                        <TextBox Text="{Binding wAgentStaff}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
-
-                    </StackPanel>
-
-                    <StackPanel Orientation="Vertical" Grid.Column="5" Grid.Row="0" >
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static lang:Lang.global_txtTypeCode}" Style="{StaticResource TextStyle_Label_V2}" />
-                            <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
-                        </StackPanel>
-                        <TextBox Text="{Binding wAgentStaff}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
-
-                    </StackPanel>
-
-                    <!--Row 1-->
-                    <uc:UcListV2View DataContext="{Binding MeetUpReasonCB}" Grid.Column="0" Grid.Row="1" Margin="0,10,0,0"/>
-
-
-                    <StackPanel Orientation="Vertical" Grid.Column="1 " Grid.Row="1" Margin="0,10,0,0">
+                        <StackPanel Orientation="Vertical" Grid.Column="1 " Grid.Row="0" Margin="0,10,0,0" Visibility="{Binding IsShowStay, Converter={StaticResource BoolToVisibilityConverter}}">
+                            
                         <TextBlock Text="{x:Static lang:Lang.txtReferralFollow}" Style="{StaticResource TextStyle_Label_V2}" />
-                        <uc:UcListView DataContext="{Binding ReferralFollowListVM}" />
+                        <!--<uc:UcListView DataContext="{Binding ReferralFollowListVM}" />-->
+                        <ComboBox ItemsSource="{x:Static opt:ReferralFollowOptLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" IsEnabled="True" SelectedIndex="0"
+                                SelectedValue="{Binding ReferralFollowKey}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>
+                        
                     </StackPanel>
 
+                        <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="0" Margin="0,10,0,0" Visibility="{Binding IsShowFollow, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{x:Static lang:Lang.txtReferralFollow}" Style="{StaticResource TextStyle_Label_V2}" />
+                        <TextBox Text="{Binding curAgentTripDtlByTranData.wContactRemark}" TextWrapping="Wrap" Width="170" Height="25" MaxLength="50" HorizontalAlignment="Left" BorderBrush="LightGray" VerticalAlignment="Top"/>
+                    </StackPanel>
 
-                    <uc:UcListV2View DataContext="{Binding ServiceChoiceCB}" Margin="0,10,0,0"  Grid.Column="2 " Grid.Row="1"/>
+                        <StackPanel Grid.Column="2 " Grid.Row="0" Visibility="{Binding IsShowStay, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <uc:UcListV2View DataContext="{Binding ServiceChoiceCB}" Margin="0,10,0,0"  />
+                        </StackPanel>
+                    
+                        <StackPanel Orientation="Vertical" Grid.Column="3 " Grid.Row="0" Margin="0,10,0,0" Visibility="{Binding IsShowStay, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{x:Static lang:Lang.txSwapContactMethod}" Style="{StaticResource TextStyle_Label_V2}" />
+                        <!--<uc:UcListView DataContext="{Binding ReferralFollowListVM}" />-->
+                        <ComboBox ItemsSource="{x:Static opt:ReferralFollowOptLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" IsEnabled="True" SelectedIndex="0"
+                                SelectedValue="{Binding ReferralFollowKey}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>
+
+                    </StackPanel>
+
+                        <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="0" Margin="0,10,0,0" Visibility="{Binding IsShowFollow, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{x:Static lang:Lang.txSwapContactMethod}" Style="{StaticResource TextStyle_Label_V2}" />
+                        <TextBox Text="{Binding curAgentTripDtlByTranData.wContactRemark}" TextWrapping="Wrap" Width="170"  Height="25" MaxLength="50" HorizontalAlignment="Left" BorderBrush="LightGray" VerticalAlignment="Top"/>
+                    </StackPanel>
+
+                    <!--row 1-->
+
+                    <StackPanel Orientation="Vertical" Margin="0,10,0,0" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="3">
+
+                        <TextBlock Text="{x:Static lang:Lang.txtStayContactRemark}" Style="{StaticResource TextStyle_Label_V2}" />
+                        <TextBox Text="{Binding curAgentTripDtlByTranData.wContactRemark}" TextWrapping="Wrap" Width="500" Height="50" MaxLength="50" HorizontalAlignment="Left" BorderBrush="LightGray" VerticalAlignment="Top"
+                                 IsEnabled="{Binding IsShowStay}"
+                                 />
+
+                    </StackPanel>
 
                     <StackPanel Orientation="Vertical" Margin="0,10,0,0" Grid.Column="3" Grid.Row="1" Grid.ColumnSpan="3">
 
-                        <TextBlock Text="{x:Static lang:Lang.txtMeetUpInfo}" Style="{StaticResource TextStyle_Label_V2}" />
-                        <TextBox Text="{Binding wMeetUpInfo}" TextWrapping="Wrap" Width="500" Height="50" MaxLength="50" HorizontalAlignment="Left" BorderBrush="LightGray" VerticalAlignment="Top"/>
+                        <TextBlock Text="{x:Static lang:Lang.txtFollowContactRemark}" Style="{StaticResource TextStyle_Label_V2}" />
+                        <TextBox Text="{Binding curAgentTripDtlByTranData.wContactRemark}" TextWrapping="Wrap" Width="500" Height="50" MaxLength="50" HorizontalAlignment="Left" BorderBrush="LightGray" VerticalAlignment="Top"
+                                 IsEnabled="{Binding IsShowFollow}"
+                                 />
 
                     </StackPanel>
 
 
                 </Grid>
 
-                <!--<StackPanel Orientation="Horizontal">
-                    <StackPanel Orientation="Vertical" Margin="10">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static lang:Lang.txtTravelDays}" Style="{StaticResource TextStyle_Label_V2}" />
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
-                        </StackPanel>
-                        <TextBox Text="" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
+                </StackPanel>
 
 
-                        <uc:UcListV2View DataContext="{Binding ServiceChoiceCB}" Margin="0,17,0,0" VerticalAlignment="Bottom" />
-
-                    </StackPanel>
-
-                    <StackPanel Orientation="Vertical" Margin="10">
-                        <StackPanel Orientation="Horizontal">
-                            <StackPanel Orientation="Vertical" Margin="50,0,0,0">
-                                <TextBlock Text="{x:Static lang:Lang.txtStartdate}" Style="{StaticResource TextStyle_Label_V2}" />
-                                <uc:UcDateView DataContext="{Binding UcDateVM_Start}" Margin="0,0,10,0"/>
-                            </StackPanel>
-
-                            <StackPanel Orientation="Vertical" Margin="50,0,0,0">
-                                <TextBlock Text="{x:Static lang:Lang.txtEnddate}" Style="{StaticResource TextStyle_Label_V2}" />
-                                <uc:UcDateView DataContext="{Binding UcDateVM_End}" Margin="0,0,10,0"/>
-                            </StackPanel>
-
-                            <StackPanel Orientation="Vertical" Margin="50,0,0,0">
-                                <TextBlock Text="{x:Static lang:Lang.txtGameIdentity}" Style="{StaticResource TextStyle_Label_V2}" />
-                                <uc:UcListView DataContext="{Binding AgentIdentityListVM}" Margin="5,0,0,0"/>
-                            </StackPanel>
-
-                            <uc:UcListV2View DataContext="{Binding MeetUpReasonCB}" Margin="50,0,10,0"/>
-
-                            <StackPanel Orientation="Vertical" Margin="50,0,0,0">
-                                <TextBlock Text="{x:Static lang:Lang.txtReferralFollow}" Style="{StaticResource TextStyle_Label_V2}" />
-                                <uc:UcListView DataContext="{Binding ReferralFollowListVM}" Margin="5,0,0,0"/>
-                            </StackPanel>
-
-                        </StackPanel>
-
-                        <StackPanel Orientation="Vertical" Margin="50,10,0,0">
-
-                            <TextBlock Text="{x:Static lang:Lang.txtMeetUpInfo}" Style="{StaticResource TextStyle_Label_V2}" />
-                            <TextBox Text="{Binding wMeetUpInfo}" TextWrapping="Wrap" Width="700" Height="50" MaxLength="50" HorizontalAlignment="Left" BorderBrush="LightGray" VerticalAlignment="Top"/>
-
-                        </StackPanel>
-
-
-                    </StackPanel>
-
-
-                </StackPanel>-->
 
             </StackPanel>
 

@@ -23,7 +23,7 @@ namespace CRM.Inventory.ViewModel {
     /// CRM > 庫存 > 貨存調整管理 > 貨存調整記錄 > 貨存調整產品記錄
     /// </summary>
     public class StockAdjustmentItemDtlViewModel : ViewModelBase {
-        
+
         #region Clean up
         //Cleanup Action
         public override void Cleanup() {
@@ -161,11 +161,44 @@ namespace CRM.Inventory.ViewModel {
         }
         #endregion
 
+        private bool __IsEnable_CatergoryLst;
+        public bool IsEnable_CatergoryLst {
+            get { return __IsEnable_CatergoryLst; }
+            set {
+                Set(() => IsEnable_CatergoryLst, ref __IsEnable_CatergoryLst, value);
+            }
+        }
+
+        private bool __IsEnable_ItemLst;
+        public bool IsEnable_ItemLst {
+            get { return __IsEnable_ItemLst; }
+            set {
+                Set(() => IsEnable_ItemLst, ref __IsEnable_ItemLst, value);
+            }
+        }
+
+        private bool __IsEnable_Details;
+        public bool IsEnable_Details {
+            get { return __IsEnable_Details; }
+            set {
+                Set(() => IsEnable_Details, ref __IsEnable_Details, value);
+            }
+        }
+
+
         private Visibility __IsVisEditMode;
         public Visibility IsVisEditMode {
             get { return __IsVisEditMode; }
             set {
                 Set(() => IsVisEditMode, ref __IsVisEditMode, value);
+            }
+        }
+
+        private Visibility __IsVisAddButton;
+        public Visibility IsVisAddButton {
+            get { return __IsVisAddButton; }
+            set {
+                Set(() => IsVisAddButton, ref __IsVisAddButton, value);
             }
         }
 
@@ -234,6 +267,13 @@ namespace CRM.Inventory.ViewModel {
             get { return __StockAdjustmentItemLstData; }
             set {
                 Set(() => StockAdjustmentItemLstData, ref __StockAdjustmentItemLstData, value);
+                if (StockAdjustmentItemLstData != null && StockAdjustmentItemLstData.Count > 0) {
+                    IsEnable_CatergoryLst = false;
+                    IsEnable_ItemLst = false;
+                } else {
+                    IsEnable_CatergoryLst = true;
+                    IsEnable_ItemLst = true;
+                }
                 RaisePropertyChanged("StockAdjustmentItemLstData");
             }
         }
@@ -245,6 +285,15 @@ namespace CRM.Inventory.ViewModel {
         }
 
 
+        private GetStockAdjustmentResult __StockAdjustmentResultData;
+        public GetStockAdjustmentResult StockAdjustmentResultData {
+            get { return __StockAdjustmentResultData; }
+            set {
+                Set(() => StockAdjustmentResultData, ref __StockAdjustmentResultData, value);
+                RaisePropertyChanged("StockAdjustmentResultData");
+            }
+        }
+
 
 
         public override void Preload() {
@@ -253,6 +302,23 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
+
+            IsEnable_CatergoryLst = true;
+            IsEnable_ItemLst = true;
+            IsEnable_Details = true;
+            IsVisAddButton = Visibility.Visible;
+
+            if (ParamIn.bData != null) {
+                if (ParamIn.bData is GetStockAdjustmentResult) {
+                    StockAdjustmentResultData = (GetStockAdjustmentResult)ParamIn.bData;
+
+                    if ((StockAdjustmentResultData.wAdjustmentStatus == "COMPLETE") || (StockAdjustmentResultData.wAdjustmentStatus == "CANCEL")) {
+                        IsEnable_Details = false;
+                        IsVisAddButton = Visibility.Collapsed;
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
+                }
+            }
 
             txtDataLstInfo = "";
             SelectedCategory = "";
@@ -285,7 +351,8 @@ namespace CRM.Inventory.ViewModel {
         private void NewItemDtl() {
             ModelBase _param = new ModelBase() { bData = new StockAdjustmentItemDtlView(), bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKADJUSTMENTITEMDTL };
             _param.bPageActionType = "StockAdjustmentItemDetail";
-            _param.bData = StockAdjustmentItemLstData;
+            _param.bData = StockAdjustmentResultData;
+            _param.bRefNo = SelectedItem;
             _param.bRowID = CurrentRid;
             CreatePopup(typeof(StockAdjustmentLotNoDtlView), "", _param, true, ActionType.INSERT, true, false);
             LoadData(CurrentRid);
@@ -304,7 +371,7 @@ namespace CRM.Inventory.ViewModel {
         }
         private void EditData(object pRecord) {
             GetStockAdjustmentItemLstResult result = pRecord as GetStockAdjustmentItemLstResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKADJUSTMENTITEMDTL };
+            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = StockAdjustmentResultData, bRefNo = SelectedItem, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKADJUSTMENTITEMDTL };
             CreatePopup(typeof(StockAdjustmentLotNoDtlView), "", _param, true, ActionType.UPDATE, true, false);
             LoadData(CurrentRid);
             LoadDtlLstData(CurrentRid);
@@ -409,10 +476,10 @@ namespace CRM.Inventory.ViewModel {
 
                 GetStockAdjustmentItemLstRp _u = _repository.GetStockAdjustmentItemLst(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {                 
+                    if (_u.wRecordCount > 0) {
                         GetStockAdjustmentItemLstResult[] _rtn = _u.wLst;
                         return _rtn;
-                    } else {                     
+                    } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -533,7 +600,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         #endregion
-     
+
 
         private void LoadStatus() {
             //IsBusy = true;

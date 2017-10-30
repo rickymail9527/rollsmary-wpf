@@ -6930,6 +6930,10 @@ namespace RollsMary.Data.WS_OP {
         
         private long wImportRidField;
         
+        private string wSettleCurrCodeField;
+        
+        private decimal wSettleAmountField;
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
         public string wRefNo {
@@ -7251,6 +7255,30 @@ namespace RollsMary.Data.WS_OP {
             set {
                 this.wImportRidField = value;
                 this.RaisePropertyChanged("wImportRid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=27)]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                this.wSettleCurrCodeField = value;
+                this.RaisePropertyChanged("wSettleCurrCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=28)]
+        public decimal wSettleAmount {
+            get {
+                return this.wSettleAmountField;
+            }
+            set {
+                this.wSettleAmountField = value;
+                this.RaisePropertyChanged("wSettleAmount");
             }
         }
         

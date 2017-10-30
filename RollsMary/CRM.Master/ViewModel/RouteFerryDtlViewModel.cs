@@ -82,7 +82,8 @@ namespace CRM.Master.ViewModel {
         public bool IsTwoWay {
             get { return this.__isTwoWay; }
             set {
-                this.__isTwoWay = value;
+                Set(() => IsTwoWay, ref __isTwoWay, value);
+
             }
         }
 
@@ -283,7 +284,11 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareFerryHeliDtl();
             }
-            return base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
 

@@ -4236,9 +4236,11 @@ namespace CRM.Data.Infos.Booking {
                         Set_SubAttribute((GetBookingPrivatePlaneResult)_fld.GetValue(_rec, null), "SetBookingPrivatePlaneResult", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is SetHotelBookingRequestResult) {
                         Set_SubAttribute((SetHotelBookingRequestResult)_fld.GetValue(_rec, null), "SetHotelBookingRequestResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is SetRoomBookingDetailsResult) {
-                        Set_SubAttribute((SetRoomBookingDetailsResult)_fld.GetValue(_rec, null), "SetRoomBookingDetailsResult", _xdoc, _rootNode);
-                    } else if (_fld.GetValue(_rec, null) is List<SetHotelBookingRequestDtlResult>) {
+                    }
+                    //else if (_fld.GetValue(_rec, null) is SetRoomBookingDetailsResult) {
+                    //    Set_SubAttribute((SetRoomBookingDetailsResult)_fld.GetValue(_rec, null), "SetRoomBookingDetailsResult", _xdoc, _rootNode);
+                    //} 
+                    else if (_fld.GetValue(_rec, null) is List<SetHotelBookingRequestDtlResult>) {
                         Set_SubAttribute((List<SetHotelBookingRequestDtlResult>)_fld.GetValue(_rec, null), "SetHotelBookingRequestDtlResult", _xdoc, _rootNode);
                     } else if (_fld.GetValue(_rec, null) is List<GetBookingHotelResult>) {
                         Set_SubAttribute((List<GetBookingHotelResult>)_fld.GetValue(_rec, null), "GetBookingHotelResult", _xdoc, _rootNode);

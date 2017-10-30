@@ -1,7 +1,8 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:metro="http://schemas.codeplex.com/elysium"
-                    xmlns:params="http://schemas.codeplex.com/elysium/params">
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:metro="http://schemas.codeplex.com/elysium"
+    xmlns:params="http://schemas.codeplex.com/elysium/params">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/Elysium;component/Themes/Generic.xaml" />
@@ -31,12 +32,13 @@
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/ZoomBox.xaml" />
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Flow_Template.xaml" />
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Popup.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/TimePicker.xaml" />        
-        
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/TimePicker.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/AutoCompleteTextbox.xaml" />
+
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Devexpress/DevGridControl.xaml" />
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Devexpress/Template.xaml" />
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Devexpress/Mask.xaml" />
-        
+
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Agent/CreditSummaryTemplates.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
@@ -57,7 +59,7 @@
         <Setter Property="FontFamily" Value="/Resources/NotoSansHans-Light.otf#Noto Sans S Chinese Light" />
     </Style>
 
-    <!-- Structural Style -->
+    <!--  Structural Style  -->
     <Style x:Key="FormRowStyle" TargetType="StackPanel">
         <Setter Property="Margin" Value="0,5,0,10" />
         <Setter Property="Orientation" Value="Horizontal" />

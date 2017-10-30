@@ -267,6 +267,8 @@ namespace RollsMary.Share.Global {
 
         public static string wActionCode { get; set; }
 
+        public static string wCName { get; set; }
+
         /// <summary>
         /// 取得營運是否用New Db Flow
         /// IS_OPERATE_NEW_DB_FLOW

@@ -224,9 +224,10 @@ namespace CRM.Booking.ViewModel {
                 _ucPassengerInfoModel.BookingType = result.wType == PASSENGER_TYPE.PICKUPSERVICE ? BookingType.PICKUPSERVICE : BookingType.CHECKINSERVICE;
                 _ucPassengerInfoModel.BookingRid = result.wBookingRid;
                 _ucPassengerInfoModel.IsPassengerType = true;
-                _ucPassengerInfoModel.BookingClientStatus = result.wStatus;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wPassengerBookingStatus = result.wStatus;
+                _ucPassengerInfoModel.BookingClientStatus = result.wPassengerBookingStatus;
+                _ucPassengerInfoModel.GetPassengerDetailsResult.wPassengerBookingStatus = result.wPassengerBookingStatus;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wStatus = result.wStatus;
+                _ucPassengerInfoModel.GetPassengerDetailsResult.wRemark = result.wRemark;
             }
             return _ucPassengerInfoModel;
         }

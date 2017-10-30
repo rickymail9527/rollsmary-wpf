@@ -214,7 +214,7 @@ namespace CRM.Inventory.ViewModel {
 
             this.IsBusy = false;
         }
-        private async Task<GetItemLstResult[]> LoadData(int pageNum, int pageSize) {            
+        private async Task<GetItemLstResult[]> LoadData(int pageNum, int pageSize) {
             try {
 
                 #region Load Category List (Get ALL records)
@@ -223,7 +223,7 @@ namespace CRM.Inventory.ViewModel {
                     pName = "",
                     pStatus = ' ',
                     pPageNum = 1,
-                    pPageSize = 99999
+                    pPageSize = int.MaxValue
                 };
                 GetItemCategoryLstRp _r = __repository.GetItemCategoryLst(_categoryRt);
                 if (_r != null && _r.wRecordCount > 0) {
@@ -238,7 +238,7 @@ namespace CRM.Inventory.ViewModel {
                     pIsSerialItem = string.IsNullOrEmpty(__isSerialItemKey) ? ' ' : Convert.ToChar(__isSerialItemKey),
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
-                    pPageSize = pageNum,
+                    pPageSize = pageSize,
                     bLangCd = LoginInfo.wUsrSysLang
                 };
                 GetItemLstRp _u = __repository.GetItemLst(_rt);
@@ -254,8 +254,8 @@ namespace CRM.Inventory.ViewModel {
                         #endregion
 
                         GetItemLstResult[] _lst = _u.wLst;
-                        return _lst;                     
-                    } else {                      
+                        return _lst;
+                    } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {

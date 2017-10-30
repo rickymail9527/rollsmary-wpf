@@ -8,8 +8,11 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Data.Linq;
+using System.IO;
 using System.Linq;
-
+using System.Windows;
+using System.Windows.Media.Imaging;
 namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
     public class UCMDAgentTripListViewModel : ViewModelBase {
         public override void Cleanup() {
@@ -92,6 +95,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             }
         }
 
+        private RelayCommand<object> __ShowSubAgentTripCommand;
+        public RelayCommand<object> ShowSubAgentTripCommand {
+            get {
+                if (__ShowSubAgentTripCommand == null) {
+                    __ShowSubAgentTripCommand = new RelayCommand<object>((param) => OnShowSubAgentTrip(param));
+                }
+                return __ShowSubAgentTripCommand;
+            }
+        }
         #endregion commands
 
         #region "getter and setter"
@@ -104,6 +116,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                 return __UcMDMonthScheduleVM;
 
             }
+        }
+
+        private List<MDAgentTripDataList_Month_MDDModel> _MDAgentTripDataList;
+        public List<MDAgentTripDataList_Month_MDDModel> MDAgentTripDataList {
+            get { return _MDAgentTripDataList; }
+            set { Set(() => MDAgentTripDataList, ref _MDAgentTripDataList, value); }
         }
 
         private DateTime _SelectedDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
@@ -158,6 +176,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
         private void LoadData() {
             GetSchedulerList();
+            LoadAgentTripList();
             //List<ScheduleModel> _list = GetSchedulerDemoDbList();
             //UcMDMonthScheduleVM.StartTime = SelectedDate;
             //UcMDMonthScheduleVM.ScheduleLst = new System.Collections.ObjectModel.ObservableCollection<ScheduleModel>(_list);
@@ -244,7 +263,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                  select new ScheduleModel {
                                                      wStartTime = o.wDate.Value,
                                                      wEndTime = o.wDate.Value,
-                                                     wTitle = o.wAgentCnt == null ? string.Empty : o.wAgentCnt.ToString(),
+                                                     wTitle = o.wAgentCnt == null ? string.Empty : string.Format("{0}{1}", o.wAgentCnt.ToString(), Lang.txtPerson),
                                                      wStatus = o.wReason
                                                  }).ToList();
                     UcMDMonthScheduleVM.ScheduleLst = new System.Collections.ObjectModel.ObservableCollection<ScheduleModel>(_list);
@@ -270,6 +289,158 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                 SelectedDate = message.pStartTime;
             }
         }
+
+        private async void LoadAgentTripList() {
+            String _yearMth = SelectedDate == null ? string.Empty : SelectedDate.ToString("yyyyMM");
+            GetMDAgentTripList_Month_MDDRt _rt = new GetMDAgentTripList_Month_MDDRt() {
+                pAgentCodeIn = string.Empty,
+                pTripType = string.Empty,
+                pYearMth = _yearMth,
+                pCompNo = LoginInfo.wCompNo,
+                pLineGrp = LoginInfo.wLineGrp
+            };
+            GetMDAgentTripList_Month_MDDRp _rp = await __repository.GetMDAgentTripList_Month_MDD(_rt);
+            if (_rp.msg == "OK") {
+                List<MDAgentTripSubDtlList_Month_MDDModel> _dtlLst = new List<MDAgentTripSubDtlList_Month_MDDModel>();
+                List<MDAgentTripDataList_Month_MDDModel> _tripDataLst = (from o in _rp.wLst
+                                                                         select new MDAgentTripDataList_Month_MDDModel {
+                                                                             RowID = o.RowID ?? 0,
+                                                                             wAgentCodeIn = o.wAgentCodeIn,
+                                                                             wAgentCode_Display = o.wAgentCode_Display,
+                                                                             wCName = o.wCName,
+                                                                             wTripTitle = o.wTripTitle,
+                                                                             wTripDateStr = o.wTripDateStr,
+                                                                             wTripType = o.wTripType,
+                                                                             wReason = o.wReason,
+                                                                             wReasonStr = o.wReasonStr
+                                                                         }).ToList();
+
+                if (_tripDataLst.Count > 0) {
+                    List<GetDocumentLstByRefRIDResult> _refRIdLst = (from o in _tripDataLst
+                                                                     where !string.IsNullOrEmpty(o.wAgentCodeIn)
+                                                                     group o by o.wAgentCodeIn into g
+                                                                     select new GetDocumentLstByRefRIDResult {
+                                                                         wRefRID = long.Parse(g.Key)
+                                                                     }).ToList();
+
+
+                    GetDocumentLstByRefRIDRp _photoRp = new GetDocumentLstByRefRIDRp();
+                    _photoRp = await __repository.GetDocumentLstByRefRID(new GetDocumentLstByRefRIDRt() {
+                        pRefRIDLst = _refRIdLst.ToArray(),
+                        pCategory = "AGENT",
+                        pType = "PHOTO"
+                    });
+
+                    if (_photoRp.wLst != null && _photoRp.wRecordCount > 0) {
+                        List<GetDocumentLstByRefRIDResult> _photoLst = _photoRp.wLst.ToList();
+                        foreach (MDAgentTripDataList_Month_MDDModel item in _tripDataLst.Where(r => !string.IsNullOrEmpty(r.wAgentCodeIn)).ToList()) {
+                            Binary bin = _photoLst.Where(r => r.wRefRID == long.Parse(item.wAgentCodeIn)).OrderByDescending(o => o.wUpdDt).Select(s => s.wFileData).FirstOrDefault();
+                            if (bin != null) {
+                                BitmapImage wPhoto = GetPhoto(bin.ToArray());
+                                item.wPhoto = wPhoto;
+                            }
+
+
+                        }
+                    }
+
+                    List<GetMDAgentTripList_Month_MDDResult> _rowIDLst = (from o in _tripDataLst
+                                                                          select new GetMDAgentTripList_Month_MDDResult() {
+                                                                              RowID = o.RowID
+                                                                          }).ToList();
+                    GetMDAgentTripDtlList_Month_MDDRt _dtlRt = new GetMDAgentTripDtlList_Month_MDDRt() {
+                        pLst = _rowIDLst.ToArray(),
+                        pYearMth = _yearMth
+                    };
+
+                    GetMDAgentTripDtlList_Month_MDDRp _dtlRp = await __repository.GetMDAgentTripDtlList_Month_MDD(_dtlRt);
+                    if (_dtlRp.msg == "OK") {
+                        if (_dtlRp.wLst != null && _dtlRp.wLst.Count() > 0) {
+                            _dtlLst = (from o in _dtlRp.wLst
+                                       where o.wDateTime != null
+                                       select new MDAgentTripSubDtlList_Month_MDDModel() {
+                                           wTripRid = o.wTripRid ?? 0,
+                                           wStartDateTime = o.wDateTime.Value,
+                                           wLocation = o.wLocation,
+                                           wTableType = o.wTableType,
+                                           wTitle1 = o.wTitle1,
+                                           wTitle2 = o.wTitle2,
+                                           wTitle3 = o.wTitle3
+                                       }).ToList();
+                        }
+
+                    }
+
+                }
+
+                foreach (MDAgentTripDataList_Month_MDDModel dataItem in _tripDataLst) {
+                    if (_dtlLst.Where(r => r.wTripRid == dataItem.RowID).Count() > 0) {
+                        dataItem.MDAgentTripSubList = new List<MDAgentTripSubList_Month_MDDModel>();
+                        foreach (string date in _dtlLst.Where(r => r.wTripRid == dataItem.RowID).OrderBy(o => o.wStartDateTime).GroupBy(g => g.wStartDateTime.ToShortDateString()).Select(s => s.Key).ToList()) {
+                            dataItem.MDAgentTripSubList.Add(new MDAgentTripSubList_Month_MDDModel() { MDAgentTripSubDtlList = _dtlLst.Where(r => r.wTripRid == dataItem.RowID && r.wStartDateTime.ToShortDateString() == date).OrderBy(o => o.wStartDateTime).ToList() });
+                        }
+
+                    }
+
+                }
+
+                //}
+
+                MDAgentTripDataList = _tripDataLst;
+
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                if (MDAgentTripDataList != null) {
+                    MDAgentTripDataList.Clear();
+
+                }
+
+            }
+
+
+
+        }
+
+        public void OnShowSubAgentTrip(object pData) {
+            if (pData != null && pData is MDAgentTripDataList_Month_MDDModel) {
+                MDAgentTripDataList_Month_MDDModel _data = (MDAgentTripDataList_Month_MDDModel)pData;
+                bool _isShowDtl = !_data.IsShowSubAgentTrip;
+                _data.IsShowSubAgentTrip = _isShowDtl;
+                if (_isShowDtl) {
+                    _data.IsBtnShowDown = Visibility.Collapsed;
+                    _data.IsBtnShowUp = Visibility.Visible;
+                } else {
+                    _data.IsBtnShowDown = Visibility.Visible;
+                    _data.IsBtnShowUp = Visibility.Collapsed;
+                }
+            }
+
+
+        }
+
+        private BitmapImage GetPhoto(byte[] _byteFileLst) {
+
+            try {
+                BitmapImage wPhoto = new BitmapImage();
+
+                byte[] wBytePhoto = _byteFileLst;
+
+                BitmapImage _image = new BitmapImage();
+                using (var _ms = new MemoryStream(wBytePhoto)) {
+                    _image.BeginInit();
+                    _image.CacheOption = BitmapCacheOption.OnLoad; // here
+                    _image.StreamSource = _ms;
+                    _image.EndInit();
+                }
+
+                wPhoto = _image;
+                return wPhoto;
+
+            } catch (Exception e) {
+                return null;
+            }
+        }
+
 
     }
 }

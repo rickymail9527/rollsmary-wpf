@@ -89,7 +89,9 @@ namespace CRM.Share.ViewModel.UserControls {
             get { return this.__wTravePkgRid; }
             set {
                 Set(() => wTravePkgRid, ref __wTravePkgRid, value);
-                IsUseTravelPackage = (!string.IsNullOrWhiteSpace(value) ? Convert.ToInt64(value) : 0) > 0;
+                if ((!string.IsNullOrWhiteSpace(value) ? Convert.ToInt64(value) : 0) > 0)
+                    IsUseTravelPackage = true;
+                //IsUseTravelPackage = (!string.IsNullOrWhiteSpace(value) ? Convert.ToInt64(value) : 0) > 0;
             }
         }
 

@@ -272,11 +272,11 @@ namespace RollsMary.TeleBet.ViewModel {
             ModuleTitle = Lang.typeTELEBETTRANLST_Core;
             TitleName = Lang.typeTELEBETTRANLST_Core;
             _TelbAcctVer = 2;
+            IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
             base.Set_ViewModel();
         }
 
         public override void Preload() {
-            IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
             HideColumns = (IsEastBetNewFlow == "Y" ? "0,1,2,18" : "3,4,11,19");
             if (((ModelBase)ParamIn).bRefNo == "MAINPAGE") {
                 _spvm.UcList1VM.SelectedItem = _spvm.UcList1VM.ItemList.Where(x => x.Key == (IsEastBetNewFlow == "Y" ? "208" : "8")).FirstOrDefault();

@@ -44,6 +44,8 @@ namespace CRM.Inventory.ViewModel {
 
         #region private properties
         private IInventoryRepository _repository;
+        private string __orgWarehouse = "";
+
         #endregion private properties
         public StockAdjustmentDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
@@ -153,6 +155,14 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private bool __IsEnable_Details;
+        public bool IsEnable_Details {
+            get { return __IsEnable_Details; }
+            set {
+                Set(() => IsEnable_Details, ref __IsEnable_Details, value);
+            }
+        }
+
         private Visibility __IsVisEditMode;
         public Visibility IsVisEditMode {
             get { return __IsVisEditMode; }
@@ -180,9 +190,13 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         private void NewItemDtl() {
+            if (__orgWarehouse != SelectedWarehouse) {
+                ShowMessage(DialogType.Caution, Lang.msg_saveFirst_WarehouseChanged);
+                return;
+            }
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKADJUSTMENTDTL };
             _param.bPageActionType = "StockAdjustmentDetail";
-            _param.bData = StockAdjustmentDtlLstData;
+            _param.bData = StockAdjustmentResultData;
             _param.bRowID = StockAdjustmentRid;
             CreatePopup(typeof(StockAdjustmentItemDtlView), "", _param, true, ActionType.INSERT, true, false);
             LoadDtlLstData(StockAdjustmentRid);
@@ -200,8 +214,12 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         private void EditItemDtl(object pRecord) {
+            if (__orgWarehouse != SelectedWarehouse) {
+                ShowMessage(DialogType.Caution, Lang.msg_saveFirst_WarehouseChanged);
+                return;
+            }
             GetStockAdjustmentDtlLstResult result = pRecord as GetStockAdjustmentDtlLstResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKADJUSTMENTDTL };
+            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = StockAdjustmentResultData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKADJUSTMENTDTL };
             CreatePopup(typeof(StockAdjustmentItemDtlView), "", _param, true, ActionType.UPDATE, true, false);
             LoadDtlLstData(StockAdjustmentRid);
         }
@@ -219,6 +237,33 @@ namespace CRM.Inventory.ViewModel {
         }
         private void DelData(object pRecord) {
             Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
+        }
+
+        #region Action buttons
+        public override void Run_Ext1Command() {
+            switch (Ext1ActionType) {
+                case "COMPLETE":
+                    SelectedAdjustmentStatus = "COMPLETE";
+                    Set_CommandEnable(CommandLst.Ext1Command, false);
+                    Set_CommandEnable(CommandLst.AddCommand, false);
+                    break;
+            }
+        }
+        #endregion
+
+        public override void Run_Ext2Command() {
+            switch (Ext2ActionType) {
+                case "CANCEL":
+                    SelectedAdjustmentStatus = "CANCEL";
+                    Set_CommandEnable(CommandLst.Ext1Command, false);
+                    Set_CommandEnable(CommandLst.Ext2Command, false);
+                    Set_CommandEnable(CommandLst.AddCommand, false);
+                    break;
+            }
+        }
+        public override void Run_AddCommand() {
+            NewItemDtl();
+            base.Run_AddCommand();
         }
 
         public override void Run_DelCommand() {
@@ -331,6 +376,32 @@ namespace CRM.Inventory.ViewModel {
                             Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
                         }
                         UcUserVM.SetUsrData(StockAdjustmentResultData.wApprovalByRid);
+                        __orgWarehouse = SelectedWarehouse;
+
+                        IsEnable_Details = true;
+                        if (SelectedAdjustmentStatus == "OPEN" && SelectedStatus == "A") {
+                            var uriSourceCP1 = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
+                            ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCP1);
+                            LabelExt1 = Lang.global_txtComplete;
+                            Ext1ActionType = "COMPLETE";
+                            Set_CommandVisibilty(CommandLst.Ext1Command);
+                            Set_CommandEnable(CommandLst.Ext1Command, true);
+
+                            // Cancel button
+                            var uriSourceCL = new Uri(@"/RollsMary.Share;Component/Resources/images/cancel_booking.png", UriKind.Relative);
+                            ImageSourceExt2 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCL);
+                            LabelExt2 = Lang.action_CANCELLED_type;
+                            Ext2ActionType = "CANCEL";
+                            Set_CommandVisibilty(CommandLst.Ext2Command);
+                            Set_CommandEnable(CommandLst.Ext2Command, true);
+
+                            Set_CommandEnable(CommandLst.AddCommand, true);
+                        } else {
+                            Set_CommandEnable(CommandLst.SaveCommand, false);
+                            Set_CommandEnable(CommandLst.AddCommand, false);
+                            IsEnable_Details = false;
+                        }
+
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -348,7 +419,7 @@ namespace CRM.Inventory.ViewModel {
             if (list?.Any() == true) {
                 StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>(list);
                 __UcPagerVM.RecordCount = StockAdjustmentDtlLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-               
+
             } else {
                 if (StockAdjustmentDtlLstData != null)
                     StockAdjustmentDtlLstData.Clear();
@@ -359,7 +430,7 @@ namespace CRM.Inventory.ViewModel {
             this.IsBusy = false;
         }
 
-        private GetStockAdjustmentDtlLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {        
+        private GetStockAdjustmentDtlLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
             try {
                 GetItemLstRp _itemRp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999 });
                 GetStockAdjustmentDtlLstRt _rt = new GetStockAdjustmentDtlLstRt() {
@@ -374,11 +445,12 @@ namespace CRM.Inventory.ViewModel {
                     if (_u.wRecordCount > 0) {
                         GetStockAdjustmentDtlLstResult[] _lst = _u.wLst;
                         _u.wLst.ToList().ForEach(fe => fe.wItemName = _itemRp.wLst.Where(v => v.RowID == fe.wItemRid).Select(s => LoginInfo.wUsrSysLang == "zh-TW" ? s.wCName : s.wEName).FirstOrDefault() ?? "");
+                        _u.wLst.ToList().ForEach(fe => fe.wIsEnableDel = SelectedAdjustmentStatus == "OPEN" ? true : false);
 
                         //StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>(_lst);
                         GetStockAdjustmentDtlLstResult[] _rtn = _u.wLst;
                         return _rtn;
-                    } else {                       
+                    } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {

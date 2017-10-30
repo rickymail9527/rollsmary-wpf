@@ -132,11 +132,11 @@
                                             </Button.Content>
                                         </Button>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="{Binding IsEnable_CatergoryLst}">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding CategoryLst}" SelectedValue="{Binding SelectedCategory, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="{Binding IsEnable_ItemLst}">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding ItemLst}" SelectedValue="{Binding SelectedItem, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
@@ -193,6 +193,7 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
                                                     <GridViewColumn Header="{x:Static lang:Lang.wLotNo}" DisplayMemberBinding="{Binding wLotNo}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wBatchNo}" DisplayMemberBinding="{Binding wBatchNo}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.wUnitCost}" DisplayMemberBinding="{Binding wUnitCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.wItemQuantity}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}"/>

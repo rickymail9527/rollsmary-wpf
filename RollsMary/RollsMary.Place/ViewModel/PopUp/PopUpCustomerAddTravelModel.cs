@@ -1,4 +1,5 @@
-﻿using RollsMary.Share.Global.Constants;
+﻿using RollsMary.Place.Model;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Place.ViewModel.PopUp {
     public class PopUpCustomerAddTravelModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -15,6 +16,27 @@ namespace RollsMary.Place.ViewModel.PopUp {
             FunctionCd = ViewModelCode.POP_CUSTOMERADDTRAVEL;
 
             base.Set_ViewModel();
+        }
+
+        private string _wAgentDisplay;
+        public string wAgentDisplay {
+            get { return _wAgentDisplay; }
+            set {
+                Set(() => wAgentDisplay, ref _wAgentDisplay, value);
+            }
+        }
+
+        public override void Preload() {
+            if (ParamIn is NewCustomerTravelModel) {
+                NewCustomerTravelModel _pr = new NewCustomerTravelModel();
+                _pr = (NewCustomerTravelModel)ParamIn;
+
+                wAgentDisplay = _pr.pAgentDisplay;
+
+
+            }
+
+
         }
     }
 }

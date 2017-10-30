@@ -240,7 +240,11 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareEventCodeDtl();
             }
-            return base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
 
@@ -298,6 +302,8 @@ namespace CRM.Master.ViewModel {
             else if (EventCodeResultData.wStartDt != _oldEventCodeResultData.wStartDt)
                 return true;
             else if (EventCodeResultData.wStatus != _oldEventCodeResultData.wStatus)
+                return true;
+            else if (EventCodeResultData.wYear != _oldEventCodeResultData.wYear)
                 return true;
 
             return false;

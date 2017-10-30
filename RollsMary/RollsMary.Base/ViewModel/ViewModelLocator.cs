@@ -12,6 +12,7 @@ namespace RollsMary.Base.ViewModel {
                 //will change to design service
                 SimpleIoc.Default.Register<Service.IBaseRepository, Service.BaseRepository>();
 
+                SimpleIoc.Default.Register<Popup.PopupMDLeaveFollowReminderViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupActionByViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupBaseWindowViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupIVRStatusViewModel>();
@@ -47,6 +48,7 @@ namespace RollsMary.Base.ViewModel {
             } else {
                 SimpleIoc.Default.Register<Service.IBaseRepository, Service.BaseRepository>();
 
+                SimpleIoc.Default.Register<Popup.PopupMDLeaveFollowReminderViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupActionByViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupBaseWindowViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupIVRStatusViewModel>();
@@ -92,6 +94,12 @@ namespace RollsMary.Base.ViewModel {
         public static Popup.PopupBaseWindowViewModel PopupBaseWindow(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupBaseWindowViewModel>(pKey);
             Popup.PopupBaseWindowViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupBaseWindowViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static Popup.PopupMDLeaveFollowReminderViewModel PopupMDLeaveFollowReminderView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupMDLeaveFollowReminderViewModel>(pKey);
+            Popup.PopupMDLeaveFollowReminderViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupMDLeaveFollowReminderViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -293,6 +301,7 @@ namespace RollsMary.Base.ViewModel {
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.BaseRepository>();
 
+            SimpleIoc.Default.Unregister<Popup.PopupMDLeaveFollowReminderViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupActionByViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupBaseWindowViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupIVRStatusViewModel>();

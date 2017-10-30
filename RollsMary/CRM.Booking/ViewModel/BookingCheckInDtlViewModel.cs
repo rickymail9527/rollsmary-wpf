@@ -1170,7 +1170,7 @@ namespace CRM.Booking.ViewModel {
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 // To get Check-In Service list data.
                 //暂时隐藏
-                //IsShowCopy = Visibility.Visible;
+                IsShowCopy = Visibility.Visible;
                 GetCheckInServiceRp _rpChekinService = __repository.GetCheckinServiceAirTicket(new GetCheckInServiceRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang });
                 if (_rpChekinService.msg.Equals("OK") && _rpChekinService.wRecordCount > 0) {
                     CheckInServiceResult = _rpChekinService.wLst.FirstOrDefault();
@@ -1245,6 +1245,7 @@ namespace CRM.Booking.ViewModel {
                         //Load 场馆及户口
                         LoadBookingDetailDataCopy(tempActionCheckInServiceDtlResultDataCopy);
                         //Load 旅游套票
+                        UcTravelPackageVM.IsUseTravelPackage = tempActionCheckInServiceDtlResultDataCopy.pBookingResult.wUseTravelPkg == 'Y' ? true : false;
                         UcTravelPackageVM.wTravePkgRid = tempActionCheckInServiceDtlResultDataCopy.pBookingResult.wTravePkgRid.ToString();
                         UcTravelPackageVM.wEventCodeRid = tempActionCheckInServiceDtlResultDataCopy.pBookingResult.wEventCodeRid;
                         if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -1289,7 +1290,6 @@ namespace CRM.Booking.ViewModel {
                 TaskSheetLstRt.pRelatedRid = BookingResultData.RowID;
                 TaskSheetLstRt.pRelatedType = "eBooking";
             }
-			
             UcStrCounterAndAccountVM.IsInitState = false;
             __isFirstLoad = false;
             base.Preload();
@@ -2834,6 +2834,7 @@ namespace CRM.Booking.ViewModel {
                 SelectedGiftReasonCd = BookingResultData.wGiftReasonCd;
 
                 //Assign Travel Package Id
+                UcTravelPackageVM.IsUseTravelPackage = BookingResultData.wUseTravelPkg == 'Y' ? true : false;
                 UcTravelPackageVM.wTravePkgRid = BookingResultData.wTravePkgRid.ToString();
                 UcTravelPackageVM.wEventCodeRid = BookingResultData.wEventCodeRid;
                 if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -3621,6 +3622,7 @@ namespace CRM.Booking.ViewModel {
                 ActionCheckInServiceDtlResultData.pTicketCollectionResult.wUpdDt = DateTime.Now;
                 ActionCheckInServiceDtlResultData.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
                 ActionCheckInServiceDtlResultData.pBookingResult.wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid;
+                ActionCheckInServiceDtlResultData.pBookingResult.wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N';
 
                 ActionCheckInServiceDtlResultData.pBookingResult.wDeptFollwedCd = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDeptFollwedCd) ? string.Empty : UcStrCounterAndAccountVM.wDeptFollwedCd;
                 ActionCheckInServiceDtlResultData.pBookingResult.wStaffTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wStaffTelephone) ? string.Empty : UcStrCounterAndAccountVM.wStaffTelephone;
@@ -3885,6 +3887,10 @@ namespace CRM.Booking.ViewModel {
             if (ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus != null && ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus.Trim() != "P") {
                 if (string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested) || UcStrCounterAndAccountVM.wDepartmentRequested.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCheckInService, " " + Lang.wDepReqForBooking)));
+                    return false;
+                }
+                if ((!((!string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcTravelPackageVM.IsUseTravelPackage)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCheckInService, " " + Lang.wTravelPackage)));
                     return false;
                 }
             }

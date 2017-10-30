@@ -713,7 +713,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                     <GridViewColumn DisplayMemberBinding="{Binding wRequestNo}" Header="{x:Static lang:Lang.wRequestNo}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wBookingNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wHotelName}" Header="{x:Static lang:Lang.wHotelName}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wBase}">
                                         <GridViewColumn.CellTemplate>

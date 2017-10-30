@@ -216,9 +216,12 @@
     <Compile Include="Model\DailyFollowTipModel.cs" />
     <Compile Include="Model\DailyExpModel.cs" />
     <Compile Include="Process\API_Lucky_Draw_Process.cs" />
+    <Compile Include="Process\API_Send_CRM_TripSMS_Process.cs" />
+    <Compile Include="Process\API_Set_CRM_TripSMS_Process.cs" />
     <Compile Include="Process\API_Sofitel_FxRate_Process.cs" />
     <Compile Include="Process\API_BNU_Process.cs" />
     <Compile Include="Process\API_BTM_Process.cs" />
+    <Compile Include="Process\Api_CRM_Trip_Process.cs" />
     <Compile Include="Process\ProcessSyncOpSettle.cs" />
     <Compile Include="Process\API_TG_Process.cs" />
     <Compile Include="Process\API_CRM_Process.cs" />

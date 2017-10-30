@@ -120,6 +120,7 @@
     <Compile Include="Global\OptionLst\MeetUpReasonOptLst.cs" />
     <Compile Include="Global\OptionLst\PlaceIdentityOptLst.cs" />
     <Compile Include="Global\OptionLst\PlaceManagementTypeLst.cs" />
+    <Compile Include="Global\OptionLst\PlaceMDTypeLst.cs" />
     <Compile Include="Global\OptionLst\ReferralFollowOptLst.cs" />
     <Compile Include="Global\OptionLst\SearchConditionLst.cs" />
     <Compile Include="Global\OptionLst\CompWinLossTranRatioTypeLst.cs" />
@@ -992,6 +993,11 @@
     <Resource Include="Resources\Images\Marketing\icon_md_next_over.png" />
     <Resource Include="Resources\Images\Marketing\icon_md_previous.png" />
     <Resource Include="Resources\Images\Marketing\icon_md_previous_over.png" />
+	<Resource Include="Resources\Images\Marketing\fa-ticket.png" />
+    <Resource Include="Resources\Images\Marketing\fa_arrow_right.png" />
+    <Resource Include="Resources\Images\Marketing\fa_child.png" />
+    <Resource Include="Resources\Images\Marketing\fa_hotel.png" />
+    <Resource Include="Resources\Images\Marketing\fa_map_marker.png" />
     <Resource Include="Resources\Fonts\fre3of9x.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>

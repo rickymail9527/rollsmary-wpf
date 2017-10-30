@@ -3822,15 +3822,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_infoLst != null) {
                         foreach (GetRptMDWinLossInfoV2Result _m in _infoLst) {
                             byte[] wBossPhoto = null;
+                            byte[] wAgentPhoto = null;
                             if (!string.IsNullOrEmpty(_m.wMDBossCodeIn)) {
                                 wBossPhoto = GetPhoto(Convert.ToInt64(_m.wMDBossCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
                             }
+
+                            wAgentPhoto = GetPhoto(Convert.ToInt64(_m.wAgentCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
+
                             _DataSet_InfoV2.Add(new DataSet_InfoV2() {
                                 wAgentCode = _agentCode,
                                 wAgentCode_Old = _m.wAgentCode_Old,
                                 wCName = _m.wCName,
                                 wProvince = _m.wProvince,
-                                wAgentType = _m.wAgentType,
+                                wAgentType = Share.Global.OptionLst.AgentGamblersOptLst.Options.Where(k => k.Key == _m.wAgentType).Select(k => k.Title).FirstOrDefault() ?? "",
                                 wTeamFollow = _m.wTeamFollow,
                                 wCreateDate = _m.wCreateDate,
                                 wBAmount = _m.wBAmount ?? 0,
@@ -3859,6 +3863,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wULOutstanding_M_OD = _m.wULOutstanding_M_OD ?? 0,
                                 wULOutstanding_F_OD = _m.wULOutstanding_F_OD ?? 0,
                                 wULOutstanding_Y_OD = _m.wULOutstanding_Y_OD ?? 0,
+                                wUplvlAgentCode_Display = _m.wUplvlAgentCode_Display,
+                                wAgentPhoto = wAgentPhoto,
                                 wHiddenBoss = _m.wMDBossName,
                                 wHiddenBossPhoto = wBossPhoto,
                                 wMDBossBirthDate = _m.wMDBossBirthDate,

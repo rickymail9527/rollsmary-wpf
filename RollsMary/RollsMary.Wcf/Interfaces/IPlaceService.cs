@@ -392,5 +392,32 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessMDContactNotes")]
         ResponseModels.SetBaseRp SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentTripDtlByTran")]
+        GetAgentTripDtlByTranRp GetAgentTripDtlByTran(GetAgentTripDtlByTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranPlaceAgentPhoto")]
+        GetRollTranPlaceAgentPhotoRp GetRollTranPlaceAgentPhoto(GetRollTranInForPlaceByCageV2Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranDtlByTranV2")]
+        GetRollTranDtlByTranV2Rp GetRollTranDtlByTranV2(GetRollTranDtlByTranV2Rt pRt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentTripListByRollInTime")]
+        GetAgentTripListByRollInTimeRp GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/")]
+        ResponseModels.SetBaseRp SetProcessTrip(SetProcessTripRt pRt);
+
     }
 }

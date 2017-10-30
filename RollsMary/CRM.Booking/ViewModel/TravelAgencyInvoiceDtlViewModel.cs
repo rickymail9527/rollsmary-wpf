@@ -169,6 +169,17 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private Option __selectedHotel;
+        public Option SelectedHotel {
+            get {
+                return __selectedHotel;
+            }
+            set {
+                Set(() => SelectedHotel, ref __selectedHotel, value);
+                if (TravelAgencyInvoiceResult != null) { TravelAgencyInvoiceResult.wHotelRid = value != null ? Convert.ToInt64(value.Key) : 0; }
+            }
+        }
+
         #endregion private properties
 
         #region Constructor
@@ -271,7 +282,15 @@ namespace CRM.Booking.ViewModel {
             get { return this.__hotelLst; }
             set {
                 Set(() => HotelLst, ref __hotelLst, value);
-                RaisePropertyChanged("HotelLst");
+                this.HotelSupplier = new Provider.HotelTravelAgencySuggestionProvider(value?.Select(hotelsupplier => new Option { Key = hotelsupplier.Key, Title = hotelsupplier.Title }).ToList());
+            }
+        }
+
+        private Provider.HotelTravelAgencySuggestionProvider __hotelSupplier;
+        public Provider.HotelTravelAgencySuggestionProvider HotelSupplier {
+            get { return this.__hotelSupplier; }
+            set {
+                Set(() => HotelSupplier, ref __hotelSupplier, value);
             }
         }
 
@@ -291,6 +310,9 @@ namespace CRM.Booking.ViewModel {
                     _hotelLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
                 }
                 HotelLst = _hotelLst;
+                if (HotelLst != null && HotelLst.Count > 0 && TravelAgencyInvoiceResult != null && TravelAgencyInvoiceResult.wHotelRid > 0) {
+                    SelectedHotel = HotelLst.Where(obj => obj.Key == TravelAgencyInvoiceResult.wHotelRid.ToString()).FirstOrDefault();
+                }
             }
         }
 

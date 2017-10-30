@@ -485,17 +485,17 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            LoadHotelData();
+            LoadData();
             base.Preload();
         }
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.HOTELREQUESTDTL };
             CreatePopup(typeof(HotelRequestDtlView), "", _param, true, ActionType.INSERT);
-            LoadHotelData();
+            LoadData();
             base.Run_AddCommand();
 
-            LoadHotelData();
+            LoadData();
         }
 
         public override void Run_ResetCommand() {
@@ -513,7 +513,7 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            LoadHotelData();
+            LoadData();
             //Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
@@ -536,10 +536,10 @@ namespace CRM.Booking.ViewModel {
         #endregion OVERRIDE FUNCTIONS
 
         #region ASYNC CALLS
-        private async void LoadHotelData() {
+        private async void LoadData() {
             this.IsBusy = true;
 
-            var list = await this.LoadHotelData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 string _sort = __UcPagerVM.SortParam ?? "";
                 if (!string.IsNullOrEmpty(_sort)) {
@@ -601,7 +601,7 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = false;
         }
 
-        private async Task<GetHotelBookingRequestResult[]> LoadHotelData(int pageNum, int pageSize) {
+        private async Task<GetHotelBookingRequestResult[]> LoadData(int pageNum, int pageSize) {
             GetHotelBookingRequestDtlRt request = new GetHotelBookingRequestDtlRt() {
                 pCrtDt = __crtDtKey,
                 pReqCounterRidXML = __reqCounterRidXMLKeys.ToArray(),
@@ -765,7 +765,7 @@ namespace CRM.Booking.ViewModel {
                             rt.bMainCompNo = LoginInfo.wCompMainNo;
                             __repository.ActionHotelBookingRequest(rt, ActionType.DELETE);
 
-                            LoadHotelData();
+                            LoadData();
                             GetHotelBookingRequestLst = new List<GetHotelBookingRequestResult>();
                             invalidRecordCounter = 0;
                             IsAllSelected = false;
@@ -779,7 +779,7 @@ namespace CRM.Booking.ViewModel {
         public async override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
 
-            var list = await this.LoadHotelData(1, int.MaxValue);
+            var list = await this.LoadData(1, int.MaxValue);
             if (list?.Any() == true) {
                 ExportToExcel.ExportFromListView<GetHotelBookingRequestResult>(pListView as ListView, list);
             }
@@ -795,7 +795,7 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadHotelData();
+                    LoadData();
                     break;
             }
         }
@@ -899,7 +899,7 @@ namespace CRM.Booking.ViewModel {
                         rt.bMainCompNo = LoginInfo.wCompMainNo;
                         __repository.ActionHotelBookingRequest(rt, ActionType.DELETE);
 
-                        LoadHotelData();
+                        LoadData();
                         GetHotelBookingRequestLst = new List<GetHotelBookingRequestResult>();
                         invalidRecordCounter = 0;
                         IsAllSelected = false;
@@ -914,7 +914,7 @@ namespace CRM.Booking.ViewModel {
             GetHotelBookingRequestResult result = pRecord as GetHotelBookingRequestResult;
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTLST };
             CreatePopup(typeof(HotelBookingRequestAssignView), "", _param, true, ActionType.UPDATE);
-            LoadHotelData();
+            LoadData();
         }
 
         private bool CheckIsLockEnabled(long hotelRequestId) {
@@ -937,7 +937,7 @@ namespace CRM.Booking.ViewModel {
             GetHotelBookingRequestResult result = pRecord as GetHotelBookingRequestResult;
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTLST };
             CreatePopup(typeof(HotelRequestDtlView), "", _param, true, ActionType.UPDATE);
-            LoadHotelData();
+            LoadData();
         }
 
         private void EditHotelBookingRequest(object pRecord) {

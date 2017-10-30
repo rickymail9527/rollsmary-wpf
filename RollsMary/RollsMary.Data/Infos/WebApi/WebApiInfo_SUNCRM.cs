@@ -476,7 +476,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentShoppingRecord(pAgentCodeIn).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentShoppingRecord(pAgentCodeIn, "zh-TW").ToList();
                     pMsg = "OK";
 
                 }

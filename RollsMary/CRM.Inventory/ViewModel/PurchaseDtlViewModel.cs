@@ -412,7 +412,7 @@ namespace CRM.Inventory.ViewModel {
 
             PurchaseResultData = new GetPurchaseResult {
                 wLotNo = "",
-                wBatchNo = "",
+                wBatchNo = "1",
                 wVendorRid = 0,
                 wInWarehouseRid = 0,
                 wCurrCode = "HKD",

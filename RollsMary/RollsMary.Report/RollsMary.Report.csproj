@@ -94,18 +94,25 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\CRMRptOptionLst\AgencyRoomTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\AirTicketSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\BookingTypeLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\CheckInStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ExpenseTypeLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\FerryClassLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryRouteLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\FerryTicketStatus.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryTicketTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\HeliRouteLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\HeliSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\PrivatePlaneSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterRegionLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ShowTicketSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ShowTicketTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\Utils.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\VoucherStatusLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
     <Compile Include="Helpers\RptOptionLst\EasyBetStatusOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\CustWinLossTranStatusOpLst.cs" />

@@ -28,6 +28,16 @@
         public const string CRM = "CRM";
 
         /// <summary>
+        /// MD_TRIP_SMS
+        /// </summary>
+        public const string MD_Trip_SMS = "MD_TRIP_SMS";
+
+        /// <summary>
+        /// CRM_TRIP(Crm and  action trigger call process sp write agent activities )
+        /// </summary>
+        public const string CRM_TRIP = "CRM_TRIP";
+
+        /// <summary>
         /// UOAPP
         /// </summary>
         public const string UOApp = "UOAPP";

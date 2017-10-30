@@ -29,6 +29,9 @@ namespace CRM.Inventory.ViewModel {
 
         #region private properties
         private IInventoryRepository _repository;
+        private long CurrentItemRid = 0;
+        private long CurrentWarehouseRid = 0;
+
         #endregion private properties
         public StockAdjustmentLotNoDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
@@ -77,6 +80,24 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private bool _IsEnable_Details;
+        public bool IsEnable_Details {
+            get { return this._IsEnable_Details; }
+            set {
+                Set(() => IsEnable_Details, ref _IsEnable_Details, value);
+
+            }
+        }
+
+        //private GetStockAdjustmentResult __StockAdjustmentResultData;
+        //public GetStockAdjustmentResult StockAdjustmentResultData {
+        //    get { return __StockAdjustmentResultData; }
+        //    set {
+        //        Set(() => StockAdjustmentResultData, ref __StockAdjustmentResultData, value);
+        //        RaisePropertyChanged("StockAdjustmentResultData");
+        //    }
+        //}
+
         private GetStockAdjustmentItemResult __StockAdjustmentItemResultData;
         public GetStockAdjustmentItemResult StockAdjustmentItemResultData {
             get { return __StockAdjustmentItemResultData; }
@@ -101,6 +122,27 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
+            IsEnable_Details = true;
+
+            if (ParamIn.bData != null) {
+                if (ParamIn.bData is GetStockAdjustmentResult) {
+                    CurrentWarehouseRid = ((GetStockAdjustmentResult)ParamIn.bData).wWarehouseRid;
+                    if ((((GetStockAdjustmentResult)ParamIn.bData).wAdjustmentStatus == "COMPLETE") || (((GetStockAdjustmentResult)ParamIn.bData).wAdjustmentStatus == "CANCEL")) {
+                        IsEnable_Details = false;
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
+                } else if (ParamIn.bData is GetStockAdjustmentDtlLstByItemResult) {
+                    CurrentWarehouseRid = ((GetStockAdjustmentDtlLstByItemResult)ParamIn.bData).wWarehouseRid ?? 0;                    
+                    if ((((GetStockAdjustmentDtlLstByItemResult)ParamIn.bData).wAdjustmentStatus == "COMPLETE") || (((GetStockAdjustmentDtlLstByItemResult)ParamIn.bData).wAdjustmentStatus == "CANCEL")) {
+                        IsEnable_Details = false;
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
+                }
+            }
+
+            if (ParamIn.bRefNo != null) {
+                CurrentItemRid = Func.ConvertStringToInt64(ParamIn.bRefNo);
+            }
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
@@ -155,10 +197,11 @@ namespace CRM.Inventory.ViewModel {
             } else if (StockAdjustmentItemResultData.wUnitCostHKD < 0) {
                 ShowMessage(DialogType.Caution, string.Format("{0} - {1}", Lang.msgNotAllowLessThanZero, Lang.wUnitCost));
                 return false;
-            } else if (StockAdjustmentItemResultData.wQty < 0) {
-                ShowMessage(DialogType.Caution, string.Format("{0} - {1}", Lang.msgNotAllowLessThanZero, Lang.wQuantity));
-                return false;
             }
+            //else if (StockAdjustmentItemResultData.wQty < 0) {
+            //    ShowMessage(DialogType.Caution, string.Format("{0} - {1}", Lang.msgNotAllowLessThanZero, Lang.wQuantity));
+            //    return false;
+            //}
             return base.Before_SaveCommand();
         }
 
@@ -235,6 +278,7 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+                /*
                 GetPurchaseLstRp _rp = _repository.GetPurchaseLst(new GetPurchaseLstRt() {
                     pFromDt = null,
                     pToDt = null,
@@ -249,6 +293,23 @@ namespace CRM.Inventory.ViewModel {
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetPurchaseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedLotNo) ? "0" : SelectedLotNo)).ToList())
                         _lst.Add(new Option { Title = result.wLotNo.Substring(7), Key = result.RowID.ToString() });
+                }*/
+
+                GetStockInventoryLstRp _rp = _repository.GetStockInventoryLst(new GetStockInventoryLstRt() { pWarehouseRid = CurrentWarehouseRid, pItemRid = CurrentItemRid, pCategoryRid = 0, pAgentCodeIn = "", pLang = "zh-TW", pStatus = ' ', pLotNo = "", pPageNum = 1, pPageSize = int.MaxValue });
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    foreach (GetStockInventoryLstResult result in _rp.wLst.Where(s => s.wQty > 0).ToList()) {
+                        _lst.Add(new Option { Title = result.wLotNo + "/" + result.wBatchNo, Key = result.wPurchaseRid.ToString() });
+                    }
+                }
+
+                if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                    if (!_lst.Where(s => s.Key == StockAdjustmentItemResultData.wPurchaseRid.ToString()).Any()) {
+                        GetPurchaseRp _PurchaseRp = _repository.GetPurchase(new GetPurchaseRt() { pRowID = StockAdjustmentItemResultData.wPurchaseRid });
+                        if (_PurchaseRp != null) {
+                            GetPurchaseResult _rec = _PurchaseRp.wLst.FirstOrDefault();
+                            _lst.Add(new Option { Title = _rec.wLotNo + "/" + _rec.wBatchNo, Key = _rec.RowID.ToString() });
+                        }
+                    }
                 }
                 LotNoLst = _lst;
             } catch (Exception ex) {
@@ -258,7 +319,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-      
+
     }
 
 }

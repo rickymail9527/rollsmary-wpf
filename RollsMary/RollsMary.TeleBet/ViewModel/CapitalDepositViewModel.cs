@@ -96,7 +96,16 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private long _wTelebetTranDtlRid = 0;
-        public long wTelebetTranDtlRid { get { return _wTelebetTranDtlRid; } set { Set(() => wTelebetTranDtlRid, ref _wTelebetTranDtlRid, value); } }
+        public long wTelebetTranDtlRid {
+            get { return _wTelebetTranDtlRid; }
+            set {
+                Set(() => wTelebetTranDtlRid, ref _wTelebetTranDtlRid, value);
+                if (wTelebetTranDtlRid > 0)
+                    wIsEnabledCapitalType = false;
+                else
+                    wIsEnabledCapitalType = true;
+            }
+        }
 
         private string _wChipCode;
         public string wChipCode { get { return _wChipCode; } set { Set(() => wChipCode, ref _wChipCode, value); } }
@@ -120,6 +129,12 @@ namespace RollsMary.TeleBet.ViewModel {
         public bool wIsEnabledBPlay {
             get { return _wIsEnabledBPlay; }
             set { Set(() => wIsEnabledBPlay, ref _wIsEnabledBPlay, value); }
+        }
+
+        private bool _wIsEnabledCapitalType = true;
+        public bool wIsEnabledCapitalType {
+            get { return _wIsEnabledCapitalType; }
+            set { Set(() => wIsEnabledCapitalType, ref _wIsEnabledCapitalType, value); }
         }
 
         private string __isEasyBetNewFlow;
@@ -224,6 +239,11 @@ namespace RollsMary.TeleBet.ViewModel {
                         wIsEnabledBPlay = false;
                     else
                         wIsEnabledBPlay = true;
+
+                    if (!string.IsNullOrEmpty(TelebetTranDtlResult.wIOURefNo))
+                        wCapitalType = "IOU";
+                    else
+                        wCapitalType = "CASH";
 
                 } else {
                     if (!string.IsNullOrEmpty(TelebetTranDtlResult.wHoldRefNo) || !string.IsNullOrEmpty(TelebetTranDtlResult.wIOURefNo) ||

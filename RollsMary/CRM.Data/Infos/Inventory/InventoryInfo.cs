@@ -757,7 +757,7 @@ namespace CRM.Data.Infos.Inventory {
                                     List<GetStockAdjustmentItemLstResult> _dtlList = _dc.GetStockAdjustmentItemLst(_refRid, "zh-TW", 'A', 1, 999999).ToList();
 
                                     if (_dtlList != null && _dtlList.Count() > 0) {
-                                        _totalCost = _dtlList.Sum(x => x.wUnitCostHKD * x.wQty);
+                                        _totalCost = _dtlList.Sum(x => (x.wUnitCostHKD ?? 0) * x.wQty);
                                         _totalQty = _dtlList.Sum(x => x.wQty);
                                     }
 
@@ -1302,7 +1302,7 @@ namespace CRM.Data.Infos.Inventory {
 
                                 // Recal Stock Invenotry
                                 List<GetStockSalesResult> _hdr = _dc.GetStockSales(_hdrRid).ToList();
-                                if (_hdr!=null && _hdr.Count() > 0) {
+                                if (_hdr != null && _hdr.Count() > 0) {
                                     _hdr.ForEach(fe => fe.wUpdDt = DateTime.Now);
                                     _hdr.ForEach(fe => fe.RecordState = "U");
                                     _pXMLStr = Transform.ToXML(_hdr).InnerXml;

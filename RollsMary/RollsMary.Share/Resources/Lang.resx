@@ -5848,7 +5848,7 @@
     <value>電話推銷</value>
   </data>
   <data name="txtCollectKeyRemarkTemplate" xml:space="preserve">
-    <value>時間：{0}\r\n備註：{1}\r\n場館：{2}\r\n負責人：{3}</value>
+    <value>時間：{0}\r\n備註：{1}\r\n場館：{2}\r\n負責人：{3}（{4}）</value>
   </data>
   <data name="txtComingExpire" xml:space="preserve">
     <value>即將到期</value>
@@ -17833,7 +17833,7 @@
     <value>已用積分</value>
   </data>
   <data name="wGracePeriod" xml:space="preserve">
-    <value>寬限期</value>
+    <value>寬限期(天)</value>
   </data>
   <data name="wGrade" xml:space="preserve">
     <value>級別</value>
@@ -23628,7 +23628,7 @@
   <data name="txtStockSalesRefNo" xml:space="preserve">
     <value>銷售單號</value>
   </data>
-  <data name="wCancelDebitDateTime" xml:space="preserve">
+  <data name="wCancelDebitDate" xml:space="preserve">
     <value>取消扣數日期</value>
   </data>
   <data name="wDebitDateTime" xml:space="preserve">
@@ -23651,5 +23651,125 @@
   </data>
   <data name="msgRatioLargerThan" xml:space="preserve">
     <value>佔成不能大於</value>
+  </data>
+  <data name="txtGrpFirst" xml:space="preserve">
+    <value>首次集團</value>
+  </data>
+  <data name="txtThisMthChekIn" xml:space="preserve">
+    <value>本月入場第</value>
+  </data>
+  <data name="txtLastCheckIn1" xml:space="preserve">
+    <value>上次入場</value>
+  </data>
+  <data name="txtLastCheckIn2" xml:space="preserve">
+    <value>天前到訪</value>
+  </data>
+  <data name="txtFirstCage" xml:space="preserve">
+    <value>首次本廳</value>
+  </data>
+  <data name="txtSitting" xml:space="preserve">
+    <value>坐</value>
+  </data>
+  <data name="txtStanding" xml:space="preserve">
+    <value>企</value>
+  </data>
+  <data name="txtWinLossTotal" xml:space="preserve">
+    <value>輸贏數總額</value>
+  </data>
+  <data name="txtTotalWin" xml:space="preserve">
+    <value>總上數</value>
+  </data>
+  <data name="txtTotalLoss" xml:space="preserve">
+    <value>總下數</value>
+  </data>
+  <data name="txtStayContactRemark" xml:space="preserve">
+    <value>MD駐場接觸簡報</value>
+  </data>
+  <data name="txtFollowContactRemark" xml:space="preserve">
+    <value>MD原跟進接觸簡報</value>
+  </data>
+  <data name="txtStayContact" xml:space="preserve">
+    <value>MD駐場接觸</value>
+  </data>
+  <data name="txtFollowContact" xml:space="preserve">
+    <value>MD原跟進接觸</value>
+  </data>
+  <data name="txSwapContactMethod" xml:space="preserve">
+    <value>以交換通訊(可多選)</value>
+  </data>
+  <data name="txtTitle_MDFollow" xml:space="preserve">
+    <value>MD跟進</value>
+  </data>
+  <data name="txtMDLeaveFollowReminder" xml:space="preserve">
+    <value>離場-MD跟進提示</value>
+  </data>
+  <data name="txtAdjustItemQuantity" xml:space="preserve">
+    <value>調整數量</value>
+  </data>
+  <data name="wPurchaseCost" xml:space="preserve">
+    <value>採購成本</value>
+  </data>
+  <data name="txtStoreAgentCodeIn_Display" xml:space="preserve">
+    <value>存卡消費戶口</value>
+  </data>
+  <data name="msg_saveFirst_WarehouseChanged" xml:space="preserve">
+    <value>因倉庫已改, 請先儲存後才可繼續</value>
+  </data>
+  <data name="txtLotNoAndBatchNo" xml:space="preserve">
+    <value>批次/批量號碼</value>
+  </data>
+  <data name="txtTravelStatus" xml:space="preserve">
+    <value>旅程狀態</value>
+  </data>
+  <data name="txtHasTrip" xml:space="preserve">
+    <value>已有旅程</value>
+  </data>
+  <data name="txtHasNoTrip" xml:space="preserve">
+    <value>未有旅程</value>
+  </data>
+  <data name="msgStoreAgentCodeIn_DisplayError" xml:space="preserve">
+    <value>存卡消費戶口輸入不正確, 請重新填寫</value>
+  </data>
+  <data name="wCannotLessThan" xml:space="preserve">
+    <value>不能小于</value>
+  </data>
+  <data name="txt_RptMDBossInfo" xml:space="preserve">
+    <value>幕後老闆資料</value>
+  </data>
+  <data name="wTelbCreditTypeAmount10K" xml:space="preserve">
+    <value>批額類型/金額(萬)</value>
+  </data>
+  <data name="txtContactDate" xml:space="preserve">
+    <value>接觸日期</value>
+  </data>
+  <data name="txtFirst" xml:space="preserve">
+    <value>首次</value>
+  </data>
+  <data name="wUpLineAgentName" xml:space="preserve">
+    <value>上線名稱</value>
+  </data>
+  <data name="txtAgentCategories" xml:space="preserve">
+    <value>戶口分類</value>
+  </data>
+  <data name="typeRMDWINLOSSRPTV2_REPORT" xml:space="preserve">
+    <value>MD殺數報表V2</value>
+  </data>
+  <data name="txtPerson" xml:space="preserve">
+    <value>人</value>
+  </data>
+  <data name="txtMD_PickupService" xml:space="preserve">
+    <value>機場接送</value>
+  </data>
+  <data name="txt_ShowTicketBooking" xml:space="preserve">
+    <value>門票預訂</value>
+  </data>
+  <data name="txtNeedContactBeforehand" xml:space="preserve">
+    <value>需要提前聯絡</value>
+  </data>
+  <data name="global_ANotLessThanB" xml:space="preserve">
+    <value>{0} 不能少於 {1}</value>
+  </data>
+  <data name="msg_ItemNotFoundInWarehouse" xml:space="preserve">
+    <value>倉庫內沒有此項產品</value>
   </data>
 </root>

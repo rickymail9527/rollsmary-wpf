@@ -520,7 +520,7 @@ namespace CRM.Booking.ViewModel {
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ROOMBOOKINGDETAILS };
             CreatePopup(typeof(RoomBookingDtlView), "", _param, true, ActionType.UPDATE);
             GetFilterResult(false);
-            LoadRoomDetails();
+            LoadData();
         }
 
         private void GetFilterResult(bool pIsInit) {
@@ -847,7 +847,7 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            LoadRoomDetails();
+            LoadData();
             base.Preload();
         }
 
@@ -866,7 +866,7 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            LoadRoomDetails();
+            LoadData();
             //Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
@@ -896,10 +896,10 @@ namespace CRM.Booking.ViewModel {
         #endregion CONSTRUCTOR
 
         #region ASYNC CALLS
-        private async void LoadRoomDetails() {
+        private async void LoadData() {
             this.IsBusy = true;
 
-            var list = await this.LoadRoomDetails(UcPagerVM.PageNum, UcPagerVM.PageSize);
+            var list = await this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 string _sort = __UcPagerVM.SortParam ?? "";
                 if (!string.IsNullOrEmpty(_sort)) {
@@ -940,7 +940,7 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = false;
         }
 
-        private async Task<GetRoomBookingDetailsResult[]> LoadRoomDetails(int pageNum, int pageSize) {
+        private async Task<GetRoomBookingDetailsResult[]> LoadData(int pageNum, int pageSize) {
             GetRoomBookingDetailsRt request = new GetRoomBookingDetailsRt() {
                 pOrderNo = __orderNoKey,
                 pFromDt = __fromDtKey,
@@ -1017,7 +1017,7 @@ namespace CRM.Booking.ViewModel {
         public async override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
 
-            var list = await this.LoadRoomDetails(1, int.MaxValue);
+            var list = await this.LoadData(1, int.MaxValue);
             if (list?.Any() == true) {
                 ExportToExcel.ExportFromListView<GetRoomBookingDetailsResult>(pListView as ListView, list);
             }
@@ -1032,7 +1032,7 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadRoomDetails();
+                    LoadData();
                     break;
             }
         }

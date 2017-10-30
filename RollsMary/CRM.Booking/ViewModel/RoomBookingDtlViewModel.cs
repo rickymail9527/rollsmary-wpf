@@ -1224,6 +1224,7 @@ namespace CRM.Booking.ViewModel {
                     IsUseExtraAllotment = (RoomBookingDetailsResultData.wUseExtraAllotment == 'Y');
                     IsUseUpAllotment = RoomBookingDetailsResultData.wUseUpAllotment == 'Y' ? 'Y' : 'N';
                     //Travel Package
+                    UcTravelPackageVM.IsUseTravelPackage = RoomBookingDetailsResultData.wUseTravelPkg == 'Y' ? true : false;
                     UcTravelPackageVM.wTravePkgRid = RoomBookingDetailsResultData.wTravelPkgRid.ToString();
                     UcTravelPackageVM.wEventCodeRid = RoomBookingDetailsResultData.wEventCodeRid;
                     if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -1284,6 +1285,7 @@ namespace CRM.Booking.ViewModel {
                         if (tempActionRoomBookingData.pSetRoomBookingDetailsResult != null) {
                             //Load 旅游套票
                             RoomBookingDetailsResultData.wTravelAgencyRid = tempActionRoomBookingData.pSetRoomBookingDetailsResult.wTravelAgencyRid;
+                            UcTravelPackageVM.IsUseTravelPackage = tempActionRoomBookingData.pSetRoomBookingDetailsResult.wUseTravelPkg == 'Y' ? true : false;
                             UcTravelPackageVM.wTravePkgRid = tempActionRoomBookingData.pSetRoomBookingDetailsResult.wTravelPkgRid.ToString();
                             UcTravelPackageVM.wEventCodeRid = tempActionRoomBookingData.pSetRoomBookingDetailsResult.wEventCodeRid;
                             if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -1455,6 +1457,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_ClientCollectKeyCommand() {
+            this.LoadUserInfo();
+
             if (Status == "RF") {
                 this.TotalAmount = __roomBookingDetailsOldData.wTotalAmount;
                 this.TotalCost = __roomBookingDetailsOldData.wTotalCost;
@@ -1479,7 +1483,7 @@ namespace CRM.Booking.ViewModel {
                 RollsMary.Share.Utils.Now.ToString(ConstantString.STR_DATETIME),
                Lang.txtClientCollectKeyRemark,
                RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsAll.Where(dept => dept.Key == LoginInfo.wDept).Select(dept => dept.Title).FirstOrDefault(),
-               LoginInfo.wUserId);
+               LoginInfo.wCName, LoginInfo.wUserId);
             CreatePopup("CRM.Share.dll",
                                "CRM.Share.View.Popup.PopupTaskSheetView",
                                "",
@@ -1514,6 +1518,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_CounterCollectKeyCommand() {
+            this.LoadUserInfo();
+
             if (Status == "RF") {
                 this.TotalAmount = __roomBookingDetailsOldData.wTotalAmount;
                 this.TotalCost = __roomBookingDetailsOldData.wTotalCost;
@@ -1537,7 +1543,7 @@ namespace CRM.Booking.ViewModel {
                 RollsMary.Share.Utils.Now.ToString(ConstantString.STR_DATETIME),
                 RoomBookingDetailsResultData.wGetKeyMethod == "1" ? Lang.txtServiceCollectKeyRemark : RoomBookingDetailsResultData.wGetKeyMethod == "2" ? Lang.txtHotelCollectKeyRemark : Lang.txtServiceCollectKeyRemark,
                 RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsAll.Where(dept => dept.Key == LoginInfo.wDept).Select(dept => dept.Title).FirstOrDefault(),
-                LoginInfo.wUserId);
+                LoginInfo.wCName, LoginInfo.wUserId);
 
             CreatePopup("CRM.Share.dll",
                                "CRM.Share.View.Popup.PopupTaskSheetView",
@@ -2470,6 +2476,13 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
+            if (Status != "P") {
+                if ((!((!string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcTravelPackageVM.IsUseTravelPackage)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wTravelPackage)));
+                    return false;
+                }
+            }
+
             return true;
         }
 
@@ -3496,6 +3509,7 @@ namespace CRM.Booking.ViewModel {
                 wApprovalAgentCodeIn = RoomBookingDetailsResultData.wApprovalAgentCodeIn,
                 wOtherReason = __uCDebitDateVM.wOtherReason == null ? string.Empty : __uCDebitDateVM.wOtherReason,
                 wCancelReasonCd = __uCDebitDateVM.wCancelReason,
+                wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N',
                 wTravelPkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? -1 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid),
                 wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid,
                 wAsstBookerEmail = UcStrCounterAndAccountVM.wAsstBookerEmail,
@@ -4045,6 +4059,15 @@ namespace CRM.Booking.ViewModel {
                     if (_resp.wRecordCount > 0) {
                         HotelCheckInListData = new ObservableCollection<GetHotelDailyCheckInRecordByRoombookingIdResult>(_resp.wLst);
                     }
+                }
+            }
+        }
+
+        private void LoadUserInfo() {
+            if (string.IsNullOrEmpty(LoginInfo.wCName)) {
+                GetMUsr_ByIdRp _usr = __repository.GetMUsr_ById(new GetMUsr_ByIdRt() { bLangCd = LoginInfo.wUsrSysLang, pRowId = (long)LoginInfo.wUserRid });
+                if (_usr.msg == "OK" && _usr.wRecordCount > 0) {
+                    LoginInfo.wCName = _usr.wLst.FirstOrDefault()?.wCName;
                 }
             }
         }

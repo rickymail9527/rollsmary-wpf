@@ -204,6 +204,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public RelayCommand<object> ComboCheckBoxListKeyCommand {
             get {
                 if (__ComboCheckBoxListkeyCommand == null) { __ComboCheckBoxListkeyCommand = new RelayCommand<object>((prarm) => ComboCheckBoxListKeyPress(prarm as string)); }
+                RaisePropertyChanged("IsPopupComboCheckBoxList");
                 return __ComboCheckBoxListkeyCommand;
             }
         }
@@ -240,9 +241,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     case "Btn_GotFocus":
                         //IsFocusComboCheckBoxListBtn = true;
                         IsPopupComboCheckBoxList = true;
+
                         break;
                     case "Btn_LostFocus":
                         IsFocusComboCheckBoxListBtn = false;
+                        IsPopupComboCheckBoxList = false;
                         break;
                     case "Lst_GotFocus":
                         IsFocusComboCheckBoxListLst = true;

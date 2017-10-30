@@ -208,7 +208,7 @@
                                             <StackPanel Orientation="Horizontal">
                                                 <Button ToolTipService.ToolTip="{x:Static lang:Lang.txtCapitalDeposit_BPlay}" Command="{Binding Path=DataContext.CapitalDeposit_BPlayCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                            Width="Auto" Height="24" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Data}" DataContext="{Binding}"
-                                                                           Visibility="{Binding wSysStage, ConverterParameter='0', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                           Visibility="{Binding wSysStage_BPlay, ConverterParameter='0', Converter={converter:ComparisonConverter CompareType=Contains}}">
                                                     <Button.ContentTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">

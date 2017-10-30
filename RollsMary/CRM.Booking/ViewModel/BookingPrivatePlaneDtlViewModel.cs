@@ -1525,6 +1525,7 @@ namespace CRM.Booking.ViewModel {
                         //Load 场馆及户口
                         LoadBookingDetailDataCopy(tempActionBookingPrivatePlaneResultDataCopy);
                         //Load 旅游套票
+                        UcTravelPackageVM.IsUseTravelPackage = tempActionBookingPrivatePlaneResultDataCopy.pBookingResult.wUseTravelPkg == 'Y' ? true : false;
                         UcTravelPackageVM.wTravePkgRid = tempActionBookingPrivatePlaneResultDataCopy.pBookingResult.wTravePkgRid.ToString();
                         UcTravelPackageVM.wEventCodeRid = tempActionBookingPrivatePlaneResultDataCopy.pBookingResult.wEventCodeRid;
                         if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -1535,10 +1536,6 @@ namespace CRM.Booking.ViewModel {
                         //Load 航班资料
                         LoadPrivatePlaneRouteViewModelCopy(tempActionBookingPrivatePlaneResultDataCopy.pBookingPrivatePlaneResult.RowID);
                     }
-
-                    GetBookingPrivatePlaneLstResult tempBookingPrivatePlaneResultData = (ParamIn.bData as GetBookingPrivatePlaneLstResult);
-                    //LoadBookingPrivatePlaneDataCopy(tempBookingPrivatePlaneResultData);
-                    //LoadAllDataCopy(tempBookingPrivatePlaneResultData);
                     BookingPrivatePlaneResultData.wBookingStatus = "P";
                     StatusText = GetStatusTextFromCode("P");
                     Quantity = 0;
@@ -3215,6 +3212,7 @@ namespace CRM.Booking.ViewModel {
                 UCDebitDateVM.wCancelReason = BookingResultData.wCancelReasonCd;
                 UCDebitDateVM.wOtherReason = BookingResultData.wOtherReason;
                 //Assign Travel Package Id
+                UcTravelPackageVM.IsUseTravelPackage = BookingResultData.wUseTravelPkg == 'Y' ? true : false;
                 UcTravelPackageVM.wTravePkgRid = BookingResultData.wTravePkgRid.ToString();
                 UcTravelPackageVM.wEventCodeRid = BookingResultData.wEventCodeRid;
                 if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -3485,6 +3483,7 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
             }
+            TotalAmount = tempActionBookingPrivatePlaneResultDataCopy.pBookingPrivatePlaneResult.wTotalAmt;
             ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPlaneModel = tempActionBookingPrivatePlaneResultDataCopy.pBookingPrivatePlaneResult.wPlaneModel;
             ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wSeatNo = tempActionBookingPrivatePlaneResultDataCopy.pBookingPrivatePlaneResult.wSeatNo;
 
@@ -3516,6 +3515,7 @@ namespace CRM.Booking.ViewModel {
 
             ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingNo = tempActionBookingPrivatePlaneResultDataCopy.pBookingPrivatePlaneResult.wBookingNo;
             ServiceLangNameText = !string.IsNullOrEmpty(tempActionBookingPrivatePlaneResultDataCopy.pBookingPrivatePlaneResult.wServiceLang) ? tempActionBookingPrivatePlaneResultDataCopy.pBookingPrivatePlaneResult.wServiceLang : string.Empty;
+
         }
 
         private void LoadPrivatePlaneRouteViewModel(long pBookingPrivatePlaneRid) {
@@ -3904,7 +3904,7 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingPrivatePlaneResultData.pBookingResult.wCancelDebitDt = (UCDebitDateVM.wCancelDebitDate).Equals(null) ? DateTime.Now : UCDebitDateVM.wCancelDebitDate;
                 }
             }
-
+            ActionBookingPrivatePlaneResultData.pBookingResult.wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N';
             ActionBookingPrivatePlaneResultData.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? -1 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
             ActionBookingPrivatePlaneResultData.pBookingResult.wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid;
 
@@ -4541,6 +4541,9 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if (UCDebitDateVM.wDebitDate == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.txtDebitDate)));
+                    return false;
+                } else if ((!((!string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcTravelPackageVM.IsUseTravelPackage)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wTravelPackage)));
                     return false;
                 }
             }

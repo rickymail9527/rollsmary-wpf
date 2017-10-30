@@ -6,6 +6,7 @@
     xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:editors="http://wpfcontrols.com/"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
@@ -22,6 +23,11 @@
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
             </ResourceDictionary>
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top" Orientation="Vertical">
@@ -134,7 +140,26 @@
                                         <TextBlock Style="{StaticResource LabelStyle}">
                                             <Run Text="{x:Static lang:Lang.Hotel}" />
                                         </TextBlock>
-                                        <ComboBox
+                                        <editors:AutoCompleteTextBox
+                                            Width="220"
+                                            Height="26"
+                                            Margin="0"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{Binding HotelSupplier}"
+                                            Text=""
+                                            Watermark="">
+                                            <editors:AutoCompleteTextBox.SelectedItem>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedHotel"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                            </editors:AutoCompleteTextBox.SelectedItem>
+                                        </editors:AutoCompleteTextBox>
+                                        <!--<ComboBox
                                             Width="220"
                                             DisplayMemberPath="Title"
                                             IsEditable="True"
@@ -143,7 +168,7 @@
                                             ItemsSource="{Binding HotelLst}"
                                             SelectedValue="{Binding TravelAgencyInvoiceResult.wHotelRid, Mode=TwoWay}"
                                             SelectedValuePath="Key"
-                                            Text="{Binding HotelText, Mode=TwoWay}" />
+                                            Text="{Binding HotelText, Mode=TwoWay}" />-->
                                         <TextBlock Style="{StaticResource LabelStyle}">
                                             <Run Text="{x:Static lang:Lang.wCheckOutDate}" />
                                         </TextBlock>

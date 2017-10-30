@@ -1,14 +1,11 @@
 ﻿using Newtonsoft.Json;
-using RollsMary.Data;
 using RollsMary.Data.DataContext.PlaceContext;
 using RollsMary.Data.Infos.Place;
-using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Place;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Wcf.Interfaces;
-using RollsMary.Wcf.ResponseModels;
 using RollsMary.Wcf.ResponseModels.Place;
 using System;
 using System.Collections.Generic;
@@ -511,7 +508,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetTable_ByRowIdRp GetTable_ByRowId(GetByRowIdRt pRt) {
+        public GetTable_ByRowIdRp GetTable_ByRowId(Data.RequestModels.GetByRowIdRt pRt) {
             GetTable_ByRowIdRp _rp = new GetTable_ByRowIdRp();
             string _msg = string.Empty;
             try {
@@ -527,8 +524,8 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public OnlyMsgRp SetTable(SetTableRt pRt) {
-            OnlyMsgRp _rp = new OnlyMsgRp();
+        public ResponseModels.OnlyMsgRp SetTable(SetTableRt pRt) {
+            ResponseModels.OnlyMsgRp _rp = new ResponseModels.OnlyMsgRp();
             int? _errCode = 0;
             string _msg = string.Empty;
             try {
@@ -557,7 +554,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetTableSummary_ByCompNoRp GetTableSummary_ByCompNo(GetByRowIdRt pRt) {
+        public GetTableSummary_ByCompNoRp GetTableSummary_ByCompNo(Data.RequestModels.GetByRowIdRt pRt) {
             GetTableSummary_ByCompNoRp _rp = new GetTableSummary_ByCompNoRp();
             string _msg = string.Empty;
             try {
@@ -573,8 +570,8 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public RollsMary.Wcf.ResponseModels.GenAccessTokenRp GenAccessToken(RollsMary.Data.RequestModels.GenAccessTokenRt rt) {
-            RollsMary.Wcf.ResponseModels.GenAccessTokenRp _rp = new RollsMary.Wcf.ResponseModels.GenAccessTokenRp();
+        public ResponseModels.GenAccessTokenRp GenAccessToken(RollsMary.Data.RequestModels.GenAccessTokenRt rt) {
+            ResponseModels.GenAccessTokenRp _rp = new ResponseModels.GenAccessTokenRp();
             try {
                 if (string.IsNullOrEmpty(rt.pParam)) {
                     throw new RequestException(ResultMsg.err_PARAMETER_ERROR.ToString());
@@ -588,14 +585,14 @@ namespace RollsMary.Wcf.Services {
                 return _rp;
             } catch (Exception _ex) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "RollingService_GenAccessToken", _ex, _exParam);
+                Data.AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "RollingService_GenAccessToken", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
             }
 
             return _rp;
         }
 
-        public ResponseModels.Report.GetExcelExportRp ExcelExport(GetExcelExportRt rt) {
+        public ResponseModels.Report.GetExcelExportRp ExcelExport(Data.RequestModels.GetExcelExportRt rt) {
             ResponseModels.Report.GetExcelExportRp _rp = new ResponseModels.Report.GetExcelExportRp();
             try {
                 RollsMary.Data.Infos.ReportInfo _ri = new Data.Infos.ReportInfo();
@@ -605,13 +602,13 @@ namespace RollsMary.Wcf.Services {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 if (string.IsNullOrWhiteSpace(_re.errorLog))
                     _exParam += ",@ip=" + _re.errorLog;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "RollingService_ExcelExport", _re, _exParam);
+                Data.AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "RollingService_ExcelExport", _re, _exParam);
                 _rp.msg = _re.Message;
             } catch (Exception _ex) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "RollingService_ExcelExport", _ex, _exParam);
+                Data.AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "RollingService_ExcelExport", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
-                _rp.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                _rp.msgInfo = Data.AcsUtils.GetExceptionMsg(_ex);
             }
 
             return _rp;
@@ -1295,10 +1292,10 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetBaseRp UpdateCustWinLossRemark_CopyAll(UpdateCustWinLossRemark_CopyAllRt pRt) {
+        public ResponseModels.SetBaseRp UpdateCustWinLossRemark_CopyAll(UpdateCustWinLossRemark_CopyAllRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;
-            SetBaseRp _rtn = new SetBaseRp();
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
 
             try {
                 PlaceInfo _info = new PlaceInfo();
@@ -1312,10 +1309,10 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
-        public SetBaseRp SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt) {
+        public ResponseModels.SetBaseRp SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;
-            SetBaseRp _rtn = new SetBaseRp();
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
 
             try {
                 PlaceInfo _info = new PlaceInfo();
@@ -1329,5 +1326,100 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
+        public GetAgentTripDtlByTranRp GetAgentTripDtlByTran(GetAgentTripDtlByTranRt pRt) {
+            GetAgentTripDtlByTranRp _rp = new GetAgentTripDtlByTranRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetAgentTripDtlByTran(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetRollTranPlaceAgentPhotoRp GetRollTranPlaceAgentPhoto(GetRollTranInForPlaceByCageV2Rt pRt) {
+            GetRollTranPlaceAgentPhotoRp _rp = new GetRollTranPlaceAgentPhotoRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetRollTranPlaceAgentPhoto(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetRollTranDtlByTranV2Rp GetRollTranDtlByTranV2(GetRollTranDtlByTranV2Rt pRt) {
+            GetRollTranDtlByTranV2Rp _rp = new GetRollTranDtlByTranV2Rp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetRollTranDtlByTranV2(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+
+
+
+
+
+        public GetAgentTripListByRollInTimeRp GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt) {
+            GetAgentTripListByRollInTimeRp _rp = new GetAgentTripListByRollInTimeRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetAgentTripListByRollInTime(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public ResponseModels.SetBaseRp SetProcessTrip(SetProcessTripRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rtn.ReturnRowID = _info.SetProcessTrip(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+            }
+
+            return _rtn;
+        }
+
+
     }
+
+
+
+
+
+
 }

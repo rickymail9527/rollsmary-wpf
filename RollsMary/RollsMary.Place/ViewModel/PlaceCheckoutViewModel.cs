@@ -49,6 +49,16 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private string _PlaceVer = "V1";
+        public string PlaceVer {
+            get {
+                return _PlaceVer;
+            }
+            set {
+                _PlaceVer = value;
+            }
+        }
+
         private GetRollTranInForPlaceByCageResult __rollTranData;
 
         public GetRollTranInForPlaceByCageResult RollTranData {
@@ -61,11 +71,24 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private GetRollTranInForPlaceByCageV2Result __rollTranDataV2;
+        public GetRollTranInForPlaceByCageV2Result RollTranDataV2 {
+            get {
+                return __rollTranDataV2;
+            }
+            set {
+                __rollTranDataV2 = value;
+                RaisePropertyChanged("AgentDisplay");
+            }
+        }
+
         public string __AgentDisplay = "";
         public string AgentDisplay {
             get {
                 if (RollTranData != null) {
                     return RollTranData.wAgentCardCode + " " + RollTranData.wCName;
+                } else if (RollTranDataV2 != null) {
+                    return RollTranDataV2.wAgentCardCode + " " + RollTranDataV2.wCName;
                 } else {
                     return "";
                 }
@@ -95,8 +118,14 @@ namespace RollsMary.Place.ViewModel {
 
             if (ParamIn.bData is GetRollTranInForPlaceByCageResult) {
                 RollTranData = ParamIn.bData as GetRollTranInForPlaceByCageResult;
+                GetCustTotalWinLossByRollTranNo(RollTranData.wTranNo);
             }
-            GetCustTotalWinLossByRollTranNo(RollTranData.wTranNo);
+            //GetCustTotalWinLossByRollTranNo(RollTranData.wTranNo);
+
+            if (ParamIn.bData is GetRollTranInForPlaceByCageV2Result) {
+                RollTranDataV2 = ParamIn.bData as GetRollTranInForPlaceByCageV2Result;
+                GetCustTotalWinLossByRollTranNo(RollTranDataV2.wTranNo);
+            }
 
             base.Preload();
         }
@@ -147,6 +176,8 @@ namespace RollsMary.Place.ViewModel {
                 throw ex;
             }
         }
+
+
         #endregion private functions
     }
 }

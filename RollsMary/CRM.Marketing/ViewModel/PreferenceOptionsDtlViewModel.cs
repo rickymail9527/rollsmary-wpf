@@ -73,6 +73,7 @@ namespace CRM.Marketing.ViewModel {
                 RaisePropertyChanged("GetPreferenceOptionsData");
             }
         }
+        private GetPreferenceOptionsResult __oldPreferenceOptionsData;
 
         public char Status {
             get { return this.__status; }
@@ -130,12 +131,17 @@ namespace CRM.Marketing.ViewModel {
                 wIsOthers = 'N',
                 wIsNegative = 'N'
             };
+            __oldPreferenceOptionsData = new GetPreferenceOptionsResult();
 
             if (ParamIn != null)
                 PageActionType = ParamIn.bActionType;
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE) && (ParamIn.bData as GetPreferenceOptionsLstResult) != null) {
                 LoadPreferenceOptions((ParamIn.bData as GetPreferenceOptionsLstResult).RowID);
+
+                GetPreferenceOptionsResult temp = new GetPreferenceOptionsResult();
+                RollsMary.Share.Utils.CopyClassProperties(PreferenceOptionsData, ref temp);
+                __oldPreferenceOptionsData = temp;
             } else {
                 Status = 'A';
             }
@@ -293,6 +299,10 @@ namespace CRM.Marketing.ViewModel {
                     if (_rp != null && _rp.wLst.Count() > 0 && PageActionType == ActionType.INSERT)
                         PreferenceOptionsData.RowID = (long)_rp.wLst.FirstOrDefault().RowID;
 
+                    GetPreferenceOptionsResult temp = new GetPreferenceOptionsResult();
+                    RollsMary.Share.Utils.CopyClassProperties(PreferenceOptionsData, ref temp);
+                    __oldPreferenceOptionsData = temp;
+
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
             } catch (Exception _ex) {
@@ -303,5 +313,43 @@ namespace CRM.Marketing.ViewModel {
         }
 
         #endregion Command
+
+        #region CloseCommand
+        public override bool Before_CloseCommand() {
+            if (!IsDirty) {
+                IsDirty = ComparePreferenceOptionsDtl();
+            }
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
+        }
+        private bool ComparePreferenceOptionsDtl() {
+            if (WParentCd != __oldPreferenceOptionsData.wParentCd)
+                return true;
+            else if (PreferenceOptionsData.wPreferenceCd != __oldPreferenceOptionsData.wPreferenceCd)
+                return true;
+            else if (PreferenceOptionsData.wCName != __oldPreferenceOptionsData.wCName)
+                return true;
+            else if (PreferenceOptionsData.wEName != __oldPreferenceOptionsData.wEName)
+                return true;
+            else if ((IsTextInput ? 'Y' : 'N') != __oldPreferenceOptionsData.wIsTextInput)
+                return true;
+            else if ((AcceptMultiple ? 'Y' : 'N') != __oldPreferenceOptionsData.wAcceptMultiple)
+                return true;
+            else if ((IsOthers ? 'Y' : 'N') != __oldPreferenceOptionsData.wIsOthers)
+                return true;
+            else if ((IsNegative ? 'Y' : 'N') != __oldPreferenceOptionsData.wIsNegative)
+                return true;
+            else if (Status != __oldPreferenceOptionsData.wStatus)
+                return true;
+            else if (PreferenceOptionsData.wSeqNo != __oldPreferenceOptionsData.wSeqNo)
+                return true;
+
+            return false;
+        }
+        #endregion
+
     }
 }

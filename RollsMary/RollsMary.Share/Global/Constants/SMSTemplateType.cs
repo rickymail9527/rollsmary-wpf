@@ -202,6 +202,7 @@
         public const string SMS_CRM_FERRYBOOKING_REMINDER = "SMS_CRM_FERRYBOOKING_REMINDER";
         public const string SMS_CRM_LEADINGBOOKING_REMINDER = "SMS_CRM_LEADINGBOOKING_REMINDER";
         public const string SMS_CRM_PICKUPDROPOFFBOOKING_REMINDER = "SMS_CRM_PICKUPDROPOFFBOOKING_REMINDER";
+        
 
         public const string SMS_CRM_TRAVELPACKAGEBOOKING = "SMS_CRM_TRAVELPACKAGEBOOKING";
         public const string SMS_CRM_TRAVELPACKAGEBOOKING_REFUND = "SMS_CRM_TRAVELPACKAGEBOOKING_REFUND";
@@ -223,5 +224,8 @@
         public const string SMS_FIRST_ROLL_FOLLOW = "SMS_FIRST_ROLL_FOLLOW";
         //集團首次入場追蹤
         public const string SMS_PLACE_FIRST = "SMS_PLACE_FIRST";
+
+        //市場部行程SMS
+        public const string SMS_MD_TRIP = "SMS_MD_TRIP";
     }
 }

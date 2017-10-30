@@ -52,6 +52,8 @@
         public const string POP_CUSTOMERTRAVEL = "POP_CUSTOMERTRAVEL";
         public const string POP_CUSTOMERADDTRAVEL = "POP_CUSTOMERADDTRAVEL";
         public const string PLACEMANAGEMENT = "PLACEMANAGEMENT";
+        public const string UCCAPTIALROLLDTL = "UCCAPTIALROLLDTL";
+        public const string PLACEV2 = "PLACEV2";
         public const string POP_CUSTOMERINFO = "POP_CUSTOMERINFO";
         public const string PLACE_FOLLOWSTAFF = "PLACE_FOLLOWSTAFF";
         public const string PLACE_MDCONTACTNOTES = "PLACE_MDCONTACTNOTES";

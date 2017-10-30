@@ -1262,7 +1262,7 @@ namespace CRM.Booking.ViewModel {
         private int __airTicketCount { get; set; }
 
         private int __checkInServiceCount { get; set; }
-    
+
         private int __ferryCount { get; set; }
 
         private int __heliCount { get; set; }
@@ -1978,8 +1978,6 @@ namespace CRM.Booking.ViewModel {
                 IsEnable = true;
                 IsBookingSectionEnable = true;
                 BookingTravelPackageResultData.wBookingStatus = "P";
-                wStartDate = DateTime.Now;
-                wEndDate = DateTime.Now;
                 BookingResultData = new GetBookingResult();
                 BookingTravelPackageResultData = new GetBookingTravelPackageResult();
                 ActionBookingTravelPackageRt tempActionBookingTravelPackageResultDataCopy = (ParamIn.bData as ActionBookingTravelPackageRt);
@@ -2007,6 +2005,8 @@ namespace CRM.Booking.ViewModel {
                         if (!string.IsNullOrEmpty(BookingTravelPackageResultData.wDestCd) && DepartureCityLst != null && DepartureCityLst.Count > 0) {
                             SelectedDestination = DepartureCityLst.Where(dl => dl.Key == BookingTravelPackageResultData.wDestCd).FirstOrDefault();
                         }
+                        wStartDate = tempActionBookingTravelPackageResultDataCopy.pBookingTravelPackageResult.wStartDt;
+                        wEndDate = tempActionBookingTravelPackageResultDataCopy.pBookingTravelPackageResult.wEndDt;
                         TotalAmount = tempActionBookingTravelPackageResultDataCopy.pBookingTravelPackageResult.wTotalAmt;
                         TotalCost = tempActionBookingTravelPackageResultDataCopy.pBookingTravelPackageResult.wTotalCost;
                         wNoOfClient = 0;

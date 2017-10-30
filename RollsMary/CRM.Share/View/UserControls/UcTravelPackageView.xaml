@@ -51,6 +51,7 @@
                             <StackPanel Orientation="Horizontal" Visibility="{Binding IsUseTravelPackage, Converter={StaticResource VisiblityConverter}}">
                                 <TextBlock Width="160" Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wTravelPackage}" />
+                                    <Run Foreground="Red" Text="*" />
                                 </TextBlock>
                                 <ComboBox
                                     Width="220"

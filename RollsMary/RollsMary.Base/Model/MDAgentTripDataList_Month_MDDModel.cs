@@ -1,0 +1,57 @@
+﻿using System.Collections.Generic;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Media.Imaging;
+
+namespace RollsMary.Base.Model {
+    public class MDAgentTripDataList_Month_MDDModel : INotifyPropertyChanged {
+
+
+        public long RowID { get; set; }
+        public string wAgentCodeIn { get; set; }
+        public string wAgentCode_Display { get; set; }
+        public string wCName { get; set; }
+        public string wTripTitle { get; set; }
+        public string wTripDateStr { get; set; }
+        public string wTripType { get; set; }
+        public string wReason { get; set; }
+        public string wReasonStr { get; set; }
+
+        public BitmapImage wPhoto { get; set; }
+
+        public List<MDAgentTripSubList_Month_MDDModel> MDAgentTripSubList { get; set; }
+
+        private bool _IsShowSubAgentTrip = false;
+        public bool IsShowSubAgentTrip {
+            get { return _IsShowSubAgentTrip; }
+            set {
+                _IsShowSubAgentTrip = value;
+                OnPropertyChanged("IsShowSubAgentTrip");
+            }
+        }
+
+        private Visibility _IsBtnShowDown = Visibility.Visible;
+        public Visibility IsBtnShowDown {
+            get { return _IsBtnShowDown; }
+            set {
+                _IsBtnShowDown = value;
+                OnPropertyChanged("IsBtnShowDown");
+            }
+        }
+        private Visibility _IsBtnShowUp = Visibility.Collapsed;
+        public Visibility IsBtnShowUp {
+            get { return _IsBtnShowUp; }
+            set {
+                _IsBtnShowUp = value;
+                OnPropertyChanged("IsBtnShowUp");
+            }
+        }
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private void OnPropertyChanged(string propertyName) {
+            PropertyChangedEventHandler changed = PropertyChanged;
+            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+    }
+}

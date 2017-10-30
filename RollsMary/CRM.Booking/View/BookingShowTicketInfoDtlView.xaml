@@ -405,7 +405,7 @@
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBox
-                                                                Width="30"
+                                                                MinWidth="30"
                                                                 IsEnabled="{Binding IsCostEnable}"
                                                                 Style="{StaticResource TextBoxStyle_Text}"
                                                                 Text="{Binding wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
@@ -424,7 +424,7 @@
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBox
-                                                                Width="30"
+                                                                MinWidth="30"
                                                                 IsEnabled="{Binding IsCostAndPriceEnable}"
                                                                 Style="{StaticResource TextBoxStyle_Text}"
                                                                 Text="{Binding wAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
@@ -443,7 +443,7 @@
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBox
-                                                                Width="30"
+                                                                MinWidth="30"
                                                                 IsEnabled="{Binding IsQuantityEnable}"
                                                                 Style="{StaticResource TextBoxStyle_Text}"
                                                                 Text="{Binding wQuantity, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
