@@ -5528,6 +5528,20 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private void SendEasyBetSMS() {
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+            _smsModel.SMSType = SMSTemplateType.SMS_EASYBET_FUNDIN;
+            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.RowID = wTelebetTranDtlRowID;
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            smsModelList.Add(_smsModel);
+            BaseSetSMS(smsModelList);
+        }
+
         private async void SetChipTranDtlTelebet(SetChipTranDtlTelebetRt pRt) {
             await __repository.SetChipTranDtlTelebetAsync(pRt);
         }
@@ -5549,6 +5563,8 @@ namespace RollsMary.Store.ViewModel {
 
                 SetTelebetTranDtlRp _setTranDtlRp = await __repository.SetTelebetTranDtl(_tranDtldata, this.FunctionCd, IsEastBetNewFlow, 'U');
             }
+            if (IsEastBetNewFlow == "Y")
+                SendEasyBetSMS();
         }
         #endregion
 
