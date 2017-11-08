@@ -3454,14 +3454,14 @@ namespace RollsMary.Agent.ViewModel {
                     UpLvlAgentCodeIn = obj.wUpLvlAgentCodeIn
                 }, ViewModelCode.AGENT_SUMMARY);
             } else {
-                Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new EditAgentMessage() {
+                Check_ActionCodeProcess(ActionType.EDIT.ToString(), new EditAgentMessage() {
                     RowId = obj.RowID,
                     pActionType = 'U',
                     bActionType = ActionType.UPDATE,
                     Key = _helpKey,
                     bData = "EDIT_Auth",
                     UpLvlAgentCodeIn = obj.wUpLvlAgentCodeIn
-                }, ViewModelCode.AGENT_SUMMARY);
+                }, ViewModelCode.AGENTDTL);
             }
         }
 
