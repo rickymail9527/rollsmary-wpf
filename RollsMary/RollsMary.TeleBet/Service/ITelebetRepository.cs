@@ -85,6 +85,8 @@ namespace RollsMary.TeleBet.Service {
         Task<SetCustomerChipMovementCentreRp> SetCustomerChipMovementCentre(SetCustomerChipMovementCentreRt pRt);
         Task<GetTelebetTranLst_TelebetRp> GetTelebetTranLst_Telebet(GetTelebetTranLst_TelebetRt pRt);
         Task<GetTelebetTranDtlLst_TelebetRp> GetTelebetTranDtlLst_Telebet(GetTelebetTranLst_TelebetRt pRt);
+        Task<GetTelebetTranDtlLst_ByRowIDRp> GetTelebetTranDtlLst_ByRowIDAsync(GetTelebetTranDtlLst_ByRowIDRt pRt);
+        GetTelebetTranDtlLst_ByRowIDRp GetTelebetTranDtlLst_ByRowID(GetTelebetTranDtlLst_ByRowIDRt pRt);
         Task<SCMv2APIRespModel> CallPreFundInComplete(CallPreFundInCompleteRt pRt);
         Task<SetTelebetExchangeRp> SetTelebetExchangeAsync(SetTelebetExchangeRt pRt);
         Task<SCMv2APIRespModel> CallPreFundInUpdate(long pTelebetTranDtlRowID, decimal pAmount);

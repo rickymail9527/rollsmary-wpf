@@ -128,7 +128,7 @@
                                     </GridViewColumn>
 
                                     <!--EasyBet-->
-                                    <GridViewColumn Header="">
+                                    <GridViewColumn Header="" Width="75">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
@@ -142,7 +142,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Header="">
+                                    <GridViewColumn Header="" Width="85">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
@@ -244,7 +244,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
 
-                                    <GridViewColumn Header="">
+                                    <GridViewColumn Header="" Width="75">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
@@ -281,17 +281,26 @@
                     </AdornerDecorator>
                 </DockPanel>
                 <DockPanel Margin="10,0,0,0" DockPanel.Dock="Right" >
-                    <StackPanel Orientation="Vertical">
-                        <StackPanel Margin="0,0,0,10" >
+                    <!--<StackPanel Orientation="Vertical">-->
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="150" />
+                            <!--<RowDefinition Height="180" />-->
+                            <RowDefinition Height="*" />
+                           
+                        </Grid.RowDefinitions>
+                        <StackPanel Margin="0,0,0,10" Grid.Column="0" Grid.Row="0">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="150" />
                                     <ColumnDefinition Width="160" />
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="*" />
+                                    <!--<RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />-->
                                 </Grid.RowDefinitions>
 
 
@@ -308,6 +317,30 @@
                                 </Border>
 
                                 <!--Row 1-->
+                                <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wAmountPoint}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding wCustCurTableBal, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False"/>
+                                    </Border>
+                                </Border>-->
+
+                                <!--Row 2-->
+                                <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="2">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtFundOutAmt}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding wTotFundOut, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False"/>
+                                    </Border>
+                                </Border>-->
+                                
+                                <!--Row 3-->
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1">
                                     <Border Style="{StaticResource BorderStyle_Label}">
                                         <TextBlock Text="{x:Static lang:Lang.wRolling_10K}" Style="{StaticResource TextStyle_Data}"/>
@@ -319,7 +352,7 @@
                                     </Border>
                                 </Border>
 
-                                <!--Row 2-->
+                                <!--Row 4-->
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="2">
                                     <Border Style="{StaticResource BorderStyle_Label}">
                                         <TextBlock Text="{x:Static lang:Lang.wWinLossAmt}" Style="{StaticResource TextStyle_Data}"/>
@@ -332,66 +365,75 @@
                                 </Border>
                             </Grid>
                         </StackPanel>
-                        <AdornerDecorator >
-                            <b:ListViewEx x:Name="lvCustomerTebLog" ItemsSource="{Binding DisplayTelebetTranDtlLstResult}"
+                        <!--<DockPanel >-->
+
+                        <AdornerDecorator  Grid.Column="0" Grid.Row="1">
+                                
+                                <b:ListViewEx x:Name="lvCustomerTebLog" ItemsSource="{Binding DisplayTelebetTranDtlLstResult}"
                                                     SelectionMode="Single" Tag="GetTelebetTranDtlLst_TelebetResult"
-                                                    ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                                                    ScrollViewer.VerticalScrollBarVisibility="Auto" 
                                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                                     b:AdornerBehaviour.ShowAdorner="{Binding IsDtlBusy}" 
                                                     b:AdornerBehaviour.Control="{StaticResource BusyCtrlDtl}"
-                                                    VerticalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                                    
+                                              
                                   >
-                                <b:ListViewEx.View>
-                                    <GridView>
-                                        <GridViewColumn Header="">
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Button x:Name="btnDetail" ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn Header="">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Button x:Name="btnDetail" ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
                                                         Content="{x:Static lang:Lang.txtDetailInfo}"
                                                         DataContext="{Binding}"
                                                         Command="{Binding DataContext.PopDetail, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
 										                CommandParameter="{Binding}" 
                                                         Visibility="{Binding wVisDetail, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn Header="">
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Button ToolTipService.ToolTip="{x:Static lang:Lang.txtRetry}"
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Header="">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Button ToolTipService.ToolTip="{x:Static lang:Lang.txtRetry}"
                                                         Content="{x:Static lang:Lang.txtRetry}"
                                                         DataContext="{Binding}"
                                                         Command="{Binding DataContext.RetryFundOutCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
 										                CommandParameter="{Binding}" 
                                                         Visibility="{Binding wVisRetryFundOutProcess, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:TelbTypeOptLst.Options_V2}}"
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:TelbTypeOptLst.Options_V2}}"
                                                     Header="{x:Static lang:Lang.wType}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True},ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True},ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                                                     Header="{x:Static lang:Lang.wCurDateTime}" b:GridViewSort.PropertyName="wCurDateTime"/>
-                                        <GridViewColumn DisplayMemberBinding="{Binding wCageCName}"
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCageCName}"
                                                     Header="{x:Static lang:Lang.wCompNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                     Header="{x:Static lang:Lang.global_txtAmount10k}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding  wBPlayRefNo}" 
+                                            <!--<GridViewColumn DisplayMemberBinding="{Binding wCustCurTableBal, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                    Header="{x:Static lang:Lang.wAmountPoint}" />-->
+                                            <GridViewColumn DisplayMemberBinding="{Binding  wBPlayRefNo}" 
                                                     Header="{x:Static lang:Lang.global_txtBPlayRefNo2}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding  wHoldRefNo}" 
+                                            <GridViewColumn DisplayMemberBinding="{Binding  wHoldRefNo}" 
                                                     Header="{x:Static lang:Lang.txtFundInHoldRefNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding  wIOURefNo}" 
+                                            <GridViewColumn DisplayMemberBinding="{Binding  wIOURefNo}" 
                                                     Header="{x:Static lang:Lang.txtIOURefNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" 
+                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" 
                                                     Header="{x:Static lang:Lang.wUpdBy}"/>
-                                    </GridView>
-                                </b:ListViewEx.View>
-                            </b:ListViewEx>
-                        </AdornerDecorator>
-                    </StackPanel>
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </AdornerDecorator>
+                        <!--</DockPanel>-->
+                    <!--</StackPanel>-->
+                    </Grid>
                 </DockPanel>
             </DockPanel>
         </ScrollViewer>

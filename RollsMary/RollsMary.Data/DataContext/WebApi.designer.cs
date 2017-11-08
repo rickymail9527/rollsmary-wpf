@@ -3603,15 +3603,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			return ((ISingleResult<GetRptMDLabelResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.LIMO_SetProcessTrainOperation")]
-		public int LIMO_SetProcessTrainOperation([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pXMLLocation, pMainCompNo, pNonceToken, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
-			pErrMsg = ((string)(result.GetParameterValue(5)));
-			return ((int)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentMeetUp")]
 		public ISingleResult<SUNCRM_GetAgentMeetUpResult> SUNCRM_GetAgentMeetUp([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -3752,13 +3743,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			return ((ISingleResult<SUNCRM_GetAgentProfileResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentSchedule")]
-		public ISingleResult<SUNCRM_GetAgentScheduleResult> SUNCRM_GetAgentSchedule([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<SUNCRM_GetAgentScheduleResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentTreeView")]
 		public ISingleResult<SUNCRM_GetAgentTreeViewResult> SUNCRM_GetAgentTreeView([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -3792,6 +3776,31 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pShowSubLevel);
 			return ((ISingleResult<GetRptMDWinLossInfoV2Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentSchedule")]
+		public ISingleResult<SUNCRM_GetAgentScheduleResult> SUNCRM_GetAgentSchedule([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUNCRM_GetAgentScheduleResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.LIMO_SetProcessLimoOrder")]
+		public int LIMO_SetProcessLimoOrder([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLDtl, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pXMLDtl, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetUserEnquiryLog")]
+		public ISingleResult<SetUserEnquiryLogResult> SetUserEnquiryLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pActionType, pMainCompNo, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SetUserEnquiryLogResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -144657,140 +144666,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		}
 	}
 	
-	public partial class SUNCRM_GetAgentScheduleResult
-	{
-		
-		private System.Nullable<System.DateTime> _wDatetime;
-		
-		private System.Nullable<System.DateTime> _wEndDatetime;
-		
-		private string _wCategory;
-		
-		private string _wCategoryName;
-		
-		private string _wLocationName;
-		
-		private string _wRemark;
-		
-		private string _wStatus;
-		
-		public SUNCRM_GetAgentScheduleResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDatetime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wDatetime
-		{
-			get
-			{
-				return this._wDatetime;
-			}
-			set
-			{
-				if ((this._wDatetime != value))
-				{
-					this._wDatetime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndDatetime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wEndDatetime
-		{
-			get
-			{
-				return this._wEndDatetime;
-			}
-			set
-			{
-				if ((this._wEndDatetime != value))
-				{
-					this._wEndDatetime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategory", DbType="VarChar(50)")]
-		public string wCategory
-		{
-			get
-			{
-				return this._wCategory;
-			}
-			set
-			{
-				if ((this._wCategory != value))
-				{
-					this._wCategory = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryName", DbType="NVarChar(200)")]
-		public string wCategoryName
-		{
-			get
-			{
-				return this._wCategoryName;
-			}
-			set
-			{
-				if ((this._wCategoryName != value))
-				{
-					this._wCategoryName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(100)")]
-		public string wLocationName
-		{
-			get
-			{
-				return this._wLocationName;
-			}
-			set
-			{
-				if ((this._wLocationName != value))
-				{
-					this._wLocationName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(2000)")]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(50)")]
-		public string wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SUNCRM_GetAgentTreeViewResult
 	{
 		
@@ -146176,6 +146051,184 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wMDBossAge != value))
 				{
 					this._wMDBossAge = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentScheduleResult
+	{
+		
+		private string _wSet;
+		
+		private System.Nullable<System.DateTime> _wDatetime;
+		
+		private System.Nullable<System.DateTime> _wEndDatetime;
+		
+		private string _wCategory;
+		
+		private string _wCategoryName;
+		
+		private string _wLocationName;
+		
+		private string _wRemark;
+		
+		private string _wStatus;
+		
+		public SUNCRM_GetAgentScheduleResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSet", DbType="VarChar(10)")]
+		public string wSet
+		{
+			get
+			{
+				return this._wSet;
+			}
+			set
+			{
+				if ((this._wSet != value))
+				{
+					this._wSet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDatetime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDatetime
+		{
+			get
+			{
+				return this._wDatetime;
+			}
+			set
+			{
+				if ((this._wDatetime != value))
+				{
+					this._wDatetime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndDatetime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wEndDatetime
+		{
+			get
+			{
+				return this._wEndDatetime;
+			}
+			set
+			{
+				if ((this._wEndDatetime != value))
+				{
+					this._wEndDatetime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategory", DbType="VarChar(50)")]
+		public string wCategory
+		{
+			get
+			{
+				return this._wCategory;
+			}
+			set
+			{
+				if ((this._wCategory != value))
+				{
+					this._wCategory = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCategoryName", DbType="NVarChar(200)")]
+		public string wCategoryName
+		{
+			get
+			{
+				return this._wCategoryName;
+			}
+			set
+			{
+				if ((this._wCategoryName != value))
+				{
+					this._wCategoryName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(100)")]
+		public string wLocationName
+		{
+			get
+			{
+				return this._wLocationName;
+			}
+			set
+			{
+				if ((this._wLocationName != value))
+				{
+					this._wLocationName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(2000)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(50)")]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetUserEnquiryLogResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetUserEnquiryLogResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

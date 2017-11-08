@@ -120,15 +120,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			return ((ISingleResult<SetAgentMDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessTrip")]
-		public int SetProcessTrip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLDtl, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pXMLDtl, pMainCompNo, pTestMode, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
-			pErrMsg = ((string)(result.GetParameterValue(7)));
-			return ((int)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTripDtlLst_ByTripRid")]
 		public ISingleResult<GetTripDtlLst_ByTripRidResult> GetTripDtlLst_ByTripRid([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTripRid)
 		{
@@ -185,6 +176,22 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pTripTitle, pLocationGrp, pStatus, pFromDateTime, pToDateTime, pLineGrp, pPageNum, pPageSize);
 			return ((ISingleResult<GetTripListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessTrip")]
+		public int SetProcessTrip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pTestMode, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCalendarInfoList_ByTripRid")]
+		public ISingleResult<GetCalendarInfoList_ByTripRidResult> GetCalendarInfoList_ByTripRid([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTripRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pToDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTripRID, pFromDate, pToDate);
+			return ((ISingleResult<GetCalendarInfoList_ByTripRidResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -3453,6 +3460,230 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCalendarInfoList_ByTripRidResult
+	{
+		
+		private long _RowID;
+		
+		private System.Nullable<long> _wReferRid;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wTitle;
+		
+		private string _wType;
+		
+		private string _wLocation;
+		
+		private System.DateTime _wDate;
+		
+		private System.DateTime _wStartTime;
+		
+		private System.DateTime _wEndTime;
+		
+		private string _wRemark;
+		
+		private System.Nullable<long> _wUpdby;
+		
+		private System.DateTime _wUpdDt;
+		
+		public GetCalendarInfoList_ByTripRidResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReferRid", DbType="BigInt")]
+		public System.Nullable<long> wReferRid
+		{
+			get
+			{
+				return this._wReferRid;
+			}
+			set
+			{
+				if ((this._wReferRid != value))
+				{
+					this._wReferRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wLocation
+		{
+			get
+			{
+				return this._wLocation;
+			}
+			set
+			{
+				if ((this._wLocation != value))
+				{
+					this._wLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
+		public System.DateTime wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wStartTime
+		{
+			get
+			{
+				return this._wStartTime;
+			}
+			set
+			{
+				if ((this._wStartTime != value))
+				{
+					this._wStartTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wEndTime
+		{
+			get
+			{
+				return this._wEndTime;
+			}
+			set
+			{
+				if ((this._wEndTime != value))
+				{
+					this._wEndTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdby", DbType="BigInt")]
+		public System.Nullable<long> wUpdby
+		{
+			get
+			{
+				return this._wUpdby;
+			}
+			set
+			{
+				if ((this._wUpdby != value))
+				{
+					this._wUpdby = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
 				}
 			}
 		}

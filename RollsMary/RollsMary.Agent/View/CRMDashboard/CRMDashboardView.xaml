@@ -30,7 +30,24 @@
         <uc:UcBusyCtrl x:Key="BusyCtrl12" />
         <uc:UcBusyCtrl x:Key="BusyCtrl_lvAgentSummaryCredit_UpLv" />
         <uc:UcBusyCtrl x:Key="BusyCtrl_CreditStatus_V2" />
+        <Style x:Key="ButtonStyle_ShowDetail" TargetType="Button">
+            <Setter Property="Width" Value="25" />
 
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" Background="Transparent">
+                            <Image Source="/RollsMary.Share;Component/Resources/images/white_down_arr_11x6.png" Width="11" Height="6" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Cursor" Value="Hand" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="CRMDashboardBorderStyle_Header" TargetType="Border">
             <Setter Property="CornerRadius" Value="0,0,0,0" />
             <Setter Property="Height" Value="30" />
@@ -917,7 +934,7 @@
                             </StackPanel>
                         </Border>
                         <!--13.日曆  -->
-                        <!--<Border Visibility="{Binding IsShowAgentCalendar, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,10" BorderBrush="LightGray" BorderThickness="1">
+                     <Border Visibility="{Binding IsShowAgentCalendar, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,10" BorderBrush="LightGray" BorderThickness="1">
                     <StackPanel
                         Margin="0,0,0,10"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl10}"
@@ -951,7 +968,7 @@
                         </StackPanel>
 
                     </StackPanel>
-                </Border>-->
+                </Border>
                     </StackPanel>
                 </StackPanel>
         </ScrollViewer>

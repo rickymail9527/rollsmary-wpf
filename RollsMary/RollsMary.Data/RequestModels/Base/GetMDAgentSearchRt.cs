@@ -14,6 +14,7 @@ namespace RollsMary.Data.RequestModels.Base {
         [DataMember]
         public XElement pSearchXML { get; set; }
 
-
+        [DataMember]
+        public string pYearMth { get; set; }
     }
 }

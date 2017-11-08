@@ -664,5 +664,17 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestDtlByRid")]
         GetHotelRequestDtlByRidRp GetHotelRequestDtlByRid(GetHotelRequestDtlByRidRt prt);
         #endregion
+
+        #region TravelPackageType
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelPackageType")]
+        GetTravelPackageTypeRp GetTravelPackageType(GetTravelPackageTypeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTravelPackageType")]
+        SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType type);
+        #endregion 
     }
 }

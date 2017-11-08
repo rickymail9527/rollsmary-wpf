@@ -15,7 +15,7 @@ namespace RollsMary.Data.RequestModels.Base {
         [DataMember]
         public string pYearMth { get; set; }
         [DataMember]
-        public DateTime pCurrDate { get; set; }
+        public DateTime? pCurrDate { get; set; }
         [DataMember]
         public int pCompNo { get; set; }
 

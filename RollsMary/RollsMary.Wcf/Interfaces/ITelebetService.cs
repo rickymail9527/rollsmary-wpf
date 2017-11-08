@@ -237,6 +237,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranDtlLst_ByRowID")]
+        GetTelebetTranDtlLst_ByRowIDRp GetTelebetTranDtlLst_ByRowID(GetTelebetTranDtlLst_ByRowIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CallPreFundInComplete")]
         SCMv2APIRespModel CallPreFundInComplete(CallPreFundInCompleteRt pRt);
 

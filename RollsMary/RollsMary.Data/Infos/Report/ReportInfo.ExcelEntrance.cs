@@ -727,6 +727,10 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                case "RAGENTPOINTDTL":
+                    _rpt = new Report.ExpenseReport.ExRptAgentPointDtl(__valCollect);
+                    break;
+
                 //case "ROVEREPORT":
                 //    _rpt = new ExRoveReport(__valCollect);
                 //    break;

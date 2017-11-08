@@ -404,13 +404,6 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 			return ((ISingleResult<GetCreditControlFilterSetResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditControl_AmountByCurrCode")]
-		public ISingleResult<GetCreditControl_AmountByCurrCodeResult> GetCreditControl_AmountByCurrCode([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<GetCreditControl_AmountByCurrCodeResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentCapital")]
 		public ISingleResult<GetAgentCapitalResult> GetAgentCapital([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -870,6 +863,13 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLineGrp, type);
 			return ((ISingleResult<GetAgentCredit_AgentCodeInResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditControl_AmountByCurrCode")]
+		public ISingleResult<GetCreditControl_AmountByCurrCodeResult> GetCreditControl_AmountByCurrCode([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetCreditControl_AmountByCurrCodeResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -11792,194 +11792,6 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 				if ((this._wDesc_Eng != value))
 				{
 					this._wDesc_Eng = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetCreditControl_AmountByCurrCodeResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wCurrCode;
-		
-		private string _wCurrCName;
-		
-		private System.Nullable<decimal> _wBAmount;
-		
-		private System.Nullable<decimal> _wMacauAmount;
-		
-		private System.Nullable<decimal> _wPhilipAmount;
-		
-		private System.Nullable<decimal> _wManilaAmount;
-		
-		private System.Nullable<decimal> _wKoreaAmount;
-		
-		private System.Nullable<decimal> _wAustAmount;
-		
-		public GetCreditControl_AmountByCurrCodeResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCName", DbType="NVarChar(40)")]
-		public string wCurrCName
-		{
-			get
-			{
-				return this._wCurrCName;
-			}
-			set
-			{
-				if ((this._wCurrCName != value))
-				{
-					this._wCurrCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBAmount", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wBAmount
-		{
-			get
-			{
-				return this._wBAmount;
-			}
-			set
-			{
-				if ((this._wBAmount != value))
-				{
-					this._wBAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMacauAmount", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wMacauAmount
-		{
-			get
-			{
-				return this._wMacauAmount;
-			}
-			set
-			{
-				if ((this._wMacauAmount != value))
-				{
-					this._wMacauAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhilipAmount", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wPhilipAmount
-		{
-			get
-			{
-				return this._wPhilipAmount;
-			}
-			set
-			{
-				if ((this._wPhilipAmount != value))
-				{
-					this._wPhilipAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wManilaAmount", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wManilaAmount
-		{
-			get
-			{
-				return this._wManilaAmount;
-			}
-			set
-			{
-				if ((this._wManilaAmount != value))
-				{
-					this._wManilaAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wKoreaAmount", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wKoreaAmount
-		{
-			get
-			{
-				return this._wKoreaAmount;
-			}
-			set
-			{
-				if ((this._wKoreaAmount != value))
-				{
-					this._wKoreaAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAustAmount", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAustAmount
-		{
-			get
-			{
-				return this._wAustAmount;
-			}
-			set
-			{
-				if ((this._wAustAmount != value))
-				{
-					this._wAustAmount = value;
 				}
 			}
 		}
@@ -30488,6 +30300,212 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 				if ((this._wSetAmtDate != value))
 				{
 					this._wSetAmtDate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCreditControl_AmountByCurrCodeResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wCurrCode;
+		
+		private string _wCurrCName;
+		
+		private System.Nullable<decimal> _wBAmount;
+		
+		private System.Nullable<decimal> _wMacauAmount;
+		
+		private System.Nullable<decimal> _wPhilipAmount;
+		
+		private System.Nullable<decimal> _wManilaAmount;
+		
+		private System.Nullable<decimal> _wKoreaAmount;
+		
+		private System.Nullable<decimal> _wAustAmount;
+		
+		private System.Nullable<decimal> _wVietAmount;
+		
+		public GetCreditControl_AmountByCurrCodeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCName", DbType="NVarChar(20)")]
+		public string wCurrCName
+		{
+			get
+			{
+				return this._wCurrCName;
+			}
+			set
+			{
+				if ((this._wCurrCName != value))
+				{
+					this._wCurrCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wBAmount
+		{
+			get
+			{
+				return this._wBAmount;
+			}
+			set
+			{
+				if ((this._wBAmount != value))
+				{
+					this._wBAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMacauAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMacauAmount
+		{
+			get
+			{
+				return this._wMacauAmount;
+			}
+			set
+			{
+				if ((this._wMacauAmount != value))
+				{
+					this._wMacauAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhilipAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wPhilipAmount
+		{
+			get
+			{
+				return this._wPhilipAmount;
+			}
+			set
+			{
+				if ((this._wPhilipAmount != value))
+				{
+					this._wPhilipAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wManilaAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wManilaAmount
+		{
+			get
+			{
+				return this._wManilaAmount;
+			}
+			set
+			{
+				if ((this._wManilaAmount != value))
+				{
+					this._wManilaAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wKoreaAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wKoreaAmount
+		{
+			get
+			{
+				return this._wKoreaAmount;
+			}
+			set
+			{
+				if ((this._wKoreaAmount != value))
+				{
+					this._wKoreaAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAustAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAustAmount
+		{
+			get
+			{
+				return this._wAustAmount;
+			}
+			set
+			{
+				if ((this._wAustAmount != value))
+				{
+					this._wAustAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVietAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wVietAmount
+		{
+			get
+			{
+				return this._wVietAmount;
+			}
+			set
+			{
+				if ((this._wVietAmount != value))
+				{
+					this._wVietAmount = value;
 				}
 			}
 		}

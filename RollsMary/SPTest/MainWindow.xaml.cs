@@ -229,7 +229,13 @@ namespace SPTest {
                                     if (dataset.Tables.Count > 0)
                                         _xmlStr = dataset.Tables[0];
 
-                                    pData.wResponse = JsonConvert.SerializeObject(_xmlStr);
+                                    if (_xmlStr.Rows.Count < 10000) {
+                                        pData.wResponse = JsonConvert.SerializeObject(_xmlStr);
+                                    } else {
+                                        pData.wResponse = JsonConvert.SerializeObject(_xmlStr.Rows.Cast<DataRow>().Take(10000));
+                                        throw new Exception("Data To Large");
+                                    }
+
                                 }
                                 pData.wEndTime = DateTime.Now;
 
@@ -278,7 +284,7 @@ namespace SPTest {
 
         private void Reset() {
             UpdateList.ItemsSource = null;
-            UpdateList.ItemsSource = UpdateData;
+            UpdateList.ItemsSource = UpdateData.Select(s => new { s.wDBName, s.RowID, s.wSPName, s.wStartTime, s.wEndTime, s.wStatus, s.wRemark });
         }
 
         private void SaveData() {

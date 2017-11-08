@@ -236,7 +236,7 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
-        
+
         #region "MD 客戶數據分析"
         public async Task<GetMD_AgentDataAnalysisRp> GetMD_AgentDataAnalysis(GetMD_AgentDataAnalysisRt pRt) {
             GetMD_AgentDataAnalysisRp _rtn = new GetMD_AgentDataAnalysisRp();
@@ -264,6 +264,20 @@ namespace RollsMary.Marketing.Service {
                 }
                 return _rtn;
             }
+        }
+
+        public async Task<GetCalendarInfoList_ByTripRidRp> GetCalendarInfoList_ByTripRid(GetCalendarInfoList_ByTripRidRt pRt) {
+            GetCalendarInfoList_ByTripRidRp _rtn = new GetCalendarInfoList_ByTripRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCalendarInfoList_ByTripRidAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
         }
         #endregion "MD 客戶數據分析"
     }

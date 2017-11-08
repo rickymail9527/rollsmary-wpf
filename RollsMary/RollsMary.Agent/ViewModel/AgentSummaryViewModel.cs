@@ -1154,6 +1154,12 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => ShowSpecialAcct, ref __showSpecialAcct, value); }
         }
 
+        private bool __showHighlyValued;
+        public bool ShowHighlyValued {
+            get { return __showHighlyValued; }
+            set { Set(() => ShowHighlyValued, ref __showHighlyValued, value); }
+        }
+
         //IsBusy
 
         private bool __IsCompAllStatusBusy = false;
@@ -3694,12 +3700,14 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnAuthCommand() {
+            SearchStr = "CheckIVR";
             Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
 
                 bActionType = ActionType.UPDATE,
                 bData = "CheckIVR"
 
             }, ViewModelCode.AGENT_SUMMARY);
+            SearchStr = "";
         }
 
 
@@ -3720,12 +3728,11 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnEditAgentCommand() {
             var _data = AgentSummaryData;
-            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new EditAgentMessage() {
+            Check_ActionCodeProcess(ActionType.EDIT.ToString(), new EditAgentMessage() {
                 RowId = _data.RowID,
                 pActionType = 'U',
-                bActionType = ActionType.UPDATE,
-                Key = "EditAgent"
-            }, ViewModelCode.AGENT_SUMMARY);
+                bActionType = ActionType.EDIT
+            }, ViewModelCode.AGENTDTL);
         }
 
         private void OnEditAgentExtCommand() {
@@ -3986,11 +3993,11 @@ namespace RollsMary.Agent.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 case ViewModelCode.AGENTLST:
-                    //if (pActionType == "MDEDIT") {
-                    //    CreatePage(typeof(AgentDtlMDBossView).Module.Name, typeof(AgentDtlMDBossView).FullName, "AGENTDTL", pParam, pParam.bActionType);
-                    //} else {
-                    //    CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
-                    //}
+                    if (pActionType == "MDEDIT") {
+                        CreatePage(typeof(AgentDtlMDBossView).Module.Name, typeof(AgentDtlMDBossView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    } else {
+                        CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    }
 
 
                     break;
@@ -4075,14 +4082,12 @@ namespace RollsMary.Agent.ViewModel {
                             });
                         } else if ((string)pParam.bData == "MDEDIT_Auth") {
                             CreatePage(typeof(AgentDtlMDBossView).Module.Name, typeof(AgentDtlMDBossView).FullName, "AGENT_SUMMARY", pParam, pParam.bActionType);
-                        } else {
-                            CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENT_SUMMARY", pParam, pParam.bActionType);
                         }
 
 
-
-
-
+                    break;
+                case "AGENTDTL":
+                    CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
                     break;
             }
         }
@@ -8703,6 +8708,7 @@ namespace RollsMary.Agent.ViewModel {
 
                     ShowCelebrity = AgentIdentityLstData.Where(m => m.wType == "CELEBRITY").Any();
                     ShowSpecialAcct = AgentIdentityLstData.Where(m => m.wType == "SPECIAL_ACCT").Any();
+                    ShowHighlyValued = AgentIdentityLstData.Where(m => m.wType == "HIGHLY_VALUED").Any();
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);

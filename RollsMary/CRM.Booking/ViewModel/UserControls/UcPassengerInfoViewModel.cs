@@ -276,6 +276,20 @@ namespace CRM.Booking.ViewModel.UserControls {
                 Set(() => IsWaitingToDepartVisible, ref __isWaitingToDepartVisible, value);
             }
         }
+        private bool __isEnableAmount;
+        public bool IsEnableAmount {
+            get { return this.__isEnableAmount; }
+            set {
+                Set(() => IsEnableAmount, ref __isEnableAmount, value);
+            }
+        }
+        private bool __isEnableCost;
+        public bool IsEnableCost {
+            get { return this.__isEnableCost; }
+            set {
+                Set(() => IsEnableCost, ref __isEnableCost, value);
+            }
+        }
 
         private char __oldIsWaiting;
         public char OldIsWaiting {
@@ -657,6 +671,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 //Load when using control
                 if (__ucRouteDetailsVM == null) {
                     __ucRouteDetailsVM = new UcAirTicketRouteDtlViewModel();
+                    __ucRouteDetailsVM.PropertyChanged += UcRouteDetailsVM_PropertyChanged;
                 }
                 return __ucRouteDetailsVM;
             }
@@ -845,6 +860,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 ParentBookingStatus = PassengerInfoModel.BookingStatus;
 
             IsChangeOrderVisible = !PassengerInfoModel.IsCharteredFlight;
+            if (ParamIn.bActionType == ActionType.INSERT) BookingClientStatus = "P";
             //客戶資料頁只有直升機非包機、飛機、簽證才能退款
             IsRefundVisible = false;
             ParentBookingType = BookingType;
@@ -881,23 +897,31 @@ namespace CRM.Booking.ViewModel.UserControls {
                             item.wTypeRid = PassengerInfoModel.wPassengerSeqNo;
                             //此标志为小单的航线资料
                             item.wType = BookingType.PASSENGER.ToString();
+                            item.wIsWaiting = x.wIsWaiting;
+                            item.wExpiryDt = x.wExpiryDt;
+                            item.IsWtAndExpiryDtVisible = BookingClientStatus != "P" ? true : false;
+                            item.IsWtAndExpiryDtEnable = PassengerInfoModel.BookingClientStatus == "RF" ? false : true;
                             return item;
                         }).ToList();
 
                         UcRouteDetailsVM.AirRouteLst = new ObservableCollection<UcAirTicketRouteModel>(PassengerInfoModel.UcAirTicketRouteModelList.OrderBy(x => x.wLine));
                     }
-                    if (PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting == 'Y')
-                        IsWaitingToDepartVisible = true;
+                    //待飞 和到期日 放在航線去設定
+                    //if (PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting == 'Y')
+                    //    IsWaitingToDepartVisible = true;
                     if (UcRouteDetailsVM != null && UcRouteDetailsVM.AirRouteLst != null && UcRouteDetailsVM.AirRouteLst.Count > 0 && OldAirTicketRoutesResultList == null) {
                         OldAirTicketRoutesResultList = UcRouteDetailsVM.AirRouteLst.Select(x => {
                             var item = new UcAirTicketRouteModel();
                             RollsMary.Share.Utils.CopyClassProperties(x, ref item);
                             item.wTypeRid = item.wTypeRid;
                             item.wType = BookingType.PASSENGER.ToString();
+                            item.wIsWaiting = x.wIsWaiting;
+                            item.wExpiryDt = x.wExpiryDt;
+                            item.IsWtAndExpiryDtVisible = BookingClientStatus != "P" ? true : false;
+                            item.IsWtAndExpiryDtEnable = PassengerInfoModel.BookingClientStatus == "RF" ? false : true;
                             return item;
                         }).ToList();
                     }
-
                     //Keep Old Values For SMS Checking
                     //-----------------------------------------------------------------
                     OldBookingClientStatus = BookingClientStatus;
@@ -1023,7 +1047,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             Set_CommandEnable(CommandLst.ResetCommand, (BookingType == BookingType.AIRTICKET || BookingType == BookingType.HELI) &&
                                                         PassengerInfoModel.BookingClientStatus == "RF" && // Determine if this order is changed to refund status
-                                                        PassengerInfoModel.BookingClientStatus != _originalPassengerInfo.BookingClientStatus); // Determine if this order is ever changed
+                                                        PassengerInfoModel.BookingClientStatus != _originalPassengerInfo.BookingClientStatus); // Determine if this order is ever changed          
         }
 
         public override void Run_CancelCommand() {
@@ -1040,7 +1064,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         public override void Run_ChangeOrderCommand() {
-            ResetData();
+            ResetData(true);
             Validate();
             OldBookingClientStatus = "CO";
             BookingClientStatus = "CO";
@@ -1140,7 +1164,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
 
             if (isRefund) {
-                ResetData();
+                ResetData(isRefund);
                 Set_CommandEnable(CommandLst.ResetCommand, false);
                 Set_CommandEnable(CommandLst.Ext4Command, false);
                 //点击了退款不能再點擊改票和待飛
@@ -1440,6 +1464,36 @@ namespace CRM.Booking.ViewModel.UserControls {
                     } else {
                         ClientLst = new ObservableCollection<GetPerson_BookingResult>();
                         PersonTravelDocListResult = new ObservableCollection<GetPersonTravelDocListResult>();
+                    }
+                }
+            }
+        }
+
+        private void UcRouteDetailsVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "IsCheckWaiting" && BookingType == BookingType.AIRTICKET) {
+                foreach (var tmpLst in UcRouteDetailsVM.AirRouteLst) {
+                    foreach (var tmpOldLst in OldAirTicketRoutesResultList) {
+                        if (tmpLst.RowID == tmpOldLst.RowID && tmpLst.wIsWaiting != tmpOldLst.wIsWaiting) {//待飛的checkbox有改動
+                            Set_CommandEnable(CommandLst.Ext4Command, false);
+                            //点击了待飛不能再點擊退款和改票
+                            Set_CommandEnable(CommandLst.ResetCommand, false);
+                            if (Ext1ActionType == "REFUND") {
+                                Set_CommandEnable(CommandLst.Ext1Command, false);
+                            }
+                            if (Ext2ActionType == "CHANGEORDER") {
+                                Set_CommandEnable(CommandLst.Ext2Command, false);
+                            }
+                            return;
+                        } else {
+                            Set_CommandEnable(CommandLst.Ext4Command, true);
+                            Set_CommandEnable(CommandLst.ResetCommand, true);
+                            if (Ext1ActionType == "REFUND") {
+                                Set_CommandEnable(CommandLst.Ext1Command, true);
+                            }
+                            if (Ext2ActionType == "CHANGEORDER") {
+                                Set_CommandEnable(CommandLst.Ext2Command, true);
+                            }
+                        }
                     }
                 }
             }
@@ -2438,6 +2492,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     IsAirTicketChangeOrder = false;
                     UcRouteDetailsVM.IsEnableAirRoute = false;
                     UcRouteDetailsVM.IsEnableAirTravelClass = true;
+                    IsEnableCost = true;
+                    IsEnableAmount = true;
                     break;
 
                 case "C":
@@ -2455,6 +2511,11 @@ namespace CRM.Booking.ViewModel.UserControls {
                     else
                         UcRouteDetailsVM.IsEnableAirTravelClass = true;
                     //IsClientListEnable = false;
+                    if (PassengerInfoModel.BookingType == BookingType.VISA) {
+                        IsEnableCost = false;
+                        IsEnableAmount = false;
+                    }
+
                     break;
 
                 case "RF":
@@ -2473,6 +2534,10 @@ namespace CRM.Booking.ViewModel.UserControls {
                     //IsClientListEnable = false;
                     UCDebitDateVM.IsCancelReasonEnable = true;
                     UCDebitDateVM.IsCancelVisible = true;
+                    if (PassengerInfoModel.BookingType == BookingType.VISA) {
+                        IsEnableCost = false;
+                        IsEnableAmount = false;
+                    }
                     break;
 
                 case "CO":
@@ -2485,7 +2550,10 @@ namespace CRM.Booking.ViewModel.UserControls {
                     //IsTravelDocEnable = BookingType == BookingType.AIRTICKET;
                     if (PassengerInfoModel.BookingType == BookingType.AIRTICKET)
                         UcRouteDetailsVM.IsEnableAirTravelClass = true;
-
+                    if (PassengerInfoModel.BookingType == BookingType.VISA) {
+                        IsEnableCost = false;
+                        IsEnableAmount = false;
+                    }
                     break;
             }
             if (BookingType == BookingType.AIRTICKET || BookingType == BookingType.HELI) {
@@ -2495,12 +2563,11 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
-        private void ResetData() {
+        private void ResetData(bool isWTEnable = false) {
             //Reset Passenger Info data
             if (PassengerInfoLst != null) {
                 if (PassengerInfoLst.LastOrDefault() != null) {
                     PassengerInfoModel = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(PassengerInfoLst.LastOrDefault());
-
                     UCDebitDateVM.wDebitDate = PassengerInfoModel.wDebitDt;
                     UCDebitDateVM.wExpenseDateTime = PassengerInfoModel.wExpDt;
                     BookingType = PassengerInfoModel.BookingType;
@@ -2544,14 +2611,18 @@ namespace CRM.Booking.ViewModel.UserControls {
                                     item.wTypeRid = PassengerInfoModel.wPassengerSeqNo;
                                     //此标志为小单的航线资料
                                     item.wType = BookingType.PASSENGER.ToString();
+                                    item.wIsWaiting = UcRouteDetailsVM.AirRouteLst?.Where(i => i.wLine == item.wLine).ToList().FirstOrDefault()?.wIsWaiting ?? x.wIsWaiting;
+                                    item.wExpiryDt = UcRouteDetailsVM.AirRouteLst?.Where(i => i.wLine == item.wLine).ToList().FirstOrDefault()?.wExpiryDt ?? x.wExpiryDt; ;
+                                    item.IsWtAndExpiryDtVisible = BookingClientStatus != "P" ? true : false;
+                                    item.IsWtAndExpiryDtEnable = !isWTEnable;//退款和改单，就不能再修改待飞和到日期
                                     return item;
                                 }).ToList();
 
                                 UcRouteDetailsVM.AirRouteLst = new ObservableCollection<UcAirTicketRouteModel>(PassengerInfoModel.UcAirTicketRouteModelList.OrderBy(x => x.wLine));
                             }
 
-                            if (PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting == 'Y')
-                                IsWaitingToDepartVisible = true;
+                            //if (PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting == 'Y')
+                            //    IsWaitingToDepartVisible = true;
 
                             if (UcRouteDetailsVM != null && UcRouteDetailsVM.AirRouteLst != null && UcRouteDetailsVM.AirRouteLst.Count > 0 && OldAirTicketRoutesResultList == null) {
                                 OldAirTicketRoutesResultList = UcRouteDetailsVM.AirRouteLst.Select(x => {

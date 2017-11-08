@@ -225,7 +225,7 @@ namespace RollsMary.Data.Infos.Report {
                         //    _ws.Cells["S" + _startRowNum].Style.FillPattern.SetSolid(Color.Yellow);
                         //}
 
-                        _ws.Cells["AD" + _startRowNum].Value = (item.wTableFollowStartDt <= DateTime.MinValue) ? null : Convert.ToDateTime(item.wTableFollowStartDt).ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["AD" + _startRowNum].Value = (item.wTableFollowStartDt == null || (item.wTableFollowStartDt <= DateTime.MinValue)) ? null : Convert.ToDateTime(item.wTableFollowStartDt).ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["AE" + _startRowNum].Value = item.wTableFollowEndDt;
                         _ws.Cells["AF" + _startRowNum].Value = item.wRemark;
 

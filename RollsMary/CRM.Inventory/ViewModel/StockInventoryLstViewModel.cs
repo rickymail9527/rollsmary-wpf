@@ -200,6 +200,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            __UcPagerVM.PageNum = 1;
             LoadData();
             base.Run_SearchCommand();
         }
@@ -207,10 +208,10 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
 
-            if (((ListView)pListView).ItemsSource is ObservableCollection<GetStockInventoryLstResult>) {
+            if (((ListView)pListView).ItemsSource is ObservableCollection<GetStockInventorySummaryLstResult>) {
                 var list = this.LoadData(1, int.MaxValue);
                 if (list?.Any() == true) {
-                    ExportToExcel.ExportFromListView<GetStockInventoryLstResult>(pListView as ListView, list);
+                    ExportToExcel.ExportFromListView<GetStockInventorySummaryLstResult>(pListView as ListView, list);
                 }
             } else if (((ListView)pListView).ItemsSource is ObservableCollection<GetPurchaseDtlLstByItemResult>) {
                 var list = this.LoadPurchaseHistData(1, int.MaxValue);
@@ -255,6 +256,7 @@ namespace CRM.Inventory.ViewModel {
             CreatePopup(typeof(PurchaseDtlView), "", _param, true, ActionType.UPDATE);
             //LoadPurchaseHistData();
             CurrentStockInventoryLstResult = StockInventoryLstResult;
+            StockInventoryLstResult = new GetStockInventoryLstResult();
             LoadData();
             StockInventoryLstResult = CurrentStockInventoryLstResult;
         }
@@ -275,6 +277,7 @@ namespace CRM.Inventory.ViewModel {
             CreatePopup(typeof(StockAdjustmentLotNoDtlView), "", _param, true, ActionType.UPDATE);
             //LoadStockAdjustmentHistData();
             CurrentStockInventoryLstResult = StockInventoryLstResult;
+            StockInventoryLstResult = new GetStockInventoryLstResult();
             LoadData();
             StockInventoryLstResult = CurrentStockInventoryLstResult;
         }
@@ -295,6 +298,7 @@ namespace CRM.Inventory.ViewModel {
             CreatePopup(typeof(StockMovementItemDtlView), "", _param, true, ActionType.UPDATE);
             //LoadStockMovementHistData();
             CurrentStockInventoryLstResult = StockInventoryLstResult;
+            StockInventoryLstResult = new GetStockInventoryLstResult();
             LoadData();
             StockInventoryLstResult = CurrentStockInventoryLstResult;
         }
@@ -317,6 +321,7 @@ namespace CRM.Inventory.ViewModel {
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKINVENTORYLST };
             CreatePopup(typeof(StockSalesItemDtlView), "", _param, true, ActionType.UPDATE);  */
             CurrentStockInventoryLstResult = StockInventoryLstResult;
+            StockInventoryLstResult = new GetStockInventoryLstResult();
             LoadData();
             StockInventoryLstResult = CurrentStockInventoryLstResult;
             //LoadStockSalesHistData();
@@ -339,13 +344,22 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private ObservableCollection<GetStockInventorySummaryLstResult> __StockInventorySummaryLstData;
+        public ObservableCollection<GetStockInventorySummaryLstResult> StockInventorySummaryLstData {
+            get { return __StockInventorySummaryLstData; }
+            set {
+                Set(() => StockInventorySummaryLstData, ref __StockInventorySummaryLstData, value);
+                RaisePropertyChanged("StockInventorySummaryLstData");
+            }
+        }
+
         private GetStockInventoryLstResult _CurrentStockInventoryLstResult;
         public GetStockInventoryLstResult CurrentStockInventoryLstResult {
             get {
                 return _CurrentStockInventoryLstResult;
             }
             set {
-                Set(() => CurrentStockInventoryLstResult, ref _CurrentStockInventoryLstResult, value);             
+                Set(() => CurrentStockInventoryLstResult, ref _CurrentStockInventoryLstResult, value);
             }
         }
 
@@ -356,14 +370,31 @@ namespace CRM.Inventory.ViewModel {
             }
             set {
                 Set(() => StockInventoryLstResult, ref _StockInventoryLstResult, value);
-                if (_StockInventoryLstResult != null) {                          
+                if (_StockInventoryLstResult != null) {
                     LoadPurchaseHistData();
                     LoadStockAdjustmentHistData();
                     LoadStockMovementHistData();
                     LoadStockSalesHistData();
                 }
             }
-        }  
+        }
+
+        private GetStockInventorySummaryLstResult _StockInventorySummaryLstResult;
+        public GetStockInventorySummaryLstResult StockInventorySummaryLstResult {
+            get {
+                return _StockInventorySummaryLstResult;
+            }
+            set {
+                Set(() => StockInventorySummaryLstResult, ref _StockInventorySummaryLstResult, value);
+                if (_StockInventorySummaryLstResult != null) {
+                    LoadPurchaseHistData();
+                    LoadStockAdjustmentHistData();
+                    LoadStockMovementHistData();
+                    LoadStockSalesHistData();
+                }
+            }
+        }
+
 
         private ObservableCollection<GetPurchaseDtlLstByItemResult> __PurchaseDtlLstByItemData;
         public ObservableCollection<GetPurchaseDtlLstByItemResult> PurchaseDtlLstByItemData {
@@ -462,8 +493,12 @@ namespace CRM.Inventory.ViewModel {
             try {
                 var list = this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
                 if (list?.Any() == true) {
-                    StockInventoryLstData = new ObservableCollection<GetStockInventoryLstResult>(list);
-                    __UcPagerVM.RecordCount = StockInventoryLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                    StockInventorySummaryLstData = new ObservableCollection<GetStockInventorySummaryLstResult>(list);                 
+
+                    list.ToList().ForEach(fe => fe.wWarehouseName = WarehouseLst.Where(v => v.Key == Convert.ToString(fe.wWarehouseRid)).Select(s => s.Title).FirstOrDefault() ?? "");
+                    list.ToList().ForEach(fe => fe.wItemName = ItemLst.Where(v => v.Key == Convert.ToString(fe.wItemRid)).Select(s => s.Title).FirstOrDefault() ?? "");
+                    
+                    __UcPagerVM.RecordCount = StockInventorySummaryLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     if (__spvm != null) {
                         __spvm.ShowShortSearchPanel();
                     }
@@ -478,9 +513,9 @@ namespace CRM.Inventory.ViewModel {
             }
             this.IsBusy = false;
         }
-        private GetStockInventoryLstResult[] LoadData(int pageNum, int pageSize) {
+        private GetStockInventorySummaryLstResult[] LoadData(int pageNum, int pageSize) {
             try {
-                GetStockInventoryLstRt _rt = new GetStockInventoryLstRt() {
+                GetStockInventorySummaryLstRt _rt = new GetStockInventorySummaryLstRt() {
                     pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
                     pItemRid = string.IsNullOrEmpty(__itemKey) ? 0 : Convert.ToInt64(__itemKey),
                     pCategoryRid = string.IsNullOrEmpty(__categoryKey) ? 0 : Convert.ToInt64(__categoryKey),
@@ -491,13 +526,13 @@ namespace CRM.Inventory.ViewModel {
                     pPageNum = pageNum,
                     pPageSize = pageSize
                 };
-                GetStockInventoryLstRp _u = __repository.GetStockInventoryLst(_rt);
+                GetStockInventorySummaryLstRp _u = __repository.GetStockInventorySummaryLst(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         _u.wLst.ToList().ForEach(fe => fe.wWarehouseName = WarehouseLst.Where(v => v.Key == Convert.ToString(fe.wWarehouseRid)).Select(s => s.Title).FirstOrDefault() ?? "");
                         _u.wLst.ToList().ForEach(fe => fe.wItemName = ItemLst.Where(v => v.Key == Convert.ToString(fe.wItemRid)).Select(s => s.Title).FirstOrDefault() ?? "");
 
-                        GetStockInventoryLstResult[] _lst = _u.wLst;
+                        GetStockInventorySummaryLstResult[] _lst = _u.wLst;
                         return _lst;
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -759,6 +794,14 @@ namespace CRM.Inventory.ViewModel {
             IsVisPurchaseHist = Visibility.Collapsed;
             try {
                 GetPurchaseDtlLstByItemRt _rt = new GetPurchaseDtlLstByItemRt() {
+                    pWarehouseRid = StockInventorySummaryLstResult.wWarehouseRid,
+                    pPurchaseRid = StockInventorySummaryLstResult.wPurchaseRid,
+                    pItemRid = StockInventorySummaryLstResult.wItemRid,
+                    pLang = LoginInfo.wUsrSysLang,
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
+                };
+                /*GetPurchaseDtlLstByItemRt _rt = new GetPurchaseDtlLstByItemRt() {
                     pWarehouseRid = StockInventoryLstResult.wWarehouseRid,
                     pPurchaseRid = StockInventoryLstResult.wPurchaseRid,
                     pItemRid = StockInventoryLstResult.wItemRid,
@@ -766,6 +809,7 @@ namespace CRM.Inventory.ViewModel {
                     pPageNum = pageNum,
                     pPageSize = pageSize
                 };
+                */
                 GetPurchaseDtlLstByItemRp _u = __repository.GetPurchaseDtlLstByItem(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
@@ -804,9 +848,9 @@ namespace CRM.Inventory.ViewModel {
             IsVisStockAdjustmentHist = Visibility.Collapsed;
             try {
                 GetStockAdjustmentDtlLstByItemRt _rt = new GetStockAdjustmentDtlLstByItemRt() {
-                    pWarehouseRid = StockInventoryLstResult.wWarehouseRid,
-                    pPurchaseRid = StockInventoryLstResult.wPurchaseRid,
-                    pItemRid = StockInventoryLstResult.wItemRid,
+                    pWarehouseRid = StockInventorySummaryLstResult.wWarehouseRid,
+                    pPurchaseRid = StockInventorySummaryLstResult.wPurchaseRid,
+                    pItemRid = StockInventorySummaryLstResult.wItemRid,
                     pLang = LoginInfo.wUsrSysLang,
                     pPageNum = pageNum,
                     pPageSize = pageSize
@@ -846,8 +890,8 @@ namespace CRM.Inventory.ViewModel {
             IsVisStockMovementHist = Visibility.Collapsed;
             try {
                 GetStockMovementDtlLstByItemRt _rt = new GetStockMovementDtlLstByItemRt() {
-                    pWarehouseRid = StockInventoryLstResult.wWarehouseRid,
-                    pItemRid = StockInventoryLstResult.wItemRid,
+                    pWarehouseRid = StockInventorySummaryLstResult.wWarehouseRid,
+                    pItemRid = StockInventorySummaryLstResult.wItemRid,
                     pLang = LoginInfo.wUsrSysLang,
                     pPageNum = pageNum,
                     pPageSize = pageSize
@@ -888,8 +932,8 @@ namespace CRM.Inventory.ViewModel {
             IsVisStockSalesHist = Visibility.Collapsed;
             try {
                 GetStockSalesDtlLstByItemRt _rt = new GetStockSalesDtlLstByItemRt() {
-                    pWarehouseRid = StockInventoryLstResult.wWarehouseRid,
-                    pItemRid = StockInventoryLstResult.wItemRid,
+                    pWarehouseRid = StockInventorySummaryLstResult.wWarehouseRid,
+                    pItemRid = StockInventorySummaryLstResult.wItemRid,
                     pLang = LoginInfo.wUsrSysLang,
                     pPageNum = pageNum,
                     pPageSize = pageSize

@@ -90,6 +90,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set {
                 Set(() => wAmount, ref _wAmount, value);
                 RaisePropertyChanged("wAmountHKD");
+                RaisePropertyChanged("wAmount_Ttl");
             }
         }
 
@@ -200,6 +201,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set {
                 Set(() => wAmount_Win, ref _wAmount_Win, value);
                 RaisePropertyChanged("wAmountHKD_Win");
+                RaisePropertyChanged("wAmount_Ttl");
             }
         }
 

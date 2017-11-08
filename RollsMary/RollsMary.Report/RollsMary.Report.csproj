@@ -106,6 +106,8 @@
     <Compile Include="Helpers\CRMRptOptionLst\HeliRouteLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\HeliSupplierLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\PrivatePlaneSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLogLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLogTypeList.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterRegionLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ShowTicketSupplierLst.cs" />
@@ -311,6 +313,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetRoute_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetServiceCounter_ReportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetTravelAgencyList_ReportRp.datasource">

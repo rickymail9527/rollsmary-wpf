@@ -8323,24 +8323,25 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
-        public int LIMO_SetProcessTrainOperation(LIMO_SetProcessTrainOperationRt pRt, ref string pMsg) {
+        public int LIMO_SetProcessLimoOrder(LIMO_SetProcessLimoOrderRt pRt, ref string pMsg) {
             int? _errCode = -1;
             int _rtn = 0;
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
                     _dc.CommandTimeout = 180;
 
-                    List<LIMO_SetProcessTrainOperationModel> _lst = new List<LIMO_SetProcessTrainOperationModel>();
-                    _lst.Add(new LIMO_SetProcessTrainOperationModel() {
+                    List<LIMO_SetProcessLimoOrderModel> _lst = new List<LIMO_SetProcessLimoOrderModel>();
+                    _lst.Add(new LIMO_SetProcessLimoOrderModel() {
                         RowID = pRt.RowID,
-                        wRefRID = pRt.wRefRID,
+                        wOrderID = pRt.wOrderID,
                         wAgentCodeIn = pRt.wAgentCodeIn,
-                        wBookingDateTime = pRt.wBookingDateTime,
-                        wOnDateTime = pRt.wOnDateTime,
-                        wOffDateTime = pRt.wOffDateTime,
-                        wCarNum = pRt.wCarNum,
-                        wCustNameLst = pRt.wCustNameLst,
-                        wCustCount = pRt.wCustCount,
+                        wServiceTime = pRt.wServiceTime,
+                        wStartDate = pRt.wStartDate,
+                        wEndDate = pRt.wEndDate,
+                        wPlateNo = pRt.wPlateNo,
+                        wDomainCd = pRt.wDomainCd,
+                        wPassengerLst = pRt.wPassengerLst,
+                        wNumPassengers = pRt.wNumPassengers,
                         wStatus = pRt.wStatus,
                         wCreateDateTime = pRt.wCreateDateTime,
                         wUpdDt = pRt.wUpdDt,
@@ -8349,18 +8350,18 @@ namespace RollsMary.Data.Infos.WebApi {
                     });
 
                     XElement _pXml;
-                    XElement _pXmlLocation;
-                    string _pXmlStr = Transform.ToXML<LIMO_SetProcessTrainOperationModel>(_lst).InnerXml;
-                    if (pRt.wLocationLst == null) {
-                        pRt.wLocationLst = new List<LIMO_SetProcessTrainOperationLocationModel>();
+                    XElement _pXmlLimoOrderDtl;
+                    string _pXmlStr = Transform.ToXML<LIMO_SetProcessLimoOrderModel>(_lst).InnerXml;
+                    if (pRt.wLimoOrderDtlLst == null) {
+                        pRt.wLimoOrderDtlLst = new List<LIMO_SetProcessLimoOrderDtlModel>();
                     }
-                    pRt.wLocationLst.ForEach(s => s.wCreateDateTime = pRt.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
-                    pRt.wLocationLst.ForEach(s => s.wUpdDt = pRt.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
-                    pRt.wLocationLst.ForEach(s => s.wUpdBy = pRt.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
-                    string _pXmlLocationStr = Transform.ToXML<LIMO_SetProcessTrainOperationLocationModel>(pRt.wLocationLst).InnerXml;
+                    pRt.wLimoOrderDtlLst.ForEach(s => s.wCreateDateTime = pRt.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                    pRt.wLimoOrderDtlLst.ForEach(s => s.wUpdDt = pRt.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                    pRt.wLimoOrderDtlLst.ForEach(s => s.wUpdBy = pRt.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                    string _pXmlLimoOrderDtlStr = Transform.ToXML<LIMO_SetProcessLimoOrderDtlModel>(pRt.wLimoOrderDtlLst).InnerXml;
                     _pXml = XElement.Parse(_pXmlStr);
-                    _pXmlLocation = XElement.Parse(_pXmlLocationStr);
-                    _rtn = _dc.LIMO_SetProcessTrainOperation(_pXml, _pXmlLocation, pRt.wMainCompNo, "", ref _errCode, ref pMsg);
+                    _pXmlLimoOrderDtl = XElement.Parse(_pXmlLimoOrderDtlStr);
+                    _rtn = _dc.LIMO_SetProcessLimoOrder(_pXml, _pXmlLimoOrderDtl,0, pRt.wMainCompNo, "", ref _errCode, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg)) {
                         pMsg = "OK";
                     }
@@ -8369,7 +8370,7 @@ namespace RollsMary.Data.Infos.WebApi {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 _rtn = -1;
-                AcsUtils.WriteEvtLog("LIMO_SetProcessTrainOperation", _ex);
+                AcsUtils.WriteEvtLog("LIMO_SetProcessLimoOrder", _ex);
                 throw new Exception(_ex.Message);
             }
         }

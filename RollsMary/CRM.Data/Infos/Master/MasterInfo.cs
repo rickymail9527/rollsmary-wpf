@@ -2285,5 +2285,43 @@ namespace CRM.Data.Infos.Master {
             return list;
         }
         #endregion
+        #region TravelPackageType
+        public List<GetTravelPackageTypeResult> GetTravelPackageType(GetTravelPackageTypeRt pRt, ref string pMsg) {
+            List<GetTravelPackageTypeResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTravelPackageType(pRt.pCode, pRt.pName, pRt.pStatus, pRt.pLangcd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTravelPackage", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetTravelPackageTypeResult> SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+            List<SetTravelPackageTypeResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetTravelPackageTypeResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetTravelPackageType(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTravelPackageType", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
     }
 }

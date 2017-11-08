@@ -760,7 +760,7 @@ namespace RollsMary.Wcf.Services {
                         SetTelebetTranDtlRt _newTranDtlRt = new SetTelebetTranDtlRt();
                         _newTranDtlRt.pData = _telebetTranDtl;
 
-                        _rp.wData = _info.SetTelebetTranDtl(pRt, ref _errCode, ref _msg);
+                        _rp.wData = _info.SetTelebetTranDtl(_newTranDtlRt, ref _errCode, ref _msg);
                         _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                     }
                 }
@@ -786,11 +786,12 @@ namespace RollsMary.Wcf.Services {
 
                         _telebetTranDtl = _info.GetTelebetTranDtl(_telbTranDtlRt, ref _msg).FirstOrDefault();
                         _telebetTranDtl.wAgentTotCustCurTableBal = _v2RespModel.agentTotCustCurTableBal ?? 0;
+                        _telebetTranDtl.wCustCurTableBal = _v2RespModel.custCurTableBal ?? 0;
 
                         SetTelebetTranDtlRt _newTranDtlRt = new SetTelebetTranDtlRt();
                         _newTranDtlRt.pData = _telebetTranDtl;
 
-                        _rp.wData = _info.SetTelebetTranDtl(pRt, ref _errCode, ref _msg);
+                        _rp.wData = _info.SetTelebetTranDtl(_newTranDtlRt, ref _errCode, ref _msg);
                         _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                     }
 

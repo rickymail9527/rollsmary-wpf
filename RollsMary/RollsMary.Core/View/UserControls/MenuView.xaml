@@ -11,8 +11,23 @@
         <converter:LangKeyToCultureStrConverter x:Key="LangKeyToCultureStrConverter" />
     </base:BaseCore.Resources>
     <StackPanel Width="auto">
-        <Menu ItemsSource="{Binding Path=MenuItems}" FontSize="18" Margin="0" Style="{x:Null}" Background="White" VerticalAlignment="Center" VerticalContentAlignment="Center"
+        <Menu  FontSize="18" Margin="0"  Background="White" VerticalAlignment="Center" VerticalContentAlignment="Center"
           Visibility="{Binding Path=IsActive, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" Width="auto">
+            <Menu.Style>
+                <Style TargetType="Menu">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding wIsOffline}" Value="true">
+                            <Setter Property="ItemsSource" Value="{Binding MenuItems_Offline}"></Setter>
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding wIsOffline}" Value="false">
+                            <Setter Property="ItemsSource" Value="{Binding MenuItems}"></Setter>
+                        </DataTrigger>
+
+                    </Style.Triggers>
+                </Style>
+                
+            </Menu.Style>
             <Menu.ItemsPanel>
                 <ItemsPanelTemplate>
                     <DockPanel HorizontalAlignment="Left" />

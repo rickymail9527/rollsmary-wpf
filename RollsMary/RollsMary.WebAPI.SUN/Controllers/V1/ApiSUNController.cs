@@ -3864,6 +3864,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wULOutstanding_F_OD = _m.wULOutstanding_F_OD ?? 0,
                                 wULOutstanding_Y_OD = _m.wULOutstanding_Y_OD ?? 0,
                                 wUplvlAgentCode_Display = _m.wUplvlAgentCode_Display,
+                                wUplvlAgentCName = _m.wUplvlAgentCName,
                                 wAgentPhoto = wAgentPhoto,
                                 wHiddenBoss = _m.wMDBossName,
                                 wHiddenBossPhoto = wBossPhoto,

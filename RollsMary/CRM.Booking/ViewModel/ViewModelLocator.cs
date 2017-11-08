@@ -76,7 +76,10 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<UcAirTicketRouteDtlViewModel>();
                 SimpleIoc.Default.Register<UcPassengerInfoViewModel>();
                 SimpleIoc.Default.Register<PersonTravelDocDtlViewModel>();
-                SimpleIoc.Default.Register<UcPassengerInfoLstViewModel>();                
+                SimpleIoc.Default.Register<UcPassengerInfoLstViewModel>();
+                SimpleIoc.Default.Register<CashTransferLstViewModel>();
+                SimpleIoc.Default.Register<CashTransferDtlViewModel>();
+                SimpleIoc.Default.Register<UcCashTransferViewModel>();
             } else {
                 SimpleIoc.Default.Register<IBookingRepository, BookingRepository>();
                 SimpleIoc.Default.Register<FerryTicketsAllotmentViewModel>();
@@ -136,7 +139,10 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<UcAirTicketRouteDtlViewModel>();
                 SimpleIoc.Default.Register<UcPassengerInfoViewModel>();
                 SimpleIoc.Default.Register<PersonTravelDocDtlViewModel>();
-                SimpleIoc.Default.Register<UcPassengerInfoLstViewModel>();                
+                SimpleIoc.Default.Register<UcPassengerInfoLstViewModel>();
+                SimpleIoc.Default.Register<CashTransferLstViewModel>();
+                SimpleIoc.Default.Register<CashTransferDtlViewModel>();
+                SimpleIoc.Default.Register<UcCashTransferViewModel>();
             }
 
         }
@@ -636,9 +642,30 @@ namespace CRM.Booking.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-     
 
-        
+        #region Cash Transfer
+        internal static CashTransferLstViewModel CashTransferLstViewMain(string pKey) {
+            string _key = Func.Get_RealKey<CashTransferLstViewModel>(pKey);
+            CashTransferLstViewModel _vm = ServiceLocator.Current.GetInstance<CashTransferLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        internal static CashTransferDtlViewModel CashTransferDtlViewMain(string pKey) {
+            string _key = Func.Get_RealKey<CashTransferDtlViewModel>(pKey);
+            CashTransferDtlViewModel _vm = ServiceLocator.Current.GetInstance<CashTransferDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        internal static UcCashTransferViewModel UcCashTransferViewMain(string pKey) {
+            string _key = Func.Get_RealKey<UcCashTransferViewModel>(pKey);
+            UcCashTransferViewModel _vm = ServiceLocator.Current.GetInstance<UcCashTransferViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        #endregion
+
 
         /// <summary>
         /// Cleans up all the resources.
@@ -700,7 +727,10 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Unregister<UcAirTicketRouteDtlViewModel>();
             SimpleIoc.Default.Unregister<UcPassengerInfoViewModel>();
             SimpleIoc.Default.Unregister<PersonTravelDocDtlViewModel>();
-            SimpleIoc.Default.Unregister<UcPassengerInfoLstViewModel>();            
+            SimpleIoc.Default.Unregister<UcPassengerInfoLstViewModel>();
+            SimpleIoc.Default.Unregister<CashTransferLstViewModel>();
+            SimpleIoc.Default.Unregister<CashTransferDtlViewModel>();
+            SimpleIoc.Default.Unregister<UcCashTransferViewModel>();
         }
     }
 }

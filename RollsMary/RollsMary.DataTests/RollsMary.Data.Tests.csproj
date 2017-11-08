@@ -54,33 +54,7 @@
     <Otherwise />
   </Choose>
   <ItemGroup>
-    <Compile Include="Infos\Accounting\AccountingInfoTests.cs" />
     <Compile Include="Infos\Agent\AgentInfoTests.cs" />
-    <Compile Include="Infos\Base\BaseInfoTests.cs" />
-    <Compile Include="Infos\BPlay\BPlayInfoTests.cs" />
-    <Compile Include="Infos\Core\CoreInfoTests.cs" />
-    <Compile Include="Infos\CreditControl\CreditControlInfoTests.cs" />
-    <Compile Include="Infos\EMI\EMIInfoTests.cs" />
-    <Compile Include="Infos\Enquiry\EnquiryInfoTests.cs" />
-    <Compile Include="Infos\Expense\ExpenseInfoTests.cs" />
-    <Compile Include="Infos\Foreign\ForeignInfoTests.cs" />
-    <Compile Include="Infos\Marker\MarkerInfoTests.cs" />
-    <Compile Include="Infos\Marketing\MarketingInfoTests.cs" />
-    <Compile Include="Infos\Master\MasterInfoTests.cs" />
-    <Compile Include="Infos\OpCentralDb\OpCentralInfoTests.cs" />
-    <Compile Include="Infos\OperateDb\OperateDbInfoTests.cs" />
-    <Compile Include="Infos\Operate\OperateInfoTests.cs" />
-    <Compile Include="Infos\Others\OthersInfoTests.cs" />
-    <Compile Include="Infos\Place\PlaceInfoTests.cs" />
-    <Compile Include="Infos\Report\ReportAccountInfoTests.cs" />
-    <Compile Include="Infos\Report\ReportInfoTests.cs" />
-    <Compile Include="Infos\Rolling\RollingInfoTests.cs" />
-    <Compile Include="Infos\Settlement\SettlementInfoTests.cs" />
-    <Compile Include="Infos\SMSOperateDb\SMSOperateDbInfoTests.cs" />
-    <Compile Include="Infos\SMS\SMSInfoTests.cs" />
-    <Compile Include="Infos\Store\StoreInfoTests.cs" />
-    <Compile Include="Infos\Telebet\TelebetInfoTests.cs" />
-    <Compile Include="Infos\UpdateClient\UpdateClientInfoTests.cs" />
     <Compile Include="Infos\WebApi\WebApiInfoTests.cs" />
     <Compile Include="obj\Debug\TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs" />
     <Compile Include="obj\Debug\TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs" />

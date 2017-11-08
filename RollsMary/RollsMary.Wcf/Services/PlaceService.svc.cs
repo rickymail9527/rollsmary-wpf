@@ -1376,12 +1376,6 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-
-
-
-
-
-
         public GetAgentTripListByRollInTimeRp GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt) {
             GetAgentTripListByRollInTimeRp _rp = new GetAgentTripListByRollInTimeRp();
             string _msg = string.Empty;
@@ -1412,6 +1406,38 @@ namespace RollsMary.Wcf.Services {
             }
 
             return _rtn;
+        }
+
+        public ResponseModels.SetBaseRp SetProcessWinLoss_MDTravelMeetUp(SetProcessWinLoss_MDTravelMeetUpRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rtn.ReturnRowID = _info.SetProcessWinLoss_MDTravelMeetUp(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+            }
+
+            return _rtn;
+        }
+
+        public GetMDContactNotesByRowIDRp GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt) {
+            GetMDContactNotesByRowIDRp _rp = new GetMDContactNotesByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetMDContactNotesByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
         }
 
 

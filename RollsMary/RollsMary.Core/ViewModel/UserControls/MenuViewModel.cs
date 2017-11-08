@@ -29,7 +29,9 @@ namespace RollsMary.Core.ViewModel.UserControls {
         private bool __isActive;
         private bool __isBusy;
         private bool __isSelected;
+        private bool __wIsOffline = false;
         private ObservableCollection<GetRoleFunctionListResult> __functionList;
+        private ObservableCollection<GetRoleFunctionList_OfflineResult> __functionList_Offline;
 
         #endregion private properties
 
@@ -44,13 +46,13 @@ namespace RollsMary.Core.ViewModel.UserControls {
 
         #region commands
 
-        private RelayCommand<GetRoleFunctionListResult> __clickCommand;
+        private RelayCommand<object> __clickCommand;
 
-        public RelayCommand<GetRoleFunctionListResult> ClickCommand {
+        public RelayCommand<object> ClickCommand {
             get {
                 return __clickCommand ??
                        (__clickCommand =
-                           new RelayCommand<GetRoleFunctionListResult>(OnClickCommand, item => !IsBusy)
+                           new RelayCommand<object>(OnClickCommand, item => !IsBusy)
                        );
             }
         }
@@ -63,6 +65,12 @@ namespace RollsMary.Core.ViewModel.UserControls {
             get { return __functionList; }
             private set {
                 Set(() => MenuItems, ref __functionList, value);
+            }
+        }
+        public ObservableCollection<GetRoleFunctionList_OfflineResult> MenuItems_Offline {
+            get { return __functionList_Offline; }
+            private set {
+                Set(() => MenuItems_Offline, ref __functionList_Offline, value);
             }
         }
 
@@ -87,6 +95,14 @@ namespace RollsMary.Core.ViewModel.UserControls {
             }
         }
 
+        public bool wIsOffline {
+            get { return __wIsOffline; }
+            set {
+                Set(() => wIsOffline, ref __wIsOffline, value);
+            }
+        }
+
+
         #endregion getters and setters
 
         #region private functions
@@ -95,13 +111,12 @@ namespace RollsMary.Core.ViewModel.UserControls {
             __isActive = false;
             __isBusy = false;
             __functionList = new ObservableCollection<GetRoleFunctionListResult>();
+            __functionList_Offline = new ObservableCollection<GetRoleFunctionList_OfflineResult>();
         }
 
         private async void LoadData() {
             //##test will change after-event of login
-            GetRoleFunctionListRp _rp = await __repository.GetRoleFunctionListAsync(Share.Global.LoginInfo.wUserId);
 
-            List<GetRoleFunctionListResult> _rtn = _rp.wLst.Where(w => w.wActionType == RoleFunctionActionType.MENU.ToString()).ToList();
             //List<RollsMary.Share.Models.RoleFunction> _convertList = new List<Share.Models.RoleFunction>();
 
             //_rp.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<RollsMary.Share.Models.RoleFunction>()));
@@ -111,13 +126,35 @@ namespace RollsMary.Core.ViewModel.UserControls {
             //Share.Global.LoginInfo.wCompMainNo = 10;
             //_rtn.Add(new GetRoleFunctionListResult() { wFunctionCd = "ROOT"});
 
-            _rp.wLst = _rtn.ToArray();
+            wIsOffline = Share.Global.LoginInfo.wIsOffline;
+            //wIsOffline = true;
+            if (wIsOffline) {
 
-            foreach (var _item in _rp.wLst) {
-                _item.Title = Share.Utils.GetLangByKey("type" + _item.wFunctionCd + "_Core");
+                GetRoleFunctionList_OfflineRp _rp_Offline = await __repository.GetRoleFunctionList_OfflineAsync(Share.Global.LoginInfo.wUserId);
+
+                List<GetRoleFunctionList_OfflineResult> _rtn = _rp_Offline.wLst.Where(w => w.wActionType == RoleFunctionActionType.MENU.ToString()).ToList();
+
+                _rp_Offline.wLst = _rtn.ToArray();
+
+                foreach (var _item in _rp_Offline.wLst) {
+                    _item.Title = Share.Utils.GetLangByKey("type" + _item.wFunctionCd + "_Core");
+                }
+
+                MenuItems_Offline = new ObservableCollection<GetRoleFunctionList_OfflineResult>(FormatMenuItem_Offline(_rp_Offline.wLst, "ROOT"));
+            } else {
+
+                GetRoleFunctionListRp _rp = await __repository.GetRoleFunctionListAsync(Share.Global.LoginInfo.wUserId);
+
+                List<GetRoleFunctionListResult> _rtn = _rp.wLst.Where(w => w.wActionType == RoleFunctionActionType.MENU.ToString()).ToList();
+
+                _rp.wLst = _rtn.ToArray();
+
+                foreach (var _item in _rp.wLst) {
+                    _item.Title = Share.Utils.GetLangByKey("type" + _item.wFunctionCd + "_Core");
+                }
+
+                MenuItems = new ObservableCollection<GetRoleFunctionListResult>(FormatMenuItem(_rp.wLst, "ROOT"));
             }
-
-            MenuItems = new ObservableCollection<GetRoleFunctionListResult>(FormatMenuItem(_rp.wLst, "ROOT"));
         }
 
         private ObservableCollection<GetRoleFunctionListResult> FormatMenuItem(IEnumerable<GetRoleFunctionListResult> items, string parentCd) {
@@ -134,15 +171,51 @@ namespace RollsMary.Core.ViewModel.UserControls {
             return _response;
         }
 
-        private void OnClickCommand(GetRoleFunctionListResult pItem) {
-            if (!string.IsNullOrEmpty(pItem.wNamespace)) {
-                Messenger.Default.Send(new Base.Model.FunctionMessage {
-                    pNamespace = pItem.wNamespace,
-                    pLibraryName = pItem.wDllName,
-                    pMenuFunctionCd = pItem.wFunctionCd,
-                    pActionType = ActionType.NAVIGATE,
-                    pParam = new ModelBase() { bFunctionCd = pItem.wFunctionCd }
-                });
+        private ObservableCollection<GetRoleFunctionList_OfflineResult> FormatMenuItem_Offline(IEnumerable<GetRoleFunctionList_OfflineResult> items, string parentCd) {
+            var _items = items as IList<GetRoleFunctionList_OfflineResult> ?? items.ToList();
+
+            var _response = new ObservableCollection<GetRoleFunctionList_OfflineResult>(_items.ToList().Where(q => q.wParentCd == parentCd).OrderBy(q => q.wSort));
+            if (_response.Any()) {
+                foreach (var _item in _response) {
+                    var _i = _item;
+                    _item.Children = FormatMenuItem_Offline(_items, _i.wFunctionCd);
+                    _item.ParentItem = _items.ToList().FirstOrDefault(q => q.wFunctionCd == parentCd);
+                }
+            }
+            return _response;
+        }
+
+        private void OnClickCommand(object pItem) {
+
+            //(GetRoleFunctionListResult
+
+            if (wIsOffline) {
+                GetRoleFunctionList_OfflineResult _r = (GetRoleFunctionList_OfflineResult)pItem;
+
+                if (!string.IsNullOrEmpty(_r.wNamespace)) {
+                    Messenger.Default.Send(new Base.Model.FunctionMessage {
+                        pNamespace = _r.wNamespace,
+                        pLibraryName = _r.wDllName,
+                        pMenuFunctionCd = _r.wFunctionCd,
+                        pActionType = ActionType.NAVIGATE,
+                        pParam = new ModelBase() { bFunctionCd = _r.wFunctionCd }
+                    });
+                }
+
+            } else {
+
+                GetRoleFunctionListResult _r = (GetRoleFunctionListResult)pItem;
+
+                if (!string.IsNullOrEmpty(_r.wNamespace)) {
+                    Messenger.Default.Send(new Base.Model.FunctionMessage {
+                        pNamespace = _r.wNamespace,
+                        pLibraryName = _r.wDllName,
+                        pMenuFunctionCd = _r.wFunctionCd,
+                        pActionType = ActionType.NAVIGATE,
+                        pParam = new ModelBase() { bFunctionCd = _r.wFunctionCd }
+                    });
+                }
+
             }
         }
 

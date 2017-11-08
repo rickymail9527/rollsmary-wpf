@@ -5,6 +5,7 @@ using RollsMary.Place.Model;
 using RollsMary.Place.PlaceService;
 using RollsMary.Place.Service;
 using RollsMary.Place.View.PopUp;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -35,6 +36,11 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
             if (__ServiceChoiceCB != null) {
                 __ServiceChoiceCB.Cleanup();
+            }
+
+            if (__SwitchedCommCB != null) {
+                __SwitchedCommCB.Cleanup();
+
             }
 
             if (__AgentIdentityListVM != null) {
@@ -171,6 +177,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
             //set { Set(() => ServiceChoiceCB, ref __ServiceChoiceCB, value); }
         }
 
+
+
         private UcListV2ViewModel __MeetUpReasonCB;
         public UcListV2ViewModel MeetUpReasonCB {
             get {
@@ -181,7 +189,6 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         ItemList = Share.Global.OptionLst.MeetUpReasonOptLst.Options,
                         ShowType = UcListShowType.ComboCheckBox,
                         ItemListName = Lang.txtVisitReasonChoice,
-
                         SelectionMode = System.Windows.Controls.SelectionMode.Multiple
                     };
 
@@ -193,6 +200,37 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
             //set { Set(() => ServiceChoiceCB, ref __ServiceChoiceCB, value); }
         }
+
+
+
+        private UcListV2ViewModel __SwitchedCommCB;
+        public UcListV2ViewModel SwitchedCommCB {
+            get {
+                if (__SwitchedCommCB == null) {
+
+
+                    __SwitchedCommCB = new UcListV2ViewModel() {
+                        ItemList = Share.Global.OptionLst.SwitchedCommOptLst.Options,
+                        ShowType = UcListShowType.ComboCheckBox,
+                        ItemListName = Lang.txSwapContactMethod,
+
+                        SelectionMode = System.Windows.Controls.SelectionMode.Multiple
+                    };
+
+                    // __ServiceChoiceCB.SelectedItem = __ServiceChoiceCB.ItemList[0];
+                }
+
+                if (__SwitchedCommCB != null) {
+
+                }
+
+                return __SwitchedCommCB;
+
+            }
+            //set { Set(() => ServiceChoiceCB, ref __ServiceChoiceCB, value); }
+        }
+
+
 
         private UcListViewModel __AgentIdentityListVM;
         public UcListViewModel AgentIdentityListVM {
@@ -265,6 +303,14 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+        private GetAgentTripListByRollInTimeResult _AgentTripDtlSelectedData;
+        public GetAgentTripListByRollInTimeResult AgentTripDtlSelectedData {
+            get { return _AgentTripDtlSelectedData; }
+            set {
+                Set(() => AgentTripDtlSelectedData, ref _AgentTripDtlSelectedData, value);
+            }
+        }
+
         private GetAgentTripDtlByTranResult _curAgentTripDtlByTranData;
         public GetAgentTripDtlByTranResult curAgentTripDtlByTranData {
             get { return _curAgentTripDtlByTranData; }
@@ -298,11 +344,82 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
 
+        private string _MeetUpAgentTypeKey;
+        public string MeetUpAgentTypeKey {
+            get { return _MeetUpAgentTypeKey; }
+            set {
+                Set(() => MeetUpAgentTypeKey, ref _MeetUpAgentTypeKey, value);
+            }
+        }
+
         private string _SelectedMDType = "A";
         public string SelectedMDType {
             get { return _SelectedMDType; }
             set {
                 Set(() => SelectedMDType, ref _SelectedMDType, value);
+            }
+        }
+
+        private string _MeetUpReasonCBStr;
+        public string MeetUpReasonCBStr {
+            get { return _MeetUpReasonCBStr; }
+            set {
+                Set(() => MeetUpReasonCBStr, ref _MeetUpReasonCBStr, value);
+            }
+        }
+        private string _SwitchedCommStr;
+        public string SwitchedCommStr {
+            get { return _SwitchedCommStr; }
+            set {
+                Set(() => SwitchedCommStr, ref _SwitchedCommStr, value);
+            }
+        }
+
+        private string _ServiceChoiceStr;
+        public string ServiceChoiceStr {
+            get { return _ServiceChoiceStr; }
+            set {
+                Set(() => ServiceChoiceStr, ref _ServiceChoiceStr, value);
+            }
+        }
+
+        private string _wTripTitle;
+        public string wTripTitle {
+            get { return _wTripTitle; }
+            set {
+                Set(() => wTripTitle, ref _wTripTitle, value);
+            }
+        }
+
+        private int _wTripDay;
+        public int wTripDay {
+            get { return _wTripDay; }
+            set {
+                Set(() => wTripDay, ref _wTripDay, value);
+            }
+        }
+
+        private DateTime _wStartDateTime;
+        public DateTime wStartDateTime {
+            get { return _wStartDateTime; }
+            set {
+                Set(() => wStartDateTime, ref _wStartDateTime, value);
+            }
+        }
+
+        private DateTime _wEndDateTime;
+        public DateTime wEndDateTime {
+            get { return _wEndDateTime; }
+            set {
+                Set(() => wEndDateTime, ref _wEndDateTime, value);
+            }
+        }
+
+        private string _wType;
+        public string wType {
+            get { return _wType; }
+            set {
+                Set(() => wType, ref _wType, value);
             }
         }
 
@@ -318,6 +435,39 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+
+        private ICommand _SaveTravelCommand;
+
+        public ICommand SaveTravelCommand {
+            get {
+                if (_SaveTravelCommand == null) {
+                    _SaveTravelCommand = new RelayCommand(SaveTravel);
+                }
+                return _SaveTravelCommand;
+            }
+        }
+
+        private ICommand _SaveMDContactCommand;
+
+        public ICommand SaveMDContactCommand {
+            get {
+                if (_SaveMDContactCommand == null) {
+                    _SaveMDContactCommand = new RelayCommand(SaveMDContact);
+                }
+                return _SaveMDContactCommand;
+            }
+        }
+
+        private RelayCommand<object> _AgentTripDtl_SelectionChangedCommand;
+
+        public RelayCommand<object> AgentTripDtl_SelectionChangedCommand {
+            get {
+                if (_AgentTripDtl_SelectionChangedCommand == null) {
+                    _AgentTripDtl_SelectionChangedCommand = new RelayCommand<object>((param) => OnAgentTripDtlChangedCommand(param));
+                }
+                return _AgentTripDtl_SelectionChangedCommand;
+            }
+        }
 
         private GetRollTranInForPlaceByCageV2Result _curGetRollTranInForPlaceByCageV2;
         public GetRollTranInForPlaceByCageV2Result curGetRollTranInForPlaceByCageV2 {
@@ -349,12 +499,20 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+        private ObservableCollection<GetMDContactNotesDtlLstResult> __MDContactNotesDtlLst;
+        public ObservableCollection<GetMDContactNotesDtlLstResult> MDContactNotesDtlLst {
+            get { return __MDContactNotesDtlLst; }
+            set { Set(() => MDContactNotesDtlLst, ref __MDContactNotesDtlLst, value); }
+        }
 
+        private GetMDContactNotesByRowIDResult __MDContactNotesData;
+        public GetMDContactNotesByRowIDResult MDContactNotesData {
+            get { return __MDContactNotesData; }
+            set { Set(() => MDContactNotesData, ref __MDContactNotesData, value); }
+        }
 
 
         public override void Preload() {
-
-
 
             if (ParamIn.bData is GetRollTranInForPlaceByCageV2Result) {
 
@@ -370,20 +528,22 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 GetRollTranInForPlaceByCageV2Data.Add(curGetRollTranInForPlaceByCageV2);
 
 
-
-                LoadMDContactNotes(new GetMDContactNotesDtlLstRt {
+                LoadMDContactNotes(new GetMDContactNotesByRowIDRt() {
+                    pRowID = curGetRollTranInForPlaceByCageV2.RowID
+                });
+                LoadMDContactNotesDtl(new GetMDContactNotesDtlLstRt {
 
                     pRefRowID = curGetRollTranInForPlaceByCageV2.RowID
                 });
 
-                OnMDTypeChange();
+
 
 
             } else if (ParamIn.bData is GetCustWinLossTranByCompV2Result) {
 
                 IsShowTravelList = true;
                 curGetCustWinLossTranByCompV2 = (GetCustWinLossTranByCompV2Result)ParamIn.bData;
-
+                MeetUpAgentTypeKey = curGetCustWinLossTranByCompV2.wMDAgentType;
 
                 LoadTravelList(new GetAgentTripListByRollInTimeRt {
                     pAgentCodeIn = curGetCustWinLossTranByCompV2.wAgentCodeIn,
@@ -401,7 +561,6 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
 
             }
-
 
             base.Preload();
         }
@@ -421,7 +580,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
 
             } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, _ex.Message);
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
             }
         }
 
@@ -440,39 +599,69 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
 
             } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, _ex.Message);
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
             }
         }
 
 
-        private async void LoadMDContactNotes(GetMDContactNotesDtlLstRt _rt) {
+        private async void LoadMDContactNotesDtl(GetMDContactNotesDtlLstRt _rt) {
             try {
+                if (MDContactNotesDtlLst != null) {
+                    MDContactNotesDtlLst.Clear();
+                }
+
 
                 GetMDContactNotesDtlLstRp _u = await __repository.GetMDContactNotesDtlLstAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
+                        MDContactNotesDtlLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(_u.wLst);
 
                         foreach (var item in MeetUpReasonCB.ItemList) {
+                            item.IsSelected = false;
                             if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y"))
                                 item.IsSelected = true;
                         }
 
                         foreach (var item in ServiceChoiceCB.ItemList) {
+                            item.IsSelected = false;
                             if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y"))
                                 item.IsSelected = true;
                         }
 
+                        foreach (var item in SwitchedCommCB.ItemList) {
+                            item.IsSelected = false;
+                            if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y"))
+                                item.IsSelected = true;
+                        }
+
+                        ReferralFollowKey = "";
                         if (_u.wLst.Any(x => x.wCategory == "MD_TRANFOLLOW" && x.wValue == "Y")) {
                             ReferralFollowKey = _u.wLst.Where(x => x.wCategory == "MD_TRANFOLLOW" && x.wValue == "Y").FirstOrDefault().wOption;
                         }
-
-
                     }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
-
-
+                OnMDTypeChange();
             } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, _ex.Message);
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+            }
+        }
+
+        private async void LoadMDContactNotes(GetMDContactNotesByRowIDRt _rt) {
+
+            try {
+                MDContactNotesData = new GetMDContactNotesByRowIDResult();
+                GetMDContactNotesByRowIDRp _u = await __repository.GetMDContactNotesByRowID(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        MDContactNotesData = _u.wLst.FirstOrDefault();
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
             }
         }
 
@@ -486,7 +675,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     pCageCodeIn = curGetCustWinLossTranByCompV2.wCageCodeIn,
                     pCompNo = curGetCustWinLossTranByCompV2.wCompNo,
                     pRowTranRid = curGetCustWinLossTranByCompV2.RowID,
-                    pTranNo = curGetCustWinLossTranByCompV2.wRollTranNo
+                    pTranNo = curGetCustWinLossTranByCompV2.wRollTranNo,
+                    pStartTime = curGetCustWinLossTranByCompV2.wStartTime,
+                    pEndTime = curGetCustWinLossTranByCompV2.wEndTime,
+                    pLocationGrp = curGetCustWinLossTranByCompV2.wCompLocationGrp
+
+
                 },
                 false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtAddNewCustomerTravel);
             if (rtnResult)
@@ -495,6 +689,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
         private void OnMDTypeChange() {
+
             if (SelectedMDType == "A") {
 
                 IsShowStay = true;
@@ -503,9 +698,190 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 IsShowFollow = true;
                 IsShowStay = false;
+
+                SetMeetUpReasonCBStr();
+                SetSwitchedCommStr();
+                SetServiceChoiceStr();
             }
 
         }
 
+        private async void SaveTravel() {
+            if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
+                ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
+                return;
+            }
+
+            try {
+                IsBusy = true;
+                List<MDTravelMeetUpModel> _tripLst = new List<MDTravelMeetUpModel>() {
+                   new MDTravelMeetUpModel() {
+                       wAgentCodeIn = curGetCustWinLossTranByCompV2.wAgentCodeIn,
+                       wTripRid = curGetCustWinLossTranByCompV2.wTripRid,
+                       wLineGrp = curGetCustWinLossTranByCompV2.wLineGrp,
+                       wCompNo = curGetCustWinLossTranByCompV2.wCompNo,
+                       wStartDateTime = curGetCustWinLossTranByCompV2.wStartTime,
+                       wEndDateTime = curGetCustWinLossTranByCompV2.wEndTime,
+                       wUpdBy = LoginInfo.wUserRid??0,
+                       RowID = curGetCustWinLossTranByCompV2.RowID,
+                       wMDAgentType = MeetUpAgentTypeKey
+                   }
+
+                };
+                SetProcessWinLoss_MDTravelMeetUpRt _rt = new SetProcessWinLoss_MDTravelMeetUpRt() {
+                    pLst = _tripLst.ToArray(),
+                    bActionType = 'U',
+                    bMainCompNo = LoginInfo.wCompNo,
+                    bNonceToken = null
+                };
+                SetBaseRp _u = await __repository.SetProcessWinLoss_MDTravelMeetUp(_rt);
+                if (_u.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    PopupClose(true);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private async void SaveMDContact() {
+
+            GetMDContactNotesLstResult _model = new GetMDContactNotesLstResult();
+            if (curGetRollTranInForPlaceByCageV2 != null) {
+                _model.RowID = MDContactNotesData == null ? 0 : MDContactNotesData.RowID;
+                _model.wMDContactRID = MDContactNotesData == null ? 0 : MDContactNotesData.RowID;
+                _model.wMDUpdBy = LoginInfo.wUserRid ?? 0;
+                _model.wAgentType = curGetRollTranInForPlaceByCageV2.wAgentType;
+                _model.wFieldIdentity = string.Empty;
+                _model.wContactRemark = MDContactNotesData.wContactRemark ?? string.Empty;
+                _model.wOnSiteRemark = MDContactNotesData.wOnSiteRemark ?? string.Empty;
+                _model.wTranNo = curGetRollTranInForPlaceByCageV2.wTranNo;
+                //if (ParamIn.bFunctionCd == "ONSITECONTACT") {
+                //    _model.wOnSiteContactBy = _model.wMDUpdBy;
+                //} else {
+                //    _model.wMDFollowBy = _model.wMDUpdBy;
+                //}
+                _model.wOnSiteContactBy = _model.wMDUpdBy ?? 0;
+                _model.wMDFollowBy = _model.wMDFollowBy ?? 0;
+                _model.wMDUpdDt = DateTime.UtcNow.AddHours(8);
+            }
+
+
+            List<GetMDContactNotesLstResult> pLst = new List<GetMDContactNotesLstResult>();
+            pLst.Add(_model);
+
+            List<GetMDContactNotesDtlLstResult> pDtlLst = new List<GetMDContactNotesDtlLstResult>();
+
+            if (MDContactNotesDtlLst != null && MDContactNotesDtlLst.Count > 0) {
+                //到訪因素
+                foreach (var item in MeetUpReasonCB.ItemList) {
+                    if (item.IsSelected) {
+                        MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "Y");
+                    }
+                }
+
+                // 轉介原跟進
+                MDContactNotesDtlLst.Where(r => r.wOption == ReferralFollowKey).ToList().ForEach(r => r.wValue = "Y");
+                //服務接觸
+                foreach (var item in ServiceChoiceCB.ItemList) {
+                    if (item.IsSelected) {
+                        MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "Y");
+                    }
+                }
+                //本場接觸身份
+                MDContactNotesDtlLst.Where(r => r.wOption == MeetUpAgentTypeKey).ToList().ForEach(r => r.wValue = "Y");
+
+                //已交換通訊
+                foreach (var item in SwitchedCommCB.ItemList) {
+                    if (item.IsSelected) {
+                        MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "Y");
+                    }
+                }
+                pDtlLst.AddRange(MDContactNotesDtlLst);
+            }
+
+
+
+            SetProcessMDContactNotesRt _rt = new SetProcessMDContactNotesRt();
+            _rt.pLst = pLst.ToArray();
+            _rt.pDltLst = pDtlLst.ToArray();
+            _rt.bActionType = _model.wMDContactRID == 0 ? 'I' : 'U';
+            _rt.bMainCompNo = LoginInfo.wCompMainNo;
+
+            try {
+                IsBusy = true;
+                SetBaseRp _rtn = await __repository.SetProcessMDContactNotes(_rt);
+                if (_rtn.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    PopupClose(true);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                }
+            } finally {
+                IsBusy = false;
+            }
+
+
+        }
+
+        private void SetMeetUpReasonCBStr() {
+            string str = string.Empty;
+            foreach (var item in MeetUpReasonCB.ItemList.OrderBy(o => o.Key)) {
+                if (item.IsSelected) {
+                    str = string.IsNullOrEmpty(str) ? ("" + item.Title) : ((str + "\n") + item.Title);
+                }
+
+            }
+            MeetUpReasonCBStr = str;
+        }
+
+        private void SetSwitchedCommStr() {
+            string str = string.Empty;
+            foreach (var item in SwitchedCommCB.ItemList.OrderBy(o => o.Key)) {
+                if (item.IsSelected) {
+                    str = string.IsNullOrEmpty(str) ? ("" + item.Title) : ((str + "\n") + item.Title);
+                }
+
+            }
+            SwitchedCommStr = str;
+        }
+        private void SetServiceChoiceStr() {
+            string str = string.Empty;
+            foreach (var item in ServiceChoiceCB.ItemList.OrderBy(o => o.Key)) {
+                if (item.IsSelected) {
+                    str = string.IsNullOrEmpty(str) ? ("" + item.Title) : ((str + "\n") + item.Title);
+                }
+
+            }
+            ServiceChoiceStr = str;
+        }
+
+        private void OnAgentTripDtlChangedCommand(object param) {
+            if (param is GetAgentTripListByRollInTimeResult && param != null) {
+                GetAgentTripListByRollInTimeResult _result = (GetAgentTripListByRollInTimeResult)param;
+                AgentTripDtlSelectedData = new GetAgentTripListByRollInTimeResult() {
+                    RowID = _result.RowID,
+                    wTripTitle = _result.wTripTitle,
+                    wDay = _result.wDay,
+                    wStartDateTime = _result.wStartDateTime,
+                    wEndDateTime = _result.wEndDateTime,
+                    wTripType = _result.wTripType
+
+                };
+
+
+            }
+
+        }
+
+
     }
+
 }
+

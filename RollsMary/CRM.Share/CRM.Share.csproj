@@ -238,6 +238,9 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentSMSPreferenceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAirportListForShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetBookingRelatedExpTranLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

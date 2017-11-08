@@ -193,5 +193,40 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             return list;
         }
+
+        #region CRM场馆日志报表 
+        public GetRptCounterLogResult[] GetRpteCounterLog(GetRpteCounterLogRt pRt, ref string pMsg) {
+            GetRptCounterLogResult[] list = null;
+            try {
+                using (var dc = this.ReportReadOnlyDataContext) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetRptCounterLog(pRt.pCounterRid, pRt.pFromDt, pRt.pToDt, pRt.pType, pRt.bLangCd).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRpteCounterLog", e);
+            }
+
+            return list;
+        }
+
+        public GetRptVehicleUnqualifiedResult[] GetRptVehicleUnqualified(GetRpteCounterLogRt pRt, ref string pMsg) {
+            GetRptVehicleUnqualifiedResult[] list = null;
+            try {
+                using (var dc = this.ReportReadOnlyDataContext) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetRptVehicleUnqualified(pRt.pFromDt, pRt.pToDt).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptVehicleUnqualified", e);
+            }
+
+            return list;
+        }
+
+        #endregion
+
+
     }
 }

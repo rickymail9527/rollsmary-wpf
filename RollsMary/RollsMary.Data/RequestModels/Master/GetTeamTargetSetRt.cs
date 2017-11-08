@@ -2,7 +2,7 @@
 
 
 namespace RollsMary.Data.RequestModels.Master {
-    public class GetTeamTargetSetRt :BaseListRt{
+    public class GetTeamTargetSetRt : BaseListRt {
         [DataMember]
         public string pTeamName { get; set; }
         [DataMember]
@@ -13,5 +13,8 @@ namespace RollsMary.Data.RequestModels.Master {
         public string pLineGrp { get; set; }
         [DataMember]
         public long pTeamRid { get; set; }
+
+        [DataMember]
+        public string pYearMth { get; set; }
     }
 }

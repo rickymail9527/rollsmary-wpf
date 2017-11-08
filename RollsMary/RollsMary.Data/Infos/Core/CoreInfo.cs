@@ -53,6 +53,23 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
+        public List<GetRoleFunctionList_OfflineResult> GetRoleFunctionList_Offline(GetRoleFunctionListRt pRt, ref string pMsg) {
+            List<GetRoleFunctionList_OfflineResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetRoleFunctionList_Offline(pRt.pUsrId, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetFunctionSortResult> GetFunctionSort(GetFunctionSortRt pRt, ref string pMsg) {
             List<GetFunctionSortResult> _rtnList = null;
             try {

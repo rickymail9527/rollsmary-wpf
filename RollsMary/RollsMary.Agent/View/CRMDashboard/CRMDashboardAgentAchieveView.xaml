@@ -463,7 +463,7 @@
                                              Text="{Binding wCreditRollRatio, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="False" />
                             <TextBlock Text="%" Style="{StaticResource LabelStyle}" TextAlignment="Left" />
                             <TextBlock Text="{x:Static lang:Lang.global_txtBettingMethod}" Style="{StaticResource LabelStyle}"  Margin="10,0,0,0" />
-                            <ComboBox ItemsSource="{x:Static opt:PlayTypeLst.Options_PlayMethod}" SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding PlayMethod,Mode=TwoWay}" />
+                            <ComboBox ItemsSource="{x:Static opt:PlayTypeLst.Options_PlayMethod_All}" SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding PlayMethod,Mode=TwoWay}" />
                         </StackPanel>
                     </Border>
 

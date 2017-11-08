@@ -77,6 +77,14 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.Extensions.dll</HintPath>
     </Reference>
+    <Reference Include="DevExpress.Xpf.Scheduler.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Scheduler.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.XtraScheduler.v15.2.Core.dll</HintPath>
+    </Reference>
     <Reference Include="GalaSoft.MvvmLight, Version=5.2.0.37222, Culture=neutral, PublicKeyToken=e7570ab207bcb616, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
@@ -118,9 +126,11 @@
   <ItemGroup>
     <Compile Include="Helpers\ChartDbDemoRepository.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
+    <Compile Include="Model\CalendarSelectedMessage.cs" />
     <Compile Include="Model\Extend\GetMD_AgentDataAnalysisResult.cs" />
     <Compile Include="Model\Extend\GetTrip_ByRowIDResult.cs" />
     <Compile Include="Model\Extend\GetTripListResult.cs" />
+    <Compile Include="Model\MthCalendarSelectedMessage.cs" />
     <Compile Include="Model\MonthlyReportModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
@@ -251,6 +261,12 @@
     <None Include="Service References\MarketingService\MarketingService8.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService81.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService82.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\MarketingService9.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -261,6 +277,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCalendarInfoList_ByTripRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetExcelExportRp.datasource">

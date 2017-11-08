@@ -2,6 +2,7 @@
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share;
+using RollsMary.Share.Helper;
 using RollsMary.WebAPI.LIMO.Models;
 using System;
 using System.Collections.Generic;
@@ -487,6 +488,37 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                     }
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
+                }
+
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        [HttpPost]
+        public WsMsg SetProcessLimoOrder(LIMO_SetProcessLimoOrderRt _rp) {
+            WsMsg _rtn = new WsMsg();
+
+            try {
+                if (ModelState.IsValid) {
+                    if (_rp == null) {
+                        _rp = new LIMO_SetProcessLimoOrderRt();
+                    }
+
+
+                    var _info = _webApiInfo.LIMO_SetProcessLimoOrder(_rp, ref __errMsg);
+                    if (__errMsg == "OK") {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg = "";
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg = __errMsg;
+                    }
                 } else {
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing parameter";

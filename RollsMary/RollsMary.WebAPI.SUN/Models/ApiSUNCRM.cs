@@ -818,7 +818,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wCrtBy { get; set; }
 
         [JsonProperty(PropertyName = "last_modify_datetime")]
-        public long wUpdBy { get; set; }
+        public DateTime? wUpdDt { get; set; }
 
         [JsonProperty(PropertyName = "last_modify_by")]
         public string wUpdCName { get; set; }

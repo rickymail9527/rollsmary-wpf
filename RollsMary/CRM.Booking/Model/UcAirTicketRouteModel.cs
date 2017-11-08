@@ -70,6 +70,10 @@ namespace CRM.Booking.Model {
         public char wStatus { get; set; }
         public DateTime wUpdDt { get; set; }
         public long wUpdBy { get; set; }
+        public char wIsWaiting { get; set; }
+        public DateTime wExpiryDt { get; set; }
+        public bool IsWtAndExpiryDtVisible { get; set; }
+        public bool IsWtAndExpiryDtEnable { get; set; }
 
         // useless items
         public string wPNRNo { get; set; }

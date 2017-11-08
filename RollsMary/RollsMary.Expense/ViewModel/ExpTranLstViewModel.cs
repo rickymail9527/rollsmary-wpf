@@ -60,19 +60,20 @@ namespace RollsMary.Expense.ViewModel {
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.ExpSiteLst.OptionsAll, pUcList_ItemListName = Lang.txtExpSite, pUcList_ShowType = UcListShowType.ComboBox });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = new List<Option>(), pUcList_ItemListName = Lang.wExpTypeCode, pUcList_ShowType = UcListShowType.ComboBox });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = new List<Option>(), pUcList_ItemListName = Lang.global_txtExpType, pUcList_ShowType = UcListShowType.ComboBox });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList3, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = new List<Option>(), pUcList_ItemListName = Lang.txtHotelType, pUcList_ShowType = UcListShowType.ComboBox });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 6, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList4, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.ExpCategoryOptLst.OptionsAll_ENG, pUcList_ItemListName = Lang.wExpTypeCode, pUcList_ShowType = UcListShowType.ComboBox, });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 6, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 7, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
                     _spvm.UcList3VM.IsShow = Visibility.Collapsed;
                     _spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
                     _spvm.UcDateTimePeriodVM.txtDate = Lang.wVoucherDt;
 
                     //單號，房號，線組
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 7, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.txtLineGrp, pText_Text_Ext = "(A-Z)" });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.wVoucherNo });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 9, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.wRoomNo });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.txtLineGrp, pText_Text_Ext = "(A-Z)" });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 9, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.wVoucherNo });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 10, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.wRoomNo });
 
                     SetInitSearchPanel();
                 }
@@ -489,13 +490,14 @@ namespace RollsMary.Expense.ViewModel {
             string _agentCodeIn = (SearchPanelVM.UcAgentCodeVM.wAgentCode == null) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn;
             string __locationGrp = SearchPanelVM.UcCompanyVM.SelectedLocation.wLocationGrp;
             string _expCode = SearchPanelVM.UcList2VM.SelectedItem == null ? "" : SearchPanelVM.UcList2VM.SelectedItem.Key;
+            string _expCategory = SearchPanelVM.UcList4VM.SelectedItem == null ? "" : SearchPanelVM.UcList4VM.SelectedItem.Key;
             string pFunctionCd = "rExpenseTranReport";
             string strExtend = string.Format("pReport={0}&pCompNo={1}&pCageCodeIn={2}&pExpCode={3}&pPrtGrp={4}" +
                                                 "&pFDate={5}&pTDate={6}&pLineGrp={7}&pAgentCodeIn={8}&pYearMth={9}&pVoucherNo={10}" +
-                                                "&pRoomNo={11}&pExpSite={12}&pLocationGrp={13}"
+                                                "&pRoomNo={11}&pExpSite={12}&pLocationGrp={13}&pExpCategory={14}"
                                                 , "rExpenseTranReport", __pxCompNo, __pxCageCodeIn, _expCode, _prtGrp
                                                 , Utils.DateTimeToString(SearchPanelVM.UcDateTimePeriodVM.wFmDate), Utils.DateTimeToString(SearchPanelVM.UcDateTimePeriodVM.wToDate)
-                                                , _lineGrp, _agentCodeIn, "", _refNo, _roomNo, _expSite, __locationGrp);
+                                                , _lineGrp, _agentCodeIn, "", _refNo, _roomNo, _expSite, __locationGrp, _expCategory);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
         }
@@ -809,6 +811,8 @@ namespace RollsMary.Expense.ViewModel {
                 InquiryModel.pVoucherNo = SearchPanelVM.wText2;
                 //pRoomNo 房號
                 InquiryModel.pRoomNo = SearchPanelVM.wText3;
+
+                InquiryModel.pExpCategory = SearchPanelVM.UcList4VM.SelectedItem == null ? "" : SearchPanelVM.UcList4VM.SelectedItem.Key;
 
                 InquiryModel.pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn ?? "";
                 InquiryModel.pFromDate = SearchPanelVM.UcDateTimePeriodVM.wFmDate;

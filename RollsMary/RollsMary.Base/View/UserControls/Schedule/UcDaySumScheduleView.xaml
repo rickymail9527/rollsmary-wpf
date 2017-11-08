@@ -123,7 +123,7 @@
                                 ItemsSource="{Binding ScheduleLst}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                 SelectionMode="Single"
-                                Visibility="{Binding VisScheduleLst}">
+                                Visibility="{Binding IsTripDtlView,Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                                 <b:ListBoxEx.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Vertical">
@@ -132,7 +132,8 @@
                                                     Command="{Binding Path=DataContext.EditGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListBox}}}"
                                                     CommandParameter="{Binding}"
                                                     Style="{StaticResource ButtonStyle_ListView_Edit}"
-                                                    ToolTip="{x:Static lang:Lang.global_btnEdit}" />
+                                                    ToolTip="{x:Static lang:Lang.global_btnEdit}" 
+                                                    Visibility="{Binding Path=DataContext.IsShowEditButton, Converter={converter:ValueToVisibilityConverter IsInverse=False}, RelativeSource={RelativeSource  FindAncestor, AncestorType={x:Type ListBox}}}"/>
                                                 <TextBlock
                                                     Margin="10,0,0,0"
                                                     FontSize="18"

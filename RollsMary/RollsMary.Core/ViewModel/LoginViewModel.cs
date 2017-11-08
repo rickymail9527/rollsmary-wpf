@@ -101,7 +101,7 @@ namespace RollsMary.Core.ViewModel {
                 GetCurrList();
                 GetSysAvailableCurrencyList();
                 GetLookup();
-                GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false);
+                GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false, LoginInfo.wIsOffline);
                 GetDeviceIdentityMapping();
                 GetCreditDaySet();
                 //GetServiceCounter();
@@ -128,7 +128,7 @@ namespace RollsMary.Core.ViewModel {
             try {
                 GetLookup();
                 GetCompany_UserControl();
-                GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false);
+                GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false, LoginInfo.wIsOffline);
                 GetSysTable();
                 GetDepartment();
                 GetCRMDBLookup();
@@ -710,12 +710,13 @@ namespace RollsMary.Core.ViewModel {
                             LoginInfo.wUserRid = _rtn.ProcessLogin.wUsrRid;
                             LoginInfo.wCompNo = wCompNo;
                             LoginInfo.wCompMainNo = wCompNo;
+                            LoginInfo.wIsOffline = false;
                             SearchStr = SysInfo.SysVer;
                             await SetUserEnquiryLog(UserEnquiryType.USER, "Login");
 
                             SysInfo.IsTouchDevice = Utils.GetConfigValue("IsTouchDevice") == "Y"; //Utils.HasTouchInput();
 
-                            GetLoginInfo(LoginInfo.wCompMainNo, LoginInfo.wCageMainCodeIn, wCompNo, wCageCodeIn, LoginInfo.wLineGrp, DateTime.MinValue, null, (long)_rtn.ProcessLogin.wUsrRid, true);
+                            GetLoginInfo(LoginInfo.wCompMainNo, LoginInfo.wCageMainCodeIn, wCompNo, wCageCodeIn, LoginInfo.wLineGrp, DateTime.MinValue, null, (long)_rtn.ProcessLogin.wUsrRid, true, LoginInfo.wIsOffline);
 
                             //System.Uri _uri = new System.Uri("MainWindow.xaml", System.UriKind.Relative);
                             //Application.LoadComponent(this, _uri);
@@ -789,7 +790,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void GetLoginInfo(int pCompMainNo, string pCageMainCodeIn, int pCompNo, string pCageCodeIn,
-            string pLineGrp, DateTime pAdj_Date, string pAdj_Shift, long pUsrRid, bool isLogined) {
+            string pLineGrp, DateTime pAdj_Date, string pAdj_Shift, long pUsrRid, bool isLogined, bool isOffline) {
             GetLoginInfoRt _rt = new GetLoginInfoRt() {
                 wCompMainNo = pCompMainNo,
                 wCageMainCodeIn = pCageMainCodeIn,
@@ -863,6 +864,8 @@ namespace RollsMary.Core.ViewModel {
 
                 LoginInfo.wLastMthEndYearMth = _rtn.mLoginInfo.wLastMthEndYearMth;
                 LoginInfo.wActionCode = _rtn.mLoginInfo.wActionCode;
+
+
                 //AllowLogin = true;
             }
 
@@ -871,10 +874,18 @@ namespace RollsMary.Core.ViewModel {
                 Thread.CurrentThread.CurrentCulture = CultureInfo.CreateSpecificCulture(LoginInfo.wUsrSysLang);
                 Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(LoginInfo.wUsrSysLang);
 
-                GetRoleFunctionListRp _rp = __repository.GetRoleFunctionList(LoginInfo.wUserId);
                 List<RollsMary.Share.Models.RoleFunctionModel> _convertList = new List<Share.Models.RoleFunctionModel>();
 
-                _rp.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<RollsMary.Share.Models.RoleFunctionModel>()));
+                if (isOffline) {
+
+                    GetRoleFunctionList_OfflineRp _rp = __repository.GetRoleFunctionList_Offline(LoginInfo.wUserId);
+                    _rp.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<RollsMary.Share.Models.RoleFunctionModel>()));
+
+                } else {
+                    GetRoleFunctionListRp _rp = __repository.GetRoleFunctionList(LoginInfo.wUserId);
+                    _rp.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<RollsMary.Share.Models.RoleFunctionModel>()));
+
+                }
                 LoginInfo.RoleFunctionList = _convertList;
 
                 // Save Setting file again becasue of isCounter

@@ -250,6 +250,8 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if ((UcAgentVM.wAgentCodeIn ?? "0") != __oldServiceCounterResult.wStoreAgentCodeIn)
                 return true;
+            else if (ServiceCounterResultData.wHandlingFee != __oldServiceCounterResult.wHandlingFee)
+                return true;
 
             return false;
         }
@@ -524,6 +526,7 @@ namespace CRM.Master.ViewModel {
                     SequenceNo = _serviceCounterResult.wSeqNo;
 
                     UcAgentVM.wAgentCodeIn = ServiceCounterResultData.wStoreAgentCodeIn = _serviceCounterResult.wStoreAgentCodeIn;
+                    ServiceCounterResultData.wHandlingFee = _serviceCounterResult.wHandlingFee;
 
                     Set_CommandEnable(CommandLst.ResetCommand, false);
                 }
@@ -545,7 +548,7 @@ namespace CRM.Master.ViewModel {
                     ServiceCounterResultData.wCurrCode = "HKD";
                 }
                 __oldServiceCounterResult.wCurrCode = ServiceCounterResultData.wCurrCode;
-                __oldServiceCounterResult.wStatus = ServiceCounterResultData.wStatus;
+                __oldServiceCounterResult.wStatus = ServiceCounterResultData.wStatus;                
             }
 
             LoadData();
@@ -632,6 +635,7 @@ namespace CRM.Master.ViewModel {
                     wRemark = ServiceCounterResultData.wRemark,
                     wSeqNo = (int)SequenceNo,
                     wStoreAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "0",
+                    wHandlingFee = ServiceCounterResultData.wHandlingFee,
                     wStatus = ServiceCounterResultData.wStatus,
                     wUpdBy = base.UpdateUserRid ?? 0,
                     wUpdDt = DateTime.Now,

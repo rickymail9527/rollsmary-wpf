@@ -2410,6 +2410,46 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public long SetProcessWinLoss_MDTravelMeetUp(SetProcessWinLoss_MDTravelMeetUpRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                long? _rtnRowID = 0;
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<MDTravelMeetUpModel>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetProcessWinLoss_MDTravelMeetUp(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowID ?? 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMDContactNotesByRowIDResult> GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt, ref string pMsg) {
+            List<GetMDContactNotesByRowIDResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetMDContactNotesByRowID(pRt.pRowID).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         #region CallApi
         private string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values) {

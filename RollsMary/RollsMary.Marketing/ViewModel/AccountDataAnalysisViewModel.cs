@@ -3,7 +3,9 @@ using RollsMary.Base.Model;
 using RollsMary.Base.Model.Messages;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.CRMDashboard;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Base.ViewModel.UserControls.Chart;
+using RollsMary.Base.ViewModel.UserControls.CRMDashboard;
 using RollsMary.Marketing.Data;
 using RollsMary.Marketing.Helpers;
 using RollsMary.Marketing.MarketingService;
@@ -127,6 +129,9 @@ namespace RollsMary.Marketing.ViewModel {
             }
             #endregion
 
+            if (_UcTeamMemberListVM != null) {
+                _UcTeamMemberListVM.Cleanup();
+            }
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AccountDataAnalysisViewModel>(TypeKey);
@@ -147,6 +152,7 @@ namespace RollsMary.Marketing.ViewModel {
             get { return __IsAchieveBusy; }
             set { Set(() => IsAchieveBusy, ref __IsAchieveBusy, value); }
         }
+
 
         private bool __IsCheckInBusy;
         public bool IsCheckInBusy {
@@ -178,6 +184,14 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => IsWinLossRankBusy, ref __IsWinLossRankBusy, value); }
         }
 
+        private bool __IsLeader = false;
+        public bool IsLeader {
+            get { return __IsLeader; }
+            set { Set(() => IsLeader, ref __IsLeader, value); }
+        }
+
+
+
         private int __scrollToTop = -1;
         public int ScrollToPosition {
             get { return __scrollToTop; }
@@ -208,6 +222,12 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => VisTracking, ref _VisTracking, value); }
         }
 
+        private Visibility __VisTeamDetailLst = Visibility.Collapsed;
+        public Visibility VisTeamDetailLst {
+            get { return __VisTeamDetailLst; }
+            set { Set(() => VisTeamDetailLst, ref __VisTeamDetailLst, value); }
+        }
+
         private SearchPanelViewModel _spvm;
         public SearchPanelViewModel SearchPanelVM {
             get {
@@ -219,7 +239,7 @@ namespace RollsMary.Marketing.ViewModel {
                     if (LoginInfo.wUserRid == 1000001124 || LoginInfo.wUserRid == 10000000019732) {
                         _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                             pControl = SearchControl.Text1,
-                            pVisibility = true,
+                            pVisibility = false,
                             pSeq = 1,
                             pText_Text = Lang.global_txtUserID + "(臨時，僅用于Demo)",
                             pParentPanel = ParentPanel.NormalPanel,
@@ -238,7 +258,7 @@ namespace RollsMary.Marketing.ViewModel {
                     });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.CheckBox1,
-                        pVisibility = true,
+                        pVisibility = false,
                         pSeq = 3,
                         pCheckBox_Text = "用Demo數據(臨時，僅用于Demo)",
                         pParentPanel = ParentPanel.NormalPanel,
@@ -278,6 +298,17 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcMDChartTopInfoVM.PropertyChanged += UcMDChartTopInfoVM_PropertyChanged;
                 }
                 return _UcMDChartTopInfoVM;
+            }
+        }
+
+        private UcTeamMemberListViewModel _UcTeamMemberListVM;
+        public UcTeamMemberListViewModel UcTeamMemberListVM {
+            get {
+                if (_UcTeamMemberListVM == null) {
+                    _UcTeamMemberListVM = new UcTeamMemberListViewModel() { };
+                    //_UcTeamMemberListViewModel.PropertyChanged += UcMDChartTopInfoVM_PropertyChanged;
+                }
+                return _UcTeamMemberListVM;
             }
         }
 
@@ -831,6 +862,19 @@ namespace RollsMary.Marketing.ViewModel {
                 return _UCMDTransferListVM;
             }
         }
+
+        private UCMDAgentTripListViewModel _UCMDAgentTripListVM;
+        public UCMDAgentTripListViewModel UCMDAgentTripListVM {
+            get {
+                if (_UCMDAgentTripListVM == null) {
+                    _UCMDAgentTripListVM = new UCMDAgentTripListViewModel() {
+
+                    };
+                }
+                return _UCMDAgentTripListVM;
+            }
+        }
+
         #endregion "Tracking"
 
         #endregion "getter and setter"
@@ -907,6 +951,30 @@ namespace RollsMary.Marketing.ViewModel {
             }
 
 
+
+
+        }
+
+        private void LoadTeamDetail(string pRole, long? pUsrRid, string pYearMth) {
+
+            if (pRole == "LEADER") {
+
+                IsLeader = true;
+                VisTeamDetailLst = Visibility.Visible;
+                long _usrID = 0;
+                long.TryParse(_spvm.wText1, out _usrID);
+                UcTeamMemberListVM.GetMDTeamAnalysisRt = new Base.BaseService.GetMDTeamAnalysisRt {
+                    pUsrRid = pUsrRid,
+                    pYearMth = pYearMth,
+                    pLineGrp = LoginInfo.wLineGrp
+
+
+                };
+
+
+            } else {
+                VisTeamDetailLst = Visibility.Collapsed;
+            }
         }
 
         private async void LoadChartDataFromDb(MDChartTabType pTabType) {
@@ -947,10 +1015,13 @@ namespace RollsMary.Marketing.ViewModel {
                     if (pTabType == MDChartTabType.Top) {
                         // TopAccountData = ChartDbUtil.GetMDTopAccountData(_dataList);
                         LoadTopInfoData();
+                        LoadTeamDetail(_u.wLst.Where(x => x.wGroupType == "Role").Select(s => s.wGroupCode).FirstOrDefault() ?? "", _usrID == 0 ? (LoginInfo.wUserRid ?? 0) : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "");
                     } else {
                         LoadChartPieData(_dataList, pTabType);
                         LoadCharXYBarData(_dataList, pTabType);
                     }
+
+
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
@@ -1063,6 +1134,7 @@ namespace RollsMary.Marketing.ViewModel {
             LoadChartXYRollingWinLossData(ChartDbDemoRepository.GetMD_AgentRollingAndWinLossRank());
             // TopAccountData = ChartDbUtil.GetMDTopAccountData(_dataList);
             LoadTopInfoData();
+
         }
 
         private void LoadChartPieData(List<GetMD_AgentDataAnalysisResult> pDataList, MDChartTabType pTabType) {
@@ -1250,7 +1322,10 @@ namespace RollsMary.Marketing.ViewModel {
 
                 UCMDAgentListVM.SearchPanelVM.ClearControl();
                 UCMDAgentListVM.SearchPanelVM.AddControl("wGroupType", _message.wGroupTypeCode);
-                UCMDAgentListVM.SearchPanelVM.AddControl("wYearMth", _spvm.UcDateVM.wYearMth);
+                //UCMDAgentListVM.SearchPanelVM.AddControl("wYearMth", _spvm.UcDateVM.wYearMth);
+                UCMDAgentListVM.YearMth = _spvm.UcDateVM.wYearMth;
+                UCMDNewAssignListVM.YearMth = _spvm.UcDateVM.wYearMth;
+                UCMDTransferListVM.YearMth = _spvm.UcDateVM.wYearMth;
 
                 OpenTrackingView(_usrID);
 
@@ -1264,6 +1339,7 @@ namespace RollsMary.Marketing.ViewModel {
         private async void LoadTopInfoData() {
             UcMDChartTopInfoVM.pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "";
             UcMDChartTopInfoVM.PreLoad();
+
         }
 
         private void UpdateMainViewVis() {
@@ -1271,14 +1347,17 @@ namespace RollsMary.Marketing.ViewModel {
                 case MDAccountDataAnalysicPageType.MainChart:
                     VisMainChart = Visibility.Visible;
                     VisTracking = Visibility.Collapsed;
+                    if (IsLeader) VisTeamDetailLst = Visibility.Visible;
                     break;
                 case MDAccountDataAnalysicPageType.Tracking:
                     VisMainChart = Visibility.Collapsed;
                     VisTracking = Visibility.Visible;
+                    if (IsLeader) VisTeamDetailLst = Visibility.Collapsed;
                     break;
                 default:
                     VisMainChart = Visibility.Visible;
                     VisTracking = Visibility.Collapsed;
+                    if (IsLeader) VisTeamDetailLst = Visibility.Visible;
                     break;
             }
         }
@@ -1316,8 +1395,11 @@ namespace RollsMary.Marketing.ViewModel {
 
 
                 UCMDAgentListVM.SearchPanelVM.ClearControl();
-                UCMDAgentListVM.SearchPanelVM.AddControl("wYearMth", _spvm.UcDateVM.wYearMth);
+                //UCMDAgentListVM.SearchPanelVM.AddControl("wYearMth", _spvm.UcDateVM.wYearMth);
                 UCMDAgentListVM.Sort = _sort;
+                UCMDAgentListVM.YearMth = _spvm.UcDateVM.wYearMth;
+                UCMDNewAssignListVM.YearMth = _spvm.UcDateVM.wYearMth;
+                UCMDTransferListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 OpenTrackingView(_usrID);
                 MDMainViewType = MDAccountDataAnalysicPageType.Tracking;
             }
@@ -1332,7 +1414,7 @@ namespace RollsMary.Marketing.ViewModel {
             UCMDAgentListVM.SearchLstCommand.Execute(null);
             UCMDNewAssignListVM.SearchLstCommand.Execute(null);
             UCMDTransferListVM.SearchLstCommand.Execute(null);
-
+            UCMDAgentTripListVM.SearchLstCommand.Execute(null);
             ScrollToPosition = -1;
         }
         #endregion "private function"

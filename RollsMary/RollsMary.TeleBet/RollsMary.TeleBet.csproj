@@ -304,6 +304,9 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetRollingRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_TelebetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

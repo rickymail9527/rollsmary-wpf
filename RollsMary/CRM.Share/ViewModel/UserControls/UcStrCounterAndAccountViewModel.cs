@@ -385,6 +385,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 }
                 wStaffRequestedName = value != null ? value.Key : string.Empty;
                 cmbStaffReqText = value != null ? value.Key : string.Empty;
+                wStaffRequested = value != null ? value.KeyID.ToString() : "0";
             }
         }
 
@@ -564,6 +565,7 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
+        private List<GetUsers_ByDeptResult> __AllStaffReqLst;
         private List<GetUsers_ByDeptResult> __tmpStaffReqLst;
         private List<GetUsers_ByDeptResult> __staffReqLst;
 
@@ -1026,6 +1028,10 @@ namespace CRM.Share.ViewModel.UserControls {
                         StaffReqLst = MUsersLists.wLst.ToList();
                         __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
                     }
+                    __AllUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "", bLangCd = LoginInfo.wUsrSysLang });
+                    if (__AllUsersLists.msg.Equals("OK") && __AllUsersLists.wRecordCount > 0) {
+                        __AllStaffReqLst = __AllUsersLists.wLst.ToList();
+                    }
                 }
             }
         }
@@ -1075,6 +1081,7 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
+        private GetUsers_ByDept_ShareRp __AllUsersLists;
         private GetUsers_ByDept_ShareRp __mUsersLists;
 
         public GetUsers_ByDept_ShareRp MUsersLists {
@@ -1671,8 +1678,8 @@ namespace CRM.Share.ViewModel.UserControls {
                 if (_rpMUsr.msg.Equals("OK") && _rpMUsr.wRecordCount > 0 && _rpMUsr.wLst != null && _rpMUsr.wLst.Length > 0) {
                     cmbStaffReqText = _rpMUsr.wLst[0].wCName;
                     wStaffRequestedName = _rpMUsr.wLst[0].wCName;
-                    if (StaffReqLst != null && StaffReqLst.Count > 0 && !string.IsNullOrEmpty(wStaffRequestedName))
-                        SelectedStaffReq = StaffReqLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.Key == wStaffRequestedName).FirstOrDefault();
+                    if (__AllStaffReqLst != null && __AllStaffReqLst.Count > 0 && !string.IsNullOrEmpty(wStaffRequestedName))
+                        SelectedStaffReq = __AllStaffReqLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.Key == wStaffRequestedName).FirstOrDefault();
                 } else {
                     cmbStaffReqText = String.Empty;
                     wStaffRequestedName = string.Empty;
@@ -1704,8 +1711,10 @@ namespace CRM.Share.ViewModel.UserControls {
             }
 
             wStaffFollwedRid = pStaffFollowRid;
-            if (StaffFollLst != null && StaffFollLst.Count > 0 && wStaffFollwedRid > 0)
-                SelectStaffFoll = StaffFollLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.KeyID == wStaffFollwedRid).FirstOrDefault();
+            //if (StaffFollLst != null && StaffFollLst.Count > 0 && wStaffFollwedRid > 0)
+            //    SelectStaffFoll = StaffFollLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.KeyID == wStaffFollwedRid).FirstOrDefault();
+            if (__AllstaffFollLst != null && __AllstaffFollLst.Count > 0 && wStaffFollwedRid > 0)
+                SelectStaffFoll = __AllstaffFollLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.KeyID == wStaffFollwedRid).FirstOrDefault();
             wStaffTelephone = pStaffTelephone;
             wOwnerAuthTelephone = pOwnerAuthTelephone;
             wAssistantBookerPhn = pAssBookerTel;
@@ -1856,6 +1865,7 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
+        private List<GetUsers_ByDeptResult> __AllstaffFollLst;
         private List<GetUsers_ByDeptResult> __staffFollLst;
 
         public List<GetUsers_ByDeptResult> StaffFollLst {
@@ -1873,6 +1883,12 @@ namespace CRM.Share.ViewModel.UserControls {
             } else {
                 StaffFollLst = new List<ShareService.GetUsers_ByDeptResult>();
                 wStaffFollwedRid = -1;
+            }
+            GetUsers_ByDept_ShareRp _allrp = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDeptFollwedCd, pStatus = "", bLangCd = LoginInfo.wUsrSysLang });
+            if (_allrp.msg.Equals("OK") && _allrp.wLst.Count() > 0) {
+                __AllstaffFollLst = _allrp.wLst.ToList();
+            } else {
+                __AllstaffFollLst = new List<ShareService.GetUsers_ByDeptResult>();
             }
         }
 

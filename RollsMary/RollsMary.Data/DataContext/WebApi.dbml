@@ -11355,18 +11355,6 @@
       <Column Name="wMDBossName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUNCRM_GetAgentSchedule" Method="SUNCRM_GetAgentSchedule">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="SUNCRM_GetAgentScheduleResult">
-      <Column Name="wDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wEndDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUNCRM_GetAgentTreeView" Method="SUNCRM_GetAgentTreeView">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="SUNCRM_GetAgentTreeViewResult">
@@ -11469,13 +11457,38 @@
       <Column Name="wMDBossAge" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiSet.LIMO_SetProcessTrainOperation" Method="LIMO_SetProcessTrainOperation">
+  <Function Name="apiGet.SUNCRM_GetAgentSchedule" Method="SUNCRM_GetAgentSchedule">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentScheduleResult">
+      <Column Name="wSet" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wEndDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.LIMO_SetProcessLimoOrder" Method="LIMO_SetProcessLimoOrder">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pXMLLocation" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pXMLDtl" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
     <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spa.SetUserEnquiryLog" Method="SetUserEnquiryLog">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetUserEnquiryLogResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
   </Function>
 </Database>

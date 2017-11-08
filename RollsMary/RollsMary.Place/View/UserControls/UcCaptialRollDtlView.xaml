@@ -17,9 +17,9 @@
         mc:Ignorable="d ignore"
         xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-        xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
-        xmlns:dxc="http://schemas.devexpress.com/winfx/2008/xaml/charts"
-        xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+       
+       
+       
         d:DesignWidth="1500" d:DesignHeight="2000">
 
         <StackPanel Background="White">
@@ -45,8 +45,18 @@
         <b:ListViewEx.View>
             <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
                     <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wRollDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                <!--<GridViewColumn Header="{x:Static lang:Lang.wParentType}" DisplayMemberBinding="{Binding  wRollTypeCode, Converter={StaticResource StatusToStrConverter}, ConverterParameter={x:Static opt:RollTypeCodeLst.Options}}" />-->
-                <GridViewColumn Header="{x:Static lang:Lang.wVoucherNo}" DisplayMemberBinding="{Binding  wRollSource}" />
+                    <GridViewColumn Header="{x:Static lang:Lang.wParentType}"  >
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding wRollTypeCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollTypeCodeLst.Options}}" Style="{StaticResource TextStyle_Path}" FontSize="14"/>
+                                    
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <GridViewColumn Header="{x:Static lang:Lang.txtVouId}" DisplayMemberBinding="{Binding  wRollSource}" />
                     <GridViewColumn Header="{x:Static lang:Lang.wAmount}" DisplayMemberBinding="{Binding  wIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                     <GridViewColumn Header="{x:Static lang:Lang.wOutStanding}" DisplayMemberBinding="{Binding  wIOUOutStandingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                     <GridViewColumn Header="{x:Static lang:Lang.btnSetType}" DisplayMemberBinding="{Binding  wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />

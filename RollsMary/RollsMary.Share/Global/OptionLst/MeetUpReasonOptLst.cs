@@ -12,7 +12,7 @@ namespace RollsMary.Share.Global.OptionLst {
             //__lst.Add(new Option() { Key = "D", Title = Lang.txtInvitePromo });
 
             if (SysInfo.mLookup.Count > 0) {
-                __lst.AddRange(SysInfo.mLookup.Where(w => w.wType == "MEETUPREASON").Select(s => new Option() { Key = s.wCode, Title = s.wTitle }).ToList());
+                __lst.AddRange(SysInfo.mLookup.Where(w => w.wType == "MD_VISFATOR").Select(s => new Option() { Key = s.wCode, Title = s.wTitle }).ToList());
             }
         }
 

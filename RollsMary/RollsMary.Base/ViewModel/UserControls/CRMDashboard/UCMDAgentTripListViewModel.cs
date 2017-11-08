@@ -26,7 +26,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
         public UCMDAgentTripListViewModel() {
             RegisterMessage();
-            LoadData();
+            //LoadData();
         }
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -176,7 +176,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
         private void LoadData() {
             GetSchedulerList();
-            LoadAgentTripList();
+
+            string _yearMth = (SelectedDate == null ? string.Empty : SelectedDate.ToString("yyyyMM"));
+            LoadAgentTripList(_yearMth, null);
             //List<ScheduleModel> _list = GetSchedulerDemoDbList();
             //UcMDMonthScheduleVM.StartTime = SelectedDate;
             //UcMDMonthScheduleVM.ScheduleLst = new System.Collections.ObjectModel.ObservableCollection<ScheduleModel>(_list);
@@ -281,24 +283,43 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         private void RegisterMessage() {
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<UcMDMonthScheduleStartTimeChangedMessage>(this, OnStartTimeChanged);
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<UcMDMonthScheduleStartTimeChangedMessage>(this, OnStartTimeChanged);
+
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<UcMDMonthScheduleSingleDateSelectedMessage>(this, OnSingleDateChanged);
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<UcMDMonthScheduleSingleDateSelectedMessage>(this, OnSingleDateChanged);
         }
 
         private void OnStartTimeChanged(UcMDMonthScheduleStartTimeChangedMessage message) {
             if (message != null) {
                 IsFrmCalendar = false;
-                SelectedDate = message.pStartTime;
+                if (message.pIsSelectedDateChaged) {
+                    SelectedDate = message.pStartTime;
+                } else {
+                    LoadData();
+                }
+
             }
         }
 
-        private async void LoadAgentTripList() {
-            String _yearMth = SelectedDate == null ? string.Empty : SelectedDate.ToString("yyyyMM");
+        private void OnSingleDateChanged(UcMDMonthScheduleSingleDateSelectedMessage message) {
+            if (message != null) {
+                LoadAgentTripList(string.Empty, message.pCurrDate);
+            }
+        }
+
+        private async void LoadAgentTripList(string yearMth, DateTime? currDate) {
+            //String _yearMth = String.Empty;
+            //if (!IsSingleDateSelected) {
+            //    _yearMth = (SelectedDate == null ? string.Empty : SelectedDate.ToString("yyyyMM"));
+            //}
             GetMDAgentTripList_Month_MDDRt _rt = new GetMDAgentTripList_Month_MDDRt() {
                 pAgentCodeIn = string.Empty,
                 pTripType = string.Empty,
-                pYearMth = _yearMth,
+                pYearMth = yearMth,
+                pCurrDate = currDate,
                 pCompNo = LoginInfo.wCompNo,
                 pLineGrp = LoginInfo.wLineGrp
             };
+
             GetMDAgentTripList_Month_MDDRp _rp = await __repository.GetMDAgentTripList_Month_MDD(_rt);
             if (_rp.msg == "OK") {
                 List<MDAgentTripSubDtlList_Month_MDDModel> _dtlLst = new List<MDAgentTripSubDtlList_Month_MDDModel>();
@@ -312,7 +333,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                                              wTripDateStr = o.wTripDateStr,
                                                                              wTripType = o.wTripType,
                                                                              wReason = o.wReason,
-                                                                             wReasonStr = o.wReasonStr
+                                                                             wReasonStr = o.wReasonStr,
+                                                                             wTripDateStrForDtl = o.wTripDateStrForDtl
                                                                          }).ToList();
 
                 if (_tripDataLst.Count > 0) {
@@ -349,8 +371,11 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                                               RowID = o.RowID
                                                                           }).ToList();
                     GetMDAgentTripDtlList_Month_MDDRt _dtlRt = new GetMDAgentTripDtlList_Month_MDDRt() {
-                        pLst = _rowIDLst.ToArray(),
-                        pYearMth = _yearMth
+                        pLst = _rowIDLst.ToArray()
+                        //不需要根據日期查詢
+                        //pYearMth = yearMth,
+                        //pCurrDate = currDate
+
                     };
 
                     GetMDAgentTripDtlList_Month_MDDRp _dtlRp = await __repository.GetMDAgentTripDtlList_Month_MDD(_dtlRt);

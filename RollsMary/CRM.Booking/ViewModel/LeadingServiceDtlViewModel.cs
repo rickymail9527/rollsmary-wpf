@@ -52,13 +52,16 @@ namespace CRM.Booking.ViewModel {
                 __ucTravelPackageVM.Cleanup();
             }
 
-            if (__ucBookingRelatedExpTranLstVM != null)
-                __ucBookingRelatedExpTranLstVM.PropertyChanged -= __ucBookingRelatedExpTranLstVM_PropertyChanged;
-
             if (__ucBookingRelatedExpTranLstVM != null) {
                 __ucBookingRelatedExpTranLstVM.PropertyChanged -= __ucBookingRelatedExpTranLstVM_PropertyChanged;
                 __ucBookingRelatedExpTranLstVM.Cleanup();
                 __ucBookingRelatedExpTranLstVM = null;
+            }
+
+            if (__ucCashTransferVM != null) {
+                __ucCashTransferVM.PropertyChanged -= __ucCashTransferVM_PropertyChanged;
+                __ucCashTransferVM.Cleanup();
+                __ucCashTransferVM = null;
             }
 
             base.Cleanup();
@@ -554,6 +557,27 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private UcCashTransferViewModel __ucCashTransferVM;
+        public UcCashTransferViewModel UcCashTransferVM {
+            get {
+                //Load when using control
+                if (__ucCashTransferVM == null) {
+                    __ucCashTransferVM = new UcCashTransferViewModel();
+                    __ucCashTransferVM.PropertyChanged += __ucCashTransferVM_PropertyChanged;
+
+                    if (__ucCashTransferVM.AddCashTransferCmd == null) {
+                        __ucCashTransferVM.AddCashTransferCmd = new RelayCommand(() => AddCashTransfer());
+                    }
+
+                    if (__ucCashTransferVM.EditCashTransferCmd == null) {
+                        __ucCashTransferVM.EditCashTransferCmd = new RelayCommand<object>((param) => EditCashTransfer(param));
+                    }
+                }
+
+                return __ucCashTransferVM;
+            }
+        }
+
         private UcDebitDateViewModel _uCDebitDateVM;
         public UcDebitDateViewModel UCDebitDateVM {
             get {
@@ -860,6 +884,8 @@ namespace CRM.Booking.ViewModel {
                     UcBookingRelatedExpTranVM.Status = 'A';
                     UcBookingRelatedExpTranVM.LoadData();
                     #endregion Booking Related Expenses Transaction
+                    UcCashTransferVM.BookingRid = _result.wBookingRid;
+                    UcCashTransferVM.LoadData();
                     BookingLeadingResultData.RowID = _result.RowID;
                     BookingLeadingResultData.wBookingRid = _result.wBookingRid;
                     BookingLeadingResultData.wBookingStatus = _result.wBookingStatus;
@@ -1139,6 +1165,10 @@ namespace CRM.Booking.ViewModel {
             RaisePropertyChanged("UcBookingRelatedExpTranLstViewModel" + "_" + e.PropertyName);
         }
 
+        private void __ucCashTransferVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            RaisePropertyChanged("UcCashTransferViewModel" + "_" + e.PropertyName);
+        }
+
         private void __ucDocumentLstViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcDocumentLstViewModel" + "_" + e.PropertyName);
         }
@@ -1328,6 +1358,8 @@ namespace CRM.Booking.ViewModel {
                         UcBookingRelatedExpTranVM.Status = 'A';
                         UcBookingRelatedExpTranVM.LoadData();
                         #endregion Booking Related Expenses Transaction
+                        UcCashTransferVM.BookingRid = _rp.wBookingRid;
+                        UcCashTransferVM.LoadData();
                         StatusName = StatusLst.Find(x => x.Key == BookingLeadingResultData.wBookingStatus).Title;
 
                         IsBusy = true;
@@ -1433,6 +1465,18 @@ namespace CRM.Booking.ViewModel {
                 _param.bMsg = "Leading";
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.INSERT, true, false);
                 LoadAdditionalExpenseDetails(BookingLeadingResultData.wBookingRid);
+            }
+        }
+
+        private void AddCashTransfer() {
+            if (BookingResultData.RowID > 0) {
+                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
+                ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+                CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
+                UcCashTransferVM.BookingRid = BookingResultData.RowID;
+                UcCashTransferVM.LoadData();
+            } else {
+                ShowMessage(DialogType.Information, Lang.msg_saveBookingLeadingFirst);
             }
         }
 
@@ -1569,14 +1613,6 @@ namespace CRM.Booking.ViewModel {
                 if (UcStrCounterAndAccountVM.DepartmentLst != null && UcStrCounterAndAccountVM.DepartmentLst.Count > 0) {
                     if (UcStrCounterAndAccountVM.DepartmentLst.Where(obj => obj.Title.ToString() == UcStrCounterAndAccountVM.DeptFollwedCdText.ToString()).FirstOrDefault() == null) {
                         ShowMessage(DialogType.Caution, string.Format(Lang.msgDeptFollwedError));
-                        return false;
-                    }
-                }
-            }
-            if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffFollwedText)) {
-                if (UcStrCounterAndAccountVM.StaffFollLst != null && UcStrCounterAndAccountVM.StaffFollLst.Count > 0) {
-                    if (UcStrCounterAndAccountVM.StaffFollLst.Where(obj => obj.wCName.ToString() == UcStrCounterAndAccountVM.StaffFollwedText.ToString()).FirstOrDefault() == null) {
-                        ShowMessage(DialogType.Caution, string.Format(Lang.msgStaffFollwedError));
                         return false;
                     }
                 }
@@ -1724,6 +1760,14 @@ namespace CRM.Booking.ViewModel {
             _param.bMsg = "Leading";
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.UPDATE, true, false);
             LoadAdditionalExpenseDetails(BookingLeadingResultData.wBookingRid);
+        }
+
+        private void EditCashTransfer(object pRecord) {
+            GetCashTransferLst_UserControlResult _rec = pRecord as GetCashTransferLst_UserControlResult;
+            ModelBase _param = new ModelBase() { bRowID = _rec.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
+            CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
+            UcCashTransferVM.BookingRid = BookingLeadingResultData.wBookingRid;
+            UcCashTransferVM.LoadData();
         }
 
         private void EnableHeliFieldsForTravelPkg() {
@@ -2464,17 +2508,18 @@ namespace CRM.Booking.ViewModel {
 
             BookingResultData.wReqDepartment = UcStrCounterAndAccountVM.wDepartmentRequested;
 
-            if (UcStrCounterAndAccountVM.IsEnable) {
-                if ((!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wStaffRequested)) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
-                    string staffSelected = UcStrCounterAndAccountVM.cmbStaffReqText;
-                    var staff = UcStrCounterAndAccountVM.StaffReqLst.FirstOrDefault(obj => obj.wCName == staffSelected);
-                    if (staff != null)
-                        BookingResultData.wReqUserRid = Convert.ToInt64(staff.RowID);
-                }
-            } else {
-                BookingResultData.wReqUserRid = Convert.ToInt64(UcStrCounterAndAccountVM.wStaffRequested);
-            }
+            //if (UcStrCounterAndAccountVM.IsEnable) {
+            //    if ((!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wStaffRequested)) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
+            //        string staffSelected = UcStrCounterAndAccountVM.cmbStaffReqText;
+            //        var staff = UcStrCounterAndAccountVM.StaffReqLst.FirstOrDefault(obj => obj.wCName == staffSelected);
+            //        if (staff != null)
+            //            BookingResultData.wReqUserRid = Convert.ToInt64(staff.RowID);
+            //    }
+            //} else {
+            //    BookingResultData.wReqUserRid = Convert.ToInt64(UcStrCounterAndAccountVM.wStaffRequested);
+            //}
 
+            BookingResultData.wReqUserRid = UcStrCounterAndAccountVM.wStaffRequested == "" ? 0 : Convert.ToInt64(UcStrCounterAndAccountVM.wStaffRequested);
             BookingResultData.wAsstBooker = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.ComboText) ? string.Empty : UcStrCounterAndAccountVM.ComboText;//UcStrCounterAndAccountVM.ComboText;
             BookingResultData.wAssBookerTel = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAssistantBookerPhn) ? string.Empty : UcStrCounterAndAccountVM.wAssistantBookerPhn;//UcStrCounterAndAccountVM.wAssistantBookerPhn;
                                                                                                                                                                                     //BookingResultData.wEventCodeRid = UcStrCounterAndAccountVM.wEventCodeRid;

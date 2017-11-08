@@ -707,6 +707,13 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamAnalysis")]
+        GetMDTeamAnalysisRp GetMDTeamAnalysis(GetMDTeamAnalysisRt pRt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMDAgentTripDtlList_Month_MDD")]
         GetMDAgentTripDtlList_Month_MDDRp GetMDAgentTripDtlList_Month_MDD(GetMDAgentTripDtlList_Month_MDDRt pRt);
 

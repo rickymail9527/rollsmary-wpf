@@ -7199,6 +7199,83 @@ namespace RollsMary.Rolling.RollingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetQuickTranRequestWithLoginUsrRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class SetQuickTranRequestWithLoginUsrRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeviceUIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long[] pUsrRIDLstField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDeviceUID {
+            get {
+                return this.pDeviceUIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDeviceUIDField, value) != true)) {
+                    this.pDeviceUIDField = value;
+                    this.RaisePropertyChanged("pDeviceUID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long[] pUsrRIDLst {
+            get {
+                return this.pUsrRIDLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pUsrRIDLstField, value) != true)) {
+                    this.pUsrRIDLstField = value;
+                    this.RaisePropertyChanged("pUsrRIDLst");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetRollTranDtlForUpdateRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
     [System.SerializableAttribute()]
     public partial class GetRollTranDtlForUpdateRt : RollsMary.Base.BaseService.BaseListRt {
@@ -19210,7 +19287,13 @@ namespace RollsMary.Rolling.RollingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCardCodeDisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsLocalCapitalField;
@@ -19260,6 +19343,19 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCardCodeDisplay {
+            get {
+                return this.wAgentCardCodeDisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCardCodeDisplayField, value) != true)) {
+                    this.wAgentCardCodeDisplayField = value;
+                    this.RaisePropertyChanged("wAgentCardCodeDisplay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wAmount {
             get {
                 return this.wAmountField;
@@ -19268,6 +19364,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wAmountField.Equals(value) != true)) {
                     this.wAmountField = value;
                     this.RaisePropertyChanged("wAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCName {
+            get {
+                return this.wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
+                    this.wCNameField = value;
+                    this.RaisePropertyChanged("wCName");
                 }
             }
         }
@@ -26090,6 +26199,88 @@ namespace RollsMary.Rolling.RollingService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetQuickTranRequestWithLoginUsrRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class SetQuickTranRequestWithLoginUsrRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Rolling.RollingService.SetQuickTranRequestResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Rolling.RollingService.SetQuickTranRequestResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetQuickTranRequestResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.RollingContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class SetQuickTranRequestResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToDeviceUIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToDeviceUID {
+            get {
+                return this.wToDeviceUIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToDeviceUIDField, value) != true)) {
+                    this.wToDeviceUIDField = value;
+                    this.RaisePropertyChanged("wToDeviceUID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="RollingService.IRollingService")]
     public interface IRollingService {
@@ -26465,6 +26656,12 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetAgentFollowForMDClient", ReplyAction="http://tempuri.org/IRollingService/SetAgentFollowForMDClientResponse")]
         System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.SetAgentFollowForMDClientRp> SetAgentFollowForMDClientAsync(RollsMary.Rolling.RollingService.SetAgentFollowForMDClientRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetQuickTranRequestWithLoginUsr", ReplyAction="http://tempuri.org/IRollingService/SetQuickTranRequestWithLoginUsrResponse")]
+        RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRp SetQuickTranRequestWithLoginUsr(RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/SetQuickTranRequestWithLoginUsr", ReplyAction="http://tempuri.org/IRollingService/SetQuickTranRequestWithLoginUsrResponse")]
+        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRp> SetQuickTranRequestWithLoginUsrAsync(RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -26988,6 +27185,14 @@ namespace RollsMary.Rolling.RollingService {
         
         public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.SetAgentFollowForMDClientRp> SetAgentFollowForMDClientAsync(RollsMary.Rolling.RollingService.SetAgentFollowForMDClientRt pRt) {
             return base.Channel.SetAgentFollowForMDClientAsync(pRt);
+        }
+        
+        public RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRp SetQuickTranRequestWithLoginUsr(RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRt pRt) {
+            return base.Channel.SetQuickTranRequestWithLoginUsr(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRp> SetQuickTranRequestWithLoginUsrAsync(RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRt pRt) {
+            return base.Channel.SetQuickTranRequestWithLoginUsrAsync(pRt);
         }
     }
 }

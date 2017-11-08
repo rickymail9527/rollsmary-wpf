@@ -7,5 +7,8 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public long pUsrRID { get; set; }
+
+        [DataMember]
+        public string pYearMth { get; set; }
     }
 }

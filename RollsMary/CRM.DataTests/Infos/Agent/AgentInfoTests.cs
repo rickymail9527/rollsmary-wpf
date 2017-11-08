@@ -30,8 +30,7 @@ namespace CRM.Data.Infos.Agent.Tests {
         public void GetDownlineSettingsTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDownlineSettings").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetDownlineSettingsResult> _rtnList = __info.GetDownlineSettings(JsonConvert.DeserializeObject<GetDownlineSettingsRt>(_t.wInputJson), ref _rtnMsg);
@@ -53,8 +52,7 @@ namespace CRM.Data.Infos.Agent.Tests {
         public void GetAccountAnalysisTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountAnalysis").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAccountAnalysisResult> _rtnList = __info.GetAccountAnalysis(JsonConvert.DeserializeObject<GetAccountAnalysisRt>(_t.wInputJson), ref _rtnMsg);
@@ -76,8 +74,7 @@ namespace CRM.Data.Infos.Agent.Tests {
         public void GetAccountAnalysisAgentInfoTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountAnalysisAgentInfo").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAccountAnalysisAgentInfoResult> _rtnList = __info.GetAccountAnalysisAgentInfo(JsonConvert.DeserializeObject<GetAccountAnalysisAgentInfoRt>(_t.wInputJson), ref _rtnMsg);
@@ -99,8 +96,7 @@ namespace CRM.Data.Infos.Agent.Tests {
         public void GetAccountAnalysisAgentRollingTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountAnalysisAgentRolling").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAccountAnalysisAgentRollingResult> _rtnList = __info.GetAccountAnalysisAgentRolling(JsonConvert.DeserializeObject<GetAccountAnalysisAgentRollingRt>(_t.wInputJson), ref _rtnMsg);
@@ -122,8 +118,7 @@ namespace CRM.Data.Infos.Agent.Tests {
         public void GetAccountRelationshipAnalysisTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountRelationshipAnalysis").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAccountRelationshipAnalysisResult> _rtnList = __info.GetAccountRelationshipAnalysis(JsonConvert.DeserializeObject<GetAccountRelationshipAnalysisRt>(_t.wInputJson), ref _rtnMsg);
@@ -154,8 +149,7 @@ namespace CRM.Data.Infos.Agent.Tests {
         public void GetAlterationOfShareTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAlterationOfShare").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAlterationOfShareResult> _rtnList = __info.GetAlterationOfShare(JsonConvert.DeserializeObject<GetAlterationOfShareRt>(_t.wInputJson), ref _rtnMsg);

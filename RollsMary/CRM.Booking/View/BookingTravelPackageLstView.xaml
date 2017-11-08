@@ -103,7 +103,7 @@
                             <!--  付款方式  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
                             <!--  單號  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wReceiptNo}" Header="{x:Static lang:Lang.txtQueryReceiptNo}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.txtQueryReceiptNo}" />
                             <!--  供應商  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wTravelAgencyRidByName}" Header="{x:Static lang:Lang.txtQueryTravelAgencyRidByName}" />
                             <!--  客人數目  -->

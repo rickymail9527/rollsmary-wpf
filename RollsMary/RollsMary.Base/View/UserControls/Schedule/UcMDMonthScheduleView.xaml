@@ -12,6 +12,7 @@
     xmlns:dxschd="clr-namespace:DevExpress.Xpf.Scheduler.Drawing;assembly=DevExpress.Xpf.Scheduler.v15.2"
     xmlns:dxschi="http://schemas.devexpress.com/winfx/2008/xaml/scheduler/internal"
     xmlns:dxschint="http://schemas.devexpress.com/winfx/2008/xaml/scheduler/internal"
+    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
     xmlns:local="clr-namespace:RollsMary.Base.View.UserControls.Chart"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     d:DesignHeight="300"
@@ -122,7 +123,7 @@
                                 dxsch:SchedulerControl.HitTestType="DayHeader"
                                 IsHitTestVisible="True"
                                 SnapsToDevicePixels="True">
-                                <TextBlock Padding="2" Text="{Binding IntervalStart, Converter={StaticResource ResourceKey=DateTimeConverter}, ConverterParameter='dd'}" />
+                                <TextBlock Padding="2" Text="{Binding IntervalStart, Converter={StaticResource ScheduleConverter}, ConverterParameter='INTERVALSTART_FG'}" />
 
                             </Grid>
                             <ContentControl
@@ -146,7 +147,7 @@
             </ControlTemplate>
 
             <DataTemplate x:Key="HorizontalAppointmentSameDayContentTemplate">
-                <Grid>
+                <Grid x:Name="itemTemp">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="AUTO" />
                         <ColumnDefinition Width="*" />
@@ -160,14 +161,32 @@
                         <dxschint:HorizontalAppointmentStartClockControl x:Name="startTime" ViewInfo="{Binding}" />
                         <dxschint:HorizontalAppointmentEndClockControl ViewInfo="{Binding}" />
                     </StackPanel>
-                    <StackPanel
-                        Grid.Column="1"
-                        HorizontalAlignment="Left"
-                        Orientation="Horizontal">
-                        <Image Margin="5,0,0,0" Source="{Binding AppointmentStatusId, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINTMENT_STATUS_TO_IMAGE'}" />
-                        <TextBlock Margin="5,0,0,0" Text="{Binding Subject}" />
+                    <Border x:Name="border">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" CommandParameter="{Binding}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <StackPanel
+                            Grid.Column="1"
+                            HorizontalAlignment="Left"
+                            Orientation="Horizontal">
+                            <Image
+                                Margin="5,0,0,0"
+                                Cursor="Hand"
+                                Source="{Binding AppointmentStatusId, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINTMENT_STATUS_TO_IMAGE'}" />
+                            <TextBlock
+                                Width="70"
+                                Margin="5,0,0,0"
+                                Cursor="Hand"
+                                Text="{Binding Subject}" />
+                            <!--  <Button  -->
+                            <!--  Background="Transparent"  -->
+                            <!--  Command="{Binding DataContext.TextFocusCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"  -->
+                            <!--  CommandParameter="{Binding}" />  -->
+                        </StackPanel>
 
-                    </StackPanel>
+                    </Border>
                 </Grid>
             </DataTemplate>
 
@@ -247,6 +266,11 @@
                         BorderThickness="1"
                         CornerRadius="15"
                         Opacity="0.7">
+                        <!--<i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" CommandParameter="{Binding}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>-->
                         <Border.Background>
                             <SolidColorBrush Color="{Binding ViewInfo.AppointmentStatusId, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINT_COLOR'}" />
                         </Border.Background>
@@ -330,7 +354,10 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Orientation="Vertical">
-                                <!--<Button Content="Click" Command="{Binding DataContext.TypeChangedCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}"/>-->
+                                <!--<Button
+                                    Command="{Binding DataContext.TextFocusCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                                    CommandParameter="{Binding}"
+                                    Content="Click" />-->
                                 <TextBlock
                                     Margin="4"
                                     HorizontalAlignment="Center"
@@ -344,9 +371,26 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+
+            <ControlTemplate x:Key="SelectionTemplate">
+                <Grid
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    IsHitTestVisible="False">
+                    <Path
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Fill="Transparent"
+                        Opacity="0.7">
+                        <Path.Data>
+                            <PathGeometry x:Name="Geometry" FillRule="Nonzero" />
+                        </Path.Data>
+                    </Path>
+                </Grid>
+            </ControlTemplate>
         </Grid.Resources>
         <dxsch:SchedulerControl
-            Name="schedulerControl1"
+            x:Name="schedulerControl1"
             Grid.Column="1"
             Margin="20"
             HorizontalAlignment="Stretch"
@@ -366,6 +410,9 @@
                     Enabled="True"
                     HorizontalAppointmentStyleSelector="{StaticResource HorizontalAppointmentStyleSelector}"
                     HorizontalWeekCellStyle="{StaticResource HorizontalWeekCellStyle}"
+                    NavigationButtonVisibility="Never"
+                    SelectionTemplate="{StaticResource SelectionTemplate}"
+                    ShowMoreButtons="False"
                     ShowWeekend="True"
                     WeekCount="5">
                     <dxsch:MonthView.AppointmentDisplayOptions>
@@ -382,6 +429,18 @@
                     </dxsch:MonthView.AppointmentDisplayOptions>
                 </dxsch:MonthView>
             </dxsch:SchedulerControl.MonthView>
+            <dxsch:SchedulerControl.WorkWeekView>
+                <dxsch:WorkWeekView Enabled="False" />
+            </dxsch:SchedulerControl.WorkWeekView>
+            <dxsch:SchedulerControl.WeekView>
+                <dxsch:WeekView Enabled="False" />
+            </dxsch:SchedulerControl.WeekView>
+            <dxsch:SchedulerControl.DayView>
+                <dxsch:DayView Enabled="False" />
+            </dxsch:SchedulerControl.DayView>
+            <dxsch:SchedulerControl.TimelineView>
+                <dxsch:TimelineView Enabled="False" />
+            </dxsch:SchedulerControl.TimelineView>
             <dxsch:SchedulerControl.Storage>
                 <dxsch:SchedulerStorage>
                     <dxsch:SchedulerStorage.AppointmentStorage>

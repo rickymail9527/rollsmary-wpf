@@ -1408,5 +1408,31 @@ namespace RollsMary.Place.Service {
             return _rp;
         }
 
+        public async Task<SetBaseRp> SetProcessWinLoss_MDTravelMeetUp(SetProcessWinLoss_MDTravelMeetUpRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetProcessWinLoss_MDTravelMeetUpAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<GetMDContactNotesByRowIDRp> GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt) {
+            GetMDContactNotesByRowIDRp _rtn = new GetMDContactNotesByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDContactNotesByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

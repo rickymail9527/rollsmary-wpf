@@ -595,7 +595,7 @@ namespace RollsMary.Data.Infos {
             return _rtn;
         }
         public List<GetRptExpTranAgentCodeInByFilterResult> GetVwExpTranAgentCodeInByFilter(string pLineGrp, int pCompNo, string pCageCodeIn, string pAgentCodeIn,
-              string pExpCode, string pPrtGrp, DateTime? pFromDate, DateTime? pToDate, string pVoucherNo, string pRoomNo, string pExpGroup, string pExpSite) {
+              string pExpCode, string pExpCategory, string pPrtGrp, DateTime? pFromDate, DateTime? pToDate, string pVoucherNo, string pRoomNo, string pExpGroup, string pExpSite) {
             try {
                 //__userLineGrp = GetLineGrp();
                 //Follow the UI that no pYearMth handling
@@ -620,7 +620,7 @@ namespace RollsMary.Data.Infos {
                 List<GetRptExpTranAgentCodeInByFilterResult> _rtn = null;
 
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _rtn = _spDbCtx.GetRptExpTranAgentCodeInByFilter(pCompNo, pCageCodeIn, pExpCode, pFromDate, pToDate, pPrtGrp, pVoucherNo, pRoomNo, pExpGroup, pExpSite, pLineGrp).ToList();
+                    _rtn = _spDbCtx.GetRptExpTranAgentCodeInByFilter(pCompNo, pCageCodeIn, pExpCode, pExpCategory, pFromDate, pToDate, pPrtGrp, pVoucherNo, pRoomNo, pExpGroup, pExpSite, pLineGrp).ToList();
                 }
                 if (!String.IsNullOrEmpty(pAgentCodeIn)) {
                     // SHD_MODE --------------------------------------------------------------------------

@@ -1082,5 +1082,24 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtn;
         }
+
+
+        public SetQuickTranRequestWithLoginUsrRp SetQuickTranRequestWithLoginUsr(SetQuickTranRequestWithLoginUsrRt pRt) {
+            int? _Code = 0;
+            string _msg = String.Empty;
+            SetQuickTranRequestWithLoginUsrRp _rtn = new SetQuickTranRequestWithLoginUsrRp();
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _info.SetQuickTranRequestWithLoginUsr(pRt, ref _Code, ref _msg);
+                _rtn.wRecordCount = _rtn.wLst.Count();
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rtn;
+        }
+
     }
 }

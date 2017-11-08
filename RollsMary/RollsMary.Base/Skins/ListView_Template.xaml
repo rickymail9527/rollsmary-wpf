@@ -358,6 +358,40 @@
         </Border>
     </DataTemplate>
 
+    <DataTemplate x:Key="Template_InAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wInAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Template_OutAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wOutAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
     <DataTemplate x:Key="Template_Solution">
         <Border Padding="3">
             <TextBlock

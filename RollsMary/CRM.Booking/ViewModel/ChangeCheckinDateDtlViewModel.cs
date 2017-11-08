@@ -43,10 +43,6 @@ namespace CRM.Booking.ViewModel {
         }
         #endregion CLEANUP
 
-        #region CONSTANTS
-        private const int ADDITIONAL_EXPENSE_EXP_AMT_DAY = 100;
-        #endregion CONSTANTS
-
         #region PRIVATE VARIABLES
         private bool flag = false;
         private ActionType? elderActionType;
@@ -604,12 +600,12 @@ namespace CRM.Booking.ViewModel {
                 return false;
             }
 
-            if ((wAction == "ECI" && StartDate > _oldStartDate) || (wAction == "LC" && (StartDate <= _oldStartDate || StartDate >= _oldEndDate))) {
+            if (ParamIn.bActionType == ActionType.INSERT && ((wAction == "ECI" && StartDate > _oldStartDate) || (wAction == "LC" && (StartDate <= _oldStartDate || StartDate >= _oldEndDate)))) {
                 ShowMessage(DialogType.Caution, Lang.txtMsgEditCheckInDate);
                 return false;
             }
 
-            if (wAction == "EX" && EndDate < _oldEndDate) {
+            if (ParamIn.bActionType == ActionType.INSERT && wAction == "EX" && EndDate < _oldEndDate) {
                 ShowMessage(DialogType.Caution, Lang.txtMsgEditCheckOutDate);
                 return false;
             }
@@ -1008,10 +1004,8 @@ namespace CRM.Booking.ViewModel {
                                                     !UseAgencyAllotment &&
                                                     (HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "DC" || HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "CASH")) {
                                                     bool _isRefund = IsHandlingFeeExisted(10011, 10000000010012);
-                                                    int _tmp = 0;
                                                     if (_isRefund && MessageBox.Show(Lang.Msg_RefundHandlingFee, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                                                        _tmp = 1;
-                                                        _chargAmount = ADDITIONAL_EXPENSE_EXP_AMT_DAY * DayOfStayChange * -1;
+                                                        _chargAmount = SysInfo.mServiceCounter.Where(obj => obj.RowID == HotelChangeDateCheckInByBookingRoomIdResultData.wDebitCounterRid).Select(obj => obj.wHandlingFee).FirstOrDefault() * DayOfStayChange * -1;
                                                     }
                                                 }
 
@@ -1187,7 +1181,7 @@ namespace CRM.Booking.ViewModel {
                     __additionalExpensesDetails.wPaymentMethod = HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod;
                     __additionalExpensesDetails.wCurrcode = HotelChangeDateCheckInByBookingRoomIdResultData.wCurrCode;
                     __additionalExpensesDetails.wExpenseSubtype = pExpenseSubType;
-                    __additionalExpensesDetails.wTotalAmt = ADDITIONAL_EXPENSE_EXP_AMT_DAY * DayOfStayChange;
+                    __additionalExpensesDetails.wTotalAmt = SysInfo.mServiceCounter.Where(obj => obj.RowID == HotelChangeDateCheckInByBookingRoomIdResultData.wDebitCounterRid).Select(obj => obj.wHandlingFee).FirstOrDefault() * DayOfStayChange;
                 }
                 OpenAddionalExpense();
             } catch (Exception ex) {
@@ -1573,14 +1567,14 @@ namespace CRM.Booking.ViewModel {
 
                 case "ECO":
                     IsEnabled = false;
-                    IsEnableControl = true;
+                    IsEnableControl = ParamIn.bActionType.Equals(ActionType.INSERT) ? true : false;
                     NewEndStartDate = StartDate.AddDays(1);
                     NewEndEndDate = EndDate.AddDays(-1);
                     break;
 
                 case "EX":
                     IsEnabled = false;
-                    IsEnableControl = true;
+                    IsEnableControl = ParamIn.bActionType.Equals(ActionType.INSERT) ? true : false;
                     NewEndStartDate = EndDate.AddDays(1);
                     break;
 

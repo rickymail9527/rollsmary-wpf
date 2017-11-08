@@ -25,6 +25,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         private string ErrorCode = "02";
         private string Success = "SUCCESS";
         private string Error = "ERROR";
+        private string __logStringFormat = "Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_codein: {4}";
 
         [HttpPost]
         public string GetVersion() {
@@ -58,7 +59,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
                     foreach (SUNCRM_GetAgentCodeInResult _m in _list) {
@@ -77,8 +77,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
-
-
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTCODEIN", "VIEW",
+                string.Format("Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_query_key: {4}", _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_query_key) ? "--" : agent_query_key));
             return _rtn;
         }
         #endregion
@@ -106,7 +107,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (SUNCRM_GetAgentProfileResultLst == null || SUNCRM_GetAgentProfileResultLst.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
                     foreach (SUNCRM_GetAgentProfileResult _m in SUNCRM_GetAgentProfileResultLst) {
@@ -152,6 +152,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTPROFILE", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
 
         }
@@ -189,8 +191,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             agent_level_name_tag rtn = new agent_level_name_tag();
 
             rtn.wAccountTypeName = AgentAccountTypeLst.Options.Where(w => w.Key == pAccountType).Select(s => s.Title).FirstOrDefault() ?? "";
-            rtn.wbg_color = CRMAgentAccountTypeLst.Options.Where(x => x.Key == pAccountType).Select(s => s.Title).FirstOrDefault() ?? "#fefefe";
-            rtn.wtxt_color = CRMAgentAccountTypeLst.Options.Where(x => x.Key == pAccountType).Select(s => s.wDescr).FirstOrDefault() ?? "#000000";
+            rtn.wbg_color = CRMAgentAccountTypeLst.OptionsColor.Where(x => x.Key == pAccountType).Select(s => s.Title).FirstOrDefault() ?? "#fefefe";
+            rtn.wtxt_color = CRMAgentAccountTypeLst.OptionsColor.Where(x => x.Key == pAccountType).Select(s => s.wDescr).FirstOrDefault() ?? "#000000";
 
             return rtn;
         }
@@ -219,8 +221,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             rtn.wAccountTypeName = AgentIdentifyLst.Options.Where(w => w.Key == pAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "";
             //rtn.wbg_color = getbgcolor(pAgentIdentity);
             //rtn.wtxt_color = gettxtcolor(pAgentIdentity);
-            rtn.wbg_color = CRMAgentAccountTypeLst.Options.Where(x => x.Key == pAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "#fefefe";
-            rtn.wtxt_color = CRMAgentAccountTypeLst.Options.Where(x => x.Key == pAgentIdentity).Select(s => s.wDescr).FirstOrDefault() ?? "#000000";
+            rtn.wbg_color = CRMAgentAccountTypeLst.OptionsColor.Where(x => x.Key == pAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "#fefefe";
+            rtn.wtxt_color = CRMAgentAccountTypeLst.OptionsColor.Where(x => x.Key == pAgentIdentity).Select(s => s.wDescr).FirstOrDefault() ?? "#000000";
             return rtn;
 
         }
@@ -312,7 +314,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -332,6 +333,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTIMAGE", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
         #endregion
@@ -361,7 +364,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -391,7 +393,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
-
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTPERFORMANCE", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
 
@@ -451,7 +454,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
                     foreach (SUNCRM_GetAgentCreditResult _m in _list) {
@@ -473,6 +475,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTCREDIT", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
 
@@ -480,7 +484,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             commission_condition_tags lst = new commission_condition_tags();
             lst.wCommCondition = CommissionConditionTypeLst.Options.Where(w => w.Key == pCommCondition).Select(s => s.Title).FirstOrDefault() ?? "";
             lst.wbg_color = CommissionConditionTypeLst.Options.Where(w => w.Key == pCommCondition).Select(s => s.wDescr).FirstOrDefault() ?? "";
-            lst.wtxt_color = CommissionConditionTypeLst.Options.Where(w => w.Key == pCommCondition).Select(s => s.wDescr).FirstOrDefault() ?? "";
+            lst.wtxt_color = "FFFFFF";
 
             return lst;
 
@@ -530,7 +534,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -551,6 +554,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTCHECKIN", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
 
@@ -602,7 +607,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -619,7 +623,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
-
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETGAMINGPRODUCTS", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
         public List<product_dataset> Getproduct_dataset(List<SUNCRM_GetAgentGamingProductsResult> rst) {
@@ -695,7 +700,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
                     foreach (SUNCRM_GetAgentExpensesResult _m in _list) {
@@ -716,6 +720,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTEXPENSES", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
 
             return _rtn;
         }
@@ -746,8 +753,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
-                    }
+                    };
 
 
 
@@ -782,6 +788,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTLASTACTIVITY", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
 
             return _rtn;
         }
@@ -824,7 +833,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
                     _rtn.wAgentCodeIn = agent_codein;
@@ -836,6 +844,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETCHECKINACTIVITIES", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
 
@@ -923,7 +933,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -960,6 +969,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTFAVVIPHOTEL", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
         #endregion
@@ -988,7 +999,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -1002,6 +1012,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTSCHEDULE", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
 
@@ -1021,7 +1033,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wLocationName = _m.wLocationName,
                     wRemark = _m.wRemark,
                     wStatus = _m.wStatus,
-                    wSet = GetTaskSet(_m.wDatetime, _m.wStatus)
+                    wSet = _m.wSet
 
                 });
             }
@@ -1030,21 +1042,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return lst;
         }
 
-        public string GetTaskSet(DateTime? pDatetime, string pStatus) {
-            string rtn = "";
-            DateTime Before24DateTime = DateTime.Now.AddHours(-24);
-            DateTime After24DateTime = DateTime.Now.Date.AddHours(24);
+        //public string GetTaskSet(DateTime? pDatetime, string pStatus) {
+        //    string rtn = "";
+        //    DateTime Before24DateTime = DateTime.Now.AddHours(-24);
+        //    DateTime After24DateTime = DateTime.Now.Date.AddHours(24);
 
-            if (pDatetime < Before24DateTime && pStatus == "COMPLETED") {
-                rtn = "P";
-            } else if (pDatetime <= After24DateTime && pDatetime >= Before24DateTime) {
-                rtn = "C";
-            } else if (pDatetime > After24DateTime) {
-                rtn = "F";
-            }
+        //    if (pDatetime < Before24DateTime && pStatus == "COMPLETED") {
+        //        rtn = "P";
+        //    } else if (pDatetime <= After24DateTime && pDatetime >= Before24DateTime) {
+        //        rtn = "C";
+        //    } else if (pDatetime > After24DateTime) {
+        //        rtn = "F";
+        //    }
 
-            return rtn;
-        }
+        //    return rtn;
+        //}
 
 
         #endregion
@@ -1073,7 +1085,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -1087,6 +1098,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTTREEVIEW", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
 
@@ -1149,7 +1162,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -1164,6 +1176,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTCOMMENT", "VIEW", string.Format("Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_codein: {4}, type: {5}", _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein, string.IsNullOrEmpty(type) ? "--" : type));
             return _rtn;
         }
 
@@ -1180,13 +1194,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wCrtBy = _m.wCrtBy,
                     wCrtDt = _m.wCrtDt,
                     wSubject = _m.wSubject,
-                    wType = pType,
-                    wUpdBy = _m.wUpdBy,
+                    wType = _m.wType,
+                    wUpdDt = _m.wUpdDt,
                     wUpdCName = _m.wUpdCName,
                     rowId = _m.RowID
                 });
             }
-
 
             return lst;
         }
@@ -1231,7 +1244,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -1245,6 +1257,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTMEETUP", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
         //string pAgentCodeIn, string pCategory, string pSubject
@@ -1318,7 +1332,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -1332,6 +1345,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTPREFERENCE", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
 
@@ -1416,7 +1431,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
-                        return _rtn;
                     }
 
 
@@ -1430,6 +1444,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETSHOPPINGRECORD", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
 
@@ -1493,6 +1509,33 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
+        #region Api Log
+        public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {
+            string pMsg = string.Empty;
+            int? pErrCode = 0;
 
+            try {
+                List<SetUserEnquiryLogResult> _rtn = _webApiInfo.SetUserEnquiryLog(new List<Share.Models.UserEnquiryLogModel>() {
+                    new Share.Models.UserEnquiryLogModel() {
+                        wRecordType = pUserEnquiryType.ToString()
+                        ,wComputerName = Share.Global.LoginInfo.wMachineName
+                        ,wAgentCodeIn =  ""
+                        ,wPage = "APISUNCRM"
+                        ,wPageName = pPageName
+                        ,wAction = pActionType
+                        ,wImgType = ""
+                        ,wCompNo = Share.Global.LoginInfo.wCompMainNo
+                        ,wUserRID = 0
+                        ,wDateTime = DateTime.UtcNow.AddHours(8)
+                        ,wMacAddress = Share.Global.SysInfo.MacAddress
+                        ,wActionDesc = pActionDesc
+                    }
+                }.ToList(), 'I', Share.Global.LoginInfo.wCompMainNo, "", ref pErrCode, ref pMsg);
+
+            } catch (Exception ex) {
+                throw ex;
+            }
+            #endregion
+        }
     }
 }

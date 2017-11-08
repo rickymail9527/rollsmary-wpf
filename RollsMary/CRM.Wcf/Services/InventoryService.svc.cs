@@ -899,6 +899,21 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetStockInventorySummaryLstRp GetStockInventorySummaryLst(GetStockInventorySummaryLstRt pRt) {
+            GetStockInventorySummaryLstRp _rp = new GetStockInventorySummaryLstRp();
+            string _msg = String.Empty;
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _rp.wLst = _info.GetStockInventorySummaryLst(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         public GetPurchaseDtlLstByItemRp GetPurchaseDtlLstByItem(GetPurchaseDtlLstByItemRt pRt) {
             GetPurchaseDtlLstByItemRp _rp = new GetPurchaseDtlLstByItemRp();
             string _msg = String.Empty;

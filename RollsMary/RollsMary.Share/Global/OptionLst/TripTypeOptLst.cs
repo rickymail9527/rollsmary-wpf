@@ -7,7 +7,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
 
         static TripTypeOptLst() {
-            __lst.Add(new Option() { Key = "ROLLING", Title = Lang.ROLL });
+            __lst.Add(new Option() { Key = "GAMING", Title = Lang.ROLL });
             __lst.Add(new Option() { Key = "TRAVEL", Title = Lang.txtTravel });
         }
 

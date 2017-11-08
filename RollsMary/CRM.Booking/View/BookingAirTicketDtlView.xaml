@@ -406,6 +406,17 @@
                         </DockPanel>
                     </DockPanel>
 
+                    <!--  Cash Transfer  -->
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsAdditionalEnable}">
+                        <ucBooking:UcCashTransferView
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch"
+                            DataContext="{Binding UcCashTransferVM}" />
+                    </DockPanel>
+
                     <DockPanel
                         Margin="0,10,0,0"
                         DockPanel.Dock="Top"
@@ -465,7 +476,7 @@
                                     <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAccount}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRefNo, Mode=TwoWay}" Header="{x:Static lang:Lang.wPassengerRefNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCName, Mode=TwoWay}" Header="{x:Static lang:Lang.wClient}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wNickname}" Header="{x:Static lang:Lang.wEnglishNamePinyin}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wEnglishPinyin}" Header="{x:Static lang:Lang.wEnglishNamePinyin}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wGender}" Header="{x:Static lang:Lang.wGender}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonRole}" Header="{x:Static lang:Lang.wIdentity}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocTypeName}" Header="{x:Static lang:Lang.wTravDocType}" />
@@ -473,13 +484,13 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wClientTicketNo}" Header="{x:Static lang:Lang.wTicketNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPrice}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCost}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.wIsWaiting}">
+                                    <!--<GridViewColumn Header="{x:Static lang:Lang.wIsWaiting}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <CheckBox IsChecked="{Binding wIsWaiting, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    </GridViewColumn>-->
                                     <GridViewColumn DisplayMemberBinding="{Binding wDepartureAirport}" Header="{x:Static lang:Lang.wDepartureAirport}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wArrivalAirport}" Header="{x:Static lang:Lang.txtQueryLastAirport}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wAirportTravelClass}" Header="{x:Static lang:Lang.wTravalClass}" />

@@ -366,58 +366,64 @@
 
 
                     
-                        <StackPanel Orientation="Vertical">
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" >
+                        <!--<StackPanel Orientation="Vertical">-->
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
                             <ItemsControl ItemsSource="{Binding CustomerLst }" >
 
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <StackPanel Margin="0,0,0,10">
+                                        <!--<StackPanel Margin="0,0,0,10">-->
+                                    <Grid  Margin="0,0,0,10">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
 
-                                            <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+                                        </Grid.RowDefinitions>
+                                        
+                                            <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}" Grid.Column="0" Grid.Row="0">
 
                                                 <DockPanel LastChildFill="False">
                                                     <TextBlock Text="{Binding wTitle}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" DockPanel.Dock="Left"/>
                                                 </DockPanel>
                                             </Border>
-                                            <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Background="AliceBlue">
+
+                                        <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Background="AliceBlue" Grid.Column="0" Grid.Row="1">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="210" />
                                                         <!--1-->
                                                         <ColumnDefinition Width="180" />
                                                         <!--2-->
-                                                        <ColumnDefinition Width="150" />
+                                                        <ColumnDefinition Width="130" />
                                                         <!--3-->
-                                                        <ColumnDefinition Width="180" />
-                                                        <!--8-->
-                                                        <ColumnDefinition Width="60" />
+                                                        <ColumnDefinition Width="130" />
                                                         <!--4-->
-                                                        <ColumnDefinition Width="100" />
+                                                        <ColumnDefinition Width="80" />
                                                         <!--5-->
-                                                        <ColumnDefinition Width="140" />
+                                                        <ColumnDefinition Width="130" />
                                                         <!--6-->
-                                                        <ColumnDefinition Width="70" />
-                                                        <!--7-->
-                                                        <ColumnDefinition Width="70" />
-                                                        <!--8-->
                                                         <ColumnDefinition Width="60" />
+                                                        <!--7-->
+                                                        <ColumnDefinition Width="80" />
+                                                        <!--8-->
+                                                        <ColumnDefinition Width="50" />
                                                         <!--9-->
                                                         <ColumnDefinition Width="60" />
                                                         <!--10-->
                                                         <ColumnDefinition Width="90" />
                                                         <!--11-->
-                                                        <ColumnDefinition Width="120" />
+                                                        <ColumnDefinition Width="100" />
                                                         <!--12-->
-                                                        <ColumnDefinition Width="60" />
+                                                        <ColumnDefinition Width="50" />
                                                         <!--13-->
                                                         <ColumnDefinition Width="130" />
                                                         <!--14-->
                                                         <ColumnDefinition Width="70" />
                                                         <!--15-->
-                                                        <ColumnDefinition Width="60" />
+                                                        <ColumnDefinition Width="80" />
                                                         <!--16-->
-                                                        <ColumnDefinition Width="60" />
+                                                        <ColumnDefinition Width="80" />
                                                         <!--17-->
                                                         <ColumnDefinition Width="60" />
 
@@ -427,29 +433,282 @@
 
                                                     </Grid.RowDefinitions>
 
-                                                    <TextBlock Grid.Column="1" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.mAgentCode}" Margin="5,0,0,0"/>
-                                                    <TextBlock Grid.Column="2" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wAgentName}"/>
-                                                    <TextBlock Grid.Column="3" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wNickName}"/>
-                                                    <TextBlock Grid.Column="4" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wCardCode}"/>
-                                                    <TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtIdentityLevel}"/>
-                                                    <TextBlock Grid.Column="6" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtCageDealTime}"/>
-                                                    <TextBlock Grid.Column="7" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wCurrCode}"/>
-                                                    <TextBlock Grid.Column="8" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.Capital}"/>
-                                                    <TextBlock Grid.Column="9" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wNumberOfPeople}"/>
-                                                    <TextBlock Grid.Column="10" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wItemName}"/>
-                                                    <TextBlock Grid.Column="11" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtBettingMethod}"/>
-                                                    <TextBlock Grid.Column="12" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtBTANo}"/>
-                                                    <TextBlock Grid.Column="13" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtB_Hold}"/>
-                                                    <TextBlock Grid.Column="14" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtCheckInInfo}"/>
-                                                    <TextBlock Grid.Column="15" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtLeaveCage}"/>
-                                                    <TextBlock Grid.Column="16" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtWinLoss}"/>
-                                                    <TextBlock Grid.Column="17" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.global_txtRollTran}"/>
-                                                    <TextBlock Grid.Column="18" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtStatus}"/>
-                                                </Grid>
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="1" Grid.Row="0" >
+                                                        <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
+                                                            <Run Text="&#xf0dc;" />
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                    <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wAgentCode" />
+                                                                            <Binding />
+                                                                        </MultiBinding>
+                                                                    </MouseBinding.CommandParameter>
+                                                                </MouseBinding>
+                                                            </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.mAgentCode}" Cursor="Hand">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+
+                                                                        <Binding Source="wAgentCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                    
+                                                <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="2" Grid.Row="0" >
+                                                    <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
+                                                            <Run Text="&#xf0dc;" />
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wCName" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock  Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wAgentName}" Cursor="Hand">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+
+                                                                        <Binding Source="wCName" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                        
+                                                    </TextBlock>
+                                                </StackPanel>
+
+                                                <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="3" Grid.Row="0" >
+                                                    <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
+                                                            <Run Text="&#xf0dc;" />
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wNickName" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock  Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wNickName}" Cursor="Hand">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+
+                                                                        <Binding Source="wNickName" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                    
+                                                    <!--<TextBlock Grid.Column="4" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wCardCode}"/>-->
+                                                    <TextBlock Grid.Column="4" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtIdentityLevel}"/>
+
+                                                <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="5" Grid.Row="0" >
+                                                    <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
+                                                            <Run Text="&#xf0dc;" />
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wInDateTime" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtCageDealTime}" Cursor="Hand">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wInDateTime" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+
+                                                <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="6" Grid.Row="0" >
+                                                    <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
+                                                            <Run Text="&#xf0dc;" />
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wCurrCode}" Cursor="Hand">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                    
+                                                    <TextBlock Grid.Column="7" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.Capital}"/>
+                                                    <TextBlock Grid.Column="8" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wNumberOfPeople}"/>
+
+                                                <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="9" Grid.Row="0" >
+                                                    <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
+                                                            <Run Text="&#xf0dc;" />
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wProductType" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock  Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtProduct}" Cursor="Hand">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wProductType" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+
+
+                                                <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="10" Grid.Row="0" >
+                                                    <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
+                                                            <Run Text="&#xf0dc;" />
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wPlayType" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock  Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtBettingMethod}" Cursor="Hand">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wPlayType" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+
+                                                </StackPanel>
+
+                                                <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="11" Grid.Row="0" >
+                                                    <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
+                                                            <Run Text="&#xf0dc;" />
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wProductRefNo" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock  Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtItemSerialNo}" Cursor="Hand">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wProductRefNo" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="12" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtB_Hold}"/>
+                                                    <TextBlock Grid.Column="13" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtCheckInInfo}"/>
+                                                    <TextBlock Grid.Column="14" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtLeaveCage}"/>
+                                                    <TextBlock Grid.Column="15" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtWinLoss}"/>
+                                                    <TextBlock Grid.Column="16" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.global_txtRollTran}"/>
+                                                
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="17" Grid.Row="0" >
+                                                    <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
+                                                            <Run Text="&#xf0dc;" />
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wStatus" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock  Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtStatus}" Cursor="Hand">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="wStatus" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Grid>
                                             </Border>
-                                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"  MaxHeight="{Binding wMaxHeight}" >
+
+
+                                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"  MaxHeight="{Binding wMaxHeight}" Grid.Column="0" Grid.Row="2">
                                             
-                                                <ItemsControl ItemsSource="{Binding CustomerDataLst }"  >
+                                                <ItemsControl ItemsSource="{Binding CustomerDataLst}"  >
 
 
                                                     <ItemsControl.ItemTemplate>
@@ -457,6 +716,7 @@
                                                             <Border BorderBrush="LightGray" BorderThickness="0,0,0,1">
 
                                                                 <Grid Background="{Binding wBackColor}">
+                                                                    
                                                                     <Grid.ColumnDefinitions>
                                                                         <ColumnDefinition Width="auto" />
                                                                         <ColumnDefinition Width="auto" />
@@ -471,37 +731,35 @@
                                                                         <!--1-->
                                                                         <ColumnDefinition Width="180" />
                                                                         <!--2-->
-                                                                        <ColumnDefinition Width="150" />
+                                                                        <ColumnDefinition Width="130" />
                                                                         <!--3-->
-                                                                        <ColumnDefinition Width="180" />
-                                                                        <!--8-->
-                                                                        <ColumnDefinition Width="60" />
+                                                                        <ColumnDefinition Width="130" />
                                                                         <!--4-->
-                                                                        <ColumnDefinition Width="100" />
+                                                                        <ColumnDefinition Width="80" />
                                                                         <!--5-->
-                                                                        <ColumnDefinition Width="140" />
+                                                                        <ColumnDefinition Width="130" />
                                                                         <!--6-->
-                                                                        <ColumnDefinition Width="70" />
-                                                                        <!--7-->
-                                                                        <ColumnDefinition Width="70" />
-                                                                        <!--8-->
                                                                         <ColumnDefinition Width="60" />
+                                                                        <!--7-->
+                                                                        <ColumnDefinition Width="80" />
+                                                                        <!--8-->
+                                                                        <ColumnDefinition Width="50" />
                                                                         <!--9-->
                                                                         <ColumnDefinition Width="60" />
                                                                         <!--10-->
                                                                         <ColumnDefinition Width="90" />
                                                                         <!--11-->
-                                                                        <ColumnDefinition Width="120" />
+                                                                        <ColumnDefinition Width="100" />
                                                                         <!--12-->
-                                                                        <ColumnDefinition Width="60" />
+                                                                        <ColumnDefinition Width="50" />
                                                                         <!--13-->
                                                                         <ColumnDefinition Width="135" />
                                                                         <!--14-->
                                                                         <ColumnDefinition Width="70" />
                                                                         <!--15-->
-                                                                        <ColumnDefinition Width="60" />
+                                                                        <ColumnDefinition Width="80" />
                                                                         <!--16-->
-                                                                        <ColumnDefinition Width="60" />
+                                                                        <ColumnDefinition Width="80" />
                                                                         <!--17-->
                                                                         <ColumnDefinition Width="60" />
 
@@ -560,7 +818,7 @@
 
 
 
-                                                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding GetRollTranInForPlaceByCageV2Data.wAgentCode_Display}" Grid.Column="7" Grid.Row="0" Margin="5,0,0,0">
+                                                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding GetRollTranInForPlaceByCageV2Data.wAgentCardCode_Display}" Grid.Column="7" Grid.Row="0" Margin="5,0,0,0">
                                                                             <TextBlock.InputBindings>
                                                                                 <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick"
                                                                                 CommandParameter="{Binding GetRollTranInForPlaceByCageV2Data.wAgentCodeIn}"/>
@@ -568,14 +826,34 @@
                                                                             </TextBlock.InputBindings>
                                                                         </TextBlock>
 
-
-
+                                        
                                                                         <TextBlock Grid.Column="8" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wCName}" />
+                                                                    
                                                                         <TextBlock Grid.Column="9" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wNickName}" />
-                                                                        <!--<TextBlock Grid.Column="10" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wAgentType}" />-->
-                                                                        <TextBlock Grid.Column="10" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wCardCode}" />
                                                                         
-                                                                    <WrapPanel Grid.Column="11" Grid.Row="0">
+                                                                        <!--<TextBlock Grid.Column="10" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wCardCode}" />-->
+
+
+                                                                    <WrapPanel Grid.Column="10" Grid.Row="0">
+                                                                        <WrapPanel.Resources>
+                                                                            <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
+                                                                                <Setter Property="BorderThickness" Value="1" />
+                                                                                <Setter Property="CornerRadius" Value="3" />
+                                                                                <Setter Property="Padding" Value="3" />
+                                                                                <Setter Property="Margin" Value="2,0" />
+                                                                            </Style>
+                                                                        </WrapPanel.Resources>
+                                                                        <Border  >
+                                                                            <Border.Background>
+                                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                    <GradientStop Offset="0.5" Color="{Binding GetRollTranInForPlaceByCageV2Data.wAgentIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentityDtlV2Lst.Options_Color}}" />
+                                                                                </LinearGradientBrush>
+                                                                            </Border.Background>
+                                                                            <TextBlock Text="{Binding GetRollTranInForPlaceByCageV2Data.wAgentIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentityDtlV2Lst.Options}}" />
+                                                                        </Border>
+                                                                    </WrapPanel>
+
+                                                                <!--<WrapPanel Grid.Column="11" Grid.Row="0">
                                                                             <WrapPanel.Resources>
                                                                                 <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
                                                                                     <Setter Property="BorderThickness" Value="1" />
@@ -637,24 +915,24 @@
                                                                                 </Border.Background>
                                                                                 <TextBlock Text="{Binding GetRollTranInForPlaceByCageV2Data.wMarketLevelType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MarketLevelTypeOptLst.Options}}" />
                                                                             </Border>
-                                                                        </WrapPanel>
+                                                                        </WrapPanel>-->
 
-                                                                        <TextBlock Grid.Column="12" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wInDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                                                        <TextBlock Grid.Column="13" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wCurrCode}" />
-                                                                        <TextBlock Grid.Column="14" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                                        <TextBlock Grid.Column="15" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wPlaceCount}" />
-                                                                        <TextBlock Grid.Column="16" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wProductype}" />
-                                                                        <TextBlock Grid.Column="17" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wPlayType}" />
-                                                                        <TextBlock Grid.Column="18" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wProductRefNo}" />
-                                                                        <TextBlock Grid.Column="19" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wBPlayRatio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" />
-                                                                        <TextBlock Grid.Column="20" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wCheckInInfo}" />
-                                                                        <TextBlock Grid.Column="21" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wOutDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
-                                                                        <TextBlock Grid.Column="22" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" 
+                                                                        <TextBlock Grid.Column="11" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wInDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                                                                        <TextBlock Grid.Column="12" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wCurrCode}" />
+                                                                        <TextBlock Grid.Column="13" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                        <TextBlock Grid.Column="14" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wPlaceCount}" />
+                                                                    <TextBlock Grid.Column="15" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wProductType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProductTypeLst.Options}}" />
+                                                                    <TextBlock Grid.Column="16" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeLst.Options_PlayMethod}}" />
+                                                                        <TextBlock Grid.Column="17" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wProductRefNo}" />
+                                                                        <TextBlock Grid.Column="18" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wBPlayRatio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" />
+                                                                        <TextBlock Grid.Column="19" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wCheckInInfo}"/>
+                                                                        <TextBlock Grid.Column="20" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wOutDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
+                                                                        <TextBlock Grid.Column="21" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" 
                                                                                         Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wCustWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                                                         Foreground="{Binding wWinLossColor}"
                                                                             />
-                                                                        <TextBlock Grid.Column="23" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                                        <TextBlock Grid.Column="24" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}" />
+                                                                        <TextBlock Grid.Column="22" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                        <TextBlock Grid.Column="23" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}" />
 
 
                                                                    
@@ -667,9 +945,9 @@
 
 
 
-                                                                    <b:ListViewEx   Grid.Column="6" Grid.Row="1" x:Name="lvPaymentSolution" ItemsSource="{Binding GetCustWinLossTranByCompV2Lst}" Tag="GetCustWinLossTranByCompV2Result" Grid.ColumnSpan="20"
+                                                         <b:ListViewEx   Grid.Column="6" Grid.Row="1" x:Name="lvPaymentSolution" ItemsSource="{Binding GetCustWinLossTranByCompV2Lst}" Tag="GetCustWinLossTranByCompV2Result" Grid.ColumnSpan="19"
                                           
-                                              ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}" Visibility="{Binding IsShowSubCustomer, Converter={StaticResource BoolToVisibilityConverter}}" >
+                                                                      ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}" Visibility="{Binding IsShowSubCustomer, Converter={StaticResource BoolToVisibilityConverter}}" >
                                                                         <b:ListViewEx.View>
                                                                             <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
 
@@ -677,8 +955,8 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button  Command="{Binding Path=DataContext.EditWinLossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" 
-                                                                 />
+                                                                                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" 
+                                                                                                />
 
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
@@ -717,12 +995,12 @@
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
 
-                                                                                <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtGambleTable}" DisplayMemberBinding="{Binding wTableName}"/>
-                                                                                <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtRoomNo}" DisplayMemberBinding="{Binding wRoomCName}"/>
-                                                                                <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtSitStand}" DisplayMemberBinding="{Binding wSeatStr}"/>
-                                                                                <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}"/>
-                                                                                <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtCustomer}" DisplayMemberBinding="{Binding wCustName}"/>
-                                                                                <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtCheckIn}" DisplayMemberBinding="{Binding Path= wRealStartTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
+                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtGambleTable}" DisplayMemberBinding="{Binding wTableName}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtRoomNo}" DisplayMemberBinding="{Binding wRoomCName}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtSitStand}" DisplayMemberBinding="{Binding wSeatStr}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtCustomer}" DisplayMemberBinding="{Binding wCustName}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtCheckIn}" DisplayMemberBinding="{Binding Path= wRealStartTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
 
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.Capital}">
                                                                                     <GridViewColumn.CellTemplate>
@@ -736,7 +1014,7 @@
 
 
 
-                                                                                <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtOutSite}" DisplayMemberBinding="{Binding Path= wRealeNDTime, 
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtOutSite}" DisplayMemberBinding="{Binding Path= wRealeNDTime, 
                                                                         Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
 
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtLeaveTable}">
@@ -762,7 +1040,9 @@
                                                                                     DisplayMemberBinding="{Binding Path= wWinLossHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                                                     
                                                                                     />-->
-
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.wFollowStaff}" DisplayMemberBinding="{Binding Path= wTableFollowerByCName}" />
+                                                                                
+                                                                                        
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtWinLoss}">
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
@@ -774,9 +1054,9 @@
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
 
-                                                                                <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtStatus}" DisplayMemberBinding="{Binding Path= wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtStatus}" DisplayMemberBinding="{Binding Path= wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}"/>
 
-                                                                                <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtTravelStatus}" DisplayMemberBinding="{Binding wTravelStatusStr}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtTravelStatus}" DisplayMemberBinding="{Binding wTravelStatusStr}"/>
 
 
 
@@ -801,9 +1081,9 @@
                                             </ScrollViewer>
 
 
+                                    </Grid>
 
-
-                                        </StackPanel>
+                                    <!--</StackPanel>-->
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
@@ -816,7 +1096,7 @@
 
 
 
-                </StackPanel>
+                <!--</StackPanel>-->
 
 
             </StackPanel>

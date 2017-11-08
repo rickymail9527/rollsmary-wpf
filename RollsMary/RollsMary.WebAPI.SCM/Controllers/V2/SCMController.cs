@@ -456,6 +456,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     _tranInfo.wSysStage = "208";
                     _tranInfo.wSysStatus = 'O';
                     _tranInfo.wAgentTotCustCurTableBal = pRt.wAgentTotCustCurTableBal;
+
                     _lst.Add(_tranInfo);
 
                     XElement pXML = null;

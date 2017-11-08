@@ -3109,5 +3109,194 @@ namespace CRM.Wcf.Services {
             return response;
         }
         #endregion
+
+        #region Cash Transfer
+        public GetCashTransferRp GetCashTransfer(GetCashTransferRt pRt) {
+            GetCashTransferRp _rp = new GetCashTransferRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransfer(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetCashTransferLstRp GetCashTransferLst(GetCashTransferLstRt pRt) {
+            GetCashTransferLstRp _rp = new GetCashTransferLstRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransferLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCashTransferRp SetCashTransfer(SetCashTransferRt pRt) {
+            SetCashTransferRp _rp = new SetCashTransferRp();
+            string _msg = String.Empty;
+            int? _errCode = 0;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.SetCashTransfer(pRt, ref _errCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.msg = _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetCashTransferDtlRp GetCashTransferDtl(GetCashTransferDtlRt pRt) {
+            GetCashTransferDtlRp _rp = new GetCashTransferDtlRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransferDtl(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetCashTransferDtlLstRp GetCashTransferDtlLst(GetCashTransferDtlLstRt pRt) {
+            GetCashTransferDtlLstRp _rp = new GetCashTransferDtlLstRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransferDtlLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCashTransferDtlRp SetCashTransferDtl(SetCashTransferDtlRt pRt) {
+            SetCashTransferDtlRp _rp = new SetCashTransferDtlRp();
+            string _msg = String.Empty;
+            int? _errCode = 0;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.SetCashTransferDtl(pRt, ref _errCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.msg = _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetBookingByCashTransferRp GetBookingByCashTransfer(GetBookingByCashTransferRt pRt) {
+            GetBookingByCashTransferRp _rp = new GetBookingByCashTransferRp();
+            string _msg = string.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetBookingByCashTransfer(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public ActionCashTransferRp ActionCashTransfer(ActionCashTransferRt pRt) {
+            ActionCashTransferRp _rp = new ActionCashTransferRp();
+            string _msg = String.Empty;
+            int? _errCode = 0;
+            try {
+                BookingInfo _info = new BookingInfo();
+                long? pCashTransferRid = 0;
+                if (pRt != null && pRt.pCashTransferResult != null) {
+                    pCashTransferRid = pRt.pCashTransferResult.RowID;
+                }
+                _rp.wLst = _info.ActionCashTransfer(pRt, ref pCashTransferRid, ref _errCode, ref _msg);
+                _rp.wCashTransferRid = pCashTransferRid.HasValue ? pCashTransferRid.Value : 0;
+                _rp.ErrCode = _errCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt) {
+            GetCashTransferLst_UserControlRp _rp = new GetCashTransferLst_UserControlRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransferLst_UserControl(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        #endregion Cash Transfer
+
+        #region TravelPackageTypeLst
+        public GetTravelPackageTypeLstRp GetTravelPackageTypeLst(GetTravelPackageTypeLstRt pRt) {
+            var reponse = new GetTravelPackageTypeLstRp();
+            string msg = string.Empty;
+
+            try {
+                var info = new BookingInfo();
+                reponse.wLst = info.GetTravelPackageTypeLst(pRt, ref msg);
+                reponse.wRecordCount = reponse.wLst.Count;
+                reponse.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+
+            } catch (Exception e) {
+                reponse.msg = (e.Message ?? "") + (msg ?? "");
+                reponse.wLst = null;
+            }
+
+            return reponse;
+        }
+        #endregion
     }
 }

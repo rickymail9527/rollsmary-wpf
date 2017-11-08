@@ -39,6 +39,7 @@
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
                     <ucChart:UcMDChartTopInfoView DataContext="{Binding UcMDChartTopInfoVM}" />
+                    <uc:UcTeamMemberListView DataContext="{Binding UcTeamMemberListVM}" />
                     <ucCRM:UCMDAgentListView DataContext="{Binding UCMDAgentListVM}" />
                     <ucCRM:UCMDNewAssignListView DataContext="{Binding UCMDNewAssignListVM}" />
                     <ucCRM:UCMDTransferListView DataContext="{Binding UCMDTransferListVM}" />

@@ -1644,6 +1644,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         //public decimal wULOutstanding_F_N { get; set; }
         //public decimal wULOutstanding_Y_N { get; set; }
         public string wUplvlAgentCode_Display { get; set; }
+        public string wUplvlAgentCName { get; set; }
         public byte[] wAgentPhoto { get; set; }
         public decimal wULOutstanding_SUM_OD { get; set; }
         public decimal wULOutstanding_M_OD { get; set; }

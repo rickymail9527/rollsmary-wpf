@@ -1,14 +1,7 @@
 ﻿using RollsMary.Base.BaseService;
-using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
 
 namespace RollsMary.Base.ViewModel.Popup {
 
@@ -59,6 +52,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                 GetTeamMemberList_MDDRt _rt = new GetTeamMemberList_MDDRt() {
                     pUsrRID = ParamIn.bRowID
                 };
+
+                if (ParamIn.bData != null) {
+                    _rt.pYearMth = ParamIn.bData.ToString();
+                }
 
                 GetTeamMemberList_MDDRp _rp = await _repository.GetTeamMemberList_MDD(_rt);
                 if (_rp.msg == "OK" && _rp.wRecordCount > 0) {

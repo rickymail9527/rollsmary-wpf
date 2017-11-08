@@ -830,14 +830,14 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                     pValueObj.pRecord.ToString();
                     CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
                                         "",
-                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = pValueObj.pValue, pCardCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "I" },
+                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wAgentCodeIn, pCardCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "I" },
                                         true,
                                         ActionType.NONE);
                     break;
                 case "PopGetExpTranByAgentCage_Ext":
                     CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
                                         "",
-                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = pValueObj.pValue, pCardCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "E" },
+                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wAgentCodeIn, pCardCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "E" },
                                         true,
                                         ActionType.NONE);
                     break;

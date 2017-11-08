@@ -165,6 +165,9 @@ namespace RollsMary.Place.Service {
         Task<GetAgentTripListByRollInTimeRp> GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt);
 
         Task<SetBaseRp> SetProcessTrip(SetProcessTripRt pRt);
+        Task<SetBaseRp> SetProcessWinLoss_MDTravelMeetUp(SetProcessWinLoss_MDTravelMeetUpRt pRt);
+        Task<GetMDContactNotesByRowIDRp> GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt);
+
 
 
 

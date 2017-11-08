@@ -24,6 +24,7 @@ namespace RollsMary.Data.Infos.Report {
             string pVoucherNo = "";
             string pRoomNo = "";
             string pExpSite = "";
+            string pExpCategory = "";
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pCompNo"] is string) if (!Int32.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo)) pCompNo = -1;
             //if (__valCollect["bCageCodeIn"] is string) bCageCodeIn = __valCollect["bCageCodeIn"].ToString();
@@ -31,6 +32,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pExpCode"] is string) pExpCode = __valCollect["pExpCode"].ToString();
+            if (__valCollect["pExpCategory"] is string) pExpCategory = __valCollect["pExpCategory"].ToString();
             if (__valCollect["pPrtGrp"] is string) pPrtGrp = __valCollect["pPrtGrp"].ToString();
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());//DateTime.TryParse(__valCollect["pFDate"].ToString(), out pFDate);
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());//DateTime.TryParse(__valCollect["pTDate"].ToString(), out pTDate);
@@ -43,7 +45,7 @@ namespace RollsMary.Data.Infos.Report {
             var _info = new ReportInfo();
             __showReturn = pShowReturn;
             var _expList = _info.GetVwExpTranAgentCodeInByFilter(pLineGrp, pCompNo, pCageCodeIn, pAgentCodeIn,
-                                                pExpCode, pPrtGrp, pFDate, pTDate, pVoucherNo, pRoomNo, "", pExpSite)
+                                                pExpCode, pExpCategory, pPrtGrp, pFDate, pTDate, pVoucherNo, pRoomNo, "", pExpSite)
                                                 .Where(q => pLocationGrp == "" || q.wCompLocationGrp == pLocationGrp)
                                                 .OrderBy(o => o.wAgentCode).ThenByDescending(od => od.wDate).ThenByDescending(od => od.wCurDateTime);
             if (!__isMacauTime && _expList.Count() > 0) {
@@ -126,7 +128,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["F" + _rowNumStr].Value = item.wCustName;
                     _ws.Cells["G" + _rowNumStr].Value = item.wVoucherNo;
                     _ws.Cells["H" + _rowNumStr].Value = item.wExpDesc;
-                    _ws.Cells["I" + _rowNumStr].Value = item.wCName;
+                    //_ws.Cells["I" + _rowNumStr].Value = item.wCName;
+                    _ws.Cells["I" + _rowNumStr].Value = Share.Global.OptionLst.ExpCategoryOptLst.OptionsAll_ENG.Where(x => x.Key == item.wExpCategory).FirstOrDefault().Title ?? "";
 
                     //_ws.Cells["F" + _rowNumStr].Value = item.wExpDesc;
                     //_ws.Cells["G" + _rowNumStr].Value = item.wUnit;

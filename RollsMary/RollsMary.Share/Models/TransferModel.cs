@@ -366,6 +366,10 @@ namespace RollsMary.Share.Models {
         private string _wCreditAgentCodeIn = "";
         public string wCreditAgentCodeIn { get { return _wCreditAgentCodeIn; } set { _wCreditAgentCodeIn = value; } }
 
+        public string wSourceCurrCode { get; set; }
+
+        public decimal wSourceFxRate { get; set; }
+
     }
 
     public class CapitalTranDtl : TranDtl {

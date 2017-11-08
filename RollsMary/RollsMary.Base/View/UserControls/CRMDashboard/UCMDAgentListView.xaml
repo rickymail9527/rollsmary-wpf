@@ -77,9 +77,14 @@
                 <AdornerDecorator>
                     <StackPanel>
 
-                        <b:ListViewEx ItemsSource="{Binding DataSet_AgentLst}" Height="250" base:ListViewBehavior.HideColumns="{Binding HideColumns}" 
+                        <b:ListViewEx x:Name="lvDevice" ItemsSource="{Binding DataSet_AgentLst}" Height="250" base:ListViewBehavior.HideColumns="{Binding HideColumns}" 
                                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
                                           b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                        b:GridViewSort.DataSort="True"       
+                                        b:GridViewSort.DataDetails="MDAGENT_LST|GetMDAgentList_MDD"
+                                        b:GridViewSort.PagerObj = "{Binding ElementName=pvSysTable}"
+                                        IsSynchronizedWithCurrentItem="True"
+                                        
                                           VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
                             <b:ListViewEx.View>
                                 <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
@@ -139,13 +144,12 @@
 
 
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtLastContactDate}" DisplayMemberBinding="{Binding wContactDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtLastContactDate}" b:GridViewSort.PropertyName="LastContactDate" 
+                                                    DisplayMemberBinding="{Binding wContactDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
 
                                     <GridViewColumn Header="{x:Static lang:Lang.wReason}"  Width="auto">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-
-
                                                 <StackPanel>
                                                     <ToggleButton ToolTip="{Binding wReasonStr}" Style="{StaticResource ButtonStyle_ListView_Warning}"  
                                                                   Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='H'}">
@@ -171,66 +175,156 @@
                                                     </ToggleButton>
 
                                                 </StackPanel>
-
-
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
 
                                     </GridViewColumn>
 
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentName}" DisplayMemberBinding="{Binding wCName}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentType}" DisplayMemberBinding="{Binding wAgentType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtPlace}" DisplayMemberBinding="{Binding wPlace}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtLanguage}" DisplayMemberBinding="{Binding wLang1,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:LangOpLst.Options}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wSex}" DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtYearMth}" DisplayMemberBinding="{Binding wInOutPeriod}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentCreateDate}" DisplayMemberBinding="{Binding wCreateDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wBirthDate}" DisplayMemberBinding="{Binding wBirthDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtAge}" DisplayMemberBinding="{Binding wAge}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingCurrMonth}" DisplayMemberBinding="{Binding wCurrTtlRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingLastMonth}" DisplayMemberBinding="{Binding wTtlRolling_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingLast2Month}" DisplayMemberBinding="{Binding wTtlRolling_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingLast3Month}" DisplayMemberBinding="{Binding wTtlRolling_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCreditRollingRatio}" DisplayMemberBinding="{Binding wCreditRollingRatio, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCashRollingCurrMonth}" DisplayMemberBinding="{Binding wCurrTtlRolling_C, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtMRollingCurrMonth}" DisplayMemberBinding="{Binding wCurrTtlRolling_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCNYRollingCurrMonth}" DisplayMemberBinding="{Binding wCurrTtlRolling_CNY, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtOPRollingCurrMonth}" DisplayMemberBinding="{Binding wRolling_OP, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtForeignAreaRollingCurrMonth}" DisplayMemberBinding="{Binding wCurrTtlRolling_NonMac, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtOverseaRollingCurrMonth}" DisplayMemberBinding="{Binding wCurrForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtTelbRollingCurrMonth}" DisplayMemberBinding="{Binding wCurrTtlRollingTel, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossCurrMonth}" DisplayMemberBinding="{Binding wCurrTtlWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossLastMonth}" DisplayMemberBinding="{Binding wTtlWinLoss_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossLast2Month}" DisplayMemberBinding="{Binding wTtlWinLoss_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossLast3Month}" DisplayMemberBinding="{Binding wTtlWinLoss_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtMaxCustCapital}" DisplayMemberBinding="{Binding wHighRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCashType_Credit}" DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtSO}" DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCapitalTranC}" DisplayMemberBinding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCreditTypeMonRate}" DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtCasinoCreditAmt}" DisplayMemberBinding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wCreditDate}" DisplayMemberBinding="{Binding wCreditDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCredited_10k}" DisplayMemberBinding="{Binding wTTLOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wRealOutstanding_M}" DisplayMemberBinding="{Binding wTTLOutstanding_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wRealOutstanding_F}" DisplayMemberBinding="{Binding wTTLOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wRealOutstanding_Y}" DisplayMemberBinding="{Binding wTTLOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtAgentChipTranTypeB_10k}" DisplayMemberBinding="{Binding wStoreCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wHoldChipAmt_10k}" DisplayMemberBinding="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCashReturnM_10k}" DisplayMemberBinding="{Binding wPaidAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtTotalOverDue_10k}" DisplayMemberBinding="{Binding wTTLOutstanding_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtMarker_M_10k}" DisplayMemberBinding="{Binding wTTLOutstanding_M_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtOverDue_F}" DisplayMemberBinding="{Binding wTTLOutstanding_F_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtOverDue_OP}" DisplayMemberBinding="{Binding wTTLOutstanding_Y_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCapitalTranF_10k}" DisplayMemberBinding="{Binding wTTLFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtTotalInterestM}" DisplayMemberBinding="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" b:GridViewSort.PropertyName="AgentCode" 
+                                                    CellTemplate="{StaticResource Template_AgentCode}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentName}" b:GridViewSort.PropertyName="CName" 
+                                                    DisplayMemberBinding="{Binding wCName}" Width="auto"/>
+                                    
+                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentType}" b:GridViewSort.PropertyName="AgentType" 
+                                                    DisplayMemberBinding="{Binding wAgentType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Width="auto"/>
+                                    
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtPlace}" b:GridViewSort.PropertyName="Place" 
+                                                    DisplayMemberBinding="{Binding wPlace}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtLanguage}" b:GridViewSort.PropertyName="Lang" 
+                                                    DisplayMemberBinding="{Binding wLang1,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:LangOpLst.Options}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.wSex}" b:GridViewSort.PropertyName="Sex" 
+                                                    DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtYearMth}" b:GridViewSort.PropertyName="InOutPeriod" 
+                                                    DisplayMemberBinding="{Binding wInOutPeriod}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentCreateDate}" b:GridViewSort.PropertyName="CreateDate"
+                                                    DisplayMemberBinding="{Binding wCreateDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.wBirthDate}" b:GridViewSort.PropertyName="BirthDate"
+                                                    DisplayMemberBinding="{Binding wBirthDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtAge}" b:GridViewSort.PropertyName="Age"
+                                                    DisplayMemberBinding="{Binding wAge}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingCurrMonth}" b:GridViewSort.PropertyName="Rolling"
+                                                    DisplayMemberBinding="{Binding wCurrTtlRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingLastMonth}" b:GridViewSort.PropertyName="Rolling_last"
+                                                    DisplayMemberBinding="{Binding wTtlRolling_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingLast2Month}" b:GridViewSort.PropertyName="Rolling_last2"
+                                                    DisplayMemberBinding="{Binding wTtlRolling_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingLast3Month}" b:GridViewSort.PropertyName="Rolling_last3"
+                                                    DisplayMemberBinding="{Binding wTtlRolling_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCreditRollingRatio}" b:GridViewSort.PropertyName="CreditRollingRatio"
+                                                    DisplayMemberBinding="{Binding wCreditRollingRatio, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCashRollingCurrMonth}" b:GridViewSort.PropertyName="CurrTtlRolling_C"
+                                                    DisplayMemberBinding="{Binding wCurrTtlRolling_C, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtMRollingCurrMonth}" b:GridViewSort.PropertyName="CurrTtlRolling_M"
+                                                    DisplayMemberBinding="{Binding wCurrTtlRolling_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCNYRollingCurrMonth}" b:GridViewSort.PropertyName="CurrTtlRolling_CNY"
+                                                    DisplayMemberBinding="{Binding wCurrTtlRolling_CNY, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtOPRollingCurrMonth}" b:GridViewSort.PropertyName="Rolling_OP"
+                                                    DisplayMemberBinding="{Binding wRolling_OP, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtForeignAreaRollingCurrMonth}" b:GridViewSort.PropertyName="CurrTtlRolling_NonMac"
+                                                    DisplayMemberBinding="{Binding wCurrTtlRolling_NonMac, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtOverseaRollingCurrMonth}" b:GridViewSort.PropertyName="CurrForeign"
+                                                    DisplayMemberBinding="{Binding wCurrForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtTelbRollingCurrMonth}" b:GridViewSort.PropertyName="CurrTtlRollingTel"
+                                                    DisplayMemberBinding="{Binding wCurrTtlRollingTel, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossCurrMonth}" b:GridViewSort.PropertyName="CurrTtlWinLoss"
+                                                    DisplayMemberBinding="{Binding wCurrTtlWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossLastMonth}" b:GridViewSort.PropertyName="TtlWinLoss_last"
+                                                    DisplayMemberBinding="{Binding wTtlWinLoss_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossLast2Month}" b:GridViewSort.PropertyName="TtlWinLoss_last2"
+                                                    DisplayMemberBinding="{Binding wTtlWinLoss_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossLast3Month}" b:GridViewSort.PropertyName="TtlWinLoss_last3"
+                                                    DisplayMemberBinding="{Binding wTtlWinLoss_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtMaxCustCapital}" b:GridViewSort.PropertyName="HighRollingKey"
+                                                    DisplayMemberBinding="{Binding wHighRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCashType_Credit}" b:GridViewSort.PropertyName="CreditAmt"
+                                                    DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtSO}" b:GridViewSort.PropertyName="CapitalAmt"
+                                                    DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCapitalTranC}" b:GridViewSort.PropertyName="ForeignCapitalAmt"
+                                                    DisplayMemberBinding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCreditTypeMonRate}" b:GridViewSort.PropertyName="MthInterestAmt"
+                                                    DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Width="120" />
+                             
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtCasinoCreditAmt}" b:GridViewSort.PropertyName="MasterCasinoCreditAmt"
+                                                    DisplayMemberBinding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.wCreditDate}" b:GridViewSort.PropertyName="CreditDate"
+                                                    DisplayMemberBinding="{Binding wCreditDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCredited_10k}" b:GridViewSort.PropertyName="TTLOutstanding"
+                                                    DisplayMemberBinding="{Binding wTTLOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRealOutstanding_M}" b:GridViewSort.PropertyName="TTLOutstanding_M"
+                                                    DisplayMemberBinding="{Binding wTTLOutstanding_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRealOutstanding_F}" b:GridViewSort.PropertyName="TTLOutstanding_F"
+                                                    DisplayMemberBinding="{Binding wTTLOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRealOutstanding_Y}" b:GridViewSort.PropertyName="TTLOutstanding_Y"
+                                                    DisplayMemberBinding="{Binding wTTLOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtAgentChipTranTypeB_10k}" b:GridViewSort.PropertyName="StoreCashChip"
+                                                    DisplayMemberBinding="{Binding wStoreCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.wHoldChipAmt_10k}" b:GridViewSort.PropertyName="HoldChipAmt"
+                                                    DisplayMemberBinding="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCashReturnM_10k}" b:GridViewSort.PropertyName="PaidAmt"
+                                                    DisplayMemberBinding="{Binding wPaidAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtTotalOverDue_10k}" b:GridViewSort.PropertyName="TTLOutstanding_OD"
+                                                    DisplayMemberBinding="{Binding wTTLOutstanding_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtMarker_M_10k}" b:GridViewSort.PropertyName="TTLOutstanding_M_OD"
+                                                    DisplayMemberBinding="{Binding wTTLOutstanding_M_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtOverDue_F}" b:GridViewSort.PropertyName="TTLOutstanding_F_OD"
+                                                    DisplayMemberBinding="{Binding wTTLOutstanding_F_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtOverDue_OP}" b:GridViewSort.PropertyName="TTLOutstanding_Y_OD"
+                                                    DisplayMemberBinding="{Binding wTTLOutstanding_Y_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCapitalTranF_10k}" b:GridViewSort.PropertyName="TTLFreezeAmt"
+                                                    DisplayMemberBinding="{Binding wTTLFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtTotalInterestM}" b:GridViewSort.PropertyName="IOUPenalty"
+                                                    DisplayMemberBinding="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
 
                         <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
-                            <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <uc:UcPagerView x:Name="pvSysTable" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                     </StackPanel>
                 </AdornerDecorator>

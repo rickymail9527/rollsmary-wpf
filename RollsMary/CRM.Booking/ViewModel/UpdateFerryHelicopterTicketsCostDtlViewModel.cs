@@ -527,10 +527,12 @@ namespace CRM.Booking.ViewModel {
                 } else if (wEndDate != null && wStartDate > wEndDate && IsStartEndDate && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInvalidInputData, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wEndDate)));
                     return false;
-                } else if (!IsType3AND4 && wRate <= 0 && IsShow && !IsShowMsg) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRate)));
-                    return false;
-                } else if (!IsType3AND4 && wTax < 0 && IsShow && !IsShowMsg) {
+                }
+                //else if (!IsType3AND4 && wRate <= 0 && IsShow && !IsShowMsg) {
+                //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRate)));
+                //    return false;
+                //}
+                else if (!IsType3AND4 && wTax < 0 && IsShow && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wTax)));
                     return false;
                 } else if (UpdateFerryHelicopterTicketsCostResultData.wRouteID <= 0 && IsType1 && !IsShowMsg) {

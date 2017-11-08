@@ -2992,5 +2992,251 @@ namespace CRM.Booking.Service {
             }
         }
         #endregion
+
+        #region Cash Transfer
+        public GetCashTransferRp GetCashTransfer(GetCashTransferRt pRt) {
+            GetCashTransferRp _rtn = new GetCashTransferRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransfer(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetCashTransferLstRp GetCashTransferLst(GetCashTransferLstRt pRt) {
+            GetCashTransferLstRp _rtn = new GetCashTransferLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransferLst(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetCashTransferRp SetCashTransfer(SetCashTransferRt pRt) {
+            SetCashTransferRp _rtn = new SetCashTransferRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetCashTransfer(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetCashTransferDtlRp GetCashTransferDtl(GetCashTransferDtlRt pRt) {
+            GetCashTransferDtlRp _rtn = new GetCashTransferDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransferDtl(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetCashTransferDtlLstRp GetCashTransferDtlLst(GetCashTransferDtlLstRt pRt) {
+            GetCashTransferDtlLstRp _rtn = new GetCashTransferDtlLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransferDtlLst(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetCashTransferDtlRp SetCashTransferDtl(SetCashTransferDtlRt pRt) {
+            SetCashTransferDtlRp _rtn = new SetCashTransferDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetCashTransferDtl(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetBookingByCashTransferRp GetBookingByCashTransfer(GetBookingByCashTransferRt pRt) {
+            GetBookingByCashTransferRp _rtn = new GetBookingByCashTransferRp();
+            using(var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBookingByCashTransfer(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
+        public ActionCashTransferRp ActionCashTransfer(ActionCashTransferRt pRt) {
+            ActionCashTransferRp _rtn = new ActionCashTransferRp();
+            using(var _client = CreateClient()) {
+                try {
+                    _rtn = _client.ActionCashTransfer(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
+        public GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt) {
+            GetCashTransferLst_UserControlRp _rtn = new GetCashTransferLst_UserControlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransferLst_UserControl(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCashTransferRp> GetCashTransferAsync(GetCashTransferRt pRt) {
+            GetCashTransferRp _rtn = new GetCashTransferRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCashTransferLstRp> GetCashTransferLstAsync(GetCashTransferLstRt pRt) {
+            GetCashTransferLstRp _rtn = new GetCashTransferLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetCashTransferRp> SetCashTransferAsync(SetCashTransferRt pRt) {
+            SetCashTransferRp _rtn = new SetCashTransferRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetCashTransferAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCashTransferDtlRp> GetCashTransferDtlAsync(GetCashTransferDtlRt pRt) {
+            GetCashTransferDtlRp _rtn = new GetCashTransferDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferDtlAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCashTransferDtlLstRp> GetCashTransferDtlLstAsync(GetCashTransferDtlLstRt pRt) {
+            GetCashTransferDtlLstRp _rtn = new GetCashTransferDtlLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferDtlLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetCashTransferDtlRp> SetCashTransferDtlAsync(SetCashTransferDtlRt pRt) {
+            SetCashTransferDtlRp _rtn = new SetCashTransferDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetCashTransferDtlAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetBookingByCashTransferRp> GetBookingByCashTransferAsync(GetBookingByCashTransferRt pRt) {
+            GetBookingByCashTransferRp _rtn = new GetBookingByCashTransferRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBookingByCashTransferAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
+        public async Task<ActionCashTransferRp> ActionCashTransferAsync(ActionCashTransferRt pRt) {
+            ActionCashTransferRp _rtn = new ActionCashTransferRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.ActionCashTransferAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
+        public async Task<GetCashTransferLst_UserControlRp> GetCashTransferLst_UserControlAsync(GetCashTransferLst_UserControlRt pRt) {
+            GetCashTransferLst_UserControlRp _rtn = new GetCashTransferLst_UserControlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferLst_UserControlAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion Cash Transfer
+
+        #region TravelPackageType
+
+        public async Task<GetTravelPackageTypeLstRp> GetTravelPackageTypeLstAsync(GetTravelPackageTypeLstRt GetGetTravelPackageTypeRt) {
+            GetTravelPackageTypeLstRp _rtn = new GetTravelPackageTypeLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTravelPackageTypeLstAsync(GetGetTravelPackageTypeRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetTravelPackageTypeLstRp GetTravelPackageTypeLst(GetTravelPackageTypeLstRt GetGetTravelPackageTypeRt) {
+            GetTravelPackageTypeLstRp _rtn = new GetTravelPackageTypeLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTravelPackageTypeLst(GetGetTravelPackageTypeRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        #endregion 
     }
 }

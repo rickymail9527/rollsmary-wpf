@@ -277,6 +277,8 @@ namespace RollsMary.Base.Service {
 
         Task<GetMDAgentTripList_Month_MDDRp> GetMDAgentTripList_Month_MDD(GetMDAgentTripList_Month_MDDRt pRt);
         Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt);
+        Task<GetMDTeamAnalysisRp> GetMDTeamAnalysis(GetMDTeamAnalysisRt pRt);
+
         Task<GetMDAgentTripDtlList_Month_MDDRp> GetMDAgentTripDtlList_Month_MDD(GetMDAgentTripDtlList_Month_MDDRt pRt);
         Task<GetDocumentLstByRefRIDRp> GetDocumentLstByRefRID(GetDocumentLstByRefRIDRt pRt);
 

@@ -320,7 +320,7 @@ namespace RollsMary.Wcf.Services {
             string _msg = string.Empty;
             try {
                 MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.GetMD_AgentDataAnalysis(pRt,ref _msg);
+                _rp.wLst = _info.GetMD_AgentDataAnalysis(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count();
 
@@ -347,6 +347,21 @@ namespace RollsMary.Wcf.Services {
         }
 
         #endregion "MD 客戶數據分析"
+
+        public GetCalendarInfoList_ByTripRidRp GetCalendarInfoList_ByTripRid(GetCalendarInfoList_ByTripRidRt pRt) {
+            GetCalendarInfoList_ByTripRidRp _rp = new GetCalendarInfoList_ByTripRidRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetCalendarInfoList_ByTripRid(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
 
     }
 }

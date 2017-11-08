@@ -51,6 +51,10 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private string _usrID = "";
         public string UsrID { get { return _usrID; } set { Set(() => UsrID, ref _usrID, value); } }
 
+        private string _sort = "DEFAULT";
+        public string Sort { get { return _sort; } set { Set(() => Sort, ref _sort, value); } }
+
+
         #region commands
         public RelayCommand _SearchLstCommand = null;
         public RelayCommand SearchLstCommand {
@@ -129,6 +133,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private int __RecordCount = 0;
         public int RecordCount { get { return __RecordCount; } set { Set(() => RecordCount, ref __RecordCount, value); } }
 
+        private string __YearMth;
+        public string YearMth { get { return __YearMth; } set { Set(() => YearMth, ref __YearMth, value); } }
 
         private SearchPanelV2ViewModel __spV2;
         public SearchPanelV2ViewModel SearchPanelVM {
@@ -171,6 +177,9 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         }
 
         private void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "SortParam")
+                Sort = _UcPagerVM.SortParam;
+
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
@@ -187,6 +196,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 GetMDAgentSearchRt _rt = new GetMDAgentSearchRt();
                 _rt.pUsrID = UsrID;
                 _rt.pSearchXML = SearchPanelVM.GetSearchXML();
+                _rt.pYearMth = YearMth;
+                _rt.bSort = Sort;
                 _rt.bPageNum = UcPagerVM.PageNum;
                 _rt.bPageSize = UcPagerVM.PageSize;
 
@@ -204,6 +215,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                             DataSet_AgentLst.Clear();
                         }
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        UcPagerVM.RecordCount = 0;
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);

@@ -17,6 +17,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoleFunctionList_Offline")]
+        GetRoleFunctionList_OfflineRp GetRoleFunctionList_Offline(GetRoleFunctionListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetFunctionSort")]
         GetFunctionSortRp GetFunctionSort(GetFunctionSortRt pRt);
 

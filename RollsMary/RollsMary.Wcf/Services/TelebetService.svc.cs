@@ -2,6 +2,7 @@
 using RollsMary.Data.DataContext.TelebetContext;
 using RollsMary.Data.Infos.Telebet;
 using RollsMary.Data.RequestModels.Telebet;
+using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Wcf.Helpers;
@@ -325,6 +326,18 @@ namespace RollsMary.Wcf.Services {
                 }
                 if (!string.IsNullOrEmpty(_telebetTranDtl.wHoldRefNo) && pRt.pIsEastBetNewFlow == "N")
                     _v2RespModelDtl = _info.CallPreFundInUpdate(_telebetTranDtl.RowID, _telebetTranDtl.wAmount, ref _telebetTranDtl);
+
+                //update TelebetTran Dtl
+                //_telebetTranDtl.wCustCurTableBal = _v2RespModel.custCurTableBal ?? 0;
+                _telebetTranDtl.wAgentTotCustCurTableBal = _v2RespModel.agentTotCustCurTableBal ?? 0;
+
+                GetTelebetTranDtlResult _GetTelebetTranDtlResult = new GetTelebetTranDtlResult();
+                _GetTelebetTranDtlResult = Utils.CastWithPropertyNames<GetTelebetTranDtlResult>(_telebetTranDtl);
+
+                SetTelebetTranDtlRt _newTranDtlRt = new SetTelebetTranDtlRt();
+                _newTranDtlRt.pData = _GetTelebetTranDtlResult;
+                _info.SetTelebetTranDtl(_newTranDtlRt, ref _errCode, ref _msg);
+
             } catch (Exception _ex) {
                 _v2RespModel.errMsg = (_ex.Message ?? "") + (_msg ?? "");
             }
@@ -910,6 +923,24 @@ namespace RollsMary.Wcf.Services {
             try {
                 TelebetInfo _info = new TelebetInfo();
                 _rp.wLst = _info.GetTelebetTranDtlLst_Telebet(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetTelebetTranDtlLst_ByRowIDRp GetTelebetTranDtlLst_ByRowID(GetTelebetTranDtlLst_ByRowIDRt pRt) {
+            GetTelebetTranDtlLst_ByRowIDRp _rp = new GetTelebetTranDtlLst_ByRowIDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetTelebetTranDtlLst_ByRowID(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

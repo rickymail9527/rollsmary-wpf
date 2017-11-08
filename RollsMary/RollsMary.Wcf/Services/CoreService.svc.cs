@@ -39,6 +39,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetRoleFunctionList_OfflineRp GetRoleFunctionList_Offline(GetRoleFunctionListRt pRt) {
+            GetRoleFunctionList_OfflineRp _rp = new GetRoleFunctionList_OfflineRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetRoleFunctionList_Offline(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetFunctionSortRp GetFunctionSort(GetFunctionSortRt pRt) {
             GetFunctionSortRp _rp = new GetFunctionSortRp();
             string _msg = String.Empty;

@@ -47,5 +47,10 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetExcelReport")]
         GetExcelReportRp GetExcelReport(GetExcelReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounter")]
+        GetServiceCounter_ReportRp GetServiceCounter(GetServiceCounterRt pRt);
     }
 }

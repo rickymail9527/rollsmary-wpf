@@ -107,6 +107,8 @@ namespace RollsMary.Share.Helper.Converters {
                     return Lang.SMS_CRM_LEADINGBOOKING;
                 } else if (_type.Contains("TOUR")) {
                     return Lang.wIsTourGuide;
+                } else if (_type.Contains("ETRAINOP")) {
+                    return Lang.wVehicle + Lang.global_btnBook;
                 }
             } else if (_param == "MD_APPOINTMENT_STATUS_TO_TOOLTIP") {
                 string _status = (value ?? "").ToString();
@@ -130,14 +132,26 @@ namespace RollsMary.Share.Helper.Converters {
                     return Visibility.Collapsed;
                 }
                 return Visibility.Visible;
+            } else if (_param == "INTERVALSTART_FG") {
+                if (value is DateTime) {
+                    DateTime _dt = (DateTime)value;
+                    if (_dt.Day == 1) {
+                        return _dt.ToString("MM/dd");
+                    }
+                    return _dt.ToString("dd");
+                }
+
             } else if (_param.Contains("_CONTENT")) {
                 if (string.IsNullOrEmpty((value ?? "").ToString())) {
                     return "";
                 }
                 string[] _strs = Regex.Split(value.ToString(), "_");
                 string _type = _strs[0];
-                if (_type == "RESTAURANT") {
+                if ((_type == "RESTAURANT" && _param == "TITLE2_CONTENT")) {
                     _strs[1] = string.IsNullOrEmpty(_strs[1]) ? "" : (_strs[1] + " " + Lang.txtPerson);
+                } else if (_type == "ETRAINOP" && _param == "TITLE3_CONTENT") {
+                    _strs[1] = string.IsNullOrEmpty(_strs[1]) ? "" : ("(" + _strs[1] + " " + Lang.txtPerson + ")");
+
                 }
 
                 return _strs[1] ?? "";
@@ -153,10 +167,14 @@ namespace RollsMary.Share.Helper.Converters {
                             return null;
                         case "TITLE2_IMAGE":
                             //門牌icon
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_hotel.png";
+                            // return @"&#xf236;";  //return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_hotel.png";
+                            return "\uf236";  //return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_hotel.png";
+
                         case "TITLE3_IMAGE":
                             //人頭icon
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
+                            //  return @"&#xf1ae;"; // return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
+                            return "\uf1ae"; // return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
+
                         default:
                             break;
                     }
@@ -167,10 +185,12 @@ namespace RollsMary.Share.Helper.Converters {
                             return null;
                         case "TITLE2_IMAGE":
                             //箭頭icon
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_arrow_right.png";
+                            // return @"&#xf061;";//  return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_arrow_right.png";
+                            return "\uf061";//  return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_arrow_right.png";
                         case "TITLE3_IMAGE":
                             //人頭icon
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
+                            // return @"&#xf1ae;";// return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
+                            return "\uf1ae";// return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
                         default:
                             break;
                     }
@@ -180,7 +200,8 @@ namespace RollsMary.Share.Helper.Converters {
                     switch (_param) {
                         case "TITLE1_IMAGE":
                             //人頭icon
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
+                            // return @"&#xf1ae;";// return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
+                            return "\uf1ae";// return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
                         default:
                             break;
                     }
@@ -191,10 +212,11 @@ namespace RollsMary.Share.Helper.Converters {
                             return null;
                         case "TITLE2_IMAGE":
                             //地點icon
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_map_marker.png";
+                            //return @"&#xf041;";//  return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_map_marker.png";
+                            return "\uf041";//  return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_map_marker.png";
                         case "TITLE3_IMAGE":
                             //人頭icon
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
+                            return "\uf1ae";//   return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
                         default:
                             break;
                     }
@@ -202,7 +224,7 @@ namespace RollsMary.Share.Helper.Converters {
                     switch (_param) {
                         case "TITLE1_IMAGE":
                             //門票icon
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa-ticket.png";
+                            return "\uf236";// return @"/RollsMary.Share;Component/Resources/images/Marketing/fa-ticket.png";
                         default:
                             break;
                     }
@@ -210,19 +232,19 @@ namespace RollsMary.Share.Helper.Converters {
                     switch (_param) {
                         case "TITLE1_IMAGE":
                             //地點icon 
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_map_marker.png";
+                            return "\uf041";// return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_map_marker.png";
                         default:
                             break;
                     }
 
-                } else if (_type.Contains("RESTAURANT") || _type.Contains("LEADINGSERVICE") || _type.Contains("TOUR")) {//餐廳;警察開路;導遊服務 
+                } else if (_type.Contains("RESTAURANT") || _type.Contains("LEADINGSERVICE") || _type.Contains("TOUR") || _type.Contains("ETRAINOP")) {//餐廳;警察開路;導遊服務 
                     switch (_param) {
                         case "TITLE1_IMAGE":
                             //地點icon
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_map_marker.png";
+                            return "\uf041"; //return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_map_marker.png";
                         case "TITLE2_IMAGE":
                             //人頭icon
-                            return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
+                            return "\uf1ae";//  return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
                         default:
                             break;
                     }
@@ -234,7 +256,7 @@ namespace RollsMary.Share.Helper.Converters {
                 }
                 string[] _strs = Regex.Split(value.ToString(), "_");
                 string _type = _strs[0];
-                if ((_type.Contains("AIRTICKET") || _type.Contains("PP")) && _param == "TITLE2_VISLINE") {
+                if (((_type.Contains("AIRTICKET") || _type.Contains("PP")) && _param == "TITLE2_VISLINE") || (_type.Contains("ETRAINOP") && _param == "TITLE3_VISLINE")) {
                     return Visibility.Collapsed;
                 }
                 return Visibility.Visible;

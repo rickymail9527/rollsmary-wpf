@@ -132,6 +132,33 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+
+        public GetRoleFunctionList_OfflineRp GetRoleFunctionList_Offline(string pUsrId) {
+            GetRoleFunctionList_OfflineRp _rtn = new GetRoleFunctionList_OfflineRp();
+            using (var _client = CreateClient()) {
+                try {
+                    GetRoleFunctionListRt _rt = new GetRoleFunctionListRt() { pUsrId = pUsrId, bUsrId = LoginInfo.wUserId, bIp = LoginInfo.wCurrentIp };
+                    _rtn = _client.GetRoleFunctionList_Offline(_rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRoleFunctionList_OfflineRp> GetRoleFunctionList_OfflineAsync(string pUsrId) {
+            GetRoleFunctionList_OfflineRp _rtn = new GetRoleFunctionList_OfflineRp();
+            using (var _client = CreateClient()) {
+                try {
+                    GetRoleFunctionListRt _rt = new GetRoleFunctionListRt() { pUsrId = pUsrId, bUsrId = LoginInfo.wUserId, bIp = LoginInfo.wCurrentIp };
+                    _rtn = await _client.GetRoleFunctionList_OfflineAsync(_rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetFunctionSortRp> GetFunctionSort(long pRowID) {
             GetFunctionSortRp _rtn = new GetFunctionSortRp();
             using (var _client = CreateClient()) {

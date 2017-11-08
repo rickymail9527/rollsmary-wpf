@@ -222,6 +222,10 @@
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
                             </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtHandlingFee}" />
+                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding ServiceCounterResultData.wHandlingFee, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
                         </StackPanel>
                         <!--  Updated By User Control  -->
                         <DockPanel Margin="10,2,10,0" DockPanel.Dock="Top">

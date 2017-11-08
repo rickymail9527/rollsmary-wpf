@@ -58,6 +58,11 @@ namespace CRM.Booking.ViewModel {
                 __ucDocumentLstViewModel.Cleanup();
                 __ucDocumentLstViewModel = null;
             }
+            if (__ucCashTransferVM != null) {
+                __ucCashTransferVM.PropertyChanged -= __ucCashTransferVM_PropertyChanged;
+                __ucCashTransferVM.Cleanup();
+                __ucCashTransferVM = null;
+            }
 
             if (__ucBookingRelatedExpTranLstVM != null)
                 __ucBookingRelatedExpTranLstVM.PropertyChanged -= __ucBookingRelatedExpTranLstVM_PropertyChanged;
@@ -312,6 +317,10 @@ namespace CRM.Booking.ViewModel {
             set {
                 if (Set(() => wDepartDt, ref __wDepartDt, value)) {
                     GetPriceCostAndHandlingFee();
+                    //直升機，處理中狀態，修改了大單的出發日期，客戶資料那裡的出發日期要跟著變化
+                    // 不能在save那里设置 因为客户会可能修改日期后直接确认消费
+                    if (ActionBookingHelicopterResultData.pPassengerDetailsResult?.Count() > 0 && ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "P")
+                        ActionBookingHelicopterResultData.pPassengerDetailsResult.Foreach(x => x.wTakeOffDt = __wDepartDt);
                 }
             }
         }
@@ -765,6 +774,27 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private UcCashTransferViewModel __ucCashTransferVM;
+        public UcCashTransferViewModel UcCashTransferVM {
+            get {
+                //Load when using control
+                if (__ucCashTransferVM == null) {
+                    __ucCashTransferVM = new UcCashTransferViewModel();
+                    __ucCashTransferVM.PropertyChanged += __ucCashTransferVM_PropertyChanged;
+
+                    if (__ucCashTransferVM.AddCashTransferCmd == null) {
+                        __ucCashTransferVM.AddCashTransferCmd = new RelayCommand(() => AddCashTransfer());
+                    }
+
+                    if (__ucCashTransferVM.EditCashTransferCmd == null) {
+                        __ucCashTransferVM.EditCashTransferCmd = new RelayCommand<object>((param) => EditCashTransfer(param));
+                    }
+                }
+
+                return __ucCashTransferVM;
+            }
+        }
+
         private UcDebitDateViewModel _UCDebitDateVM;
         public UcDebitDateViewModel UCDebitDateVM {
             get {
@@ -1107,6 +1137,9 @@ namespace CRM.Booking.ViewModel {
                                 UcBookingRelatedExpTranVM.Status = 'A';
                                 UcBookingRelatedExpTranVM.LoadData();
                                 #endregion Booking Related Expenses Transaction
+
+                                UcCashTransferVM.BookingRid = GetHeliDetailsByPackageIdResultData.wBookingRid;
+                                UcCashTransferVM.LoadData();
                             }
                         }
                     }
@@ -1166,6 +1199,9 @@ namespace CRM.Booking.ViewModel {
                             UcBookingRelatedExpTranVM.Status = 'A';
                             UcBookingRelatedExpTranVM.LoadData();
                             #endregion Booking Related Expenses Transaction
+
+                            UcCashTransferVM.BookingRid = BookingHeliResultData.wBookingRid;
+                            UcCashTransferVM.LoadData();
                         }
 
                         StatusName = BookingHeliResultData.wBookingStatus;
@@ -1444,6 +1480,10 @@ namespace CRM.Booking.ViewModel {
 
         private void __ucBookingRelatedExpTranLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcBookingRelatedExpTranLstViewModel" + "_" + e.PropertyName);
+        }
+
+        private void __ucCashTransferVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            RaisePropertyChanged("UcCashTransferViewModel" + "_" + e.PropertyName);
         }
 
         private void __ucDocumentLstViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -1814,13 +1854,25 @@ namespace CRM.Booking.ViewModel {
                 //    _rt.pBookingResult.wCancelDt = UCDebitDateVM.wCancelDate;
                 //    _rt.pBookingResult.wCancelDebitDt = UCDebitDateVM.wCancelDebitDate;
                 //}
-                if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus.Equals("CL") || ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus.Equals("UQ")) {
-                    if (ActionBookingHelicopterResultData.pPassengerDetailsResult != null && ActionBookingHelicopterResultData.pPassengerDetailsResult.Count() > 0) {
-                        foreach (SetPassengerDetailsResult _rec in ActionBookingHelicopterResultData.pPassengerDetailsResult) {
-                            if (_rec.wStatus == "A") {
-                                _rec.wPassengerBookingStatus = "CL";
-                            }
+                if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus != "P" && ActionBookingHelicopterResultData.pPassengerDetailsResult?.Length > 0) {
+                    foreach (var item in ActionBookingHelicopterResultData.pPassengerDetailsResult.Where(item => item.wStatus == "A")) {
+                        switch (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus) {
+                            case "CL":
+                            case "UQ":
+                                item.wPassengerBookingStatus = "CL";
+                                break;
+                            case "C": // C狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "C";
+                                break;
+                            case "RF":// RF狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "RF";
+                                break;
+                            default:
+                                break;
                         }
+
                     }
                 }
 
@@ -1862,6 +1914,9 @@ namespace CRM.Booking.ViewModel {
                             UcBookingRelatedExpTranVM.Status = 'A';
                             UcBookingRelatedExpTranVM.LoadData();
                             #endregion Booking Related Expenses Transaction
+
+                            UcCashTransferVM.BookingRid = _rp.wBookingId;
+                            UcCashTransferVM.LoadData();
                         }
                         GeteVoucherRp _eVoucherLst = await Task.Factory.StartNew(() => __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingRid }));
                         if (_eVoucherLst.wRecordCount > 0) {
@@ -2056,6 +2111,18 @@ namespace CRM.Booking.ViewModel {
         #endregion ASYNC CALLS
 
         #region PRIVATE FUNCTIONS
+        private void AddCashTransfer() {
+            if (ActionBookingHelicopterResultData.pBookingResult.RowID > 0) {
+                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = ActionBookingHelicopterResultData.pBookingResult.RowID, wDebitAgentCodeIn = ActionBookingHelicopterResultData.pBookingResult.wDebitAgentCodeIn };
+                ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+                CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
+                UcCashTransferVM.BookingRid = ActionBookingHelicopterResultData.pBookingResult.RowID;
+                UcCashTransferVM.LoadData();
+            } else {
+                ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
+            }
+        }
+
         private void AdditionalDetailsCmd(decimal pHandlingFee = 0, bool pisChangeOrder = false) {
             if (ActionBookingHelicopterResultData == null || ActionBookingHelicopterResultData.pBookingHeliResult == null || ActionBookingHelicopterResultData.pBookingHeliResult.wBookingRid <= 0) {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
@@ -2506,6 +2573,14 @@ namespace CRM.Booking.ViewModel {
             LoadAdditionalExpenseDetails(BookingResultData.RowID);
         }
 
+        private void EditCashTransfer(object pRecord) {
+            GetCashTransferLst_UserControlResult _rec = pRecord as GetCashTransferLst_UserControlResult;
+            ModelBase _param = new ModelBase() { bRowID = _rec.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
+            CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
+            UcCashTransferVM.BookingRid = BookingResultData.RowID;
+            UcCashTransferVM.LoadData();
+        }
+
         private void EditPassengerInfo(object pRecord) {
             //Note : This List contains only 2 elements, first, passenger info data,  and second, its copy of original one that can be used to reset data.
             List<UcPassengerInfoModel> _passengerInfoLst = new List<UcPassengerInfoModel>();
@@ -2519,7 +2594,12 @@ namespace CRM.Booking.ViewModel {
             UcPassengerInfoModel _passengerinfoData = DoSetupPassengerInfoDetails(new UcPassengerInfoModel(), result, false);
             _passengerinfoData.wRouteRid = RouteRID; //ActionBookingHelicopterResultData.pBookingHeliResult.wRouteRid;
             _passengerinfoData.wTicketPrice = UnitPrice;//(decimal)ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt;
-            _passengerinfoData.wDepartDt = result.wTakeOffDt;
+            //處理中狀態，修改了大單的出發日期，客戶資料那裡的出發日期要跟著變化
+            if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "P") {
+                _passengerinfoData.wDepartDt = wDepartDt;
+            } else {
+                _passengerinfoData.wDepartDt = result.wTakeOffDt;
+            }
             _passengerInfoLst.Add(_passengerinfoData);
 
             //Original passenger info data, the second element
@@ -2527,7 +2607,12 @@ namespace CRM.Booking.ViewModel {
             _passengerinfoData = DoSetupPassengerInfoDetails(new UcPassengerInfoModel(), result, false);
             _passengerinfoData.wRouteRid = RouteRID; //ActionBookingHelicopterResultData.pBookingHeliResult.wRouteRid;
             _passengerinfoData.wTicketPrice = UnitPrice;//(decimal)ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt;
-            _passengerinfoData.wDepartDt = result.wTakeOffDt;
+            //處理中狀態，修改了大單的出發日期，客戶資料那裡的出發日期要跟著變化
+            if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "P") {
+                _passengerinfoData.wDepartDt = wDepartDt;
+            } else {
+                _passengerinfoData.wDepartDt = result.wTakeOffDt;
+            }
             _passengerInfoLst.Add(_passengerinfoData);
 
             ModelBase _param = new ModelBase() { bData = new UcPassengerInfoModel(), bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
@@ -3443,16 +3528,17 @@ namespace CRM.Booking.ViewModel {
             ActionBookingHelicopterResultData.pBookingResult.wReqUserRid = 0;
             ActionBookingHelicopterResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
 
-            if (UcStrCounterAndAccountVM.IsEnable) {
-                if ((!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wStaffRequested)) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
-                    string staffSelected = UcStrCounterAndAccountVM.cmbStaffReqText;
-                    var staff = UcStrCounterAndAccountVM.StaffReqLst.FirstOrDefault(obj => obj.wCName == staffSelected);
-                    if (staff != null)
-                        ActionBookingHelicopterResultData.pBookingResult.wReqUserRid = Convert.ToInt64(staff.RowID);
-                }
-            } else {
-                ActionBookingHelicopterResultData.pBookingResult.wReqUserRid = UcStrCounterAndAccountVM.wStaffRequested == "" ? 0 : Convert.ToInt64(UcStrCounterAndAccountVM.wStaffRequested);
-            }
+            //if (UcStrCounterAndAccountVM.IsEnable) {
+            //    if ((!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wStaffRequested)) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
+            //        string staffSelected = UcStrCounterAndAccountVM.cmbStaffReqText;
+            //        var staff = UcStrCounterAndAccountVM.StaffReqLst.FirstOrDefault(obj => obj.wCName == staffSelected);
+            //        if (staff != null)
+            //            ActionBookingHelicopterResultData.pBookingResult.wReqUserRid = Convert.ToInt64(staff.RowID);
+            //    }
+            //} else {
+            //    ActionBookingHelicopterResultData.pBookingResult.wReqUserRid = UcStrCounterAndAccountVM.wStaffRequested == "" ? 0 : Convert.ToInt64(UcStrCounterAndAccountVM.wStaffRequested);
+            //}
+            ActionBookingHelicopterResultData.pBookingResult.wReqUserRid = UcStrCounterAndAccountVM.wStaffRequested == "" ? 0 : Convert.ToInt64(UcStrCounterAndAccountVM.wStaffRequested);
 
             ActionBookingHelicopterResultData.pBookingResult.wAsstBooker = UcStrCounterAndAccountVM.ComboText == null ? "" : UcStrCounterAndAccountVM.ComboText;
             ActionBookingHelicopterResultData.pBookingResult.wAssBookerTel = UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? "" : UcStrCounterAndAccountVM.wAssistantBookerPhn;
@@ -3749,14 +3835,7 @@ namespace CRM.Booking.ViewModel {
                         }
                     }
                 }
-                if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffFollwedText)) {
-                    if (UcStrCounterAndAccountVM.StaffFollLst != null && UcStrCounterAndAccountVM.StaffFollLst.Count > 0) {
-                        if (UcStrCounterAndAccountVM.StaffFollLst.Where(obj => obj.wCName.ToString() == UcStrCounterAndAccountVM.StaffFollwedText.ToString()).FirstOrDefault() == null) {
-                            ShowMessage(DialogType.Caution, string.Format(Lang.msgStaffFollwedError));
-                            return false;
-                        }
-                    }
-                }
+
                 if (!string.IsNullOrEmpty(UcTravelPackageVM.EventCodeText)) {
                     if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0) {
                         if (UcTravelPackageVM.EventCodeLst.Where(obj => obj.Title.ToString() == UcTravelPackageVM.EventCodeText.ToString()).FirstOrDefault() == null) {

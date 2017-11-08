@@ -682,6 +682,22 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                     Show_Detail(pFunctionCd);
                     break;
+                case "AGENT_SUMMARY":
+
+                    if (pActionType == "UPDATE")
+                        if ((string)pParam.bData == "CheckIVR") {
+                            CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
+                                IVRType = IVRType.CHECKING_PWD,
+                                pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                                pUpLvlAgentCodeIn = AgentSummaryData.wUpLvlAgentCodeIn,
+                                pType = AgentSummaryData.wType
+                            });
+                        }
+
+                    break;
+                case "AGENTDTL":
+                    CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    break;
 
 
             }
@@ -989,12 +1005,15 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
 
         private void OnAuthCommand() {
-            CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
-                IVRType = IVRType.CHECKING_PWD,
-                pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                pUpLvlAgentCodeIn = AgentSummaryData.wUpLvlAgentCodeIn,
-                pType = AgentSummaryData.wType
-            });
+            SearchStr = "CheckIVR";
+            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
+
+                bActionType = ActionType.UPDATE,
+                bData = "CheckIVR"
+
+            }, ViewModelCode.AGENT_SUMMARY);
+            SearchStr = "";
+
         }
 
         private void OnEditAgentCommand() {
@@ -1002,12 +1021,12 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             Check_ActionCodeProcess(ActionType.EDIT.ToString(), new EditAgentMessage() {
                 RowId = _data.RowID,
                 pActionType = 'U',
-                bActionType = ActionType.EDIT,
-                Key = "EditAgent"
-            }, ViewModelCode.AGENTLST);
+                bActionType = ActionType.EDIT
+            }, ViewModelCode.AGENTDTL);
         }
 
         private void OnEditAgentExtCommand() {
+
             CreatePopup(typeof(AgentExtView), "", new ModelBase() {
                 bRowID = AgentSummaryData.RowID,
                 bData = AgentSummaryData,

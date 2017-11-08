@@ -23,7 +23,7 @@ namespace RollsMary.Data.Infos.Expense {
             try {
                 using (ExpenseDataContext _dc = new ExpenseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetExpTranCard(pRt.bMainCompNo, pRt.pLineGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pExpCode, pRt.pPrtGrp,
+                    _rtnList = _dc.GetExpTranCard(pRt.bMainCompNo, pRt.pLineGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pExpCode, pRt.pExpCategory, pRt.pPrtGrp,
                         pRt.pYearMth, pRt.pFromDate, pRt.pToDate, pRt.pVoucherNo, pRt.pRoomNo, pRt.pExpGroup, pRt.pExpSite, pRt.pLocationGrp,
                         pRt.pCurrCode, pRt.pCardNo, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
                 }

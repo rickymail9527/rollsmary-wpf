@@ -1954,5 +1954,19 @@ namespace RollsMary.Base.Service {
         }
 
 
+        public async Task<GetMDTeamAnalysisRp> GetMDTeamAnalysis(GetMDTeamAnalysisRt pRt) {
+            GetMDTeamAnalysisRp _rp = new GetMDTeamAnalysisRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDTeamAnalysisAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+
+
     }
 }

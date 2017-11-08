@@ -122,6 +122,10 @@
                                 Header="{x:Static lang:Lang.wSeqNo}" />
                             <GridViewColumn CellTemplate="{StaticResource Template_StoreAgentCodeIn}" Header="{x:Static lang:Lang.txtStoreAgentCodeIn_Display}" />
                             <GridViewColumn
+                                b:GridViewSort.PropertyName="wHandlingFee"
+                                DisplayMemberBinding="{Binding wHandlingFee, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                Header="{x:Static lang:Lang.txtHandlingFee}" />
+                            <GridViewColumn
                                 b:GridViewSort.PropertyName="wCrtDt"
                                 DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
                                 Header="{x:Static lang:Lang.wCrtDt}" />

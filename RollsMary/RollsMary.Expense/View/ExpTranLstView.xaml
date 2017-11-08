@@ -560,10 +560,11 @@
                                                     Header="{x:Static lang:Lang.wAgentCode}" />-->
                                         <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wCName}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCustName}" Header="{x:Static lang:Lang.wCustName}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wVoucherNo}" Header="{x:Static lang:Lang.wVoucherNo}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wVoucherNo}" Header="{x:Static lang:Lang.txtVouId}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wRoomNo}" Header="{x:Static lang:Lang.wRoomNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wExpTypeCode}" Header="{x:Static lang:Lang.wExpTypeCode}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wExpDesc}" Header="{x:Static lang:Lang.wExpDesc}" />
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wExpTypeCode}" Header="{x:Static lang:Lang.wExpTypeCode}" />-->
+                                        <GridViewColumn DisplayMemberBinding="{Binding wExpCategory, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ExpCategoryOptLst.Options}}" Header="{x:Static lang:Lang.wExpTypeCode}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wExpDesc}" Header="{x:Static lang:Lang.global_txtExpType}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wUnit}" Header="{x:Static lang:Lang.wUnit}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.wPrice}" />

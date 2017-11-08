@@ -986,5 +986,57 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CheckRoomNo")]
         GetRoomNoRp CheckRoomNo(GetRoomNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelPackageTypeLst")]
+        GetTravelPackageTypeLstRp GetTravelPackageTypeLst(GetTravelPackageTypeLstRt pRt);
+
+        #region Cash Transfer
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransfer")]
+        GetCashTransferRp GetCashTransfer(GetCashTransferRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferLst")]
+        GetCashTransferLstRp GetCashTransferLst(GetCashTransferLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCashTransfer")]
+        SetCashTransferRp SetCashTransfer(SetCashTransferRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferDtl")]
+        GetCashTransferDtlRp GetCashTransferDtl(GetCashTransferDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferDtlLst")]
+        GetCashTransferDtlLstRp GetCashTransferDtlLst(GetCashTransferDtlLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCashTransferDtl")]
+        SetCashTransferDtlRp SetCashTransferDtl(SetCashTransferDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingByCashTransfer")]
+        GetBookingByCashTransferRp GetBookingByCashTransfer(GetBookingByCashTransferRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ActionCashTransfer")]
+        ActionCashTransferRp ActionCashTransfer(ActionCashTransferRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferLst_UserControl")]
+        GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt);
+        #endregion Cash Transfer
     }
 }

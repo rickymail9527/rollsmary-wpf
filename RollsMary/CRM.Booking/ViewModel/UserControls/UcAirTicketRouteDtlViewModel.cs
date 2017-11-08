@@ -59,6 +59,13 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
+        private bool _isCheckWaiting = false;
+        public bool IsCheckWaiting {
+            get { return _isCheckWaiting; }
+            set {
+                Set(() => IsCheckWaiting, ref _isCheckWaiting, value);
+            }
+        }
         private bool __isVisibileAddFlightBtn;
         public bool IsVisibileAddFlightBtn {
             get { return __isVisibileAddFlightBtn; }
@@ -123,11 +130,13 @@ namespace CRM.Booking.ViewModel.UserControls {
             _airTicketRouteModel.wLine = AirRouteLst.Count + 1;
             _airTicketRouteModel.wIsReturn = 'N';
             _airTicketRouteModel.wStatus = 'A';
+            _airTicketRouteModel.wIsWaiting = 'N';
             _airTicketRouteModel.wTakeOffDt = DateTime.Now;
             _airTicketRouteModel.wArrivalDt = DateTime.Now;
             _airTicketRouteModel.wType = BookingType.AIRTICKET.ToString();
             _airTicketRouteModel.IsVisibleDeleteBtn = AirRouteLst.Count > 1;
             _airTicketRouteModel.IsEnableReturnBtn = AirRouteLst.Count >= 1;
+            _airTicketRouteModel.IsWtAndExpiryDtVisible = false;
             AirRouteLst.Add(_airTicketRouteModel);
         }
 
@@ -214,10 +223,25 @@ namespace CRM.Booking.ViewModel.UserControls {
                         AirRouteLst.Clear();
                     AirRouteLst = new ObservableCollection<UcAirTicketRouteModel>(_ucAirTicketRouteModelList);
                 }
-
             }
         }
         #endregion
 
+        #region isWaiting Checked
+        private ICommand _CheckedCommand;
+        public ICommand CheckedCommand {
+            get {
+                if (_CheckedCommand == null) {
+
+                    _CheckedCommand = new RelayCommand<object>((param) => Checked(param));
+                }
+                return _CheckedCommand;
+            }
+        }
+
+        private void Checked(object pRecord) {
+            IsCheckWaiting = !IsCheckWaiting;
+        }
+        #endregion
     }
 }

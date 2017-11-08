@@ -1959,6 +1959,22 @@ namespace RollsMary.Data.Infos.Telebet {
             }
         }
 
+        public List<GetTelebetTranDtlLst_ByRowIDResult> GetTelebetTranDtlLst_ByRowID(GetTelebetTranDtlLst_ByRowIDRt pRt, ref string pMsg) {
+
+            List<GetTelebetTranDtlLst_ByRowIDResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTelebetTranDtlLst_ByRowID(pRt.pRowID).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetTranDtlLst_ByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         public List<SetTelebetExchangeResult> SetTelebetExchange(SetTelebetExchangeRt pRt, ref int? pErrCode, ref string pMsg, ref string pGuid) {
             List<SetTelebetExchangeResult> _rtn = null;

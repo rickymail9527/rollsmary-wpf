@@ -22,6 +22,9 @@ namespace RollsMary.Data.RequestModels.Expense {
         public string pExpCode { get; set; }
 
         [DataMember]
+        public string pExpCategory { get; set; }
+
+        [DataMember]
         public string pPrtGrp { get; set; }
 
         [DataMember]

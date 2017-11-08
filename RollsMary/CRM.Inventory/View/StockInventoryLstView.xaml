@@ -66,9 +66,9 @@
                                     </StackPanel>
                                     <StackPanel Orientation="Vertical">
                                         <StackPanel Orientation="Horizontal">
-                                            <b:ListViewEx ItemsSource="{Binding StockInventoryLstData}"
+                                            <b:ListViewEx ItemsSource="{Binding StockInventorySummaryLstData}"
                                           SelectionMode="Single" Tag="TagLstData"                                         
-                                          SelectedItem="{Binding StockInventoryLstResult, Mode=TwoWay}"                                          
+                                          SelectedItem="{Binding StockInventorySummaryLstResult, Mode=TwoWay}"                                          
                                           ScrollViewer.VerticalScrollBarVisibility="Visible" 
                                           ScrollViewer.HorizontalScrollBarVisibility="Auto"                                          
                                           ContextMenu="{StaticResource Template_ContextMenu_All}"
@@ -86,9 +86,9 @@
                                                         <GridViewColumn Header="{x:Static lang:Lang.txtCurrentQty}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}"/>
                                                         <GridViewColumn Header="{x:Static lang:Lang.wOriQty}" DisplayMemberBinding="{Binding wOriQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}"/>
                                                         <GridViewColumn Header="{x:Static lang:Lang.wHoldQty}" DisplayMemberBinding="{Binding wOnHoldQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}"/>                                                        
-                                                        <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}"/>
+                                                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}"/>
                                                         <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
-                                                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                                                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>-->
                                                     </GridView>
                                                 </b:ListViewEx.View>
                                             </b:ListViewEx>

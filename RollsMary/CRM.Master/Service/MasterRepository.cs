@@ -1899,5 +1899,44 @@ namespace CRM.Master.Service {
             }
         }
         #endregion
+
+        #region TravelPackageType
+
+        public async Task<GetTravelPackageTypeRp> GetTravelPackageTypeAsync(GetTravelPackageTypeRt GetRt) {
+            GetTravelPackageTypeRp _rtn = new GetTravelPackageTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTravelPackageTypeAsync(GetRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetTravelPackageTypeRp GetTravelPackageType(GetTravelPackageTypeRt GetRt) {
+            GetTravelPackageTypeRp _rtn = new GetTravelPackageTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTravelPackageType(GetRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType pType) {
+            SetTravelPackageTypeRp _rtn = new SetTravelPackageTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetTravelPackageType(pRt, pType);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
     }
 }

@@ -99,6 +99,7 @@
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
     <Compile Include="Global\OptionLst\AgentHabitTypeLst.cs" />
+    <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
@@ -117,6 +118,8 @@
     <Compile Include="Global\OptionLst\Marketing\MDChartSelectTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartWinLossColorOptLst.cs" />
     <Compile Include="Global\OptionLst\MDFilterTypeLst.cs" />
+    <Compile Include="Global\OptionLst\ProductTypeLst.cs" />
+    <Compile Include="Global\OptionLst\SwitchedCommOptLst.cs" />
     <Compile Include="Global\OptionLst\MeetUpReasonOptLst.cs" />
     <Compile Include="Global\OptionLst\PlaceIdentityOptLst.cs" />
     <Compile Include="Global\OptionLst\PlaceManagementTypeLst.cs" />
@@ -691,6 +694,7 @@
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentRollingActionModel.cs" />
     <Compile Include="Models\mCageModel.cs" />
     <Compile Include="Models\mCompanyModel.cs" />
+    <Compile Include="Models\MDTravelMeetUpModel.cs" />
     <Compile Include="Models\MDContactNotesModel.cs" />
     <Compile Include="Models\Operate\OpRefNoModel.cs" />
     <Compile Include="Models\PhoneMappingDataModel.cs" />
@@ -993,11 +997,13 @@
     <Resource Include="Resources\Images\Marketing\icon_md_next_over.png" />
     <Resource Include="Resources\Images\Marketing\icon_md_previous.png" />
     <Resource Include="Resources\Images\Marketing\icon_md_previous_over.png" />
-	<Resource Include="Resources\Images\Marketing\fa-ticket.png" />
+    <Resource Include="Resources\Images\Marketing\fa-ticket.png" />
     <Resource Include="Resources\Images\Marketing\fa_arrow_right.png" />
     <Resource Include="Resources\Images\Marketing\fa_child.png" />
     <Resource Include="Resources\Images\Marketing\fa_hotel.png" />
     <Resource Include="Resources\Images\Marketing\fa_map_marker.png" />
+    <Resource Include="Resources\Images\Marketing\icon_md_info.png" />
+    <Resource Include="Resources\Images\Marketing\icon_md_phone.png" />
     <Resource Include="Resources\Fonts\fre3of9x.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>

@@ -81,6 +81,8 @@ namespace CRM.Master.ViewModel {
                 SimpleIoc.Default.Register<ServiceCounterLogBookLstViewModel>();
                 SimpleIoc.Default.Register<ServiceCounterLogBookDtlViewModel>();
                 SimpleIoc.Default.Register<ServiceCounterRelativeToLogDtlViewModel>();
+                SimpleIoc.Default.Register<TravelPackageTypeLstViewModel>();
+                SimpleIoc.Default.Register<TravelPackageTypeDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<IMasterRepository, MasterRepository>();
                 SimpleIoc.Default.Register<VoucherLstViewModel>();
@@ -146,6 +148,8 @@ namespace CRM.Master.ViewModel {
                 SimpleIoc.Default.Register<ServiceCounterLogBookLstViewModel>();
                 SimpleIoc.Default.Register<ServiceCounterLogBookDtlViewModel>();
                 SimpleIoc.Default.Register<ServiceCounterRelativeToLogDtlViewModel>();
+                SimpleIoc.Default.Register<TravelPackageTypeLstViewModel>();
+                SimpleIoc.Default.Register<TravelPackageTypeDtlViewModel>();
             }
 
         }
@@ -623,6 +627,21 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
+        #region TravelPackageType
+        internal static TravelPackageTypeLstViewModel TravelPackageTypeLstViewModelMain(string pKey) {
+            string _key = Func.Get_RealKey<TravelPackageTypeLstViewModel>(pKey);
+            TravelPackageTypeLstViewModel _vm = ServiceLocator.Current.GetInstance<TravelPackageTypeLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        internal static TravelPackageTypeDtlViewModel TravelPackageTypeDtlViewModelMain(string pKey) {
+            string _key = Func.Get_RealKey<TravelPackageTypeDtlViewModel>(pKey);
+            TravelPackageTypeDtlViewModel _vm = ServiceLocator.Current.GetInstance<TravelPackageTypeDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        #endregion
+
 
         #region ServiceCounterLog Setting
         internal static ServiceCounterLogBookLstViewModel ServiceCounterLogBookLstViewModelMain(string pkey) {
@@ -646,6 +665,7 @@ namespace CRM.Master.ViewModel {
             return _vm;
         }
         #endregion
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -711,8 +731,10 @@ namespace CRM.Master.ViewModel {
             SimpleIoc.Default.Unregister<EventCodeLstViewModel>();
             SimpleIoc.Default.Unregister<EventCodeDtlViewModel>();
             SimpleIoc.Default.Unregister<ServiceCounterLogBookLstViewModel>();
-            SimpleIoc.Default.Register<ServiceCounterLogBookDtlViewModel>();
-            SimpleIoc.Default.Register<ServiceCounterRelativeToLogDtlViewModel>();
+            SimpleIoc.Default.Unregister<ServiceCounterLogBookDtlViewModel>();
+            SimpleIoc.Default.Unregister<ServiceCounterRelativeToLogDtlViewModel>();
+            SimpleIoc.Default.Unregister<TravelPackageTypeLstViewModel>();
+            SimpleIoc.Default.Unregister<TravelPackageTypeDtlViewModel>();
         }
     }
 }

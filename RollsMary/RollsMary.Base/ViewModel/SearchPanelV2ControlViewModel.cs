@@ -136,9 +136,14 @@ namespace RollsMary.Base.ViewModel {
         private bool __VisNum = false;
         public bool VisNum { get { return __VisNum; } set { Set(() => VisNum, ref __VisNum, value); } }
 
+        private bool __VisNum_Range = false;
+        public bool VisNum_Range { get { return __VisNum_Range; } set { Set(() => VisNum_Range, ref __VisNum_Range, value); } }
+
         private bool __VisTenk = false;
         public bool VisTenk { get { return __VisTenk; } set { Set(() => VisTenk, ref __VisTenk, value); } }
 
+        private bool __VisTenk_Range = false;
+        public bool VisTenk_Range { get { return __VisTenk_Range; } set { Set(() => VisTenk_Range, ref __VisTenk_Range, value); } }
 
 
         private bool __VisUC_Agent = false;
@@ -245,9 +250,20 @@ namespace RollsMary.Base.ViewModel {
                 case "NUM":
                     VisNum = true;
                     break;
+                case "NUM_RANGE":
+                    VisNum = true;
+                    VisNum_Range = true;
+                    break;
                 case "NUM10K":
                     VisNum = true;
                     VisTenk = true;
+                    break;
+                case "NUM10K_RANGE":
+                    VisNum = true;
+                    VisTenk = true;
+
+                    VisNum_Range = true;
+                    VisTenk_Range = true;
                     break;
                 case "UC_AGENT":
                     VisUC_Agent = true;

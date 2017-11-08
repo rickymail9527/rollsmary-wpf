@@ -626,6 +626,30 @@ namespace RollsMary.TeleBet.Service {
             return _rtn;
         }
 
+        public async Task<GetTelebetTranDtlLst_ByRowIDRp> GetTelebetTranDtlLst_ByRowIDAsync(GetTelebetTranDtlLst_ByRowIDRt pRt) {
+            GetTelebetTranDtlLst_ByRowIDRp _rtn = new GetTelebetTranDtlLst_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetTranDtlLst_ByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetTelebetTranDtlLst_ByRowIDRp GetTelebetTranDtlLst_ByRowID(GetTelebetTranDtlLst_ByRowIDRt pRt) {
+            GetTelebetTranDtlLst_ByRowIDRp _rtn = new GetTelebetTranDtlLst_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTelebetTranDtlLst_ByRowID(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
 
         public async Task<SetTelebetExchangeRp> SetTelebetExchangeAsync(SetTelebetExchangeRt pRt) {
             SetTelebetExchangeRp _rtn = new SetTelebetExchangeRp();

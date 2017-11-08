@@ -465,7 +465,7 @@ namespace CRM.Data.Infos.Booking {
             List<CRM_GetAgentAuthList_ByAgentCode_BookingResult> list = null;
             try {
 
-                using (var dc = new BookingDataContext(connectionString)) {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime();
                     list = dc.CRM_GetAgentAuthList_ByAgentCode_Booking(pRt.pAgentCode, pRt.bLangCd).ToList();
                 }
@@ -4894,6 +4894,28 @@ namespace CRM.Data.Infos.Booking {
                 return XElement.Parse(xmlDocument.InnerXml);
             } else return null;
         }
+
+        private XElement GetXmlForCashTransfer(SetCashTransferResult pRecord) {
+            if (pRecord != null) {
+                XmlDocument xmlDocument = new XmlDocument();
+                XmlNode xmlRootNode = xmlDocument.CreateElement("DataSet");
+                xmlDocument.AppendChild(xmlRootNode);
+                Set_SubAttribute(pRecord, "Record", xmlDocument, xmlRootNode);
+                return XElement.Parse(xmlDocument.InnerXml);
+            } else
+                return null;
+        }
+
+        private XElement GetXMLForCashTransferDtl(List<SetCashTransferDtlResult> pRecord) {
+            if (pRecord != null && pRecord.Count > 0) {
+                XmlDocument xmlDocument = new XmlDocument();
+                XmlNode xmlRootNode = xmlDocument.CreateElement("DataSet");
+                xmlDocument.AppendChild(xmlRootNode);
+                Set_SubAttribute(pRecord, "Record", xmlDocument, xmlRootNode);
+                return XElement.Parse(xmlDocument.InnerXml);
+            } else
+                return null;
+        }
         #endregion GetXmlFor
 
         #endregion
@@ -5210,6 +5232,209 @@ namespace CRM.Data.Infos.Booking {
 
             return list;
         }
+
+        #region Cash Transfer
+        public List<GetCashTransferResult> GetCashTransfer(GetCashTransferRt pRt, ref string pMsg) {
+            List<GetCashTransferResult> _rtnLst = null;
+
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetCashTransfer(pRt.pRowID, pRt.pLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCashTransfer", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCashTransferLstResult> GetCashTransferLst(GetCashTransferLstRt pRt, ref string pMsg) {
+            List<GetCashTransferLstResult> _rtnLst = null;
+
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetCashTransferLst(pRt.pRefNo, pRt.pInAgentCodeIn, pRt.pStatus, pRt.pLangCd, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCashTransferLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetCashTransferResult> SetCashTransfer(SetCashTransferRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetCashTransferResult> _rtnLst = null;
+            long? _cashTransferRid = 0;
+            try {                
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    XElement _xml = null;
+                    string _xmlStr = Transform.ToXML<SetCashTransferResult>(pRt.pLst).InnerXml;
+                    _xml = XElement.Parse(_xmlStr);
+                    _rtnLst = _dc.SetCashTransfer(_xml, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref _cashTransferRid, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetCashTransfer", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCashTransferDtlResult> GetCashTransferDtl(GetCashTransferDtlRt pRt, ref string pMsg) {
+            List<GetCashTransferDtlResult> _rtnLst = null;
+
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetCashTransferDtl(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCashTransferDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCashTransferDtlLstResult> GetCashTransferDtlLst(GetCashTransferDtlLstRt pRt, ref string pMsg) {
+            List<GetCashTransferDtlLstResult> _rtnLst = null;
+
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetCashTransferDtlLst(pRt.pCashTransferRid, pRt.pStatus, pRt.pLangCd, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCashTransferDtlLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetCashTransferDtlResult> SetCashTransferDtl(SetCashTransferDtlRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetCashTransferDtlResult> _rtnLst = null;
+            long? _cashTransferRid = 0;
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    XElement _xml = null;
+                    string _xmlStr = Transform.ToXML<SetCashTransferDtlResult>(pRt.pLst).InnerXml;
+                    _xml = XElement.Parse(_xmlStr);
+                    _rtnLst = _dc.SetCashTransferDtl(_xml, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref _cashTransferRid, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetCashTransferDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetBookingByCashTransferResult> GetBookingByCashTransfer(GetBookingByCashTransferRt pRt, ref string pMsg) {
+            List<GetBookingByCashTransferResult> _rtnLst = null;
+
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetBookingByCashTransfer(pRt.pCrtDt, pRt.pDebitAgentCodeIn, pRt.pLangCd, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBookingByCashTransfer", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<ActionCashTransferResult> ActionCashTransfer(ActionCashTransferRt pRt, ref long? pCashTransferRid, ref int? pErrCode, ref string pMsg) {
+            List<ActionCashTransferResult> result = null;
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXMLCashTransfer = null;
+                    XElement pXMLCashTransferDtl = null;
+
+                    var propertyList = from ps in pRt.GetType().GetProperties()
+                                       where ps.CanWrite
+                                       select ps;
+
+                    foreach (var property in propertyList) {
+                        if (property.GetValue(pRt, null) is SetCashTransferResult) {
+                            pXMLCashTransfer = GetXmlForCashTransfer((SetCashTransferResult)property.GetValue(pRt, null));
+                            continue;
+                        }
+
+                        if (property.GetValue(pRt, null) is List<SetCashTransferDtlResult>) {
+                            pXMLCashTransferDtl = GetXMLForCashTransferDtl((List<SetCashTransferDtlResult>)property.GetValue(pRt, null));
+                            continue;
+                        }
+                    }
+
+                    result = _dc.ActionCashTransfer(pXMLCashTransfer, pXMLCashTransferDtl, pRt.bMainCompNo, pRt.bNonceToken, ref pCashTransferRid, ref pErrCode, ref pMsg).ToList();                    
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return result;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("ActionCashTransfer", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCashTransferLst_UserControlResult> GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt, ref string pMsg) {
+            List<GetCashTransferLst_UserControlResult> _rtnLst = null;
+
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetCashTransferLst_UserControl(pRt.pBookingRid, pRt.pLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCashTransferLst_UserControl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+        #region
+        public List<GetTravelPackageTypeLstResult> GetTravelPackageTypeLst(GetTravelPackageTypeLstRt pRt, ref string pMsg) {
+            List<GetTravelPackageTypeLstResult> list = null;
+            try {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    list = dc.GetTravelPackageTypeLst(pRt.pStatus, pRt.pLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return list;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetTravelPackageTypeLst", e);
+                throw new Exception(e.Message);
+            }
+        }
+        #endregion
     }
 }
 

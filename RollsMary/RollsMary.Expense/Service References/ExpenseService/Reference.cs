@@ -35,6 +35,9 @@ namespace RollsMary.Expense.ExpenseService {
         private string pCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pExpCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pExpCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -114,6 +117,16 @@ namespace RollsMary.Expense.ExpenseService {
             }
             set {
                 this.pCurrCodeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pExpCategory {
+            get {
+                return this.pExpCategoryField;
+            }
+            set {
+                this.pExpCategoryField = value;
             }
         }
         
@@ -5356,6 +5369,9 @@ namespace RollsMary.Expense.ExpenseService {
         private System.Nullable<System.DateTime> wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wExpCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wExpDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5662,6 +5678,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((this.wDateField.Equals(value) != true)) {
                     this.wDateField = value;
                     this.RaisePropertyChanged("wDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wExpCategory {
+            get {
+                return this.wExpCategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wExpCategoryField, value) != true)) {
+                    this.wExpCategoryField = value;
+                    this.RaisePropertyChanged("wExpCategory");
                 }
             }
         }

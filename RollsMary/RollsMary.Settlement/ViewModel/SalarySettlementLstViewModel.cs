@@ -585,7 +585,7 @@ namespace RollsMary.Settlement.ViewModel {
                 GetServiceLogRt _rt = new GetServiceLogRt() { pLocationGrp = "ALL", pYearMth = _spvm.wText1, pLineGrp = LoginInfo.wLineGrp, pAgentCodeIn = "", pProcessName = "spa.SetQueProcsEasyBetSettle" };
                 GetServiceLogRp _u = await __repository.GetServiceLog(_rt);
                 List<GetServiceLogResult> _data = _u.wLst.ToList();
-
+                IsTelebetPrepareEnable = true;
                 if (_data.Count() > 0) {
                     GetServiceLogResult _dataDtl = _data.OrderByDescending(q => q.wStartDateTime).FirstOrDefault();
                     string _startDateTime = "";

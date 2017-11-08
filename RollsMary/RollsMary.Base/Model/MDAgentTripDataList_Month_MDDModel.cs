@@ -16,7 +16,7 @@ namespace RollsMary.Base.Model {
         public string wTripType { get; set; }
         public string wReason { get; set; }
         public string wReasonStr { get; set; }
-
+        public string wTripDateStrForDtl { get; set; }
         public BitmapImage wPhoto { get; set; }
 
         public List<MDAgentTripSubList_Month_MDDModel> MDAgentTripSubList { get; set; }

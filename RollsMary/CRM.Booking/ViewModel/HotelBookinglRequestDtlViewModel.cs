@@ -118,7 +118,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private bool __isOtherReasonVisible;    
+        private bool __isOtherReasonVisible;
         public bool IsOtherReasonVisible {
             get { return __isOtherReasonVisible; }
             set { Set(() => IsOtherReasonVisible, ref __isOtherReasonVisible, value); }
@@ -254,7 +254,7 @@ namespace CRM.Booking.ViewModel {
                 }
                 return __removeAllHotelsCmd;
             }
-        }        
+        }
 
         private ICommand __selectHotelCmd;
         public ICommand SelectHotelCmd {
@@ -727,14 +727,6 @@ namespace CRM.Booking.ViewModel {
                 if (UcStrCounterAndAccountVM.DepartmentLst != null && UcStrCounterAndAccountVM.DepartmentLst.Count > 0) {
                     if (UcStrCounterAndAccountVM.DepartmentLst.Where(obj => obj.Title.ToString() == UcStrCounterAndAccountVM.DeptFollwedCdText.ToString()).FirstOrDefault() == null) {
                         ShowMessage(DialogType.Caution, string.Format(Lang.msgDeptFollwedError));
-                        return false;
-                    }
-                }
-            }
-            if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffFollwedText)) {
-                if (UcStrCounterAndAccountVM.StaffFollLst != null && UcStrCounterAndAccountVM.StaffFollLst.Count > 0) {
-                    if (UcStrCounterAndAccountVM.StaffFollLst.Where(obj => obj.wCName.ToString() == UcStrCounterAndAccountVM.StaffFollwedText.ToString()).FirstOrDefault() == null) {
-                        ShowMessage(DialogType.Caution, string.Format(Lang.msgStaffFollwedError));
                         return false;
                     }
                 }

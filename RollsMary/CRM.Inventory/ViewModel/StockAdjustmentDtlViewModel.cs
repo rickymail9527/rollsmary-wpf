@@ -245,6 +245,7 @@ namespace CRM.Inventory.ViewModel {
                 case "COMPLETE":
                     SelectedAdjustmentStatus = "COMPLETE";
                     Set_CommandEnable(CommandLst.Ext1Command, false);
+                    Set_CommandEnable(CommandLst.Ext2Command, false);
                     Set_CommandEnable(CommandLst.AddCommand, false);
                     break;
             }
@@ -344,7 +345,7 @@ namespace CRM.Inventory.ViewModel {
                 SelectedWarehouse = "0";
                 StockAdjustmentResultData.wAdjustDt = Utils.Now;
                 StockAdjustmentResultData.wRemarks = "";
-
+                IsEnable_Details = true;
             }
             LoadStatus();
             LoadAdjustmentStatus();

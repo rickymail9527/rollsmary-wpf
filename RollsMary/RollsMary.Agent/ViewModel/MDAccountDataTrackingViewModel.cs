@@ -3,6 +3,7 @@ using RollsMary.Base.Model;
 using RollsMary.Base.Model.Messages;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.CRMDashboard;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Base.ViewModel.UserControls.Chart;
 using RollsMary.Base.ViewModel.UserControls.CRMDashboard;
 using RollsMary.Share.Global;
@@ -103,13 +104,24 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        private UcTeamMemberListViewModel _UcTeamMemberListVM;
+        public UcTeamMemberListViewModel UcTeamMemberListVM {
+            get {
+                if (_UcTeamMemberListVM == null) {
+                    _UcTeamMemberListVM = new UcTeamMemberListViewModel() { };
+
+                }
+                return _UcTeamMemberListVM;
+            }
+        }
+
         private UCMDAgentTripListViewModel _UCMDAgentTripListVM;
         public UCMDAgentTripListViewModel UCMDAgentTripListVM {
             get {
                 if (_UCMDAgentTripListVM == null) {
                     _UCMDAgentTripListVM = new UCMDAgentTripListViewModel() {
 
-                    };                  
+                    };
                 }
                 return _UCMDAgentTripListVM;
             }
@@ -169,6 +181,18 @@ namespace RollsMary.Agent.ViewModel {
             UcMDChartTopInfoVM.pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "";
             UcMDChartTopInfoVM.PreLoad();
 
+
+            UcTeamMemberListVM.GetMDTeamAnalysisRt = new Base.BaseService.GetMDTeamAnalysisRt {
+
+                //pYearMth = "",
+                //pUsrRid = 1000001580,
+                //pLineGrp = ""
+
+                pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
+                pUsrRid = SearchPanelVM.UcStaffVM.wRowId,
+                pLineGrp = LoginInfo.wLineGrp
+            };
+
             UCMDAgentListVM.UsrID = (SearchPanelVM.UcStaffVM.wRowId).ToString();
             UCMDNewAssignListVM.UsrID = (SearchPanelVM.UcStaffVM.wRowId).ToString();
             UCMDTransferListVM.UsrID = (SearchPanelVM.UcStaffVM.wRowId).ToString();
@@ -178,6 +202,9 @@ namespace RollsMary.Agent.ViewModel {
             UCMDAgentTripListVM.SearchLstCommand.Execute(null);
             SearchPanelVM.ShowShortSearchPanel();
         }
+
+
+
 
 
         #endregion "private function"c

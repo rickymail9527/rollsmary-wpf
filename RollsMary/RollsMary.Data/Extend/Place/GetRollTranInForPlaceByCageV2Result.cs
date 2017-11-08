@@ -21,5 +21,15 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             get { return __wIsCustomerExist; }
             set { __wIsCustomerExist = value; }
         }
+
+        private string __wAgentCardCode_Display;
+        [DataMember]
+        public string wAgentCardCode_Display {
+            get {
+                __wAgentCardCode_Display = wAgentCode_Display + wCardCode;
+                return __wAgentCardCode_Display;
+            }
+            set { __wAgentCardCode_Display = value; }
+        }
     }
 }
