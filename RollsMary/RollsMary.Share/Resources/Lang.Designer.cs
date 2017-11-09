@@ -23580,9 +23580,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 不包括下線.
         /// </summary>
-        public static string txtEXCLUSE_LINE {
+        public static string txtEXCLUDE_LINE {
             get {
-                return ResourceManager.GetString("txtEXCLUSE_LINE", resourceCulture);
+                return ResourceManager.GetString("txtEXCLUDE_LINE", resourceCulture);
             }
         }
         
