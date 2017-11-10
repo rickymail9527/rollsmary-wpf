@@ -76,8 +76,13 @@
     [wUnqualifiedRid]        BIGINT          CONSTRAINT [DF_eBookingRoom_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     [wBookingRid]            BIGINT          CONSTRAINT [DF_eBookingRoom_wBookingRid] DEFAULT ((0)) NOT NULL,
     [wCheckoutRemarks]       NVARCHAR (500)  NULL,
+    [wUseTravelPkg]          CHAR (1)        DEFAULT ('N') NULL,
     CONSTRAINT [PK_eBookingRoom] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
+
+
 
 
 
@@ -169,4 +174,8 @@ CREATE NONCLUSTERED INDEX [PI_eBookingRoom_03]
 GO
 CREATE NONCLUSTERED INDEX [PI_eBookingRoom_02]
     ON [dbo].[eBookingRoom]([wRoomNo] ASC, [wStatus] ASC, [wStartDate] ASC, [wEndtDate] ASC);
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'是否選擇旅遊套票', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eBookingRoom', @level2type = N'COLUMN', @level2name = N'wUseTravelPkg';
 

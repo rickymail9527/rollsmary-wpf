@@ -12,9 +12,11 @@ namespace RollsMary.Share.Helper.Converters {
                     //Activate
                     case "A":
                     case "P":
+                    case "C":
                         return true;
                     //Terminate
                     case "T":
+                    case "DL":
                     default:
                         return false;
                 }

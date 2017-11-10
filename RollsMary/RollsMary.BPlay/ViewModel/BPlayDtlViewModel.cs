@@ -382,7 +382,7 @@ namespace RollsMary.BPlay.ViewModel {
 
         public bool VisAddCapital { get { return BPlayTranDtlData == null ? false : BPlayTranDtlData.wStatusBPlay == "5" ? true : false; } }
 
-        public bool VisExchangeCurrCode { get { return new int[] { 31, 35 }.Contains(LoginInfo.wCompNo); } }
+        public bool VisExchangeCurrCode { get { return new int[] { 31, 35, 42 }.Contains(LoginInfo.wCompNo); } }
 
         private List<Share.Models.Option> __StatusBPlaySource;
         public List<Share.Models.Option> StatusBPlaySource { get { return __StatusBPlaySource; } set { Set(() => StatusBPlaySource, ref __StatusBPlaySource, value); } }

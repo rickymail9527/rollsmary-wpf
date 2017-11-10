@@ -2,8 +2,6 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Helper;
-using CRM.Share.Service;
-using CRM.Share.ShareService;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -48,7 +46,6 @@ namespace CRM.Booking.ViewModel {
         private DateTime? __fromDebitDtKey = DateTime.MinValue;
         private DateTime? __toDebitDtKey = DateTime.MaxValue;
         private IBookingRepository __repository;
-        private IShareRepository __shareRepository;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<string>> __bookingStatusXMLKeys;
         private long? __expenseSubTypeKey = 0;
@@ -408,7 +405,6 @@ namespace CRM.Booking.ViewModel {
         #region CONSTRUCTOR
         public AdditionalExpensesLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
-            __shareRepository = new ShareRepository();
         }
         #endregion CONSTRUCTOR
 
@@ -708,9 +704,9 @@ namespace CRM.Booking.ViewModel {
                 _expenseSubTypeLst.Add(new Option { Title = string.Empty, Key = "0" });
 
                 if (__expenseTypeKey > 0) {
-                    GetExpenseSubType_ShareRp _u = __shareRepository.GetExpenseSubtype(new GetExpenseSubtype_ShareRt() { wExpenseTypeId = (long)__expenseTypeKey });
+                    GetExpenseSubtypeRp _u = __repository.GetExpenseSubtype(new GetExpenseSubtypeRt() { wExpenseTypeId = (long)__expenseTypeKey });
                     if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                        foreach (GetExpenseSubtypeResult _result in _u.wLst.ToList().OrderBy(obj => obj.wCode)) {
+                        foreach (GetExpenseSubtype_BookingResult _result in _u.wLst.ToList().OrderBy(obj => obj.wCode)) {
                             _expenseSubTypeLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() });
                         }
                     }
@@ -729,10 +725,10 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _expenseTypeLst = new DataList<Option>();
                 _expenseTypeLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetExpenseType_ShareRp _u = __shareRepository.GetExpenseType(new GetExpenseType_ShareRt() { pName = null, pwCode = null, bPageSize = int.MaxValue, pwExpenseCategory = null, pStatus = "A" });
+                GetExpenseTypeRp _u = __repository.GetExpenseType(new GetExpenseTypeRt() { pName = null, pwCode = null, bPageSize = int.MaxValue, pwExpenseCategory = null, pStatus = "A" });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                    foreach (GetExpenseType_ShareResult _result in _u.wLst.OrderBy(obj => obj.wCode)) {
+                    foreach (GetExpenseType_BookingResult _result in _u.wLst.OrderBy(obj => obj.wCode)) {
                         _expenseTypeLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() });
                     }
                 }

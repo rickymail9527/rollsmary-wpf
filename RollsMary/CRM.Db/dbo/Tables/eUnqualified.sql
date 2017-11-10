@@ -24,6 +24,12 @@
 
 
 
+
+
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'預訂類型', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eUnqualified', @level2type = N'COLUMN', @level2name = N'wBookingType';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'相關的預訂記錄', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eUnqualified', @level2type = N'COLUMN', @level2name = N'wBookingRid';
 

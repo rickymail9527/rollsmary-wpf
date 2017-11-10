@@ -1004,6 +1004,8 @@
     <Resource Include="Resources\Images\Marketing\fa_map_marker.png" />
     <Resource Include="Resources\Images\Marketing\icon_md_info.png" />
     <Resource Include="Resources\Images\Marketing\icon_md_phone.png" />
+	<Resource Include="Resources\Images\Marketing\icon_md_clock_dtl.png" />
+    <Resource Include="Resources\Images\Marketing\icon_md_waring_dtl.png" />
     <Resource Include="Resources\Fonts\fre3of9x.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>

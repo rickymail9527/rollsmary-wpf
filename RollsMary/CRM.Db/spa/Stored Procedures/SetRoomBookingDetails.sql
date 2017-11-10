@@ -102,6 +102,7 @@ AS
 				wReqUserRid	BIGINT,
 				wApprovalAgentCodeIn	VARCHAR(14),
 				wOtherReason NVARCHAR(200),
+				wUseTravelPkg CHAR(1),
 				wTravelPkgRid BIGINT,
 				wEventCodeRid BIGINT,
 				wAsstBookerEmail NVARCHAR(50),
@@ -152,6 +153,22 @@ AS
 			IF @pActionType = 'U' AND EXISTS(SELECT 1 FROM dbo.eBookingRoom WHERE RowID = @roomBookingRowId AND wStatus = 'A' AND wBookingStatus != 'P') 
 				AND EXISTS(SELECT 1 FROM #DataSet_SetRoomBookingDetails WHERE RowID = @roomBookingRowId AND wBookingStatus = 'P')
 				THROW 50001, N'無法保存, 不是處理中狀態的訂單不能再修改為處理中, 請退出後再操作.', 1;
+			
+			-- 如果訂單的入住、退房日期被其它用戶修改，不能再保存此單，必須退出后重新操作，否則會導致其他用戶的修改數據被舊數據覆蓋
+			IF @pActionType = 'U' AND EXISTS (SELECT 1 FROM dbo.eBookingRoom WHERE RowID = @roomBookingRowId AND ISNULL(wBookingStatus, 'P') != 'P' AND wStatus = 'A' AND (wStartDate != @startDate OR wEndtDate != @endDate)) 
+			BEGIN
+				DECLARE @sUpdUsrName NVARCHAR(100),
+						@sBookingDt NVARCHAR(100);
+				SELECT  
+					@sUpdUsrName = CONCAT(N'【',u.wCName, '(', u.wUsrId ,')', N'】'),
+					@sBookingDt = CONCAT(N'【', FORMAT(br.wStartDate, 'yyyy-MM-dd'), N'至', FORMAT(br.wEndtDate, 'yyyy-MM-dd'), N'】')
+				FROM  dbo.eBookingRoom br
+				INNER JOIN RollsMary.dbo.mUsr u ON u.RowID = br.wUpdBy
+				WHERE br.RowID = @roomBookingRowId AND br.wStatus = 'A';
+
+				SET @pErrMsg = CONCAT(N'保存失敗！訂單【入住日期】已被', @sUpdUsrName, N'修改為', @sBookingDt,N', 請退出後重新操作.');
+				THROW 50001, @pErrMsg, 1;
+			END
 
             IF @sBeginTranCount = 0
                 BEGIN
@@ -256,6 +273,7 @@ AS
                               wReqUserRid ,
                               wApprovalAgentCodeIn ,
                               wOtherReason ,
+                              wUseTravelPkg ,
                               wTravelPkgRid ,
                               wEventCodeRid ,
                               wAsstBookerEmail ,
@@ -339,6 +357,7 @@ AS
                                     s.wReqUserRid ,
                                     s.wApprovalAgentCodeIn ,
                                     s.wOtherReason ,
+                                    s.wUseTravelPkg,
                                     ISNULL(s.wTravelPkgRid, -1) ,
                                     ISNULL(s.wEventCodeRid, -1) ,
                                     ISNULL(s.wAsstBookerEmail, '') ,
@@ -441,7 +460,7 @@ AS
                             ehr.wRoomSMSSent = tmp.wRoomSMSSent ,
                             ehr.wDisplayAgencyHotel = tmp.wDisplayAgencyHotel ,
                             ehr.wUseAgencyAllotment = tmp.wUseAgencyAllotment ,
-                            ehr.wUpdBy = tmp.wUpdBy ,
+                            ehr.wUpdBy = CASE WHEN tmp.wUpdBy IS NOT NULL AND tmp.wUpdBy > 0 THEN tmp.wUpdBy ELSE ehr.wUpdBy END ,
                             ehr.wUpdDt = dbo.fnUTC8Now() ,
                             ehr.wBookingStatus = tmp.wBookingStatus ,
                             ehr.wUnqualifiedRid = ISNULL(tmp.wUnqualifiedRid, 0) ,
@@ -470,6 +489,7 @@ AS
                             ehr.wReqUserRid = tmp.wReqUserRid ,
                             ehr.wApprovalAgentCodeIn = tmp.wApprovalAgentCodeIn ,
                             ehr.wOtherReason = tmp.wOtherReason ,
+                            ehr.wUseTravelPkg=tmp.wUseTravelPkg,
                             ehr.wTravelPkgRid = ISNULL(tmp.wTravelPkgRid, -1) ,
                             ehr.wEventCodeRid = ISNULL(tmp.wEventCodeRid, -1) ,
                             ehr.wAsstBookerEmail = ISNULL(tmp.wAsstBookerEmail, '') ,
@@ -510,6 +530,52 @@ AS
                                       );
             EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
 
+
+			---- update deposit 中的房間 rowId 到 mary 的射數 wRefRid 中
+			DECLARE @vXMLUpdExp NVARCHAR(MAX) = '' ,
+					@vRefRid BIGINT = 0,
+					@vHotelBookingRid BIGINT = 0,
+					@vRemark nvarchar(500),
+					@vErrCode INT = 0 ,
+					@vErrMsg NVARCHAR(MAX);
+
+			SELECT @vHotelBookingRid = wBookingRid FROM dbo.eBookingHotel WHERE RowID = @sHotelBookingRid;
+			SELECT @vRefRid = e.wRefRid
+				FROM RollsMary.dbo.eExpTran AS e 
+				WHERE e.wExpGroup = 'RCRM' AND e.wExpType = 'I' AND e.wDeductType = 'DC' AND e.wIsDeposit = 'Y' AND e.wBookingRid = @vHotelBookingRid AND e.wRefRid = @pRoomBookingDetailRid;
+
+			SELECT @vRemark = CONCAT(N'預訂按金, 編號: ', SUBSTRING(wRefNo, 0, CASE WHEN CHARINDEX('-', wRefNo) = 0 THEN LEN(wRefNo) + 2
+															  ELSE CHARINDEX('-', wRefNo)
+														 END), '-', FORMAT(@wSeqNo, '000')) FROM dbo.eBooking WHERE RowID = @pBookingRid;
+			IF ISNULL(@vRefRid, 0) = 0
+			BEGIN				
+				SET @vXMLUpdExp = (SELECT e.RowID, e.wCompNo, e.wCageCodeIn, e.wTranNo, e.wDate, e.wCurDateTime, e.wShift, e.wAgentCodeIn, e.wCardCodeIn, e.wCustName, e.wShopName
+									,e.wExpTypeCode, e.wExpTargetCode, e.wExpCode, e.wExpSubCode1, e.wCurCode, e.wRoomNo, e.wRoomCfmCode, e.wRoomBookDt, e.wRoomCheckInDt
+									,e.wRoomDeptDt, e.wNight, e.wUnit, e.wPrice, e.wRoomExpAmt, e.wAmount, e.wExpLocation, e.wVoucherNo, e.wVoucherDt, ISNULL(@vRemark, e.wRemark) AS wRemark
+									,e.wPeriodCodeIn
+									,e.wExpType, e.wExpGroup, e.wDeductType, e.wPrtPage, e.wPrtRow, e.wTotSetAmt, e.wUpdBy, e.wUpdDt, @pRoomBookingDetailRid AS wRefRid
+									,e.wReferId, e.wExpSite, e.wReferUpdBy, e.wEliteCodeIn, e.wSettleInstantTranNo, e.wIsAdj,e.wForeignTranRefNo,e.wFxRateHKD,e.wFxRateRMB,e.wExpDesc
+									,e.wExtUpdBy,e.wInvoiceDateTime_CRM,e.wAmountActual_CRM,e.wCardNo_CRM,e.wAuthorizer_CRM,e.wRequestAgentCodeIn,e.wExpCategory,e.wGuid
+									,e.wIsDeposit,e.wIsDepositDone,e.wProductCategory,e.wProductDetail,e.wBookingRid,e.wBookingActionRid,e.wIsDepositExposed,e.wBookingStatus
+						FROM RollsMary.dbo.eExpTran AS e 
+						 WHERE e.wExpGroup = 'RCRM' AND e.wExpType = 'I' AND e.wDeductType = 'DC' AND e.wIsDeposit = 'Y' AND e.wBookingRid = @vHotelBookingRid AND e.wRefRid = 0
+					FOR XML RAW('Record') , ROOT('DataSet'));
+
+				IF @vXMLUpdExp != ''
+				BEGIN
+					EXEC RollsMary.spa.SetExpTran @pXML = @vXMLUpdExp, -- xml
+						@pActionType = 'U', -- char(1)
+						@pMainCompNo = @pMainCompNo, -- int
+						@pNonceToken = @pNonceToken, -- varchar(64)
+						@pErrCode = @vErrCode OUTPUT, -- int
+						@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+					IF @vErrCode != 0
+						BEGIN
+							SET @pErrMsg = @vErrMsg;
+							THROW 50001, @pErrMsg, 1;
+						END;
+				END;
+			END
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

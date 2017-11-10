@@ -5,6 +5,7 @@ using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
+using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
@@ -400,6 +401,16 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private ICommand __openRelatedCashTransferCommand;
+        public ICommand OpenRelatedCashTransferCommand {
+            get {
+                if (__openRelatedCashTransferCommand == null) {
+                    __openRelatedCashTransferCommand = new RelayCommand(() => OpenRelatedCashTransfer());
+                }
+                return __openRelatedCashTransferCommand;
+            }
+        }
+
         private int __quantity;
         public int Quantity {
             get { return __quantity; }
@@ -592,8 +603,11 @@ namespace CRM.Booking.ViewModel {
 
                 if (PaymentMethod == "GC")
                     IsVisPaymentMethod_GC = Visibility.Visible;
+                else if (PaymentMethod == "DC")
+                    IsVisPaymentMethod_DC = Visibility.Visible;
                 else {
                     IsVisPaymentMethod_GC = Visibility.Collapsed;
+                    IsVisPaymentMethod_DC = Visibility.Collapsed;
                     SelectedGiftReasonCd = "";
                 }
             }
@@ -827,6 +841,12 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => IsVisAddMode, ref __isVisAddMode, value);
             }
+        }
+
+        private Visibility __isVisPaymentMethod_DC = Visibility.Collapsed;
+        public Visibility IsVisPaymentMethod_DC {
+            get { return __isVisPaymentMethod_DC; }
+            set { Set(() => IsVisPaymentMethod_DC, ref __isVisPaymentMethod_DC, value); }
         }
 
         private Visibility _isShowCopy;
@@ -2838,6 +2858,20 @@ namespace CRM.Booking.ViewModel {
                 VoucherLstData.Remove(pRecord);
                 pRecord.wStatus = "T";
                 RemoveVoucherLstData.Add(pRecord);
+            }
+        }
+
+        private void OpenRelatedCashTransfer() {
+            if (BookingResultData.RowID > 0) {
+                GetCashTransferByBookingResult _item = new GetCashTransferByBookingResult() { wOutAgentCodeIn = BookingResultData.wDebitAgentCodeIn, wCrtDt = BookingResultData.wDebitDt };
+                ModelBase _param = new ModelBase() { bData = _item, bFunctionCd = FunctionCd, bRowID = BookingResultData.RowID, bRefNo = "" };
+                CreatePopup(typeof(UcRelatedCashTransferView), "", _param, true);
+                if (!string.IsNullOrEmpty(_param.bRefNo) && ReceiptNo != _param.bRefNo)
+                    ReceiptNo = _param.bRefNo;
+                UcCashTransferVM.BookingRid = BookingResultData.RowID;
+                UcCashTransferVM.LoadData();
+            } else {
+                ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }
         }
 

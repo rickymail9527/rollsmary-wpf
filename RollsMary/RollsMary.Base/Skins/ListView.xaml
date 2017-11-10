@@ -186,7 +186,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
                     <Border BorderThickness="0,0,0,0" BorderBrush="#EFF9FF" Background="#EFF9FF">
-                        <TextBlock x:Name="ContentHeader" Text="{TemplateBinding Content}" Padding="5,5,5,0" Width="{TemplateBinding Width}" TextAlignment="Center" Style="{DynamicResource FontAwesome}"/>
+                        <TextBlock x:Name="ContentHeader" Text="{TemplateBinding Content}" Padding="5,5,5,0" Width="{TemplateBinding Width}" TextAlignment="Center" Style="{DynamicResource FontAwesome}" VerticalAlignment="Bottom"/>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -209,7 +209,7 @@
                                 TextElement.Foreground="#272c2d"
                                 TextElement.FontWeight="Bold"
                                 Margin="5,1"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                VerticalAlignment="Bottom"
                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 RecognizesAccessKey="True" 
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
@@ -385,7 +385,7 @@
                                 TextElement.Foreground="#9b7c47"
                                 TextElement.FontWeight="Bold"
                                 Margin="5,1"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                VerticalAlignment="Bottom"
                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 RecognizesAccessKey="True" 
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>

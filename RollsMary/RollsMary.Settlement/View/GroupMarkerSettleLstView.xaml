@@ -39,9 +39,10 @@
 
         </StackPanel>
 
-        <StackPanel Orientation="Vertical">
-            <AdornerDecorator>
-                <b:ListViewEx ItemsSource="{Binding GetGroupMarkerSettleData}" 
+        <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+                <AdornerDecorator>
+                    <b:ListViewEx ItemsSource="{Binding GetGroupMarkerSettleData}" 
                       ScrollViewer.VerticalScrollBarVisibility="Visible" 
                       ScrollViewer.HorizontalScrollBarVisibility="Auto"
                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
@@ -49,48 +50,48 @@
                        VerticalAlignment="Stretch"
                        SelectedItem="{Binding SelectedGroupMarkerSettleData,Mode=TwoWay}"
                       >
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Button Content="{x:Static lang:Lang.typeRemittanceTran_EXCHANGE_Core}" Command="{Binding Path=DataContext.TradeCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="{x:Static lang:Lang.typeRemittanceTran_EXCHANGE_Core}" Command="{Binding Path=DataContext.TradeCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                         CommandParameter="{Binding}" Visibility="{Binding wStatus, Converter={converters:ComparisonConverter CompareType=Equals},ConverterParameter='O'}"/>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
 
-                            <GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button x:Name="btnDetail" ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button x:Name="btnDetail" ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
                                                     Content="{x:Static lang:Lang.txtDetailInfo}"
                                                     DataContext="{Binding}"
                                                     Command="{Binding DataContext.PopDetail, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
 										            CommandParameter="{Binding}" 
                                                     Visibility="{Binding wGuid, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
 
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtCompany}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" />-->
-                            <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wLocationGrp}" DisplayMemberBinding="{Binding wLocationGrp,  Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationGrpLst.Options}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wYearMth}" DisplayMemberBinding="{Binding wYearMth}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode,  Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wStatus}" >
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:GroupMarkerStatusList.Options}}" 
+                                <!--<GridViewColumn Header="{x:Static lang:Lang.txtCompany}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" />-->
+                                <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.wLocationGrp}" DisplayMemberBinding="{Binding wLocationGrp,  Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationGrpLst.Options}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wYearMth}" DisplayMemberBinding="{Binding wYearMth}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode,  Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wStatus}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:GroupMarkerStatusList.Options}}" 
                                             Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:GroupMarkerStatusList.Options}}" />
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wWinLoss}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.wRealWinLoss}" >
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wWinLoss}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <!--<GridViewColumn Header="{x:Static lang:Lang.wRealWinLoss}" >
                                 <GridViewColumn.CellTemplate >
                                     <DataTemplate>
                                         <TextBox Text="{Binding wRealWinLoss,Converter={StaticResource Amount10kConvertor},  StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle_Text}"
@@ -99,8 +100,8 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
-                            <GridViewColumn Header="{x:Static lang:Lang.wTips_M}" DisplayMemberBinding="{Binding wTips, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.wRealTips}" >
+                                <GridViewColumn Header="{x:Static lang:Lang.wTips_M}" DisplayMemberBinding="{Binding wTips, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <!--<GridViewColumn Header="{x:Static lang:Lang.wRealTips}" >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding wRealTips,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle_Text}"
@@ -109,12 +110,12 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
-                            <GridViewColumn Header="{x:Static lang:Lang.wSettleAmount}" DisplayMemberBinding="{Binding wSettleAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wCompSettleAmt}" DisplayMemberBinding="{Binding wCompSettleAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wGrpSettleAmt}" DisplayMemberBinding="{Binding wGrpSettleAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wSettleAmount}" DisplayMemberBinding="{Binding wSettleAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wCompSettleAmt}" DisplayMemberBinding="{Binding wCompSettleAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wGrpSettleAmt}" DisplayMemberBinding="{Binding wGrpSettleAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
 
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.wExtGrpProfitRate}" >
+                                <!--<GridViewColumn Header="{x:Static lang:Lang.wExtGrpProfitRate}" >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding wExtGrpProfitRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle_Text}"
@@ -124,41 +125,42 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
 
-                            <GridViewColumn Header="{x:Static lang:Lang.wUpdByCName}" DisplayMemberBinding="{Binding wUpdByCName}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAuthorize}" DisplayMemberBinding="{Binding wAuthByCName}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wUpdByCName}" DisplayMemberBinding="{Binding wUpdByCName}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.global_txtAuthorize}" DisplayMemberBinding="{Binding wAuthByCName}" />
 
 
 
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </AdornerDecorator>
-            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtCAPITALTRANG_Dtl}" Style="{StaticResource TextStyle_Data}" Margin="5,10,0,0" />
-            <AdornerDecorator >
-                <b:ListViewEx ItemsSource="{Binding SelectedGroupMarkerSettleDtlData}" 
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </AdornerDecorator>
+                <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+                <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtCAPITALTRANG_Dtl}" Style="{StaticResource TextStyle_Data}" Margin="5,10,0,0" />
+                <AdornerDecorator >
+                    <b:ListViewEx ItemsSource="{Binding SelectedGroupMarkerSettleDtlData}" 
                       ScrollViewer.VerticalScrollBarVisibility="Visible" 
                       ScrollViewer.HorizontalScrollBarVisibility="Auto"
                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}" 
                        b:AdornerBehaviour.Control="{StaticResource Busy2Ctrl}"
                        VerticalAlignment="Stretch"
                       >
-                    <b:ListViewEx.View>
-                        <GridView>
+                        <b:ListViewEx.View>
+                            <GridView>
 
 
-                            <GridViewColumn Header="{x:Static lang:Lang.txtCompany}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode,  Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wWinLoss}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.txtCompany}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode,  Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wWinLoss}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
-                            <GridViewColumn Header="{x:Static lang:Lang.wTips_M}" DisplayMemberBinding="{Binding wTips, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wSettleAmount}" DisplayMemberBinding="{Binding wSettleAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wCompSettleAmt}" DisplayMemberBinding="{Binding wCompSettleAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wGrpSettleAmt}" DisplayMemberBinding="{Binding wGrpSettleAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wExtGrpProfitRate}" DisplayMemberBinding="{Binding wExtGrpProfitRate,  StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wTips_M}" DisplayMemberBinding="{Binding wTips, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wSettleAmount}" DisplayMemberBinding="{Binding wSettleAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wCompSettleAmt}" DisplayMemberBinding="{Binding wCompSettleAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wGrpSettleAmt}" DisplayMemberBinding="{Binding wGrpSettleAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wExtGrpProfitRate}" DisplayMemberBinding="{Binding wExtGrpProfitRate,  StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT}}" />
 
 
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.wExtGrpProfitRate}" >
+                                <!--<GridViewColumn Header="{x:Static lang:Lang.wExtGrpProfitRate}" >
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox Text="{Binding wExtGrpProfitRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle_Text}"
@@ -170,11 +172,11 @@
 
 
 
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </AdornerDecorator>
-        </StackPanel>
-
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </AdornerDecorator>
+            </StackPanel>
+        </ScrollViewer>
     </DockPanel>
 </local:BaseCore>

@@ -261,5 +261,38 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return Json(_rp);
         }
+
+        // 1.7
+        [HttpPost]
+        public JsonResult<GetRptRollingSumRp> GetRptRollingSum([FromBody] GetRptRollingSumRt pRt) {
+            GetRptRollingSumRp _rp = new GetRptRollingSumRp();
+
+            if (pRt.pStartDate == null || pRt.pEndDate == null) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    _rp.wLst = new List<RptRollingSumModel>();
+                    List<SUNMD_GetRptRollingSumResult> _lst = new List<SUNMD_GetRptRollingSumResult>();
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _lst = _dc.SUNMD_GetRptRollingSum(pRt.pStartDate, pRt.pEndDate).ToList();
+                    }
+                    if (_lst.Any()) {
+                        _lst.ForEach(e => _rp.wLst.Add(e.CastWithPropertyNames<RptRollingSumModel>()));
+                    }
+                    _rp.wCode = 0;
+                    _rp.wSuccess = true;
+                    _rp.wMessage = "";
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
     }
 }

@@ -522,13 +522,48 @@ namespace RollsMary.Base.BaseService {
     public partial class GetMDAgentTripDtlList_Month_MDDRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pCurrDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Base.BaseService.GetMDAgentTripList_Month_MDDResult[] pLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> pCurrDate {
@@ -539,6 +574,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.pCurrDateField.Equals(value) != true)) {
                     this.pCurrDateField = value;
                     this.RaisePropertyChanged("pCurrDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLineGrp {
+            get {
+                return this.pLineGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
+                    this.pLineGrpField = value;
+                    this.RaisePropertyChanged("pLineGrp");
                 }
             }
         }

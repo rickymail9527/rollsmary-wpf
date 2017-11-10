@@ -708,6 +708,8 @@ namespace CRM.Booking.Service {
 
         GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt);
 
+        GetCashTransferByBookingRp GetCashTransferByBooking(GetCashTransferByBookingRt pRt);
+
         ActionCashTransferRp ActionCashTransfer(ActionCashTransferRt pRt);
 
         Task<GetCashTransferRp> GetCashTransferAsync(GetCashTransferRt pRt);
@@ -727,6 +729,8 @@ namespace CRM.Booking.Service {
         Task<ActionCashTransferRp> ActionCashTransferAsync(ActionCashTransferRt pRt);
 
         Task<GetCashTransferLst_UserControlRp> GetCashTransferLst_UserControlAsync(GetCashTransferLst_UserControlRt pRt);
+
+        Task<GetCashTransferByBookingRp> GetCashTransferByBookingAsync(GetCashTransferByBookingRt pRt);
         #endregion Cash Transfer
 
         #region TravelPackageTypeLst
@@ -736,5 +740,11 @@ namespace CRM.Booking.Service {
         GetTravelPackageTypeLstRp GetTravelPackageTypeLst(GetTravelPackageTypeLstRt GetTravelPackageTypeRt);
 
         #endregion 
+
+        #region Spa
+
+        GetSpaListRp GetSpaList(GetSpaListRt pGetSpaListRt);
+
+        #endregion
     }
 }

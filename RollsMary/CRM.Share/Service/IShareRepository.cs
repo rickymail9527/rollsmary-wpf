@@ -5,21 +5,6 @@ using System.Threading.Tasks;
 namespace CRM.Share.Service {
 
     public interface IShareRepository {
-        #region ExpenseType
-
-        Task<GetExpenseType_ShareRp> GetExpenseTypeAsync(GetExpenseType_ShareRt GetVoucherRt);
-
-        GetExpenseType_ShareRp GetExpenseType(GetExpenseType_ShareRt GetExpenseTypeRt);
-
-        #endregion ExpenseType
-
-        #region ExpenseSubType
-
-        Task<GetExpenseSubType_ShareRp> GetExpenseSubtypeAsync(GetExpenseSubtype_ShareRt GetExpenseSubtypeRt);
-
-        GetExpenseSubType_ShareRp GetExpenseSubtype(GetExpenseSubtype_ShareRt GetExpenseSubtypeRt);
-
-        #endregion ExpenseSubType
 
         #region Route
 
@@ -121,8 +106,6 @@ namespace CRM.Share.Service {
 
         GetAgentAuthListDtl_ByAgentCodeIn_ShareRp GetAgentAuthListDtl_ByAgentCodeIn(GetAgentAuthListDtl_ByAgentCodeIn_ShareRt pRt);
 
-        CRM_GetAgentAuthList_ByAgentCode_ShareRp CRM_GetAgentAuthList_ByAgentCode(CRM_GetAgentAuthList_ByAgentCode_ShareRt pRt);
-
         #endregion
 
         #region Service Counter Dept users
@@ -199,10 +182,6 @@ namespace CRM.Share.Service {
 
         GetRestaurantSettingByName_ShareRp GetRestaurantSettingByName(GetRestaurantSettingByName_ShareRt pGetRestaurantSettingByNameRt);
 
-        GetRestaurantSettings_ShareRp GetRestaurantSetting(GetRestaurantSettings_ShareRt pGetRestaurantSettingsRt);
-
-        Task<GetRestaurantSettings_ShareRp> GetRestaurantSettingAsync(GetRestaurantSettings_ShareRt pGetRestaurantSettingsRt);
-
         #endregion
 
         #region Account Owner/Authorizer
@@ -233,12 +212,6 @@ namespace CRM.Share.Service {
         GetAgentSMSPreferenceRp GetAgentSMSPreference(GetAgentSMSPreferenceRt pRt);
         #endregion
 
-        #region Spa
-
-        GetSpaList_ShareRp GetSpaList(GetSpaList_ShareRt pGetSpaListRt);
-
-        #endregion
-
         #region Event Code
 
         Task<GetEventCodeList_ShareRp> GetEventCodeListAsync(GetEventCodeList_ShareRt pRt);
@@ -252,14 +225,6 @@ namespace CRM.Share.Service {
         GetDocumentByRefTable_ShareRp GetDocumentByRefTable(GetDocumentByRefTable_ShareRt pRt);
 
         Task<GetDocumentByRefTable_ShareRp> GetDocumentByRefTableAsync(GetDocumentByRefTable_ShareRt pRt);
-
-        #endregion
-
-        #region Travel Agency
-
-        Task<GetTravelAgencyListForShare_ShareRp> GetTravelAgencyListForShareAsync(GetTravelAgencyList_ShareRt pRt);
-
-        GetTravelAgencyListForShare_ShareRp GetTravelAgencyListForShare(GetTravelAgencyList_ShareRt pRt);
 
         #endregion
 

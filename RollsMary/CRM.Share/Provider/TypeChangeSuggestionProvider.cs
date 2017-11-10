@@ -15,9 +15,15 @@ namespace CRM.Share.Provider {
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return TypeList;
-            return TypeList
-                    .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || dp.Key.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
-                    .ToList();
+
+            if (TypeList != null) {
+                return TypeList
+                  .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || dp.Key.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
+                  .ToList();
+            } else {
+                return TypeList = new List<Option>();
+            }
+
         }
 
         public IEnumerable<Option> TypeList { get; set; }

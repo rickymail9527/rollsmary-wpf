@@ -16,10 +16,24 @@ namespace RollsMary.Base.Model {
         public string wTripType { get; set; }
         public string wReason { get; set; }
         public string wReasonStr { get; set; }
+
+        public bool VisReason_H { get; set; }
+
+        public bool VisReason_L { get; set; }
+
+        public bool VisReason_N { get; set; }
         public string wTripDateStrForDtl { get; set; }
         public BitmapImage wPhoto { get; set; }
 
-        public List<MDAgentTripSubList_Month_MDDModel> MDAgentTripSubList { get; set; }
+        public string wTripTitleLstStr { get; set; }
+
+        public string wTripDateLstStr { get; set; }
+
+        public string wTripTypeLstStr { get; set; }
+        public string wTripDateStrForDtlLstStr { get; set; }
+        public List<long> wTripRIDLst { get; set; }
+
+        public List<MDAgentTripSubTtlModel> MDAgentTripSubTtlList { get; set; }
 
         private bool _IsShowSubAgentTrip = false;
         public bool IsShowSubAgentTrip {

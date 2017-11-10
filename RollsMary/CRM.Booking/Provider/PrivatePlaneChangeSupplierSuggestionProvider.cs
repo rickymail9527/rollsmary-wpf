@@ -16,9 +16,14 @@ namespace CRM.Booking.Provider {
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return Supplier;
 
-            return Supplier
+            if (Supplier != null) {
+                return Supplier
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
+            } else {
+                return Supplier = new List<Option>();
+            }
+
         }
 
         public IEnumerable<Option> Supplier { get; set; }

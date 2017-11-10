@@ -7448,11 +7448,28 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUN_GetCompCommDrinkDtlByAgentResult> SUN_GetCompCommDrinkDtlByAgent(SUN_GetCompCommDrinkDtlByAgentRt pRt, ref string pMsg) {
             List<SUN_GetCompCommDrinkDtlByAgentResult> _rtnList = new List<SUN_GetCompCommDrinkDtlByAgentResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _dc.CommandTimeout = 180;
-                    _rtnList = _dc.SUN_GetCompCommDrinkDtlByAgent(pRt.company_no, pRt.yearmth, pRt.agent_codein, pRt.dnagent_codein, pRt.select_type, pRt.currency_code, pRt.locationgrp).ToList();
-                    pMsg = "OK";
+
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+
+                    //Call Month end sp to calculate
+
+                    int? ErrCode = 0;
+                    //string _yearMth = "";
+                    if (string.IsNullOrEmpty(pRt.yearmth)) {
+                        GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
+                        //_yearMth = _compShift.wYear + _compShift.wMonth;
+                        pRt.yearmth = _compShift.wYear + _compShift.wMonth;
+                    }
+
+                    MthEndInfoGenerate(pRt.yearmth, pRt.agent_codein, 1000000000, ref ErrCode, ref pMsg);
+                    if (pMsg == "OK") {
+                        _dc.CommandTimeout = 180;
+                        pMsg = "";
+                        _rtnList = _dc.SUN_GetCompCommDrinkDtlByAgent(pRt.company_no, pRt.yearmth, pRt.agent_codein, pRt.dnagent_codein, pRt.select_type, pRt.currency_code, pRt.locationgrp).ToList();
+                        pMsg = "OK";
+                    }
                 }
+
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SUN_GetCompCommDrinkDtlByAgent", _ex);
@@ -8361,7 +8378,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     string _pXmlLimoOrderDtlStr = Transform.ToXML<LIMO_SetProcessLimoOrderDtlModel>(pRt.wLimoOrderDtlLst).InnerXml;
                     _pXml = XElement.Parse(_pXmlStr);
                     _pXmlLimoOrderDtl = XElement.Parse(_pXmlLimoOrderDtlStr);
-                    _rtn = _dc.LIMO_SetProcessLimoOrder(_pXml, _pXmlLimoOrderDtl,0, pRt.wMainCompNo, "", ref _errCode, ref pMsg);
+                    _rtn = _dc.LIMO_SetProcessLimoOrder(_pXml, _pXmlLimoOrderDtl, 0, pRt.wMainCompNo, "", ref _errCode, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg)) {
                         pMsg = "OK";
                     }

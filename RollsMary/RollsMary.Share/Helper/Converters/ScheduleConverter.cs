@@ -40,7 +40,7 @@ namespace RollsMary.Share.Helper.Converters {
                 if (_status == "L") {
                     return "#F5A623";  //橙色
                 } else if (_status == "H") {
-                    return "#D0021B";  //紅色
+                    return "#D0001A";  //紅色
                 } else if (_status == "N") {
                     return "#E5E5E5";  //灰色
                 } else {
@@ -109,6 +109,10 @@ namespace RollsMary.Share.Helper.Converters {
                     return Lang.wIsTourGuide;
                 } else if (_type.Contains("ETRAINOP")) {
                     return Lang.wVehicle + Lang.global_btnBook;
+                } else if (_type.Contains("CUSTWINLOSSTRAN")) {
+                    return Lang.txtPlayRecord;
+
+
                 }
             } else if (_param == "MD_APPOINTMENT_STATUS_TO_TOOLTIP") {
                 string _status = (value ?? "").ToString();
@@ -247,6 +251,16 @@ namespace RollsMary.Share.Helper.Converters {
                             return "\uf1ae";//  return @"/RollsMary.Share;Component/Resources/images/Marketing/fa_child.png";
                         default:
                             break;
+                    }
+                } else if (_type.Contains("CUSTWINLOSSTRAN")) {
+                    switch (_param) {
+                        case "TITLE1_IMAGE":
+                            //地點icon
+                            return "\uf041";
+                        case "TITLE2_IMAGE":
+                            //人頭icon
+                            return "\uf1ae";
+
                     }
                 }
             } else if (_param.Contains("_VISLINE")) {

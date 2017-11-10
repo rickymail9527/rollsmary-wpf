@@ -16,8 +16,11 @@
     [wUpdBy]       BIGINT          NOT NULL,
     [wCurrCode]    VARCHAR (6)     NULL,
     [wPrice]       NUMERIC (18, 4) CONSTRAINT [DF_eUpdateFerryAndHeliCost_wPrice] DEFAULT ((0)) NOT NULL,
+    [wRebatePrice] NUMERIC (18, 4) DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eUpdateFerryAndHeliCost] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

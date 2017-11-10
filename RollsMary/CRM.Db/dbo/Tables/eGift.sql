@@ -41,3 +41,17 @@
 
 
 
+
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Corresponding RowID of the data table record', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eGift', @level2type = N'COLUMN', @level2name = N'wRefTableRid';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Corresponding data table name', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eGift', @level2type = N'COLUMN', @level2name = N'wRefTableName';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Corresponding RowID of the booking record', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eGift', @level2type = N'COLUMN', @level2name = N'wRefBookingRid';
+

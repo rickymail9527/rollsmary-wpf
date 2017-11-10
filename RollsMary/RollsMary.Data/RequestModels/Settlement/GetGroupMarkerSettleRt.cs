@@ -1,9 +1,8 @@
-﻿using RollsMary.Share.Models;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.Settlement {
     [DataContract]
-    public class GetGroupMarkerSettleRt : BaseRt {
+    public class GetGroupMarkerSettleRt : BaseListRt {
         [DataMember]
         public string pAgentCodeIn { get; set; }
 

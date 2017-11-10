@@ -11,5 +11,17 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public List<SetCashTransferDtlResult> pCashTransferDtlResult { get; set; }
+
+        [DataMember]
+        public int pCompNo { get; set; }
+
+        [DataMember]
+        public long? pAuthBy { get; set; }
+
+        [DataMember]
+        public string pType { get; set; }
+
+        [DataMember]
+        public string pRemark { get; set; }
     }
 }

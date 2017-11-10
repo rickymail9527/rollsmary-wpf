@@ -1136,6 +1136,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 SettlementInfo _info = new SettlementInfo();
                 _rp.wLst = _info.GetGroupMarkerSettle(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Source ?? "") + (_msg ?? "");

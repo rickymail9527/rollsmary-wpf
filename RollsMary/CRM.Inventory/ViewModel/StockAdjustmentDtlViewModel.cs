@@ -163,6 +163,14 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private bool __IsEnable_Warehouse;
+        public bool IsEnable_Warehouse {
+            get { return __IsEnable_Warehouse; }
+            set {
+                Set(() => IsEnable_Warehouse, ref __IsEnable_Warehouse, value);
+            }
+        }
+
         private Visibility __IsVisEditMode;
         public Visibility IsVisEditMode {
             get { return __IsVisEditMode; }
@@ -323,8 +331,8 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
-
+            //Set_CommandEnable(CommandLst.SaveCommand, true);            
+            IsEnable_Warehouse = true;
             IsVisEditMode = Visibility.Collapsed;
 
             StockAdjustmentResultData = new GetStockAdjustmentResult();
@@ -346,6 +354,7 @@ namespace CRM.Inventory.ViewModel {
                 StockAdjustmentResultData.wAdjustDt = Utils.Now;
                 StockAdjustmentResultData.wRemarks = "";
                 IsEnable_Details = true;
+                IsEnable_Warehouse = true;
             }
             LoadStatus();
             LoadAdjustmentStatus();
@@ -426,6 +435,10 @@ namespace CRM.Inventory.ViewModel {
                     StockAdjustmentDtlLstData.Clear();
 
                 __UcPagerVM.RecordCount = 0;
+            }
+
+            if (StockAdjustmentDtlLstData != null && StockAdjustmentDtlLstData.Count() > 0) {
+                IsEnable_Warehouse = false;
             }
 
             this.IsBusy = false;

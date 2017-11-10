@@ -135,6 +135,8 @@ BEGIN
 										DEFAULT ( 'P' ) ,
 			  wOtherReason NVARCHAR(200) NULL
 										 DEFAULT ( '' ) ,
+              wUseTravelPkg CHAR(1)NULL
+										 DEFAULT ( 'N' ) ,
 			  wTravelPkgRid BIGINT NULL
 								   DEFAULT ( ( -1) ) ,
 			  wEventCodeRid BIGINT NULL
@@ -225,6 +227,7 @@ BEGIN
 				  wApprovalAgentCodeIn ,
 				  wBookingStatus ,
 				  wOtherReason ,
+				  wUseTravelPkg,
 				  wTravelPkgRid ,
 				  wEventCodeRid ,
 				  wAsstBookerEmail ,
@@ -303,6 +306,7 @@ BEGIN
 							b.value('@wApprovalAgentCodeIn[1]', 'varchar(14)') AS wApprovalAgentCodeIn,
 							b.value('@wBookingStatus[1]', 'varchar(5)') AS wBookingStatus,
 							b.value('@wOtherReason[1]', 'nvarchar(200)') AS wOtherReason,
+							b.value('@wUseTravelPkg[1]', 'char(1)') AS wUseTravelPkg,
 							b.value('@wTravelPkgRid[1]', 'bigint') AS wTravelPkgRid,
 							b.value('@wEventCodeRid[1]', 'bigint') AS wEventCodeRid,
 							b.value('@wAsstBookerEmail[1]', 'nvarchar(50)') AS wAsstBookerEmail,
@@ -398,28 +402,31 @@ BEGIN
 				);
 		SELECT @sOldBookingStatus = wBookingStatus FROM dbo.eBookingRoom WHERE RowID = @pRoomBookingDetailRid;
 		SELECT	@sBookingStatus = wBookingStatus, @sUseAgencyAlloment = wUseAgencyAllotment, @sUseExtraAllotment = wUseExtraAllotment FROM @tbl WHERE RowID = @pRoomBookingDetailRid;
-		SELECT @sHasAlloment = COUNT(1) FROM @tbl AS t 
-			INNER JOIN dbo.eAllotmentHotel AS ah ON t.wHotelRid = ah.wHotelRid AND t.wHotelRoomRid = ah.wRoomRid
-			INNER JOIN dbo.eAllotmentHotelDtl AS ahd ON ah.RowID = ahd.wAllotmentHotelRid
-			INNER JOIN dbo.mAllotmentGroupDtl AS agd ON ahd.wAllotmentGroupRid = agd.wAllotmentGroupRid AND agd.wCounterRid = t.wDebitCounterRid
-			WHERE t.wUseAgencyAllotment = 'N' AND t.RowID = @pRoomBookingDetailRid;
-
-		IF @sUseAgencyAlloment = 'N' AND @sHasAlloment = 0
-			THROW 50001, N'選擇的扣數場館沒有相應的房額，請確認', 1;
-
-		IF @sUseAgencyAlloment = 'N' AND @sHasAlloment > 0
+		-- P状态下不Check房额
+		IF @sBookingStatus != 'P'
 		BEGIN
-			SET @sHasAlloment = 0;
 			SELECT @sHasAlloment = COUNT(1) FROM @tbl AS t 
-				INNER JOIN dbo.eAllotmentHotelDaily AS ahd ON t.wAllotmentGroupRid = ahd.wAllotmentGroupRid AND ahd.wRoomRid = t.wHotelRoomRid
-					AND ahd.wDate >= t.wStartDate
-					AND ahd.wDate <= t.wEndtDate
-					AND ahd.wStatus = 'A'
-				WHERE t.wUseExtraAllotment = 'N' AND t.RowID = @pRoomBookingDetailRid;
-			IF @sUseExtraAllotment = 'N' AND @sHasAlloment = 0
-				THROW 50001, N'沒有足夠房額', 1;
-		END
+				INNER JOIN dbo.eAllotmentHotel AS ah ON t.wHotelRid = ah.wHotelRid AND t.wHotelRoomRid = ah.wRoomRid
+				INNER JOIN dbo.eAllotmentHotelDtl AS ahd ON ah.RowID = ahd.wAllotmentHotelRid
+				INNER JOIN dbo.mAllotmentGroupDtl AS agd ON ahd.wAllotmentGroupRid = agd.wAllotmentGroupRid AND agd.wCounterRid = t.wDebitCounterRid
+				WHERE t.wUseAgencyAllotment = 'N' AND t.RowID = @pRoomBookingDetailRid;
+					
+			IF @sUseAgencyAlloment = 'N' AND @sHasAlloment = 0
+				THROW 50001, N'選擇的扣數場館沒有相應的房額，請確認', 1;
 
+			IF @sUseAgencyAlloment = 'N' AND @sHasAlloment > 0
+			BEGIN
+				SET @sHasAlloment = 0;
+				SELECT @sHasAlloment = COUNT(1) FROM @tbl AS t 
+					INNER JOIN dbo.eAllotmentHotelDaily AS ahd ON t.wAllotmentGroupRid = ahd.wAllotmentGroupRid AND ahd.wRoomRid = t.wHotelRoomRid
+						AND ahd.wDate >= t.wStartDate
+						AND ahd.wDate <= t.wEndtDate
+						AND ahd.wStatus = 'A'
+					WHERE t.wUseExtraAllotment = 'N' AND t.RowID = @pRoomBookingDetailRid;
+				IF @sUseExtraAllotment = 'N' AND @sHasAlloment = 0
+					THROW 50001, N'沒有足夠房額', 1;
+			END
+		END
 		UPDATE	@tblCheckIn	SET	wBookingStatus = @sBookingStatus, wRoomBookingRid = @pRoomBookingDetailRid;
 
 		SET @sXMLHotelCheckIn = ( SELECT	*
@@ -467,11 +474,17 @@ BEGIN
 				)
 			SET @sInsertCheckInFirst = 'Y';
 
+		--由於按金插入數據的時候拿不到 hotel 的資料，所以此處需要用此參數傳值到 setBooking -- navin  -- 2017-11-03
+		SELECT TOP 1 @pBookingRid = wHotelBookingRid FROM @tbl;
+
 		IF @pXMLBooking IS NOT NULL
 			EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 
 		IF @sInsertCheckInFirst = 'Y'
 			EXEC [spa].[SetHotelCheckIn] @sXMLHotelCheckIn, @pActionType, @pMainCompNo, @pNonceToken, @pResetAllotment, 'N', @pRoomBookingDetailRid,
+				@pErrCode OUTPUT, @pErrMsg OUTPUT;
+		IF @pXMLPassengerDetail IS NOT NULL AND @pActionType != 'I' AND ISNULL(@pRoomBookingDetailRid, -1) > 0
+			EXEC [spa].[SetPassengerDetailsRoomBooking] @pXMLPassengerDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pRoomBookingDetailRid, 0, 0,
 				@pErrCode OUTPUT, @pErrMsg OUTPUT;
 		IF @pXMLRoomBookingDetail IS NOT NULL
 			EXEC [spa].[SetRoomBookingDetails] @pXMLRoomBookingDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid,
@@ -483,10 +496,10 @@ BEGIN
 															  ELSE CHARINDEX('-', wRefNo)
 														 END), '-', FORMAT(@pSeqNo, '000'))
 			WHERE	RowID = @pBookingRid;
-				
-		IF @pXMLPassengerDetail IS NOT NULL
+		
+		IF @pXMLPassengerDetail IS NOT NULL AND @pActionType = 'I'
 			EXEC [spa].[SetPassengerDetailsRoomBooking] @pXMLPassengerDetail, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pRoomBookingDetailRid, 0, 0,
-				@pErrCode OUTPUT, @pErrMsg OUTPUT;
+				@pErrCode OUTPUT, @pErrMsg OUTPUT;				
 		IF @pXMLPassengerTravelDoc IS NOT NULL
 			EXEC [spa].[SetPassengerTravelDocRoomBooking] @pXMLPassengerTravelDoc, 'I', @pMainCompNo, @pNonceToken, 'N', @pRoomBookingDetailRid,
 				@pErrCode OUTPUT, @pErrMsg OUTPUT;
@@ -498,31 +511,41 @@ BEGIN
 			
 		SET @pRoomBookingId = @pRoomBookingDetailRid;
 
-				--- Need to call below procedue to update amount in rolls mary
-				/*EXEC PROCEDURE [apiSet].[CRM_SetExpTran]
-				 @pRowID			BIGINT,				-- ACS RowID
-				 @pCRMRefSysId		VARCHAR(40),		-- CRM Record ID
-				 @pCompNo			INT,
-				 @pAgentCodeIn		VARCHAR(14),
-				 @pCustName			NVARCHAR(30),
-				 @pExpenseDateTime	DATETIME2(7),
-				 @pInvoiceDatetime	DATETIME2(7),
-				 @pExpType			VARCHAR(2),
-				 @pRoomNo			VARCHAR(200),
-				 @pUnit				INT,
-				 @pPrice			NUMERIC(18,4),
-				 @pExpDesc			NVARCHAR(200),
-				 @pAmount			NUMERIC(18,4),
-				 @pAmountActual_CRM	NUMERIC(18,4),		-- CRM Actual expense Amount
-				 @pVoucherNo		NVARCHAR(400),
-				 @pCardNo			VARCHAR(100),
-				 @pExtUpdBy			NVARCHAR(50),
-				 @pRemark			NVARCHAR(500),
-				 @pAuthorizerName	NVARCHAR(200)='',
-				 @pAcsId_In			bigint OUTPUT,		-- return ACS Rowid
-				 @pErrCode_In		INT = 0 OUTPUT,
-				 @pErrMsg_In		NVARCHAR(200) OUTPUT
-				 */	
+		-- 【Calendar】 --> 【Mary】
+		IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
+			EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'ROOM';
+		END;
+
+		-- Update RollsMary.dbo.eExpTran 中的 remark.
+		IF @pActionType = 'U'
+		BEGIN
+			DECLARE @vXMLUpdExp NVARCHAR(MAX) = '' ,
+                        @vErrCode INT = 0 ,
+                        @vErrMsg NVARCHAR(MAX);
+
+			SET @vXMLUpdExp = (SELECT e.* 
+					FROM RollsMary.dbo.eExpTran AS e 
+						 INNER JOIN dbo.eHotelChange AS hc ON e.wBookingActionRid = hc.RowID AND e.wRefRid = hc.wRoomBookingRid
+						 INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
+						 INNER JOIN dbo.eBookingHotel bh ON br.wHotelBookingRid = bh.RowID AND bh.wBookingRid = e.wBookingRid
+					 WHERE e.wExpGroup = 'RCRM' AND e.wExpType = 'I' AND e.wDeductType = 'DC' AND e.wIsDeposit <> 'Y' AND hc.wRoomBookingRid = @pRoomBookingDetailRid
+				FOR XML RAW('Record') , ROOT('DataSet'));
+
+			IF @vXMLUpdExp != ''
+            BEGIN
+				EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+					@pActionType = 'U', -- char(1)
+					@pMainCompNo = @pMainCompNo, -- int
+					@pNonceToken = @pNonceToken, -- varchar(64)
+					@pErrCode = @vErrCode OUTPUT, -- int
+					@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+                IF @vErrCode != 0
+                    BEGIN
+                        SET @pErrMsg = @vErrMsg;
+                        THROW 50001, @pErrMsg, 1;
+                    END;
+            END;			
+		END
 
 		IF @sBeginTranCount = 0
 			AND @@trancount > 0

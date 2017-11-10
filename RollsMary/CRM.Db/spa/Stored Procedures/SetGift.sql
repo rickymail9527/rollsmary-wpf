@@ -228,6 +228,11 @@ AS
                             INNER JOIN #sDataSet_SetGift tmp ON g_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'D';
                 END;          
+			
+			-- 【Calendar】-->【Mary】
+			IF @sRowID IS NOT NULL AND @sRowID > 0 BEGIN
+				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eGift';
+			END;
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

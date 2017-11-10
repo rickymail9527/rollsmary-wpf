@@ -108,10 +108,7 @@ AS
         FROM    #DataSet_SetHotelChange;
 
         DECLARE @roomBookingStatus VARCHAR(3)= 'C';
-        DECLARE @hasGetKey CHAR(1) = CASE @reGetKey
-                                       WHEN 'Y' THEN 'N'
-                                       ELSE 'Y'
-                                     END;
+
         IF @action = 'CL'
             SET @roomBookingStatus = 'RF';
 
@@ -142,8 +139,8 @@ AS
                         BKR.wApprovalAgentCodeIn = TMP.wApprovalAgentCodeIn ,
                         BKR.wOrderNo = TMP.wOrderNo ,
                         BKR.wCashReceiptNo = TMP.wCashReceiptNo ,
-                        BKR.wHasStaffGetKey = @hasGetKey ,
-                        BKR.wHasClientGetKey = @hasGetKey ,
+                        BKR.wHasStaffGetKey = CASE WHEN @reGetKey IS NOT NULL AND @reGetKey = 'Y' THEN 'N' ELSE BKR.wHasStaffGetKey END ,
+                        BKR.wHasClientGetKey = CASE WHEN @reGetKey IS NOT NULL AND @reGetKey = 'Y' THEN 'N' ELSE BKR.wHasClientGetKey END ,
                         BKR.wGetKeyPasscode = CASE @pActionType WHEN 'I' THEN RIGHT(CAST(( RAND() + 1 ) * 1000000 AS INT), 6) ELSE BKR.wGetKeyPasscode END --更改動作: 更改入住日期Edit時不更改取房密碼
                 FROM    dbo.eBookingRoom BKR
                         INNER JOIN #DataSet_SetHotelChange TMP ON BKR.RowID = TMP.wRoomBookingRid

@@ -1037,6 +1037,20 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferLst_UserControl")]
         GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferByBooking")]
+        GetCashTransferByBookingRp GetCashTransferByBooking(GetCashTransferByBookingRt pRt);
         #endregion Cash Transfer
+
+        #region Spa
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSpaList")]
+        GetSpaListRp GetSpaList(GetSpaListRt pRt);
+
+        #endregion
     }
 }

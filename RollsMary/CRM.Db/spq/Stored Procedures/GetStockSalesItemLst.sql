@@ -18,8 +18,9 @@ AS
         WITH    cteData
                   AS ( SELECT   ssi_t.RowID ,
                                 ssi_t.wStockSalesDtlRid ,
-                                ssi_t.wPurchaseRid ,
-                                p.wLotNo ,
+                                ssi_t.wPurchaseRid ,                                
+								RIGHT(p.wLotNo, LEN(p.wLotNo) - 7) AS wLotNo ,
+                                ISNULL(p.wBatchNo,'') AS wBatchNo ,
                                 ssi_t.wQty ,
                                 ssi_t.wUnitCostHKD ,
                                 ssi_t.wStatus ,

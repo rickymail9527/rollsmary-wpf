@@ -323,7 +323,7 @@ AS
                                     wComplainCompNo ,
                                     wContent ,
                                     wComplaintStatus = ( CASE WHEN @sActionType = 'I' THEN 'UNTREATED'
-                                                              ELSE wStatus
+                                                              ELSE wComplaintStatus
                                                          END ) ,
                                     wCancelRemark ,
                                     wCrtDt = ( CASE WHEN @sActionType = 'I' THEN dbo.fnUTC8Now()

@@ -101,31 +101,24 @@ AS
                                      ELSE rqAgent.wCName
                                 END AS wReqAgentCodeByName
                        FROM     dbo.eBooking eb
-                                INNER JOIN ( SELECT *
-                                             FROM   dbo.eBookingHotel bh
-                                             WHERE  ( @pBookingStatus IS NULL
-                                                      OR @pBookingStatus = ''
-                                                      OR @pBookingStatus = ' '
-                                                      OR wBookingStatus = @pBookingStatus
-                                                    )
-                                           ) ebh ON ebh.wBookingRid = eb.RowID
+                                INNER JOIN dbo.eBookingHotel ebh ON ebh.wBookingRid = eb.RowID
                                 LEFT JOIN ( SELECT  *
                                             FROM    dbo.eHotelRequest hr
-                                            WHERE   ( @pBookingStatus IS NULL
-                                                      OR @pBookingStatus = ''
-                                                      OR @pBookingStatus = ' '
+                                            WHERE   (ISNULL(RTRIM(@pBookingStatus), '') = ''
                                                       OR wStatus = @pBookingStatus
                                                     )
                                           ) hr ON hr.RowID = ebh.wRequestRid
                                 INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid
                                 INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
-						  LEFT JOIN [RollsMary].[dbo].[mAgent] rqAgent ON rqAgent.wAgentCodeIn = eb.wReqAgentCodeIn
+								LEFT JOIN [RollsMary].[dbo].[mAgent] rqAgent ON rqAgent.wAgentCodeIn = eb.wReqAgentCodeIn
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ebh.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ebh.wCrtBy
                                 LEFT JOIN @vData_DebitCounterRid v ON v.SelectionItem = eb.wDebitCounterRid
                        WHERE    ( @pRefNo = ''
                                   OR @pRefNo = eb.wRefNo
                                 )
+								AND
+									(ISNULL(RTRIM(@pBookingStatus), '') = '' OR wBookingStatus = @pBookingStatus)
                                 AND ( @pRegion = ''
                                       OR @pRegion = ebh.wRegion
                                     )

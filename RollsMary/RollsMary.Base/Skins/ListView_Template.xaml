@@ -10,6 +10,7 @@
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Converter.xaml" />
         <ResourceDictionary>
             <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         </ResourceDictionary>
     </ResourceDictionary.MergedDictionaries>
 

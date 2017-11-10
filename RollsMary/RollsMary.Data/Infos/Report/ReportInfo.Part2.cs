@@ -1190,11 +1190,11 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetAgentContactDtlResult> GetAgentContactDtl(string pAgentCodeIn, int pRecordCnt) {
+        public List<GetAgentContactDtlResult> GetAgentContactDtl(string pAgentCodeIn, int pRecordCnt, string pLang) {
             List<GetAgentContactDtlResult> _rtnList = new List<GetAgentContactDtlResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentContactDtl(pAgentCodeIn, pRecordCnt).ToList();
+                    _rtnList = _dc.GetAgentContactDtl(pAgentCodeIn, pRecordCnt, pLang).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetAgentContactDtl", _ex);

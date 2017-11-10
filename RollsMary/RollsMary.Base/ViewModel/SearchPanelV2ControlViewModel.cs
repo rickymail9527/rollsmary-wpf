@@ -48,6 +48,9 @@ namespace RollsMary.Base.ViewModel {
         public int? ValueInt { get { return __ValueInt; } set { Set(() => ValueInt, ref __ValueInt, value); } }
 
 
+        private int? __ValueInt_TO;
+        public int? ValueInt_TO { get { return __ValueInt_TO; } set { Set(() => ValueInt_TO, ref __ValueInt_TO, value); } }
+
 
         private UserControls.UcDateViewModel __UcDateVM;
         public UserControls.UcDateViewModel UcDateVM {

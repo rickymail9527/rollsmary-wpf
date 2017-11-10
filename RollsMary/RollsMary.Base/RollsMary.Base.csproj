@@ -200,12 +200,14 @@
     <Compile Include="Model\Extend\GetCalendarInfoListResult.cs" />
     <Compile Include="Model\Flow\FlowChipModel.cs" />
     <Compile Include="Model\DatePickerCalendarControl.cs" />
+    <Compile Include="Model\MDAgentTripSubTtlModel.cs" />
     <Compile Include="Model\MDAgentTripDataList_Month_MDDModel.cs" />
     <Compile Include="Model\MDAgentTripSubDtlList_Month_MDDModel.cs" />
     <Compile Include="Model\MDAgentTripSubList_Month_MDDModel.cs" />
     <Compile Include="Model\Messages\AuthorizedMessage.cs" />
     <Compile Include="Model\Messages\ChartDisplayModelMessage.cs" />
     <Compile Include="Model\Messages\ChartPieDisplayModelMessage.cs" />
+    <Compile Include="Model\Messages\MDMthSchedulerSelectionChangedMessage.cs" />
     <Compile Include="Model\Messages\MthSchedulerStartTimeChangedMessage.cs" />
     <Compile Include="Model\Messages\PopupScheduleInfoMessage.cs" />
     <Compile Include="Model\Messages\DaySchedulerDblClickSelectedMessage.cs" />
@@ -1694,6 +1696,27 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService151.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService152.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService153.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService154.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService155.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService156.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService157.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService16.xsd">

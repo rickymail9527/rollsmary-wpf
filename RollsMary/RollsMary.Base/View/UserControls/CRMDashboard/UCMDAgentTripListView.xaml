@@ -22,6 +22,7 @@
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <uc:UcBusyCtrl x:Key="UcAgBusy" />
         <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
         <converter:ScheduleConverter x:Key="ScheduleConverter" />
         <Style x:Key="ButtonStyle_ShowSubDetail" TargetType="Button">
@@ -145,7 +146,30 @@
                             Margin="10,0,40,0"
                             Style="{StaticResource TextStyle_CRMDashboardListHeader}"
                             Text="{Binding TitleName}" />
+                        <Button
+                            Margin="10,0,10,0"
+                            Command="{Binding VisSearchPanelCommand}"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource ButtonStyle_Filter_CRM}" />
                     </DockPanel>
+                </Border>
+                <Border
+                    Height="Auto"
+                    Style="{StaticResource CRMDashboardBorderStyle_Filter}"
+                    Visibility="{Binding VisSearchPanel}">
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" />
+                        <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtTypeCode}" />
+                        <ComboBox
+                            Width="150"
+                            HorizontalAlignment="Left"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{x:Static opt:TripTypeOptLst.AllOptions}"
+                            SelectedIndex="0"
+                            SelectedValue="{Binding TripTypeKey}"
+                            SelectedValuePath="Key"
+                            Style="{StaticResource CRM_Combobox}" />
+                    </StackPanel>
                 </Border>
 
                 <StackPanel
@@ -154,7 +178,10 @@
                     Background="#0C6ED3" />
                 <AdornerDecorator>
                     <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-                        <StackPanel Width="800">
+                        <StackPanel
+                            Width="800"
+                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                             <StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -252,6 +279,14 @@
                                     Margin="-20,-3,0,0"
                                     Command="{Binding NextMonthCommand}"
                                     Style="{StaticResource ButtonStyle_Photo_Calendar_Next}" />
+                                <Button
+                                    Margin="150,0,-223,0"
+                                    HorizontalAlignment="Right"
+                                    Background="#B6C7DA"
+                                    Command="{Binding GoToTodayCommand}"
+                                    Content="{x:Static lang:Lang.global_btnToday}"
+                                    Foreground="Black" />
+
                             </StackPanel>
                             <uc:UcMDMonthScheduleView
                                 Width="800"
@@ -264,6 +299,8 @@
                             <ScrollViewer
                                 x:Name="spVerticalScroll"
                                 Height="500"
+                                b:AdornerBehaviour.Control="{StaticResource UcAgBusy}"
+                                b:AdornerBehaviour.ShowAdorner="{Binding IsAgBusy}"
                                 HorizontalScrollBarVisibility="Auto"
                                 VerticalScrollBarVisibility="Visible">
                                 <StackPanel Margin="0,-10,0,0" Orientation="Vertical">
@@ -280,7 +317,7 @@
                                                     <ColumnDefinition Width="35" />
                                                     <ColumnDefinition Width="35" />
                                                     <ColumnDefinition Width="40" />
-                                                    <ColumnDefinition Width="35" />
+                                                    <ColumnDefinition Width="75" />
                                                     <ColumnDefinition MinWidth="200" />
                                                     <ColumnDefinition MinWidth="200" />
                                                     <ColumnDefinition MinWidth="200" />
@@ -357,7 +394,7 @@
                                                                 <ColumnDefinition Width="35" />
                                                                 <ColumnDefinition Width="26" />
                                                                 <ColumnDefinition Width="40" />
-                                                                <ColumnDefinition Width="35" />
+                                                                <ColumnDefinition Width="75" />
                                                                 <ColumnDefinition MinWidth="200" />
                                                                 <ColumnDefinition MinWidth="200" />
                                                                 <ColumnDefinition MinWidth="200" />
@@ -365,7 +402,7 @@
                                                                 <ColumnDefinition MinWidth="35" />
                                                             </Grid.ColumnDefinitions>
                                                             <Grid.RowDefinitions>
-                                                                <RowDefinition Height="40" />
+                                                                <RowDefinition Height="*" />
                                                                 <RowDefinition Height="*" />
                                                                 <RowDefinition Height="*" />
                                                             </Grid.RowDefinitions>
@@ -383,15 +420,19 @@
                                                                 CommandParameter="{Binding}"
                                                                 IsEnabled="{Binding IsEnableLeave}"
                                                                 Style="{StaticResource ButtonStyle_ShowInfo}" />
+
+                                                            <Button
+                                                                Grid.Row="0"
+                                                                Grid.Column="2"
+                                                                Command="{Binding Path=DataContext.ShowSubAgentTripCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource ButtonStyle_ShowSubDetail}"
+                                                                Visibility="{Binding IsBtnShowDown}" />
                                                             <StackPanel
                                                                 Grid.Row="0"
                                                                 Grid.Column="2"
-                                                                Height="40">
-                                                                <Button
-                                                                    Command="{Binding Path=DataContext.ShowSubAgentTripCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                                    CommandParameter="{Binding}"
-                                                                    Style="{StaticResource ButtonStyle_ShowSubDetail}"
-                                                                    Visibility="{Binding IsBtnShowDown}" />
+                                                                Background="#347BCC"
+                                                                Visibility="{Binding IsBtnShowUp}">
                                                                 <Button
                                                                     Width="26"
                                                                     Command="{Binding Path=DataContext.ShowSubAgentTripCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
@@ -413,13 +454,32 @@
                                                                         RadiusY="15" />
                                                                 </Image.Clip>
                                                             </Image>
-                                                            <Image
+                                                            <StackPanel
                                                                 Grid.Row="0"
                                                                 Grid.Column="4"
-                                                                Width="20"
-                                                                Height="20"
-                                                                Source="{Binding wReason, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINTMENT_STATUS_TO_IMAGE'}"
-                                                                ToolTip="{Binding wReason, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINTMENT_STATUS_TO_TOOLTIP'}" />
+                                                                Orientation="Horizontal">
+                                                                <Image
+                                                                    Width="20"
+                                                                    Height="20"
+                                                                    Margin="0,3,0,0"
+                                                                    Source="/RollsMary.Share;Component/Resources/images/Marketing/icon_md_waring_dtl.png"
+                                                                    ToolTip="{x:Static lang:Lang.txtHaveTripButTravel}"
+                                                                    Visibility="{Binding VisReason_H, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
+                                                                <Image
+                                                                    Width="20"
+                                                                    Height="20"
+                                                                    Source="/RollsMary.Share;Component/Resources/images/Marketing/icon_md_clock_dtl.png"
+                                                                    ToolTip="{x:Static lang:Lang.txtNeedContactBeforehand}"
+                                                                    Visibility="{Binding VisReason_L, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
+                                                                <Image
+                                                                    Width="20"
+                                                                    Height="20"
+                                                                    Source="/RollsMary.Share;Component/Resources/images/Marketing/icon_md_person.png"
+                                                                    Visibility="{Binding VisReason_N, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
+                                                            </StackPanel>
+
+
+
                                                             <TextBlock
                                                                 Grid.Row="0"
                                                                 Grid.Column="5"
@@ -434,18 +494,18 @@
                                                                 Grid.Row="0"
                                                                 Grid.Column="7"
                                                                 Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                Text="{Binding wTripTitle}" />
+                                                                Text="{Binding wTripTitleLstStr}" />
                                                             <TextBlock
                                                                 Grid.Row="0"
                                                                 Grid.Column="8"
                                                                 Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                Text="{Binding wTripDateStr}" />
+                                                                Text="{Binding wTripDateLstStr}" />
 
                                                             <TextBlock
                                                                 Grid.Row="0"
                                                                 Grid.Column="9"
                                                                 Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                Text="{Binding wTripType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TripTypeOptLst.Options}}" />
+                                                                Text="{Binding wTripTypeLstStr}" />
                                                             <Button
                                                                 Grid.Row="1"
                                                                 Grid.Column="2"
@@ -453,256 +513,266 @@
                                                                 Background="#347BCC"
                                                                 Command="{Binding Path=DataContext.ShowSubAgentTripCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                 CommandParameter="{Binding}"
+                                                                Cursor="Hand"
                                                                 Visibility="{Binding IsBtnShowUp}" />
 
-                                                            <StackPanel
+                                                            <!--  Dtl List  -->
+                                                            <ItemsControl
                                                                 Grid.Row="1"
                                                                 Grid.Column="3"
                                                                 Grid.ColumnSpan="7"
-                                                                Orientation="Vertical"
+                                                                ItemsSource="{Binding MDAgentTripSubTtlList}"
                                                                 Visibility="{Binding IsShowSubAgentTrip, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}">
-                                                                <Border
-                                                                    Background="AliceBlue"
-                                                                    BorderBrush="LightGray"
-                                                                    BorderThickness="0,0,0,1">
-                                                                    <StackPanel
-                                                                        Height="40"
-                                                                        Margin="10,0,0,0"
-                                                                        Orientation="Horizontal">
-                                                                        <TextBlock
-                                                                            FontSize="14"
-                                                                            FontWeight="Bold"
-                                                                            Foreground="#835A15"
-                                                                            Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                            Text="{Binding wTripTitle}" />
-                                                                        <TextBlock
-                                                                            Margin="15,0,0,0"
-                                                                            FontSize="14"
-                                                                            FontWeight="Bold"
-                                                                            Foreground="#835A15"
-                                                                            Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                            Text="{Binding wTripDateStrForDtl}" />
-                                                                        <TextBlock
-                                                                            Margin="15,0,0,0"
-                                                                            FontSize="14"
-                                                                            FontWeight="Bold"
-                                                                            Foreground="#835A15"
-                                                                            Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                            Text="{x:Static lang:Lang.txtTravelContent}" />
-                                                                        <TextBlock
-                                                                            Margin="15,0,0,0"
-                                                                            FontSize="14"
-                                                                            FontWeight="Bold"
-                                                                            Foreground="#835A15"
-                                                                            Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                            Text="(" />
-                                                                        <TextBlock
-                                                                            FontSize="14"
-                                                                            FontWeight="Bold"
-                                                                            Foreground="#835A15"
-                                                                            Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                            Text="{Binding wTripType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TripTypeOptLst.Options}}" />
-                                                                        <TextBlock
-                                                                            FontSize="14"
-                                                                            FontWeight="Bold"
-                                                                            Foreground="#835A15"
-                                                                            Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                            Text=")" />
-                                                                    </StackPanel>
-                                                                </Border>
-
-                                                                <ItemsControl ItemsSource="{Binding MDAgentTripSubList}">
-                                                                    <ItemsControl.ItemTemplate>
-                                                                        <DataTemplate>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+                                                                        <StackPanel Orientation="Vertical">
                                                                             <Border
-                                                                                Background="Transparent"
-                                                                                BorderBrush="#CCCCCC"
+                                                                                Background="AliceBlue"
+                                                                                BorderBrush="LightGray"
                                                                                 BorderThickness="0,0,0,1">
-                                                                                <StackPanel Orientation="Horizontal">
+                                                                                <StackPanel
+                                                                                    Height="40"
+                                                                                    Margin="10,0,0,0"
+                                                                                    Orientation="Horizontal">
                                                                                     <TextBlock
-                                                                                        Margin="10,0,0,0"
-                                                                                        Foreground="Black"
+                                                                                        FontSize="14"
+                                                                                        FontWeight="Bold"
+                                                                                        Foreground="#835A15"
                                                                                         Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                        Text="{Binding wStartDateTime, Converter={StaticResource ScheduleConverter}, ConverterParameter='MMdd'}" />
+                                                                                        Text="{Binding wTripTitle}"
+                                                                                        Visibility="{Binding VisTravelContent, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
                                                                                     <TextBlock
-                                                                                        Foreground="Black"
+                                                                                        Margin="15,0,0,0"
+                                                                                        FontSize="14"
+                                                                                        FontWeight="Bold"
+                                                                                        Foreground="#835A15"
                                                                                         Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                        Text=" | " />
+                                                                                        Text="{Binding wTripDateStrForDtl}" />
                                                                                     <TextBlock
-                                                                                        Foreground="Black"
+                                                                                        Margin="15,0,0,0"
+                                                                                        FontSize="14"
+                                                                                        FontWeight="Bold"
+                                                                                        Foreground="#835A15"
                                                                                         Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                        Text="{Binding wStartDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATE_DAYOFWEEK}}" />
+                                                                                        Text="{x:Static lang:Lang.txtTravelContent}"
+                                                                                        Visibility="{Binding VisTravelContent, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
                                                                                     <TextBlock
-                                                                                        Foreground="Black"
+                                                                                        Margin="15,0,0,0"
+                                                                                        FontSize="14"
+                                                                                        FontWeight="Bold"
+                                                                                        Foreground="#835A15"
                                                                                         Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                        Text=" (" />
+                                                                                        Text="("
+                                                                                        Visibility="{Binding VisTravelContent, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
                                                                                     <TextBlock
-                                                                                        Foreground="Black"
+                                                                                        FontSize="14"
+                                                                                        FontWeight="Bold"
+                                                                                        Foreground="#835A15"
                                                                                         Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                        Text="{Binding wCount}" />
+                                                                                        Text="{Binding wTripType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TripTypeOptLst.Options}}" />
                                                                                     <TextBlock
-                                                                                        Foreground="Black"
+                                                                                        FontSize="14"
+                                                                                        FontWeight="Bold"
+                                                                                        Foreground="#835A15"
                                                                                         Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                        Text=")" />
-                                                                                    <StackPanel>
-                                                                                        <StackPanel.Resources>
-                                                                                            <Style TargetType="{x:Type ListBoxItem}">
-                                                                                                <Setter Property="Height" Value="auto" />
-                                                                                                <Setter Property="Width" Value="auto" />
-                                                                                                <Style.Triggers>
-                                                                                                    <Trigger Property="IsSelected" Value="true">
-                                                                                                        <Setter Property="Background" Value="Transparent" />
-                                                                                                    </Trigger>
-                                                                                                </Style.Triggers>
+                                                                                        Text=")"
+                                                                                        Visibility="{Binding VisTravelContent, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
+                                                                                </StackPanel>
+                                                                            </Border>
+                                                                            <ItemsControl ItemsSource="{Binding MDAgentTripSubList}">
+                                                                                <ItemsControl.ItemTemplate>
+                                                                                    <DataTemplate>
 
-                                                                                            </Style>
-                                                                                        </StackPanel.Resources>
-                                                                                        <b:ListBoxEx
-                                                                                            Width="776"
-                                                                                            Margin="25,5,5,5"
-                                                                                            HorizontalAlignment="Left"
-                                                                                            VerticalAlignment="Stretch"
-                                                                                            BorderBrush="#FFFFFF"
-                                                                                            BorderThickness="1"
-                                                                                            Foreground="#FFFFFF"
-                                                                                            ItemsSource="{Binding MDAgentTripSubDtlList}">
-                                                                                            <b:ListBoxEx.ItemTemplate>
-                                                                                                <DataTemplate>
-                                                                                                    <StackPanel Margin="5" Orientation="Horizontal">
-                                                                                                        <Border
-                                                                                                            Background="#E5E5E5"
-                                                                                                            BorderBrush="LightGray"
-                                                                                                            BorderThickness="0,0,0,1"
-                                                                                                            CornerRadius="8">
-                                                                                                            <StackPanel Margin="10" Orientation="Vertical">
-                                                                                                                <StackPanel Orientation="Horizontal">
-                                                                                                                    <TextBlock
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                                                        Text="{Binding wStartDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
-                                                                                                                    <TextBlock
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                                                        Text=" | " />
+                                                                                        <Border
+                                                                                            Background="Transparent"
+                                                                                            BorderBrush="#CCCCCC"
+                                                                                            BorderThickness="0,0,0,1">
+                                                                                            <StackPanel Orientation="Horizontal">
+                                                                                                <TextBlock
+                                                                                                    Margin="10,0,0,0"
+                                                                                                    Foreground="Black"
+                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                    Text="{Binding wStartDateTime, Converter={StaticResource ScheduleConverter}, ConverterParameter='MMdd'}" />
+                                                                                                <TextBlock
+                                                                                                    Foreground="Black"
+                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                    Text=" | " />
+                                                                                                <TextBlock
+                                                                                                    Foreground="Black"
+                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                    Text="{Binding wStartDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATE_DAYOFWEEK}}" />
+                                                                                                <TextBlock
+                                                                                                    Foreground="Black"
+                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                    Text=" (" />
+                                                                                                <TextBlock
+                                                                                                    Foreground="Black"
+                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                    Text="{Binding wCount}" />
+                                                                                                <TextBlock
+                                                                                                    Foreground="Black"
+                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                    Text=")" />
+                                                                                                <StackPanel>
+                                                                                                    <StackPanel.Resources>
+                                                                                                        <Style TargetType="{x:Type ListBoxItem}">
+                                                                                                            <Setter Property="Height" Value="auto" />
+                                                                                                            <Setter Property="Width" Value="auto" />
+                                                                                                            <Style.Triggers>
+                                                                                                                <Trigger Property="IsSelected" Value="true">
+                                                                                                                    <Setter Property="Background" Value="Transparent" />
+                                                                                                                </Trigger>
+                                                                                                            </Style.Triggers>
 
-                                                                                                                    <TextBlock
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                                                        Text="{Binding wTitle1, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE1_TITLE'}" />
-                                                                                                                    <TextBlock
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                                                        Text=" | " />
+                                                                                                        </Style>
+                                                                                                    </StackPanel.Resources>
+                                                                                                    <b:ListBoxEx
+                                                                                                        Width="776"
+                                                                                                        Margin="25,5,5,5"
+                                                                                                        HorizontalAlignment="Left"
+                                                                                                        VerticalAlignment="Stretch"
+                                                                                                        BorderBrush="#FFFFFF"
+                                                                                                        BorderThickness="1"
+                                                                                                        Foreground="#FFFFFF"
+                                                                                                        ItemsSource="{Binding MDAgentTripSubDtlList}">
+                                                                                                        <b:ListBoxEx.ItemTemplate>
+                                                                                                            <DataTemplate>
+                                                                                                                <StackPanel Margin="5" Orientation="Horizontal">
+                                                                                                                    <Border
+                                                                                                                        Background="#E5E5E5"
+                                                                                                                        BorderBrush="LightGray"
+                                                                                                                        BorderThickness="0,0,0,1"
+                                                                                                                        CornerRadius="8">
+                                                                                                                        <StackPanel Margin="10" Orientation="Vertical">
+                                                                                                                            <StackPanel Orientation="Horizontal">
+                                                                                                                                <TextBlock
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                                                    Text="{Binding wStartDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
+                                                                                                                                <TextBlock
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                                                    Text=" | " />
 
-                                                                                                                    <!--<Image
+                                                                                                                                <TextBlock
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                                                    Text="{Binding wTitle1, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE1_TITLE'}" />
+                                                                                                                                <TextBlock
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                                                    Text=" | " />
+
+                                                                                                                                <!--<Image
                                                                                                                         MaxWidth="25"
                                                                                                                         MaxHeight="25"
                                                                                                                         Margin="5,0,0,0"
                                                                                                                         Source="{Binding wTitle1, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE1_IMAGE'}" />-->
-                                                                                                                    <TextBlock
-                                                                                                                        MaxWidth="25"
-                                                                                                                        MaxHeight="25"
-                                                                                                                        Margin="5,0,0,0"
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{DynamicResource FontAwesome}">
-                                                                                                                        <Run Text="{Binding wTitle1, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE1_IMAGE'}" />
-                                                                                                                    </TextBlock>
-                                                                                                                    <TextBlock
-                                                                                                                        MaxWidth="200"
-                                                                                                                        Margin="5,0,0,0"
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                                                        Text="{Binding wTitle1, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE1_CONTENT'}"
-                                                                                                                        TextWrapping="Wrap" />
-                                                                                                                    <TextBlock
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                                                        Text=" | "
-                                                                                                                        Visibility="{Binding wTitle2, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE2_VISLINE'}" />
-                                                                                                                    <!--<Image
+                                                                                                                                <TextBlock
+                                                                                                                                    MaxWidth="25"
+                                                                                                                                    MaxHeight="25"
+                                                                                                                                    Margin="5,0,0,0"
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{DynamicResource FontAwesome}">
+                                                                                                                                    <Run Text="{Binding wTitle1, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE1_IMAGE'}" />
+                                                                                                                                </TextBlock>
+                                                                                                                                <TextBlock
+                                                                                                                                    MaxWidth="200"
+                                                                                                                                    Margin="5,0,0,0"
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                                                    Text="{Binding wTitle1, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE1_CONTENT'}"
+                                                                                                                                    TextWrapping="Wrap" />
+                                                                                                                                <TextBlock
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                                                    Text=" | "
+                                                                                                                                    Visibility="{Binding wTitle2, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE2_VISLINE'}" />
+                                                                                                                                <!--<Image
                                                                                                                         MaxWidth="25"
                                                                                                                         MaxHeight="25"
                                                                                                                         Margin="5,0,0,0"
                                                                                                                         Source="{Binding wTitle2, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE2_IMAGE'}" />-->
-                                                                                                                    <TextBlock
-                                                                                                                        MaxWidth="25"
-                                                                                                                        MaxHeight="25"
-                                                                                                                        Margin="5,0,0,0"
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{DynamicResource FontAwesome}">
-                                                                                                                        <Run Text="{Binding wTitle2, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE2_IMAGE'}" />
-                                                                                                                    </TextBlock>
+                                                                                                                                <TextBlock
+                                                                                                                                    MaxWidth="25"
+                                                                                                                                    MaxHeight="25"
+                                                                                                                                    Margin="5,0,0,0"
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{DynamicResource FontAwesome}">
+                                                                                                                                    <Run Text="{Binding wTitle2, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE2_IMAGE'}" />
+                                                                                                                                </TextBlock>
 
-                                                                                                                    <TextBlock
-                                                                                                                        MaxWidth="200"
-                                                                                                                        Margin="5,0,0,0"
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                                                        Text="{Binding wTitle2, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE2_CONTENT'}"
-                                                                                                                        TextWrapping="Wrap" />
-                                                                                                                    <TextBlock
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                                                        Text=" | "
-                                                                                                                        Visibility="{Binding wTitle3, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE3_VISLINE'}" />
-                                                                                                                    <!--<Image
+                                                                                                                                <TextBlock
+                                                                                                                                    MaxWidth="200"
+                                                                                                                                    Margin="5,0,0,0"
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                                                    Text="{Binding wTitle2, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE2_CONTENT'}"
+                                                                                                                                    TextWrapping="Wrap" />
+                                                                                                                                <TextBlock
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                                                    Text=" | "
+                                                                                                                                    Visibility="{Binding wTitle3, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE3_VISLINE'}" />
+                                                                                                                                <!--<Image
                                                                                                                         MaxWidth="25"
                                                                                                                         MaxHeight="25"
                                                                                                                         Margin="5,0,0,0"
                                                                                                                         Source="{Binding wTitle3, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE3_IMAGE'}" />-->
-                                                                                                                    <TextBlock
-                                                                                                                        MaxWidth="25"
-                                                                                                                        MaxHeight="25"
-                                                                                                                        Margin="5,0,0,0"
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{DynamicResource FontAwesome}">
-                                                                                                                        <Run Text="{Binding wTitle3, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE3_IMAGE'}" />
-                                                                                                                    </TextBlock>
-                                                                                                                    <TextBlock
-                                                                                                                        MaxWidth="200"
-                                                                                                                        Margin="5,0,0,0"
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                                                        Text="{Binding wTitle3, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE3_CONTENT'}"
-                                                                                                                        TextWrapping="Wrap" />
+                                                                                                                                <TextBlock
+                                                                                                                                    MaxWidth="25"
+                                                                                                                                    MaxHeight="25"
+                                                                                                                                    Margin="5,0,0,0"
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{DynamicResource FontAwesome}">
+                                                                                                                                    <Run Text="{Binding wTitle3, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE3_IMAGE'}" />
+                                                                                                                                </TextBlock>
+                                                                                                                                <TextBlock
+                                                                                                                                    MaxWidth="200"
+                                                                                                                                    Margin="5,0,0,0"
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                                                    Text="{Binding wTitle3, Converter={StaticResource ScheduleConverter}, ConverterParameter='TITLE3_CONTENT'}"
+                                                                                                                                    TextWrapping="Wrap" />
 
-                                                                                                                </StackPanel>
-                                                                                                                <StackPanel Orientation="Horizontal">
-                                                                                                                    <!--<Image
+                                                                                                                            </StackPanel>
+                                                                                                                            <StackPanel Orientation="Horizontal">
+                                                                                                                                <!--<Image
                                                                                                                         Width="20"
                                                                                                                         Height="20"
                                                                                                                         Margin="20,0,0,0"
                                                                                                                         Source="/RollsMary.Share;Component/Resources/images/Marketing/fa_map_marker.png"
                                                                                                                         Visibility="{Binding wTitle1, Converter={StaticResource ScheduleConverter}, ConverterParameter='LOCATION_VISIMAGE'}" />-->
-                                                                                                                    <TextBlock
-                                                                                                                        Width="20"
-                                                                                                                        Height="20"
-                                                                                                                        Margin="20,3,0,0"
-                                                                                                                        Foreground="Black"
-                                                                                                                        Style="{StaticResource FontAwesome}"
-                                                                                                                        Text="&#xf041;"
-                                                                                                                        Visibility="{Binding wTitle1, Converter={StaticResource ScheduleConverter}, ConverterParameter='LOCATION_VISIMAGE'}" />
-                                                                                                                    <TextBlock
-                                                                                                                        Margin="5,0,0,0"
-                                                                                                                        FontSize="12"
-                                                                                                                        Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                                                                        Text="{Binding wLocation}" />
+                                                                                                                                <TextBlock
+                                                                                                                                    Width="20"
+                                                                                                                                    Height="20"
+                                                                                                                                    Margin="20,3,0,0"
+                                                                                                                                    Foreground="Black"
+                                                                                                                                    Style="{StaticResource FontAwesome}"
+                                                                                                                                    Text="&#xf041;"
+                                                                                                                                    Visibility="{Binding wTitle1, Converter={StaticResource ScheduleConverter}, ConverterParameter='LOCATION_VISIMAGE'}" />
+                                                                                                                                <TextBlock
+                                                                                                                                    Margin="5,0,0,0"
+                                                                                                                                    FontSize="12"
+                                                                                                                                    Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                                                                                    Text="{Binding wLocation}" />
+                                                                                                                            </StackPanel>
+                                                                                                                        </StackPanel>
+                                                                                                                    </Border>
                                                                                                                 </StackPanel>
-                                                                                                            </StackPanel>
-                                                                                                        </Border>
-                                                                                                    </StackPanel>
-                                                                                                </DataTemplate>
-                                                                                            </b:ListBoxEx.ItemTemplate>
-                                                                                        </b:ListBoxEx>
-                                                                                    </StackPanel>
-                                                                                </StackPanel>
-                                                                            </Border>
-                                                                        </DataTemplate>
-                                                                    </ItemsControl.ItemTemplate>
-                                                                </ItemsControl>
-
-                                                            </StackPanel>
-
+                                                                                                            </DataTemplate>
+                                                                                                        </b:ListBoxEx.ItemTemplate>
+                                                                                                    </b:ListBoxEx>
+                                                                                                </StackPanel>
+                                                                                            </StackPanel>
+                                                                                        </Border>
+                                                                                    </DataTemplate>
+                                                                                </ItemsControl.ItemTemplate>
+                                                                            </ItemsControl>
+                                                                        </StackPanel>
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>
                                                         </Grid>
                                                     </Border>
                                                 </DataTemplate>

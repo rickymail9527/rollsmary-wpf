@@ -60,7 +60,9 @@ AS
 			,wCrtDt DATETIME2(7)
 			,wCrtBy BIGINT
 			,wUpdDt DATETIME2(7)
-			,wUpdBy BIGINT);
+			,wUpdBy BIGINT
+			,wIsWaiting CHAR(1)
+			,wExpiryDt DATETIME2(7));
 
         BEGIN TRY
 
@@ -86,7 +88,9 @@ AS
                   wCrtDt DATETIME2(7) ,
                   wCrtBy BIGINT ,
                   wUpdDt DATETIME2(7) ,
-                  wUpdBy BIGINT
+                  wUpdBy BIGINT,
+				  wIsWaiting CHAR(1),
+				  wExpiryDt DATETIME2(7)
                 );
 
 	-- Try to make the transaction scope as small as possible to reduce locking
@@ -162,10 +166,24 @@ AS
                             [wArrivalDt] = RTS.[wArrivalDt] ,
                             [wStatus] = RTS.wStatus ,
                             [wUpdDt] = dbo.fnUTC8Now() ,
-                            [wUpdBy] = RTS.wUpdBy
+                            [wUpdBy] = RTS.wUpdBy,
+							[wIsWaiting]=ISNULL(RTS.wIsWaiting,DTL.wIsWaiting),
+							[wExpiryDt]=RTS.wExpiryDt
                     FROM    [dbo].[eAirTicketRouteDtl] DTL
                             INNER JOIN #DataSet_SetAirTicketRoutesFirst RTS ON DTL.RowID = RTS.RowID
                                                               AND RTS.RowID > 0;
+                  --更新客戶航線的狀態
+	               UPDATE  [dbo].[eAirTicketRouteDtl]
+                    SET
+                        wStatus ='T',
+                        wUpdBy = @sUpdatedBy ,
+                        wUpdDt = dbo.fnUTC8Now()
+                    FROM [dbo].[eAirTicketRouteDtl] DTL
+                    INNER JOIN [dbo].[ePassengerDetails] p on p.RowID = DTL.wTypeRid 
+                    INNER JOIN [dbo].[eBookingAirTicket] t on t.wBookingRid = p.wBookingRid
+                    LEFT JOIN #DataSet_SetAirTicketRoutesFirst tmp ON tmp.RowID = DTL.RowID
+                    WHERE t.wBookingStatus='P' AND t.wBookingRid = @pBookingRid AND tmp.RowID IS NULL;
+
 
                     IF @pBookingType != 'PASSENGER'
                         BEGIN
@@ -215,7 +233,9 @@ AS
                       wCrtDt ,
                       wCrtBy ,
                       wUpdDt ,
-                      wUpdBy
+                      wUpdBy,
+					  wIsWaiting,
+					  wExpiryDt
                     )
                     SELECT  RowID = ROW_NUMBER() OVER ( ORDER BY wTakeOffDt, wArrivalDt ) ,
                             wType ,
@@ -237,7 +257,9 @@ AS
                             wCrtDt ,
                             wCrtBy ,
                             wUpdDt ,
-                            wUpdBy
+                            wUpdBy,
+							wIsWaiting,
+							wExpiryDt
                     FROM    #DataSet_SetAirTicketRoutesFirst;
 
             IF @pBookingType != 'PASSENGER'
@@ -297,7 +319,9 @@ AS
                               [wCrtDt] ,
                               [wCrtBy] ,
                               [wUpdDt] ,
-                              [wUpdBy]
+                              [wUpdBy],
+							  [wIsWaiting],
+							  [wExpiryDt]
                             )
                             SELECT  [RowID] ,
                                     [wType] ,
@@ -323,7 +347,9 @@ AS
                                     dbo.fnUTC8Now() ,
                                     [wCrtBy] ,
                                     dbo.fnUTC8Now() ,
-                                    [wUpdBy]
+                                    [wUpdBy],
+									ISNULL([wIsWaiting],'N'),
+									[wExpiryDt]
                             FROM    #DataSet_SetAirTicketRoutes tmp;
                 END;
 

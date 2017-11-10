@@ -19,6 +19,7 @@ AS
                                 smi_t.wStockMovementDtlRid ,
                                 smi_t.wPurchaseRid ,
                                 RIGHT(p.wLotNo, LEN(p.wLotNo) - 7) AS wLotNo ,
+								p.wBatchNo ,
                                 smi_t.wQty ,
                                 smi_t.wUnitCostHKD ,
                                 smi_t.wStatus ,

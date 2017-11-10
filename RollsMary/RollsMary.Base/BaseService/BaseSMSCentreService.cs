@@ -224,10 +224,10 @@ namespace RollsMary.Base.ViewModel {
                                         && ((_result.wTranType == _tmpResult.wTranType && _tmpResult.wType == "I") || _tmpResult.wType == "B")
                                         && _result.wCurrCode == _tmpResult.wCurrCode
                                         && _result.wTransferType == _tmpResult.wTransferType) {
-                                        if (_tmpResult.wIsInternal == "N") {
-                                            _TranRowIDLst.Add((long)_tmpResult.RowID);
-                                            _excludeTranIDLst.Add((long)_tmpResult.RowID);
-                                        }
+                                        //if (_tmpResult.wIsInternal == "N") {  //ref EXEC [spq].[GetTransferAllTran] '20171108185723780_3400_TBE' < 內部數唔平,引致SMS 比現問題
+                                        _TranRowIDLst.Add((long)_tmpResult.RowID);
+                                        _excludeTranIDLst.Add((long)_tmpResult.RowID);
+                                        //}
                                     }
                                 }
                                 _smsModel.pRowIDList = _TranRowIDLst;

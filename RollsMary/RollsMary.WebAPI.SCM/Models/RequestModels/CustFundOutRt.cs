@@ -6,6 +6,12 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
         [JsonProperty(PropertyName = "dataList")]
         public List<GetCustFundOutDataModel> pDataList { get; set; }
 
+        [JsonProperty(PropertyName = "wAgentTotCustCurTableBal")]
+        public decimal wAgentTotCustCurTableBal { get; set; }
+
+        [JsonProperty(PropertyName = "wCustCurTableBal")]
+        public decimal wCustCurTableBal { get; set; }
+
     }
 
     public class GetCustFundOutDataModel {
@@ -24,10 +30,10 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
         [JsonProperty(PropertyName = "withdrawalWin")]
         public decimal wWithdrawal_Win { get; set; }
 
-        [JsonProperty(PropertyName = "wCustCurTableBal")]
-        public decimal wCustCurTableBal { get; set; }
+        //[JsonProperty(PropertyName = "wCustCurTableBal")]
+        //public decimal wCustCurTableBal { get; set; }
 
-        [JsonProperty(PropertyName = "wAgentTotCustCurTableBal")]
-        public decimal wAgentTotCustCurTableBal { get; set; }
+        //[JsonProperty(PropertyName = "wAgentTotCustCurTableBal")]
+        //public decimal wAgentTotCustCurTableBal { get; set; }
     }
 }

@@ -13,8 +13,8 @@ namespace RollsMary.Data.DataContext.BaseContext {
         public decimal wRecWidth {
             get {
 
-                if ((wGoalPercent ?? 0) >= 100) wRecWidth = 200;
-                else if ((wGoalPercent ?? 0) != 0) wRecWidth = 200 * (wGoalPercent ?? 0) / 100;
+                if ((wGoalPercent ?? 0) >= 160) wRecWidth = 200;
+                else if ((wGoalPercent ?? 0) != 0) wRecWidth = 200 * (wGoalPercent ?? 0) / 160;
                 return _wRecWidth;
             }
             set { _wRecWidth = value; }
@@ -23,8 +23,8 @@ namespace RollsMary.Data.DataContext.BaseContext {
         public string wRecColor {
             get {
 
-                if ((wGoalPercent ?? 0) >= 60) _wRecColor = "#17b498";
-                else if ((wGoalPercent ?? 0) < 60) _wRecColor = "#f05050";
+                if ((wGoalPercent ?? 0) >= 100) _wRecColor = "#17b498";
+                else if ((wGoalPercent ?? 0) < 100) _wRecColor = "#f05050";
 
                 return _wRecColor;
             }
@@ -34,7 +34,7 @@ namespace RollsMary.Data.DataContext.BaseContext {
         public string wGoalPercent_TargetLeft {
             get {
 
-                _wGoalPercent_TargetLeft = (wGoalPercent ?? 0 - 60).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                _wGoalPercent_TargetLeft = (wGoalPercent ?? 0 - 100).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
 
                 return _wGoalPercent_TargetLeft;
             }

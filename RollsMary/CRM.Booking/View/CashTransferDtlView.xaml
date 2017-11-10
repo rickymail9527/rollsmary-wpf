@@ -252,7 +252,7 @@
                                                                         <CheckBox
                                                                             VerticalAlignment="Center"
                                                                             IsChecked="{Binding wIsSelected, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
-                                                                            IsEnabled="{Binding IsActive}" />
+                                                                            IsEnabled="{Binding Path=DataContext.IsActive, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
                                                                     </DataTemplate>
                                                                 </GridViewColumn.CellTemplate>
                                                             </GridViewColumn>
@@ -308,7 +308,7 @@
                                                                         <CheckBox
                                                                             VerticalAlignment="Center"
                                                                             IsChecked="{Binding wIsSelected, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
-                                                                            IsEnabled="{Binding IsActive}" />
+                                                                            IsEnabled="{Binding Path=DataContext.IsActive, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
                                                                     </DataTemplate>
                                                                 </GridViewColumn.CellTemplate>
                                                             </GridViewColumn>

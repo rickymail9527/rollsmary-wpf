@@ -77,6 +77,7 @@ AS
                                 tc.wRate ,
                                 tc.wTax ,
                                 tc.wPrice ,
+								tc.wRebatePrice,
                                 tc.wCrtDt ,
                                 tc.wCrtBy ,
                                 tc.wUpdDt ,

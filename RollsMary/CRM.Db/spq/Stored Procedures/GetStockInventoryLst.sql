@@ -31,6 +31,7 @@ AS
                                      ELSE ic.wCName
                                 END AS wCategoryName ,
                                 RIGHT(p.wLotNo, LEN(p.wLotNo) - 7) AS wLotNo ,
+                                ISNULL(p.wBatchNo, '') AS wBatchNo ,
                                 si_t.wQty ,
                                 si_t.wOnHoldQty ,
                                 si_t.wOriQty ,
@@ -46,7 +47,7 @@ AS
                                   OR si_t.wWarehouseRid = @pWarehouseRid
                                 )
                                 AND ( @pLotNo = ''
-                                      OR p.wLotNo = @pLotNo
+                                      OR RIGHT(p.wLotNo, LEN(p.wLotNo) - 7) = @pLotNo
                                     )
                                 AND ( @pItemRid = 0
                                       OR si_t.wItemRid = @pItemRid

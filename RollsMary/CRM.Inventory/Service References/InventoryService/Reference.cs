@@ -4742,6 +4742,9 @@ namespace CRM.Inventory.InventoryService {
         private decimal wTotalPriceHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wUnitPriceHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4925,6 +4928,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wTotalPriceHKDField.Equals(value) != true)) {
                     this.wTotalPriceHKDField = value;
                     this.RaisePropertyChanged("wTotalPriceHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wUnitPriceHKD {
+            get {
+                return this.wUnitPriceHKDField;
+            }
+            set {
+                if ((this.wUnitPriceHKDField.Equals(value) != true)) {
+                    this.wUnitPriceHKDField = value;
+                    this.RaisePropertyChanged("wUnitPriceHKD");
                 }
             }
         }
@@ -5338,6 +5354,9 @@ namespace CRM.Inventory.InventoryService {
         private decimal wTotalPriceHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wUnitPriceHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5479,6 +5498,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wTotalPriceHKDField.Equals(value) != true)) {
                     this.wTotalPriceHKDField = value;
                     this.RaisePropertyChanged("wTotalPriceHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wUnitPriceHKD {
+            get {
+                return this.wUnitPriceHKDField;
+            }
+            set {
+                if ((this.wUnitPriceHKDField.Equals(value) != true)) {
+                    this.wUnitPriceHKDField = value;
+                    this.RaisePropertyChanged("wUnitPriceHKD");
                 }
             }
         }
@@ -16524,6 +16556,9 @@ namespace CRM.Inventory.InventoryService {
         private decimal wTotalPriceHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wUnitPriceHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16876,6 +16911,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wTotalPriceHKDField.Equals(value) != true)) {
                     this.wTotalPriceHKDField = value;
                     this.RaisePropertyChanged("wTotalPriceHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wUnitPriceHKD {
+            get {
+                return this.wUnitPriceHKDField;
+            }
+            set {
+                if ((this.wUnitPriceHKDField.Equals(value) != true)) {
+                    this.wUnitPriceHKDField = value;
+                    this.RaisePropertyChanged("wUnitPriceHKD");
                 }
             }
         }

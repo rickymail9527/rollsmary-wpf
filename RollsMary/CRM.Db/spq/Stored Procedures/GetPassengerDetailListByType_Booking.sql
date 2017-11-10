@@ -20,9 +20,7 @@ AS
                                 pd.wSeqNo AS wPassengerSeqNo ,
                                 pd.RowID ,
                                 pd.wBookingRid ,
-                                eb.wRefNo + '-' + RIGHT('000'
-                                                        + CAST(( pd.wSeqNo ) AS VARCHAR(3)),
-                                                        3) AS wBookingRefNo ,
+                                eb.wRefNo + '-' + RIGHT('000' + CAST(( pd.wSeqNo ) AS VARCHAR(3)),3) AS wBookingRefNo ,
                                 eb.wRefNo ,
                                 eb.wApprovalAgentCodeIn ,
                                 eb.wReqCustomerRid ,
@@ -50,32 +48,22 @@ AS
                                 pd.wCancelReasonCd ,
                                 pd.wOtherReason ,
                                 accAgent.wAgentCode_Display ,
-                                CASE WHEN @pwLangCd = 'en-gb'
-                                     THEN accAgent.wEName
-                                     ELSE accAgent.wCName
-                                END AS wAccount ,
+                                CASE WHEN @pwLangCd = 'en-gb' THEN accAgent.wEName ELSE accAgent.wCName END AS wAccount ,
                                 p.wCName wClient ,
                                 p.wGender ,
                                 p.wAgentCodeIn ,
                                 luppr.wTitle wClientIdCode ,
                                 pd.wPersonRid AS wPersonId ,
-                                [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID,
-                                                              'ID_TYPE',
-                                                              @pwLangCd) wPersonTravelDocType ,
-                                [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID,
-                                                              'ID_NO',
-                                                              @pwLangCd) wPersonTravelDocNo ,
-                                luphts.wTitle wStatus ,
+                                [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID, 'ID_TYPE', @pwLangCd) wPersonTravelDocType ,
+                                [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID, 'ID_NO', @pwLangCd) wPersonTravelDocNo ,
+                                --luphts.wTitle wStatus ,
+								pd.wStatus,
                                 pd.wCrtDt ,
                                 pd.wCrtBy ,
                                 pd.wUpdDt ,
                                 pd.wUpdBy ,
-                                CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
-                                     ELSE usr.wCName
-                                END AS wUpdByCName ,
-                                CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
-                                     ELSE crusr.wCName
-                                END AS wCreatedByCName
+                                CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END AS wUpdByCName ,
+                                CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END AS wCreatedByCName
                        FROM     [dbo].ePassengerDetails pd
                                 INNER JOIN dbo.mPerson p ON p.RowID = pd.wPersonRid
                                                             --AND pd.wStatus = 'A' --刪除后應仍可見
@@ -87,9 +75,9 @@ AS
                                 LEFT JOIN dbo.mLookUp luppr ON luppr.wCode = p.wRole
                                                               AND luppr.wType = 'PERSON_ROLE'
                                                               AND luppr.wLangCd = @pwLangCd
-                                LEFT JOIN dbo.mLookUp luphts ON luphts.wCode = pd.wPassengerBookingStatus
-                                                              AND luphts.wType = 'COMMON_STATUS'
-                                                              AND luphts.wLangCd = @pwLangCd
+                                --LEFT JOIN dbo.mLookUp luphts ON luphts.wCode = pd.wPassengerBookingStatus
+                                --                              AND luphts.wType = 'COMMON_STATUS'
+                                --                              AND luphts.wLangCd = @pwLangCd
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = pd.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = pd.wCrtBy
                        WHERE    pd.wType = @pwType

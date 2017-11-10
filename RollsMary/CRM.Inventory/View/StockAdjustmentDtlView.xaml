@@ -109,6 +109,7 @@
                                             <editors:AutoCompleteTextBox
                                             Width="220"
                                             Height="26"
+                                            IsEnabled="{Binding IsEnable_Warehouse}"
                                             HorizontalAlignment="Left"
                                             CharacterCasing="Upper"
                                             DisplayMember="Title"

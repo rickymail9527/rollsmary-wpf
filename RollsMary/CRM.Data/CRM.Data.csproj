@@ -239,6 +239,7 @@
     <Compile Include="RequestModels\Booking\GetBookingHotelLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingTourGuideRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingLeadingRt.cs" />
+    <Compile Include="RequestModels\Booking\GetCashTransferByBookingRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferDtlLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferDtlRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferLstRt.cs" />
@@ -248,6 +249,7 @@
     <Compile Include="RequestModels\Booking\GetExpenseTypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelChangeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelCheckInLstByHotelChangeRidRt.cs" />
+    <Compile Include="RequestModels\Booking\GetSpaListRt.cs" />
     <Compile Include="RequestModels\Booking\GetTravelPackageTypeLstRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferDtlRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferRt.cs" />
@@ -534,7 +536,6 @@
     <Compile Include="RequestModels\Report\GetRptVoucherRt.cs" />
     <Compile Include="RequestModels\Report\GetServiceCounterRt.cs" />
     <Compile Include="RequestModels\Report\GetTravelAgencyList_ReportRt.cs" />
-    <Compile Include="RequestModels\Share\CRM_GetAgentAuthList_ByAgentCode_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAirportListForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetBookingRelatedExpTranLstRt.cs" />
@@ -559,15 +560,12 @@
     <Compile Include="RequestModels\Share\GetRoute_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetShiftDetails_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentSMSPreferenceRt.cs" />
-    <Compile Include="RequestModels\Share\GetSpaList_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetEventCodeList_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSTemplateByPrefix_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheetType_ShareRt.cs" />
-    <Compile Include="RequestModels\Share\GetTravelAgencyList_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTravelPackageList_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetPersonRelationshipRt.cs" />
     <Compile Include="RequestModels\Master\GetPersonPreferenceRt.cs" />
-    <Compile Include="RequestModels\Share\GetRestaurantSettings_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetShiftDetailsRt.cs" />
     <Compile Include="RequestModels\Master\GetPreferenceSubtypeRt.cs" />
     <Compile Include="RequestModels\Master\GetPersonMemberCardRt.cs" />
@@ -590,7 +588,6 @@
     <Compile Include="RequestModels\Master\GetRouteTicketRt.cs" />
     <Compile Include="RequestModels\Share\GetPerson_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetPersonTravelDoc_ShareRt.cs" />
-    <Compile Include="RequestModels\Share\GetExpenseSubtype_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetShiftHandoverRt.cs" />
     <Compile Include="RequestModels\Master\GetShiftPeriodByDepartmentRt.cs" />
     <Compile Include="RequestModels\Share\GetShow_ShareRt.cs" />
@@ -602,7 +599,6 @@
     <Compile Include="RequestModels\Master\GetTravelAgencyRt.cs" />
     <Compile Include="RequestModels\Report\GetRoute_ReportRt.cs" />
     <Compile Include="RequestModels\Master\GetLookUpRt.cs" />
-    <Compile Include="RequestModels\Share\GetExpenseType_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetDepartmentTeamRt.cs" />
     <Compile Include="RequestModels\Master\GetServiceCounterContactRt.cs" />
     <Compile Include="RequestModels\Master\GetServiceCounterRt.cs" />

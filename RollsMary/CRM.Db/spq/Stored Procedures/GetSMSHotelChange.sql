@@ -18,8 +18,21 @@ AS
         FROM    dbo.eHotelChange
         WHERE   RowID = @pHotelChangeRowId;
 	--SELECT CASE WHEN ISNULL(@pLangCd, '') = '' THEN 'zh-TW' ELSE @pLangCd END;
-    
-        WITH    cteClientMin
+     
+        WITH    cteAdditionExpensesData
+                  AS ( SELECT TOP 1
+                                @pHotelChangeRowId AS wHotelChangeRid ,			-- Force to join
+                                ae.wCurrcode ,
+                                ae.wTotalAmt ,
+                                ae.wRoomBookingRid ,
+                                ae.wExpenseSubtype
+                       FROM     dbo.eAdditionalExpense ae
+                                INNER JOIN dbo.eActionAffectedTableLog aatl ON aatl.wRefTableName = 'eAdditionalExpense'
+                                                                               AND aatl.wNonceToken = @pGuid
+                                                                               AND ae.RowID = aatl.wRefRid
+                       WHERE    aatl.wRefRid > 0
+                     ),
+                cteClientMin
                   AS ( SELECT   wRoomBookingRid ,
                                 wMinSeqNo = ISNULL(MIN(wSeqNo), -1)
                        FROM     ePassengerDetails pd
@@ -129,7 +142,8 @@ AS
                     wServiceCounterTel = scc.wTel ,
                     wServiceCounterName = sc.wSMSName ,
                     br.wRoomNo ,
-                    h.wSmsRemark
+                    h.wSmsRemark ,
+                    ISNULL(cg.wTotalAmt, 0) AS wChargeAmount
             FROM    eHotelChange hc
                     INNER JOIN eBookingRoom br ON hc.wRoomBookingRid = br.RowID
                                                   AND br.wStatus = 'A'
@@ -146,6 +160,7 @@ AS
                     LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = hc.wUpdBy
+                    LEFT JOIN cteAdditionExpensesData cg ON cg.wHotelChangeRid = hc.RowID
             WHERE   hc.RowID = @pHotelChangeRowId;
     
     END;

@@ -224,11 +224,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_SaveCommand() {
-            List<GetAllotmentsofFerryRecordResult> _lst = new List<GetAllotmentsofFerryRecordResult>();
-            foreach (GetBookingFerryTicketsAllotmentLstResult _result in TicketAllotmentLst) {
-                _lst.Add(RollsMary.Share.Utils.CastWithPropertyNames<GetAllotmentsofFerryRecordResult>(_result));
+            var list = new List<GetBookingFerryTicketsAllotmentLstResult>();
+            foreach (var result in TicketAllotmentLst) {
+                list.Add(RollsMary.Share.Utils.CastWithPropertyNames<GetBookingFerryTicketsAllotmentLstResult>(result));
             }
-            ParamIn.bData = _lst;
+            ParamIn.bData = list;
             ParamOut = ParamIn;
             //Run_CloseCommand(true);
             Run_CloseCommand(true);

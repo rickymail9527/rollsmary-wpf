@@ -1,19 +1,15 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
-using CRM.Booking.View;
-using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
-using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Input;
 
-namespace CRM.Booking.ViewModel {
+namespace CRM.Booking.ViewModel.UserControls {
 
     public class UcCashTransferViewModel : ViewModelBase {
         #region CLEANUP

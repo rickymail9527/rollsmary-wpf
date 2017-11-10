@@ -146,6 +146,12 @@
                                         IsEnabled="True"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding BookingFerryResultData.wReceiptNo}" />
+                                    <Button
+                                        Margin="5,0,0,0"
+                                        Command="{Binding OpenRelatedCashTransferCommand}"
+                                        Content="{x:Static lang:Lang.global_btnRelatedCashTransfer}"
+                                        Style="{StaticResource ButtonStyle_Default}"
+                                        Visibility="{Binding IsVisPaymentMethod_DC}" />
                                 </StackPanel>
                                 <StackPanel
                                     DockPanel.Dock="Top"
@@ -486,7 +492,8 @@
                     <DockPanel
                         Margin="0,10,0,0"
                         DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsAdditionalEnable}">
+                        IsEnabled="{Binding IsAdditionalEnable}"
+                        Visibility="{Binding IsVisPaymentMethod_DC}">
                         <ucBooking:UcCashTransferView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
@@ -694,7 +701,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wSvCtrName}" Header="{x:Static lang:Lang.wServiceCounter}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wTicketNo}" Header="{x:Static lang:Lang.wTicketNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wExpiryDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wValidTill}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wTicketTypeCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}" Header="{x:Static lang:Lang.wType}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wTicketType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}" Header="{x:Static lang:Lang.wType}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.wRoute}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wBookingClassCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_CLASS'}" Header="{x:Static lang:Lang.wTravalClass}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPrice}" />

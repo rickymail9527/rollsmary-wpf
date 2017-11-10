@@ -261,62 +261,6 @@
       <Column Name="wBookingNo" Type="System.String" DbType="VarChar(31)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptBookingPrivatePlane" Method="GetRptBookingPrivatePlane">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDebitCounter" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pRequestCounter" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pSupplierType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pSupplierRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="GetRptBookingPrivatePlaneResult">
-      <Column Name="RowId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="BookingRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="DebitDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="DebitCounterCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="DebitCounterName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="ReqCounterCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="ReqCounterName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="DebitAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="DebitAgentName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="CustomAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="CustomAgentName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="ReqDeptCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="ReqDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="ReqUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="ReqUsrName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="FollowDeptCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="FollowDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="FollowUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="FollowUsrName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="AssistantBooker" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="AssistantBookerPhone" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="EventCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="EventName" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="SupplierCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="SupplierName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="BookingType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="OrderNo" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="DepartureDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="ArrivalDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="DepartureCity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="DepartureAirport" Type="System.String" DbType="NVarChar(214)" CanBeNull="true" />
-      <Column Name="ArrivalAirport" Type="System.String" DbType="NVarChar(214)" CanBeNull="true" />
-      <Column Name="ArrivalCity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wReturnDepartureDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="PassengerQuantity" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="ExpAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="PayCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="PayName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="ReceiptNo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Remark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
-      <Column Name="TravePkgRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="BookingStatus" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptBookingPickup" Method="GetRptBookingPickup">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pDebitCounter" Type="System.String" DbType="NVarChar(MAX)" />
@@ -801,6 +745,60 @@
       <Column Name="wTotalCost" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
       <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
       <Column Name="wAmountActual_CRM" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptBookingPrivatePlane" Method="GetRptBookingPrivatePlane">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDebitCounter" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pRequestCounter" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pSupplierType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pSupplierRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="GetRptBookingPrivatePlaneResult">
+      <Column Name="RowId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="BookingRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="DebitDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="DebitCounterCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DebitCounterName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="ReqCounterCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ReqCounterName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="DebitAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="DebitAgentName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="CustomAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CustomAgentName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="ReqDeptCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ReqDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ReqUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReqUsrName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="FollowDeptCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FollowDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FollowUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FollowUsrName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AssistantBooker" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="AssistantBookerPhone" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="EventCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="EventName" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="SupplierCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="SupplierName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BookingType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="OrderNo" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="DepartureDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="ArrivalDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="DepartureCity" Type="System.String" DbType="NVarChar(252)" CanBeNull="true" />
+      <Column Name="ArrivalCity" Type="System.String" DbType="NVarChar(252)" CanBeNull="true" />
+      <Column Name="wReturnDepartureDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="PassengerQuantity" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ExpAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="PayCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PayName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ReceiptNo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="TravePkgRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="BookingStatus" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

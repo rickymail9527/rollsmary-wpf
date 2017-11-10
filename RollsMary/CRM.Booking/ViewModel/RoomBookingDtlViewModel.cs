@@ -4,6 +4,7 @@ using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
+using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -407,6 +408,16 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private ICommand __openRelatedCashTransferCommand;
+        public ICommand OpenRelatedCashTransferCommand {
+            get {
+                if (__openRelatedCashTransferCommand == null) {
+                    __openRelatedCashTransferCommand = new RelayCommand(() => OpenRelatedCashTransfer());
+                }
+                return __openRelatedCashTransferCommand;
+            }
+        }
+
         private ICommand __sendSMS;
         public ICommand sendSMS {
             get {
@@ -750,8 +761,11 @@ namespace CRM.Booking.ViewModel {
 
                 if (SelectedPaymentMethod == "GC" || SelectedPaymentMethod == "RC0")
                     IsVisPaymentMethod_GC_RC0 = Visibility.Visible;
+                else if (SelectedPaymentMethod == "DC")
+                    IsVisPaymentMethod_DC = Visibility.Visible;
                 else {
                     IsVisPaymentMethod_GC_RC0 = Visibility.Collapsed;
+                    IsVisPaymentMethod_DC = Visibility.Collapsed;
 
                     if (!IsInitState) {
                         BookingResultData.wGiftReasonCd = "";
@@ -925,6 +939,12 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => IsVisAddMode, ref __IsVisAddMode, value);
             }
+        }
+
+        private Visibility __isVisPaymentMethod_DC = Visibility.Collapsed;
+        public Visibility IsVisPaymentMethod_DC {
+            get { return __isVisPaymentMethod_DC; }
+            set { Set(() => IsVisPaymentMethod_DC, ref __isVisPaymentMethod_DC, value); }
         }
 
         private Visibility _isShowCopy;
@@ -2357,9 +2377,11 @@ namespace CRM.Booking.ViewModel {
             if (_param != null && _param.bData != null && _param.bData as GetRoomBookingDetailsResult != RoomBookingDetailsResultData) {
                 LoadDataAfterChangeCheckIn(_param.bData as GetRoomBookingDetailsResult);
                 __smsType = _param.bRefNo;
+                LoadBookingData(true);
             }
             //更改動作: 每次都要做更改作都要生成一個新的取房密碼
             RoomBookingDetailsResultData.wGetKeyPasscode = (_param.bData as GetRoomBookingDetailsResult).wGetKeyPasscode;
+
         }
 
         private void AdditionalDetailsCmd() {
@@ -2372,7 +2394,7 @@ namespace CRM.Booking.ViewModel {
                 _additionalExpensesDetails.pAdditionalExpensesServiceCounter = Utils.SetAdditionalExpensesServiceCounter(UcStrCounterAndAccountVM, UCDebitDateVM, UcTravelPackageVM.wEventCodeRid);
                 ModelBase _param = new ModelBase() { bData = _additionalExpensesDetails, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 _param.bPageActionType = "AdditionalExpenseDetails";
-                _param.bRowID = BookingResultData.RowID;
+                _param.bRowID = RoomBookingDetailsResultData.wBookingRid; //Original : _param.bRowID = BookingResultData.RowID;
                 _param.bMsg = "Room";
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.INSERT, true, false);
 
@@ -2550,7 +2572,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wSupplier)));
                     return false;
                 }
-                if (__selectedHotelRid.Equals(0)) {
+                if (__selectedHotelRid <= 0) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wHotel)));
                     return false;
                 }
@@ -2689,8 +2711,7 @@ namespace CRM.Booking.ViewModel {
         private void ChangeAmountAndCost() {
             if (HotelCheckInListData != null && HotelCheckInListData.Count > 0) {
                 if (UseAgencyAllotment) {
-                    if (!(RoomBookingDetailsResultData.wBookingStatus == "C" || RoomBookingDetailsResultData.wBookingStatus == "RF"
-                        || RoomBookingDetailsResultData.wBookingStatus == "UQ" || RoomBookingDetailsResultData.wBookingStatus == "CL")) {
+                    if (!(new[] { "CL", "UQ", "C", "RF" }.Contains(__originalBookingStatus))) {
                         TotalCost = HotelCheckInListData.Sum(x => x.wCost);
                         TotalAmount = HotelCheckInListData.Sum(x => x.wPrice);
                     }
@@ -3038,6 +3059,9 @@ namespace CRM.Booking.ViewModel {
             //數據改變了則重新load
             if (_param != null && _param.bData != null && _param.bData as GetHotelChangeCheckInListResult != result) {
                 LoadDataAfterChangeCheckIn(_param.bData as GetRoomBookingDetailsResult);
+                //task:更改日期記錄版面更改場館及戶口資料時,房間訂務內的場館及戶口資料都要跟着變--> 判断是否rowid 的最大的 如果不是 说明edit不是最新的更改记录 也不用重新Load 数据
+                if (HotelChangeCheckInListResultData.Where(x => x.RowID > tempParam.RowID)?.Any() == false)
+                    LoadBookingData(true);
                 __smsType = _param.bRefNo;
             }
         }
@@ -3341,14 +3365,14 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.SetOldObject();
         }
 
-        private void LoadBookingData() {
+        private void LoadBookingData(bool isChangeCheckIn = false) {//isChangeCheckIn 标记是否是更改入住日期 是则要 Load更改后的数据
             if (RoomBookingDetailsResultData != null) {
                 long _bookingRid = (elderActionType == ActionType.UPDATE ? RoomBookingDetailsResultData.wBookingRid : RoomBookingHotelResult.wBookingRid);
                 GetBookingRp _rp = __repository.GetBooking(new GetBookingRt() { pBookingId = _bookingRid });
                 if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
                     BookingResultData = _rp.wLst.FirstOrDefault();
 
-                    if (elderActionType == ActionType.UPDATE) {
+                    if (elderActionType == ActionType.UPDATE && !isChangeCheckIn) {
                         BookingResultData.wAsstBooker = RoomBookingDetailsResultData.wAsstBooker;
                         BookingResultData.wAssBookerTel = RoomBookingDetailsResultData.wAssBookerTel;
                         BookingResultData.wReqDepartment = RoomBookingDetailsResultData.wReqDepartment;
@@ -3738,11 +3762,25 @@ namespace CRM.Booking.ViewModel {
         private void OpenAddionalExpense() {
             ModelBase _param = new ModelBase() { bData = __additionalExpensesDetails, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             _param.bPageActionType = "AdditionalExpenseDetails";
-            _param.bRowID = BookingResultData.RowID;
+            _param.bRowID = RoomBookingDetailsResultData.wBookingRid; //Original : _param.bRowID = BookingResultData.RowID;
             _param.bMsg = "Room";
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), "AdditionalExpensesInfoDtlView", _param, true, ActionType.INSERT, true, false);
             if (!string.IsNullOrEmpty(_param.bGuid)) {
                 __chargeGuid = _param.bGuid;
+            }
+        }
+
+        private void OpenRelatedCashTransfer() {
+            if (RoomBookingDetailsResultData.wBookingRid > 0) {
+                GetCashTransferByBookingResult _item = new GetCashTransferByBookingResult() { wOutAgentCodeIn = BookingResultData.wDebitAgentCodeIn, wCrtDt = BookingResultData.wDebitDt };
+                ModelBase _param = new ModelBase() { bData = _item, bFunctionCd = FunctionCd, bRowID = RoomBookingDetailsResultData.wBookingRid, bRefNo = "" };
+                CreatePopup(typeof(UcRelatedCashTransferView), "", _param, true);
+                if (RoomBookingDetailsResultData != null && !string.IsNullOrEmpty(_param.bRefNo) && RoomBookingDetailsResultData.wCashReceiptNo != _param.bRefNo)
+                    RoomBookingDetailsResultData.wCashReceiptNo = _param.bRefNo;
+                UcCashTransferVM.BookingRid = RoomBookingDetailsResultData.wBookingRid;
+                UcCashTransferVM.LoadData();
+            } else {
+                ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }
         }
 

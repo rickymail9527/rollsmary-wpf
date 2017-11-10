@@ -330,6 +330,7 @@ namespace RollsMary.Wcf.Services {
                 //update TelebetTran Dtl
                 //_telebetTranDtl.wCustCurTableBal = _v2RespModel.custCurTableBal ?? 0;
                 _telebetTranDtl.wAgentTotCustCurTableBal = _v2RespModel.agentTotCustCurTableBal ?? 0;
+                _telebetTranDtl.wCustCurTableBal = _v2RespModel.custCurTableBal ?? 0;
 
                 GetTelebetTranDtlResult _GetTelebetTranDtlResult = new GetTelebetTranDtlResult();
                 _GetTelebetTranDtlResult = Utils.CastWithPropertyNames<GetTelebetTranDtlResult>(_telebetTranDtl);

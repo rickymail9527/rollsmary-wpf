@@ -107,7 +107,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     //訂單編號
                     ws.Cells[row, 0].Value = item.BookingRefNo;
                     //扣數日期
-                    ws.Cells[row, 1].Value = item.DebitDate.ToString("yyyy/MM/dd HH:mm");
+                    ws.Cells[row, 1].Value = item.DebitDate?.ToString("yyyy/MM/dd HH:mm");
                     //扣數櫃檯
                     ws.Cells[row, 2].Value = item.DebitCounterName;
                     //要求櫃檯

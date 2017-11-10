@@ -49,6 +49,8 @@ BEGIN
 				);
 
 	SELECT TOP 1 @updatedBy=wUpdBy FROM #DataSet_SetHotelCheckIn;
+	IF(@updatedBy IS NULL OR @updatedBy <= 0)
+		SELECT TOP(1) @updatedBy = wUpdBy FROM dbo.eHotelCheckIn WHERE wRoomBookingRid=@pRoomBookingDetailRid AND wStatus='A';
 
 	DECLARE @pRoomBookingStatus VARCHAR(3)='', @sRoomBookingStatus VARCHAR(5) = '';
 	SELECT TOP 1 @pRoomBookingStatus = wBookingStatus FROM #DataSet_SetHotelCheckIn WHERE wRoomBookingRid = @pRoomBookingDetailRid;
@@ -143,9 +145,9 @@ BEGIN
 				   ,wAgencyRoom
 				   ,wStatus
 				   ,dbo.fnUTC8Now()
-				   ,wUpdBy
+				   ,@updatedBy
 				   ,dbo.fnUTC8Now()
-				   ,wUpdBy
+				   ,@updatedBy
 		FROM #DataSet_SetHotelCheckIn;
 
 		EXEC sp_xml_removedocument @sDocHandle;			

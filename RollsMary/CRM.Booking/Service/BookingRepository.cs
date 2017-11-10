@@ -3068,7 +3068,7 @@ namespace CRM.Booking.Service {
 
         public GetBookingByCashTransferRp GetBookingByCashTransfer(GetBookingByCashTransferRt pRt) {
             GetBookingByCashTransferRp _rtn = new GetBookingByCashTransferRp();
-            using(var _client = CreateClient()) {
+            using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetBookingByCashTransfer(pRt);
                 } catch (Exception _ex) {
@@ -3080,7 +3080,7 @@ namespace CRM.Booking.Service {
 
         public ActionCashTransferRp ActionCashTransfer(ActionCashTransferRt pRt) {
             ActionCashTransferRp _rtn = new ActionCashTransferRp();
-            using(var _client = CreateClient()) {
+            using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.ActionCashTransfer(pRt);
                 } catch (Exception _ex) {
@@ -3088,6 +3088,18 @@ namespace CRM.Booking.Service {
                 }
                 return _rtn;
             }
+        }
+
+        public GetCashTransferByBookingRp GetCashTransferByBooking(GetCashTransferByBookingRt pRt) {
+            GetCashTransferByBookingRp _rtn = new GetCashTransferByBookingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransferByBooking(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
         }
 
         public GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt) {
@@ -3209,6 +3221,18 @@ namespace CRM.Booking.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetCashTransferByBookingRp> GetCashTransferByBookingAsync(GetCashTransferByBookingRt pRt) {
+            GetCashTransferByBookingRp _rtn = new GetCashTransferByBookingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferByBookingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
         #endregion Cash Transfer
 
         #region TravelPackageType
@@ -3238,5 +3262,21 @@ namespace CRM.Booking.Service {
         }
 
         #endregion 
+
+        #region Spa
+
+        public GetSpaListRp GetSpaList(GetSpaListRt pGetSpaListRt) {
+            GetSpaListRp _rtn = new GetSpaListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSpaList(pGetSpaListRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        #endregion
     }
 }

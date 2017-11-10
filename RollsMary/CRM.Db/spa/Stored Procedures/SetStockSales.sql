@@ -16,11 +16,13 @@ AS
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		
 		-- dbml
-		--declare @sRtnList table (
-		--	RowID bigint not null
-		--)
-		--Select * from @sRtnList
-		--return
+		/*
+		declare @sRtnList table (
+			RowID bigint not null
+		)
+		Select * from @sRtnList
+		return
+		*/
 
         DECLARE @sThisTableName VARCHAR(50) = 'eStockSales' ,
             @sBeginTranCount INT = 0 ,
@@ -48,7 +50,7 @@ AS
         INTO    #sDataSet_SetStockSales
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-         RowID BIGINT, wOutWarehouseRid BIGINT, wRefNo VARCHAR(50), wPaymentMethod VARCHAR(30), wGiftReasonCd VARCHAR(30), wSalesDt DATETIME2,  wSalesDeptCd VARCHAR(39), wSalesmanRid BIGINT, wRecipientAgentCodeIn VARCHAR(14), wDebitAgentCodeIn VARCHAR(14), wSalesTotalPrice NUMERIC(18,4), wSalesStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+         RowID BIGINT, wDebitCompNo INT, wDebitCounterRid BIGINT, wOutWarehouseRid BIGINT, wRefNo VARCHAR(50),  wSalesType VARCHAR(30), wPaymentMethod VARCHAR(30), wGiftReasonCd VARCHAR(30), wSalesDt DATETIME2,  wSalesDeptCd VARCHAR(39), wDebitDt DATETIME2, wSalesmanRid BIGINT, wRecipientAgentCodeIn VARCHAR(14), wCurrCode VARCHAR(6), wDebitAgentCodeIn VARCHAR(14), wSalesTotalPrice NUMERIC(18,4), wExpenseAmount NUMERIC(18,4), wSalesStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, wCancelDebitBy BIGINT, wCancelDebitDt  DATETIME2, wCancelBy BIGINT, wCancelDt DATETIME2, wCancelReasonCd VARCHAR(30), wCancelOtherReason NVARCHAR(200), RecordState VARCHAR(1));        
         BEGIN TRY	                
 			-- check next step valid or not
             IF ( SELECT COUNT(*)
@@ -132,12 +134,51 @@ AS
                     --                                                   OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
                     --                                                 )
 
-                    SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
+					CREATE TABLE #sSalesDtlList
+					(
+						RowID BIGINT,
+						wRemark NVARCHAR(100)
+					);
+					
+					WITH cteDtl AS 
+					 (SELECT  tmp.RowID, CASE WHEN ISNULL(g.wRemark, '') = '' THEN ISNULL(i.wCName,'') + ' x ' + CAST(ssd.wQty AS VARCHAR(10)) + ' | ' + ISNULL(d.wCName,'')
+                                                     ELSE g.wRemark
+                                                END AS wRemark 
+								FROM     #sDataSet_SetStockSales tmp
+                                                INNER JOIN dbo.eStockSales ss ON ss.RowID = tmp.RowID
+                                                INNER JOIN dbo.eStockSalesDtl ssd ON ssd.wStockSalesRid = tmp.RowID
+                                                                                     AND ( tmp.RecordState = 'U'
+                                                                                           OR tmp.RecordState = 'D'
+                                                                                         )
+                                                                                     AND ( tmp.wRecipientAgentCodeIn <> ''
+                                                                                           OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
+                                                                                         )
+                                                INNER JOIN dbo.mItem i ON i.RowID = ssd.wItemRid
+                                                LEFT JOIN eGift g ON g.wRefTableRid = tmp.RowID
+                                                                     AND g.wStatus = 'A'
+												LEFT JOIN RollsMary.dbo.mDepartment d ON d.wCode = g.wReqDeptCd
+                                                                                         AND d.wActive = 'A'
+					   )
+					   INSERT INTO #sSalesDtlList ( RowID, wRemark )				   
+						   SELECT d.RowID, 
+							STUFF(
+								(SELECT DISTINCT ','  + cteDtl.wRemark
+									FROM cteDtl           
+									FOR XML PATH (''))
+									, 1, 1, '') AS wRemark 				   
+						   FROM cteDtl d
+						   GROUP BY d.RowID
+				                  
+                    UPDATE s SET wRemark =REPLACE(wRemark, ',', CHAR(10)+CHAR(13)) 
+					FROM #sSalesDtlList s
+
+					SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
                                                 0 AS wRefBookingRid ,
                                                 @sThisTableName AS wRefTableName ,
                                                 tmp.RowID AS wRefTableRid ,
                                                 tmp.wSalesStatus AS wOriActionType ,
-                                                0 AS wReqCounterRid ,
+                                                --0 AS wReqCounterRid ,
+												tmp.wDebitCounterRid AS wReqCounterRid ,
                                                 @pCompNo AS wCompNo ,
                                                 @sCageCodeIn AS wCageCodeIn ,
                                                 tmp.wSalesDeptCd AS wReqDeptCd ,
@@ -151,9 +192,10 @@ AS
                                                                        END AS wAmount ,
                                                 '02' AS wType , --送禮
                                                 '0208' AS wSubType , --其他禮物
-                                                CASE WHEN ISNULL(g.wRemark, '') = '' THEN ISNULL(i.wCName,'') + ' x ' + CAST(ssd.wQty AS VARCHAR(10)) + ' | ' + ISNULL(d.wCName,'')
-                                                     ELSE g.wRemark
-                                                END AS wRemark ,
+                                                --CASE WHEN ISNULL(g.wRemark, '') = '' THEN ISNULL(i.wCName,'') + ' x ' + CAST(ssd.wQty AS VARCHAR(10)) + ' | ' + ISNULL(d.wCName,'')
+                                                --    ELSE g.wRemark
+                                                --END AS wRemark ,
+												ssd.wRemark , 
                                                 0 AS wEventCodeRid ,
                                                 'A' AS wStatus ,
                                                 tmp.wCrtDt ,
@@ -183,14 +225,15 @@ AS
                                                 END AS wIsReceived
                                        FROM     #sDataSet_SetStockSales tmp
                                                 INNER JOIN dbo.eStockSales ss ON ss.RowID = tmp.RowID
-                                                INNER JOIN dbo.eStockSalesDtl ssd ON ssd.wStockSalesRid = tmp.RowID
-                                                                                     AND ( tmp.RecordState = 'U'
-                                                                                           OR tmp.RecordState = 'D'
-                                                                                         )
-                                                                                     AND ( tmp.wRecipientAgentCodeIn <> ''
-                                                                                           OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
-                                                                                         )
-                                                INNER JOIN dbo.mItem i ON i.RowID = ssd.wItemRid
+                                                INNER JOIN #sSalesDtlList ssd ON ssd.RowID = tmp.RowID
+												--INNER JOIN dbo.eStockSalesDtl ssd ON ssd.wStockSalesRid = tmp.RowID
+                                                --                                     AND ( tmp.RecordState = 'U'
+                                                --                                          OR tmp.RecordState = 'D'
+                                                --                                         )
+                                                --                                     AND ( tmp.wRecipientAgentCodeIn <> ''
+                                                --                                           OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
+                                                --                                         )
+                                                --INNER JOIN dbo.mItem i ON i.RowID = ssd.wItemRid
                                                 LEFT JOIN eGift g ON g.wRefTableRid = tmp.RowID
                                                                      AND g.wStatus = 'A'
 												LEFT JOIN RollsMary.dbo.mDepartment d ON d.wCode = g.wReqDeptCd
@@ -251,41 +294,67 @@ AS
                         END;	
 
                     INSERT  INTO [dbo].[eStockSales]
-                            ( RowID ,
-                              wOutWarehouseRid ,
-                              wRefNo ,
-                              wPaymentMethod ,
-                              wGiftReasonCd ,
-                              wSalesDt ,
-                              wSalesDeptCd ,
-                              wSalesmanRid ,
-                              wDebitAgentCodeIn ,
-                              wRecipientAgentCodeIn ,
-                              wSalesTotalPrice ,
-                              wSalesStatus ,
-                              wStatus ,
-                              wCrtDt ,
-                              wCrtBy ,
-                              wUpdDt ,
-                              wUpdBy
+								(	
+									RowID ,
+									wDebitCompNo ,
+									wDebitCounterRid ,
+									wOutWarehouseRid ,
+									wRefNo ,
+									wSalesType ,
+									wPaymentMethod ,
+									wSalesDt ,
+									wSalesDeptCd ,
+									wDebitDt ,
+									wSalesmanRid ,
+									wDebitAgentCodeIn ,
+									wRecipientAgentCodeIn ,
+									wCurrCode ,
+									wSalesTotalPrice ,
+									wExpenseAmount ,
+									wGiftReasonCd ,
+									wSalesStatus ,
+									wStatus ,
+									wCrtDt ,
+									wCrtBy ,
+									wUpdDt ,
+									wUpdBy ,
+									wCancelDebitBy ,
+									wCancelDebitDt ,
+									wCancelBy ,
+									wCancelDt ,
+									wCancelReasonCd ,
+									wCancelOtherReason
                             )
-                            SELECT  RowID ,
-                                    wOutWarehouseRid ,
-                                    wRefNo ,
-                                    wPaymentMethod ,
-                                    wGiftReasonCd ,
-                                    wSalesDt ,
-                                    wSalesDeptCd ,
-                                    wSalesmanRid ,
-                                    wDebitAgentCodeIn ,
-                                    wRecipientAgentCodeIn ,
-                                    wSalesTotalPrice ,
-                                    wSalesStatus ,
-                                    wStatus ,
-                                    @sNow ,
-                                    wCrtBy ,
-                                    @sNow ,
-                                    wUpdBy
+                            SELECT  									
+									RowID ,
+									wDebitCompNo ,
+									wDebitCounterRid ,
+									wOutWarehouseRid ,
+									wRefNo ,
+									wSalesType ,
+									wPaymentMethod ,
+									wSalesDt ,
+									wSalesDeptCd ,
+									wDebitDt ,
+									wSalesmanRid ,
+									wDebitAgentCodeIn ,
+									wRecipientAgentCodeIn ,
+									wCurrCode ,
+									wSalesTotalPrice ,
+									wExpenseAmount ,
+									wGiftReasonCd ,
+									wSalesStatus ,
+									wStatus ,
+									@sNow ,
+									wCrtBy ,
+									@sNow ,
+									wUpdBy ,
+									wCancelDebitBy ,
+									wCancelDebitDt ,
+									wCancelBy ,
+									wCancelDt ,
+									wCancelReasonCd ,
+									ISNULL(wCancelOtherReason,'')
                             FROM    #sDataSet_SetStockSales
                             WHERE   RecordState = 'I';
                 END;
@@ -295,20 +364,32 @@ AS
                         WHERE   RecordState = 'U' )
                 BEGIN
                     UPDATE  ss_t
-                    SET     wOutWarehouseRid = tmp.wOutWarehouseRid ,
+                    SET     wDebitCounterRid = tmp.wDebitCounterRid ,
+							wDebitCompNo = tmp.wDebitCompNo ,
+							wOutWarehouseRid = tmp.wOutWarehouseRid ,
                             wRefNo = tmp.wRefNo ,
-                            wPaymentMethod = tmp.wPaymentMethod ,
-                            wGiftReasonCd = tmp.wGiftReasonCd ,
+							wSalesType = tmp.wSalesType ,
+                            wPaymentMethod = tmp.wPaymentMethod ,                           
                             wSalesDt = tmp.wSalesDt ,
                             wSalesDeptCd = tmp.wSalesDeptCd ,
+							wDebitDt = tmp.wDebitDt ,
                             wSalesmanRid = tmp.wSalesmanRid ,
                             wDebitAgentCodeIn = tmp.wDebitAgentCodeIn ,
                             wRecipientAgentCodeIn = tmp.wRecipientAgentCodeIn ,
+							wCurrCode = tmp.wCurrCode ,
                             wSalesTotalPrice = tmp.wSalesTotalPrice ,
+							wExpenseAmount = tmp.wExpenseAmount ,
                             wSalesStatus = tmp.wSalesStatus ,
+							wGiftReasonCd = tmp.wGiftReasonCd ,
                             wStatus = tmp.wStatus ,
                             wUpdDt = @sNow ,
-                            wUpdBy = tmp.wUpdBy
+                            wUpdBy = tmp.wUpdBy, 
+							wCancelDebitBy  = tmp.wCancelDebitBy ,
+							wCancelDebitDt  = CASE WHEN tmp.wSalesStatus ='REFUND' THEN tmp.wCancelDebitDt ELSE NULL END ,
+							wCancelBy  = tmp.wCancelBy ,
+							wCancelDt  = CASE WHEN tmp.wSalesStatus IN ('VOID', 'REFUND') THEN tmp.wCancelDt ELSE NULL END ,
+							wCancelReasonCd = tmp.wCancelReasonCd ,
+							wCancelOtherReason = ISNULL(tmp.wCancelOtherReason ,'')
                     FROM    [dbo].[eStockSales] ss_t
                             INNER JOIN #sDataSet_SetStockSales tmp ON ss_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';
@@ -320,7 +401,9 @@ AS
                 BEGIN			
                     UPDATE  ss_t
                     SET     wStatus = 'T' ,
-                            wUpdDt = @sNow
+                            wUpdDt = @sNow 
+							--wCancelDebitDt  = CASE WHEN tmp.wSalesStatus ='REFUND' THEN @sNow ELSE NULL END ,
+							--wCancelDt  = CASE WHEN tmp.wSalesStatus ='VOID' THEN @sNow ELSE NULL END 
                     FROM    [dbo].[eStockSales] ss_t
                             INNER JOIN #sDataSet_SetStockSales tmp ON ss_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'D';
@@ -397,4 +480,7 @@ AS
         EXEC sp_xml_removedocument @sDocHandle;
         IF OBJECT_ID('tempdb..#sDataSet_SetStockSales') IS NOT NULL
             DROP TABLE #sDataSet_SetStockSales;
+		IF OBJECT_ID('tempdb..#sSalesDtlList') IS NOT NULL
+            DROP TABLE #sSalesDtlList;
+		
     END;

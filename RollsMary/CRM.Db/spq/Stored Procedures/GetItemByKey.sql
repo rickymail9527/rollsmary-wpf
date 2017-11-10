@@ -25,9 +25,9 @@ AS
                 is_t.wPurchaseRid ,
                 is_t.wSerialNo ,
                 p.wLotNo
-        FROM    dbo.mItem i_t
-                LEFT JOIN dbo.mItemSerial is_t ON is_t.wItemRid = i_t.RowID
-                INNER JOIN dbo.ePurchase p ON p.RowID = is_t.wPurchaseRid
+        FROM    dbo.ePurchase p
+                RIGHT JOIN dbo.mItemSerial is_t ON is_t.wPurchaseRid = p.RowID
+                RIGHT JOIN dbo.mItem i_t ON i_t.RowID = is_t.wItemRid
         WHERE   ( @pBarcode = ''
                   OR ( i_t.wBarcode = @pBarcode
                        AND i_t.wStatus = 'A'

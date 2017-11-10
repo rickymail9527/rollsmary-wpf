@@ -1731,7 +1731,7 @@ namespace RollsMary.Place.ViewModel {
                 var wSMSRemark = GetOrgValueByProp("wSMSRemark") as string;
                 if (!string.IsNullOrEmpty(wSMSRemark))
                     _returnStr += "備註" + "：" + wSMSRemark + Environment.NewLine;
-
+           
                 var wEndTime = GetOrgValueByProp("wEndTime");
                 if (wEndTime != null)
                     _returnStr += "<wtxtExitTime>：" + Func.ConvertDateFormat(((DateTime)wEndTime), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;

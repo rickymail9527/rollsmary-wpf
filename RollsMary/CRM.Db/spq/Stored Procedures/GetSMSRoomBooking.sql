@@ -11,7 +11,19 @@ AS
 
         SET @pLangCd = LOWER(@pLangCd);
 
-        WITH    cteClientMin
+        WITH    cteAdditionExpensesData
+                  AS ( SELECT TOP 1
+                                ae.wCurrcode ,
+                                ae.wTotalAmt ,
+                                ae.wRoomBookingRid ,
+                                ae.wExpenseSubtype
+                       FROM     dbo.eAdditionalExpense ae
+                                INNER JOIN dbo.eActionAffectedTableLog aatl ON aatl.wRefTableName = 'eAdditionalExpense'
+                                                                               AND aatl.wNonceToken = @pGuid
+                                                                               AND ae.RowID = aatl.wRefRid
+                       WHERE    aatl.wRefRid > 0
+                     ),
+                cteClientMin
                   AS ( SELECT   wRoomBookingRid ,
                                 wMinSeqNo = ISNULL(MIN(wSeqNo), -1)
                        FROM     ePassengerDetails pd
@@ -104,11 +116,12 @@ AS
                     ISNULL(c.wName, '') AS wClientName ,
                     scc.wTel AS wServiceCounterTel ,
                     sc.wSMSName AS wServiceCounterName ,
-                    h.wSmsRemark
+                    h.wSmsRemark ,
+                    ISNULL(cg.wTotalAmt, 0) AS wChargeAmount
             FROM    eBookingRoom br
                     INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
                     --INNER JOIN eBooking b ON bh.wBookingRid = b.RowID
-					INNER JOIN eBooking b ON br.wBookingRid = b.RowID
+                    INNER JOIN eBooking b ON br.wBookingRid = b.RowID
                     LEFT JOIN mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
                     LEFT JOIN mHotel h ON h.RowID = hr.wHotelRid
                     LEFT JOIN mHotel h_ag ON h_ag.RowID = br.wHotelRid
@@ -122,5 +135,6 @@ AS
                                                             AND sc.wStatus = 'A'
                     LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
                                                                     AND scc.wContactType = 'CSSMS'
+                    LEFT JOIN cteAdditionExpensesData cg ON cg.wRoomBookingRid = br.RowID
             WHERE   br.RowID = @pBookingRoomRowID;
     END;

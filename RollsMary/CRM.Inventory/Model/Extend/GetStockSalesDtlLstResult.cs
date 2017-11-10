@@ -18,11 +18,9 @@
             get { return _wConfirmQty; }
             set {
                 if ((wOrgQty - value) >= 0 || wOrgQty == 0) {
-                    _wConfirmQty = System.Math.Abs(value);
-                }
-                wUnSettledQty = wOrgQty - _wConfirmQty;
+                   _wConfirmQty = System.Math.Abs(value);
+                }              
                 RaisePropertyChanged("wConfirmQty");
-                RaisePropertyChanged("wUnSettledQty");
             }
         }
 

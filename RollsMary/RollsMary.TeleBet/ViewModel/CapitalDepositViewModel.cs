@@ -164,6 +164,14 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
+        private string __ShowNewFlow;
+        public string ShowNewFlow {
+            get { return __ShowNewFlow; }
+            set {
+                Set(() => ShowNewFlow, ref __ShowNewFlow, value);
+            }
+        }
+
         public List<Option> ChipTypeLst {
             get {
                 return Type == "B" ? CounterBalChipCodeTypeOptLst.Options_B.Where(w => w.Key.Contains(CustomerTelbV2Result.wTelbCurrCode ?? "HKD")).ToList() :
@@ -207,6 +215,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 CustomerTelbV2Result.wCustCName = ((Model.TelebetModel)ParamIn).wCustCName;
 
                 Type = (((Model.TelebetModel)ParamIn).bFlowCd == "TelebetB_V2") ? "B" : "A";
+                ShowNewFlow = (((Model.TelebetModel)ParamIn).bFlowCd == "TelebetB_V2") ? "N" : "Y";
 
                 wTelbBplayRatio = ((Model.TelebetModel)ParamIn).wTelbBPlayRatio;
                 wSessionID = ((Model.TelebetModel)ParamIn).wSessionID;

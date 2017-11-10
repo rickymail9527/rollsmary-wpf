@@ -181,6 +181,13 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format("{0} - {1}", Lang.msgNotAllowLessThanZero, Lang.wQuantity));
                 return false;
             }
+
+            int _tmpQty = StockInventoryLst.Where(q => q.wPurchaseRid == Func.ConvertStringToInt64(SelectedLotNo) && q.wItemRid == CurrentItemRid).Sum(x => (x.wQty - x.wOnHoldQty));
+            if (StockMovementItemResultData.wQty > _tmpQty) {
+                ShowMessage(DialogType.Caution, string.Concat(Lang.txtNotEnoughInStock, " - ", Lang.wOutWarehouse));
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -289,7 +296,7 @@ namespace CRM.Inventory.ViewModel {
                 */
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 foreach (GetStockInventoryLstResult result in StockInventoryLst.Where(q => q.wItemRid == CurrentItemRid).ToList()) {
-                    _lst.Add(new Option { Title = result.wLotNo + "/"+ result.wBatchNo, Key = result.wPurchaseRid.ToString() });
+                    _lst.Add(new Option { Title = result.wLotNo + "/" + result.wBatchNo, Key = result.wPurchaseRid.ToString() });
                 }
                 LotNoLst = _lst;
             } catch (Exception ex) {

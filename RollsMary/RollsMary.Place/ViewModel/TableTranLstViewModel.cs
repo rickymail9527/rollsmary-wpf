@@ -353,7 +353,8 @@ namespace RollsMary.Place.ViewModel {
                     RaisePropertyChanged("TableSummaryList");
                     //RaisePropertyChanged("SelectedTableSummary");
                     //重新加载该公司的貴賓枱
-                    LoadTable(__SelectedTableSummary.wCompNo, __SelectedTableSummary.wCageCodeIn, UcPagerVM1.PageSize, 1);
+
+                    UcPagerVM1.PageNum = 1;
                 }
 
             }

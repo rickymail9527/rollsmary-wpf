@@ -62,8 +62,10 @@ AS
             IF @pActionType = 'I'
                 BEGIN
                     IF EXISTS ( SELECT  1
-                                FROM    mTaskSheetType AS ts
-                                        INNER JOIN #sDataSet_SetTaskSheetType ds ON ds.wDepartmentCode = ts.wDepartmentCode AND (ds.wCode = ts.wCode OR ds.wTitle = ts.wTitle))
+                                FROM    dbo.mTaskSheetType AS ts
+                                        INNER JOIN #sDataSet_SetTaskSheetType ds ON (ds.wDepartmentCode = ts.wDepartmentCode AND ds.wCode = ts.wCode) 
+											OR (ds.wDepartmentCode = ts.wDepartmentCode AND ds.wParentCode = ts.wParentCode AND ds.wTitle = ts.wTitle)
+							 )
                         THROW 50001, 'Code or Option name already exists', 1;
 				-- Set RowID by Sequence
                     --UPDATE  #sDataSet_SetTaskSheetType

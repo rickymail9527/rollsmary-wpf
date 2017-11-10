@@ -147,26 +147,34 @@ namespace RollsMary.Base.ViewModel.Popup {
         #region Function
         public override void Run_DelCommand() {
 
-            SetTransferCentreRollBackRp _rp = Set_TransferCentreRollBack(new SetTransferCentreRollBackRt() {
-                bMainCompNo = LoginInfo.wCompMainNo,
-                bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
-                bMainCounter = LoginInfo.wCounterMain,
-                pType = __RollBackType,
-                pRemark = wRollBackRemark,
-                pRollBackGUID = ParamIn.bGuid,
-                pTryRun = 'N',
-                pIsTransfer = 'Y',
-                pUpdBy = UpdateUserRid ?? 0,
-                pAuthBy = UpdateAuthRid ?? 0,
-            });
+            switch (ParamIn.bFunctionCd) {
+                case "CASHTRANSFERLST":
+                    (ParamIn.bData as ObservableCollection<GetTransferAllTranResult>).ToList().ForEach(obj => obj.wRollBackRemark = wRollBackRemark);
+                    Run_CloseCommand(true);                    
+                    break;
+                default:
+                    SetTransferCentreRollBackRp _rp = Set_TransferCentreRollBack(new SetTransferCentreRollBackRt() {
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
+                        bMainCounter = LoginInfo.wCounterMain,
+                        pType = __RollBackType,
+                        pRemark = wRollBackRemark,
+                        pRollBackGUID = ParamIn.bGuid,
+                        pTryRun = 'N',
+                        pIsTransfer = 'Y',
+                        pUpdBy = UpdateUserRid ?? 0,
+                        pAuthBy = UpdateAuthRid ?? 0,
+                    });
 
-            if (_rp.ErrCode == 0) {
-                ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
-                List<SetTransferCentreSMSModel> _SetTransferCentreSMSModel = _rp.wRollBackLst.Select(s => s.CastWithPropertyNames<Share.Models.SetTransferCentreSMSModel>()).ToList();
-                SendSMSCentre(ParamIn.bGuid, _SetTransferCentreSMSModel);
-                PopupClose(true);
-            } else {
-                ShowMessage(DialogType.Error, _rp.msg);
+                    if (_rp.ErrCode == 0) {
+                        ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
+                        List<SetTransferCentreSMSModel> _SetTransferCentreSMSModel = _rp.wRollBackLst.Select(s => s.CastWithPropertyNames<Share.Models.SetTransferCentreSMSModel>()).ToList();
+                        SendSMSCentre(ParamIn.bGuid, _SetTransferCentreSMSModel);
+                        PopupClose(true);
+                    } else {
+                        ShowMessage(DialogType.Error, _rp.msg);
+                    }
+                    break;
             }
 
             base.Run_DelCommand();

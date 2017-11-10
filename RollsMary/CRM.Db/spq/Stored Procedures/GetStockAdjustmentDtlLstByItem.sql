@@ -15,7 +15,18 @@ AS
         
         SET @pLang = LOWER(ISNULL(@pLang, ''));
 	
-        WITH    cteData
+        WITH    ctePurchase
+                  AS ( SELECT   wLotNo
+                       FROM     dbo.ePurchase
+                       WHERE    RowID = @pPurchaseRid
+                     ),
+                ctePurchaseLst
+                  AS ( SELECT   RowID
+                       FROM     dbo.ePurchase p
+                                INNER JOIN ctePurchase pl ON pl.wLotNo = p.wLotNo
+                       WHERE    p.wStatus = 'A'
+                     ),
+                cteData
                   AS ( SELECT   sai.RowID ,
                                 sai.wStockAdjustmentDtlRid ,
                                 sai.wPurchaseRid ,
@@ -30,6 +41,7 @@ AS
                                 END AS wItemName ,
                                 sai.wQty ,
                                 sai.wUnitCostHKD ,
+                                p.wCost AS wPurchaseCost ,
                                 a.wAgentCode_Display ,
                                 CASE WHEN @pLang = 'en-gb' THEN a.wEName
                                      ELSE a.wCName
@@ -55,6 +67,7 @@ AS
                        FROM     dbo.eStockAdjustmentItem sai
                                 LEFT JOIN dbo.eStockAdjustmentDtl sad ON sad.RowID = sai.wStockAdjustmentDtlRid
                                 LEFT JOIN dbo.eStockAdjustment sa ON sa.RowID = sad.wStockAdjustmentRid
+                                INNER JOIN ctePurchaseLst pl ON pl.RowID = sai.wPurchaseRid
                                 INNER JOIN dbo.ePurchase p ON p.RowID = sai.wPurchaseRid
                                 INNER JOIN dbo.mWarehouse w ON w.RowID = sa.wWarehouseRid
                                 INNER JOIN dbo.mItem i ON i.RowID = sad.wItemRid
@@ -63,7 +76,7 @@ AS
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = sa.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = p.wAgentCodeIn
                        WHERE    sa.wWarehouseRid = @pWarehouseRid
-                                AND sai.wPurchaseRid = @pPurchaseRid
+                                --AND sai.wPurchaseRid = @pPurchaseRid
                                 AND sad.wItemRid = @pItemRid
                      ),
                 cteCount

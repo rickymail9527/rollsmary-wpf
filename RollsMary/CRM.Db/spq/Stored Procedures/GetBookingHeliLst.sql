@@ -1,4 +1,7 @@
-﻿--預訂編號 (default null)
+﻿
+
+
+--預訂編號 (default null)
 --航班時間開始 (default 今天, not allow null)
 --航班時間結束 (default 今天, not allow null)
 --扣數日期開始 (default 今天, not allow null)
@@ -156,7 +159,7 @@ AS
                                      ELSE mec.wCName
                                 END AS wEventCodeByName
                        FROM     [dbo].eBookingHeli ebh
-                                INNER JOIN dbo.eBooking eb ON eb.RowID = ebh.wBookingRid --AND ebh.wStatus = 'A'
+                                INNER JOIN dbo.eBooking eb ON eb.RowID = ebh.wBookingRid AND ebh.wStatus = 'A'
                                 INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid
                                 LEFT JOIN dbo.mRoute r ON r.RowID = ebh.wRouteRid
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn

@@ -87,6 +87,7 @@
     <Compile Include="Model\Extend\GetPurchaseDtlLstByItemResult.cs" />
     <Compile Include="Model\Extend\GetStockInventoryLstResult.cs" />
     <Compile Include="Model\Extend\GetStockAdjustmentDtlLstResult.cs" />
+    <Compile Include="Model\Extend\GetStockSalesItemLstResult.cs" />
     <Compile Include="Model\Extend\GetStockSalesDtlLstResult.cs" />
     <Compile Include="Model\Extend\GetPurchaseDtlLstResult.cs" />
     <Compile Include="Model\Extend\GetStockMovementDtlLstResult.cs" />

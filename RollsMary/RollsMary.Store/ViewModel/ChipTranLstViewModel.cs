@@ -198,8 +198,9 @@ namespace RollsMary.Store.ViewModel {
         //}
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            //LoadData();
-            Run_Base_Command(CommandLst.SearchCommand);
+            if (pRtnType == PopupResultType.Success) {
+                Run_Base_Command(CommandLst.SearchCommand);
+            }
         }
 
         //Grid Command

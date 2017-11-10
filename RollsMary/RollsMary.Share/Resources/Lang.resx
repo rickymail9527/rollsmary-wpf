@@ -18466,7 +18466,7 @@
     <value>產品總成本</value>
   </data>
   <data name="wItemTotalPrice" xml:space="preserve">
-    <value>產品售價</value>
+    <value>產品售價合計</value>
   </data>
   <data name="wIVRAuthByCName" xml:space="preserve">
     <value>IVR授權人</value>
@@ -23244,7 +23244,7 @@
   <data name="txtINCLUDE_AGENT" xml:space="preserve">
     <value>包括戶口</value>
   </data>
-  <data name="txtEXCLUDE_LINE" xml:space="preserve">
+  <data name="txtEXCLUSE_LINE" xml:space="preserve">
     <value>不包括下線</value>
   </data>
   <data name="txtINCLUDE_LINE" xml:space="preserve">
@@ -23936,5 +23936,32 @@
   </data>
   <data name="txtProduct" xml:space="preserve">
     <value>產品</value>
+  </data>
+  <data name="txtRelatedCashTransferDetails" xml:space="preserve">
+    <value>相關轉帳資料</value>
+  </data>
+  <data name="typeUCRELATEDCASHTRANSFER_Core" xml:space="preserve">
+    <value>存卡相關單據</value>
+  </data>
+  <data name="global_btnRelatedCashTransfer" xml:space="preserve">
+    <value>相關轉帳</value>
+  </data>
+  <data name="msg_AlreadyExist_PO" xml:space="preserve">
+    <value>批次已存在 {0}</value>
+  </data>
+  <data name="txtPlayRecord" xml:space="preserve">
+    <value>進場記錄</value>
+  </data>
+  <data name="txtHaveTripButTravel" xml:space="preserve">
+    <value>已有行程,尚未有旅程</value>
+  </data>
+  <data name="txtLastFiveContactDate" xml:space="preserve">
+    <value>已接觸日期(最近5次)</value>
+  </data>
+  <data name="txtPickupQty" xml:space="preserve">
+    <value>提取數量</value>
+  </data>
+  <data name="txtFerryTicketType" xml:space="preserve">
+    <value>船票類別</value>
   </data>
 </root>

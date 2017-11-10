@@ -15,9 +15,20 @@ AS
         
         SET @pLang = LOWER(ISNULL(@pLang, ''));
 	
-        WITH    cteData
-                  AS ( SELECT   p_t.RowID ,                                
-								RIGHT(p_t.wLotNo, LEN(p_t.wLotNo) - 7) AS wLotNo ,
+        WITH    ctePurchase
+                  AS ( SELECT   wLotNo
+                       FROM     dbo.ePurchase
+                       WHERE    RowID = @pPurchaseRid
+                     ),
+                ctePurchaseLst
+                  AS ( SELECT   RowID
+                       FROM     dbo.ePurchase p
+                                INNER JOIN ctePurchase pl ON pl.wLotNo = p.wLotNo
+                       WHERE    p.wStatus = 'A'
+                     ),
+                cteData
+                  AS ( SELECT   p_t.RowID ,
+                                RIGHT(p_t.wLotNo, LEN(p_t.wLotNo) - 7) AS wLotNo ,
                                 p_t.wBatchNo ,
                                 p_t.wVendorRid ,
                                 CASE WHEN @pLang = 'en-gb' THEN v.wEName
@@ -36,11 +47,12 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN a.wEName
                                      ELSE a.wCName
                                 END AS wAgentName ,
+                                pd_t.wUnitCost ,
                                 pd_t.wQty ,
                                 pd_t.wStockInQty ,
                                 p_t.wCurrCode ,
                                 p_t.wCurrRate ,
-                                p_t.wCost ,
+                                wCost = (pd_t.wUnitCost * pd_t.wQty) ,
                                 p_t.wType ,
                                 p_t.wRemarks ,
                                 p_t.wPurchaseStatus ,
@@ -67,12 +79,13 @@ AS
                                 INNER JOIN dbo.mVendor v ON v.RowID = p_t.wVendorRid
                                 INNER JOIN dbo.mWarehouse w ON w.RowID = p_t.wInWarehouseRid
                                 INNER JOIN dbo.mItem i ON i.RowID = pd_t.wItemRid
+                                INNER JOIN ctePurchaseLst pl ON pl.RowID = p_t.RowID
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = p_t.wSettleBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = p_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = p_t.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = p_t.wAgentCodeIn
                        WHERE    p_t.wInWarehouseRid = @pWarehouseRid
-                                AND p_t.RowID = @pPurchaseRid
+                                --AND p_t.RowID = @pPurchaseRid
                                 AND pd_t.wItemRid = @pItemRid
                      ),
                 cteCount

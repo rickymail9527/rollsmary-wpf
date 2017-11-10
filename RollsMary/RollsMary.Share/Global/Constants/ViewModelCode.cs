@@ -290,6 +290,7 @@
         public const string POPUPSCHEDULEINFO = "POPUPSCHEDULEINFO";
         public const string UCTRIPLIST = "UCTRIPLIST";
         public const string UCCASHTRANSFER = "UCCASHTRANSFER";
+        public const string UCRELATEDCASHTRANSFER = "UCRELATEDCASHTRANSFER";
 
         //CreditControl
         public const string CREDITCONTROLLST = "CREDITCONTROLLST";

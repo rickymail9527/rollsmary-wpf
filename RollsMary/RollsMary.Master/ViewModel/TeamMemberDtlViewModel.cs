@@ -156,6 +156,16 @@ namespace RollsMary.Master.ViewModel {
                 //Team Name is missing
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtCRMTeam));
                 return false;
+
+            } else if (Team.wGroupID == null || string.IsNullOrEmpty(Team.wGroupID.Trim())) {
+                //Group ID is missing
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
+                return false;
+
+            } else if (Team.wSunPeopleID == null || string.IsNullOrEmpty(Team.wSunPeopleID.Trim())) {
+                //Group ID is missing
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtSunPeopleGrp));
+                return false;
             } else if (DeptName == null || string.IsNullOrEmpty(DeptName.Trim())) {
                 //Department is missing
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtCRMDeptCode));

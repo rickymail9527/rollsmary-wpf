@@ -7,7 +7,7 @@ CREATE PROCEDURE [spq].[GetStockMovementLst]
     @pInFromDt DATETIME2 ,
     @pInToDt DATETIME2 ,
     @pMovementStatus VARCHAR(30) ,
-	@pAgentCodeIn VARCHAR(14) ,
+    @pAgentCodeIn VARCHAR(14) ,
     @pLang VARCHAR(10) ,
     @pStatus CHAR(1) ,
     @pPageNum INT = 1 ,
@@ -24,17 +24,24 @@ AS
         SET @pInFromDt = ISNULL(@pInFromDt, '1900-01-01');
         SET @pInToDt = ISNULL(@pInToDt, '2099-12-31');    
         SET @pMovementStatus = ISNULL(@pMovementStatus, '');
-		SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
+        SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
         SET @pLang = LOWER(ISNULL(@pLang, 'zh-tw'));
-	
-        WITH    cteMovementAgent
+		
+        WITH    ctePurchase
+                  AS ( SELECT   RowID ,
+                                wAgentCodeIn ,
+                                wStatus
+                       FROM     dbo.ePurchase p
+                       WHERE    p.wStatus = 'A'
+                     ),
+                cteMovementAgent
                   AS ( SELECT   DISTINCT
                                 sm.RowID AS wStockMovementRid
-                       FROM     dbo.ePurchase p
+                       FROM     ctePurchase p
                                 RIGHT JOIN dbo.eStockMovementItem smi ON p.RowID = smi.wPurchaseRid
-                                                              AND smi.wStatus = 'A'
+                                                                         AND smi.wStatus = 'A'
                                 RIGHT JOIN dbo.eStockMovementDtl smd ON smd.RowID = smi.wStockMovementDtlRid
-                                                              AND smd.wStatus = 'A'
+                                                                        AND smd.wStatus = 'A'
                                 RIGHT JOIN dbo.eStockMovement sm ON sm.RowID = smd.wStockMovementRid
                        WHERE    ( @pWarehouseOutRid = 0
                                   OR sm.wOutWarehouseRid = @pWarehouseOutRid
@@ -54,10 +61,9 @@ AS
                                 AND ( @pStatus = ' '
                                       OR sm.wStatus = @pStatus
                                     )
-								AND ( @pAgentCodeIn = ''
+                                AND ( @pAgentCodeIn = ''
                                       OR p.wAgentCodeIn = @pAgentCodeIn
-                                    )
-                                AND p.wStatus = 'A'
+                                    )                              
                      ),
                 cteData
                   AS ( SELECT   sm_t.RowID ,

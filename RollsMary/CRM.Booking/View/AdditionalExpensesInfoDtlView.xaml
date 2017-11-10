@@ -5,6 +5,7 @@
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
     <DockPanel>
         <DockPanel.Resources>
@@ -14,7 +15,7 @@
         </DockPanel.Resources>
         <AdornerDecorator>
             <Border b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-                <ucShare:ucAdditionalExpensesDtlView DataContext="{Binding ucAdditionalExpensesDtlVM, Mode=TwoWay}" />
+                <ucBooking:ucAdditionalExpensesDtlView DataContext="{Binding ucAdditionalExpensesDtlVM, Mode=TwoWay}" />
             </Border>
         </AdornerDecorator>
     </DockPanel>

@@ -65,7 +65,7 @@
                 <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtTenk}" Visibility="{Binding VisTenk, Converter={StaticResource BoolToVisibilityConverter}}" TextAlignment="Left"/>
                 <b:TextBoxEx Style="{StaticResource TextBoxStyle}" IsReadOnly="{Binding IsReadOnlywAmount}" Visibility="{Binding VisNum_Range, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,0">
                     <TextBox.Text>
-                        <Binding Path="ValueInt" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" TargetNullValue="" />
+                        <Binding Path="ValueInt_TO" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" TargetNullValue="" />
                     </TextBox.Text>
                 </b:TextBoxEx>
                 <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtTenk}" Visibility="{Binding VisTenk_Range, Converter={StaticResource BoolToVisibilityConverter}}" TextAlignment="Left"/>

@@ -13,46 +13,6 @@ namespace CRM.Wcf.Services {
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class ShareService : IShareService {
 
-        #region ExpenseType
-        public GetExpenseType_ShareRp GetExpenseType(GetExpenseType_ShareRt pRt) {
-            GetExpenseType_ShareRp _rp = new GetExpenseType_ShareRp();
-            string _msg = String.Empty;
-
-            try {
-                ShareInfo _info = new ShareInfo();
-                _rp.wLst = _info.GetExpenseType(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region ExpenseSubType
-        public GetExpenseSubType_ShareRp GetExpenseSubtype(GetExpenseSubtype_ShareRt pRt) {
-            GetExpenseSubType_ShareRp _rp = new GetExpenseSubType_ShareRp();
-            string _msg = String.Empty;
-
-            try {
-                ShareInfo _info = new ShareInfo();
-                _rp.wLst = _info.GetExpenseSubtype(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
         #region Route
         public GetRoute_ShareRp GetRoute(GetRoute_ShareRt pRt) {
             GetRoute_ShareRp _rp = new GetRoute_ShareRp();
@@ -407,25 +367,6 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public CRM_GetAgentAuthList_ByAgentCode_ShareRp CRM_GetAgentAuthList_ByAgentCode(CRM_GetAgentAuthList_ByAgentCode_ShareRt pRt) {
-            CRM_GetAgentAuthList_ByAgentCode_ShareRp _rp = new CRM_GetAgentAuthList_ByAgentCode_ShareRp();
-
-            string _msg = String.Empty;
-
-            try {
-                var _info = new ShareInfo();
-                _rp.wLst = _info.CRM_GetAgentAuthList_ByAgentCode(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
         #endregion
 
         #region Service Counter Dept users
@@ -667,22 +608,6 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-
-        public GetRestaurantSettings_ShareRp GetRestaurantSettings(GetRestaurantSettings_ShareRt pRt) {
-            GetRestaurantSettings_ShareRp _rp = new GetRestaurantSettings_ShareRp();
-            string _msg = String.Empty;
-            try {
-                var _info = new ShareInfo();
-                _rp.wLst = _info.GetRestaurantSettings(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
         #endregion
 
         #region Account Owner/Authorizer
@@ -775,24 +700,6 @@ namespace CRM.Wcf.Services {
         }
         #endregion
 
-        #region Spa
-
-        public GetSpaList_ShareRp GetSpaList(GetSpaList_ShareRt pRt) {
-            GetSpaList_ShareRp _rp = new GetSpaList_ShareRp();
-            string _msg = String.Empty;
-            try {
-                ShareInfo _info = new ShareInfo();
-                _rp.wLst = _info.GetSpaList(pRt, ref _msg).ToList();
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
-        #endregion
-
         #region Event Code
 
         public GetEventCodeList_ShareRp GetEventCodeList(GetEventCodeList_ShareRt pRt) {
@@ -827,24 +734,6 @@ namespace CRM.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.pLst = null;
-            }
-            return _rp;
-        }
-        #endregion
-
-        #region Travel Agency
-        public GetTravelAgencyListForShare_ShareRp GetTravelAgencyListForShare(GetTravelAgencyList_ShareRt pRt) {
-            GetTravelAgencyListForShare_ShareRp _rp = new GetTravelAgencyListForShare_ShareRp();
-            string _msg = String.Empty;
-            try {
-                ShareInfo _info = new ShareInfo();
-                _rp.wLst = _info.GetTravelAgencyListForShare(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
             }
             return _rp;
         }
