@@ -809,7 +809,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 return __ucBookingRelatedExpTranLstVM;
             }
         }
-        
+
         private UcDebitDateViewModel __UcDebitDateVM;
         public UcDebitDateViewModel UcDebitDateVM {
             get {
@@ -848,7 +848,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => UcStrCounterAndAccountVM, ref __ucStrCounterAndAccountVM, value);
             }
         }
-        
+
         //UC TaskSheetLst
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
@@ -895,7 +895,7 @@ namespace CRM.Share.ViewModel.UserControls {
         public Visibility IsVisPaymentMethod_GC {
             get { return _isVisPaymentMethod_GC; }
             set { Set(() => IsVisPaymentMethod_GC, ref _isVisPaymentMethod_GC, value); }
-        }        
+        }
         #endregion PROPERTY
 
         #region CONSTRUCTOR
@@ -1707,13 +1707,6 @@ namespace CRM.Share.ViewModel.UserControls {
                 case "GC":
                     AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = TotalAmoumt;
                     ExpAmount = TotalAmoumt;
-                    CRM_GetAgentAuthList_ByAgentCode_ShareRp objDetails = __shareRepository.CRM_GetAgentAuthList_ByAgentCode(new CRM_GetAgentAuthList_ByAgentCode_ShareRt { pAgentCode = "ZZ2936", bLangCd = LoginInfo.wUsrSysLang });
-                    if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                        UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = "ZZ2936";
-                        UcStrCounterAndAccountVM.wDebitAccount = objDetails.wLst[0].wAgentCodeIn;
-                        UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = objDetails.wLst[0].wCName;
-                        UcStrCounterAndAccountVM.wDebitAccountName = objDetails.wLst[0].wCName;
-                    }
                     break;
             }
 

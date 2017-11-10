@@ -20,11 +20,11 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
-using System.ComponentModel;
 
 namespace CRM.Booking.ViewModel {
 
@@ -664,22 +664,8 @@ namespace CRM.Booking.ViewModel {
                         BookingFerryResultData.wExpAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
                         break;
 
-                    case "GC": //Gifts from company
-                        IsBusy = true;
-                        try {
-                            BookingFerryResultData.wExpAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
-                            var objDetails = __repository.CRM_GetAgentAuthList_ByAgentCode(new BookingService.CRM_GetAgentAuthList_ByAgentCodeRt { pAgentCode = "ZZ2936", bLangCd = LoginInfo.wUsrSysLang });
-                            if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = "ZZ2946";
-                                UcStrCounterAndAccountVM.wDebitAccount = objDetails.wLst[0].wAgentCodeIn;
-                                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = objDetails.wLst[0].ChName;
-                                UcStrCounterAndAccountVM.wDebitAccountName = objDetails.wLst[0].wCName;
-                            }
-                        } catch (Exception ex) {
-                            ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-                        } finally {
-                            IsBusy = false;
-                        }
+                    case "GC": //Gifts from company                        
+                        BookingFerryResultData.wExpAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
                         break;
 
                     default:

@@ -577,15 +577,6 @@ namespace CRM.Booking.ViewModel {
 
                     case "GC":
                         ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = TotalAmount.HasValue ? (decimal)TotalAmount : 0;
-                        var objDetails = __repository.CRM_GetAgentAuthList_ByAgentCode(new BookingService.CRM_GetAgentAuthList_ByAgentCodeRt { pAgentCode = "ZZ2936", bLangCd = LoginInfo.wUsrSysLang });
-                        if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = "ZZ2936";
-                            UcStrCounterAndAccountVM.wDebitAccount = objDetails.wLst[0].wAgentCodeIn;
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = objDetails.wLst[0].ChName;
-                            UcStrCounterAndAccountVM.wDebitAccountName = objDetails.wLst[0].wCName;
-                            ActionBookingVisaDtlResultData.pBookingResult.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode;
-                            ActionBookingVisaDtlResultData.pBookingResult.wDebitAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount;
-                        }
                         break;
 
                     default:

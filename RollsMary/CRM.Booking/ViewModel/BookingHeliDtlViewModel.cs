@@ -678,18 +678,11 @@ namespace CRM.Booking.ViewModel {
                     case "ST-AP": //Sun Travel-Alipay
                     case "ST-BT": //Sun Travel-Bank Transfer
                     case "ST-CC": //Sun Travel-Credit Card
-                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
+                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = TotalAmount;
                         break;
 
                     case "GC": //Gifts from company
-                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
-                        var response = __repository.CRM_GetAgentAuthList_ByAgentCode(new CRM_GetAgentAuthList_ByAgentCodeRt { pAgentCode = "ZZ2936", bLangCd = LoginInfo.wUsrSysLang });
-                        if (response.msg.Equals("OK") && response.wRecordCount > 0 && response.wLst != null && response.wLst.Length > 0) {
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = "ZZ2936";
-                            UcStrCounterAndAccountVM.wDebitAccount = response.wLst[0].wAgentCodeIn;
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = response.wLst[0].ChName;
-                            UcStrCounterAndAccountVM.wDebitAccountName = response.wLst[0].wCName;
-                        }
+                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = TotalAmount;
                         break;
 
                     case "TP":

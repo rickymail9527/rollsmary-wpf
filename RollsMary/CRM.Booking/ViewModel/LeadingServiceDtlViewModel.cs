@@ -443,21 +443,6 @@ namespace CRM.Booking.ViewModel {
 
                     case "GC": //Gifts from company
                         BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt != null ? BookingLeadingResultData.wTotalAmt : 0;
-                        IsBusy = true;
-                        try {
-                            var response = __repository.CRM_GetAgentAuthList_ByAgentCode(new CRM_GetAgentAuthList_ByAgentCodeRt { pAgentCode = "ZZ2936", bLangCd = LoginInfo.wUsrSysLang });
-                            if (response.msg.Equals("OK") && response.wLst?.Any() == true) {
-                                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = "ZZ2936";
-                                UcStrCounterAndAccountVM.wDebitAccount = response.wLst[0].wAgentCodeIn;
-                                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = response.wLst[0].ChName;
-                                UcStrCounterAndAccountVM.wDebitAccountName = response.wLst[0].wCName;
-                            }
-                        } catch (Exception ex) {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Leading Service Detail", ParamIn.bActionType.ToString(), ex.Message));
-                        } finally {
-                            IsBusy = false;
-                        }
-
                         break;
 
                     default:
@@ -1233,18 +1218,6 @@ namespace CRM.Booking.ViewModel {
 
                 case "GC":
                     BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt;
-                    IsBusy = true;
-                    try {
-                        var response = __repository.CRM_GetAgentAuthList_ByAgentCode(new CRM_GetAgentAuthList_ByAgentCodeRt { pAgentCode = "ZZ2936", bLangCd = LoginInfo.wUsrSysLang });
-                        if (response.msg.Equals("OK") && response.wRecordCount > 0 && response.wLst != null && response.wLst.Length > 0) {
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = "ZZ2936";
-                            UcStrCounterAndAccountVM.wDebitAccount = response.wLst[0].wAgentCodeIn;
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = response.wLst[0].ChName;
-                            UcStrCounterAndAccountVM.wDebitAccountName = response.wLst[0].wCName;
-                        }
-                    } finally {
-                        IsBusy = false;
-                    }
                     break;
 
                 default:

@@ -489,18 +489,11 @@ namespace CRM.Booking.ViewModel {
                     case "ST-AP": //Sun Travel-Alipay
                     case "ST-BT": //Sun Travel-Bank Transfer
                     case "ST-CC": //Sun Travel-Credit Card
-                        BookingTourResultData.wExpenseAmt = BookingTourResultData.wTotalAmt != null ? BookingTourResultData.wTotalAmt : 0;
+                        BookingTourResultData.wExpenseAmt = BookingTourResultData.wTotalAmt;
                         break;
 
                     case "GC": //Gifts from company
-                        BookingTourResultData.wExpenseAmt = BookingTourResultData.wTotalAmt != null ? BookingTourResultData.wTotalAmt : 0;
-                        CRM_GetAgentAuthList_ByAgentCodeRp objDetails = __repository.CRM_GetAgentAuthList_ByAgentCode(new CRM_GetAgentAuthList_ByAgentCodeRt { pAgentCode = "ZZ2936", bLangCd = LoginInfo.wUsrSysLang });
-                        if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = "ZZ2936";
-                            UcStrCounterAndAccountVM.wDebitAccount = objDetails.wLst[0].wAgentCodeIn;
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = objDetails.wLst[0].ChName;
-                            UcStrCounterAndAccountVM.wDebitAccountName = objDetails.wLst[0].wCName;
-                        }
+                        BookingTourResultData.wExpenseAmt = BookingTourResultData.wTotalAmt;
                         break;
 
                     default:
@@ -1940,13 +1933,6 @@ namespace CRM.Booking.ViewModel {
 
                 case "GC":
                     BookingTourResultData.wExpenseAmt = BookingTourResultData.wTotalAmt;
-                    CRM_GetAgentAuthList_ByAgentCodeRp objDetails = __repository.CRM_GetAgentAuthList_ByAgentCode(new CRM_GetAgentAuthList_ByAgentCodeRt { pAgentCode = "ZZ2936", bLangCd = LoginInfo.wUsrSysLang });
-                    if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                        UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = "ZZ2936";
-                        UcStrCounterAndAccountVM.wDebitAccount = objDetails.wLst[0].wAgentCodeIn;
-                        UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = objDetails.wLst[0].ChName;
-                        UcStrCounterAndAccountVM.wDebitAccountName = objDetails.wLst[0].wCName;
-                    }
                     break;
             }
         }

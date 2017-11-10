@@ -150,7 +150,6 @@
                                     Orientation="Horizontal"
                                     Visibility="{Binding IsVisPaymentMethod_GC}">
                                     <TextBlock
-                                        Width="220"
                                         Margin="5,0,0,0"
                                         IsEnabled="True"
                                         Style="{StaticResource LabelStyle}"
