@@ -145,7 +145,8 @@ namespace RollsMary.Master.ViewModel {
                     pDeptRid = _spvm.UcDepartmentVM.wDepartmentRid,
                     pDeptCode = "",
                     pLineGrp = "",
-                    pTeamRid = _spvm.UcDepartmentVM.wTeamRid
+                    pTeamRid = _spvm.UcDepartmentVM.wTeamRid,
+                    pYearMth = _spvm.UcDateVM.wYearMth
                 });
 
                 if (_u.wRecordCount > 0) {

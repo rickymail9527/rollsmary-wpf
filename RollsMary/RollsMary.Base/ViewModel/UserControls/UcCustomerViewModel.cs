@@ -30,6 +30,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         #region private properties
         private string __wCustCName = "";
+        private string __wCustNickName = "";
         private string __wGroup = "";
         private string __wRollTranNo = "";
         private string __wAgentCodeIn = "";
@@ -124,6 +125,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     return;
                 Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
                 wCustCName = "";
+                wCustNickName = "";
                 __wCustomerRID = null;
                 GetCustomerLst();
             }
@@ -151,6 +153,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        public string wCustNickName {
+            get { return __wCustNickName; }
+            set {
+                Set(() => wCustNickName, ref __wCustNickName, value);
+            }
+        }
+
         public long? wCustomerRID {
             get {
                 if (CustomerDataFullLst != null) {
@@ -169,6 +178,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (CustomerDataFullLst != null) {
                     if (CustomerDataFullLst.Where(q => q.RowID == value).Any()) {
                         wCustCName = CustomerDataFullLst.Where(q => q.RowID == value).FirstOrDefault().wCustCName;
+                        //wCustNickName = CustomerDataFullLst.Where(q => q.RowID == value).FirstOrDefault().wNickName;
                     }
                 }
             }
@@ -277,6 +287,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => IsShowCustomerRemark, ref _IsShowCustomerRemark, value); }
         }
 
+        private bool __IsShowCustomerNickName = false;
+        public bool IsShowCustomerNickName {
+            get { return __IsShowCustomerNickName; }
+            set { Set(() => IsShowCustomerNickName, ref __IsShowCustomerNickName, value); }
+        }
+
         private int _CustomerRemarkCnt;
         public int CustomerRemarkCnt {
             get {
@@ -354,6 +370,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     case "Down":
                         if (!IsPopupList) {
                             wCustCName = "";
+                            wCustNickName = "";
                             TextChanged("");
                             CustomerDataIndex = -1;
                         }
@@ -371,6 +388,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     case "Enter":
                         if (CustomerData != null) {
                             wCustCName = CustomerData.wCustCName;
+                            //wCustNickName = CustomerData.wNickName;
                             ShowCustomerRemark();
                         }
                         LoadImage(wCustCName);
@@ -387,6 +405,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                             IsPopImage = false;
                         } else {
                             wCustCName = "";
+                            wCustNickName = "";
                             TextChanged("");
                             SearchImage();
                         }
@@ -424,6 +443,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     if (CustomerDataFullLst.Where(q => q.RowID == __wCustomerRID).Any()) {
                         __isLockPopup = true;
                         wCustCName = CustomerDataFullLst.Where(q => q.RowID == __wCustomerRID).FirstOrDefault().wCustCName;
+                        //wCustNickName = CustomerDataFullLst.Where(q => q.RowID == __wCustomerRID).FirstOrDefault().wNickName;
                         __isLockPopup = false;
                     }
                 }

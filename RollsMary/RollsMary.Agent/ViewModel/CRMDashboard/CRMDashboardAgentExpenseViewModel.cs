@@ -546,12 +546,12 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     break;
                 case "PopGetExpTranByAgentCage_Int":
 
-                    this.UcPopUpControlObject.pObject = UcMCardDateVM.wYearMth;
+                    this.UcPopUpControlObject.pObject = SearchPanelV2VM.FilterControl.Where(i => i.wFieldName == "wYearMth").Select(i => i.SPV2CtlVM.UcDateVM.wYearMth).FirstOrDefault() ?? "";
                     PopUp_page(UcPopUpControlObject);
                     break;
                 case "PopGetExpTranByAgentCage_Ext":
 
-                    this.UcPopUpControlObject.pObject = UcMCardDateVM.wYearMth;
+                    this.UcPopUpControlObject.pObject = SearchPanelV2VM.FilterControl.Where(i => i.wFieldName == "wYearMth").Select(i => i.SPV2CtlVM.UcDateVM.wYearMth).FirstOrDefault() ?? "";
                     PopUp_page(UcPopUpControlObject);
 
                     break;

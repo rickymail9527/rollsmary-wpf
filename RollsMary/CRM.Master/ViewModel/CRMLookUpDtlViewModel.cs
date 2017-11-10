@@ -284,7 +284,12 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareLookUpDtl();
             }
-            return base.Before_CloseCommand();
+
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
 
@@ -339,11 +344,11 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (LookUpResultData.wTitle != _oldLookUpResult.wTitle)
                 return true;
-            else if (LookUpResultData.wType != _oldLookUpResult.wType)
-                return true;
             else if (LookUpResultData.wParentCode != _oldLookUpResult.wParentCode)
                 return true;
             else if (LookUpResultData.wLangCd != _oldLookUpResult.wLangCd)
+                return true;
+            else if (LookUpResultData.wType != _oldLookUpResult.wType)
                 return true;
 
             return false;
@@ -379,7 +384,7 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-      
+
     }
 
 }

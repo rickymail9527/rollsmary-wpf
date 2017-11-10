@@ -26,6 +26,8 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:StatusConverter x:Key="StatusConverter" />
+                <convert:CRMAdviceStatusConverter x:Key="AdviceStatusConverter" />
+                <convert:StatusToStrConverter x:Key="StatusToStrConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 

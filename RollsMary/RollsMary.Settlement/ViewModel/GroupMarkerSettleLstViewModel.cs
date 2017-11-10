@@ -64,7 +64,7 @@ namespace RollsMary.Settlement.ViewModel {
                         pDateIsShowDate = false,
                         pDateIsShowYear = false,
                         pDateIsShowYearMth = true,
-                        pDate_YearMthText = Lang.wYearMth,
+                        pDate_YearMthText = Lang.wYearMth
 
                     });
                     //貨幣
@@ -90,6 +90,7 @@ namespace RollsMary.Settlement.ViewModel {
                         pUcList_ItemList = Share.Global.OptionLst.LocationGrpLst.OptionsAll, pUcList_ItemListName = Lang.wLocationGrp
                     });
 
+                    _spvm.UcDateVM.HasAllYearMthLst = true;
                 }
 
                 return _spvm;

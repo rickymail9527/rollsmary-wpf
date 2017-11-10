@@ -240,6 +240,23 @@
                                         IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
                                         Style="{StaticResource TextBoxStyleForDyn}"
                                         Text="{Binding wPNRNo, Mode=TwoWay}" />-->
+                                    <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                        <Run Text="{x:Static lang:Lang.wFlightNo}" />
+                                    </TextBlock>
+                                    <TextBox
+                                        IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        Style="{StaticResource TextBoxStyleForDyn}"
+                                        Text="{Binding wDepartFlightNo, Mode=TwoWay}" />
+
+                                    <StackPanel IsEnabled="{Binding Path=DataContext.IsEnableAirRoute, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                            <Run Text="{x:Static lang:Lang.wIsReturn}" />
+                                        </TextBlock>
+                                        <CheckBox
+                                            Width="220"
+                                            IsChecked="{Binding wIsReturn, Mode=TwoWay, Converter={convert:BoolYNConverter}}"
+                                            IsEnabled="{Binding IsEnableReturnBtn, Mode=TwoWay}" />
+                                    </StackPanel>
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal">
@@ -269,7 +286,7 @@
                                         </editors:AutoCompleteTextBox.SelectedItem>
                                     </editors:AutoCompleteTextBox>
 
-                                    <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                    <!--<TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
                                         <Run Text="{x:Static lang:Lang.wFlightNo}" />
                                     </TextBlock>
                                     <TextBox
@@ -285,6 +302,33 @@
                                             Width="220"
                                             IsChecked="{Binding wIsReturn, Mode=TwoWay, Converter={convert:BoolYNConverter}}"
                                             IsEnabled="{Binding IsEnableReturnBtn, Mode=TwoWay}" />
+                                    </StackPanel>-->
+                                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsWtAndExpiryDtVisible, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}">
+                                        <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
+                                        <Run Text="{x:Static lang:Lang.wWaitingDepart}" />
+                                        <Run Foreground="Red" Text="*" />
+                                    </TextBlock>
+                                        <CheckBox
+                                        Width="220"
+                                        Margin="5,0,0,0" 
+                                        Command="{Binding DataContext.CheckedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding IsWtAndExpiryDtEnable}"
+                                        IsChecked="{Binding wIsWaiting, Converter={convert:BoolYNConverter}, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}">
+                                        </CheckBox>
+                                        <TextBlock
+                                        Text="{x:Static lang:Lang.wValidTill}"                                  
+                                             Style="{StaticResource TextBolockDerivedStyleForDyn}"/>
+                                        <TextBox
+                                        Width="220"
+                                        Margin="5,0,0,0"
+                                        Style="{StaticResource TextBoxStyleForDyn}"
+                                        IsEnabled="{Binding IsWtAndExpiryDtEnable}"
+                                        Text="{Binding wExpiryDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                            <i:Interaction.Behaviors>
+                                                <basebehav:ClickSelectAllBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
                                     </StackPanel>
                                 </StackPanel>
                             </StackPanel>

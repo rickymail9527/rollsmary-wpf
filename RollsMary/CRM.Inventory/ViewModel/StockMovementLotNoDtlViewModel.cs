@@ -7,6 +7,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
@@ -28,6 +29,7 @@ namespace CRM.Inventory.ViewModel {
 
         #region private properties
         private IInventoryRepository _repository;
+        private long CurrentItemRid = 0;
         #endregion private properties
         public StockMovementLotNoDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
@@ -76,6 +78,15 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private List<GetStockInventoryLstResult> __StockInventoryLst;
+        public List<GetStockInventoryLstResult> StockInventoryLst {
+            get { return this.__StockInventoryLst; }
+            set {
+                Set(() => StockInventoryLst, ref __StockInventoryLst, value);
+                RaisePropertyChanged("StockInventoryLst");
+            }
+        }
+
         private GetStockMovementItemResult __StockMovementItemResultData;
         public GetStockMovementItemResult StockMovementItemResultData {
             get { return __StockMovementItemResultData; }
@@ -100,6 +111,18 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
+
+            StockInventoryLst = new List<GetStockInventoryLstResult>();
+
+            if (ParamIn.bData != null) {
+                if (ParamIn.bData is List<GetStockInventoryLstResult>) {
+                    StockInventoryLst = (List<GetStockInventoryLstResult>)ParamIn.bData;
+                }
+            }
+
+            if (ParamIn.bRefNo != null) {
+                CurrentItemRid = Func.ConvertStringToInt64(ParamIn.bRefNo);
+            }
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
@@ -181,6 +204,21 @@ namespace CRM.Inventory.ViewModel {
                     ShowMessage(DialogType.Error, string.Format("{0} {1}", "Stock Movement Item Lot Number Details - Missing UpdateUserRid", ParamIn.bActionType.ToString()));
                     return false;
                 }
+
+                // Get unit cost in Purchase
+                GetPurchaseDtlLstByItemRp _PurchaseDtlLstByItemRp = _repository.GetPurchaseDtlLstByItem(new GetPurchaseDtlLstByItemRt() {
+                    pWarehouseRid = StockInventoryLst.Select(s => s.wWarehouseRid).FirstOrDefault(),
+                    pPurchaseRid = Func.ConvertStringToInt64(SelectedLotNo),
+                    pItemRid = CurrentItemRid,
+                    pLang = "zh-TW",
+                    pPageNum = 1,
+                    pPageSize = int.MaxValue
+                });
+                if (_PurchaseDtlLstByItemRp != null && _PurchaseDtlLstByItemRp.wLst.Count() > 0) {
+                    StockMovementItemResultData.wUnitCostHKD = _PurchaseDtlLstByItemRp.wLst.Select(s => s.wUnitCost * s.wCurrRate).FirstOrDefault();
+                }
+                //-------------------------------------------------
+
                 StockMovementItemResultData.wPurchaseRid = Convert.ToInt64(SelectedLotNo);
                 StockMovementItemResultData.wStatus = Convert.ToChar(SelectedStatus);
                 if (ParamIn.bActionType == ActionType.INSERT) {
@@ -232,7 +270,7 @@ namespace CRM.Inventory.ViewModel {
         private void LoadLotNo() {
             IsBusy = true;
             try {
-                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+                /*ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 GetPurchaseLstRp _rp = _repository.GetPurchaseLst(new GetPurchaseLstRt() {
                     pFromDt = null,
                     pToDt = null,
@@ -248,6 +286,11 @@ namespace CRM.Inventory.ViewModel {
                     foreach (GetPurchaseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedLotNo) ? "0" : SelectedLotNo)).ToList())
                         _lst.Add(new Option { Title = result.wLotNo.Substring(7), Key = result.RowID.ToString() });
                 }
+                */
+                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+                foreach (GetStockInventoryLstResult result in StockInventoryLst.Where(q => q.wItemRid == CurrentItemRid).ToList()) {
+                    _lst.Add(new Option { Title = result.wLotNo + "/"+ result.wBatchNo, Key = result.wPurchaseRid.ToString() });
+                }
                 LotNoLst = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -256,7 +299,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        
+
     }
 
 }

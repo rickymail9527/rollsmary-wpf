@@ -11,6 +11,8 @@ namespace RollsMary.Share.Global.OptionLst {
         static TeamRoleLst() {
             __lst.Add(new Option() { Key = "LEADER", Title = Lang.txtRole_Leader_Team });
             __lst.Add(new Option() { Key = "MEMBER", Title = Lang.txtRole_Member_Team });
+            __lst.Add(new Option() { Key = "DIRECTOR", Title = Lang.txtRole_Director_Team });
+            __lst.Add(new Option() { Key = "VP", Title = Lang.txtRole_VP_Team });
 
             __lstAll.Add(new Option() { Key = string.Empty, Title = Lang.global_txtAll });
             __lstAll.AddRange(__lst);

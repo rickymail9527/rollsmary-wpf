@@ -1124,5 +1124,83 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptMDWinLossInfoV2Result> GetRptMDWinLossInfoV2(string pAgentCodeIn, string pShowSubLevel) {
+            List<GetRptMDWinLossInfoV2Result> _rtnList = new List<GetRptMDWinLossInfoV2Result>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDWinLossInfoV2(pAgentCodeIn, pShowSubLevel).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDWinLossInfoV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetAgentCredit_AgentCodeIn_V2Result> GetAgentCreditV2(string pAgentCodeIn) {
+            List<GetAgentCredit_AgentCodeIn_V2Result> _rtnList = new List<GetAgentCredit_AgentCodeIn_V2Result>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentCredit_AgentCodeIn_V2(pAgentCodeIn, "", "MD").ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentCredit_AgentCodeIn_V2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetAgentCreditPreset_AgentCodeInResult> GetAgentCreditPreset_AgentCodeIn(string pAgentCodeIn) {
+            List<GetAgentCreditPreset_AgentCodeInResult> _rtnList = new List<GetAgentCreditPreset_AgentCodeInResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentCreditPreset_AgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDLabelResult> GetRptMDLabel(string pAgentCodeIn) {
+            List<GetRptMDLabelResult> _rtnList = new List<GetRptMDLabelResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDLabel(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetAgentContactCountResult> GetAgentContactCount(string pAgentCodeIn, string pLang) {
+            List<GetAgentContactCountResult> _rtnList = new List<GetAgentContactCountResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentContactCount(pAgentCodeIn, pLang).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentContactCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetAgentContactDtlResult> GetAgentContactDtl(string pAgentCodeIn, int pRecordCnt) {
+            List<GetAgentContactDtlResult> _rtnList = new List<GetAgentContactDtlResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentContactDtl(pAgentCodeIn, pRecordCnt).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentContactDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

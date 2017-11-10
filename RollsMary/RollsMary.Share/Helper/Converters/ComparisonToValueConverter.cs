@@ -65,7 +65,8 @@ namespace RollsMary.Share.Helper.Converters {
                         result = false;
                     try {
                         _val = decimal.Parse((value ?? 0).ToString());
-                    } catch { }
+                    }
+                    catch { }
                     if (_val > _compare)
                         result = true;
                     else
@@ -77,7 +78,8 @@ namespace RollsMary.Share.Helper.Converters {
                         result = false;
                     try {
                         _val = decimal.Parse((value ?? 0).ToString());
-                    } catch { }
+                    }
+                    catch { }
                     if (_val >= _compare)
                         result = true;
                     else
@@ -89,7 +91,8 @@ namespace RollsMary.Share.Helper.Converters {
                         result = false;
                     try {
                         _val = decimal.Parse((value ?? 0).ToString());
-                    } catch { }
+                    }
+                    catch { }
                     if (_val < _compare)
                         result = true;
                     else
@@ -101,7 +104,8 @@ namespace RollsMary.Share.Helper.Converters {
                         result = false;
                     try {
                         _val = decimal.Parse((value ?? 0).ToString());
-                    } catch { }
+                    }
+                    catch { }
                     if (_val <= _compare)
                         result = true;
                     else

@@ -126,24 +126,20 @@ namespace CRM.Share.ViewModel.Popup {
                 SetTaskSheet();
                 if (base.Before_SaveCommand()) {
                     Check_ActionCodeProcess("INSERT", new ModelBase() { bData = TaskSheetResultData, bActionType = ActionType.INSERT });
-                    Run_SaveCommand();
+                    if (SaveResults()) {
+                        Close(PopupResultType.Success);
+                    }
                 }
-                Close();
             }
         }
 
         public RelayCommand CancelCommand {
-            get {
-                return __CancelCommand ??
-                       (__CancelCommand =
-                           new RelayCommand(() => Close())
-                       );
-            }
+            get { return __CancelCommand ?? (__CancelCommand = new RelayCommand(() => Close(PopupResultType.Cancel))); }
         }
 
-        public virtual void Close() {
+        public virtual void Close(PopupResultType pResult) {
             Cleanup();
-            Run_CloseCommand();
+            Run_CloseCommand(pResult);
         }
 
         #endregion RelayCommand

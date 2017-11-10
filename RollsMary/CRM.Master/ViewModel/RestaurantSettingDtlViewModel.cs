@@ -318,7 +318,11 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareRestaurantSetting();
             }
-            return base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
 
@@ -377,7 +381,7 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (SetRestaurantSettingResultData.wNoOfSeat != _oldRestaurantSettingResult.wNoOfSeat)
                 return true;
-            else if (SetRestaurantSettingResultData.wPhone != _oldRestaurantSettingResult.wPhone)
+            else if (Telephone != _oldRestaurantSettingResult.wPhone)
                 return true;
             else if (SetRestaurantSettingResultData.wRegion != _oldRestaurantSettingResult.wRegion)
                 return true;

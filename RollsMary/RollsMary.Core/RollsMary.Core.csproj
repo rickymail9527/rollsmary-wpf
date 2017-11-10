@@ -183,6 +183,7 @@
     <Compile Include="Model\Extend\GetAgentByTelNoResult.cs" />
     <Compile Include="Model\Extend\GetDeptNoticficationListResult.cs" />
     <Compile Include="Model\Extend\GetRoleFunctionListResult.cs" />
+    <Compile Include="Model\Extend\GetRoleFunctionList_OfflineResult.cs" />
     <Compile Include="Model\Extend\GetUsr_ByRowIDResult.cs" />
     <Compile Include="Model\USBDeviceInfoModel.cs" />
     <Compile Include="Model\NavigateHistory.cs" />
@@ -484,6 +485,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetRoleFunctionListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetRoleFunctionList_OfflineRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetRoleList_ByCompNoRp.datasource">

@@ -1732,6 +1732,41 @@ namespace RollsMary.Share.Global.Constants {
         /// </summary>
 
         TotalMarkerRatio,
+
+        /// <summary>
+        /// 27.總批額
+        /// </summary>
+        TotalCreditAmtHKD,
+
+        /// <summary>
+        /// 28.目標M轉碼
+        /// </summary>
+        TargetRollingMarker,
+
+        /// <summary>
+        /// 29.目標現金轉碼
+        /// </summary>
+        TargetRollingCash,
+
+        /// <summary>
+        /// 30.目標營運轉碼
+        /// </summary>
+        TargetRollingOperate,
+
+        /// <summary>
+        /// 31.目標人民幣轉碼
+        /// </summary>
+        TargetRollingCNY,
+
+        /// <summary>
+        /// 32.身份
+        /// </summary>
+        Role,
+
+        /// <summary>
+        /// 33.達標率
+        /// </summary>
+        GoalPercent
     }
 
     /// <summary>

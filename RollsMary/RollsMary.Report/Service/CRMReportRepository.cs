@@ -106,5 +106,14 @@ namespace RollsMary.Report.Service {
             }
             return response;
         }
+
+        public GetServiceCounter_ReportRp GetServiceCounter(GetServiceCounterRt pRt) {
+            var response = new GetServiceCounter_ReportRp();
+            using (var client = CreateClient()) {
+                response = client.GetServiceCounter(pRt);
+            }
+
+            return response;
+        }
     }
 }

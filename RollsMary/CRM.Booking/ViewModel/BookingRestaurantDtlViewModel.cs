@@ -761,6 +761,7 @@ namespace CRM.Booking.ViewModel {
                         LoadBookingDetailDataCopy(tempActionBookingRestaurantResultDataCopy);
                         //Load 旅游套票
                         if (tempActionBookingRestaurantResultDataCopy.pBookingResult != null) {
+                            UcTravelPackageVM.IsUseTravelPackage = tempActionBookingRestaurantResultDataCopy.pBookingResult.wUseTravelPkg == 'Y' ? true : false;
                             UcTravelPackageVM.wTravePkgRid = tempActionBookingRestaurantResultDataCopy.pBookingResult.wTravePkgRid.ToString();
                             UcTravelPackageVM.wEventCodeRid = tempActionBookingRestaurantResultDataCopy.pBookingResult.wEventCodeRid;
                             if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -1444,6 +1445,7 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
                 //Assign Travel Package Id
+                UcTravelPackageVM.IsUseTravelPackage = BookingResultData.wUseTravelPkg == 'Y' ? true : false;
                 UcTravelPackageVM.wTravePkgRid = BookingResultData.wTravePkgRid.ToString();
                 UcTravelPackageVM.wEventCodeRid = BookingResultData.wEventCodeRid;
                 if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -1851,6 +1853,7 @@ namespace CRM.Booking.ViewModel {
             }
             ActionBookingRestaurantResultData.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
             ActionBookingRestaurantResultData.pBookingResult.wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid;
+            ActionBookingRestaurantResultData.pBookingResult.wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N';
 
             ActionBookingRestaurantResultData.pBookingResult.wDeptFollwedCd = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDeptFollwedCd) ? string.Empty : UcStrCounterAndAccountVM.wDeptFollwedCd;
             ActionBookingRestaurantResultData.pBookingResult.wStaffTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wStaffTelephone) ? string.Empty : UcStrCounterAndAccountVM.wStaffTelephone;
@@ -2055,19 +2058,15 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wDepReqForBooking)));
                     return false;
                 }
+                if ((!((!string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcTravelPackageVM.IsUseTravelPackage)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wTravelPackage)));
+                    return false;
+                }
             }
             if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.DeptFollwedCdText)) {
                 if (UcStrCounterAndAccountVM.DepartmentLst != null && UcStrCounterAndAccountVM.DepartmentLst.Count > 0) {
                     if (UcStrCounterAndAccountVM.DepartmentLst.Where(obj => obj.Title.ToString() == UcStrCounterAndAccountVM.DeptFollwedCdText.ToString()).FirstOrDefault() == null) {
                         ShowMessage(DialogType.Caution, string.Format(Lang.msgDeptFollwedError));
-                        return false;
-                    }
-                }
-            }
-            if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffFollwedText)) {
-                if (UcStrCounterAndAccountVM.StaffFollLst != null && UcStrCounterAndAccountVM.StaffFollLst.Count > 0) {
-                    if (UcStrCounterAndAccountVM.StaffFollLst.Where(obj => obj.wCName.ToString() == UcStrCounterAndAccountVM.StaffFollwedText.ToString()).FirstOrDefault() == null) {
-                        ShowMessage(DialogType.Caution, string.Format(Lang.msgStaffFollwedError));
                         return false;
                     }
                 }

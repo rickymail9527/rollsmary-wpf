@@ -22,7 +22,6 @@
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Text="{x:Static lang:Lang.typeTRANLOGENQUIRY_Core}" Style="{StaticResource Header1Style}"></TextBlock>
-
         </StackPanel>
         <StackPanel DockPanel.Dock="Top">
             <local:SearchPanelView   DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>

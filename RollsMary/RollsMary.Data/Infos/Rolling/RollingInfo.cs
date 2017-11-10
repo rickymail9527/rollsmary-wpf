@@ -1913,5 +1913,59 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public long SetQuickTranRequestWithLoginUsr(SetQuickTranRequestWithLoginUsrRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                long? _rtnRowID = 0;
+                SetQuickTranRequestResult _rtn = new SetQuickTranRequestResult();
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    List<GetQuickTranRequestByStaffResult> _getQuickTranRequestByStaff = new List<GetQuickTranRequestByStaffResult>();
+                    List<GetLoginUserByCompNoResult> _loginUsrLst = _dc.GetLoginUserByCompNo(pRt.pCompNo).ToList();
+
+                    List<GetLoginUserByCompNoResult> _usrRIDLst = new List<GetLoginUserByCompNoResult>();
+                    if (_loginUsrLst != null && _loginUsrLst.Count > 0) {
+
+                        foreach (var item in _loginUsrLst.Where(x => String.IsNullOrEmpty(pRt.pDeviceUID) || x.wDeviceUID != pRt.pDeviceUID)) {
+                            _usrRIDLst.Add(item);
+                        }
+                        if (_usrRIDLst != null && _usrRIDLst.Count() > 0) {
+
+                            _usrRIDLst.ForEach(r => _getQuickTranRequestByStaff.Add(new GetQuickTranRequestByStaffResult() {
+                                RowID = 0,
+                                wCustWinLossTranRID = -1,
+                                wFromFollowBy = -1,
+                                wFromTableCodeIn = "",
+                                wFromSeatID = -1,
+                                wToFollowBy = r.wUserRID ?? 0,
+                                wToTableCodeIn = "",
+                                wToSeatID = -1,
+                                wAction = "REQUEST",
+                                wCompNo = r.wCompNo ?? 0,
+                                wFromDeviceUID = pRt.pDeviceUID ?? "",
+                                wToDeviceUID = r.wDeviceUID
+                            }));
+
+                            XElement pXML = null;
+                            string _pXMLStr = Transform.ToXML<GetQuickTranRequestByStaffResult>(_getQuickTranRequestByStaff).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtn = _dc.SetQuickTranRequest(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).FirstOrDefault();
+
+                        }
+                    }
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                    _rtnRowID = _rtn.RowID;
+                }
+                return _rtnRowID ?? 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

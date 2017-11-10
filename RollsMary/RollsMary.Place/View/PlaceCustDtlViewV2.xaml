@@ -17,6 +17,7 @@
         xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
         xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:placeuc="clr-namespace:RollsMary.Place.View.UserControls"
         xmlns:ucCRMBar="clr-namespace:RollsMary.Base.View.UserControls.CRMBar;assembly=RollsMary.Base"
         xmlns:inputToolkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
         xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
@@ -24,8 +25,10 @@
         xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
         d:DesignWidth="2000" d:DesignHeight="2000">
 
-    <DockPanel>
+    <DockPanel Background="White">
         <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
             <Style x:Key="TextStyle_Label_V2_Bold" BasedOn="{StaticResource TextStyle_Label_V2}" TargetType="TextBlock">
                 <Setter Property="FontWeight" Value="Bold" />
                 <Setter Property="FontSize" Value="16" />
@@ -34,20 +37,20 @@
         </DockPanel.Resources>
 
         <!--CRM Top Bar-->
-        <WebBrowser DockPanel.Dock="Top"  b:WebBrowserBehavior.Source="{Binding Path=CRM_TopBarURL}"   Height="150" Visibility="{Binding ShowCRMURLTopBar, Converter={StaticResource BoolToVisibilityConverter}}" />
-        <Border DockPanel.Dock="Top" Background="#d6d6d6" CornerRadius="0,2,2,0" Height="10" Cursor="Hand" Visibility="{Binding ShowCRMURLBar, Converter={StaticResource BoolToVisibilityConverter}}">
+        <!--<WebBrowser DockPanel.Dock="Top"  b:WebBrowserBehavior.Source="{Binding Path=CRM_TopBarURL}"   Height="150" Visibility="{Binding ShowCRMURLTopBar, Converter={converter:ValueToVisibilityConverter}}" />
+        <Border DockPanel.Dock="Top" Background="#d6d6d6" CornerRadius="0,2,2,0" Height="10" Cursor="Hand" Visibility="{Binding ShowCRMURLBar, Converter={converter:ValueToVisibilityConverter}}">
             <Image Source="/RollsMary.Share;Component/Resources/images/grey_s_top_arr_4x7.png" VerticalAlignment="Top" HorizontalAlignment="Center" Width="4" Height="7" />
             <Border.InputBindings>
                 <MouseBinding Command="{Binding Path=TopURLBarClickCommand}" MouseAction="LeftClick" />
             </Border.InputBindings>
-        </Border>
+        </Border>-->
 
         <!--CRM Top Bar V2-->
         <DockPanel DockPanel.Dock="Top" LastChildFill="False">
-            <StackPanel Orientation="Vertical" DockPanel.Dock="Top" Visibility="{Binding ShowCRMTopBar, Converter={StaticResource BoolToVisibilityConverter}}">
+            <StackPanel Orientation="Vertical" DockPanel.Dock="Top" Visibility="{Binding ShowCRMTopBar, Converter={converter:ValueToVisibilityConverter}}">
                 <ucCRMBar:UcCRMTopBarView DockPanel.Dock="Top" DataContext="{Binding UcCRMTopBarVM}"/>
             </StackPanel>
-            <Border DockPanel.Dock="Top" Background="#d6d6d6" CornerRadius="0,2,2,0" Height="15" Cursor="Hand" Visibility="{Binding ShowCRMBar, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Border DockPanel.Dock="Top" Background="#d6d6d6" CornerRadius="0,2,2,0" Height="15" Cursor="Hand" Visibility="{Binding ShowCRMBar, Converter={converter:ValueToVisibilityConverter}}">
                 <Image Source="/RollsMary.Share;Component/Resources/images/grey_s_top_arr_4x7.png" VerticalAlignment="Center" HorizontalAlignment="Center" Width="4" Height="10" />
                 <Border.InputBindings>
                     <MouseBinding Command="{Binding Path=TopBarClickCommand}" MouseAction="LeftClick" />
@@ -57,42 +60,42 @@
         <!--End CRM Top Bar-->
 
         <!--CRM Right Bar-->
-        <WebBrowser DockPanel.Dock="Right" b:WebBrowserBehavior.Source="{Binding Path=CRM_RightBarURL}" Width="210" Visibility="{Binding ShowCRMURLRightBar, Converter={StaticResource BoolToVisibilityConverter}}" />
-        <Border DockPanel.Dock="Right" Background="#d6d6d6" CornerRadius="0,2,2,0" Width="10" Cursor="Hand" Visibility="{Binding ShowCRMURLBar, Converter={StaticResource BoolToVisibilityConverter}}">
+        <!--<WebBrowser DockPanel.Dock="Right" b:WebBrowserBehavior.Source="{Binding Path=CRM_RightBarURL}" Width="210" Visibility="{Binding ShowCRMURLRightBar, Converter={converter:ValueToVisibilityConverter}}" />
+        <Border DockPanel.Dock="Right" Background="#d6d6d6" CornerRadius="0,2,2,0" Width="10" Cursor="Hand" Visibility="{Binding ShowCRMURLBar, Converter={converter:ValueToVisibilityConverter}}">
             <Image Source="/RollsMary.Share;Component/Resources/images/grey_s_right_arr_4x7.png" VerticalAlignment="Center" HorizontalAlignment="Center" Width="4" Height="7" />
             <Border.InputBindings>
                 <MouseBinding Command="{Binding Path=RightURLBarClickCommand}" MouseAction="LeftClick" />
             </Border.InputBindings>
-        </Border>
+        </Border>-->
         <!--CRM Right Bar V2-->
         <DockPanel DockPanel.Dock="Right" LastChildFill="False">
-            <Border DockPanel.Dock="Left" Background="#d6d6d6" CornerRadius="0,2,2,0" Width="15" Cursor="Hand" Visibility="{Binding ShowCRMBar, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Border DockPanel.Dock="Left" Background="#d6d6d6" CornerRadius="0,2,2,0" Width="15" Cursor="Hand" Visibility="{Binding ShowCRMBar, Converter={converter:ValueToVisibilityConverter}}">
                 <Image Source="/RollsMary.Share;Component/Resources/images/grey_s_right_arr_4x7.png" VerticalAlignment="Center" HorizontalAlignment="Left" Width="4" Height="10" />
                 <Border.InputBindings>
                     <MouseBinding Command="{Binding Path=RightBarClickCommand}" MouseAction="LeftClick" />
                 </Border.InputBindings>
             </Border>
 
-            <DockPanel DockPanel.Dock="Left" Visibility="{Binding ShowCRMRightBar, Converter={StaticResource BoolToVisibilityConverter}}">
+            <DockPanel DockPanel.Dock="Left" Visibility="{Binding ShowCRMRightBar, Converter={converter:ValueToVisibilityConverter}}">
                 <ucCRMBar:UcCRMRightBarView HorizontalAlignment="Left" DataContext="{Binding UcCRMRightBarVM}" />
             </DockPanel>
         </DockPanel>
         <!--End CRM Right Bar-->
 
 
-        <DockPanel DockPanel.Dock="Top" LastChildFill="False" Background="White">
+        <DockPanel Margin="5,0,0,5" DockPanel.Dock="Top" LastChildFill="False">
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
                 <StackPanel Orientation="Vertical">
                     <!--info-->
                     <Border BorderThickness="0,0,0,1" BorderBrush="#347bcc" Margin="10">
                         <DockPanel LastChildFill="False">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
-                                <TextBlock Text="" Style="{StaticResource TextStyle_Label_V2_Bold}" />
+                                <!--<TextBlock Text="{Binding Path=AgentInfo}" Style="{StaticResource TextStyle_Label_V2_Bold}" />-->
+                                <uc:UcAgentView Margin="5,0,0,0" DataContext="{Binding UcAgentVM}" />
                             </StackPanel>
-                            <Button Style="{StaticResource ButtonStyle_ListView_Save_V2}" DockPanel.Dock="Right" Command="{Binding SaveTravelCommand}" />
+                            <Button Style="{StaticResource ButtonStyle_ListView_Save_V2}" DockPanel.Dock="Right" Command="{Binding SaveCommand}" />
                         </DockPanel>
                     </Border>
-
                     <Grid Margin="10">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="50"></RowDefinition>
@@ -100,25 +103,17 @@
                             <RowDefinition Height="60"></RowDefinition>
                             <RowDefinition Height="60"></RowDefinition>
                             <RowDefinition Height="60"></RowDefinition>                            
-                            <RowDefinition Height="80"></RowDefinition>
+                            <RowDefinition Height="*"></RowDefinition>
                         </Grid.RowDefinitions>
-                        
+
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="200"/>
                             <ColumnDefinition Width="310"/>
-                            <ColumnDefinition Width="230"/>
-                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="200"/>
                             <ColumnDefinition Width="200"/>
                             <ColumnDefinition Width="200"/>
                         </Grid.ColumnDefinitions>
-
-                        <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="0">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{x:Static lang:Lang.txtAgentStaff}" Style="{StaticResource TextStyle_Label_V2}" />
-                                <TextBlock Text="" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
-                            </StackPanel>
-                            <TextBox Text="" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
-                        </StackPanel>
 
                         <!--Row 0 -->
                         <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="0">
@@ -134,7 +129,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtBPlayRefNo2}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding Path=CustWinLossData.wRefNoBPlay, Mode=OneWay}" BorderBrush="LightGray" Width="240" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
+                            <TextBox Text="{Binding Path=CustWinLossData.wRefNoBPlay, Mode=OneWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="0">
@@ -142,7 +137,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtPercentageSign}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding wPercentageSign}" BorderBrush="LightGray" Width="180" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
+                            <TextBox Text="{Binding BPlayRatio}" BorderBrush="LightGray" Width="188" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="0">
@@ -150,7 +145,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.wCapLimitAmt}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding wCapLimitAmt}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
+                            <TextBox Text="{Binding wCapLimitAmt}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="0">
@@ -158,7 +153,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtVIPCard}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding wtVIPCard}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
+                            <TextBox Text="{Binding wtVIPCard}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="5" Grid.Row="0">
@@ -166,7 +161,12 @@
                                 <TextBlock Text="{x:Static lang:Lang.wFollowStaff}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding wFollowStaff}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Text="{Binding Path=CustWinLossData.wFollower}" BorderBrush="LightGray" IsEnabled="False" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
+                                <Button Style="{StaticResource ButtonStyle_ListView_Edit}"
+                                        Command="{Binding FollowStaffCommand}"
+                                        IsEnabled="{Binding IsEnableFollow}"/>
+                            </StackPanel>
                         </StackPanel>
 
                         <!--Row 1-->
@@ -175,7 +175,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtCustomer}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
+                            <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Horizontal" Grid.Column="1" Grid.Row="1">
@@ -260,7 +260,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtCurrency}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <ComboBox x:Name="cbCurrCode" ItemsSource="{Binding CurrCodeList}"  DisplayMemberPath="Title" SelectedValuePath="Key"
+                            <ComboBox x:Name="cbCurrCode" ItemsSource="{Binding Path=CurrCodeList}"  DisplayMemberPath="Title" SelectedValuePath="Key" IsEnabled="{Binding AllowCurrCode}"
                                 SelectedValue="{Binding Path=CustWinLossData.wCurrCode}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>
                         </StackPanel>
 
@@ -269,19 +269,47 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtChip}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="" BorderBrush="LightGray" Width="240" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
+                            <ComboBox
+                                x:Name="cbChipCode"
+                                DisplayMemberPath="Title"
+                                IsEnabled="{Binding AllowChipCode}"
+                                ItemsSource="{Binding Path=ChipCodeList}"
+                                SelectedValue="{Binding Path=CustWinLossData.wChipCode}"
+                                Width="150"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource CRM_Combobox}"
+                                SelectedValuePath="Key" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="2">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.Place_txtShareGame}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
-                                <CheckBox  Height="20" Style="{StaticResource CheckBoxStyle_CRM}"  Margin="5,0,0,0" VerticalAlignment="Bottom"/>
+                                <CheckBox  Height="20" Style="{StaticResource CheckBoxStyle_CRM}"  Margin="5,0,0,0" VerticalAlignment="Bottom">
+                                    <CheckBox.IsChecked>
+                                        <Binding
+                                                    Converter="{StaticResource CheckBoxValConverter}"
+                                                    Mode="TwoWay"
+                                                    NotifyOnValidationError="True"
+                                                    Path="CustWinLossData.wIsShareGame"
+                                                    ValidatesOnExceptions="True" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
                                 <TextBlock Text="{x:Static lang:Lang.Place_txtGambleTableUp}" Style="{StaticResource TextStyle_Label_V2}" Margin="10,0,0,0" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
-                                <CheckBox  Height="20" Style="{StaticResource CheckBoxStyle_CRM}" Margin="5,0,0,0" VerticalAlignment="Bottom"/>
+                                <CheckBox  Height="20" Style="{StaticResource CheckBoxStyle_CRM}" Margin="5,0,0,0" VerticalAlignment="Bottom">
+                                    <CheckBox.IsChecked>
+                                        <Binding
+                                                    Converter="{StaticResource CheckBoxValConverter}"
+                                                    Mode="TwoWay"
+                                                    NotifyOnValidationError="True"
+                                                    Path="CustWinLossData.wIsGambleTableUp"
+                                                    ValidatesOnExceptions="True" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
                             </StackPanel>
-                            <TextBox Text="" BorderBrush="LightGray" Width="180" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                            <TextBox Text="{Binding Path=CustWinLossData.wGambleTableUpAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}" 
+                                     BorderBrush="LightGray" Width="188" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="2">
@@ -289,7 +317,8 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtRouteUsrID}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
+                            <TextBox Text="{Binding Path=CustWinLossData.wRouteUsrID, Mode=TwoWay}" 
+                                     BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="2">
@@ -322,7 +351,11 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtCapital_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding Path=CapitalPrefix, Mode=TwoWay}" BorderBrush="LightGray" Width="240" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Text="{Binding Path=IpadCapitalRemark, Mode=TwoWay}" IsEnabled="False" BorderBrush="LightGray" Width="190" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                                <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding IpadCapitalRemarkCommand}" />
+                                <Button Style="{StaticResource ButtonStyle_ListView_Copy}" Command="{Binding IpadRemarkCopyCommand}" CommandParameter="CAPITAL"/>
+                            </StackPanel>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="3">
@@ -330,7 +363,11 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtLeaveTable_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding LeaveRemark, Mode=TwoWay}" BorderBrush="LightGray" Width="180" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Text="{Binding IpadLeaveRemark, Mode=TwoWay}" IsEnabled="False" BorderBrush="LightGray" Width="188" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                                <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding IpadLeaveRemarkCommand}" />
+                                <Button Style="{StaticResource ButtonStyle_ListView_Copy}" Command="{Binding IpadRemarkCopyCommand}" CommandParameter="LEAVE"/>
+                            </StackPanel>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="3" Grid.RowSpan="2" Grid.ColumnSpan="2">
@@ -338,7 +375,8 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtRemark_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="" BorderBrush="LightGray" Width="330" Margin="0,2,0,0" HorizontalAlignment="Left" Height="50"  TextWrapping="Wrap"/>
+                            <TextBox Text="" BorderBrush="LightGray" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                                     Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="80"  TextWrapping="Wrap" IsEnabled="False"/>
                         </StackPanel>
 
                         <!--Row 4-->
@@ -347,7 +385,11 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Text="{Binding Path=CustWinLossData.wWinLoss, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}" 
+                                     BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                                <Button Command="{Binding GetWinLossCommand}" Style="{StaticResource ButtonStyle_ListView_Calculate}"/>
+                            </StackPanel>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="4">
@@ -355,7 +397,10 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtCapital}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding Path=CapitalPrefix, Mode=TwoWay}" BorderBrush="LightGray" Width="240" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Text="{Binding Path=CapitalRemark, Mode=TwoWay}" IsEnabled="False" BorderBrush="LightGray" Width="190" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                                <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding CapitalRemarkCommand}" />
+                            </StackPanel>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="4">
@@ -363,15 +408,30 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtLeaveTable}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding LeaveRemark, Mode=TwoWay}" BorderBrush="LightGray" Width="180" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Text="{Binding LeaveRemark, Mode=TwoWay}" IsEnabled="False" BorderBrush="LightGray" Width="188" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                                <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding LeaveRemarkCommand}" />
+                            </StackPanel>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="4">
                             <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.global_txtStatus}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                            </StackPanel>
+                            <ComboBox ItemsSource="{x:Static opt:RollStatusOptLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" IsEnabled="False"
+                                SelectedValue="{Binding Path=CustWinLossData.wStatus}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="100"/>
+                            <!--<StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.global_txtRollingAmt}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding LeaveRemark, Mode=TwoWay}" BorderBrush="LightGray" Width="180" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Text="{Binding Path=CustWinLossData.wRollingAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}" 
+                                     BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
+                                <Button
+                                        x:Name="btnGetRollTranRollingAmt"
+                                        Command="{Binding GetRollTranRollingCommand}" Margin="5,0" Style="{StaticResource ButtonStyle_ListView_Calculate}"/>
+                            </StackPanel>-->
                         </StackPanel>
 
                         <!--Row 5-->
@@ -380,7 +440,8 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtCustRemark}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding Path=CustWinLossData.wCustRemark, Mode=TwoWay}" BorderBrush="LightGray" Width="420" Margin="0,2,0,0" HorizontalAlignment="Left" Height="50" TextWrapping="Wrap"/>
+                            <TextBox Text="{Binding Path=CustWinLossData.wCustRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                                     BorderBrush="LightGray" Width="420" Margin="0,2,0,0" HorizontalAlignment="Left" Height="80" TextWrapping="Wrap"/>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="5"  Grid.ColumnSpan="2">
@@ -388,7 +449,8 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtLikeRemark}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="{Binding Path=CustWinLossData.wLikeRemark, Mode=TwoWay}" BorderBrush="LightGray" Width="380" Margin="0,2,0,0" HorizontalAlignment="Left" Height="50" TextWrapping="Wrap"/>
+                            <TextBox Text="{Binding Path=CustWinLossData.wLikeRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                                     BorderBrush="LightGray" Width="400" Margin="0,2,0,0" HorizontalAlignment="Left" Height="80" TextWrapping="Wrap"/>
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="5"  Grid.ColumnSpan="2">
@@ -396,7 +458,8 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtRemark}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBox Text="" BorderBrush="LightGray" Width="330" Margin="0,2,0,0" HorizontalAlignment="Left" Height="50"  TextWrapping="Wrap"/>
+                            <TextBox Text="{Binding Path=CustWinLossData.wRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                                     BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="80"  TextWrapping="Wrap"/>
                         </StackPanel>
                         
                     </Grid>
@@ -410,9 +473,9 @@
                         </DockPanel>
                     </Border>
 
-                    <b:ListViewEx ItemsSource="{Binding CustomerMemberClubLst}" SelectionMode="Multiple">
+                    <b:ListViewEx ItemsSource="{Binding CustomerMemberClubLst}" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}" Margin="0,10">
                         <b:ListViewEx.View>
-                            <GridView>
+                            <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
                                 <GridViewColumn Header="{x:Static lang:Lang.wMemberClubName}" DisplayMemberBinding="{Binding wTitle}" Width="250" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wCustomerMemberClubID}" DisplayMemberBinding="{Binding wMemberClubID}" Width="75" />
                             </GridView>
@@ -448,7 +511,6 @@
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
-
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="0"  >
@@ -457,7 +519,6 @@
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
-
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="0" >
@@ -503,7 +564,7 @@
                     </Grid>
                     
                     <!--Captail Detail-->
-                    <Border BorderThickness="0,0,0,1" BorderBrush="#347bcc" Margin="0,10,0,0">
+                    <!--<Border BorderThickness="0,0,0,1" BorderBrush="#347bcc" Margin="0,10,0,0">
                         <DockPanel LastChildFill="False">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
                                 <TextBlock Text="{x:Static lang:Lang.txtCaptialRollDtl}" Style="{StaticResource TextStyle_Label_V2_Bold}" />
@@ -526,7 +587,9 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.txtAgentStaff}" DisplayMemberBinding="{Binding  wAccountTypeTo}" />                                
                             </GridView>
                         </b:ListViewEx.View>
-                    </b:ListViewEx>
+                    </b:ListViewEx>-->
+
+                    <placeuc:UcCaptialRollDtlView DataContext="{Binding UcCapitalRollDtlVM}"/>
                 </StackPanel>
             </ScrollViewer>
         </DockPanel>       

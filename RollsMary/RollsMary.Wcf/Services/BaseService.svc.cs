@@ -2420,6 +2420,21 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        public GetMDAgentTripList_Month_MDDRp GetMDAgentTripList_Month_MDD(GetMDAgentTripList_Month_MDDRt pRt) {
+            GetMDAgentTripList_Month_MDDRp _rp = new GetMDAgentTripList_Month_MDDRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetMDAgentTripList_Month_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
 
         public GetTeamMemberList_MDDRp GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt) {
             GetTeamMemberList_MDDRp _rp = new GetTeamMemberList_MDDRp();
@@ -2436,5 +2451,56 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetMDTeamAnalysisRp GetMDTeamAnalysis(GetMDTeamAnalysisRt pRt) {
+            GetMDTeamAnalysisRp _rp = new GetMDTeamAnalysisRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetMDTeamAnalysis(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+
+
+        public GetMDAgentTripDtlList_Month_MDDRp GetMDAgentTripDtlList_Month_MDD(GetMDAgentTripDtlList_Month_MDDRt pRt) {
+            GetMDAgentTripDtlList_Month_MDDRp _rp = new GetMDAgentTripDtlList_Month_MDDRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetMDAgentTripDtlList_Month_MDD(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+        public GetDocumentLstByRefRIDRp GetDocumentLstByRefRID(GetDocumentLstByRefRIDRt pRt) {
+            GetDocumentLstByRefRIDRp _rp = new GetDocumentLstByRefRIDRp();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetDocumentLstByRefRID(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
     }
 }

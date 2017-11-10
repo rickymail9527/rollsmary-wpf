@@ -5121,6 +5121,21 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSEbola
                                  , null);
 
+                        //--------------------------------------------------------------------
+                        //2017-10-26: For CRM 亦要發送給在sms 設定上剔了要收「消費及積分」的人電話
+                        List<GetUsrSMSTel_ByUserResult> _smsExtraTelDataList = GetUsrSMSTel_ByUser(new GetUsrSMSTel_ByUserRt() {
+                            pAgentCodeIn = _agent.wAgentCodeIn,
+                            pCustomerRid = null
+                        });
+                        if (_smsExtraTelDataList != null && _smsExtraTelDataList.Count() > 0) {
+                            foreach (GetUsrSMSTel_ByUserResult _rec in _smsExtraTelDataList.Where(s => s.wSMSGrp == "SMS_GRP_EXPENSE").ToList()) {
+                                if (!(_SMSTelDtl.Where(s => s.wTelNo == ("+" + _rec.wDialCode + "-" + _rec.wTel)).Any())) {
+                                    _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = "+" + _rec.wDialCode + "-" + _rec.wTel });
+                                }
+                            }
+                        }
+                        //--------------------------------------------------------------------
+
                         string _bookerTelStr = "";
                         foreach (eSMSTelDtl _telRecord in _SMSTelDtl) {
                             if (!string.IsNullOrEmpty(_bookerTelStr))
@@ -5617,6 +5632,20 @@ namespace RollsMary.Data.Infos.SMS {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetSMSHeliChange", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        private List<GetUsrSMSTel_ByUserResult> GetUsrSMSTel_ByUser(GetUsrSMSTel_ByUserRt pRt) {
+            List<GetUsrSMSTel_ByUserResult> _result = new List<GetUsrSMSTel_ByUserResult>();
+            try {
+                using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                    _result = _dc.GetUsrSMSTel_ByUser(pRt.pAgentCodeIn, pRt.pCustomerRid).ToList();
+
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetUsrSMSTel_ByUserResult", _ex);
                 throw new Exception(_ex.Message);
             }
             return _result;

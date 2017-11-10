@@ -125,17 +125,19 @@ namespace CRM.Share.ViewModel.Popup {
         public override bool Before_CloseCommand() {
             if (_oldObject.wType != wType) {
                 IsDirty = true;
-                return base.Before_CloseCommand();
             } else if (_oldObject.wDesc != wDesc) {
                 IsDirty = true;
-                return base.Before_CloseCommand();
             } else if (_oldObject.wFile != wFilePath) {
                 IsDirty = true;
-                return base.Before_CloseCommand();
             } else {
                 IsDirty = false;
             }
-            return base.Before_CloseCommand();
+
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
 
         public override bool Before_SaveCommand() {

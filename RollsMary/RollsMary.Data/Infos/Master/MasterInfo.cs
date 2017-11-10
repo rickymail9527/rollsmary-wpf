@@ -1318,7 +1318,7 @@ namespace RollsMary.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTeamTargetSet(pRt.pTeamName, pRt.pDeptRid, pRt.pDeptCode, pRt.pLineGrp, pRt.pTeamRid).ToList();
+                    _rtnList = _dc.GetTeamTargetSet(pRt.pTeamName, pRt.pDeptRid, pRt.pDeptCode, pRt.pLineGrp, pRt.pTeamRid, pRt.pYearMth).ToList();
 
                     pMsg = "OK";
                     return _rtnList;

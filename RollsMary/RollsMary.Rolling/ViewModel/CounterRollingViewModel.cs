@@ -2144,7 +2144,7 @@ namespace RollsMary.Rolling.ViewModel {
                         CallFlow();
 
                         SaveStatus = "Success";
-
+                        SetQuickTranRequest();
 
                     } else {
                         SaveStatus = "Error";
@@ -3047,6 +3047,18 @@ namespace RollsMary.Rolling.ViewModel {
                 _Log.Fatal(pMsg);
         }
 
+        /// <summary>
+        /// 20171106 新數/加彩 trigger auto refresh
+        /// </summary>
+        private async void SetQuickTranRequest() {
+            try {
+                SetQuickTranRequestWithLoginUsrRt _rt = new SetQuickTranRequestWithLoginUsrRt() { pCompNo = LoginInfo.wCompNo, pUsrRIDLst = new long[] { this.UpdateUserRid ?? 0 }, bActionType = 'I', bMainCompNo = LoginInfo.wCompMainNo };
+                SetQuickTranRequestWithLoginUsrRp _rp = await __repository.SetQuickTranRequestWithLoginUsrAsync(_rt);
+
+            } finally {
+
+            }
+        }
 
     }
 }

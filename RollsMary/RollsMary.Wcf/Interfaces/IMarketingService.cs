@@ -121,5 +121,10 @@ namespace RollsMary.Wcf.Interfaces {
 
         #endregion "MD 客戶數據分析"
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCalendarInfoList_ByTripRid")]
+        GetCalendarInfoList_ByTripRidRp GetCalendarInfoList_ByTripRid(GetCalendarInfoList_ByTripRidRt pRt);
+
     }
 }

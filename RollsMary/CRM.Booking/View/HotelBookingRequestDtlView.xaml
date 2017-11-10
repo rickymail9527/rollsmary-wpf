@@ -261,6 +261,22 @@
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding DayOfStay,StringFormat='#,#'.}" />
                                 </StackPanel>
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}">
+                                        <Run Text="{x:Static lang:Lang.wAuOtherRemark}" />
+                                    </TextBlock>
+
+                                    <TextBox
+                                        Width="220"
+                                        Height="120"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        AcceptsReturn="True"
+                                        Style="{StaticResource TextBoxMultiple}"
+                                        Text="{Binding Remark,Mode=TwoWay,StringFormat='#,#'.}"
+                                        TextWrapping="Wrap"
+                                        VerticalScrollBarVisibility="Visible" />
+                                </StackPanel>
                                 <StackPanel>
                                     <DockPanel DockPanel.Dock="Top" Visibility="{Binding Path=IsShowHotelPanel, Converter={StaticResource VisiblityConverter}}">
                                         <TextBlock

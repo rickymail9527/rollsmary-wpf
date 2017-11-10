@@ -3915,7 +3915,7 @@ namespace RollsMary.Agent.ViewModel {
                             _toValue = _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).FirstOrDefault().wCName : "";
                             _contentChangeStr += "<wtxtAgentNationality> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                         }
-                        if (_oldAgent.wProvince != _newAgent.wProvince) {
+                        if ((AgentExtResult_ORG.wProvinceDesc == null ? "" : AgentExtResult_ORG.wProvinceDesc) != (_newAgent.wProvinceDesc == null ? "" : _newAgent.wProvinceDesc)) {
                             //_fromValue = ProvinceList.Where(q => q.wCode == _oldAgent.wProvince).Any() ? ProvinceList.Where(q => q.wCode == _oldAgent.wProvince).FirstOrDefault().wTitle : "";
                             //_toValue = ProvinceList.Where(q => q.wCode == _newAgent.wProvince).Any() ? ProvinceList.Where(q => q.wCode == _newAgent.wProvince).FirstOrDefault().wTitle : "";
                             _fromValue = AgentExtResult_ORG.wProvinceDesc;

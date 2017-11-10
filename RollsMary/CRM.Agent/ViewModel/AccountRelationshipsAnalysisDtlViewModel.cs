@@ -1200,7 +1200,7 @@ namespace CRM.Agent.ViewModel {
 
         public override void Run_SaveCommand() {
             ActionAccountRelationshipsAnalysisRt rt = new ActionAccountRelationshipsAnalysisRt();
-            rt.pResult = new ActionAccountRelationshipsAnalysis();
+            rt.pResult = new ActionAccountRelationshipsAnalysisSubRt();
             ActionType typeOfAction = ActionType.INSERT;
             try {
                 SetAccountRelationshipDownlineSettingsResult setDownlineSettingsResult = new SetAccountRelationshipDownlineSettingsResult() {

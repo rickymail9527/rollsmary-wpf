@@ -152,7 +152,7 @@ namespace CRM.Master.ViewModel {
             try {
                 GetRoomAllotment_MasterResult result = pRecord;
 
-                ActionRoomAllotResult actionResult = new ActionRoomAllotResult();
+                ActionRoomAllotSubRt actionResult = new ActionRoomAllotSubRt();
                 actionResult.pRoomAllotmentResult = new SetRoomAllotmentResult();
                 actionResult.pRoomAllotmentResult.RowID = result.RowID;
                 actionResult.pRoomAllotmentResult.wCode = result.wCode;

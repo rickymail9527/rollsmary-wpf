@@ -818,7 +818,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wCrtBy { get; set; }
 
         [JsonProperty(PropertyName = "last_modify_datetime")]
-        public long wUpdBy { get; set; }
+        public DateTime? wUpdDt { get; set; }
 
         [JsonProperty(PropertyName = "last_modify_by")]
         public string wUpdCName { get; set; }
@@ -830,7 +830,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wContent { get; set; }
 
         [JsonProperty(PropertyName = "status")]
-        public string wComplaintStatus { get; set; }
+        public string wStatus { get; set; }
 
     }
 
@@ -906,14 +906,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "expType")]
         public string wMainCatName { get; set; }
 
-        [JsonProperty(PropertyName = "type")]
-        public string wCatName { get; set; }
-
-        [JsonProperty(PropertyName = "typeId")]
-        public string wCat { get; set; }
-
         [JsonProperty(PropertyName = "nagative")]
-        public char? wCatIsNagative { get; set; }
+        public char wIsNagative { get; set; }
 
         [JsonProperty(PropertyName = "catgorySet")]
         public List<AgentPreferenceAndInterestcatgorySet> wcatgorySet { get; set; }
@@ -922,22 +916,16 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class AgentPreferenceAndInterestcatgorySet {
 
-        [JsonProperty(PropertyName = "category")]
-        public string wSubCatName { get; set; }
-
-        [JsonProperty(PropertyName = "subcategorySet")]
-        public List<AgentPreferenceAndInterestsubcategorySet> wsubcategorySet { get; set; }
-    }
-    public class AgentPreferenceAndInterestsubcategorySet {
+        [JsonProperty(PropertyName = "subcategoryId")]
+        public string wItemCode { get; set; }
 
         [JsonProperty(PropertyName = "subcategory")]
         public string wItemName { get; set; }
 
-        [JsonProperty(PropertyName = "subcategoryId")]
-        public string wItemCode { get; set; }
 
         [JsonProperty(PropertyName = "sorting")]
         public int wSeqNo { get; set; }
+
     }
 
     public class AgentShoppingRecordModel : SUNApiResponseBase {

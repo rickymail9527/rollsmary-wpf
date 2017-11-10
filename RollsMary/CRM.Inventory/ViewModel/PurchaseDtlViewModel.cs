@@ -412,7 +412,7 @@ namespace CRM.Inventory.ViewModel {
 
             PurchaseResultData = new GetPurchaseResult {
                 wLotNo = "",
-                wBatchNo = "",
+                wBatchNo = "1",
                 wVendorRid = 0,
                 wInWarehouseRid = 0,
                 wCurrCode = "HKD",
@@ -888,7 +888,11 @@ namespace CRM.Inventory.ViewModel {
                     GetPurchaseDtlResult[] _dtlLst = new GetPurchaseDtlResult[PurchaseConfirmQtyDtlLstData.Count];
                     _count = 0;
                     foreach (var _rc in PurchaseConfirmQtyDtlLstData) {
+                        if (_rc.RecordState == "U") {
+                            _rc.wStockInQty = _rc.wConfirmQty;
+                        }
                         _dtlLst[_count] = Utils.CastWithPropertyNames<GetPurchaseDtlResult>(_rc);
+                        //_dtlLst[_count].RecordState = "U";
                         _count++;
                     }
 

@@ -31,6 +31,8 @@
                   b:AdornerBehaviour.Control="{StaticResource UcBusy}">
                 <b:ListViewEx.View>
                     <GridView>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" DisplayMemberBinding="{Binding wAgentCardCodeDisplay}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCName}" DisplayMemberBinding="{Binding wCName}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wTranType}"  >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

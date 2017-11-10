@@ -9193,6 +9193,9 @@ namespace RollsMary.Core.CoreService {
         private string wDefaultHotelCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wHandlingFeeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9218,6 +9221,12 @@ namespace RollsMary.Core.CoreService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStoreAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStoreAgentCodeIn_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
@@ -9356,6 +9365,19 @@ namespace RollsMary.Core.CoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wHandlingFee {
+            get {
+                return this.wHandlingFeeField;
+            }
+            set {
+                if ((this.wHandlingFeeField.Equals(value) != true)) {
+                    this.wHandlingFeeField = value;
+                    this.RaisePropertyChanged("wHandlingFee");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wName {
             get {
                 return this.wNameField;
@@ -9473,6 +9495,32 @@ namespace RollsMary.Core.CoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStoreAgentCodeIn {
+            get {
+                return this.wStoreAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStoreAgentCodeInField, value) != true)) {
+                    this.wStoreAgentCodeInField = value;
+                    this.RaisePropertyChanged("wStoreAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStoreAgentCodeIn_Display {
+            get {
+                return this.wStoreAgentCodeIn_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStoreAgentCodeIn_DisplayField, value) != true)) {
+                    this.wStoreAgentCodeIn_DisplayField = value;
+                    this.RaisePropertyChanged("wStoreAgentCodeIn_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wUpdBy {
             get {
                 return this.wUpdByField;
@@ -9537,6 +9585,407 @@ namespace RollsMary.Core.CoreService {
             }
             set {
                 this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoleFunctionList_OfflineRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetRoleFunctionList_OfflineRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Core.CoreService.GetRoleFunctionList_OfflineResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Core.CoreService.GetRoleFunctionList_OfflineResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoleFunctionList_OfflineResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.CoreContext")]
+    [System.SerializableAttribute()]
+    public partial class GetRoleFunctionList_OfflineResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wActionTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wChkActionCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wChkAuthActionCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wChkAuthStaffCardField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wChkIVRField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wChkStaffCardField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCrtDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDllNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFunctionCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsKeepLogField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNamespaceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wParentCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wReqAgentLockField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRoleCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRoleRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wSortField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wActionType {
+            get {
+                return this.wActionTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wActionTypeField, value) != true)) {
+                    this.wActionTypeField = value;
+                    this.RaisePropertyChanged("wActionType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCodeIn {
+            get {
+                return this.wCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
+                    this.wCageCodeInField = value;
+                    this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wChkActionCode {
+            get {
+                return this.wChkActionCodeField;
+            }
+            set {
+                if ((this.wChkActionCodeField.Equals(value) != true)) {
+                    this.wChkActionCodeField = value;
+                    this.RaisePropertyChanged("wChkActionCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wChkAuthActionCode {
+            get {
+                return this.wChkAuthActionCodeField;
+            }
+            set {
+                if ((this.wChkAuthActionCodeField.Equals(value) != true)) {
+                    this.wChkAuthActionCodeField = value;
+                    this.RaisePropertyChanged("wChkAuthActionCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wChkAuthStaffCard {
+            get {
+                return this.wChkAuthStaffCardField;
+            }
+            set {
+                if ((this.wChkAuthStaffCardField.Equals(value) != true)) {
+                    this.wChkAuthStaffCardField = value;
+                    this.RaisePropertyChanged("wChkAuthStaffCard");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wChkIVR {
+            get {
+                return this.wChkIVRField;
+            }
+            set {
+                if ((this.wChkIVRField.Equals(value) != true)) {
+                    this.wChkIVRField = value;
+                    this.RaisePropertyChanged("wChkIVR");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wChkStaffCard {
+            get {
+                return this.wChkStaffCardField;
+            }
+            set {
+                if ((this.wChkStaffCardField.Equals(value) != true)) {
+                    this.wChkStaffCardField = value;
+                    this.RaisePropertyChanged("wChkStaffCard");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCompNo {
+            get {
+                return this.wCompNoField;
+            }
+            set {
+                if ((this.wCompNoField.Equals(value) != true)) {
+                    this.wCompNoField = value;
+                    this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCrtBy {
+            get {
+                return this.wCrtByField;
+            }
+            set {
+                if ((this.wCrtByField.Equals(value) != true)) {
+                    this.wCrtByField = value;
+                    this.RaisePropertyChanged("wCrtBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCrtDt {
+            get {
+                return this.wCrtDtField;
+            }
+            set {
+                if ((this.wCrtDtField.Equals(value) != true)) {
+                    this.wCrtDtField = value;
+                    this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDllName {
+            get {
+                return this.wDllNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDllNameField, value) != true)) {
+                    this.wDllNameField = value;
+                    this.RaisePropertyChanged("wDllName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFunctionCd {
+            get {
+                return this.wFunctionCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFunctionCdField, value) != true)) {
+                    this.wFunctionCdField = value;
+                    this.RaisePropertyChanged("wFunctionCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsKeepLog {
+            get {
+                return this.wIsKeepLogField;
+            }
+            set {
+                if ((this.wIsKeepLogField.Equals(value) != true)) {
+                    this.wIsKeepLogField = value;
+                    this.RaisePropertyChanged("wIsKeepLog");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNamespace {
+            get {
+                return this.wNamespaceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNamespaceField, value) != true)) {
+                    this.wNamespaceField = value;
+                    this.RaisePropertyChanged("wNamespace");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wParentCd {
+            get {
+                return this.wParentCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wParentCdField, value) != true)) {
+                    this.wParentCdField = value;
+                    this.RaisePropertyChanged("wParentCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wReqAgentLock {
+            get {
+                return this.wReqAgentLockField;
+            }
+            set {
+                if ((this.wReqAgentLockField.Equals(value) != true)) {
+                    this.wReqAgentLockField = value;
+                    this.RaisePropertyChanged("wReqAgentLock");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRoleCd {
+            get {
+                return this.wRoleCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRoleCdField, value) != true)) {
+                    this.wRoleCdField = value;
+                    this.RaisePropertyChanged("wRoleCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRoleRid {
+            get {
+                return this.wRoleRidField;
+            }
+            set {
+                if ((this.wRoleRidField.Equals(value) != true)) {
+                    this.wRoleRidField = value;
+                    this.RaisePropertyChanged("wRoleRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wSort {
+            get {
+                return this.wSortField;
+            }
+            set {
+                if ((this.wSortField.Equals(value) != true)) {
+                    this.wSortField = value;
+                    this.RaisePropertyChanged("wSort");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -14962,6 +15411,12 @@ namespace RollsMary.Core.CoreService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetRoleFunctionList", ReplyAction="http://tempuri.org/ICoreService/GetRoleFunctionListResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetRoleFunctionListRp> GetRoleFunctionListAsync(RollsMary.Core.CoreService.GetRoleFunctionListRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetRoleFunctionList_Offline", ReplyAction="http://tempuri.org/ICoreService/GetRoleFunctionList_OfflineResponse")]
+        RollsMary.Core.CoreService.GetRoleFunctionList_OfflineRp GetRoleFunctionList_Offline(RollsMary.Core.CoreService.GetRoleFunctionListRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetRoleFunctionList_Offline", ReplyAction="http://tempuri.org/ICoreService/GetRoleFunctionList_OfflineResponse")]
+        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetRoleFunctionList_OfflineRp> GetRoleFunctionList_OfflineAsync(RollsMary.Core.CoreService.GetRoleFunctionListRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetFunctionSort", ReplyAction="http://tempuri.org/ICoreService/GetFunctionSortResponse")]
         RollsMary.Core.CoreService.GetFunctionSortRp GetFunctionSort(RollsMary.Core.CoreService.GetFunctionSortRt pRt);
         
@@ -15284,6 +15739,14 @@ namespace RollsMary.Core.CoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetRoleFunctionListRp> GetRoleFunctionListAsync(RollsMary.Core.CoreService.GetRoleFunctionListRt pRt) {
             return base.Channel.GetRoleFunctionListAsync(pRt);
+        }
+        
+        public RollsMary.Core.CoreService.GetRoleFunctionList_OfflineRp GetRoleFunctionList_Offline(RollsMary.Core.CoreService.GetRoleFunctionListRt pRt) {
+            return base.Channel.GetRoleFunctionList_Offline(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetRoleFunctionList_OfflineRp> GetRoleFunctionList_OfflineAsync(RollsMary.Core.CoreService.GetRoleFunctionListRt pRt) {
+            return base.Channel.GetRoleFunctionList_OfflineAsync(pRt);
         }
         
         public RollsMary.Core.CoreService.GetFunctionSortRp GetFunctionSort(RollsMary.Core.CoreService.GetFunctionSortRt pRt) {

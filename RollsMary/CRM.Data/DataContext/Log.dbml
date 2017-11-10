@@ -1,11 +1,15 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="System.Data.Linq.LogDataContext" ContextNamespace="System.Data.Linq.LogDataContext" Class="LogDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="Rollsmary" EntityNamespace="System.Data.Linq.LogDataContext" ContextNamespace="System.Data.Linq.LogDataContext" Class="LogDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=sa" SettingsObjectName="CRM.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.WriteRequestLog" Method="WriteRequestLog">
+    <Parameter Name="pDBName" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pIISName" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pThreadID" Type="System.Int32" DbType="Int" />
     <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pModuleName" Type="System.String" DbType="VarChar(100)" />
     <Parameter Name="pOperateName" Type="System.String" DbType="VarChar(100)" />
     <Parameter Name="pParams" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pDuration" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDataLength" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pTimeSpent" Type="System.TimeSpan" DbType="Time" />
     <Return Type="System.Int32" />
   </Function>

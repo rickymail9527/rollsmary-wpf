@@ -23,7 +23,7 @@ namespace CRM.Agent.AgentService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.ActionAccountRelationshipsAnalysis pResultField;
+        private CRM.Agent.AgentService.ActionAccountRelationshipsAnalysisSubRt pResultField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -36,7 +36,7 @@ namespace CRM.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.ActionAccountRelationshipsAnalysis pResult {
+        public CRM.Agent.AgentService.ActionAccountRelationshipsAnalysisSubRt pResult {
             get {
                 return this.pResultField;
             }
@@ -60,9 +60,9 @@ namespace CRM.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ActionAccountRelationshipsAnalysis", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Agent")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ActionAccountRelationshipsAnalysisSubRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
-    public partial class ActionAccountRelationshipsAnalysis : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class ActionAccountRelationshipsAnalysisSubRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;

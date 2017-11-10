@@ -2312,6 +2312,145 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public List<GetAgentTripDtlByTranResult> GetAgentTripDtlByTran(GetAgentTripDtlByTranRt pRt, ref string pMsg) {
+            List<GetAgentTripDtlByTranResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _rtnList = _dc.GetAgentTripDtlByTran(pRt.pTranNo, pRt.pCustWinLossTranRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetRollTranPlaceAgentPhotoResult> GetRollTranPlaceAgentPhoto(GetRollTranInForPlaceByCageV2Rt pRt, ref string pMsg) {
+            List<GetRollTranPlaceAgentPhotoResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
+                    string _elgStr = _elg == null ? "" : _elg.wPlaceExcludeLineGrp ?? "";
+
+                    _rtnList = _dc.GetRollTranPlaceAgentPhoto(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollTranDtlByTranV2Result> GetRollTranDtlByTranV2(GetRollTranDtlByTranV2Rt pRt, ref string pMsg) {
+            List<GetRollTranDtlByTranV2Result> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    _rtnList = _dc.GetRollTranDtlByTranV2(pRt.pTranNo).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentTripListByRollInTimeResult> GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt, ref string pMsg) {
+            List<GetAgentTripListByRollInTimeResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    _rtnList = _dc.GetAgentTripListByRollInTime(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pRollInTime, pRt.pRollTranRowID).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetProcessTrip(SetProcessTripRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                long? _rtnRowID = 0;
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+
+                    string _pXMLStr = Transform.ToXML<GetTripListResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnRowID = _dc.SetProcessTrip(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowID ?? 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetProcessWinLoss_MDTravelMeetUp(SetProcessWinLoss_MDTravelMeetUpRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                long? _rtnRowID = 0;
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<MDTravelMeetUpModel>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetProcessWinLoss_MDTravelMeetUp(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowID ?? 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMDContactNotesByRowIDResult> GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt, ref string pMsg) {
+            List<GetMDContactNotesByRowIDResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetMDContactNotesByRowID(pRt.pRowID).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         #region CallApi
         private string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values) {
             var paramterBuilder = new StringBuilder();

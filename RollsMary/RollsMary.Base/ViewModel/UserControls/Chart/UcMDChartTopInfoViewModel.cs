@@ -1,5 +1,4 @@
-﻿using DevExpress.Mvvm;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Helpers;
 using RollsMary.Base.Service;
@@ -45,6 +44,75 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
 
         private long _usrID = LoginInfo.wUserRid ?? 0;
         public long UsrID { get { return _usrID; } set { Set(() => UsrID, ref _usrID, value); } }
+
+
+        private string _TargetRollingMarkerTips;
+        public string TargetRollingMarkerTips {
+            get { return _TargetRollingMarkerTips; }
+            set { Set(() => TargetRollingMarkerTips, ref _TargetRollingMarkerTips, value); }
+        }
+
+        private string _TargetRollingCashTips;
+        public string TargetRollingCashTips {
+            get { return _TargetRollingCashTips; }
+            set { Set(() => TargetRollingCashTips, ref _TargetRollingCashTips, value); }
+        }
+
+        private string _TargetRollingOperateTips;
+        public string TargetRollingOperateTips {
+            get { return _TargetRollingOperateTips; }
+            set { Set(() => TargetRollingOperateTips, ref _TargetRollingOperateTips, value); }
+        }
+
+        private string _TargetRollingCNYTips;
+        public string TargetRollingCNYTips {
+            get { return _TargetRollingCNYTips; }
+            set { Set(() => TargetRollingCNYTips, ref _TargetRollingCNYTips, value); }
+        }
+
+        private bool _IsNotMeetTarget_Marker = false;
+        public bool IsNotMeetTarget_Marker {
+            get { return _IsNotMeetTarget_Marker; }
+            set { Set(() => IsNotMeetTarget_Marker, ref _IsNotMeetTarget_Marker, value); }
+        }
+
+        private bool _IsNotMeetTarget_Cash = false;
+        public bool IsNotMeetTarget_Cash {
+            get { return _IsNotMeetTarget_Cash; }
+            set { Set(() => IsNotMeetTarget_Cash, ref _IsNotMeetTarget_Cash, value); }
+        }
+
+        private bool _IsNotMeetTarget_CNY = false;
+        public bool IsNotMeetTarget_CNY {
+            get { return _IsNotMeetTarget_CNY; }
+            set { Set(() => IsNotMeetTarget_CNY, ref _IsNotMeetTarget_CNY, value); }
+        }
+
+        private bool _IsNotMeetTarget_Operate = false;
+        public bool IsNotMeetTarget_Operate {
+            get { return _IsNotMeetTarget_Operate; }
+            set { Set(() => IsNotMeetTarget_Operate, ref _IsNotMeetTarget_Operate, value); }
+        }
+
+        private decimal _wRecWidth = 0;
+        public decimal wRecWidth {
+            get { return _wRecWidth; }
+            set { Set(() => wRecWidth, ref _wRecWidth, value); }
+        }
+
+        private string _wRecColor;
+        public string wRecColor {
+            get { return _wRecColor; }
+            set { Set(() => wRecColor, ref _wRecColor, value); }
+        }
+
+        private string _wGoalPercent_TargetLeft = "0%";
+        public string wGoalPercent_TargetLeft {
+            get { return _wGoalPercent_TargetLeft; }
+            set { Set(() => wGoalPercent_TargetLeft, ref _wGoalPercent_TargetLeft, value); }
+        }
+
+
 
 
         private ICommand _selectTotalAgentCntCommand;
@@ -111,6 +179,9 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
 
                     TopAccountData = ChartDbUtil.GetMDTopAccountData(_dataList);
 
+                    SetToolTips();
+                    SetTargetBar();
+
                     _isLoaded = true;
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
@@ -128,6 +199,34 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
 
         public void PreLoad() {
             LoadChartDataFromDb();
+        }
+
+        private void SetToolTips() {
+            TargetRollingMarkerTips = Lang.txtTargetRollingMarker + "\n"
+                       + (TopAccountData.TargetRollingMarker / 100000000).ToString() + Lang.hundredm;
+            TargetRollingCashTips = Lang.txtTargetRollingCash + "\n"
+                + (TopAccountData.TargetRollingCash / 100000000).ToString() + Lang.hundredm;
+            TargetRollingOperateTips = Lang.txtTargetRollingOperate + "\n"
+                + (TopAccountData.TargetRollingOperate / 100000000).ToString() + Lang.hundredm;
+            TargetRollingCNYTips = Lang.txtTargetRollingCNY + "\n"
+                + (TopAccountData.TargetRollingCNY / 100000000).ToString() + Lang.hundredm;
+
+            IsNotMeetTarget_Marker = (TopAccountData.TargetRollingMarker > TopAccountData.TotalRollingMarker);
+            IsNotMeetTarget_Cash = (TopAccountData.TargetRollingCash > TopAccountData.TotalRollingCash);
+            IsNotMeetTarget_CNY = (TopAccountData.TargetRollingOperate > TopAccountData.TotalRollingOperate);
+            IsNotMeetTarget_Operate = (TopAccountData.TargetRollingCNY > TopAccountData.TotalRollingCNY);
+        }
+
+        private void SetTargetBar() {
+            //pAccountData.GoalPercent = 100;
+            if (TopAccountData.GoalPercent >= 60) wRecColor = "#17b498";
+            else if (TopAccountData.GoalPercent < 60) wRecColor = "#f05050";
+
+            if (TopAccountData.GoalPercent >= 100) wRecWidth = 200;
+            else if (TopAccountData.GoalPercent != 0) wRecWidth = 200 * TopAccountData.GoalPercent / 100;
+
+            wGoalPercent_TargetLeft = (TopAccountData.GoalPercent - 60).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+
         }
 
         private void OnSelectTotalAgentCntCommand() {
@@ -152,7 +251,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
 
         private void OnSelectTeamLstCommand() {
             if (_isLoaded) {
-                ModelBase _param = new ModelBase() { bRowID = UsrID };
+                ModelBase _param = new ModelBase() { bRowID = UsrID, bData = pYearMth };
                 CreatePopup(typeof(RollsMary.Base.View.Popup.PopupTeamMemberListView), "TeamMemberList", _param, true, ActionType.NONE, false);
             }
         }

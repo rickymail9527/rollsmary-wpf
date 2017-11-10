@@ -66,6 +66,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private bool _IsShowEditButton = true;
+        public bool IsShowEditButton {
+            get {
+                return _IsShowEditButton;
+            }
+            set {
+                Set(() => IsShowEditButton, ref _IsShowEditButton, value);
+            }
+        }
+
         private DateTime _Date = DateTime.Now;
         public DateTime Date {
             get {

@@ -14,5 +14,9 @@ namespace CRM.Inventory.View {
             this.DataContext = ViewModelLocator.StockInventoryLstViewMain(null);
             InitializeComponent();
         }
+
+        private void ListViewEx_Selected(object sender, System.Windows.RoutedEventArgs e) {
+
+        }
     }
 }

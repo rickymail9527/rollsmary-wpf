@@ -82,6 +82,12 @@ namespace CRM.Booking.ViewModel {
             }
             #endregion Booking Related Expenses Transaction
 
+            if (__ucCashTransferVM != null) {
+                __ucCashTransferVM.PropertyChanged -= __ucCashTransferVM_PropertyChanged;
+                __ucCashTransferVM.Cleanup();
+                __ucCashTransferVM = null;
+            }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<BookingAirTicketDtlViewModel>(TypeKey);
@@ -594,7 +600,7 @@ namespace CRM.Booking.ViewModel {
                                     _airTicketRouteModel.SelectedDepartureAirport = __airportOptionsLst.Where(x => x.Key == item.wDepartureAirportRid.ToString()).FirstOrDefault();
                                     _airTicketRouteModel.SelectedArrivalAirport = __airportOptionsLst.Where(x => x.Key == item.wArrivalAirportRid.ToString()).FirstOrDefault();
                                     _airTicketRouteModel.SelectedAirline = __airLineList.Where(x => x.Key == item.wAirline).FirstOrDefault();
-
+                                    _airTicketRouteModel.wIsWaiting = 'N';
                                     if (_count == 2) {
                                         _airTicketRouteModel.wIsReturn = 'Y';
                                         _ucAirTicketRouteModelList.Add(_airTicketRouteModel);
@@ -607,6 +613,7 @@ namespace CRM.Booking.ViewModel {
                                 if (_ucAirTicketRouteModelList.Count < 2) {
                                     _airTicketRouteModel = new UcAirTicketRouteModel();
                                     _airTicketRouteModel.wIsReturn = 'Y';
+                                    _airTicketRouteModel.wIsWaiting = 'N';
                                     _airTicketRouteModel.wLine = 2;
                                     _airTicketRouteModel.wTakeOffDt = DateTime.Now;
                                     _airTicketRouteModel.wArrivalDt = DateTime.Now;
@@ -637,12 +644,14 @@ namespace CRM.Booking.ViewModel {
                                 _routeModel.SelectedArrivalAirport = __airportOptionsLst.Where(x => x.Key == item.wArrivalAirportRid.ToString()).FirstOrDefault();
                                 _routeModel.SelectedAirline = __airLineList.Where(x => x.Key == item.wAirline).FirstOrDefault();
                                 _routeModel.wIsReturn = 'N';
+                                _routeModel.wIsWaiting = 'N';
                                 _routeModelList.Add(_routeModel);
                             }
                             UcRouteDetailsVM.IsVisibileAddFlightBtn = true;
                             if (UcRouteDetailsVM.AirRouteLst.Count < 2) {
                                 _airTicketRouteModel = new UcAirTicketRouteModel();
                                 _airTicketRouteModel.wIsReturn = 'N';
+                                _airTicketRouteModel.wIsWaiting = 'N';
                                 _airTicketRouteModel.wLine = 2;
                                 _airTicketRouteModel.wTakeOffDt = DateTime.Now;
                                 _airTicketRouteModel.wArrivalDt = DateTime.Now;
@@ -663,7 +672,7 @@ namespace CRM.Booking.ViewModel {
                                 _airTicketRoute.SelectedDepartureAirport = __airportOptionsLst.Where(x => x.Key == _airTicketRoute.wDepartureAirportRid.ToString()).FirstOrDefault();
                                 _airTicketRoute.SelectedArrivalAirport = __airportOptionsLst.Where(x => x.Key == _airTicketRoute.wArrivalAirportRid.ToString()).FirstOrDefault();
                                 _airTicketRoute.SelectedAirline = __airLineList.Where(x => x.Key == _airTicketRoute.wAirline).FirstOrDefault();
-
+                                _airTicketRoute.wIsWaiting = 'N';
                                 UcRouteDetailsVM.AirRouteLst.Add(_airTicketRoute);
                             }
                             UcRouteDetailsVM.IsVisibileAddFlightBtn = false;
@@ -694,19 +703,6 @@ namespace CRM.Booking.ViewModel {
             get { return __paymentMethod; }
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
-                switch (PaymentMethod) {
-                    case "GC":
-                        var objDetails = __repository.CRM_GetAgentAuthList_ByAgentCode(new BookingService.CRM_GetAgentAuthList_ByAgentCodeRt { pAgentCode = "ZZ2936", bLangCd = LoginInfo.wUsrSysLang });
-                        if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = "ZZ2936";
-                            UcStrCounterAndAccountVM.wDebitAccount = objDetails.wLst[0].wAgentCodeIn;
-                            UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = objDetails.wLst[0].ChName;
-                            UcStrCounterAndAccountVM.wDebitAccountName = objDetails.wLst[0].wCName;
-                            ActionBookingAirTicketResultData.pBookingResult.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode;
-                            ActionBookingAirTicketResultData.pBookingResult.wDebitAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount;
-                        }
-                        break;
-                }
 
                 if (PaymentMethod == "GC")
                     IsVisPaymentMethod_GC = Visibility.Visible;
@@ -809,6 +805,27 @@ namespace CRM.Booking.ViewModel {
                     __ucBookingRelatedExpTranLstVM.PropertyChanged += __ucBookingRelatedExpTranLstVM_PropertyChanged;
                 }
                 return __ucBookingRelatedExpTranLstVM;
+            }
+        }
+
+        private UcCashTransferViewModel __ucCashTransferVM;
+        public UcCashTransferViewModel UcCashTransferVM {
+            get {
+                //Load when using control
+                if (__ucCashTransferVM == null) {
+                    __ucCashTransferVM = new UcCashTransferViewModel();
+                    __ucCashTransferVM.PropertyChanged += __ucCashTransferVM_PropertyChanged;
+
+                    if (__ucCashTransferVM.AddCashTransferCmd == null) {
+                        __ucCashTransferVM.AddCashTransferCmd = new RelayCommand(() => AddCashTransfer());
+                    }
+
+                    if (__ucCashTransferVM.EditCashTransferCmd == null) {
+                        __ucCashTransferVM.EditCashTransferCmd = new RelayCommand<object>((param) => EditCashTransfer(param));
+                    }
+                }
+
+                return __ucCashTransferVM;
             }
         }
 
@@ -1149,6 +1166,9 @@ namespace CRM.Booking.ViewModel {
                                 UcBookingRelatedExpTranVM.Status = 'A';
                                 UcBookingRelatedExpTranVM.LoadData();
                                 #endregion Booking Related Expenses Transaction
+
+                                UcCashTransferVM.BookingRid = BookingAirTicketResultData.wBookingRid;
+                                UcCashTransferVM.LoadData();
                             }
 
                             // SMS - Keep the original value
@@ -1203,6 +1223,9 @@ namespace CRM.Booking.ViewModel {
                             UcBookingRelatedExpTranVM.Status = 'A';
                             UcBookingRelatedExpTranVM.LoadData();
                             #endregion Booking Related Expenses Transaction
+
+                            UcCashTransferVM.BookingRid = BookingAirTicketResultData.wBookingRid;
+                            UcCashTransferVM.LoadData();
                         }
 
                         // Convert to Yes / No
@@ -1224,6 +1247,7 @@ namespace CRM.Booking.ViewModel {
                         //加载航班资料
                         LoadAirTicketRouteViewModelCopy(tempActionBookingAirTicketResultDataCopy);
                         //加载旅游套票
+                        UcTravelPackageVM.IsUseTravelPackage = tempActionBookingAirTicketResultDataCopy.pBookingResult.wUseTravelPkg == 'Y' ? true : false;
                         UcTravelPackageVM.wTravePkgRid = tempActionBookingAirTicketResultDataCopy.pBookingResult.wTravePkgRid.ToString();
                         UcTravelPackageVM.wEventCodeRid = tempActionBookingAirTicketResultDataCopy.pBookingResult.wEventCodeRid;
                         if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -1499,6 +1523,10 @@ namespace CRM.Booking.ViewModel {
 
         private void __ucBookingRelatedExpTranLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcBookingRelatedExpTranLstViewModel" + "_" + e.PropertyName);
+        }
+
+        private void __ucCashTransferVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            RaisePropertyChanged("UcCashTransferViewModel" + "_" + e.PropertyName);
         }
 
         private void __ucDocumentLstViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -1940,6 +1968,9 @@ namespace CRM.Booking.ViewModel {
                         UcBookingRelatedExpTranVM.LoadData();
                         #endregion Booking Related Expenses Transaction
 
+                        UcCashTransferVM.BookingRid = _rp.wBookingId;
+                        UcCashTransferVM.LoadData();
+
                         if (RemoveVoucherLstData != null && RemoveVoucherLstData.Count > 0)
                             RemoveVoucherLstData.Clear();
 
@@ -2181,6 +2212,18 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private void AddCashTransfer() {
+            if (ActionBookingAirTicketResultData.pBookingResult.RowID > 0) {
+                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = ActionBookingAirTicketResultData.pBookingResult.RowID, wDebitAgentCodeIn = ActionBookingAirTicketResultData.pBookingResult.wDebitAgentCodeIn };
+                ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+                CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
+                UcCashTransferVM.BookingRid = ActionBookingAirTicketResultData.pBookingResult.RowID;
+                UcCashTransferVM.LoadData();
+            } else {
+                ShowMessage(DialogType.Information, Lang.Msg_SaveBookingValidationMessage);
+            }
+        }
+
         private void AddPassengerInfo() {
             if (ActionBookingAirTicketResultData.pBookingResult.RowID < 1) {
                 ShowMessage(DialogType.Information, Lang.Msg_SaveBookingValidationMessage);
@@ -2378,7 +2421,7 @@ namespace CRM.Booking.ViewModel {
 
                     __isPassengerInfoCO = PassengerInfoListData.Any(q => q.wPassengerBookingStatus == "CO" && EditedPassInfoLst.Contains(q.RowID));
                     __isPassengerInfoRF = PassengerInfoListData.Any(q => q.wPassengerBookingStatus == "RF" && EditedPassInfoLst.Contains(q.RowID));
-                    __isPassengerInfoWT = PassengerInfoListData.Any(q => q.wPassengerBookingStatus == "WT" && EditedPassInfoLst.Contains(q.RowID));
+                    // __isPassengerInfoWT = PassengerInfoListData.Any(q => q.wPassengerBookingStatus == "WT" && EditedPassInfoLst.Contains(q.RowID));
 
                     //Note : OriginalPassengerInfoListData is used to revert change when edit passenger info data again
                     if (!OriginalPassengerInfoListData?.Any(obj => obj.RowID == PassengerInfoData.RowID) ?? false)
@@ -2490,6 +2533,13 @@ namespace CRM.Booking.ViewModel {
                             } else if ((airTicketRoute.wArrivalDt > DateTime.MinValue || item.wArrivalDt > DateTime.MinValue) && airTicketRoute.wArrivalDt != item.wArrivalDt) {
                                 _isChanged = true;
                                 break;
+                            } else if (airTicketRoute.wIsWaiting != item.wIsWaiting) {
+                                __isPassengerInfoWT = true;
+                                _isChanged = true;
+                                break;
+                            } else if ((airTicketRoute.wExpiryDt > DateTime.MinValue || item.wTakeOffDt > DateTime.MinValue) && airTicketRoute.wExpiryDt != item.wExpiryDt) {
+                                _isChanged = true;
+                                break;
                             }
                         }
                     }
@@ -2500,6 +2550,15 @@ namespace CRM.Booking.ViewModel {
                     prouteList.ForEach(x => x.wTypeRid = pseqNo); // Asign wType As Passenger
                     __passengerRouteList.AddRange(prouteList);
                 }
+                // __isPassengerInfoWT = true 说明已经在前面check过wIsWaiting
+                if (!__isPassengerInfoWT)
+                    foreach (var item in __passengerRouteList) {
+                        GetAirTicketRouteLstResult airTicketRoute = __originalPassengerRouteList.Find(x => x.RowID == item.RowID);
+                        if (airTicketRoute != null && airTicketRoute.wIsWaiting != item.wIsWaiting) {
+                            __isPassengerInfoWT = true;
+                            break;
+                        }
+                    }
             }
         }
 
@@ -2728,6 +2787,7 @@ namespace CRM.Booking.ViewModel {
                 _ucPassengerInfoModel.BookingRefNo = string.Format("{0}-{1}", ActionBookingAirTicketResultData.pBookingResult.wRefNo, _ucPassengerInfoModel.GetPassengerDetailsResult.wPassengerSeqNo.ToString().PadLeft(3, '0'));
                 _airTicketRouteModelList.AddRange(LoadOriginalRoutes());
                 _airTicketRouteModelList.ForEach(x => x.RowID = -x.RowID);
+                _airTicketRouteModelList.ForEach(x => x.wExpiryDt = (DateTime)ExpiryDate);//待飛到期日需要default 為大單的到期日
                 _ucPassengerInfoModel.UcAirTicketRouteModelList.AddRange(_airTicketRouteModelList);
             }
             _ucPassengerInfoModel.GetPassengerDetailsResult.wExpiryDt = ParamIn.bActionType == ActionType.UPDATE ? _ucPassengerInfoModel.GetPassengerDetailsResult.wExpiryDt : ExpiryDate.GetValueOrDefault();
@@ -2799,6 +2859,14 @@ namespace CRM.Booking.ViewModel {
             _param.bMsg = "Air Ticket";
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.UPDATE, true, false);
             LoadAdditionalExpenseDetails(BookingResultData.RowID);
+        }
+
+        private void EditCashTransfer(object pRecord) {
+            GetCashTransferLst_UserControlResult _rec = pRecord as GetCashTransferLst_UserControlResult;
+            ModelBase _param = new ModelBase() { bRowID = _rec.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
+            CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
+            UcCashTransferVM.BookingRid = BookingResultData.RowID;
+            UcCashTransferVM.LoadData();
         }
 
         private void EditPassengerInfo(object pRecord) {
@@ -2937,6 +3005,7 @@ namespace CRM.Booking.ViewModel {
             _routeModel.wLine = 1;
             _routeModel.wTypeRid = pbookingRid;
             _routeModel.wIsReturn = 'N';
+            _routeModel.wIsWaiting = 'N';
             _routeModel.wTakeOffDt = DateTime.Now;
             _routeModel.wArrivalDt = DateTime.Now;
             _routeModel.wType = BookingType.AIRTICKET.ToString();
@@ -3077,6 +3146,7 @@ namespace CRM.Booking.ViewModel {
                 UCDebitDateVM.wOtherReason = BookingResultData.wOtherReason;
 
                 //Assign Travel Package Id
+                UcTravelPackageVM.IsUseTravelPackage = BookingResultData.wUseTravelPkg == 'Y' ? true : false;
                 UcTravelPackageVM.wTravePkgRid = BookingResultData.wTravePkgRid.ToString();
                 UcTravelPackageVM.wEventCodeRid = BookingResultData.wEventCodeRid;
                 if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0 && UcTravelPackageVM.wEventCodeRid > 0) {
@@ -3126,12 +3196,12 @@ namespace CRM.Booking.ViewModel {
             }
             BookingFlightTypeKey = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wFlightType;
             SelectedIsRefund = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wIsRefund == 'Y' ? "YES" : "NO";
-            ActionBookingAirTicketResultData.pBookingAirTicketResult.wQuantity = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wQuantity;
+            //ActionBookingAirTicketResultData.pBookingAirTicketResult.wQuantity = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wQuantity;
             ActionBookingAirTicketResultData.pBookingAirTicketResult.wChangeTicket = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wChangeTicket;
-            TotalCost = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wTotalCost;
-            TotalAmount = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wExpAmt;
+            TotalCost = 0;
+            TotalAmount = 0;
             //ActionBookingAirTicketResultData.pBookingAirTicketResult.wAdditionalExp = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wAdditionalExp;
-            ActionBookingAirTicketResultData.pBookingAirTicketResult.wExpAmt = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wExpAmt;
+            ActionBookingAirTicketResultData.pBookingAirTicketResult.wExpAmt = 0;
             ExpiryDate = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wExpiryDt;
             ActionBookingAirTicketResultData.pBookingAirTicketResult.wRemark = tempActionBookingAirTicketResultDataCopy.pBookingAirTicketResult.wRemark;
         }
@@ -3864,16 +3934,18 @@ namespace CRM.Booking.ViewModel {
             ActionBookingAirTicketResultData.pBookingResult.wReqDepartment = UcStrCounterAndAccountVM.wDepartmentRequested;
             ActionBookingAirTicketResultData.pBookingResult.wReqUserRid = -1;
 
-            if (UcStrCounterAndAccountVM.IsEnable) {
-                if ((!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wStaffRequested)) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
-                    string staffSelected = UcStrCounterAndAccountVM.cmbStaffReqText;
-                    GetUsers_ByDeptResult staff = UcStrCounterAndAccountVM.StaffReqLst.FirstOrDefault(obj => obj.wCName == staffSelected);
-                    if (staff != null)
-                        ActionBookingAirTicketResultData.pBookingResult.wReqUserRid = Convert.ToInt64(staff.RowID);
-                }
-            } else {
-                ActionBookingAirTicketResultData.pBookingResult.wReqUserRid = UcStrCounterAndAccountVM.wStaffRequested == string.Empty ? -1 : Convert.ToInt64(UcStrCounterAndAccountVM.wStaffRequested);
-            }
+            //if (UcStrCounterAndAccountVM.IsEnable) {
+            //    if ((!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wStaffRequested)) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
+            //        string staffSelected = UcStrCounterAndAccountVM.cmbStaffReqText;
+            //        GetUsers_ByDeptResult staff = UcStrCounterAndAccountVM.StaffReqLst.FirstOrDefault(obj => obj.wCName == staffSelected);
+            //        if (staff != null)
+            //            ActionBookingAirTicketResultData.pBookingResult.wReqUserRid = Convert.ToInt64(staff.RowID);
+            //    }
+            //} else {
+            //    ActionBookingAirTicketResultData.pBookingResult.wReqUserRid = UcStrCounterAndAccountVM.wStaffRequested == string.Empty ? -1 : Convert.ToInt64(UcStrCounterAndAccountVM.wStaffRequested);
+            //}
+
+            ActionBookingAirTicketResultData.pBookingResult.wReqUserRid = UcStrCounterAndAccountVM.wStaffRequested == string.Empty ? -1 : Convert.ToInt64(UcStrCounterAndAccountVM.wStaffRequested);
             ActionBookingAirTicketResultData.pBookingResult.wAsstBooker = UcStrCounterAndAccountVM.ComboText == null ? string.Empty : UcStrCounterAndAccountVM.ComboText;
             ActionBookingAirTicketResultData.pBookingResult.wAssBookerTel = UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? string.Empty : UcStrCounterAndAccountVM.wAssistantBookerPhn;
 
@@ -3888,6 +3960,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingAirTicketResultData.pBookingResult.wOtherReason = UCDebitDateVM.wOtherReason == null ? string.Empty : UCDebitDateVM.wOtherReason;
             ActionBookingAirTicketResultData.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? -1 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
             ActionBookingAirTicketResultData.pBookingResult.wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid;
+            ActionBookingAirTicketResultData.pBookingResult.wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N';
 
             ActionBookingAirTicketResultData.pBookingResult.wDeptFollwedCd = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDeptFollwedCd) ? string.Empty : UcStrCounterAndAccountVM.wDeptFollwedCd;
             ActionBookingAirTicketResultData.pBookingResult.wStaffTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wStaffTelephone) ? string.Empty : UcStrCounterAndAccountVM.wStaffTelephone;
@@ -4151,6 +4224,9 @@ namespace CRM.Booking.ViewModel {
                         ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollection, " " + Lang.wRemarks)));
                         return false;
                     }
+                } else if ((!((!string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcTravelPackageVM.IsUseTravelPackage)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wTravelPackage)));
+                    return false;
                 }
                 if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.DeptFollwedCdText)) {
                     if (UcStrCounterAndAccountVM.DepartmentLst != null && UcStrCounterAndAccountVM.DepartmentLst.Count > 0) {
@@ -4160,14 +4236,7 @@ namespace CRM.Booking.ViewModel {
                         }
                     }
                 }
-                if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffFollwedText)) {
-                    if (UcStrCounterAndAccountVM.StaffFollLst != null && UcStrCounterAndAccountVM.StaffFollLst.Count > 0) {
-                        if (UcStrCounterAndAccountVM.StaffFollLst.Where(obj => obj.wCName.ToString() == UcStrCounterAndAccountVM.StaffFollwedText.ToString()).FirstOrDefault() == null) {
-                            ShowMessage(DialogType.Caution, string.Format(Lang.msgStaffFollwedError));
-                            return false;
-                        }
-                    }
-                }
+
                 if (!string.IsNullOrEmpty(UcTravelPackageVM.EventCodeText)) {
                     if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0) {
                         if (UcTravelPackageVM.EventCodeLst.Where(obj => obj.Title.ToString() == UcTravelPackageVM.EventCodeText.ToString()).FirstOrDefault() == null) {

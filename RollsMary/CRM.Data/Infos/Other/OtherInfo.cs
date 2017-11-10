@@ -253,6 +253,21 @@ namespace CRM.Data.Infos.Other {
                     string _pXMLStr = Transform.ToXML<GetComplaintFollowResult>(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetComplaintFollow(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+
+                    // Update Header's wUpdDt
+                    if (pRt != null && pRt.pLst.Count > 0) {
+                        List<GetComplaintResult> _hdrLst = _dc.GetComplaint(pRt.pLst.Select(s => s.wComplaintRid).FirstOrDefault()).ToList();
+                        if (_hdrLst != null && _hdrLst.Count() > 0) {
+                            GetComplaintResult _hdrRec = _hdrLst.FirstOrDefault();
+                            _hdrRec.wUpdDt = DateTime.Now;
+                            _hdrRec.wUpdBy = pRt.pLst.Select(s => s.wUpdBy).FirstOrDefault();
+                            List<GetComplaintResult> _changeLst = new List<GetComplaintResult>();
+                            _changeLst.Add(_hdrRec);
+                            _pXMLStr = Transform.ToXML(_changeLst).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            List<SetComplaintResult> _rtnChangeLst = _dc.SetComplaint(pXML, 'U', pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                        }
+                    }
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

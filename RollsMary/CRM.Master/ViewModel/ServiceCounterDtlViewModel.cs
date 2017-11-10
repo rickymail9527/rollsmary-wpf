@@ -5,6 +5,7 @@ using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -18,26 +19,66 @@ using System.Windows;
 using System.Windows.Input;
 
 namespace CRM.Master.ViewModel {
+
     /// <summary>
     /// CRM > 基本管理 > 證件簽發地管理
     /// </summary>
     public class ServiceCounterDtlViewModel : ViewModelBase {
-
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
             if (__ucUpdatedbyVM != null) {
                 __ucUpdatedbyVM.Cleanup();
             }
+            if (__ucAgentVM != null) {
+                __ucAgentVM.Cleanup();
+            }
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ServiceCounterDtlViewModel>(TypeKey);
             /**************************************************************/
         }
-        #region private properties
-        private IMasterRepository __repository;
-        private GetServiceCounterResult _oldServiceCounterResult;
-        #endregion private properties
+
+        private char CurrentLineGrp {
+            get { return Convert.ToChar(string.IsNullOrEmpty(LoginInfo.wLineGrp) ? " " : LoginInfo.wLineGrp); }
+        }
+
+        private ICommand __addContactDetailCmd;
+        public ICommand AddContactDetailCmd {
+            get {
+                if (__addContactDetailCmd == null) {
+                    __addContactDetailCmd = new RelayCommand(() => AddContactDetail());
+                }
+                return __addContactDetailCmd;
+            }
+        }
+
+        private ObservableCollection<Option> __currencyLst;
+        public ObservableCollection<Option> CurrencyLst {
+            get { return this.__currencyLst; }
+            set {
+                Set(() => CurrencyLst, ref __currencyLst, value);
+                RaisePropertyChanged("CurrencyLst");
+            }
+        }
+
+        private ObservableCollection<Option> __hotelCodeLst;
+        public ObservableCollection<Option> HotelCodeLst {
+            get { return this.__hotelCodeLst; }
+            set {
+                Set(() => HotelCodeLst, ref __hotelCodeLst, value);
+                RaisePropertyChanged("HotelCodeLst");
+            }
+        }
+
+        private bool __isActive;
+        public bool IsActive {
+            get { return __isActive; }
+            set {
+                Set(() => IsActive, ref __isActive, value);
+                RaisePropertyChanged("IsActive");
+            }
+        }
 
         private ObservableCollection<Option> __regionLst;
         public ObservableCollection<Option> RegionLst {
@@ -48,12 +89,104 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ObservableCollection<Option> __currencyLst;
-        public ObservableCollection<Option> CurrencyLst {
-            get { return this.__currencyLst; }
+        private IMasterRepository __repository;
+
+        private ObservableCollection<Option> __rollexCompNoLst;
+        public ObservableCollection<Option> RollexCompNoLst {
+            get { return this.__rollexCompNoLst; }
             set {
-                Set(() => CurrencyLst, ref __currencyLst, value);
-                RaisePropertyChanged("CurrencyLst");
+                Set(() => RollexCompNoLst, ref __rollexCompNoLst, value);
+                RaisePropertyChanged("RollexCompNoLst");
+            }
+        }
+
+        private ObservableCollection<Option> __roomsIDLst;
+        public ObservableCollection<Option> RoomsIDLst {
+            get { return this.__roomsIDLst; }
+            set {
+                Set(() => RoomsIDLst, ref __roomsIDLst, value);
+                RaisePropertyChanged("RoomsIDLst");
+            }
+        }
+
+        private Option __selectedHotelCode;
+        public Option SelectedHotelCode {
+            get { return this.__selectedHotelCode; }
+            set {
+                Set(() => SelectedHotelCode, ref __selectedHotelCode, value);
+                if (ServiceCounterResultData != null) { ServiceCounterResultData.wDefaultHotelCode = value != null ? value.Key : string.Empty; }
+            }
+        }
+
+        private Option __selectedRegion;
+        public Option SelectedRegion {
+            get {
+                return __selectedRegion;
+            }
+            set {
+                Set(() => SelectedRegion, ref __selectedRegion, value);
+                if (ServiceCounterResultData != null) {
+                    ServiceCounterResultData.wRegion = value != null ? value.Key : string.Empty;
+                }
+            }
+        }
+
+        private Option __selectedRollexComp;
+        public Option SelectedRollexComp {
+            get {
+                return __selectedRollexComp;
+            }
+            set {
+                Set(() => SelectedRollexComp, ref __selectedRollexComp, value);
+                if (ServiceCounterResultData != null) {
+                    ServiceCounterResultData.wRollexCompNo = value != null ? Convert.ToInt32(value.Key) : 0;
+                }
+            }
+        }
+
+        private Int32? __sequenceNo;
+        public Int32? SequenceNo {
+            get { return __sequenceNo; }
+            set {
+                Set(() => SequenceNo, ref __sequenceNo, value);
+                RaisePropertyChanged("SequenceNo");
+            }
+        }
+
+        private ObservableCollection<GetServiceCounterContactResult> __ServiceCounterContactData;
+        public ObservableCollection<GetServiceCounterContactResult> ServiceCounterContactData {
+            get { return __ServiceCounterContactData; }
+            set { Set(() => ServiceCounterContactData, ref __ServiceCounterContactData, value); }
+        }
+
+        private GetServiceCounterResult __ServiceCounterResultData;
+        public GetServiceCounterResult ServiceCounterResultData {
+            get { return __ServiceCounterResultData; }
+            set {
+                Set(() => ServiceCounterResultData, ref __ServiceCounterResultData, value);
+                RaisePropertyChanged("ServiceCounterResultData");
+            }
+        }
+
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return this.__statusLst; }
+            set {
+                Set(() => StatusLst, ref __statusLst, value);
+                RaisePropertyChanged("StatusLst");
+            }
+        }
+
+        private UcAgentViewModel __ucAgentVM;
+        public UcAgentViewModel UcAgentVM {
+            get {
+                if (__ucAgentVM == null) {
+                    __ucAgentVM = new UcAgentViewModel(FunctionCd);
+                    __ucAgentVM.wAgentCodeText = Lang.txtStoreAgentCodeIn_Display;
+                    __ucAgentVM.wAgentCodeMinWidth = 160;
+                    __ucAgentVM.IsShowAgentRemark = false;
+                }
+                return __ucAgentVM;
             }
         }
 
@@ -68,103 +201,24 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private Int32? __sequenceNo;
-        public Int32? SequenceNo {
-            get { return __sequenceNo; }
-            set {
-                Set(() => SequenceNo, ref __sequenceNo, value);
-                RaisePropertyChanged("SequenceNo");
-            }
-        }
-        private ObservableCollection<Option> __roomsIDLst;
-        public ObservableCollection<Option> RoomsIDLst {
-            get { return this.__roomsIDLst; }
-            set {
-                Set(() => RoomsIDLst, ref __roomsIDLst, value);
-                RaisePropertyChanged("RoomsIDLst");
-            }
-        }
-
-        private ObservableCollection<Option> __rollexCompNoLst;
-        public ObservableCollection<Option> RollexCompNoLst {
-            get { return this.__rollexCompNoLst; }
-            set {
-                Set(() => RollexCompNoLst, ref __rollexCompNoLst, value);
-                RaisePropertyChanged("RollexCompNoLst");
-            }
-        }
-
-        private ObservableCollection<Option> __hotelCodeLst;
-        public ObservableCollection<Option> HotelCodeLst {
-            get { return this.__hotelCodeLst; }
-            set {
-                Set(() => HotelCodeLst, ref __hotelCodeLst, value);
-                RaisePropertyChanged("HotelCodeLst");
-            }
-        }
-
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
-        }
-
-        private GetServiceCounterResult __ServiceCounterResultData;
-        public GetServiceCounterResult ServiceCounterResultData {
-            get { return __ServiceCounterResultData; }
-            set {
-                Set(() => ServiceCounterResultData, ref __ServiceCounterResultData, value);
-                RaisePropertyChanged("ServiceCounterResultData");
-            }
-        }
-
-        private ObservableCollection<GetServiceCounterContactResult> __ServiceCounterContactData;
-        public ObservableCollection<GetServiceCounterContactResult> ServiceCounterContactData {
-            get { return __ServiceCounterContactData; }
-            set { Set(() => ServiceCounterContactData, ref __ServiceCounterContactData, value); }
-        }
-
-        private bool __isActive;
-        public bool IsActive {
-            get { return __isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-                RaisePropertyChanged("IsActive");
-            }
-        }
-        private Option __selectedRegion;
-        public Option SelectedRegion {
+        private ICommand _editServiceCounterContact;
+        public ICommand editServiceCounterContact {
             get {
-                return __selectedRegion;
-            }
-            set {
-                Set(() => SelectedRegion, ref __selectedRegion, value);
-                if (ServiceCounterResultData != null) {
-                    ServiceCounterResultData.wRegion = value != null ? value.Key : string.Empty;
+                if (_editServiceCounterContact == null) {
+                    _editServiceCounterContact = new RelayCommand<object>((param) => EditServiceCounterContact(param));
                 }
+                return _editServiceCounterContact;
             }
         }
-        private Option __selectedRollexComp;
-        public Option SelectedRollexComp {
+
+        private GetServiceCounterResult __oldServiceCounterResult;
+
+        private ICommand __removeServiceCounterContact;
+        public ICommand removeServiceCounterContact {
             get {
-                return __selectedRollexComp;
-            }
-            set {
-                Set(() => SelectedRollexComp, ref __selectedRollexComp, value);
-                if (ServiceCounterResultData != null) {
-                    ServiceCounterResultData.wRollexCompNo = value != null ? Convert.ToInt32(value.Key) : 0;
-                }
-            }
-        }
-        private Option __selectedHotelCode;
-        public Option SelectedHotelCode {
-            get { return this.__selectedHotelCode; }
-            set {
-                Set(() => SelectedHotelCode, ref __selectedHotelCode, value);
-                if (ServiceCounterResultData != null) { ServiceCounterResultData.wDefaultHotelCode = value != null ? value.Key : string.Empty; }
+                if (__removeServiceCounterContact == null)
+                    __removeServiceCounterContact = new RelayCommand<object>((param) => RemoveServiceCounterContact(param));
+                return __removeServiceCounterContact;
             }
         }
 
@@ -173,12 +227,259 @@ namespace CRM.Master.ViewModel {
             // _coreRepository = cRepository;
         }
 
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.SERVICECOUNTERDTL;
-            ModuleTitle = "SERVICECOUNTERDTL";
-            TitleName = Lang.typeSERVICECOUNTERDTDTL_Core;
-            base.Set_ViewModel();
+        private bool CompareServiceCounterDtl() {
+            if (ServiceCounterResultData.wCode != __oldServiceCounterResult.wCode)
+                return true;
+            else if (ServiceCounterResultData.wCurrCode != __oldServiceCounterResult.wCurrCode)
+                return true;
+            else if (ServiceCounterResultData.wDefaultHotelCode != __oldServiceCounterResult.wDefaultHotelCode)
+                return true;
+            else if (ServiceCounterResultData.wName != __oldServiceCounterResult.wName)
+                return true;
+            else if (ServiceCounterResultData.wRegion != __oldServiceCounterResult.wRegion)
+                return true;
+            else if (ServiceCounterResultData.wRemark != __oldServiceCounterResult.wRemark)
+                return true;
+            else if (ServiceCounterResultData.wRollexCompNo != __oldServiceCounterResult.wRollexCompNo)
+                return true;
+            else if (SequenceNo != __oldServiceCounterResult.wSeqNo)
+                return true;
+            else if (ServiceCounterResultData.wSmsRoomID != __oldServiceCounterResult.wSmsRoomID)
+                return true;
+            else if (ServiceCounterResultData.wStatus != __oldServiceCounterResult.wStatus)
+                return true;
+            else if ((UcAgentVM.wAgentCodeIn ?? "0") != __oldServiceCounterResult.wStoreAgentCodeIn)
+                return true;
+            else if (ServiceCounterResultData.wHandlingFee != __oldServiceCounterResult.wHandlingFee)
+                return true;
+
+            return false;
+        }
+
+        private void EditServiceCounterContact(object pRecord) {
+            GetServiceCounterContactResult _result = pRecord as GetServiceCounterContactResult;
+
+            ModelBase _param = new ModelBase() { bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.SERVICECOUNTERCONTACTDTL };
+
+            IsDirty = CreatePopup(typeof(ServiceCounterContactDtlView), "", _param, true, ActionType.UPDATE);
+            // LoadServiceCounterContactData();
+        }
+
+        private void LoadData() {
+            IsBusy = true;
+            try {
+                RegionLst = new ObservableCollection<Option>(Helper.Utils.GetLookupList("REGION").OrderBy(i => i.Title));
+                CurrencyLst = Helper.Utils.GetLookupList("CURRENCY", false);
+
+                ObservableCollection<Option> _roomIDList = new ObservableCollection<Option>();
+                _roomIDList.Add(new Option { Title = "1", Key = "1" });
+                _roomIDList.Add(new Option { Title = "2", Key = "2" });
+                RoomsIDLst = _roomIDList;
+
+                ObservableCollection<Option> _rollexCompNoList = new ObservableCollection<Option>();
+                _rollexCompNoList.Add(new Option { Title = string.Empty, Key = "0" });
+                if (SysInfo.UcCompany != null && SysInfo.UcCompany.Count > 0) {
+                    foreach (UcCompanyModel result in SysInfo.UcCompany.ToList())
+                        if (LoginInfo.wUsrSysLang.ToLower() == "en-gb") {
+                            _rollexCompNoList.Add(new Option { Title = result.wEName, Key = result.wCompNo.ToString() });
+                        } else {
+                            _rollexCompNoList.Add(new Option { Title = result.wCName, Key = result.wCompNo.ToString() });
+                        }
+                }
+                RollexCompNoLst = _rollexCompNoList;
+
+                ObservableCollection<Option> _hotelCodeList = new ObservableCollection<Option>();
+                _hotelCodeList.Add(new Option { Title = string.Empty, Key = "0" });
+                if (SysInfo.Hotel != null && SysInfo.Hotel.Count > 0) {
+                    foreach (HotelModel result in SysInfo.Hotel.ToList())
+                        if (LoginInfo.wUsrSysLang.ToLower() == "en-gb") {
+                            _hotelCodeList.Add(new Option { Title = result.wEName, Key = result.wCName.ToString() });
+                        } else {
+                            _hotelCodeList.Add(new Option { Title = result.wCName, Key = result.wCName.ToString() });
+                        }
+                }
+                HotelCodeLst = _hotelCodeList;
+                ObservableCollection<Option> _statusList = new ObservableCollection<Option>();
+                foreach (Option result in CRMStatusOptionLst.Options)
+                    _statusList.Add(new Option { Title = result.Title, Key = result.Key.ToString() });
+                StatusLst = _statusList;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+
+            if (ServiceCounterResultData.RowID != 0) {
+                LoadServiceCounterContactData();
+            }
+        }
+
+        private async void LoadServiceCounterContactData() {
+            IsBusy = true;
+            try {
+                GetServiceCounterContactRp _u = await __repository.GetServiceCounterContactAsync(new GetServiceCounterContactRt {
+                    wSeriverCounterRid = ServiceCounterResultData.RowID
+                });
+
+                if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+                    ServiceCounterContactData = new ObservableCollection<GetServiceCounterContactResult>(_u.wLst);
+                } else {
+                    ServiceCounterContactData = new ObservableCollection<GetServiceCounterContactResult>();
+                    //ShowMessage(DialogType.Information, string.Format("{1} - {0}", Lang.wServiceCounterContact, Lang.global_msgNoRecord));
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void LoadStrCounterContactRecord(ModelBase pRtn) {
+            if (pRtn.bActionType == ActionType.INSERT) {
+                if (ServiceCounterContactData == null)
+                    ServiceCounterContactData = new ObservableCollection<GetServiceCounterContactResult>();
+                ServiceCounterContactData.Add(pRtn.bData as GetServiceCounterContactResult);
+            } else if (pRtn.bActionType == ActionType.UPDATE) {
+                GetServiceCounterContactResult _temp = pRtn.bData as GetServiceCounterContactResult;
+                if (ServiceCounterContactData != null) {
+                    var q = ServiceCounterContactData.ToList().IndexOf(ServiceCounterContactData.Where(obj => obj.RowID == _temp.RowID).FirstOrDefault());
+                    if (q > -1) {
+                        ServiceCounterContactData.RemoveAt(q);
+                        ServiceCounterContactData.Add(_temp);
+                    }
+                }
+            }
+        }
+
+        private void OnDeleteData(GetServiceCounterContactResult pRecord) {
+            IsBusy = true;
+            try {
+                GetServiceCounterContactResult _result = pRecord;
+                bool isDeleted = ServiceCounterContactData.Remove(_result);
+                IsDirty = true;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Contact Delete", ex.Message));
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void RemoveServiceCounterContact(object pRecord) {
+            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "SERVICECOUNTERCONTACTDTL");
+            }
+            // LoadServiceCounterContactData();
+        }
+
+        private SetServiceCounterContactResult[] SetServiceCounterContacts(long pStrCounterId) {
+            GetServiceCounterContactRp _u = __repository.GetServiceCounterContact(new GetServiceCounterContactRt {
+                wSeriverCounterRid = pStrCounterId
+            });
+
+            List<SetServiceCounterContactResult> _pLst = new List<SetServiceCounterContactResult>();
+
+            foreach (GetServiceCounterContactResult item in _u.wLst) {
+                _pLst.Add(new SetServiceCounterContactResult {
+                    RowID = item.RowID,
+                    wSeriverCounterRid = item.wSeriverCounterRid,
+                    wDepartmentCode = item.wDepartmentCode,
+                    wContactType = item.wContactType,
+                    wTel = item.wTel,
+                    wEmail = item.wEmail,
+                    wIsUsingApp = item.wIsUsingApp,
+                    wSeqNo = item.wSeqNo,
+                    wUpdBy = base.UpdateUserRid ?? 0,
+                    wUpdDt = DateTime.Now,
+                });
+            }
+            return _pLst.ToArray();
+        }
+
+        private SetServiceCounterContactResult[] SetServiceCounterContacts() {
+            List<SetServiceCounterContactResult> _pLst = new List<SetServiceCounterContactResult>();
+
+            foreach (GetServiceCounterContactResult item in ServiceCounterContactData) {
+                _pLst.Add(new SetServiceCounterContactResult {
+                    RowID = item.RowID,
+                    wSeriverCounterRid = item.wSeriverCounterRid,
+                    wDepartmentCode = item.wDepartmentCode,
+                    wContactType = item.wContactType,
+                    wTel = item.wTel,
+                    wEmail = item.wEmail,
+                    wIsUsingApp = item.wIsUsingApp,
+                    wSeqNo = item.wSeqNo,
+                    wUpdBy = base.UpdateUserRid ?? 0,
+                    wUpdDt = DateTime.Now,
+                });
+            }
+            return _pLst.ToArray();
+        }
+
+        public void AddContactDetail() {
+            if (ServiceCounterResultData.RowID > 0) {
+                GetServiceCounterContactResult _result = new GetServiceCounterContactResult();
+                ModelBase _param = new ModelBase() { bData = _result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SERVICECOUNTERCONTACTDTL };
+
+                bool isNewAdd = CreatePopup(typeof(ServiceCounterContactDtlView), "", _param, true, ActionType.INSERT);
+                if (isNewAdd)
+                    IsDirty = true;
+            } else {
+                ShowMessage(DialogType.Information, Lang.msg_saveServiceCounterFirst);
+            }
+        }
+
+        public override bool Before_CloseCommand() {
+            if (!IsDirty) {
+                IsDirty = CompareServiceCounterDtl();
+            }
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
+        }
+
+        public override bool Before_SaveCommand() {
+            if (string.IsNullOrEmpty(ServiceCounterResultData.wCode) || ServiceCounterResultData.wCode.Trim() == "") {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wCode)));
+                return false;
+            } else if (string.IsNullOrEmpty(ServiceCounterResultData.wName) || ServiceCounterResultData.wName.Trim() == "") {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wName)));
+                return false;
+            } else if (string.IsNullOrEmpty(ServiceCounterResultData.wRegion) || ServiceCounterResultData.wRegion.Trim() == "") {
+                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wServiceCounter, " " + Lang.msgRegionError)));
+                return false;
+            } else if (string.IsNullOrEmpty(ServiceCounterResultData.wCurrCode) || ServiceCounterResultData.wCurrCode.Trim() == "") {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wCurrCode)));
+                return false;
+            } else if (SequenceNo == null || SequenceNo.Equals(0)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wSeqNo)));
+                return false;
+            } else if (string.IsNullOrEmpty(ServiceCounterResultData.wSeqNo.ToString())) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wSeqNo)));
+                return false;
+            } else if (ServiceCounterResultData.wStatus == '\0') {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wStatus)));
+                return false;
+            } else if (ServiceCounterResultData.wRollexCompNo <= 0) {
+                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wServiceCounter, " " + Lang.msgRollexCompNoError)));
+                return false;
+            } else if (UcAgentVM.wAgentCodeIn != "0" && !string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) && UcAgentVM.AgentData.wType != "STORE") {
+                ShowMessage(DialogType.Caution, Lang.msgStoreAgentCodeIn_DisplayError);
+                return false;
+            }
+
+            return base.Before_SaveCommand();
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (pRtn != null) {
+                if (string.Equals(pFunctionCd, "SERVICECOUNTERCONTACTDTL")) {
+                    LoadStrCounterContactRecord(pRtn);
+                }
+            }
+
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
 
         public override void Preload() {
@@ -189,12 +490,12 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
 
             ServiceCounterResultData = new GetServiceCounterResult();
-            _oldServiceCounterResult = new GetServiceCounterResult();
+            __oldServiceCounterResult = new GetServiceCounterResult();
             IsActive = true;
             ServiceCounterResultData.wStatus = (char)Status.Active;
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 GetServiceCounterResult _serviceCounterResult = ParamIn.bData as GetServiceCounterResult;
-                _oldServiceCounterResult = ParamIn.bData as GetServiceCounterResult;
+                __oldServiceCounterResult = ParamIn.bData as GetServiceCounterResult;
                 if (_serviceCounterResult != null) {
                     if (_serviceCounterResult.wStatus.Equals((char)Status.Terminate)) {
                         IsActive = false;
@@ -224,19 +525,21 @@ namespace CRM.Master.ViewModel {
                     ServiceCounterResultData.wSeqNo = _serviceCounterResult.wSeqNo;
                     SequenceNo = _serviceCounterResult.wSeqNo;
 
+                    UcAgentVM.wAgentCodeIn = ServiceCounterResultData.wStoreAgentCodeIn = _serviceCounterResult.wStoreAgentCodeIn;
+                    ServiceCounterResultData.wHandlingFee = _serviceCounterResult.wHandlingFee;
+
                     Set_CommandEnable(CommandLst.ResetCommand, false);
                 }
-
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                ObservableCollection<GetServiceCounterResult> record = ParamIn.bData as ObservableCollection<GetServiceCounterResult>;
-                if (record != null && record.Count > 0) {
-                    ServiceCounterResultData.wSeqNo = record.Max(obj => obj.wSeqNo) + 1;// (from obj in record select obj.wSeqNo).fir
-                    SequenceNo = record.Max(obj => obj.wSeqNo) + 1;
-                    _oldServiceCounterResult.wSeqNo = ServiceCounterResultData.wSeqNo;
+                ObservableCollection<GetServiceCounterResult> _record = ParamIn.bData as ObservableCollection<GetServiceCounterResult>;
+                if (_record != null && _record.Count > 0) {
+                    ServiceCounterResultData.wSeqNo = _record.Max(obj => obj.wSeqNo) + 1;// (from obj in record select obj.wSeqNo).fir
+                    SequenceNo = _record.Max(obj => obj.wSeqNo) + 1;
+                    __oldServiceCounterResult.wSeqNo = ServiceCounterResultData.wSeqNo;
                 } else {
                     ServiceCounterResultData.wSeqNo = 1;
                     SequenceNo = 1;
-                    _oldServiceCounterResult.wSeqNo = 1;
+                    __oldServiceCounterResult.wSeqNo = 1;
                 }
                 ServiceCounterResultData.RowID = 0;
 
@@ -244,8 +547,8 @@ namespace CRM.Master.ViewModel {
                 if (ServiceCounterResultData.wCurrCode == null) {
                     ServiceCounterResultData.wCurrCode = "HKD";
                 }
-                _oldServiceCounterResult.wCurrCode = ServiceCounterResultData.wCurrCode;
-                _oldServiceCounterResult.wStatus = ServiceCounterResultData.wStatus;
+                __oldServiceCounterResult.wCurrCode = ServiceCounterResultData.wCurrCode;
+                __oldServiceCounterResult.wStatus = ServiceCounterResultData.wStatus;                
             }
 
             LoadData();
@@ -264,43 +567,54 @@ namespace CRM.Master.ViewModel {
             base.Preload();
         }
 
-        #region Command
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            OnDeleteData(pParam.bData as GetServiceCounterContactResult);
+        }
 
-        #region ResetCommand
+        public override void Run_DelCommand() {
+            try {
+                GetServiceCounterResult _result = __oldServiceCounterResult;
+
+                ActionStrCounterSubRt _actionResult = new ActionStrCounterSubRt();
+                _actionResult.pServiceCounterResult = new SetServiceCounterResult {
+                    RowID = _result.RowID,
+                    wCode = _result.wCode,
+                    wName = _result.wName,
+                    wSmsRoomID = _result.wSmsRoomID,
+                    wRegion = _result.wRegion,
+                    wRollexCompNo = _result.wRollexCompNo,
+                    wDefaultHotelCode = _result.wDefaultHotelCode,
+                    wCurrCode = _result.wCurrCode,
+                    wRemark = _result.wRemark,
+                    wStatus = _result.wStatus,
+                    wUpdBy = base.UpdateUserRid ?? 0,
+                    wUpdDt = DateTime.Now,
+                };
+
+                _actionResult.pServiceCounterContacts = SetServiceCounterContacts(_result.RowID);
+
+                ParamIn.bActionType = ActionType.DELETE;
+
+                ActionStrCounterRt _rt = new ActionStrCounterRt();
+                _rt.pResult = _actionResult;
+                _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
+                _rt.bMainCompNo = LoginInfo.wCompMainNo;
+
+                ActionStrCounterRp _rp = __repository.ActionServiceCounter(_rt, ParamIn.bActionType);
+                if (!_rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter Details", ParamIn.bActionType.ToString(), _rp.msg));
+                } else {
+                    base.Run_DelCommand();
+                    base.Run_CloseCommand();
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", ex.Message));
+            }
+        }
+
         public override void Run_ResetCommand() {
             ServiceCounterResultData = new GetServiceCounterResult();
             base.Run_ResetCommand();
-        }
-        #endregion
-
-        #region SaveCommand
-        public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(ServiceCounterResultData.wCode) || ServiceCounterResultData.wCode.Trim() == "") {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wCode)));
-                return false;
-            } else if (string.IsNullOrEmpty(ServiceCounterResultData.wName) || ServiceCounterResultData.wName.Trim() == "") {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wName)));
-                return false;
-            } else if (string.IsNullOrEmpty(ServiceCounterResultData.wRegion) || ServiceCounterResultData.wRegion.Trim() == "") {
-                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wServiceCounter, " " + Lang.msgRegionError)));
-                return false;
-            } else if (string.IsNullOrEmpty(ServiceCounterResultData.wCurrCode) || ServiceCounterResultData.wCurrCode.Trim() == "") {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wCurrCode)));
-                return false;
-            } else if (SequenceNo == null || SequenceNo.Equals(0)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wSeqNo)));
-                return false;
-            } else if (string.IsNullOrEmpty(ServiceCounterResultData.wSeqNo.ToString())) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wSeqNo)));
-                return false;
-            } else if (ServiceCounterResultData.wStatus == '\0') {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wStatus)));
-                return false;
-            } else if (ServiceCounterResultData.wRollexCompNo == null || ServiceCounterResultData.wRollexCompNo <= 0) {
-                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wServiceCounter, " " + Lang.msgRollexCompNoError)));
-                return false;
-            }
-            return base.Before_SaveCommand();
         }
 
         public override void Run_SaveCommand() {
@@ -308,8 +622,8 @@ namespace CRM.Master.ViewModel {
                 //if (ServiceCounterResultData.wRemark == null)
                 //    ServiceCounterResultData.wRemark = "";
 
-                ActionStrCounterResult actionResult = new ActionStrCounterResult();
-                actionResult.pServiceCounterResult = new SetServiceCounterResult {
+                ActionStrCounterSubRt _actionResult = new ActionStrCounterSubRt();
+                _actionResult.pServiceCounterResult = new SetServiceCounterResult {
                     RowID = ServiceCounterResultData.RowID,
                     wCode = ServiceCounterResultData.wCode,
                     wName = ServiceCounterResultData.wName,
@@ -320,16 +634,18 @@ namespace CRM.Master.ViewModel {
                     wCurrCode = ServiceCounterResultData.wCurrCode,
                     wRemark = ServiceCounterResultData.wRemark,
                     wSeqNo = (int)SequenceNo,
+                    wStoreAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "0",
+                    wHandlingFee = ServiceCounterResultData.wHandlingFee,
                     wStatus = ServiceCounterResultData.wStatus,
                     wUpdBy = base.UpdateUserRid ?? 0,
                     wUpdDt = DateTime.Now,
                 };
 
                 if (ServiceCounterContactData != null)
-                    actionResult.pServiceCounterContacts = SetServiceCounterContacts();
+                    _actionResult.pServiceCounterContacts = SetServiceCounterContacts();
 
                 ActionStrCounterRt _rt = new ActionStrCounterRt();
-                _rt.pResult = actionResult;
+                _rt.pResult = _actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
 
@@ -342,12 +658,10 @@ namespace CRM.Master.ViewModel {
                     }
                     ParamIn.bActionType = ActionType.UPDATE;
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
-                    _oldServiceCounterResult = ServiceCounterResultData;
+                    __oldServiceCounterResult = ServiceCounterResultData;
                     IsError = true;
                     IsDirty = false;
                 }
-
-
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter ", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
@@ -355,326 +669,13 @@ namespace CRM.Master.ViewModel {
             }
             base.Run_SaveCommand();
         }
-        #endregion
 
-        #region CloseCommand
-        public override bool Before_CloseCommand() {
-            if (!IsDirty) {
-                IsDirty = CompareServiceCounterDtl();
-            }
-            return base.Before_CloseCommand();
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.SERVICECOUNTERDTL;
+            ModuleTitle = "SERVICECOUNTERDTL";
+            TitleName = Lang.typeSERVICECOUNTERDTDTL_Core;
+            base.Set_ViewModel();
         }
-        #endregion
-
-        #region DeleteCommand
-        public override void Run_DelCommand() {
-            try {
-                GetServiceCounterResult result = _oldServiceCounterResult;
-
-                ActionStrCounterResult actionResult = new ActionStrCounterResult();
-                actionResult.pServiceCounterResult = new SetServiceCounterResult {
-                    RowID = result.RowID,
-                    wCode = result.wCode,
-                    wName = result.wName,
-                    wSmsRoomID = result.wSmsRoomID,
-                    wRegion = result.wRegion,
-                    wRollexCompNo = result.wRollexCompNo,
-                    wDefaultHotelCode = result.wDefaultHotelCode,
-                    wCurrCode = result.wCurrCode,
-                    wRemark = result.wRemark,
-                    wStatus = result.wStatus,
-                    wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now,
-                };
-
-                actionResult.pServiceCounterContacts = SetServiceCounterContacts(result.RowID);
-
-                ParamIn.bActionType = ActionType.DELETE;
-
-                ActionStrCounterRt _rt = new ActionStrCounterRt();
-                _rt.pResult = actionResult;
-                _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-
-                ActionStrCounterRp _rp = __repository.ActionServiceCounter(_rt, ParamIn.bActionType);
-                if (!_rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter Details", ParamIn.bActionType.ToString(), _rp.msg));
-                } else {
-                    base.Run_DelCommand();
-                    base.Run_CloseCommand();
-                }
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", ex.Message));
-            }
-
-        }
-        private SetServiceCounterContactResult[] SetServiceCounterContacts(long pStrCounterId) {
-
-            GetServiceCounterContactRp _u = __repository.GetServiceCounterContact(new GetServiceCounterContactRt {
-                wSeriverCounterRid = pStrCounterId
-            });
-
-            List<SetServiceCounterContactResult> _pLst = new List<SetServiceCounterContactResult>();
-
-            foreach (GetServiceCounterContactResult item in _u.wLst) {
-                _pLst.Add(new SetServiceCounterContactResult {
-                    RowID = item.RowID,
-                    wSeriverCounterRid = item.wSeriverCounterRid,
-                    wDepartmentCode = item.wDepartmentCode,
-                    wContactType = item.wContactType,
-                    wTel = item.wTel,
-                    wEmail = item.wEmail,
-                    wIsUsingApp = item.wIsUsingApp,
-                    wSeqNo = item.wSeqNo,
-                    wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now,
-                });
-            }
-            return _pLst.ToArray();
-        }
-        #endregion
-
-        #region AddServiceCounterContact
-
-
-        private ICommand __addContactDetailCmd;
-        public ICommand AddContactDetailCmd {
-            get {
-                if (__addContactDetailCmd == null) {
-                    __addContactDetailCmd = new RelayCommand(() => AddContactDetail());
-                }
-                return __addContactDetailCmd;
-            }
-        }
-
-
-        public void AddContactDetail() {
-
-            if (ServiceCounterResultData.RowID > 0) {
-                GetServiceCounterContactResult result = new GetServiceCounterContactResult();
-                ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SERVICECOUNTERCONTACTDTL };
-
-                bool isNewAdd = CreatePopup(typeof(ServiceCounterContactDtlView), "", _param, true, ActionType.INSERT);
-                if (isNewAdd != null && isNewAdd)
-                    IsDirty = true;
-            } else {
-                ShowMessage(DialogType.Information, Lang.msg_saveServiceCounterFirst);
-            }
-        }
-
-        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (pRtn != null) {
-
-                if (string.Equals(pFunctionCd, "SERVICECOUNTERCONTACTDTL")) {
-                    LoadStrCounterContactRecord(pRtn);
-                }
-            }
-
-            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
-        }
-
-        #endregion
-
-        #region EditServiceCounterContactCommand
-        private ICommand _editServiceCounterContact;
-        public ICommand editServiceCounterContact {
-            get {
-                if (_editServiceCounterContact == null) {
-                    _editServiceCounterContact = new RelayCommand<object>((param) => EditServiceCounterContact(param));
-                }
-                return _editServiceCounterContact;
-            }
-        }
-        private void EditServiceCounterContact(object pRecord) {
-
-            GetServiceCounterContactResult result = pRecord as GetServiceCounterContactResult;
-
-            ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.SERVICECOUNTERCONTACTDTL };
-
-            CreatePopup(typeof(ServiceCounterContactDtlView), "", _param, true, ActionType.UPDATE);
-
-            // LoadServiceCounterContactData();
-
-        }
-        #endregion
-
-        #region RemoveServiceCounterConact
-        private ICommand _removeServiceCounterContact;
-        public ICommand removeServiceCounterContact {
-            get {
-                if (_removeServiceCounterContact == null)
-                    _removeServiceCounterContact = new RelayCommand<object>((param) => RemoveServiceCounterContact(param));
-                return _removeServiceCounterContact;
-            }
-        }
-
-        private void RemoveServiceCounterContact(object pRecord) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "SERVICECOUNTERCONTACTDTL");
-            }
-            // LoadServiceCounterContactData();
-        }
-
-        private void OnDeleteData(GetServiceCounterContactResult pRecord) {
-            IsBusy = true;
-            try {
-                GetServiceCounterContactResult result = pRecord;
-                bool isDeleted = ServiceCounterContactData.Remove(result);
-                IsDirty = true;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Contact Delete", ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetServiceCounterContactResult);
-        }
-        #endregion
-
-        #endregion
-
-        private bool CompareServiceCounterDtl() {
-            if (ServiceCounterResultData.wCode != _oldServiceCounterResult.wCode)
-                return true;
-            else if (ServiceCounterResultData.wCurrCode != _oldServiceCounterResult.wCurrCode)
-                return true;
-            else if (ServiceCounterResultData.wDefaultHotelCode != _oldServiceCounterResult.wDefaultHotelCode)
-                return true;
-            else if (ServiceCounterResultData.wName != _oldServiceCounterResult.wName)
-                return true;
-            else if (ServiceCounterResultData.wRegion != _oldServiceCounterResult.wRegion)
-                return true;
-            else if (ServiceCounterResultData.wRemark != _oldServiceCounterResult.wRemark)
-                return true;
-            else if (ServiceCounterResultData.wRollexCompNo != _oldServiceCounterResult.wRollexCompNo)
-                return true;
-            else if (SequenceNo != _oldServiceCounterResult.wSeqNo)
-                return true;
-            else if (ServiceCounterResultData.wSmsRoomID != _oldServiceCounterResult.wSmsRoomID)
-                return true;
-            else if (ServiceCounterResultData.wStatus != _oldServiceCounterResult.wStatus)
-                return true;
-
-            return false;
-        }
-
-
-        char CurrentLineGrp {
-            get { return Convert.ToChar(string.IsNullOrEmpty(LoginInfo.wLineGrp) ? " " : LoginInfo.wLineGrp); }
-        }
-
-        private void LoadData() {
-            IsBusy = true;
-            try {
-                RegionLst = new ObservableCollection<Option>(Helper.Utils.GetLookupList("REGION").OrderBy(i => i.Title));
-                CurrencyLst = Helper.Utils.GetLookupList("CURRENCY", false);
-
-                ObservableCollection<Option> roomIDList = new ObservableCollection<Option>();
-                roomIDList.Add(new Option { Title = "1", Key = "1" });
-                roomIDList.Add(new Option { Title = "2", Key = "2" });
-                RoomsIDLst = roomIDList;
-
-                ObservableCollection<Option> rollexCompNoList = new ObservableCollection<Option>();
-                rollexCompNoList.Add(new Option { Title = string.Empty, Key = "0" });
-                if (SysInfo.UcCompany != null && SysInfo.UcCompany.Count > 0) {
-                    foreach (UcCompanyModel result in SysInfo.UcCompany.ToList())
-                        if (LoginInfo.wUsrSysLang.ToLower() == "en-gb") {
-                            rollexCompNoList.Add(new Option { Title = result.wEName, Key = result.wCompNo.ToString() });
-                        } else {
-                            rollexCompNoList.Add(new Option { Title = result.wCName, Key = result.wCompNo.ToString() });
-                        }
-                }
-                RollexCompNoLst = rollexCompNoList;
-
-                ObservableCollection<Option> hotelCodeList = new ObservableCollection<Option>();
-                hotelCodeList.Add(new Option { Title = string.Empty, Key = "0" });
-                if (SysInfo.Hotel != null && SysInfo.Hotel.Count > 0) {
-                    foreach (HotelModel result in SysInfo.Hotel.ToList())
-                        if (LoginInfo.wUsrSysLang.ToLower() == "en-gb") {
-                            hotelCodeList.Add(new Option { Title = result.wEName, Key = result.wCName.ToString() });
-                        } else {
-                            hotelCodeList.Add(new Option { Title = result.wCName, Key = result.wCName.ToString() });
-                        }
-                }
-                HotelCodeLst = hotelCodeList;
-                ObservableCollection<Option> statusList = new ObservableCollection<Option>();
-                foreach (Option result in CRMStatusOptionLst.Options)
-                    statusList.Add(new Option { Title = result.Title, Key = result.Key.ToString() });
-                StatusLst = statusList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-
-            if (ServiceCounterResultData.RowID != 0) {
-                LoadServiceCounterContactData();
-            }
-        }
-
-        private async void LoadServiceCounterContactData() {
-            IsBusy = true;
-            try {
-                GetServiceCounterContactRp _u = await __repository.GetServiceCounterContactAsync(new GetServiceCounterContactRt {
-                    wSeriverCounterRid = ServiceCounterResultData.RowID
-                });
-
-
-                if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                    ServiceCounterContactData = new ObservableCollection<GetServiceCounterContactResult>(_u.wLst);
-                } else {
-                    ServiceCounterContactData = new ObservableCollection<GetServiceCounterContactResult>();
-                    //ShowMessage(DialogType.Information, string.Format("{1} - {0}", Lang.wServiceCounterContact, Lang.global_msgNoRecord));
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void LoadStrCounterContactRecord(ModelBase pRtn) {
-
-            if (pRtn.bActionType == ActionType.INSERT) {
-                if (ServiceCounterContactData == null)
-                    ServiceCounterContactData = new ObservableCollection<GetServiceCounterContactResult>();
-                ServiceCounterContactData.Add(pRtn.bData as GetServiceCounterContactResult);
-            } else if (pRtn.bActionType == ActionType.UPDATE) {
-                GetServiceCounterContactResult _temp = pRtn.bData as GetServiceCounterContactResult;
-                if (ServiceCounterContactData != null) {
-                    var q = ServiceCounterContactData.ToList().IndexOf(ServiceCounterContactData.Where(obj => obj.RowID == _temp.RowID).FirstOrDefault());
-                    if (q > -1) {
-                        ServiceCounterContactData.RemoveAt(q);
-                        ServiceCounterContactData.Add(_temp);
-                    }
-                }
-            }
-        }
-
-        private SetServiceCounterContactResult[] SetServiceCounterContacts() {
-            List<SetServiceCounterContactResult> _pLst = new List<SetServiceCounterContactResult>();
-
-            foreach (GetServiceCounterContactResult item in ServiceCounterContactData) {
-                _pLst.Add(new SetServiceCounterContactResult {
-                    RowID = item.RowID,
-                    wSeriverCounterRid = item.wSeriverCounterRid,
-                    wDepartmentCode = item.wDepartmentCode,
-                    wContactType = item.wContactType,
-                    wTel = item.wTel,
-                    wEmail = item.wEmail,
-                    wIsUsingApp = item.wIsUsingApp,
-                    wSeqNo = item.wSeqNo,
-                    wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now,
-                });
-            }
-            return _pLst.ToArray();
-        }
-
-
     }
-
 }

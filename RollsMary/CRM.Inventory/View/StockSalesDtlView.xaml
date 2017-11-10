@@ -21,7 +21,8 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:uc1="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
-    xmlns:fa="http://schemas.fontawesome.io/icons/"
+    xmlns:fa="http://schemas.fontawesome.io/icons/"   
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
     mc:Ignorable="d ignore">
 
     <DockPanel LastChildFill="True">
@@ -32,6 +33,7 @@
                 </ResourceDictionary.MergedDictionaries>
                 <providers:CompNoSuggestionProvider x:Key="CompNoSuggestionProvider"/>
                 <providershare:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
+                <providers:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
                 <providers:OutWarehouseSuggestionProvider x:Key="OutWarehouseSuggestionProvider"/>
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
@@ -60,7 +62,7 @@
         <StackPanel DockPanel.Dock="Top">
             <StackPanel.Resources>
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter"/>
-                <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter"/>                
+                <convert:InverseBoolToVisibilityConverter x:Key="InverseVisiblityConverter"/>
             </StackPanel.Resources>
 
             <StackPanel Orientation="Horizontal">
@@ -119,25 +121,23 @@
                     <StackPanel>
                         <!--  Row 3  -->
                         <StackPanel>
-
                             <!--  Details  -->
                             <StackPanel>
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStatus}" />
-                                        <TextBlock Margin="5,0,0,0"
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="20,0,0,5">
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtStockSalesRefNo}" />
+                                            <TextBlock Margin="2,0,0,0"  Style="{StaticResource TextStyle_Data}" Text="{Binding StockSalesResultData.wRefNo}"  />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,0,10,5">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStatus}" />
+                                            <TextBlock Margin="5,0,0,0"
                                                    Style="{StaticResource TextStyle_Data}" 
                                                    Text="{Binding SelectedSalesStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='INVENTORY_SALES'}" />
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Margin="20,0,0,5">
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                            <TextBlock
-                                            IsEnabled="True"                                            
-                                            Style="{StaticResource LabelStyle}"
-                                            Text="{x:Static lang:Lang.txtStockSalesRefNo}" />
-                                            <TextBox Width="150" Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wRefNo, Mode=TwoWay}" />
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Margin="20,0,0,5">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="{Binding IsEnable_SalesDateTime}">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSalesDateTime}" />
                                             <TextBox
                                             Width="220"
@@ -149,49 +149,50 @@
                                                 </i:Interaction.Behaviors>
                                             </TextBox>
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsVisCancelStatus}">
-                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCancelDateTime}" />
-                                            <TextBox
-                                            Width="220"                                            
-                                            Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding StockSalesResultData.wCancelDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
-                                                <i:Interaction.Behaviors>
-                                                    <basebehav:ClickSelectAllBehavior />
-                                                </i:Interaction.Behaviors>
-                                            </TextBox>
-                                        </StackPanel>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="275,0,0,5">
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,0" IsEnabled="False">
-                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDebitDateTime}" />
+                                        <StackPanel Orientation="Horizontal" Margin="10,0,0,5" Visibility="{Binding IsVisCancelStatus}" IsEnabled="{Binding IsEnable_CancelDate}">
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCancelDate}" />
                                             <TextBox
                                             Width="220"                                                                                        
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding StockSalesResultData.wDebitDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
-                                                <i:Interaction.Behaviors>
-                                                    <basebehav:ClickSelectAllBehavior />
-                                                </i:Interaction.Behaviors>
-                                            </TextBox>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="5,0,0,5" IsEnabled="False" Visibility="{Binding IsVisCancelDebitStatus}">
-                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCancelDebitDateTime}" />
-                                            <TextBox
-                                            Width="220"                                            
-                                            Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding StockSalesResultData.wCancelDebitDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            Text="{Binding StockSalesResultData.wCancelDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                                 <i:Interaction.Behaviors>
                                                     <basebehav:ClickSelectAllBehavior />
                                                 </i:Interaction.Behaviors>
                                             </TextBox>
                                         </StackPanel>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable_CancelVoidReason}" Visibility="{Binding IsVisCancelVoidReason}"  Margin="10,0,0,5">
-                                        <TextBlock                                       
-                                                IsEnabled="{Binding IsEnable_CancelRefund}"
+                                    <StackPanel Orientation="Horizontal" Margin="20,0,0,5">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,0" IsEnabled="{Binding IsEnable_DebitDate}">
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDebitDate}" />
+                                            <TextBox                                            
+                                                Width="220"                                                                                        
+                                                Style="{StaticResource TextBoxStyle}"
+                                                Text="{Binding StockSalesResultData.wDebitDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                                <i:Interaction.Behaviors>
+                                                    <basebehav:ClickSelectAllBehavior />
+                                                </i:Interaction.Behaviors>
+                                            </TextBox>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="5,0,0,5" IsEnabled="{Binding IsEnable_CancelDebitDate}" Visibility="{Binding IsVisCancelDebitStatus}">
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCancelDebitDate}" />
+                                            <TextBox
+                                            Width="220"                                            
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding StockSalesResultData.wCancelDebitDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                                <i:Interaction.Behaviors>
+                                                    <basebehav:ClickSelectAllBehavior />
+                                                </i:Interaction.Behaviors>
+                                            </TextBox>
+                                        </StackPanel>
+
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="9,0,0,5">
+                                        <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable_CancelVoidReason}" Visibility="{Binding IsVisCancelVoidReason}" Margin="0,0,0,5">
+                                            <TextBlock                                                                                      
                                                 Style="{StaticResource LabelStyle}">
-                                            <Run Text="{x:Static lang:Lang.txtCancelRefundReason}" />
-                                        </TextBlock>
-                                        <ComboBox
+                                                <Run Text="{x:Static lang:Lang.txtCancelRefundReason}" />
+                                            </TextBlock>
+                                            <ComboBox
                                                 Width="220"
                                                 Margin="0,0,0,0"
                                                 HorizontalAlignment="Right"
@@ -199,15 +200,47 @@
                                                 IsEditable="True"                                                
                                                 IsTextSearchEnabled="True"
                                                 ItemsSource="{Binding CancelReasonLst}"
-                                                SelectedValue="{Binding StockSalesResultData.wCancelReasonCd, Mode=TwoWay}"
+                                                SelectedValue="{Binding SelectedCancelReasonCd, Mode=TwoWay}"
                                                 SelectedValuePath="Key" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="10,0,0,5" Visibility="{Binding IsVisCancelVoidRemark}">
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOtherReason}"></TextBlock>
+                                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wCancelOtherReason, Mode=TwoWay}" Width="300"/>
+                                        </StackPanel>
                                     </StackPanel>
+                                    <Border Width="auto" Margin="0,0,0,0" BorderBrush="Black" BorderThickness="1" />
                                     <StackPanel Orientation="Vertical" IsEnabled="{Binding IsEnable_SetA}">
                                         <StackPanel
                                         Margin="20,0,0,5"
                                         DockPanel.Dock="Top"
                                         Orientation="Horizontal">
-                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDebitCompNo}" />
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Width="50" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.txtQueryDebitServiceCounter}" />
+                                            <Run Foreground="Red" Text="*" />
+                                                </TextBlock>
+                                                <editors:AutoCompleteTextBox
+                                                    Width="220"
+                                                    Height="26"
+                                                    HorizontalAlignment="Left"
+                                                    CharacterCasing="Upper"
+                                                    DisplayMember="Title"
+                                                    IsEnabled="{Binding IsServiceCounterEnable}"
+                                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                                    MaxLength="50"
+                                                    Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
+                                                    Text=""
+                                                    Watermark="">
+                                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                                        <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedServiceStrCounter"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                                </editors:AutoCompleteTextBox>
+                                            </StackPanel>
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDebitCompNo}" Visibility="Collapsed" />
                                             <editors:AutoCompleteTextBox
                                                 Width="220"
                                                 Height="26"
@@ -218,7 +251,8 @@
                                                 MaxLength="50"
                                                 Provider="{StaticResource ResourceKey=CompNoSuggestionProvider}"
                                                 Text=""
-                                                Watermark="">
+                                                Watermark="" 
+                                                Visibility="Collapsed" >
                                                 <editors:AutoCompleteTextBox.SelectedItem>
                                                     <Binding
                                                         Mode="TwoWay"
@@ -228,7 +262,7 @@
                                                 </editors:AutoCompleteTextBox.SelectedItem>
                                             </editors:AutoCompleteTextBox>
                                         </StackPanel>
-                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="{Binding IsVisPickup}" IsEnabled="{Binding IsEnable_Pickup}">
+                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="{Binding IsVisAgent_Recipient}" IsEnabled="{Binding IsEnable_Pickup}">
                                             <uc:UcAgentView DataContext="{Binding UcAgentVM_Recipient}" />
                                         </StackPanel>
                                         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -364,10 +398,6 @@
                                                 <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wExpenseAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                             </StackPanel>
                                         </StackPanel>
-                                        <StackPanel Margin="20,0,0,5" IsEnabled="False" Orientation="Horizontal">
-
-                                        </StackPanel>
-
                                         <StackPanel Margin="20,0,0,5" Orientation="Horizontal" Visibility="Collapsed">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSalesStatus}" />
                                             <ComboBox
@@ -388,16 +418,38 @@
                                         </StackPanel>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,0,5" Orientation="Vertical">
-                                        <Border Padding="2" BorderBrush="LightGray"  BorderThickness="0,1,0,0"/>
+
                                         <StackPanel Orientation="Vertical" >
                                             <StackPanel Orientation="Vertical" Visibility="{Binding IsVisPickup}">
+                                                <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                                                    <TextBlock Width="300" Style="{StaticResource TextStyle_Data}" TextAlignment="Left">
+                                                <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtPickup}" />
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                <Border Padding="2" BorderBrush="LightGray"  BorderThickness="0,1,0,0"/>
+                                                <StackPanel Orientation="Horizontal" Margin="20,0,0,5">
+                                                    <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtItemCategory}"></TextBlock>
+                                                    <ComboBox ItemsSource="{Binding CategoryLst_Pickup}" SelectedValue="{Binding SelectedCategory_Pickup, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="20,0,0,5">
+                                                    <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}"></TextBlock>
+                                                    <ComboBox ItemsSource="{Binding ItemLst_Pickup}" SelectedValue="{Binding SelectedItem_Pickup, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"/>
+                                                </StackPanel>
                                                 <StackPanel Orientation="Horizontal" Margin="20,0,0,5" >
-                                                    <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPickup}"></TextBlock>
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wLotNo}" />
+                                                    <ComboBox ItemsSource="{Binding LotNoLst_Pickup}" SelectedValue="{Binding SelectedLotNo_Pickup, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"/>
+                                                    <Button Content="{x:Static lang:Lang.btnPickupSelected}" Command="{Binding PickupSelectedCmd}" Margin="20,0,0,0"/>
                                                     <Button Content="{x:Static lang:Lang.btnPickupAll}" Command="{Binding PickupAllCmd}" Margin="20,0,0,0" IsEnabled="{Binding IsEnable_Pickup}"/>
                                                 </StackPanel>
                                                 <Border Padding="2" BorderBrush="LightGray"  BorderThickness="0,1,0,0"/>
                                             </StackPanel>
                                             <StackPanel Orientation="Vertical" Visibility="{Binding IsVisNormal}">
+                                                <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                                                    <TextBlock Width="300" Style="{StaticResource TextStyle_Data}" TextAlignment="Left">
+                                                <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtStockSalesType_Normal}" />
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                <Border Padding="2" BorderBrush="LightGray"  BorderThickness="0,1,0,0"/>
                                                 <StackPanel Orientation="Horizontal" Margin="20,0,0,5">
                                                     <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSearchItem}"></TextBlock>
                                                     <TextBox Style="{StaticResource WaterMarkStyle}" Tag="{x:Static lang:Lang.txtSearchByBarcode}"
@@ -446,24 +498,25 @@
                                             </StackPanel>
                                         </StackPanel>
                                         <!-- 銷售產品     -->
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                            <TextBlock Width="300" Height="31" MinWidth="100" Style="{StaticResource LabelStyle}" TextAlignment="Left">
+                                        <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                                            <TextBlock Width="300" Style="{StaticResource TextStyle_Data}" TextAlignment="Left">
                                                 <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtStockSalesItem}" />
                                             </TextBlock>
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <b:ListViewEx x:Name="lvList"  
+                                        <Border Width="auto" Margin="0,0,0,5" BorderBrush="Black" BorderThickness="1" />
+                                        <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
+                                            <b:ListViewEx  x:Name="lvList" 
                                                                   ItemsSource="{Binding StockSalesDtlLstData}"
-                                                                  SelectionMode="Single" Tag="TagLstData"
+                                                                  SelectionMode="Single"                                                                 
                                                                   SelectedItem="{Binding StockSalesDtlLstResult, Mode=TwoWay}"
                                                                   ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                                                                  ScrollViewer.HorizontalScrollBarVisibility="Auto"                                          
-                                                                  ContextMenu="{StaticResource Template_ContextMenu_All}"
+                                                                  ScrollViewer.HorizontalScrollBarVisibility="Auto"                                                                                                          
                                                                   b:GridViewSort.DataSort="True"
                                                                   b:GridViewSort.PagerObj="{Binding ElementName=lvLst}"                              
                                                                   b:AdornerBehaviour.ShowAdorner="{Binding IsGridBusy}" 
                                                                   b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                                                                  VerticalAlignment="Stretch" HorizontalAlignment="Left">
+                                                                  VerticalAlignment="Stretch" HorizontalAlignment="Left"                                                                  
+                                                                  base:ListViewBehavior.HideColumns="{Binding HideColumns}">
                                                 <b:ListViewEx.View>
                                                     <GridView>
                                                         <GridViewColumn Header="">
@@ -485,7 +538,23 @@
                                                         <GridViewColumn DisplayMemberBinding="{Binding wItemName}" Header="{x:Static lang:Lang.wItemName}" />
                                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wItemTotalCost}" />-->
                                                         <GridViewColumn DisplayMemberBinding="{Binding wTotalPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wItemTotalPrice}" />
-                                                        <GridViewColumn DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wQuantity}" />
+                                                        <GridViewColumn Header="{x:Static lang:Lang.wQuantity}">
+                                                            <GridViewColumn.CellTemplate >
+                                                                <DataTemplate>
+                                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                                        <TextBox HorizontalAlignment="Center" 
+                                                                        VerticalContentAlignment="Center"                                                              
+                                                                        FontSize="16"
+                                                                        Foreground="{StaticResource Brush_Data_Text}"
+                                                                        MinWidth="70"
+                                                                        Text="{Binding wConfirmQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}"                                                                        
+                                                                        IsEnabled="{Binding wIsEnableConfirmQty}"/>
+                                                                    </StackPanel>
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+                                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wQuantity}" />-->
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wUnSettledQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wUnSettledQty}" />
                                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
                                                         <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wCrtDt}" />
                                                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wUpdDate}" />-->
@@ -494,12 +563,13 @@
                                             </b:ListViewEx>
                                         </StackPanel>
 
-                                        <StackPanel Orientation="Horizontal" Margin="0,10,0,5">
-                                            <TextBlock   Style="{StaticResource LabelStyle}" MinWidth="100" TextAlignment ="Left" Height="31">
-                                                    <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtItemLotNo}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                                            <TextBlock Width="300" Style="{StaticResource TextStyle_Data}" TextAlignment="Left">
+                                                <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtItemLotNo}" />
                                             </TextBlock>
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" >
+                                        <Border Width="auto" Margin="0,0,0,5" BorderBrush="Black" BorderThickness="1" />
+                                        <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
                                             <b:ListViewEx  ItemsSource="{Binding  StockSalesItemLstData}"                                              
                                               SelectionMode="Single" Tag="ItemLstData"  SelectedItem="{Binding StockSalesItemLstResult, Mode=TwoWay}"                              
                                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
@@ -511,6 +581,7 @@
                                                 <b:ListViewEx.View>
                                                     <GridView>
                                                         <GridViewColumn Header="{x:Static lang:Lang.wLotNo}" DisplayMemberBinding="{Binding wLotNo}"/>
+                                                        <GridViewColumn Header="{x:Static lang:Lang.wBatchNo}" DisplayMemberBinding="{Binding wBatchNo}"/>
                                                         <GridViewColumn Header="{x:Static lang:Lang.wQuantity}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                         <!--<GridViewColumn Header="{x:Static lang:Lang.wUnitCost}" DisplayMemberBinding="{Binding wUnitCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>-->
                                                         <!--<GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}"/>

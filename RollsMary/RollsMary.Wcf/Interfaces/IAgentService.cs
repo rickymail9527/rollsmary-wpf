@@ -511,14 +511,17 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetUsrSMSTel_ByUser")]
         GetUsrSMSTel_ByUserRp GetUsrSMSTel_ByUser(GetUsrSMSRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByRefRid")]
         GetDocumentByRefRidRp GetDocumentByRefRid(GetDocumentByRefRidRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetDocument_Agent")]
         SetDocument_AgentRp SetDocument_Agent(SetDocument_AgentRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetDocumentWithAgentContract_Agent")]
         SetDocument_AgentRp SetDocumentWithAgentContract_Agent(SetDocumentWithAgentContractRt pRt);
@@ -529,66 +532,82 @@ namespace RollsMary.Wcf.Interfaces {
         //SetSMSAgentWelcomeRp SetSMSAgentWelcome(SetSMSAgentWelcomeRt pRt);
         //#endregion "SMS"
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetRollingByYearMth")]
         GetRollingByYearMthRp GetRollingByYearMth(GetRollingByYearMthRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentCredit_AgentCodeIn")]
         GetAgentCredit_AgentCodeInRp GetAgentCredit_AgentCodeIn(Data.RequestModels.GetAgentByCodeInRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetJunketLst")]
         GetJunketLstRp GetJunketLst();
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentJunket")]
         GetAgentJunketRp GetAgentJunket(Data.RequestModels.GetByAgentCodeIn pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentJunketSales")]
         GetAgentJunketSalesRp GetAgentJunketSales(Data.RequestModels.GetByAgentCodeIn pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentJunket_ByRowID")]
         GetAgentJunket_ByRowIDRp GetAgentJunket_ByRowID(Data.RequestModels.GetByRowIdRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentJunketSales_ByRowID")]
         GetAgentJunketSales_ByRowIDRp GetAgentJunketSales_ByRowID(Data.RequestModels.GetByRowIdRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../SetAgentJunket")]
         ResponseModels.SetBaseRp SetAgentJunket(SetAgentJunketRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../SetAgentJunketSales")]
         ResponseModels.SetBaseRp SetAgentJunketSales(SetAgentJunketSalesRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentSummary_CustomerByAgentCode")]
         GetAgentSummary_CustomerByAgentCodeRp GetAgentSummary_CustomerByAgentCode(GetAgentSummary_CustomerByAgentCodeRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentSummary_PaymentSolution")]
         GetAgentSummary_PaymentSolutionRp GetAgentSummary_PaymentSolution(GetAgentSummary_PaymentSolutionRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentSummary_PaymentSolutionDtl")]
         GetAgentSummary_PaymentSolutionDtlRp GetAgentSummary_PaymentSolutionDtl(GetAgentSummary_PaymentSolutionDtlRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentCompanyStoreCard")]
         GetAgentCompanyStoreCardRp GetAgentCompanyStoreCard(GetAgentCompanyStoreCardRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentExpCredit")]
         GetAgentExpCreditRp GetAgentExpCredit(GetAgentExpCreditRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetDLAgentExpCredit")]
         GetDLAgentExpCreditRp GetDLAgentExpCredit(GetDLAgentExpCreditRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentExtByAgentCodeIn")]
         GetAgentExtByAgentCodeInRp GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt);
@@ -668,6 +687,7 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_CreditRollRatio")]
         GetAgentSummary_CreditRollRatioRp GetAgentSummary_CreditRollRatio(GetAgentSummary_CreditRollRatioRt pRt);
 
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetLargeSizeImages")]
         GetLargeSizeImagesRp GetLargeSizeImages();

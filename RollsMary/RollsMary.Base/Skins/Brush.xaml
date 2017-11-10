@@ -46,7 +46,15 @@
     <SolidColorBrush x:Key="Brush_Blue_CRM_Button" options:Freeze="True" Color="#347bcc" />
     <SolidColorBrush x:Key="Brush_LakeGreen_CRM_Button" options:Freeze="True" Color="#17b498" />
     <SolidColorBrush x:Key="Brush_Red_CRM_Button" options:Freeze="True" Color="#e56464" />
-    
+    <LinearGradientBrush x:Key="Brush_GradientRed_CRM_Button" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#d06984" Offset="0.3"/>
+        <GradientStop Color="#9c2342" Offset="0.9"/>        
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush_GradientBlue_CRM_Button" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#339cda" Offset="0.3"/>
+        <GradientStop Color="#4077ca" Offset="0.9"/>
+    </LinearGradientBrush>
+
     <!--Color Brush-->
     <SolidColorBrush x:Key="GreenColorBrush" Color="Green"/>
     <SolidColorBrush x:Key="RedColorBrush" Color="Red"/>

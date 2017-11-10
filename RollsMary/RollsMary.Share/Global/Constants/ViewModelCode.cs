@@ -52,6 +52,8 @@
         public const string POP_CUSTOMERTRAVEL = "POP_CUSTOMERTRAVEL";
         public const string POP_CUSTOMERADDTRAVEL = "POP_CUSTOMERADDTRAVEL";
         public const string PLACEMANAGEMENT = "PLACEMANAGEMENT";
+        public const string UCCAPTIALROLLDTL = "UCCAPTIALROLLDTL";
+        public const string PLACEV2 = "PLACEV2";
         public const string POP_CUSTOMERINFO = "POP_CUSTOMERINFO";
         public const string PLACE_FOLLOWSTAFF = "PLACE_FOLLOWSTAFF";
         public const string PLACE_MDCONTACTNOTES = "PLACE_MDCONTACTNOTES";
@@ -287,6 +289,8 @@
         public const string UCWEEKSUMSCHEDULE = "UCWEEKSUMSCHEDULE";
         public const string POPUPSCHEDULEINFO = "POPUPSCHEDULEINFO";
         public const string UCTRIPLIST = "UCTRIPLIST";
+        public const string UCCASHTRANSFER = "UCCASHTRANSFER";
+
         //CreditControl
         public const string CREDITCONTROLLST = "CREDITCONTROLLST";
         public const string CREDITCONTROLLSTV2 = "CREDITCONTROLLSTV2";
@@ -782,6 +786,8 @@
         public const string PICKUPSERVICEDTL = "PICKUPSERVICEDTL";
         public const string LEADINGSERVICEDTL = "LEADINGSERVICEDTL";
         public const string LEADINGSERVICELST = "LEADINGSERVICELST";
+        public const string CASHTRANSFERLST = "CASHTRANSFERLST";
+        public const string CASHTRANSFERDTL = "CASHTRANSFERDTL";
 
         //CRM LOOKUP
         public const string LOOKUPLST_RELATE = "LOOKUPLST_RELATE";
@@ -1010,5 +1016,9 @@
         public const string STOCKINVENTORYLST = "STOCKINVENTORYLST";
 
         public const string UCIMAGE = "UCIMAGE";
+
+        //CRM旅遊套票類型
+        public const string TRAVELPACKAGETYPEDTL = "TRAVELPACKAGETYPEDTL";
+        public const string TRAVELPACKAGETYPELST = "TRAVELPACKAGETYPELST";
     }
 }

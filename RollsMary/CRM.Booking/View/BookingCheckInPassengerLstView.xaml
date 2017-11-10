@@ -7,12 +7,11 @@
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"    >
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                </ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
             </ResourceDictionary>
         </DockPanel.Resources>
@@ -24,9 +23,7 @@
             Text="{x:Static lang:Lang.typeCheck_In_Passenger_Info_Core}" />
 
         <!--  To bind Status list to DropDown field  -->
-        <local:SearchPanelView
-            DataContext="{Binding SearchPanelVM}"
-            DockPanel.Dock="Top" />
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView
                 x:Name="pvBookingCheckIn"
@@ -88,7 +85,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wTravelDocType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wGender}" Header="{x:Static lang:Lang.wSexMF}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wDestination}" Header="{x:Static lang:Lang.wDestination}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource BookingStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource BookingStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdByCName"

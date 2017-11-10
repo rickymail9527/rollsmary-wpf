@@ -70,14 +70,14 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 pBookingType = pBookingType,
                 pFDate = pFDate,
                 pTDate = pTDate,
-                pLangCode = pLangCode
+                pLangCode = pLangCode,
+                bDelayTime = (int)TimeSpan.FromMinutes(5).TotalMilliseconds
             };
-            var list = new ExcelReportInfo().GetRptCheckBookingExpense(pRt, ref msg);
-            if (msg == "OK" && list?.Any() == true) {
-                return this.Export(pReport, list, ref msg);
-            }
 
-            return null;
+            var list = new ExcelReportInfo().GetRptCheckBookingExpense(pRt, ref msg);
+            byte[] buffer = (msg == "OK" && list?.Any() == true) ? this.Export(pReport, list, ref msg) : null;
+
+            return buffer;
         }
 
         public byte[] Export(string pReport, GetRptCheckBookingExpenseResult[] list, ref string msg) {
@@ -176,6 +176,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[row, 38].Value = item.wExpCategory;
                     //ORDER數
                     ws.Cells[row, 39].Value = item.wSameDebitDtCnt;
+                    //按金
+                    ws.Cells[row, 40].Value = item.wIsDeposit;
 
                     ws.Rows[row].AutoFit();
                 }

@@ -13,7 +13,7 @@ namespace CRM.Master.ViewModel {
     /// CRM > 基本管理 > 證件簽發地管理
     /// </summary>
     public class RoomAllotmentQtyWithDtlMappingViewModel : ViewModelBase {
-        public override void Cleanup() {          
+        public override void Cleanup() {
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomAllotmentQtyWithDtlMappingViewModel>(TypeKey);
@@ -122,7 +122,11 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareRoomAllotmentQty();
             }
-            return base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
         #endregion

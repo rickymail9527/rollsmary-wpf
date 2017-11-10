@@ -358,6 +358,7 @@
     <Compile Include="Extend\Base\GetMDAgentList_MDDResult.cs" />
     <Compile Include="Extend\Base\GetMDAgentNewAssignList_MDDResult.cs" />
     <Compile Include="Extend\Base\GetMDAgentTransferList_MDDResult.cs" />
+    <Compile Include="Extend\Base\GetMDTeamAnalysisResult.cs" />
     <Compile Include="Extend\Base\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Base\GetSpecialIOUTran_Base_PrintDataResult.cs" />
     <Compile Include="Extend\BPlay\GetBPlaySettleItemSetResult.cs" />
@@ -377,7 +378,7 @@
     <Compile Include="Extend\Master\GetGiftResult.cs" />
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
-    <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
+    <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />  
     <Compile Include="Extend\OperateDb\GetOperateTranLstResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranSectionTempResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranDtl_ByCustomerListResult.cs" />
@@ -402,7 +403,9 @@
     <Compile Include="Extend\Place\GetCompWinLossTranDtl_ByCompWLTranRIDResult.cs" />
     <Compile Include="Extend\Place\GetCustWinLossReadingResult.cs" />
     <Compile Include="Extend\Place\GetCustWinLossStaffResult.cs" />
+    <Compile Include="Extend\Place\GetCustWinLossTranByCompV2Result.cs" />
     <Compile Include="Extend\Place\GetRemark_InReading_PLACEResult.cs" />
+    <Compile Include="Extend\Place\GetRollTranInForPlaceByCageV2Result.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentResult.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentCheckinActivitiesResult.cs" />
     <Compile Include="Extend\ReportAccount\GetRptVouDtlResult.cs" />
@@ -536,6 +539,8 @@
     <Compile Include="Extend\Store\GetChipTran_RowIDResult.cs" />
     <Compile Include="Extend\Store\GetIOUOutstandingByAgentResult.cs" />
     <Compile Include="Extend\Telebet\GetCustomerChipTranByRowID_TelebetResult.cs" />
+    <Compile Include="Extend\Telebet\GetCustomerTelbResult.cs" />
+    <Compile Include="Extend\Telebet\GetTelebetTranDtlLst_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetTelebetTranDtlLst_TelebetResult.cs" />
     <Compile Include="Extend\Telebet\GetCustomerTelbV2Result.cs" />
     <Compile Include="Extend\Telebet\SetTelebetExchangeResult.cs" />
@@ -659,6 +664,7 @@
     <Compile Include="Infos\Report\ExpenseReport\AtRptExpenseTranReport.cs" />
     <Compile Include="Infos\Report\ExpenseReport\AtRptHotelRoomDetailsReport.cs" />
     <Compile Include="Infos\Report\ExpenseReport\ExRptAgentCardCreditAmt.cs" />
+    <Compile Include="Infos\Report\ExpenseReport\ExRptAgentPointDtl.cs" />
     <Compile Include="Infos\Report\ExpenseReport\ExRptCardExpense.cs" />
     <Compile Include="Infos\Report\ExpenseReport\ExRptCardExpenseTranReport.cs" />
     <Compile Include="Infos\Report\ExpenseReport\ExRptExpenseTranReport.cs" />
@@ -735,6 +741,7 @@
     <Compile Include="Infos\Report\OtherReport\ExRptMDAssist.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDBusiness.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLoss.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptMDWinLossV2.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptReward.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceCust.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceNotifyTran.cs" />
@@ -1526,9 +1533,13 @@
     <Compile Include="RequestModels\Base\GetAgentAuthList_AgentCodeRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthList_ByCNameRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCreditLabelRt.cs" />
+    <Compile Include="RequestModels\Base\GetDocumentLstByRefRIDRt.cs" />
+    <Compile Include="RequestModels\Base\GetMDAgentTripDtlList_Month_MDDRt.cs" />
+    <Compile Include="RequestModels\Base\GetMDAgentTripList_Month_MDDRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentTripList_MonthSchedule_MDDRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentTripListByRollInTimeRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentSearchRt.cs" />
+    <Compile Include="RequestModels\Base\GetMDTeamAnalysisRt.cs" />
     <Compile Include="RequestModels\Base\GetMD_AgentDataAnalysis_BaseRt.cs" />
     <Compile Include="RequestModels\Base\GetTeamMemberList_MDDRt.cs" />
     <Compile Include="RequestModels\Base\SetCalendarInfoRt.cs" />
@@ -1829,6 +1840,7 @@
     <Compile Include="RequestModels\Marker\SetCreditTranPresetRt.cs" />
     <Compile Include="RequestModels\Marker\SetTelebetTranDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentCredit_AgentCodeInRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDWinLossInfoRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysisRt.cs" />
@@ -2008,11 +2020,17 @@
     <Compile Include="RequestModels\Others\SetTargetRollingRt.cs" />
     <Compile Include="RequestModels\Place\CheckPlaceShiftRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentRelation_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Place\GetAgentTripDtlByTranRt.cs" />
+    <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
+    <Compile Include="RequestModels\Place\SetProcessWinLoss_MDTravelMeetUpRt.cs" />
+    <Compile Include="RequestModels\Place\SetProcessTripRt.cs" />
+    <Compile Include="RequestModels\Place\GetAgentTripListByRollInTimeRt.cs" />
     <Compile Include="RequestModels\Place\GetAllShiftUser_PlaceRt.cs" />
     <Compile Include="RequestModels\Place\GetCompWinLossTranDtl_ByCompWLTranRIDRt.cs" />
     <Compile Include="RequestModels\Place\GetCompWinLossTranRatioRt.cs" />
     <Compile Include="RequestModels\Place\GetCompWinLossTranRt.cs" />
     <Compile Include="RequestModels\Place\GetCustomerCountTelebetTranRt.cs" />
+    <Compile Include="RequestModels\Place\GetRollTranDtlByTranV2Rt.cs" />
     <Compile Include="RequestModels\Place\SetProcessMDContactNotesRt.cs" />
     <Compile Include="RequestModels\Place\GetCustWinLossTranByCompV2Rt.cs" />
     <Compile Include="RequestModels\Place\GetRollTranInForPlaceByCageV2Rt.cs" />
@@ -2082,6 +2100,7 @@
     <Compile Include="RequestModels\Rolling\GetTelebetExtNoRt.cs" />
     <Compile Include="RequestModels\Rolling\GetTelebetRollingRequestRt.cs" />
     <Compile Include="RequestModels\Rolling\PropsChipFundInRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetQuickTranRequestWithLoginUsrRt.cs" />
     <Compile Include="RequestModels\Rolling\SetCounterBalV3Rt.cs" />
     <Compile Include="RequestModels\Rolling\GetCustomerChipTranForCounterRt.cs" />
     <Compile Include="RequestModels\Rolling\GetForeignTranDtl_RollingRt.cs" />
@@ -2312,6 +2331,7 @@
     <Compile Include="RequestModels\SMS\GetSMSTravelPackageBookingRt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSShowBookingRt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSVisaBookingRt.cs" />
+    <Compile Include="RequestModels\SMS\GetUsrSMSTel_ByUserRt.cs" />
     <Compile Include="RequestModels\SMS\GetUsrSMSTelRt.cs" />
     <Compile Include="RequestModels\SMS\SetProcessSMSRt.cs" />
     <Compile Include="RequestModels\SMS\SetTransferSMSCentreRt.cs" />
@@ -2370,6 +2390,7 @@
     <Compile Include="RequestModels\Telebet\GetTelebetTranDtl_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetTranLstRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetTranInfoRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetTranDtlLst_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetTranLst_TelebetRt.cs" />
     <Compile Include="RequestModels\Telebet\GetUsrSMS_TelbRt.cs" />
     <Compile Include="RequestModels\Telebet\LockCustomerTelebetRequestRt.cs" />
@@ -2423,6 +2444,7 @@
     <Compile Include="RequestModels\WebApi\CRM_GetExpDrinkRt.cs" />
     <Compile Include="RequestModels\WebApi\EMI_SetUsrChipTranRollBackRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentQRCodeRt.cs" />
+    <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerWalletInfo_WebApiRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerByTelbCustId_WebApiRt.cs" />

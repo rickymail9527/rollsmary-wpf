@@ -235,9 +235,9 @@ namespace RollsMary.Data.Infos.Marketing {
                     XElement _tripXML = null;
                     XElement _tripDtlXML = null;
                     string _tripXMLStr = Transform.ToXML<GetTrip_ByRowIDResult>(pRt.pTripData).InnerXml;
-                    string _tripXMLDtlStr = Transform.ToXML<GetTripDtlLst_ByTripRidResult>(pRt.pTripDtlListData).InnerXml;
+                    // string _tripXMLDtlStr = Transform.ToXML<GetTripDtlLst_ByTripRidResult>(pRt.pTripDtlListData).InnerXml;
                     _tripXML = XElement.Parse(_tripXMLStr);
-                    _dc.SetProcessTrip(_tripXML, _tripDtlXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg);
+                    _dc.SetProcessTrip(_tripXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg);
                 }
 
             } catch (Exception _ex) {
@@ -290,12 +290,12 @@ namespace RollsMary.Data.Infos.Marketing {
         /// <param name="pRt"></param>
         /// <param name="pMsg"></param>
         /// <returns></returns>
-        public List<GetMD_AgentDataAnalysisResult> GetMD_AgentDataAnalysis(GetMD_AgentDataAnalysisRt pRt,ref string pMsg) {
+        public List<GetMD_AgentDataAnalysisResult> GetMD_AgentDataAnalysis(GetMD_AgentDataAnalysisRt pRt, ref string pMsg) {
             List<GetMD_AgentDataAnalysisResult> _rtnList = new List<GetMD_AgentDataAnalysisResult>();
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext()) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetMD_AgentDataAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp,pRt.pTabType).ToList();
+                    _rtnList = _dc.GetMD_AgentDataAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pTabType).ToList();
                     pMsg = "OK";
 
                 }
@@ -312,10 +312,10 @@ namespace RollsMary.Data.Infos.Marketing {
         /// <param name="pRt"></param>
         /// <param name="pMsg"></param>
         /// <returns></returns>
-        public List<GetMD_AgentRollingAndWinLossRankResult> GetMD_AgentRollingAndWinLossRank(GetMD_AgentRollingAndWinLossRankRt pRt,ref string pMsg) {
+        public List<GetMD_AgentRollingAndWinLossRankResult> GetMD_AgentRollingAndWinLossRank(GetMD_AgentRollingAndWinLossRankRt pRt, ref string pMsg) {
             List<GetMD_AgentRollingAndWinLossRankResult> _rtnList = new List<GetMD_AgentRollingAndWinLossRankResult>();
             try {
-                using (MarketingDataContext _dc  = new MarketingDataContext()) {
+                using (MarketingDataContext _dc = new MarketingDataContext()) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetMD_AgentRollingAndWinLossRank(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pDataTye, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
@@ -328,6 +328,23 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
         #endregion "MD客戶數據分析"
+
+        public List<GetCalendarInfoList_ByTripRidResult> GetCalendarInfoList_ByTripRid(GetCalendarInfoList_ByTripRidRt pRt, ref string pMsg) {
+            List<GetCalendarInfoList_ByTripRidResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCalendarInfoList_ByTripRid(pRt.pTripRid, pRt.pFromDate, pRt.pToDate).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }

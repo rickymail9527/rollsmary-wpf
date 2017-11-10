@@ -8,15 +8,21 @@ namespace RollsMary.Data.RequestModels.Base {
     public class WriteRequestLogRt : BaseRt {
 
         [DataMember]
+        public string pDBName { get; set; }
+        [DataMember]
         public string pIISName { get; set; }
         [DataMember]
-        public int pTheadID { get; set; }
+        public int pThreadID { get; set; }
         [DataMember]
         public string pType { get; set; }
+        [DataMember]
+        public string pModuleName { get; set; }
         [DataMember]
         public string pOperateName { get; set; }
         [DataMember]
         public string pParams { get; set; }
+        [DataMember]
+        public long pDataLength { get; set; }
         [DataMember]
         public TimeSpan pTimeSpent { get; set; }
     }

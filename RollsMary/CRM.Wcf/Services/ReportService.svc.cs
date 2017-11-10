@@ -132,6 +132,32 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
+        public GetServiceCounter_ReportRp GetServiceCounter(GetServiceCounterRt pRt) {
+            var response = new GetServiceCounter_ReportRp();
+            try {
+                string msg = String.Empty;
+                var info = new ReportInfo();
+                var list = info.GetServiceCounter(pRt, ref msg);
+                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+                response.wLst = response.msg == "OK" ? list : null;
+            } catch (RequestException e) {
+                string param = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                if (string.IsNullOrWhiteSpace(e.errorLog))
+                    param += ",@ip=" + e.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GetServiceCounter", e, param);
+                response.msg = e.Message;
+                response.wLst = null;
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GetServiceCounter", e, string.Format("@rt={0}", JsonConvert.SerializeObject(pRt)));
+                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                response.msgInfo = AcsUtils.GetExceptionMsg(e);
+                response.wLst = null;
+            }
+
+            return response;
+        }
+
+
         public GetAccessTokenRp GetAccessToken(GetAccessTokenRt pRt) {
             var response = new GetAccessTokenRp();
             try {

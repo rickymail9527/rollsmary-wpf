@@ -1415,6 +1415,7 @@ namespace RollsMary.Marker.ViewModel {
                                     break;
                                 case "Telebet_V2":
                                 case "TelebetB_V2":
+                                case "EasyBet":
                                     wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
                                     wTelebetTranDtlRowID = ((MarkerModel)ParamIn).wTelebetTranDtlRowID;
 
@@ -1439,7 +1440,7 @@ namespace RollsMary.Marker.ViewModel {
 
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
 
-                            if (((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" && ((MarkerModel)ParamIn).wHoldAmt > 0) {
+                            if ((((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" || ((MarkerModel)ParamIn).bFlowCd == "EasyBet") && ((MarkerModel)ParamIn).wHoldAmt > 0) {
                                 UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
                                 UcAmountVM.wAmount = ((MarkerModel)ParamIn).wHoldAmt;
                             }
@@ -1879,7 +1880,7 @@ namespace RollsMary.Marker.ViewModel {
 
                 // SCM V2 Update RefNo to TranDtl record
                 if (IsFlow) {
-                    if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2") {
+                    if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet") {
                         string _iouRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "IOU").Select(p => p.wRefNo).FirstOrDefault() ?? "";
                         string _HoldRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "CAPITAL").Select(p => p.wRefNo).FirstOrDefault() ?? "";
 

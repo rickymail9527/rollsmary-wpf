@@ -750,7 +750,7 @@ namespace RollsMary.Base.ViewModel {
             if (!string.IsNullOrEmpty(pRt.pdevice) && (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_IPAD3BO_APP_AUTH" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") {
 
                 if (((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") ||
-                        ((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == LoginInfo.wCompNo && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y")) {
+                    ((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == LoginInfo.wCompNo && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y")) {
                     switch (pType) {
                         case IPAD3BOType.Post_Profile:
                             pType = IPAD3BOType.SC_Post_Profile;

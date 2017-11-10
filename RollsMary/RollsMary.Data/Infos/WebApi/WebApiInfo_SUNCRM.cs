@@ -1,7 +1,9 @@
-﻿using RollsMary.Data.DataContext.WebApiContext;
+﻿using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.WebApiContext;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Xml.Linq;
 //using RollsMary.Data.RequestModels.SMS;
 
 //using RollsMary.Data.RequestModels.Marker;
@@ -476,7 +478,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentShoppingRecord(pAgentCodeIn).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentShoppingRecord(pAgentCodeIn, "zh-TW").ToList();
                     pMsg = "OK";
 
                 }
@@ -488,7 +490,26 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
-
+        public List<SetUserEnquiryLogResult> SetUserEnquiryLog(List<Share.Models.UserEnquiryLogModel> pLst, char? pActionType, int? pMainCompNo, string pNonceToken, ref int? pErrCode, ref string pMsg) {
+            List<SetUserEnquiryLogResult> _rtnLst = null;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+                    _dc.CommandTimeout = 180;
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<Share.Models.UserEnquiryLogModel>(pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetUserEnquiryLog(pXML, pActionType, pMainCompNo, pNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
 
     }

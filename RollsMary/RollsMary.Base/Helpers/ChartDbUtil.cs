@@ -42,6 +42,21 @@ namespace RollsMary.Base.Helpers {
 
             _accountData.tmpTotalAgentMarkerRate = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalMarkerRatio);
 
+            _accountData.TotalCreditAmtHKD = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalCreditAmtHKD);
+
+            _accountData.TargetRollingCash = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingCash);
+
+            _accountData.TargetRollingCNY = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingCNY);
+
+            _accountData.TargetRollingMarker = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingMarker);
+
+            _accountData.TargetRollingOperate = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingOperate);
+
+            _accountData.Role = GetGroupCode(pDataList, MDTopAccountType.Role);
+            _accountData.GoalPercent = GetGroupAmtHKD(pDataList, MDTopAccountType.GoalPercent);
+
+
+
             return _accountData;
         }
         private static string GetGroupAgentName(List<GetMD_AgentDataAnalysisResult> pDataList, MDTopAccountType pFieldType) {
@@ -87,6 +102,7 @@ namespace RollsMary.Base.Helpers {
             return (_data == null) ? 0 : _data.wGroupAmtHKD ?? 0;
         }
 
+
         private static decimal GetGroupOtherAmtHKD(List<GetMD_AgentDataAnalysisResult> pDataList, MDTopAccountType pFieldType) {
             GetMD_AgentDataAnalysisResult _data = pDataList.Where(s => s.wGroupType == pFieldType.ToString() && s.wTabType == "Top").FirstOrDefault();
             /* 直接用Converter轉
@@ -111,6 +127,14 @@ namespace RollsMary.Base.Helpers {
               */
             return (_data == null) ? 0 : _data.wGroupOtherAmtHKD ?? 0;
         }
+
+        private static string GetGroupCode(List<GetMD_AgentDataAnalysisResult> pDataList, MDTopAccountType pFieldType) {
+            GetMD_AgentDataAnalysisResult _data = pDataList.Where(s => s.wGroupType == pFieldType.ToString() && s.wTabType == "Top").FirstOrDefault();
+            return _data.wGroupCode;
+            //return "";
+        }
+
+
 
     }
 }

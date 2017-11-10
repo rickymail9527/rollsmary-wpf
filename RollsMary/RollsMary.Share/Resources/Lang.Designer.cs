@@ -1501,6 +1501,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 認證.
+        /// </summary>
+        public static string btnIVRProcess {
+            get {
+                return ResourceManager.GetString("btnIVRProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存.
         /// </summary>
         public static string btnLeaveRemarkDeposit {
@@ -1569,6 +1578,15 @@ namespace RollsMary.Share.Resources {
         public static string btnPickupAll {
             get {
                 return ResourceManager.GetString("btnPickupAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 提取所選.
+        /// </summary>
+        public static string btnPickupSelected {
+            get {
+                return ResourceManager.GetString("btnPickupSelected", resourceCulture);
             }
         }
         
@@ -2370,6 +2388,15 @@ namespace RollsMary.Share.Resources {
         public static string global_AnnualResults {
             get {
                 return ResourceManager.GetString("global_AnnualResults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} 不能少於 {1}.
+        /// </summary>
+        public static string global_ANotLessThanB {
+            get {
+                return ResourceManager.GetString("global_ANotLessThanB", resourceCulture);
             }
         }
         
@@ -10582,6 +10609,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 倉庫內沒有此項產品.
+        /// </summary>
+        public static string msg_ItemNotFoundInWarehouse {
+            get {
+                return ResourceManager.GetString("msg_ItemNotFoundInWarehouse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 未能儲存，現時沒有足夠房額.
         /// </summary>
         public static string msg_NoAllotmentPresent {
@@ -10767,6 +10803,15 @@ namespace RollsMary.Share.Resources {
         public static string msg_saveFerryBookingFirst {
             get {
                 return ResourceManager.GetString("msg_saveFerryBookingFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 因倉庫已改, 請先儲存後才可繼續.
+        /// </summary>
+        public static string msg_saveFirst_WarehouseChanged {
+            get {
+                return ResourceManager.GetString("msg_saveFirst_WarehouseChanged", resourceCulture);
             }
         }
         
@@ -11491,6 +11536,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to *本戶口已獲授權自動轉帳.
+        /// </summary>
+        public static string msgExpAutoTransfer {
+            get {
+                return ResourceManager.GetString("msgExpAutoTransfer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 消費副類型輸入不正確，請重新填寫.
         /// </summary>
         public static string msgExpenseSubTypeError {
@@ -11721,6 +11775,15 @@ namespace RollsMary.Share.Resources {
         public static string msgItemChanged {
             get {
                 return ResourceManager.GetString("msgItemChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請先進行電話認證.
+        /// </summary>
+        public static string msgIVRError {
+            get {
+                return ResourceManager.GetString("msgIVRError", resourceCulture);
             }
         }
         
@@ -12360,6 +12423,15 @@ namespace RollsMary.Share.Resources {
         public static string msgStatusError {
             get {
                 return ResourceManager.GetString("msgStatusError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存卡消費戶口輸入不正確, 請重新填寫.
+        /// </summary>
+        public static string msgStoreAgentCodeIn_DisplayError {
+            get {
+                return ResourceManager.GetString("msgStoreAgentCodeIn_DisplayError", resourceCulture);
             }
         }
         
@@ -14398,11 +14470,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 離場時間需處於旅程開始日期和結束日期之間.
+        /// </summary>
+        public static string txEndTimeMustInTripDate {
+            get {
+                return ResourceManager.GetString("txEndTimeMustInTripDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 全線總簽賬.
         /// </summary>
         public static string txLineTtlMarker {
             get {
                 return ResourceManager.GetString("txLineTtlMarker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 以交換通訊(可多選).
+        /// </summary>
+        public static string txSwapContactMethod {
+            get {
+                return ResourceManager.GetString("txSwapContactMethod", resourceCulture);
             }
         }
         
@@ -14574,6 +14664,24 @@ namespace RollsMary.Share.Resources {
         public static string txt_MthInterestData {
             get {
                 return ResourceManager.GetString("txt_MthInterestData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 幕後老闆資料.
+        /// </summary>
+        public static string txt_RptMDBossInfo {
+            get {
+                return ResourceManager.GetString("txt_RptMDBossInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 門票預訂.
+        /// </summary>
+        public static string txt_ShowTicketBooking {
+            get {
+                return ResourceManager.GetString("txt_ShowTicketBooking", resourceCulture);
             }
         }
         
@@ -15379,6 +15487,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 調整數量.
+        /// </summary>
+        public static string txtAdjustItemQuantity {
+            get {
+                return ResourceManager.GetString("txtAdjustItemQuantity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 管理員模式.
         /// </summary>
         public static string txtAdminMode {
@@ -15573,6 +15690,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentCardLst {
             get {
                 return ResourceManager.GetString("txtAgentCardLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口分類.
+        /// </summary>
+        public static string txtAgentCategories {
+            get {
+                return ResourceManager.GetString("txtAgentCategories", resourceCulture);
             }
         }
         
@@ -18826,6 +18952,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 存卡轉賬單號.
+        /// </summary>
+        public static string txtCashTransferRefNo {
+            get {
+                return ResourceManager.GetString("txtCashTransferRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 電投出碼類型.
         /// </summary>
         public static string txtCashType {
@@ -19375,7 +19510,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 時間：{0}\r\n備註：{1}\r\n場館：{2}\r\n負責人：{3}.
+        ///   Looks up a localized string similar to 時間：{0}\r\n備註：{1}\r\n場館：{2}\r\n負責人：{3}（{4}）.
         /// </summary>
         public static string txtCollectKeyRemarkTemplate {
             get {
@@ -19911,6 +20046,15 @@ namespace RollsMary.Share.Resources {
         public static string txtContactChart {
             get {
                 return ResourceManager.GetString("txtContactChart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 接觸日期.
+        /// </summary>
+        public static string txtContactDate {
+            get {
+                return ResourceManager.GetString("txtContactDate", resourceCulture);
             }
         }
         
@@ -23436,9 +23580,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 不包括下線.
         /// </summary>
-        public static string txtEXCLUSE_LINE {
+        public static string txtEXCLUDE_LINE {
             get {
-                return ResourceManager.GetString("txtEXCLUSE_LINE", resourceCulture);
+                return ResourceManager.GetString("txtEXCLUDE_LINE", resourceCulture);
             }
         }
         
@@ -23929,6 +24073,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 首次.
+        /// </summary>
+        public static string txtFirst {
+            get {
+                return ResourceManager.GetString("txtFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 首次本廳.
+        /// </summary>
+        public static string txtFirstCage {
+            get {
+                return ResourceManager.GetString("txtFirstCage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 首次批額簽碼過期.
         /// </summary>
         public static string txtFirstCreditMarkerExpire {
@@ -24024,6 +24186,24 @@ namespace RollsMary.Share.Resources {
         public static string txtFollowCase {
             get {
                 return ResourceManager.GetString("txtFollowCase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD原跟進接觸.
+        /// </summary>
+        public static string txtFollowContact {
+            get {
+                return ResourceManager.GetString("txtFollowContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD原跟進接觸簡報.
+        /// </summary>
+        public static string txtFollowContactRemark {
+            get {
+                return ResourceManager.GetString("txtFollowContactRemark", resourceCulture);
             }
         }
         
@@ -24829,6 +25009,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 部分提取金額(萬).
+        /// </summary>
+        public static string txtFundOutAmt {
+            get {
+                return ResourceManager.GetString("txtFundOutAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已提取.
         /// </summary>
         public static string txtFundOutProcess {
@@ -25207,6 +25396,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 首次集團.
+        /// </summary>
+        public static string txtGrpFirst {
+            get {
+                return ResourceManager.GetString("txtGrpFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 貸款.
         /// </summary>
         public static string txtGrpMarker {
@@ -25297,11 +25495,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 手續費.
+        /// </summary>
+        public static string txtHandlingFee {
+            get {
+                return ResourceManager.GetString("txtHandlingFee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 有約見日期.
         /// </summary>
         public static string txtHasAppointment {
             get {
                 return ResourceManager.GetString("txtHasAppointment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未有旅程.
+        /// </summary>
+        public static string txtHasNoTrip {
+            get {
+                return ResourceManager.GetString("txtHasNoTrip", resourceCulture);
             }
         }
         
@@ -25320,6 +25536,15 @@ namespace RollsMary.Share.Resources {
         public static string txtHasPlan {
             get {
                 return ResourceManager.GetString("txtHasPlan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已有旅程.
+        /// </summary>
+        public static string txtHasTrip {
+            get {
+                return ResourceManager.GetString("txtHasTrip", resourceCulture);
             }
         }
         
@@ -25738,6 +25963,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉入戶口.
+        /// </summary>
+        public static string txtInAgentCodeIn {
+            get {
+                return ResourceManager.GetString("txtInAgentCodeIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 還款額.
         /// </summary>
         public static string txtInAmt {
@@ -25833,6 +26067,15 @@ namespace RollsMary.Share.Resources {
         public static string txtInCome {
             get {
                 return ResourceManager.GetString("txtInCome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 服務櫃台.
+        /// </summary>
+        public static string txtInCounterRidByName {
+            get {
+                return ResourceManager.GetString("txtInCounterRidByName", resourceCulture);
             }
         }
         
@@ -26575,6 +26818,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已獲授權轉帳.
+        /// </summary>
+        public static string txtIsAuthorized {
+            get {
+                return ResourceManager.GetString("txtIsAuthorized", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 綁定太陽城手機應用程式.
         /// </summary>
         public static string txtIsBindingMobileSunApps {
@@ -26944,6 +27196,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 電話認證.
+        /// </summary>
+        public static string txtIVRProcess {
+            get {
+                return ResourceManager.GetString("txtIVRProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 手機號碼狀態.
         /// </summary>
         public static string txtIVRTelStatus {
@@ -27214,6 +27475,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 上次入場.
+        /// </summary>
+        public static string txtLastCheckIn1 {
+            get {
+                return ResourceManager.GetString("txtLastCheckIn1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 天前到訪.
+        /// </summary>
+        public static string txtLastCheckIn2 {
+            get {
+                return ResourceManager.GetString("txtLastCheckIn2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 離上次入場.
         /// </summary>
         public static string txtLastCheckInDays {
@@ -27282,6 +27561,15 @@ namespace RollsMary.Share.Resources {
         public static string txtLastMonthsRollingWithDownliner {
             get {
                 return ResourceManager.GetString("txtLastMonthsRollingWithDownliner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上月排名.
+        /// </summary>
+        public static string txtLastMthRank {
+            get {
+                return ResourceManager.GetString("txtLastMthRank", resourceCulture);
             }
         }
         
@@ -27727,6 +28015,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批次/批量號碼.
+        /// </summary>
+        public static string txtLotNoAndBatchNo {
+            get {
+                return ResourceManager.GetString("txtLotNoAndBatchNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 最後開工時間及金額.
         /// </summary>
         public static string txtLstMarkerDayAndAmt {
@@ -28083,6 +28380,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMD_FLOOR {
             get {
                 return ResourceManager.GetString("txtMD_FLOOR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 機場接送.
+        /// </summary>
+        public static string txtMD_PickupService {
+            get {
+                return ResourceManager.GetString("txtMD_PickupService", resourceCulture);
             }
         }
         
@@ -29347,6 +29653,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 離場-MD跟進提示.
+        /// </summary>
+        public static string txtMDLeaveFollowReminder {
+            get {
+                return ResourceManager.GetString("txtMDLeaveFollowReminder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新指派列表.
         /// </summary>
         public static string txtMDNewAssignList {
@@ -29568,6 +29883,24 @@ namespace RollsMary.Share.Resources {
         public static string txtMemberCardLst {
             get {
                 return ResourceManager.GetString("txtMemberCardLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 組員列表.
+        /// </summary>
+        public static string txtMemberList {
+            get {
+                return ResourceManager.GetString("txtMemberList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 各組員目標.
+        /// </summary>
+        public static string txtMemberTarget {
+            get {
+                return ResourceManager.GetString("txtMemberTarget", resourceCulture);
             }
         }
         
@@ -30472,6 +30805,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 需要提前聯絡.
+        /// </summary>
+        public static string txtNeedContactBeforehand {
+            get {
+                return ResourceManager.GetString("txtNeedContactBeforehand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不發送.
         /// </summary>
         public static string txtNeedNotSend {
@@ -30909,6 +31251,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNotAbroad {
             get {
                 return ResourceManager.GetString("txtNotAbroad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不活躍比例.
+        /// </summary>
+        public static string txtNotActiveRatio {
+            get {
+                return ResourceManager.GetString("txtNotActiveRatio", resourceCulture);
             }
         }
         
@@ -31777,6 +32128,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉出戶口.
+        /// </summary>
+        public static string txtOutAgentCodeIn {
+            get {
+                return ResourceManager.GetString("txtOutAgentCodeIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 借款額.
         /// </summary>
         public static string txtOutAmt {
@@ -32376,6 +32736,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPermanentCity {
             get {
                 return ResourceManager.GetString("txtPermanentCity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 人.
+        /// </summary>
+        public static string txtPerson {
+            get {
+                return ResourceManager.GetString("txtPerson", resourceCulture);
             }
         }
         
@@ -33168,6 +33537,15 @@ namespace RollsMary.Share.Resources {
         public static string txtProcessUpdate {
             get {
                 return ResourceManager.GetString("txtProcessUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 產品.
+        /// </summary>
+        public static string txtProduct {
+            get {
+                return ResourceManager.GetString("txtProduct", resourceCulture);
             }
         }
         
@@ -35926,6 +36304,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 相關單號資料.
+        /// </summary>
+        public static string txtRelatedRefNoDetails {
+            get {
+                return ResourceManager.GetString("txtRelatedRefNoDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 相關營運借貸單.
         /// </summary>
         public static string txtRelatedSIOU {
@@ -36394,6 +36781,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Director.
+        /// </summary>
+        public static string txtRole_Director_Team {
+            get {
+                return ResourceManager.GetString("txtRole_Director_Team", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Leader.
         /// </summary>
         public static string txtRole_Leader_Team {
@@ -36408,6 +36804,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRole_Member_Team {
             get {
                 return ResourceManager.GetString("txtRole_Member_Team", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VP.
+        /// </summary>
+        public static string txtRole_VP_Team {
+            get {
+                return ResourceManager.GetString("txtRole_VP_Team", resourceCulture);
             }
         }
         
@@ -36984,6 +37389,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRollingYear {
             get {
                 return ResourceManager.GetString("txtRollingYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入場時間{0}和離場時間{1}不在旅程開始日期和結束日期範圍內.
+        /// </summary>
+        public static string txtRollInTimeMustInTripDate {
+            get {
+                return ResourceManager.GetString("txtRollInTimeMustInTripDate", resourceCulture);
             }
         }
         
@@ -38037,6 +38451,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSendMessage {
             get {
                 return ResourceManager.GetString("txtSendMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 送房原因.
+        /// </summary>
+        public static string txtSendRoomReason {
+            get {
+                return ResourceManager.GetString("txtSendRoomReason", resourceCulture);
             }
         }
         
@@ -39229,6 +39652,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 坐.
+        /// </summary>
+        public static string txtSitting {
+            get {
+                return ResourceManager.GetString("txtSitting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 概況.
         /// </summary>
         public static string txtSituation {
@@ -39985,6 +40417,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 企.
+        /// </summary>
+        public static string txtStanding {
+            get {
+                return ResourceManager.GetString("txtStanding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 企/坐.
         /// </summary>
         public static string txtStandSit {
@@ -40228,6 +40669,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD駐場接觸.
+        /// </summary>
+        public static string txtStayContact {
+            get {
+                return ResourceManager.GetString("txtStayContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD駐場接觸簡報.
+        /// </summary>
+        public static string txtStayContactRemark {
+            get {
+                return ResourceManager.GetString("txtStayContactRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 常住地區.
         /// </summary>
         public static string txtStayLocation {
@@ -40336,6 +40795,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 一般銷售.
+        /// </summary>
+        public static string txtStockSalesType_Normal {
+            get {
+                return ResourceManager.GetString("txtStockSalesType_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 停止.
         /// </summary>
         public static string txtStop {
@@ -40404,6 +40872,15 @@ namespace RollsMary.Share.Resources {
         public static string txtStore_Win10K {
             get {
                 return ResourceManager.GetString("txtStore_Win10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存卡消費戶口.
+        /// </summary>
+        public static string txtStoreAgentCodeIn_Display {
+            get {
+                return ResourceManager.GetString("txtStoreAgentCodeIn_Display", resourceCulture);
             }
         }
         
@@ -40881,6 +41358,42 @@ namespace RollsMary.Share.Resources {
         public static string txtTargetDiff_100M {
             get {
                 return ResourceManager.GetString("txtTargetDiff_100M", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 目標現金轉碼.
+        /// </summary>
+        public static string txtTargetRollingCash {
+            get {
+                return ResourceManager.GetString("txtTargetRollingCash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 目標人民幣轉碼.
+        /// </summary>
+        public static string txtTargetRollingCNY {
+            get {
+                return ResourceManager.GetString("txtTargetRollingCNY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 目標M轉碼.
+        /// </summary>
+        public static string txtTargetRollingMarker {
+            get {
+                return ResourceManager.GetString("txtTargetRollingMarker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 目標營運轉碼.
+        /// </summary>
+        public static string txtTargetRollingOperate {
+            get {
+                return ResourceManager.GetString("txtTargetRollingOperate", resourceCulture);
             }
         }
         
@@ -41407,6 +41920,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本月入場第.
+        /// </summary>
+        public static string txtThisMthChekIn {
+            get {
+                return ResourceManager.GetString("txtThisMthChekIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 三個月.
         /// </summary>
         public static string txtThreeMth {
@@ -41520,6 +42042,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTitle {
             get {
                 return ResourceManager.GetString("txtTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD跟進.
+        /// </summary>
+        public static string txtTitle_MDFollow {
+            get {
+                return ResourceManager.GetString("txtTitle_MDFollow", resourceCulture);
             }
         }
         
@@ -41821,6 +42352,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 總下數.
+        /// </summary>
+        public static string txtTotalLoss {
+            get {
+                return ResourceManager.GetString("txtTotalLoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 累計簽碼金額.
         /// </summary>
         public static string txtTotalMarkerAmt {
@@ -41988,6 +42528,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTotalRollingWin {
             get {
                 return ResourceManager.GetString("txtTotalRollingWin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總上數.
+        /// </summary>
+        public static string txtTotalWin {
+            get {
+                return ResourceManager.GetString("txtTotalWin", resourceCulture);
             }
         }
         
@@ -42334,6 +42883,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 旅程狀態.
+        /// </summary>
+        public static string txtTravelStatus {
+            get {
+                return ResourceManager.GetString("txtTravelStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 旅程主題.
         /// </summary>
         public static string txtTravelTheme {
@@ -42568,6 +43126,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 相關轉帳記錄.
+        /// </summary>
+        public static string txtUcCashTransfer {
+            get {
+                return ResourceManager.GetString("txtUcCashTransfer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to U信貸額.
         /// </summary>
         public static string txtUCredit {
@@ -42645,6 +43212,15 @@ namespace RollsMary.Share.Resources {
         public static string txtUnitedStates {
             get {
                 return ResourceManager.GetString("txtUnitedStates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 馬尼拉 出車單數為{0} 單，不達標單數為 {1 } 單。 澳門 出車單數為 {2 } 單，不達標單數為 {3 } 單。.
+        /// </summary>
+        public static string txtUnqualified {
+            get {
+                return ResourceManager.GetString("txtUnqualified", resourceCulture);
             }
         }
         
@@ -43234,6 +43810,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 單編號.
+        /// </summary>
+        public static string txtVouId {
+            get {
+                return ResourceManager.GetString("txtVouId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to VVIP.
         /// </summary>
         public static string txtVVIP {
@@ -43554,6 +44139,15 @@ namespace RollsMary.Share.Resources {
         public static string txtWinLossTable {
             get {
                 return ResourceManager.GetString("txtWinLossTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 輸贏數總額.
+        /// </summary>
+        public static string txtWinLossTotal {
+            get {
+                return ResourceManager.GetString("txtWinLossTotal", resourceCulture);
             }
         }
         
@@ -46087,6 +46681,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 存卡轉賬管理.
+        /// </summary>
+        public static string typeCASHTRANSFERDTL_Core {
+            get {
+                return ResourceManager.GetString("typeCASHTRANSFERDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存卡轉帳列表.
+        /// </summary>
+        public static string typeCASHTRANSFERLST_Core {
+            get {
+                return ResourceManager.GetString("typeCASHTRANSFERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 個人借貸.
         /// </summary>
         public static string typeCashType_CH {
@@ -48279,6 +48891,15 @@ namespace RollsMary.Share.Resources {
         public static string typeDRINKBFLST_Core {
             get {
                 return ResourceManager.GetString("typeDRINKBFLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 產生積分戶口明細報表.
+        /// </summary>
+        public static string typeEAGENTPOINTDTL_ReportGrp {
+            get {
+                return ResourceManager.GetString("typeEAGENTPOINTDTL_ReportGrp", resourceCulture);
             }
         }
         
@@ -51649,6 +52270,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 產生積分戶口明細報表.
+        /// </summary>
+        public static string typeRAGENTPOINTDTL_REPORT {
+            get {
+                return ResourceManager.GetString("typeRAGENTPOINTDTL_REPORT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信貸額況列表.
         /// </summary>
         public static string typeRAGENTSUMMARYCREDITINFORPT_Core {
@@ -52293,6 +52923,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRMDWINLOSSRPT_REPORT {
             get {
                 return ResourceManager.GetString("typeRMDWINLOSSRPT_REPORT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD殺數報表V2.
+        /// </summary>
+        public static string typeRMDWINLOSSRPTV2_REPORT {
+            get {
+                return ResourceManager.GetString("typeRMDWINLOSSRPTV2_REPORT", resourceCulture);
             }
         }
         
@@ -53229,6 +53868,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSEND_GIFTS_COUPONS_Core {
             get {
                 return ResourceManager.GetString("typeSEND_GIFTS_COUPONS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CRM場館日誌.
+        /// </summary>
+        public static string typeSERVERCOUNTERLOGRPT_Core {
+            get {
+                return ResourceManager.GetString("typeSERVERCOUNTERLOGRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 櫃台日誌.
+        /// </summary>
+        public static string typeSERVERCOUNTERLOGRPT_CRMReport {
+            get {
+                return ResourceManager.GetString("typeSERVERCOUNTERLOGRPT_CRMReport", resourceCulture);
             }
         }
         
@@ -54682,6 +55339,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 旅遊套票類型.
+        /// </summary>
+        public static string typeTRAVELPACKAGETYPEDTL_Core {
+            get {
+                return ResourceManager.GetString("typeTRAVELPACKAGETYPEDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 旅遊套票類型管理.
+        /// </summary>
+        public static string typeTRAVELPACKAGETYPELST_Core {
+            get {
+                return ResourceManager.GetString("typeTRAVELPACKAGETYPELST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 活動來源.
         /// </summary>
         public static string typeTRIPDTLRELATE_Core {
@@ -55494,6 +56169,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 受影響戶口.
+        /// </summary>
+        public static string wAffectedAgent {
+            get {
+                return ResourceManager.GetString("wAffectedAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 是否外館房.
         /// </summary>
         public static string wAgencyRoom {
@@ -56277,6 +56961,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 消費確認.
+        /// </summary>
+        public static string wAuthorizer_CRM {
+            get {
+                return ResourceManager.GetString("wAuthorizer_CRM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 認證戶口.
         /// </summary>
         public static string wAuthPerson {
@@ -56592,6 +57285,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 訂務事項.
+        /// </summary>
+        public static string wBookingEvent {
+            get {
+                return ResourceManager.GetString("wBookingEvent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 船票預訂.
         /// </summary>
         public static string wBookingFerry {
@@ -56873,9 +57575,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 取消扣數日期.
         /// </summary>
-        public static string wCancelDebitDateTime {
+        public static string wCancelDebitDate {
             get {
-                return ResourceManager.GetString("wCancelDebitDateTime", resourceCulture);
+                return ResourceManager.GetString("wCancelDebitDate", resourceCulture);
             }
         }
         
@@ -56930,6 +57632,15 @@ namespace RollsMary.Share.Resources {
         public static string wCanEdit1 {
             get {
                 return ResourceManager.GetString("wCanEdit1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不能小于.
+        /// </summary>
+        public static string wCannotLessThan {
+            get {
+                return ResourceManager.GetString("wCannotLessThan", resourceCulture);
             }
         }
         
@@ -58748,6 +59459,15 @@ namespace RollsMary.Share.Resources {
         public static string wCRM_T_RollingAmt {
             get {
                 return ResourceManager.GetString("wCRM_T_RollingAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CRM場館日誌.
+        /// </summary>
+        public static string wCRMCounterLog {
+            get {
+                return ResourceManager.GetString("wCRMCounterLog", resourceCulture);
             }
         }
         
@@ -61155,7 +61875,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 寬限期.
+        ///   Looks up a localized string similar to 寬限期(天).
         /// </summary>
         public static string wGracePeriod {
             get {
@@ -62622,6 +63342,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 高度重視.
+        /// </summary>
+        public static string wIsHighlyValued {
+            get {
+                return ResourceManager.GetString("wIsHighlyValued", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 高度重視事件.
         /// </summary>
         public static string wIsHighPriority {
@@ -62942,6 +63671,15 @@ namespace RollsMary.Share.Resources {
         public static string wIsSpecApprovedCredit {
             get {
                 return ResourceManager.GetString("wIsSpecApprovedCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特殊戶口.
+        /// </summary>
+        public static string wIsSpecialAccount {
+            get {
+                return ResourceManager.GetString("wIsSpecialAccount", resourceCulture);
             }
         }
         
@@ -64503,6 +65241,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 其他場面事項.
+        /// </summary>
+        public static string wOthersPlaceEvents {
+            get {
+                return ResourceManager.GetString("wOthersPlaceEvents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 離場時間.
         /// </summary>
         public static string wOutDateTime {
@@ -64634,6 +65381,15 @@ namespace RollsMary.Share.Resources {
         public static string wOwnerAuthorizerTelephone {
             get {
                 return ResourceManager.GetString("wOwnerAuthorizerTelephone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 套票.
+        /// </summary>
+        public static string wPackage {
+            get {
+                return ResourceManager.GetString("wPackage", resourceCulture);
             }
         }
         
@@ -65097,6 +65853,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 場面事項.
+        /// </summary>
+        public static string wPlaceEvents {
+            get {
+                return ResourceManager.GetString("wPlaceEvents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 出發地.
         /// </summary>
         public static string wPlaceOfDeparture {
@@ -65354,6 +66119,15 @@ namespace RollsMary.Share.Resources {
         public static string wPrtRow {
             get {
                 return ResourceManager.GetString("wPrtRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 採購成本.
+        /// </summary>
+        public static string wPurchaseCost {
+            get {
+                return ResourceManager.GetString("wPurchaseCost", resourceCulture);
             }
         }
         
@@ -67005,6 +67779,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 保安部事項.
+        /// </summary>
+        public static string wSecurityEvents {
+            get {
+                return ResourceManager.GetString("wSecurityEvents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 選擇文件.
         /// </summary>
         public static string wSelectFile {
@@ -68247,6 +69030,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顧客建議及投訴.
+        /// </summary>
+        public static string wSugAndComplain {
+            get {
+                return ResourceManager.GetString("wSugAndComplain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 總額.
         /// </summary>
         public static string wSumAmount {
@@ -68522,6 +69314,15 @@ namespace RollsMary.Share.Resources {
         public static string wTelbCreditType {
             get {
                 return ResourceManager.GetString("wTelbCreditType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批額類型/金額(萬).
+        /// </summary>
+        public static string wTelbCreditTypeAmount10K {
+            get {
+                return ResourceManager.GetString("wTelbCreditTypeAmount10K", resourceCulture);
             }
         }
         
@@ -69435,6 +70236,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉賬資料.
+        /// </summary>
+        public static string wTransferDetail {
+            get {
+                return ResourceManager.GetString("wTransferDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 交易類型.
         /// </summary>
         public static string wTranType {
@@ -69570,6 +70380,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 旅遊套票類型.
+        /// </summary>
+        public static string wTravelPackageType {
+            get {
+                return ResourceManager.GetString("wTravelPackageType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 標題.
         /// </summary>
         public static string wTripTitle {
@@ -69660,6 +70479,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 突發事項.
+        /// </summary>
+        public static string wUnexpectedEvents {
+            get {
+                return ResourceManager.GetString("wUnexpectedEvents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 數量.
         /// </summary>
         public static string wUnit {
@@ -69701,6 +70529,15 @@ namespace RollsMary.Share.Resources {
         public static string wUnqualified {
             get {
                 return ResourceManager.GetString("wUnqualified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未取數量.
+        /// </summary>
+        public static string wUnSettledQty {
+            get {
+                return ResourceManager.GetString("wUnSettledQty", resourceCulture);
             }
         }
         
@@ -69809,6 +70646,15 @@ namespace RollsMary.Share.Resources {
         public static string wUpLineAgent {
             get {
                 return ResourceManager.GetString("wUpLineAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上線名稱.
+        /// </summary>
+        public static string wUpLineAgentName {
+            get {
+                return ResourceManager.GetString("wUpLineAgentName", resourceCulture);
             }
         }
         
@@ -70142,6 +70988,15 @@ namespace RollsMary.Share.Resources {
         public static string wVehicleType1 {
             get {
                 return ResourceManager.GetString("wVehicleType1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 車務不達標.
+        /// </summary>
+        public static string wVehicleUnqualified {
+            get {
+                return ResourceManager.GetString("wVehicleUnqualified", resourceCulture);
             }
         }
         

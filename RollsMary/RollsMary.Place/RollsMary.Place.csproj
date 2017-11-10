@@ -92,10 +92,12 @@
     <Compile Include="Model\Extend\GetIOU_PLACEResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtl_PLACEResult.cs" />
     <Compile Include="Model\Extend\GetRollTranInForPlaceByCageResult.cs" />
+    <Compile Include="Model\Extend\GetRollTranInForPlaceByCageV2Result.cs" />
     <Compile Include="Model\Extend\GetTableDtl_ByRowIdResult.cs" />
     <Compile Include="Model\CustItemModel.cs" />
     <Compile Include="Model\FloorPlanDragDropModel.cs" />
     <Compile Include="Model\CompWinLossTranDtlModel.cs" />
+    <Compile Include="Model\NewCustomerTravelModel.cs" />
     <Compile Include="Model\ShiftUserModel.cs" />
     <Compile Include="Model\TableStatusModel.cs" />
     <Compile Include="Model\RemarkDataModel.cs" />
@@ -132,6 +134,7 @@
     <Compile Include="ViewModel\TableTranDtlViewModel.cs" />
     <Compile Include="ViewModel\TableTranLstViewModel.cs" />
     <Compile Include="ViewModel\TableTranViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcCaptialRollDtlViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\CustWinLossTableStaffLstView.xaml.cs">
       <DependentUpon>CustWinLossTableStaffLstView.xaml</DependentUpon>
@@ -221,6 +224,9 @@
     <Compile Include="View\TableTranView.xaml.cs">
       <DependentUpon>TableTranView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\UcCaptialRollDtlView.xaml.cs">
+      <DependentUpon>UcCaptialRollDtlView.xaml</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -249,47 +255,16 @@
     <None Include="Service References\PlaceService\PlaceService102.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlaceService\PlaceService11.wsdl" />
     <None Include="Service References\PlaceService\PlaceService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService111.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlaceService\PlaceService1212.xsd">
+    <None Include="Service References\PlaceService\PlaceService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlaceService\PlaceService1213.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1214.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1215.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1216.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1217.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1218.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1219.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1220.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1221.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1222.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1223.xsd">
+    <None Include="Service References\PlaceService\PlaceService121.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService2.xsd">
@@ -323,6 +298,15 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTripDtlByTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTripListByRollInTimeRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTripListByRollInTimeRp4.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAllShiftUser_PlaceRp.datasource">
@@ -409,6 +393,9 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMCustomerTelbLogBySessionIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesDtlLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -436,6 +423,12 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranDtlByTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranDtlByTranV2Rp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranDtlByTranV2Rp4.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranInForPlaceByCageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -443,6 +436,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranInForPlaceByCageV2Rp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranPlaceAgentPhotoRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranPlaceAgentPhotoRp4.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetShiftUser_PlaceFollowRp.datasource">
@@ -634,6 +633,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\UserControls\UcCaptialRollDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
@@ -669,9 +672,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\PlaceService\PlaceService11.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

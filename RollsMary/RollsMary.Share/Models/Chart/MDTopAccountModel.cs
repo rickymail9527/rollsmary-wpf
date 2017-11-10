@@ -127,6 +127,42 @@
         public decimal tmpTotalAgentMarkerRate { get; set; }
 
 
+        /// <summary>
+        /// 27.總批額
+        /// </summary>
+        public decimal TotalCreditAmtHKD { get; set; }
+
+        /// <summary>
+        /// 28.目標M轉碼
+        /// </summary>
+        public decimal TargetRollingMarker { get; set; }
+
+        /// <summary>
+        /// 29.目標現金轉碼
+        /// </summary>
+        public decimal TargetRollingCash { get; set; }
+
+        /// <summary>
+        /// 30.目標營運轉碼
+        /// </summary>
+        public decimal TargetRollingOperate { get; set; }
+
+        /// <summary>
+        /// 31.目標人民幣轉碼
+        /// </summary>
+        public decimal TargetRollingCNY { get; set; }
+
+        /// <summary>
+        /// 32.身份
+        /// </summary>
+        public string Role { get; set; }
+
+        /// <summary>
+        /// 33.達標率
+        /// </summary>
+
+        public decimal GoalPercent { get; set; }
+
 
 
     }

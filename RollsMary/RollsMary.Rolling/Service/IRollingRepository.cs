@@ -123,5 +123,7 @@ namespace RollsMary.Rolling.Service {
         Task<GetRollTranTBListRp> GetTbRollingAsync(GetRollTranTBListRt pRt);
 
         Task<SetAgentFollowForMDClientRp> SetAgentFollowForMDClientAsync(SetAgentFollowForMDClientRt pRt);
+        Task<SetQuickTranRequestWithLoginUsrRp> SetQuickTranRequestWithLoginUsrAsync(SetQuickTranRequestWithLoginUsrRt pRt);
+
     }
 }

@@ -16,6 +16,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Controls;
+using System.Collections.Generic;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -41,6 +42,7 @@ namespace CRM.Inventory.ViewModel {
 
         #region private properties
         private IInventoryRepository _repository;
+        private long _CurrentWarehouseRid;
         #endregion private properties
         public StockMovementItemDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
@@ -101,6 +103,15 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private List<GetStockInventoryLstResult> __StockInventoryLst;
+        public List<GetStockInventoryLstResult> StockInventoryLst {
+            get { return this.__StockInventoryLst; }
+            set {
+                Set(() => StockInventoryLst, ref __StockInventoryLst, value);
+                RaisePropertyChanged("StockInventoryLst");
+            }
+        }
+
         private string _inputBarcode;
         public string InputBarcode {
             get { return this._inputBarcode; }
@@ -126,6 +137,14 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        //private GetStockMovementResult __StockMovementResultData;
+        //public GetStockMovementResult StockMovementResultData {
+        //    get { return __StockMovementResultData; }
+        //    set {
+        //        Set(() => StockMovementResultData, ref __StockMovementResultData, value);
+        //        RaisePropertyChanged("StockMovementResultData");
+        //    }
+        //}
         #region Command
         private ICommand __SearchBarcodeCmd;
         public ICommand SearchBarcodeCmd {
@@ -163,6 +182,22 @@ namespace CRM.Inventory.ViewModel {
             get { return __IsVisEditMode; }
             set {
                 Set(() => IsVisEditMode, ref __IsVisEditMode, value);
+            }
+        }
+
+        private bool __IsEnable_CatergoryLst;
+        public bool IsEnable_CatergoryLst {
+            get { return __IsEnable_CatergoryLst; }
+            set {
+                Set(() => IsEnable_CatergoryLst, ref __IsEnable_CatergoryLst, value);
+            }
+        }
+
+        private bool __IsEnable_ItemLst;
+        public bool IsEnable_ItemLst {
+            get { return __IsEnable_ItemLst; }
+            set {
+                Set(() => IsEnable_ItemLst, ref __IsEnable_ItemLst, value);
             }
         }
 
@@ -231,6 +266,13 @@ namespace CRM.Inventory.ViewModel {
             get { return __StockMovementItemLstData; }
             set {
                 Set(() => StockMovementItemLstData, ref __StockMovementItemLstData, value);
+                if (StockMovementItemLstData != null && StockMovementItemLstData.Count > 0) {
+                    IsEnable_CatergoryLst = false;
+                    IsEnable_ItemLst = false;
+                } else {
+                    IsEnable_CatergoryLst = true;
+                    IsEnable_ItemLst = true;
+                }
                 RaisePropertyChanged("StockMovementItemLstData");
             }
         }
@@ -251,8 +293,21 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
+            IsEnable_CatergoryLst = true;
+            IsEnable_ItemLst = true;
+
+            if (ParamIn.bData != null) {
+                if (ParamIn.bData is GetStockMovementResult) {
+                    _CurrentWarehouseRid = ((GetStockMovementResult)ParamIn.bData).wOutWarehouseRid;
+                } else if (ParamIn.bData is GetStockMovementDtlLstByItemResult) {
+                    _CurrentWarehouseRid = ((GetStockMovementDtlLstByItemResult)ParamIn.bData).wOutWarehouseRid ?? 0;
+                }
+            }
+            LoadStockInventory();
+
             txtDataLstInfo = "";
             SelectedCategory = "";
+
             LoadCategory();
             IsVisEditMode = Visibility.Collapsed;
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -280,9 +335,18 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private void NewItemDtl() {
+            if (string.IsNullOrEmpty(SelectedItem)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wItemName)));
+                return;
+            } else if (StockInventoryLst == null || StockInventoryLst.Count == 0 || (StockInventoryLst != null && !(StockInventoryLst.Where(q => q.wItemRid == Func.ConvertStringToInt64(SelectedItem))).Any())) {
+                ShowMessage(DialogType.Caution, Lang.msg_ItemNotFoundInWarehouse);
+                return;
+            }
+
             ModelBase _param = new ModelBase() { bData = new StockMovementItemDtlView(), bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKMOVEMENTITEMDTL };
             _param.bPageActionType = "StockMovementItemDetail";
-            _param.bData = StockMovementItemLstData;
+            _param.bData = StockInventoryLst;
+            _param.bRefNo = SelectedItem;
             _param.bRowID = CurrentRid;
             CreatePopup(typeof(StockMovementLotNoDtlView), "", _param, true, ActionType.INSERT, true, false);
             LoadData(CurrentRid);
@@ -300,8 +364,16 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         private void EditData(object pRecord) {
+            if (string.IsNullOrEmpty(SelectedItem)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wItemName)));
+                return;
+            } else if (StockInventoryLst == null || StockInventoryLst.Count == 0 || (StockInventoryLst != null && !(StockInventoryLst.Where(q => q.wItemRid == Func.ConvertStringToInt64(SelectedItem))).Any())) {
+                ShowMessage(DialogType.Caution, Lang.msg_ItemNotFoundInWarehouse);
+                return;
+            }
+
             GetStockMovementItemLstResult result = pRecord as GetStockMovementItemLstResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKMOVEMENTITEMDTL };
+            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = StockInventoryLst, bRefNo = SelectedItem, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKMOVEMENTITEMDTL };
             CreatePopup(typeof(StockMovementLotNoDtlView), "", _param, true, ActionType.UPDATE, true, false);
             LoadData(CurrentRid);
             LoadDtlLstData(CurrentRid);
@@ -377,7 +449,7 @@ namespace CRM.Inventory.ViewModel {
 
             this.IsBusy = false;
         }
-        private GetStockMovementItemLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {            
+        private GetStockMovementItemLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
             try {
                 GetStockMovementItemLstRt _rt = new GetStockMovementItemLstRt() {
                     pStockMovementDtlRid = pRowID,
@@ -393,7 +465,7 @@ namespace CRM.Inventory.ViewModel {
                         GetStockMovementItemLstResult[] _lst = _u.wLst;
                         return _lst;
                     } else {
-                        
+
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -439,6 +511,9 @@ namespace CRM.Inventory.ViewModel {
         public override bool Before_SaveCommand() {
             if (string.IsNullOrEmpty(SelectedItem)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wItemName)));
+                return false;
+            } else if (StockInventoryLst == null || StockInventoryLst.Count == 0 || (StockInventoryLst != null && !(StockInventoryLst.Where(q => q.wItemRid == Func.ConvertStringToInt64(SelectedItem))).Any())) {
+                ShowMessage(DialogType.Caution, Lang.msg_ItemNotFoundInWarehouse);
                 return false;
             }
             return base.Before_SaveCommand();
@@ -554,7 +629,7 @@ namespace CRM.Inventory.ViewModel {
         }
         #endregion
 
-   
+
 
 
         private void LoadStatus() {
@@ -596,10 +671,31 @@ namespace CRM.Inventory.ViewModel {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 GetItemLstRp _rp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = Convert.ToInt64(SelectedCategory == "" ? "-1" : SelectedCategory), pPageNum = 1, pPageSize = 999999 });
                 if (_rp != null && _rp.wLst.Count() > 0) {
-                    foreach (GetItemLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedItem) ? "0" : SelectedItem)).ToList())
+                    /*foreach (GetItemLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedItem) ? "0" : SelectedItem)).ToList())
+                        if (StockInventoryLst != null && (StockInventoryLst.Where(q => q.wItemRid == result.RowID).Any() || result.RowID == Func.ConvertStringToInt64(SelectedItem))) {
+                            _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                        }*/
+                    foreach (GetItemLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedItem) ? "0" : SelectedItem)).ToList()) {
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                    }
                 }
                 ItemLst = _lst;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void LoadStockInventory() {
+            IsBusy = true;
+            try {
+                GetStockInventoryLstRp _rp = _repository.GetStockInventoryLst(new GetStockInventoryLstRt() { pWarehouseRid = _CurrentWarehouseRid, pItemRid = 0, pCategoryRid = 0, pAgentCodeIn = "", pLang = "zh-TW", pStatus = ' ', pLotNo = "", pPageNum = 1, pPageSize = int.MaxValue });
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    StockInventoryLst = _rp.wLst.ToList();
+                } else {
+                    StockInventoryLst = new List<GetStockInventoryLstResult>();
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -612,9 +708,9 @@ namespace CRM.Inventory.ViewModel {
             try {
                 if (!string.IsNullOrEmpty(InputBarcode)) {
                     GetItemByKeyRp _rp = _repository.GetItemByKey(new GetItemByKeyRt() { pBarcode = InputBarcode, pSerialNum = "" });
-                    if (_rp != null && _rp.wLst.Count() > 0) {
-                        SelectedCategory = _rp.wLst.FirstOrDefault().wCategoryRid.ToString();
-                        SelectedItem = _rp.wLst.FirstOrDefault().RowID.ToString();
+                    if (_rp != null && _rp.wLst.Count() > 0 && StockInventoryLst.Where(s => s.wItemRid == _rp.wLst.Select(x => x.RowID).FirstOrDefault()).Any()) {
+                        SelectedCategory = _rp.wLst.Select(s => s.wCategoryRid).FirstOrDefault().ToString();
+                        SelectedItem = _rp.wLst.Select(s => s.RowID).FirstOrDefault().ToString();
                     } else if (_rp != null && _rp.wLst.Count() == 0) {
                         ShowMessage(DialogType.Information, Lang.wBarcode + " - " + Lang.global_msgInfoNotFound);
                     }
@@ -630,9 +726,9 @@ namespace CRM.Inventory.ViewModel {
             try {
                 if (!string.IsNullOrEmpty(InputSerialNo)) {
                     GetItemByKeyRp _rp = _repository.GetItemByKey(new GetItemByKeyRt() { pBarcode = "", pSerialNum = InputSerialNo });
-                    if (_rp != null && _rp.wLst.Count() > 0) {
-                        SelectedCategory = _rp.wLst.FirstOrDefault().wCategoryRid.ToString();
-                        SelectedItem = _rp.wLst.FirstOrDefault().RowID.ToString();
+                    if (_rp != null && _rp.wLst.Count() > 0 && StockInventoryLst.Where(s => s.wItemRid == _rp.wLst.Select(x => x.RowID).FirstOrDefault()).Any()) {
+                        SelectedCategory = _rp.wLst.Select(s => s.wCategoryRid).FirstOrDefault().ToString();
+                        SelectedItem = _rp.wLst.Select(s => s.RowID).FirstOrDefault().ToString();
                     } else if (_rp != null && _rp.wLst.Count() == 0) {
                         ShowMessage(DialogType.Information, Lang.wSerialNo + " - " + Lang.global_msgInfoNotFound);
                     }

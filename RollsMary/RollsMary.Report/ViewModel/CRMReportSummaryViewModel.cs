@@ -504,7 +504,7 @@ namespace RollsMary.Report.ViewModel {
                                 if (param.wInputValidation != "NoShowTDate")
                                     UcDateTimePeriodVM.ShowToDate = param.wParamName.Contains("TDate");
 
-                                if (!isShowDateShift) {
+                                if (!isShowDateShift && param.wIsNull != 'Y') {
                                     UcDateTimePeriodVM.wFmDate = DateTime.Today.Subtract(TimeSpan.FromDays(1));
                                     UcDateTimePeriodVM.wToDate = DateTime.Today.Subtract(TimeSpan.FromDays(1));
                                     UcDateTimePeriodVM.txtDate = Utils.GetLangByKey(param.wLabelName);
@@ -1379,14 +1379,14 @@ namespace RollsMary.Report.ViewModel {
                         case ParamType.UC_DATE_PD:
                             if (UcDateTimePeriodVM != null)
                                 _value = string.Format(item.wParamName, Utils.DateTimeToString(UcDateTimePeriodVM.wFmDateTime), Utils.DateTimeToString(UcDateTimePeriodVM.wToDateTime));
-                            if (_tmpType.Equals(ParamType.UC_DATE_PT) || _tmpType.Equals(ParamType.UC_DATE_PD)) {
-                                DateTime _toTime = UcDateTimePeriodVM.wToDateTime.GetValueOrDefault(DateTime.Now);
-                                _toTime = _toTime.AddHours(_toTime.Hour * -1).AddMinutes(_toTime.Minute * -1).AddSeconds(_toTime.Second * -1);
-                                _toTime = _toTime.AddHours(23).AddMinutes(59).AddSeconds(59);
+                            //if (_tmpType.Equals(ParamType.UC_DATE_PT) || _tmpType.Equals(ParamType.UC_DATE_PD)) {
+                            //    DateTime _toTime = UcDateTimePeriodVM.wToDateTime.GetValueOrDefault(DateTime.Now);
+                            //    _toTime = _toTime.AddHours(_toTime.Hour * -1).AddMinutes(_toTime.Minute * -1).AddSeconds(_toTime.Second * -1);
+                            //    _toTime = _toTime.AddHours(23).AddMinutes(59).AddSeconds(59);
 
-                                _value = string.Format(item.wParamName, Utils.DateTimeToString(UcDateTimePeriodVM.wFmDateTime, ConstantString.STR_DATE), Utils.DateTimeToString(_toTime));
+                            //    _value = string.Format(item.wParamName, Utils.DateTimeToString(UcDateTimePeriodVM.wFmDateTime, ConstantString.STR_DATE), Utils.DateTimeToString(_toTime));
 
-                            }
+                            //}
                             break;
                         case ParamType.UC_DATE:
                             InsertDate _date = InsertDates.FirstOrDefault(p => p.wParamName == item.wParamName);

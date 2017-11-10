@@ -1,6 +1,5 @@
 ﻿using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
-using RollsMary.Queue.Infos;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,6 +29,8 @@ namespace RollsMary.Queue {
         private string __exclusiveKeyTypes = string.Empty;
         //是否開啟QueProcs
         private string __isIncludeQueProcs = string.Empty;
+        //開啟task去獲取一定時候后需要發CRMTrip的SMS
+        private string __isIncludeMDTripSMS = string.Empty;
         //當前svc的時間，每次Get Data時取得DateTime.Now
         private DateTime? __currApiLogDateTime = null;
         //上一次Get Data的時間
@@ -43,6 +44,8 @@ namespace RollsMary.Queue {
         //eQueProcs原本只開一個線程的，但有部份Hold Send sms住左，以下wProcsType將啟動新線程
         private string __queProcsNewThreadTypes = "CHIPINTGRP,IOUWARNSMS";
         private string[] __quePpocsNewThreadTypeList = null;
+
+        private bool __isSetMDTripSMSFinish = true;
 
         //執行次數
         private int __elapsedTime = 0;
@@ -82,13 +85,20 @@ namespace RollsMary.Queue {
             __exclusiveKeyTypes = QueueUtil.GetAppConfigValue("Exclusive");
             __isIncludeQueProcs = QueueUtil.GetAppConfigValue("IsIncludeQueProcs");
             __isIncludeQueProcs = (__isIncludeQueProcs ?? "").Trim();
+            __isIncludeMDTripSMS = QueueUtil.GetAppConfigValue("IsIncludeMDTripSMS");
             LogUtil.Log(LogType.Trace, "Inclusive=" + __inclusiveKeyTypes);
             LogUtil.Log(LogType.Trace, "Exclusive=" + __exclusiveKeyTypes);
             LogUtil.Log(LogType.Trace, "IsIncludeQueProcs=" + __isIncludeQueProcs);
+            LogUtil.Log(LogType.Trace, "IsIncludeCRMSMS=" + __isIncludeMDTripSMS);
             if (__isIncludeQueProcs == "Y") {
                 LogUtil.Log(LogType.Trace, (string.Format("***Is Include QueProcs***('{0}')", __isIncludeQueProcs)));
             } else {
                 LogUtil.Log(LogType.Trace, string.Format("***Not IncludeQueProcs***('{0}')", __isIncludeQueProcs));
+            }
+            if (__isIncludeMDTripSMS == "Y") {
+                LogUtil.Log(LogType.Trace, string.Format("***Is IncludeCRMSMS***('{0}')", __isIncludeMDTripSMS));
+            } else {
+                LogUtil.Log(LogType.Trace, string.Format("***Not IncludeCRMSMS***('{0}')", __isIncludeMDTripSMS));
             }
             //取得maxSubThreads
             int _tempMaxSubThreads = QueueUtil.GetAppConfigIntValue("MaxSubThreads") ?? __maxSubThreads;
@@ -241,6 +251,17 @@ namespace RollsMary.Queue {
                         }
 
                     }
+                }
+
+                if (__isIncludeMDTripSMS == "Y") {
+                    try {
+                        if (__isSetMDTripSMSFinish) {
+                            Task.Run(() => CallSetMDTripSMS());
+                        }
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                    }
+
                 }
 
             } catch (Exception _ex) {
@@ -494,6 +515,18 @@ namespace RollsMary.Queue {
                 QueueUtil.SendLogToEmail(_ex, _remark);
             }
 
+        }
+
+        private void CallSetMDTripSMS() {
+            try {
+                __isSetMDTripSMSFinish = false;
+                __apiProcess.ProcessSetMDTripSMS();
+
+            } finally {
+                if (__isSetMDTripSMSFinish == false) {
+                    __isSetMDTripSMSFinish = true;
+                }
+            }
         }
 
         /// <summary>

@@ -52,7 +52,10 @@
                 </i:EventTrigger>-->
             </i:Interaction.Triggers>
         </Button>
-        <!--<StackPanel Orientation="Horizontal">
+        <TextBox MinWidth="120" TextWrapping="NoWrap" Text="{Binding wCustNickName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding wIsEnabled}" 
+                 Style="{StaticResource TextBoxStyle}" VerticalAlignment="Top" 
+                 Visibility="{Binding IsShowCustomerNickName,Converter={StaticResource BoolToVisibilityConverter}}"/>
+            <!--<StackPanel Orientation="Horizontal">
             <CheckBox IsChecked="{Binding IsTelbCustOnlySelected}" Margin="5,0,0,0" IsEnabled="{Binding wIsEnabled}"/>
             <TextBlock Text="{x:Static lang:Lang.txtShowTelbCustOnly}" VerticalAlignment="Center"/>
         </StackPanel>-->

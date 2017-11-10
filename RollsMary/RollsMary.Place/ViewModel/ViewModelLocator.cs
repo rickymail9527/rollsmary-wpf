@@ -13,6 +13,7 @@ using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Place.ViewModel.PopUp;
+using RollsMary.Place.ViewModel.UserControls;
 using RollsMary.Share.Global;
 
 namespace RollsMary.Place.ViewModel {
@@ -57,8 +58,9 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceCustDtlViewModelV2>();
                 SimpleIoc.Default.Register<PopUpCustomerAddTravelModel>();
                 SimpleIoc.Default.Register<PlaceManagementViewModel>();
-            }
-            else {
+                SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
+
+            } else {
                 SimpleIoc.Default.Register<Service.IPlaceRepository, Service.PlaceRepository>();
                 SimpleIoc.Default.Register<LookupCustomerViewModel>();
                 SimpleIoc.Default.Register<PlaceCheckoutViewModel>();
@@ -85,6 +87,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceCustDtlViewModelV2>();
                 SimpleIoc.Default.Register<PopUpCustomerAddTravelModel>();
                 SimpleIoc.Default.Register<PlaceManagementViewModel>();
+                SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
 
             }
         }
@@ -253,6 +256,13 @@ namespace RollsMary.Place.ViewModel {
             return _vm;
         }
 
+        public static UcCaptialRollDtlViewModel UcCaptialRollDtl(string pKey) {
+            string _key = Func.Get_RealKey<UcCaptialRollDtlViewModel>(pKey);
+            UcCaptialRollDtlViewModel _vm = ServiceLocator.Current.GetInstance<UcCaptialRollDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         public static PlaceCustDtlViewModelV2 PlaceCustDtlV2(string pKey) {
             string _key = Func.Get_RealKey<PlaceCustDtlViewModelV2>(pKey);
@@ -287,6 +297,7 @@ namespace RollsMary.Place.ViewModel {
             SimpleIoc.Default.Unregister<PlaceCustDtlViewModelV2>();
             SimpleIoc.Default.Unregister<PopUpCustomerAddTravelModel>();
             SimpleIoc.Default.Unregister<PlaceManagementViewModel>();
+            SimpleIoc.Default.Unregister<UcCaptialRollDtlViewModel>();
         }
     }
 }

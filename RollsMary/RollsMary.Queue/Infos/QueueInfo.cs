@@ -418,6 +418,20 @@ namespace RollsMary.Queue.Infos {
             return _value;
         }
 
+        public void SetApiLogProcessCRMAgentActivities(long pBookingRid, string pBookingType, string pBookingStatus, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _dc.SetApiLogProcessCRMAgentActivities(pBookingRid, pBookingType, pBookingStatus, 0, 'N', ref pErrCode, ref pMsg);
+                    pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message); ;
+            }
+
+        }
+
         #region "CaliApi"
 
         public GetAgentByRowID_QueueResult GetAgentByRowID_Queue(long? pRowID) {
@@ -1528,8 +1542,14 @@ namespace RollsMary.Queue.Infos {
 
                                     foreach (GetSMSAgentFollowResult _followRecord in AgentFollowLst) {
                                         _SMSTelDtl.Add(new eSMSTelDtl {
-                                            wLang = __Lang.HKG, wTelNo = _followRecord.wADAccount, wSMSGrp = "",
-                                            wIsIntApp = 'N', wIsSunPeople = 'N', wIsUOApp = 'N', wIsUOSMS = 'N', wIsSunPeopleID = 'A'
+                                            wLang = __Lang.HKG,
+                                            wTelNo = _followRecord.wADAccount,
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'N',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'A'
                                         });
                                         if (!string.IsNullOrEmpty(_telStr))
                                             _telStr += ", \r\n";
@@ -1540,8 +1560,14 @@ namespace RollsMary.Queue.Infos {
 
                                     foreach (string _teamID in TeamFollowLst) {
                                         _SMSTelDtl.Add(new eSMSTelDtl {
-                                            wLang = __Lang.HKG, wTelNo = _teamID, wSMSGrp = "",
-                                            wIsIntApp = 'N', wIsSunPeople = 'A', wIsUOApp = 'N', wIsUOSMS = 'N', wIsSunPeopleID = 'N'
+                                            wLang = __Lang.HKG,
+                                            wTelNo = _teamID,
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'A',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'N'
                                         });
                                         if (!string.IsNullOrEmpty(_telStr))
                                             _telStr += ", \r\n";
@@ -2100,6 +2126,92 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtn;
+        }
+
+        public void SetMDTripSMS() {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    string pMsg = string.Empty;
+                    List<GetUsrSMSTel_ForManageResult> _ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
+                    List<GetTripSMSMsgFromTraceResult> _rtnLst = _dc.GetTripSMSMsgFromTrace(0).ToList();
+                    string _telStr = "";
+                    if (_rtnLst != null && _rtnLst.Count > 0) {
+                        // Send SMS	
+
+                        //公司和櫃檯暫時用10，需要改過來2017-09-08
+                        SetTransferSMSRt pRt = new SetTransferSMSRt();
+                        pRt.pAgentCodeIn = string.Empty;
+                        pRt.pSMSType = SMSTemplateType.SMS_MD_TRIP;
+                        pRt.bMainCompNo = 10;
+                        pRt.pCompNo = 10;
+                        pRt.pCageCodeIn = "1000000001";
+                        pRt.pUpdBy = 1000000000;
+
+                        GetAgent_ByKeyResult _agentResult = new GetAgent_ByKeyResult() {
+                            wAgentCodeIn = string.Empty,
+                            wLineGrp = string.Empty,
+                            wAgentLevel = 0
+                        };
+
+                        List<SMSMessage> _smsMessage = null;
+
+                        List<eSMSTelDtl> _SMSTelDtl = null;
+
+                        try {
+                            foreach (GetTripSMSMsgFromTraceResult _result in _rtnLst) {
+                                _agentResult.wAgentCodeIn = _result.wAgentCodeIn;
+                                _smsMessage = new List<SMSMessage>();
+                                _smsMessage.Add(new SMSMessage() { wLang = "HKG", wMessage = _result.wSMSMsg });
+
+                                pRt.pAgentCodeIn = _result.wAgentCodeIn;
+                                pRt.pRowID = _result.wTripRid ?? 0;
+
+                                _SMSTelDtl = new List<eSMSTelDtl>();
+                                //_SMSTelDtl.Add(new eSMSTelDtl { wLang = __Lang.HKG, wTelNo = "" });
+
+                                //string[] _telLst = _result.wTelSMS.Split(',');
+                                //foreach (string _Tel in _telLst) {
+                                //    _SMSTelDtl.Add(new eSMSTelDtl { wLang = "HKG", wTelNo = _Tel, wIsSunPeople = 'A' });
+                                //}
+                                //SEARCH SMS 有管理層
+                                List<GetUsrSMSGroupBySMSTypeResult> _GetUsrSMSGroupBySMSTypeLst = new List<GetUsrSMSGroupBySMSTypeResult>();
+                                _GetUsrSMSGroupBySMSTypeLst = _dc.GetUsrSMSGroupBySMSType(__SMSUserType.Management, 0, SMSTemplateType.SMS_MD_TRIP).ToList();
+                                //如有管理層
+                                if (_GetUsrSMSGroupBySMSTypeLst.Count > 0) {
+                                    //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
+                                    _ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
+                                    _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp ?? "", SMSTemplateType.SMS_MD_TRIP, _result.wAgentCodeIn, 10).ToList();
+
+                                    _telStr = "";
+                                    _SMSTelDtl = new List<eSMSTelDtl>();
+                                    foreach (GetUsrSMSTel_ForManageResult _telRecord in _ManageSMSTelList) {
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = __Lang.HKG,
+                                            wTelNo = _telRecord.wTel,
+                                            wSMSGrp = _telRecord.wSMSGrp,
+                                            wIsIntApp = _telRecord.wIsIntApp,
+                                            wIsSunPeople = _telRecord.wIsSunPeople,
+                                            wIsUOApp = _telRecord.wIsUOApp,
+                                            wIsUOSMS = _telRecord.wIsUOSMS
+                                        });
+                                        if (!string.IsNullOrEmpty(_telStr))
+                                            _telStr += ", \r\n";
+                                        _telStr += _telRecord.wTel;
+                                    }
+
+                                    SetBeforeProcessSMS(_agentResult, _result.wSMSMsg, _smsMessage, pRt, _SMSTelDtl, SMSTemplateType.SMS_MD_TRIP, __SMSUserType.Agent, false, ref pMsg);
+                                }
+                            }
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex);
+                            throw new Exception(_ex.Message);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
         }
         #endregion sms
 

@@ -271,7 +271,11 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareTicketCollectionPointDtl();
             }
-            return base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
 
@@ -312,6 +316,7 @@ namespace CRM.Master.ViewModel {
             char wHasFerryTic = HasFerryTic == true ? 'Y' : 'N';
             char wHasShowTic = HasShowTic == true ? 'Y' : 'N';
             char wHasVisa = HasVisa == true ? 'Y' : 'N';
+            char wHasCheckInService = HasCheckInService == true ? 'Y' : 'N';
 
             if (TicketCollectionPointResultData.wCode != _oldTicketCollectionPointResult.wCode)
                 return true;
@@ -328,6 +333,8 @@ namespace CRM.Master.ViewModel {
             if (SequenceNo != _oldTicketCollectionPointResult.wSeqNo)
                 return true;
             if (TicketCollectionPointResultData.wStatus != _oldTicketCollectionPointResult.wStatus)
+                return true;
+            if (wHasCheckInService != _oldTicketCollectionPointResult.wHasCheckInService)
                 return true;
 
 

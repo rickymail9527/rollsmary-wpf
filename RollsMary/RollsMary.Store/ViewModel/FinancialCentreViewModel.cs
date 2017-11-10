@@ -134,7 +134,7 @@ namespace RollsMary.Store.ViewModel {
             if (ParamIn != null) {
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
-                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2") {
+                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
                         UcAgentVM.wIsEnabled = true;
                     } else {
                         UcAgentVM.wIsEnabled = false;
@@ -243,6 +243,7 @@ namespace RollsMary.Store.ViewModel {
                             break;
                         case "Telebet_V2":
                         case "TelebetB_V2":
+                        case "EasyBet":
                             FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
 
                             wTelebetTranDtlRowID = ((FinancialCentreModel)ParamIn).wTelebetTranDtlRowID;
@@ -1819,7 +1820,8 @@ namespace RollsMary.Store.ViewModel {
                             IsBusy3 = true;
 
                             decimal _transferAmt = 0;
-                            if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
+                            if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
+                                || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
                                 _transferAmt = ((FinancialCentreModel)ParamIn).wAmount;
                             }
 
@@ -1835,9 +1837,14 @@ namespace RollsMary.Store.ViewModel {
                             IsBusy3 = false;
                         }
                     }
+                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
+                        UcAgentVM_Transfer.Reset();
+                    }
                 }
-            } else if (e.PropertyName == "wAgentCodeIn") {
-                UcAgentVM_Transfer.Reset();
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet") {
+                if (e.PropertyName == "wAgentCodeIn") {
+                    UcAgentVM_Transfer.Reset();
+                }
             }
         }
 
@@ -5521,6 +5528,20 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private void SendEasyBetSMS() {
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+            _smsModel.SMSType = SMSTemplateType.SMS_EASYBET_FUNDIN;
+            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.RowID = wTelebetTranDtlRowID;
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            smsModelList.Add(_smsModel);
+            BaseSetSMS(smsModelList);
+        }
+
         private async void SetChipTranDtlTelebet(SetChipTranDtlTelebetRt pRt) {
             await __repository.SetChipTranDtlTelebetAsync(pRt);
         }
@@ -5542,6 +5563,8 @@ namespace RollsMary.Store.ViewModel {
 
                 SetTelebetTranDtlRp _setTranDtlRp = await __repository.SetTelebetTranDtl(_tranDtldata, this.FunctionCd, IsEastBetNewFlow, 'U');
             }
+            if (IsEastBetNewFlow == "Y")
+                SendEasyBetSMS();
         }
         #endregion
 

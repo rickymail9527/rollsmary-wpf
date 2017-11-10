@@ -620,7 +620,7 @@ namespace CRM.Share.ViewModel {
                         if (TaskSheetResultData != null && TaskSheetResultData.wStatus == 'T') {
                             IsActive = false;
                         }
-                        //LoadTaskType();
+                        LoadTaskType();
                         LoadSubTaskType(TaskSheetResultData.wTaskType);
                     } else {
                         if (TaskSheetResultData != null)
@@ -743,8 +743,13 @@ namespace CRM.Share.ViewModel {
 
         #region Close Command
         public override bool Before_CloseCommand() {
-            IsDirty = CompareChanges();
-            return base.Before_CloseCommand();
+            if (!IsDirty)
+                IsDirty = CompareChanges();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         private bool CompareChanges() {
             if (__oldTaskSheetResultData == null)

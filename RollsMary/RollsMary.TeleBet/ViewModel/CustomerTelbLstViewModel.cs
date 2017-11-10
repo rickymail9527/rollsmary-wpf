@@ -353,6 +353,11 @@ namespace RollsMary.TeleBet.ViewModel {
 
                 if (_rp.wRecordCount > 0 && _rp.msg == "OK") {
                     CustomerTelbResult = new ObservableCollection<GetCustomerTelbResult>(_rp.wLst);
+                    if (IsEastBetNewFlow == "Y") {
+                        foreach (GetCustomerTelbResult data in CustomerTelbResult) {
+                            data.wSysStage_BPlay = "999";
+                        }
+                    }
                     _UcPagerVM.RecordCount = CustomerTelbResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     if (_spvm != null) {
                         _spvm.ShowShortSearchPanel();
@@ -597,9 +602,6 @@ namespace RollsMary.TeleBet.ViewModel {
                         pCustomerRid = ((GetCustomerTelbResult)pParam.bData).RowID,
                         pTelebetTranDtlRowID = ((GetCustomerTelbResult)pParam.bData).wTelebetTranDtlRid,
                         pSessionID = ((GetCustomerTelbResult)pParam.bData).wSessionID,
-                        pCapitalType = ((GetCustomerTelbResult)pParam.bData).wCapitalType,
-                        pCapLimit = ((GetCustomerTelbResult)pParam.bData).wCapLimit ?? 'N',
-                        pBPlayRollSource = ((GetCustomerTelbResult)pParam.bData).wRollSource,
                         bActionType = ActionType.NONE
                     },
                     new Model.TelebetModel() { }, ActionType.INSERT

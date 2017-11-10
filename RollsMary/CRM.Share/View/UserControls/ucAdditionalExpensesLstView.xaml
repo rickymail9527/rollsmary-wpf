@@ -75,7 +75,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wDebitClient}" DisplayMemberBinding="{Binding wDebitClient }" />-->
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounter}" Header="{x:Static lang:Lang.wDebitSerAccount}" />
                             <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wDebitClient}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding PaymentMethodName}" Header="{x:Static lang:Lang.wPaymentMethod}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE', Mode=TwoWay}" Header="{x:Static lang:Lang.wPaymentMethod}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCurrcode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY', Mode=TwoWay}" Header="{x:Static lang:Lang.wCurrency}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wExpOrderNumber}" />

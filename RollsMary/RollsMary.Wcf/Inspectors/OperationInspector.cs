@@ -39,11 +39,14 @@ namespace RollsMary.Wcf.Inspectors {
             BaseInfo _info = new BaseInfo();
             new Thread(() => {
                 _info.WriteRequestLog(new Data.RequestModels.Base.WriteRequestLogRt() {
+                    pDBName = "ROLLSMARY",
                     pIISName = System.Environment.MachineName,
-                    pTheadID = __threadID,
+                    pThreadID = __threadID,
                     pType = "RESPONSE",
+                    pModuleName = string.Empty,
                     pOperateName = operationName,
                     pParams = (returnValue != null) ? theEvent.Properties["queryParms"].ToString() : "",
+                    pDataLength = (returnValue != null) ? long.Parse(theEvent.Properties["length"].ToString()) : 0,
                     pTimeSpent = correlationState is DateTime ? TimeSpan.Parse(theEvent.Properties["timeSpent"].ToString()) : new TimeSpan()
                 });
             }).Start();
@@ -70,11 +73,14 @@ namespace RollsMary.Wcf.Inspectors {
             BaseInfo _info = new BaseInfo();
             new Thread(() => {
                 _info.WriteRequestLog(new Data.RequestModels.Base.WriteRequestLogRt() {
+                    pDBName = "ROLLSMARY",
                     pIISName = System.Environment.MachineName,
-                    pTheadID = __threadID,
+                    pThreadID = __threadID,
                     pType = "REQUEST",
+                    pModuleName = string.Empty,
                     pOperateName = operationName,
                     pParams = (inputs != null && inputs.Length > 0) ? JsonConvert.SerializeObject(inputs) : "",
+                    pDataLength = (inputs != null && inputs.Length > 0) ? long.Parse(theEvent.Properties["length"].ToString()) : 0,
                     pTimeSpent = new TimeSpan()
                 });
             }).Start();

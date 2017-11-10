@@ -74,6 +74,8 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private GetItemCategoryResult __oldItemCategoryResultData;
+
         private ObservableCollection<GetItemCategoryLstResult> __ItemCategoryLstData;
         public ObservableCollection<GetItemCategoryLstResult> ItemCategoryLstData {
             get { return __ItemCategoryLstData; }
@@ -102,19 +104,23 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
-
             ItemCategoryResultData = new GetItemCategoryResult {
                 wCName = "",
                 wEName = "",
                 wStatus = 'A'
             };
+            __oldItemCategoryResultData = new GetItemCategoryResult();
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
                     LoadItemCategory(ParamIn.bRowID);
                     ItemCategoryRid = ParamIn.bRowID;
+                    GetItemCategoryResult temp = new GetItemCategoryResult();
+                    RollsMary.Share.Utils.CopyClassProperties(ItemCategoryResultData, ref temp);
+                    __oldItemCategoryResultData = temp;
                 } else {
                     ItemCategoryResultData.wStatus = 'A';
+                    __oldItemCategoryResultData.wStatus = 'A';
                 }
             } else {
                 SelectedStatus = "A";
@@ -227,6 +233,27 @@ namespace CRM.Inventory.ViewModel {
                 //IsBusy = false;
             }
         }
+        #region CloseCommand
+        public override bool Before_CloseCommand() {
+            if (!IsDirty) {
+                IsDirty = CompareItemCategoryDtl();
+            }
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
+        }
+        private bool CompareItemCategoryDtl() {
+            if (ItemCategoryResultData.wCName != __oldItemCategoryResultData.wCName)
+                return true;
+            else if (ItemCategoryResultData.wEName != __oldItemCategoryResultData.wEName)
+                return true;
+            else if (SelectedStatus != __oldItemCategoryResultData.wStatus.ToString())
+                return true;
+            return false;
+        }
+        #endregion
     }
 
 }

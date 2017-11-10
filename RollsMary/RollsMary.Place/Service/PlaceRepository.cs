@@ -1344,5 +1344,95 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentTripDtlByTranRp> GetAgentTripDtlByTranAsync(GetAgentTripDtlByTranRt pRt) {
+            GetAgentTripDtlByTranRp _rtn = new GetAgentTripDtlByTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentTripDtlByTranAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
+        public async Task<GetRollTranPlaceAgentPhotoRp> GetRollTranPlaceAgentPhoto(GetRollTranInForPlaceByCageV2Rt pRt) {
+            GetRollTranPlaceAgentPhotoRp _rtn = new GetRollTranPlaceAgentPhotoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollTranPlaceAgentPhotoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollTranDtlByTranV2Rp> GetRollTranDtlByTranV2(GetRollTranDtlByTranV2Rt pRt) {
+            GetRollTranDtlByTranV2Rp _rtn = new GetRollTranDtlByTranV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollTranDtlByTranV2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
+        public async Task<GetAgentTripListByRollInTimeRp> GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt) {
+            GetAgentTripListByRollInTimeRp _rtn = new GetAgentTripListByRollInTimeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentTripListByRollInTimeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessTrip(SetProcessTripRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetProcessTripAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<SetBaseRp> SetProcessWinLoss_MDTravelMeetUp(SetProcessWinLoss_MDTravelMeetUpRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetProcessWinLoss_MDTravelMeetUpAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<GetMDContactNotesByRowIDRp> GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt) {
+            GetMDContactNotesByRowIDRp _rtn = new GetMDContactNotesByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDContactNotesByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

@@ -100,7 +100,7 @@
 
                             <!--Details-->
                             <StackPanel>
-                                <StackPanel>
+                                <StackPanel IsEnabled="{Binding IsEnable_Details}">
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSearchItem}"></TextBlock>
                                         <TextBox Style="{StaticResource WaterMarkStyle}" Tag="{x:Static lang:Lang.txtSearchByBarcode}"
@@ -128,11 +128,11 @@
                                             </Button.Content>
                                         </Button>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="{Binding IsEnable_CatergoryLst}">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding CategoryLst}" SelectedValue="{Binding SelectedCategory, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="{Binding IsEnable_ItemLst}">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding ItemLst}" SelectedValue="{Binding SelectedItem, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
@@ -141,7 +141,7 @@
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockAdjustmentDtlResultData.wTotalCostHKD, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" IsEnabled="False" Visibility="{Binding IsVisEditMode}" Margin="0,0,0,5">
-                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemQuantity}" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAdjustItemQuantity}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockAdjustmentDtlResultData.wItemQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
 
@@ -160,7 +160,8 @@
                                             <Button HorizontalAlignment="Right" Margin="0,0,0,0"
                                                     Command="{Binding NewDtlCmd}"  
                                                     Background="Transparent" BorderBrush="Transparent"
-                                                    ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                                    ToolTip="{x:Static lang:Lang.global_btnAdd}"
+                                                    Visibility="{Binding IsVisAddButton}">
                                                 <Button.Content>
                                                     <fa:ImageAwesome Icon="PlusCircle" Foreground="Gray" Height="20"/>
                                                 </Button.Content>
@@ -189,8 +190,9 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
                                                     <GridViewColumn Header="{x:Static lang:Lang.wLotNo}" DisplayMemberBinding="{Binding wLotNo}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wBatchNo}" DisplayMemberBinding="{Binding wBatchNo}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.wUnitCost}" DisplayMemberBinding="{Binding wUnitCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.wItemQuantity}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.txtAdjustItemQuantity}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                                                     <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>

@@ -638,7 +638,7 @@ namespace RollsMary.Place.ViewModel {
                     //    LoadData();
                     //});
 
-                    CreatePopup(typeof(PlaceCustDtlView), TypeKey + "_ENTER", pParam, true, pParam.bActionType, false, false, true, ScrollBarVisibility.Disabled);
+                    CreatePopup(typeof(PlaceCustDtlView), TypeKey + "_ENTER", pParam, true, pParam.bActionType, true, false, true, ScrollBarVisibility.Disabled);
                     //Messenger.Default.Send(new FunctionMessage {
                     //    pLibraryName = "RollsMary.Place.dll",
                     //    pNamespace = "RollsMary.Place.View.PlaceCustDtlView",
@@ -821,7 +821,9 @@ namespace RollsMary.Place.ViewModel {
 
         private void OnUpdateRowIDMessage(UpdateRowIDMessage pMsg) {
             if (pMsg.Type == Share.Global.Constants.SignalRCode.QuickTranRequest && pMsg.RowIDLst.Contains(LoginInfo.wUserRid ?? 0)) {
-                LoadCustWinLossTran();
+                //  LoadCustWinLossTran();
+                //20171106 新數/加彩 trigger auto refresh
+                LoadDataAll();
             }
         }
 

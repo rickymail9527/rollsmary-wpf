@@ -822,7 +822,7 @@ namespace RollsMary.Store.ViewModel {
                 GetTelebetTranDtlResult _tranDtldata = _u.wLst.FirstOrDefault();
                 _tranDtldata.wHoldRefNo = pRefNo;
 
-                SetTelebetTranDtlRp _setTranDtlRp = await __repository.SetTelebetTranDtl(_tranDtldata, base.FunctionCd,IsEastBetNewFlow, 'U');
+                SetTelebetTranDtlRp _setTranDtlRp = await __repository.SetTelebetTranDtl(_tranDtldata, base.FunctionCd, IsEastBetNewFlow, 'U');
 
                 SendSMS();
             }
@@ -959,6 +959,7 @@ namespace RollsMary.Store.ViewModel {
                             CapitalTranResult.wRemark = ((Model.CapitalModel)ParamIn).wRemark.Replace("<Ratio>", Lang.txtBPlayRatio);
                             break;
                         case "Telebet_V2":
+                        case "EasyBet":
                             wTelebetTranDtlRowID = ((Model.CapitalModel)ParamIn).wTelebetTranDtlRowID;
                             UcCustomerVM.wCustCName = ((Model.CapitalModel)ParamIn).wTelbCustomerID;
                             break;

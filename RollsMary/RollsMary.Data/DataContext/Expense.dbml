@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.ExpenseContext" ContextNamespace="RollsMary.Data.DataContext.ExpenseContext" Class="ExpenseDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetProcessBFTran" Method="SetProcessBFTran">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
@@ -604,77 +604,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetExpTranCard" Method="GetExpTranCard">
-    <Parameter Name="mainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pExpCode" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pPrtGrp" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pVoucherNo" Type="System.String" DbType="NVarChar(400)" />
-    <Parameter Name="pRoomNo" Type="System.String" DbType="NVarChar(200)" />
-    <Parameter Name="pExpGroup" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pExpSite" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pCardNo" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pSort" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetExpTranCardResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wShopName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCurCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wExpType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCustName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wVoucherNo" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="wRoomNo" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wExpTypeCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wExpDesc" Type="System.String" DbType="NVarChar(96)" CanBeNull="true" />
-      <Column Name="wUnit" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPrice" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wRoomExpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wRoomBookDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRoomCheckInDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRoomDeptDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRoomCfmCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wVoucherDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wFmDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wToDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wPrtGrp" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wExpGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wExpSite" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wViewGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wCompLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAmountActual_CRM" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wInvoiceDateTime_CRM" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wExtUpdBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wOrgExpDesc" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTotalAmount" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSysTable_ByItemCode_Expense" Method="GetSysTable_ByItemCode_Expense">
     <Parameter Name="pItemCode" Type="System.String" DbType="VarChar(50)" />
     <ElementType Name="GetSysTable_ByItemCode_ExpenseResult">
@@ -796,6 +725,79 @@
     <ElementType Name="GetBFTranOutStandingResult">
       <Column Name="wOutstandAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
       <Column Name="wOutstandAmtHKD" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetExpTranCard" Method="GetExpTranCard">
+    <Parameter Name="mainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pExpCode" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pExpCategory" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pPrtGrp" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pVoucherNo" Type="System.String" DbType="NVarChar(400)" />
+    <Parameter Name="pRoomNo" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="pExpGroup" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pExpSite" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pCardNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pSort" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetExpTranCardResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wShopName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCurCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wExpType" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCustName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wVoucherNo" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="wRoomNo" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wExpTypeCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wExpCategory" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpDesc" Type="System.String" DbType="NVarChar(96)" CanBeNull="true" />
+      <Column Name="wUnit" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPrice" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRoomExpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRoomBookDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRoomCheckInDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRoomDeptDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRoomCfmCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wVoucherDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wFmDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wToDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wPrtGrp" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wExpGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wExpSite" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wViewGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wCompLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAmountActual_CRM" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wInvoiceDateTime_CRM" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wExtUpdBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wOrgExpDesc" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotalAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

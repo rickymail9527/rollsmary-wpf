@@ -20345,6 +20345,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPhilipAmountField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wVietAmountField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -20481,6 +20484,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((this.wPhilipAmountField.Equals(value) != true)) {
                     this.wPhilipAmountField = value;
                     this.RaisePropertyChanged("wPhilipAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wVietAmount {
+            get {
+                return this.wVietAmountField;
+            }
+            set {
+                if ((this.wVietAmountField.Equals(value) != true)) {
+                    this.wVietAmountField = value;
+                    this.RaisePropertyChanged("wVietAmount");
                 }
             }
         }

@@ -2189,7 +2189,11 @@ namespace RollsMary.Core.ViewModel {
                                     }, pMessage.pRtnToken);
                                 }
                             } else {
-                                PopupBaseWindowView_Manual _Popup = new PopupBaseWindowView_Manual();
+                                Window _Popup;
+                                if (pMessage.IsPopupCustomTitleBar)
+                                    _Popup = new PopupBaseCustomWindow();
+                                else
+                                    _Popup = new PopupBaseWindowView_Manual();
                                 Messenger.Default.Send(new PopupBindingMessage() {
                                     pView = _view,
                                     pWindow = _Popup,
@@ -2198,7 +2202,8 @@ namespace RollsMary.Core.ViewModel {
                                     IsPopupButton = pMessage.IsPopupButton,
                                     IsFullScreen = pMessage.IsPopupFullScreen,
                                     pScrollBarVisibility = pMessage.pScrollBarVisibility,
-                                    pActionType = pMessage.pActionType
+                                    pActionType = pMessage.pActionType,
+                                    pTitleBarText = pMessage.pTitleBarText
                                 });
 
                                 for (int i = 2; i <= Application.Current.Windows.Count; i++) {
@@ -2748,10 +2753,16 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnUpdateFunctionMessage(UpdateFunctionMessage pMessage) {
-            GetRoleFunctionListRp _rp = __repository.GetRoleFunctionList(LoginInfo.wUserId);
             List<RoleFunctionModel> _convertList = new List<Share.Models.RoleFunctionModel>();
 
-            _rp.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<RoleFunctionModel>()));
+            if (LoginInfo.wIsOffline) {
+                GetRoleFunctionList_OfflineRp _rp = __repository.GetRoleFunctionList_Offline(LoginInfo.wUserId);
+                _rp.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<RoleFunctionModel>()));
+            } else {
+                GetRoleFunctionListRp _rp = __repository.GetRoleFunctionList(LoginInfo.wUserId);
+                _rp.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<RoleFunctionModel>()));
+            }
+
             LoginInfo.RoleFunctionList = _convertList;
         }
 
@@ -2999,44 +3010,66 @@ namespace RollsMary.Core.ViewModel {
 
         private async void GetCreditControlMessage() {
             Service.CoreRepository _repository = new Service.CoreRepository();
+            bool IsPass = false;
 
-            GetRoleFunctionListRp _rp = await _repository.GetRoleFunctionListAsync(Share.Global.LoginInfo.wUserId);
-            if (_rp.msg == "OK") {
-                if (_rp.wLst != null && _rp.wLst.Where(w => w.wActionType == RoleFunctionActionType.MENU.ToString() && w.wFunctionCd == ViewModelCode.CREDITCONTROLLSTV2.ToString()).ToList().Count() > 0) {
-                    GetCreditControlAppointmentNoticeRp __PopupAppointmentNoticeRp =
-                                await _repository.GetCreditControlAppointmentNotice();
+            if (Share.Global.LoginInfo.wIsOffline) {
+                GetRoleFunctionList_OfflineRp _rp_Offline = await _repository.GetRoleFunctionList_OfflineAsync(Share.Global.LoginInfo.wUserId);
+                if (_rp_Offline.msg == "OK") {
+                    if (_rp_Offline.wLst != null && _rp_Offline.wLst.Where(w => w.wActionType == RoleFunctionActionType.MENU.ToString() && w.wFunctionCd == ViewModelCode.CREDITCONTROLLSTV2.ToString()).ToList().Count() > 0) IsPass = true;
 
-                    if (__PopupAppointmentNoticeRp.msg == "OK") {
-                        if (__PopupAppointmentNoticeRp.wRecordCount > 0) {
-                            var _GridView = new GridView();
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCode") as DataTemplate });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wCName") });
-                            //_GridView.Columns.Add(new GridViewColumn { Header = Lang.wContactDate, DisplayMemberBinding = new Binding("wContactDate") { StringFormat = ConstantString.STR_DATE } });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.wTotalCreditDebit, DisplayMemberBinding = new Binding("wIOUOutstadningTTL") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.global_txtShortenMarker, DisplayMemberBinding = new Binding("wIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.global_txtForeign, DisplayMemberBinding = new Binding("wIOUOutstandingF") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.global_txtOperate, DisplayMemberBinding = new Binding("wIOUOutstandingY") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.wTotalPenalty, DisplayMemberBinding = new Binding("wPenalty") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.txtDayPassed, DisplayMemberBinding = new Binding("wDayPassed") });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.wSolution, CellTemplate = Application.Current.FindResource("Template_Solution") as DataTemplate });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.wResponse, CellTemplate = Application.Current.FindResource("Template_Response") as DataTemplate });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_Remark") as DataTemplate });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.wAppointmentStatus, DisplayMemberBinding = new Binding("wAppointmentStatus") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CreditControlAppointmentStatusLst.Options } });
-                            _GridView.Columns.Add(new GridViewColumn { Header = Lang.wUpdBy, DisplayMemberBinding = new Binding("wUpdByCName") });
-
-                            CreatePopup_List(new PopupListModel() {
-                                pView = _GridView,
-                                pDataSet = new List<object>(__PopupAppointmentNoticeRp.wLst),
-                                pTitle = Lang.txtCreditControlNotice
-                            });
-                        }
-                    } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + __PopupAppointmentNoticeRp.msg);
-                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp_Offline.msg);
                 }
             } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+
+                GetRoleFunctionListRp _rp = await _repository.GetRoleFunctionListAsync(Share.Global.LoginInfo.wUserId);
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst != null && _rp.wLst.Where(w => w.wActionType == RoleFunctionActionType.MENU.ToString() && w.wFunctionCd == ViewModelCode.CREDITCONTROLLSTV2.ToString()).ToList().Count() > 0) IsPass = true;
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
             }
+
+
+            //GetRoleFunctionListRp _rp = await _repository.GetRoleFunctionListAsync(Share.Global.LoginInfo.wUserId);
+            //if (_rp.msg == "OK") {
+            //if (_rp.wLst != null && _rp.wLst.Where(w => w.wActionType == RoleFunctionActionType.MENU.ToString() && w.wFunctionCd == ViewModelCode.CREDITCONTROLLSTV2.ToString()).ToList().Count() > 0) {
+            if (IsPass) {
+                GetCreditControlAppointmentNoticeRp __PopupAppointmentNoticeRp =
+                            await _repository.GetCreditControlAppointmentNotice();
+
+                if (__PopupAppointmentNoticeRp.msg == "OK") {
+                    if (__PopupAppointmentNoticeRp.wRecordCount > 0) {
+                        var _GridView = new GridView();
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCode") as DataTemplate });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wCName") });
+                        //_GridView.Columns.Add(new GridViewColumn { Header = Lang.wContactDate, DisplayMemberBinding = new Binding("wContactDate") { StringFormat = ConstantString.STR_DATE } });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.wTotalCreditDebit, DisplayMemberBinding = new Binding("wIOUOutstadningTTL") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.global_txtShortenMarker, DisplayMemberBinding = new Binding("wIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.global_txtForeign, DisplayMemberBinding = new Binding("wIOUOutstandingF") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.global_txtOperate, DisplayMemberBinding = new Binding("wIOUOutstandingY") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.wTotalPenalty, DisplayMemberBinding = new Binding("wPenalty") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.txtDayPassed, DisplayMemberBinding = new Binding("wDayPassed") });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.wSolution, CellTemplate = Application.Current.FindResource("Template_Solution") as DataTemplate });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.wResponse, CellTemplate = Application.Current.FindResource("Template_Response") as DataTemplate });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_Remark") as DataTemplate });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.wAppointmentStatus, DisplayMemberBinding = new Binding("wAppointmentStatus") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CreditControlAppointmentStatusLst.Options } });
+                        _GridView.Columns.Add(new GridViewColumn { Header = Lang.wUpdBy, DisplayMemberBinding = new Binding("wUpdByCName") });
+
+                        CreatePopup_List(new PopupListModel() {
+                            pView = _GridView,
+                            pDataSet = new List<object>(__PopupAppointmentNoticeRp.wLst),
+                            pTitle = Lang.txtCreditControlNotice
+                        });
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + __PopupAppointmentNoticeRp.msg);
+                }
+            }
+            //} else {
+            //  ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            //}
         }
 
         private async void GetCustomerCountTelebetTran(bool pIsChangeComp = false) {

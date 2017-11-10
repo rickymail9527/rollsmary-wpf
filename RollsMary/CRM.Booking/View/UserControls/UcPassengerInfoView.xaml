@@ -189,7 +189,7 @@
                                         Width="220"
                                         Margin="5,0,0,0"
                                         HorizontalAlignment="Right"
-                                        IsEnabled="{Binding IsEnable}"
+                                        IsEnabled="{Binding IsEnableAmount}"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding PassengerInfoModel.GetPassengerDetailsResult.wAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 </StackPanel>
@@ -202,7 +202,7 @@
                                         Width="220"
                                         Margin="5,0,0,0"
                                         HorizontalAlignment="Right"
-                                        IsEnabled="{Binding IsEnable}"
+                                        IsEnabled="{Binding IsEnableCost}"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding PassengerInfoModel.GetPassengerDetailsResult.wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 </StackPanel>
@@ -289,7 +289,7 @@
                                         IsEnabled="{Binding IsEnablePriceCost}"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding PassengerInfoModel.GetPassengerDetailsResult.wAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                    <TextBlock Style="{StaticResource LabelStyle}">
+                                    <!--<TextBlock Style="{StaticResource LabelStyle}">
                                         <Run Text="{x:Static lang:Lang.wWaitingDepart}" />
                                         <Run Foreground="Red" Text="*" />
                                     </TextBlock>
@@ -297,9 +297,9 @@
                                         Width="220"
                                         Margin="5,0,0,0"
                                         IsChecked="{Binding PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting, Converter={convert:BoolYNConverter}, Mode=TwoWay}"
-                                        IsEnabled="False" />
+                                        IsEnabled="False" />-->
                                 </StackPanel>
-                                <StackPanel Orientation="Horizontal">
+                                <!--<StackPanel Orientation="Horizontal" Visibility="Hidden">
                                     <TextBlock
                                         Style="{StaticResource LabelStyle}"
                                         Text="{x:Static lang:Lang.wValidTill}"
@@ -314,8 +314,8 @@
                                             <basebehav:ClickSelectAllBehavior />
                                         </i:Interaction.Behaviors>
                                     </TextBox>
-                                    <!--<DatePicker SelectedDate="{Binding PassengerInfoModel.GetPassengerDetailsResult.wExpiryDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}, StringFormat=yyyy-MM-dd}" Style="{StaticResource DatePickerStyle}" />-->
-                                </StackPanel>
+                                    --><!--<DatePicker SelectedDate="{Binding PassengerInfoModel.GetPassengerDetailsResult.wExpiryDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}, StringFormat=yyyy-MM-dd}" Style="{StaticResource DatePickerStyle}" />--><!--
+                                </StackPanel>-->
                             </StackPanel>
                         </StackPanel>
                     </DockPanel>

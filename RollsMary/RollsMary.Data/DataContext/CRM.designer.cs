@@ -32,6 +32,12 @@ namespace RollsMary.Data.DataContext.CRMDataContext
     partial void OnCreated();
     #endregion
 		
+		public CRMDataContext() : 
+				base(global::RollsMary.Data.Properties.Settings.Default.CRMConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public CRMDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -217,6 +223,12 @@ namespace RollsMary.Data.DataContext.CRMDataContext
 		private char _wStatus;
 		
 		private int _wSeqNo;
+		
+		private string _wStoreAgentCodeIn;
+		
+		private string _wStoreAgentCodeIn_Display;
+		
+		private decimal _wHandlingFee;
 		
 		private System.DateTime _wCrtDt;
 		
@@ -456,6 +468,54 @@ namespace RollsMary.Data.DataContext.CRMDataContext
 				if ((this._wSeqNo != value))
 				{
 					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wStoreAgentCodeIn
+		{
+			get
+			{
+				return this._wStoreAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wStoreAgentCodeIn != value))
+				{
+					this._wStoreAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreAgentCodeIn_Display", DbType="NVarChar(30)")]
+		public string wStoreAgentCodeIn_Display
+		{
+			get
+			{
+				return this._wStoreAgentCodeIn_Display;
+			}
+			set
+			{
+				if ((this._wStoreAgentCodeIn_Display != value))
+				{
+					this._wStoreAgentCodeIn_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHandlingFee", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wHandlingFee
+		{
+			get
+			{
+				return this._wHandlingFee;
+			}
+			set
+			{
+				if ((this._wHandlingFee != value))
+				{
+					this._wHandlingFee = value;
 				}
 			}
 		}

@@ -2492,6 +2492,9 @@ namespace RollsMary.Store.StoreService {
         private System.DateTime wCurDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wCustCurTableBalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2680,6 +2683,19 @@ namespace RollsMary.Store.StoreService {
                 if ((this.wCurDateTimeField.Equals(value) != true)) {
                     this.wCurDateTimeField = value;
                     this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wCustCurTableBal {
+            get {
+                return this.wCustCurTableBalField;
+            }
+            set {
+                if ((this.wCustCurTableBalField.Equals(value) != true)) {
+                    this.wCustCurTableBalField = value;
+                    this.RaisePropertyChanged("wCustCurTableBal");
                 }
             }
         }

@@ -12,6 +12,10 @@ namespace RollsMary.Core.Service {
 
         GetRoleFunctionListRp GetRoleFunctionList(string bUsrId);
 
+        Task<GetRoleFunctionList_OfflineRp> GetRoleFunctionList_OfflineAsync(string bUsrId);
+
+        GetRoleFunctionList_OfflineRp GetRoleFunctionList_Offline(string bUsrId);
+
         Task<GetFunctionSortRp> GetFunctionSort(long pRowID);
 
         GetLoginInfoRp GetLoginInfo(GetLoginInfoRt pRt);

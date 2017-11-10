@@ -311,11 +311,12 @@ namespace CRM.Booking.ViewModel {
                         }
                         if (ParentBookingType == BookingType.AIRTICKET) {
                             // Added dynamic cancel check out button
-                            var uriSourceWTD = new Uri(@"/RollsMary.Share;Component/Resources/images/waiting_Departure.png", UriKind.Relative);
-                            ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSourceWTD);
-                            LabelExt3 = Lang.Action_WaitingToDepart;
-                            Ext3ActionType = "WAITINGTODEPART";
-                            Set_CommandVisibilty(CommandLst.Ext3Command);
+                            //task：#39114 原來在客人記錄的待飛功能可以remove
+                            //var uriSourceWTD = new Uri(@"/RollsMary.Share;Component/Resources/images/waiting_Departure.png", UriKind.Relative);
+                            //ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSourceWTD);
+                            //LabelExt3 = Lang.Action_WaitingToDepart;
+                            //Ext3ActionType = "WAITINGTODEPART";
+                            //Set_CommandVisibilty(CommandLst.Ext3Command);
                         }
                     } else if (TypeOfBooking == BookingType.HELI) {
                         if (IsChangeOrderVisible) {
@@ -659,23 +660,23 @@ namespace CRM.Booking.ViewModel {
                 case "c":
                     if (TypeOfBooking == BookingType.ROOM) {
                         if (wHasStaffGetKey != 'Y' || IsCounterKeyVisible) {
-                            Run_CounterCollectKeyCommand();
-
-                            LabelExt3 = string.Empty;
-                            var uriSource = new Uri(@"/RollsMary.Share;Component/Resources/images/Collect_Key.png", UriKind.Relative);
-                            ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSource);
-                            LabelExt3 = Lang.Action_ClientCltKey;
-                            Ext3ActionType = "CLIENTCLTKEY";
-                            Set_CommandVisibilty(CommandLst.Ext3Command);
+                            if (Run_CounterCollectKeyCommand()) {
+                                LabelExt3 = string.Empty;
+                                var uriSource = new Uri(@"/RollsMary.Share;Component/Resources/images/Collect_Key.png", UriKind.Relative);
+                                ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSource);
+                                LabelExt3 = Lang.Action_ClientCltKey;
+                                Ext3ActionType = "CLIENTCLTKEY";
+                                Set_CommandVisibilty(CommandLst.Ext3Command);
+                            }
 
                         } else if ((wHasClientGetKey != 'Y' && wHasStaffGetKey == 'Y') || !IsCounterKeyVisible) {
-                            Run_ClientCollectKeyCommand();
-
-                            var uriSource = new Uri(@"/RollsMary.Share;Component/Resources/images/Counter Collected Key.png", UriKind.Relative);
-                            ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSource);
-                            LabelExt3 = Lang.Action_CollectKey;
-                            Ext3ActionType = "COLLECTEDKEY";
-                            Set_CommandVisibilty(CommandLst.Ext3Command);
+                            if (Run_ClientCollectKeyCommand()) {
+                                var uriSource = new Uri(@"/RollsMary.Share;Component/Resources/images/Counter Collected Key.png", UriKind.Relative);
+                                ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSource);
+                                LabelExt3 = Lang.Action_CollectKey;
+                                Ext3ActionType = "COLLECTEDKEY";
+                                Set_CommandVisibilty(CommandLst.Ext3Command);
+                            }
                         }
                     } else if (TypeOfBooking == BookingType.PASSENGER) {
                         Run_WaitingToDepartCommand();
@@ -684,22 +685,22 @@ namespace CRM.Booking.ViewModel {
                 case "ci":
                     if (TypeOfBooking == BookingType.ROOM) {
                         if ((wHasStaffGetKey != 'Y') || (IsCounterKeyVisible)) {
-                            Run_CounterCollectKeyCommand();
-
-                            LabelExt3 = string.Empty;
-                            var uriSource = new Uri(@"/RollsMary.Share;Component/Resources/images/Collect_Key.png", UriKind.Relative);
-                            ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSource);
-                            LabelExt3 = Lang.Action_ClientCltKey;
-                            Ext3ActionType = "CLIENTCLTKEY";
-                            Set_CommandVisibilty(CommandLst.Ext3Command);
+                            if (Run_CounterCollectKeyCommand()) {
+                                LabelExt3 = string.Empty;
+                                var uriSource = new Uri(@"/RollsMary.Share;Component/Resources/images/Collect_Key.png", UriKind.Relative);
+                                ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSource);
+                                LabelExt3 = Lang.Action_ClientCltKey;
+                                Ext3ActionType = "CLIENTCLTKEY";
+                                Set_CommandVisibilty(CommandLst.Ext3Command);
+                            }
                         } else if ((wHasClientGetKey != 'Y' && wHasStaffGetKey == 'Y') || (!IsCounterKeyVisible)) {
-                            Run_ClientCollectKeyCommand();
-
-                            var uriSource = new Uri(@"/RollsMary.Share;Component/Resources/images/Counter Collected Key.png", UriKind.Relative);
-                            ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSource);
-                            LabelExt3 = Lang.Action_CollectKey;
-                            Ext3ActionType = "COLLECTEDKEY";
-                            Set_CommandVisibilty(CommandLst.Ext3Command);
+                            if (Run_ClientCollectKeyCommand()) {
+                                var uriSource = new Uri(@"/RollsMary.Share;Component/Resources/images/Counter Collected Key.png", UriKind.Relative);
+                                ImageSourceExt3 = new System.Windows.Media.Imaging.BitmapImage(uriSource);
+                                LabelExt3 = Lang.Action_CollectKey;
+                                Ext3ActionType = "COLLECTEDKEY";
+                                Set_CommandVisibilty(CommandLst.Ext3Command);
+                            }
                         }
                     }
                     break;
@@ -743,10 +744,12 @@ namespace CRM.Booking.ViewModel {
         public virtual void Run_ChangeCheckInCommand() {
         }
 
-        public virtual void Run_CounterCollectKeyCommand() {
+        public virtual bool Run_CounterCollectKeyCommand() {
+            return true;
         }
 
-        public virtual void Run_ClientCollectKeyCommand() {
+        public virtual bool Run_ClientCollectKeyCommand() {
+            return true;
         }
 
         public virtual void Run_CheckOutCommand() {

@@ -241,7 +241,7 @@ namespace RollsMary.Queue.Helper {
         }
 
         public static bool IsOnlyOpenOneTask(string pQueueType) {
-            if (pQueueType == QueueType.CaliApi || pQueueType == QueueType.SmartApi) {
+            if (pQueueType == QueueType.CaliApi || pQueueType == QueueType.SmartApi||pQueueType== "CRM_TRIP") {
                 return true;
             } else if (pQueueType == QueueType.DBJob_ChipintGrp) {
                 return true;

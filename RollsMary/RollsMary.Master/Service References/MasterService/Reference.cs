@@ -9126,6 +9126,9 @@ namespace RollsMary.Master.MasterService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pTeamRidField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pDeptCode {
             get {
@@ -9173,6 +9176,16 @@ namespace RollsMary.Master.MasterService {
             }
             set {
                 this.pTeamRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                this.pYearMthField = value;
             }
         }
     }

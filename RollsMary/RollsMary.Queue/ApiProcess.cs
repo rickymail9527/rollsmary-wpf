@@ -42,6 +42,10 @@ namespace RollsMary.Queue {
                 CallApi_Sms_UO(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.CRM) {
                 CallApi_CRM(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.MD_Trip_SMS) {
+                CallApi_MD_Trip_SMS(pData, ref _isFind);
+			} else if (pData.wQueueType == QueueType.CRM_TRIP) {
+                CallApi_CRM_Trip(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.UOApp) {
                 CallApi_UOApp(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.SUNApp) {
@@ -549,6 +553,9 @@ namespace RollsMary.Queue {
             CallApi_CRM(pData, ref pIsFind);
             if (pIsFind) return;
 
+            CallApi_MD_Trip_SMS(pData, ref pIsFind);
+            if (pIsFind) return;
+
             CallApi_ApiLogDbJob(pData, ref pIsFind);
             if (pIsFind) return;
 
@@ -609,6 +616,20 @@ namespace RollsMary.Queue {
             if (pData.wSrc == "MARY") {
                 pIsFind = true;
                 ProcessCRM(pData);
+            }
+        }
+
+        private void CallApi_MD_Trip_SMS(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wSrc == "MARY") {
+                pIsFind = true;
+                ProcessSunPeopleSMS(pData);
+            }
+        }
+
+        private void  CallApi_CRM_Trip(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wQueueType == "CRM_TRIP") {
+                pIsFind = true;
+                ProcessCRMTrip(pData);
             }
         }
 

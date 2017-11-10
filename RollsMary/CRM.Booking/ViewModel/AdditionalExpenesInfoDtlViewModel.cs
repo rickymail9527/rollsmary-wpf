@@ -969,21 +969,15 @@ namespace CRM.Booking.ViewModel {
                 } else if (ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.txtDebitDate)));
                     return false;
+                } else if ((!((!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) : 0) > 0) && ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.wTravelPackage)));
+                    return false;
                 }
 
                 if (!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DeptFollwedCdText)) {
                     if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst.Count > 0) {
                         if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst.Where(obj => obj.Title.ToString() == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DeptFollwedCdText.ToString()).FirstOrDefault() == null) {
                             ShowMessage(DialogType.Caution, string.Format(Lang.msgDeptFollwedError));
-                            return false;
-                        }
-                    }
-                }
-
-                if (!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollwedText)) {
-                    if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollLst.Count > 0) {
-                        if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollLst.Where(obj => obj.wCName.ToString() == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollwedText.ToString()).FirstOrDefault() == null) {
-                            ShowMessage(DialogType.Caution, string.Format(Lang.msgStaffFollwedError));
                             return false;
                         }
                     }
@@ -1022,12 +1016,13 @@ namespace CRM.Booking.ViewModel {
             ActionAdditionalExpensesResultData.pBookingResult.wReqDepartment = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepartmentRequested;
 
             ActionAdditionalExpensesResultData.pBookingResult.wReqUserRid = 0;
-            if ((!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested)) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
-                string staffSelected = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.cmbStaffReqText;
-                GetUsers_ByDeptResult staff = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.FirstOrDefault(obj => obj.wCName == staffSelected);
-                if (staff != null)
-                    ActionAdditionalExpensesResultData.pBookingResult.wReqUserRid = Convert.ToInt64(staff.RowID);
-            }
+            //if ((!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested)) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
+            //    string staffSelected = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.cmbStaffReqText;
+            //    GetUsers_ByDeptResult staff = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.FirstOrDefault(obj => obj.wCName == staffSelected);
+            //    if (staff != null)
+            //        ActionAdditionalExpensesResultData.pBookingResult.wReqUserRid = Convert.ToInt64(staff.RowID);
+            //}
+            ActionAdditionalExpensesResultData.pBookingResult.wReqUserRid = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested == "" ? 0 : Convert.ToInt64(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested);
 
             ActionAdditionalExpensesResultData.pBookingResult.wAsstBooker = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText;
             ActionAdditionalExpensesResultData.pBookingResult.wAssBookerTel = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn;
@@ -1053,6 +1048,7 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
+            ActionAdditionalExpensesResultData.pBookingResult.wUseTravelPkg = ((ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N';
             ActionAdditionalExpensesResultData.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) || !ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid);
             ActionAdditionalExpensesResultData.pBookingResult.wEventCodeRid = ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid == 0 ? 0 : ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid;
 
@@ -1277,6 +1273,7 @@ namespace CRM.Booking.ViewModel {
                 ActionAdditionalExpensesResultData.pBookingResult.wCancelReasonCd = BookingResultData.wCancelReasonCd;
 
                 //Assign Travel Package Id
+                ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage = BookingResultData.wUseTravelPkg == 'Y' ? true : false;
                 ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid = BookingResultData.wTravePkgRid.ToString();
                 ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid = BookingResultData.wEventCodeRid;
                 if (ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst != null && ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst.Count > 0 && ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid > 0) {
@@ -2309,6 +2306,7 @@ namespace CRM.Booking.ViewModel {
                 wAsstBooker = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText,
                 wAssBookerTel = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn,
                 wDepositAmt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt,
+                wUseTravelPkg = ((ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N',
                 wTravePkgRid = (string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) || !ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid),
                 wEventCodeRid = ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid,
                 wDeptFollwedCd = string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDeptFollwedCd) ? string.Empty : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDeptFollwedCd,
@@ -2319,13 +2317,14 @@ namespace CRM.Booking.ViewModel {
                 wGiftReasonCd = string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.SelectedGiftReasonCd) ? string.Empty : ucAdditionalExpensesDtlVM.SelectedGiftReasonCd,
             };
 
-            if ((!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested)) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
-                string staffSelected = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.cmbStaffReqText;
-                GetUsers_ByDeptResult staff = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.FirstOrDefault(obj => obj.wCName == staffSelected);
-                if (staff != null)
-                    actionBooking.pBookingResult.wReqUserRid = Convert.ToInt64(staff.RowID);
-            }
+            //if ((!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested)) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
+            //    string staffSelected = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.cmbStaffReqText;
+            //    GetUsers_ByDeptResult staff = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.FirstOrDefault(obj => obj.wCName == staffSelected);
+            //    if (staff != null)
+            //        actionBooking.pBookingResult.wReqUserRid = Convert.ToInt64(staff.RowID);
+            //}
 
+            actionBooking.pBookingResult.wReqUserRid = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested == "" ? 0 : Convert.ToInt64(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wStaffRequested);
             actionBooking.pAdditionalExpenses = new GetAdditionalExpenseResult {
                 RowID = -1,
                 wBookingRid = ucAdditionalExpensesDtlVM?.AdditionalExpensesModel?.pAdditionalExpensesDetails?.wBookingId ?? -1,

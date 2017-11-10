@@ -277,6 +277,14 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <GridViewColumn Header="{x:Static lang:Lang.wAuthorizer_CRM}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wAuthorizer_CRM}" MaxWidth="120"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
                         <GridViewColumn Header="{x:Static lang:Lang.wShopName}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

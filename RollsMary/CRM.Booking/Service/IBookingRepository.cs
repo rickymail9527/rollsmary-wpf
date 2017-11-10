@@ -690,5 +690,51 @@ namespace CRM.Booking.Service {
         GetAssignedRoomTaskSheetLstRp GetAssignedRoomTaskSheetLst(GetAssignedRoomTaskSheetLstRt pRt);
 
         GetHotelCheckInLstByHotelChangeRidRp GetHotelCheckInLstByHotelChangeRid(GetHotelCheckInLstByHotelChangeRidRt pRt);
+
+        #region Cash Transfer
+        GetCashTransferRp GetCashTransfer(GetCashTransferRt pRt);
+
+        GetCashTransferLstRp GetCashTransferLst(GetCashTransferLstRt pRt);
+
+        SetCashTransferRp SetCashTransfer(SetCashTransferRt pRt);
+
+        GetCashTransferDtlRp GetCashTransferDtl(GetCashTransferDtlRt pRt);
+
+        GetCashTransferDtlLstRp GetCashTransferDtlLst(GetCashTransferDtlLstRt pRt);
+
+        SetCashTransferDtlRp SetCashTransferDtl(SetCashTransferDtlRt pRt);
+
+        GetBookingByCashTransferRp GetBookingByCashTransfer(GetBookingByCashTransferRt pRt);
+
+        GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt);
+
+        ActionCashTransferRp ActionCashTransfer(ActionCashTransferRt pRt);
+
+        Task<GetCashTransferRp> GetCashTransferAsync(GetCashTransferRt pRt);
+
+        Task<GetCashTransferLstRp> GetCashTransferLstAsync(GetCashTransferLstRt pRt);
+
+        Task<SetCashTransferRp> SetCashTransferAsync(SetCashTransferRt pRt);
+
+        Task<GetCashTransferDtlRp> GetCashTransferDtlAsync(GetCashTransferDtlRt pRt);
+
+        Task<GetCashTransferDtlLstRp> GetCashTransferDtlLstAsync(GetCashTransferDtlLstRt pRt);
+
+        Task<SetCashTransferDtlRp> SetCashTransferDtlAsync(SetCashTransferDtlRt pRt);
+
+        Task<GetBookingByCashTransferRp> GetBookingByCashTransferAsync(GetBookingByCashTransferRt pRt);
+
+        Task<ActionCashTransferRp> ActionCashTransferAsync(ActionCashTransferRt pRt);
+
+        Task<GetCashTransferLst_UserControlRp> GetCashTransferLst_UserControlAsync(GetCashTransferLst_UserControlRt pRt);
+        #endregion Cash Transfer
+
+        #region TravelPackageTypeLst
+
+        Task<GetTravelPackageTypeLstRp> GetTravelPackageTypeLstAsync(GetTravelPackageTypeLstRt GetTravelPackageTypeRt);
+
+        GetTravelPackageTypeLstRp GetTravelPackageTypeLst(GetTravelPackageTypeLstRt GetTravelPackageTypeRt);
+
+        #endregion 
     }
 }

@@ -10,6 +10,7 @@ namespace RollsMary.Share.Models {
         public int? errCd { get; set; }
         public string errMsg { get; set; }
         public decimal? agentTotCustCurTableBal { get; set; }
+        public decimal? custCurTableBal { get; set; }
 
         public SCMv2APIRespModel() {
             memberSessionId = -1;
@@ -18,6 +19,7 @@ namespace RollsMary.Share.Models {
             errCd = -1;
             errMsg = "";
             agentTotCustCurTableBal = 0;
+            custCurTableBal = 0;
         }
 
 

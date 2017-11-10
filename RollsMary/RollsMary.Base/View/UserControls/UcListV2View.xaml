@@ -7,6 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:Behaviors="clr-namespace:RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
     d:DesignHeight="30"
@@ -122,7 +123,7 @@
                         </TextBlock>
                     </StackPanel>
 
-                    <Button Style="{StaticResource ButtonStyle_ListView_DownLogo}" DockPanel.Dock="Right"  >
+                    <Button Style="{StaticResource ButtonStyle_ListView_DownLogo}" DockPanel.Dock="Right"  Click="Button_Click" >
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="GotFocus">
                                 <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Btn_GotFocus" />
@@ -142,8 +143,20 @@
              
                 <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="100" 
                           Background="White">
+                    <!--<i:Interaction.Triggers>
+                        <i:EventTrigger EventName="GotFocus">
+                            <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_GotFocus" />
+                        </i:EventTrigger>
+                        <i:EventTrigger EventName="LostFocus">
+                            <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_LostFocus" />
+                        </i:EventTrigger>
 
-                    <ItemsControl ItemsSource="{Binding ItemList}" Background="White">
+                    </i:Interaction.Triggers>-->
+
+                    <ItemsControl ItemsSource="{Binding ItemList}" Background="White" x:Uid="UCItemList" x:Name="UCItemList" >
+                       
+
+
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="GotFocus">
                                 <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_GotFocus" />
@@ -160,7 +173,18 @@
                             Content="{Binding Title}"
                             IsChecked="{Binding IsSelected, Mode=TwoWay}"
                             Style="{StaticResource CheckBoxTextStyle}"
-                            Visibility="{Binding IsEnabled, Mode=TwoWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            Visibility="{Binding IsEnabled, Mode=TwoWay, Converter={StaticResource BoolToVisibilityConverter}}" >
+                                    <!--<i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_GotFocus" />
+                                        </i:EventTrigger>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_LostFocus" />
+                                        </i:EventTrigger>
+
+                                    </i:Interaction.Triggers>-->
+
+                                </CheckBox>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

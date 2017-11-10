@@ -317,7 +317,7 @@ namespace CRM.Master.ViewModel {
             wUpdBy = base.UpdateUserRid ?? 0,
             wUpdDt = DateTime.Now,
         });
-                
+
                 SetHotelRt rt = new SetHotelRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
@@ -343,7 +343,11 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareHotelSetting();
             }
-            return base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
 

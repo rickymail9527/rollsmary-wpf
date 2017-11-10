@@ -67988,6 +67988,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wAmountActual_CRMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthorizer_CRMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -68365,6 +68368,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wAmountActual_CRMField.Equals(value) != true)) {
                     this.wAmountActual_CRMField = value;
                     this.RaisePropertyChanged("wAmountActual_CRM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthorizer_CRM {
+            get {
+                return this.wAuthorizer_CRMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthorizer_CRMField, value) != true)) {
+                    this.wAuthorizer_CRMField = value;
+                    this.RaisePropertyChanged("wAuthorizer_CRM");
                 }
             }
         }

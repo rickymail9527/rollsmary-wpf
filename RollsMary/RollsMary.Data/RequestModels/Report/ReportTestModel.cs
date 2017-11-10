@@ -146,6 +146,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pMType { get; set; }
         public string pUsrCName { get; set; }
         public string pReject { get; set; }
+        public char pRejectChar { get; set; }
         public DateTime? pStartDate { get; set; }
         public DateTime? pEndDate { get; set; }
         public char pShowConfirmed { get; set; }

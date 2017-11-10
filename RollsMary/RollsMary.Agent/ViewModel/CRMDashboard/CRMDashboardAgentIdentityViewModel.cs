@@ -1287,6 +1287,9 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     }
 
                     break;
+                case "AGENTDTL":
+                    CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    break;
             }
         }
 
@@ -2054,7 +2057,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 bActionType = ActionType.EDIT,
                 Key = _helpKey,
                 UpLvlAgentCodeIn = obj.wUpLvlAgentCodeIn
-            }, ViewModelCode.AGENTLST);
+            }, ViewModelCode.AGENTDTL);
         }
 
         private void EditPrefrenceData(object pRecord) {

@@ -5,13 +5,13 @@
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:editors="http://wpfcontrols.com/"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:providers="clr-namespace:CRM.Share.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     MinHeight="250">
@@ -204,15 +204,15 @@
                                     <StackPanel
                                         Margin="0,0,0,5"
                                         IsEnabled="{Binding IsActive}"
-                                        Visibility="{Binding IsShow}"
-                                        Orientation="Horizontal">
+                                        Orientation="Horizontal"
+                                        Visibility="{Binding IsShow}">
                                         <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
                                     </StackPanel>
                                     <StackPanel
                                         Margin="0,0,0,5"
                                         IsEnabled="{Binding IsActive}"
                                         Orientation="Horizontal"
-                                         Visibility="{Binding IsShow}">
+                                        Visibility="{Binding IsShow}">
                                         <CheckBox Margin="120,0,2,0" IsChecked="{Binding TaskSheetResultData.wIsInhouse, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" />
                                         <TextBlock
                                             Margin="0,5,0,5"
@@ -225,7 +225,7 @@
                                         Margin="0,0,0,5"
                                         IsEnabled="{Binding IsActive}"
                                         Orientation="Horizontal"
-                                         Visibility="{Binding IsShow}">
+                                        Visibility="{Binding IsShow}">
                                         <TextBlock Style="{StaticResource LabelStyle}">
                                             <Run Text="{x:Static lang:Lang.txtTaskContent}" />
                                         </TextBlock>
@@ -272,20 +272,7 @@
                                             SelectedValue="{Binding TaskSheetResultData.wTaskSheetStatus}"
                                             SelectedValuePath="Key" />
                                     </StackPanel>
-                                    <StackPanel
-                                        Margin="0,0,0,5"
-                                        IsEnabled="{Binding IsActive}"
-                                        Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource LabelStyle}">
-                                            <Run Text="{x:Static lang:Lang.wStatus}" />
-                                        </TextBlock>
-                                        <ComboBox
-                                            Margin="2,3"
-                                            DisplayMemberPath="Title"
-                                            ItemsSource="{x:Static opt:CRMStatusOptionLst.Options}"
-                                            SelectedValue="{Binding TaskSheetResultData.wStatus}"
-                                            SelectedValuePath="Key" />
-                                    </StackPanel>
+
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <StackPanel.Style>
                                             <Style TargetType="{x:Type StackPanel}">

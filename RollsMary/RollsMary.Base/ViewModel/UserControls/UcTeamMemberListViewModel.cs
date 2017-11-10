@@ -1,0 +1,113 @@
+﻿using RollsMary.Base.BaseService;
+using RollsMary.Base.Service;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace RollsMary.Base.ViewModel.UserControls {
+    public class UcTeamMemberListViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+
+        public override void Cleanup() {
+
+            base.Cleanup();
+
+            /*****一定要加***********************************/
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcTeamMemberListViewModel>(TypeKey);
+            /************************************************/
+        }
+
+
+        private BaseRepository __repository = new BaseRepository();
+
+
+        public UcTeamMemberListViewModel() {
+
+
+            //ShowFilterCommand = new RelayCommand(ShowFilter);
+
+
+        }
+
+        private string _wTitle;
+        public string wTitle {
+            get { return _wTitle; }
+            set {
+                Set(() => wTitle, ref _wTitle, value);
+
+            }
+        }
+
+
+
+        private GetMDTeamAnalysisRt _GetMDTeamAnalysisRt;
+        public GetMDTeamAnalysisRt GetMDTeamAnalysisRt {
+            get { return _GetMDTeamAnalysisRt; }
+            set {
+                Set(() => GetMDTeamAnalysisRt, ref _GetMDTeamAnalysisRt, value);
+                Loadata(_GetMDTeamAnalysisRt);
+            }
+        }
+
+
+        private List<GetMDTeamAnalysisResult> _GetMDTeamAnalysisLst;
+        public List<GetMDTeamAnalysisResult> GetMDTeamAnalysisLst {
+            get { return _GetMDTeamAnalysisLst; }
+            set {
+                Set(() => GetMDTeamAnalysisLst, ref _GetMDTeamAnalysisLst, value);
+
+            }
+        }
+
+        public override void Set_ViewModel() {
+            FunctionCd = ViewModelCode.UCCAPTIALROLLDTL;
+
+            base.Set_ViewModel();
+        }
+
+
+        public override void Preload() {
+
+            //if (ParamIn.bData != null) {
+            //    wTranNo = ParamIn.bData as string;
+            //}
+
+            base.Preload();
+        }
+
+
+        private async void Loadata(GetMDTeamAnalysisRt pRt) {
+
+            wTitle = Lang.txtMemberList;
+
+
+            try {
+                this.IsBusy = true;
+                GetMDTeamAnalysisRp _u = await __repository.GetMDTeamAnalysis(pRt);
+
+                if (_u.msg == "OK") {
+                    if (_u.wLst != null && _u.wRecordCount > 0) {
+
+                        wTitle = wTitle + " (" + (_u.wRecordCount - 1).ToString() + ")";
+                        GetMDTeamAnalysisLst = _u.wLst.ToList();
+
+                    } else {
+
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+
+
+        }
+
+
+
+
+    }
+}

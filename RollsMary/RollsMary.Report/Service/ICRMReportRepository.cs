@@ -9,5 +9,7 @@ namespace RollsMary.Report.Service {
         Task<GetFilterParamLstRp> GetFilterParamLst(string pFunctionCd);
         Task<GetAccessTokenRp> GetAccessToken(string pParam);
         Task<GetExcelReportRp> GetExcelReport(string pToken);
+        GetServiceCounter_ReportRp GetServiceCounter(GetServiceCounterRt pRt);
+
     }
 }

@@ -342,5 +342,11 @@ namespace CRM.Master.Service {
 
         GetHotelRequestDtlByRidRp GetHotelRequestDtlByRid(GetHotelRequestDtlByRidRt pRt);
         #endregion
+
+        #region TravelPackageType
+        Task<GetTravelPackageTypeRp> GetTravelPackageTypeAsync(GetTravelPackageTypeRt GetSpaDetailRt);
+        GetTravelPackageTypeRp GetTravelPackageType(GetTravelPackageTypeRt GetSpaDetailRt);
+        SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType pType);
+        #endregion
     }
 }

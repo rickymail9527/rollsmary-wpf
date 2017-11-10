@@ -274,7 +274,13 @@ namespace RollsMary.Base.Service {
         Task<GetMDAgentTransferList_MDDRp> GetMDAgentTransferList_MDD(GetMDAgentSearchRt pRt);
         Task<GetAgentTripListByRollInTimeRp> GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt);
         Task<GetMDAgentTripList_MonthSchedule_MDDRp> GetMDAgentTripList_MonthSchedule_MDD(GetMDAgentTripList_MonthSchedule_MDDRt pRt);
-		
-		Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt);
+
+        Task<GetMDAgentTripList_Month_MDDRp> GetMDAgentTripList_Month_MDD(GetMDAgentTripList_Month_MDDRt pRt);
+        Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDD(GetTeamMemberList_MDDRt pRt);
+        Task<GetMDTeamAnalysisRp> GetMDTeamAnalysis(GetMDTeamAnalysisRt pRt);
+
+        Task<GetMDAgentTripDtlList_Month_MDDRp> GetMDAgentTripDtlList_Month_MDD(GetMDAgentTripDtlList_Month_MDDRt pRt);
+        Task<GetDocumentLstByRefRIDRp> GetDocumentLstByRefRID(GetDocumentLstByRefRIDRt pRt);
+
     }
 }

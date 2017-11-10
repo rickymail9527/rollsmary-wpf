@@ -1154,6 +1154,12 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => ShowSpecialAcct, ref __showSpecialAcct, value); }
         }
 
+        private bool __showHighlyValued;
+        public bool ShowHighlyValued {
+            get { return __showHighlyValued; }
+            set { Set(() => ShowHighlyValued, ref __showHighlyValued, value); }
+        }
+
         //IsBusy
 
         private bool __IsCompAllStatusBusy = false;
@@ -3439,21 +3445,23 @@ namespace RollsMary.Agent.ViewModel {
                 _helpKey = "EditStore";
             }
             if (obj.wAuthIdentity == "MDBOSS") {
-                Check_ActionCodeProcess("MDEDIT", new EditAgentMessage() {
+                Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new EditAgentMessage() {
                     RowId = obj.RowID,
                     pActionType = 'U',
-                    bActionType = ActionType.EDIT,
+                    bActionType = ActionType.UPDATE,
                     Key = _helpKey,
+                    bData = "MDEDIT_Auth",
                     UpLvlAgentCodeIn = obj.wUpLvlAgentCodeIn
-                }, ViewModelCode.AGENTLST);
+                }, ViewModelCode.AGENT_SUMMARY);
             } else {
-                Check_ActionCodeProcess("EDIT", new EditAgentMessage() {
+                Check_ActionCodeProcess(ActionType.EDIT.ToString(), new EditAgentMessage() {
                     RowId = obj.RowID,
                     pActionType = 'U',
-                    bActionType = ActionType.EDIT,
+                    bActionType = ActionType.UPDATE,
                     Key = _helpKey,
+                    bData = "EDIT_Auth",
                     UpLvlAgentCodeIn = obj.wUpLvlAgentCodeIn
-                }, ViewModelCode.AGENTLST);
+                }, ViewModelCode.AGENTDTL);
             }
         }
 
@@ -3692,13 +3700,17 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnAuthCommand() {
-            CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
-                IVRType = IVRType.CHECKING_PWD,
-                pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                pUpLvlAgentCodeIn = AgentSummaryData.wUpLvlAgentCodeIn,
-                pType = AgentSummaryData.wType
-            });
+            SearchStr = "CheckIVR";
+            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
+
+                bActionType = ActionType.UPDATE,
+                bData = "CheckIVR"
+
+            }, ViewModelCode.AGENT_SUMMARY);
+            SearchStr = "";
         }
+
+
 
         private void OnShowIVRStatusCommand() {
             IsActivated = !IsActivated;
@@ -3719,9 +3731,8 @@ namespace RollsMary.Agent.ViewModel {
             Check_ActionCodeProcess(ActionType.EDIT.ToString(), new EditAgentMessage() {
                 RowId = _data.RowID,
                 pActionType = 'U',
-                bActionType = ActionType.EDIT,
-                Key = "EditAgent"
-            }, ViewModelCode.AGENTLST);
+                bActionType = ActionType.EDIT
+            }, ViewModelCode.AGENTDTL);
         }
 
         private void OnEditAgentExtCommand() {
@@ -4060,6 +4071,23 @@ namespace RollsMary.Agent.ViewModel {
                         else if (pParam.bType == "ShowTelNoColumn") VisTelNoColumn = true;
                     }
 
+
+                    if (pActionType == "UPDATE")
+                        if ((string)pParam.bData == "CheckIVR") {
+                            CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
+                                IVRType = IVRType.CHECKING_PWD,
+                                pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                                pUpLvlAgentCodeIn = AgentSummaryData.wUpLvlAgentCodeIn,
+                                pType = AgentSummaryData.wType
+                            });
+                        } else if ((string)pParam.bData == "MDEDIT_Auth") {
+                            CreatePage(typeof(AgentDtlMDBossView).Module.Name, typeof(AgentDtlMDBossView).FullName, "AGENT_SUMMARY", pParam, pParam.bActionType);
+                        }
+
+
+                    break;
+                case "AGENTDTL":
+                    CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
                     break;
             }
         }
@@ -8680,6 +8708,7 @@ namespace RollsMary.Agent.ViewModel {
 
                     ShowCelebrity = AgentIdentityLstData.Where(m => m.wType == "CELEBRITY").Any();
                     ShowSpecialAcct = AgentIdentityLstData.Where(m => m.wType == "SPECIAL_ACCT").Any();
+                    ShowHighlyValued = AgentIdentityLstData.Where(m => m.wType == "HIGHLY_VALUED").Any();
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);

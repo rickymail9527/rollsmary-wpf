@@ -12,6 +12,7 @@
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:providers="clr-namespace:CRM.Booking.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     Width="1200"
     MaxWidth="1200"
@@ -405,7 +406,7 @@
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBox
-                                                                Width="30"
+                                                                MinWidth="30"
                                                                 IsEnabled="{Binding IsCostEnable}"
                                                                 Style="{StaticResource TextBoxStyle_Text}"
                                                                 Text="{Binding wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
@@ -424,7 +425,7 @@
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBox
-                                                                Width="30"
+                                                                MinWidth="30"
                                                                 IsEnabled="{Binding IsCostAndPriceEnable}"
                                                                 Style="{StaticResource TextBoxStyle_Text}"
                                                                 Text="{Binding wAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
@@ -443,7 +444,7 @@
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBox
-                                                                Width="30"
+                                                                MinWidth="30"
                                                                 IsEnabled="{Binding IsQuantityEnable}"
                                                                 Style="{StaticResource TextBoxStyle_Text}"
                                                                 Text="{Binding wQuantity, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
@@ -592,6 +593,17 @@
                                 </StackPanel>
                             </StackPanel>
                         </StackPanel>
+                    </DockPanel>
+
+                    <!--  Cash Transfer  -->
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsAdditionalEnable}">
+                        <ucBooking:UcCashTransferView
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch"
+                            DataContext="{Binding UcCashTransferVM}" />
                     </DockPanel>
 
                     <!--  Voucher List  -->

@@ -115,13 +115,13 @@ namespace RollsMary.TeleBet.ViewModel {
             set { Set(() => TelebetTranLstResult, ref _TelebetTranLstResult, value); }
         }
 
-        private ObservableCollection<GetTelebetTranDtlLst_TelebetResult> _TelebetTranDtlLstResult;
-        public ObservableCollection<GetTelebetTranDtlLst_TelebetResult> TelebetTranDtlLstResult {
+        private ObservableCollection<GetTelebetTranDtlLst_ByRowIDResult> _TelebetTranDtlLstResult;
+        public ObservableCollection<GetTelebetTranDtlLst_ByRowIDResult> TelebetTranDtlLstResult {
             get { return _TelebetTranDtlLstResult; }
             set { Set(() => TelebetTranDtlLstResult, ref _TelebetTranDtlLstResult, value); }
         }
-        private List<GetTelebetTranDtlLst_TelebetResult> _DisplayTelebetTranDtlLstResult;
-        public List<GetTelebetTranDtlLst_TelebetResult> DisplayTelebetTranDtlLstResult {
+        private List<GetTelebetTranDtlLst_ByRowIDResult> _DisplayTelebetTranDtlLstResult;
+        public List<GetTelebetTranDtlLst_ByRowIDResult> DisplayTelebetTranDtlLstResult {
             get { return _DisplayTelebetTranDtlLstResult; }
             set { Set(() => DisplayTelebetTranDtlLstResult, ref _DisplayTelebetTranDtlLstResult, value); }
         }
@@ -135,8 +135,14 @@ namespace RollsMary.TeleBet.ViewModel {
         private decimal _wTotCapital;
         public decimal wTotCapital { get { return _wTotCapital; } set { Set(() => wTotCapital, ref _wTotCapital, value); } }
 
+        private decimal _wCustCurTableBal;
+        public decimal wCustCurTableBal { get { return _wCustCurTableBal; } set { Set(() => wCustCurTableBal, ref _wCustCurTableBal, value); } }
+
         private decimal _wTotRolling;
         public decimal wTotRolling { get { return _wTotRolling; } set { Set(() => wTotRolling, ref _wTotRolling, value); } }
+
+        private decimal _wTotFundOut;
+        public decimal wTotFundOut { get { return _wTotFundOut; } set { Set(() => wTotFundOut, ref _wTotFundOut, value); } }
 
         private decimal _wTotWinLoss;
         public decimal wTotWinLoss { get { return _wTotWinLoss; } set { Set(() => wTotWinLoss, ref _wTotWinLoss, value); } }
@@ -229,7 +235,7 @@ namespace RollsMary.TeleBet.ViewModel {
         public ICommand RetryFundOutCommand {
             get {
                 if (_RetryFundOutCommand == null) {
-                    _RetryFundOutCommand = new RelayCommand<GetTelebetTranDtlLst_TelebetResult>(OnRetryFundOutCommand);
+                    _RetryFundOutCommand = new RelayCommand<GetTelebetTranDtlLst_ByRowIDResult>(OnRetryFundOutCommand);
                 }
                 return _RetryFundOutCommand;
             }
@@ -272,15 +278,16 @@ namespace RollsMary.TeleBet.ViewModel {
             ModuleTitle = Lang.typeTELEBETTRANLST_Core;
             TitleName = Lang.typeTELEBETTRANLST_Core;
             _TelbAcctVer = 2;
+            IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
             base.Set_ViewModel();
         }
 
         public override void Preload() {
-            IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
             HideColumns = (IsEastBetNewFlow == "Y" ? "0,1,2,18" : "3,4,11,19");
             if (((ModelBase)ParamIn).bRefNo == "MAINPAGE") {
                 _spvm.UcList1VM.SelectedItem = _spvm.UcList1VM.ItemList.Where(x => x.Key == (IsEastBetNewFlow == "Y" ? "208" : "8")).FirstOrDefault();
                 _spvm.wCheckBox1 = "Y";
+                _spvm.UcDateTimePeriodVM.wDateShift = "";
             }
 
             Run_Base_Command(CommandLst.SearchCommand);
@@ -332,8 +339,10 @@ namespace RollsMary.TeleBet.ViewModel {
                 if (TelebetTranDtlLstResult != null) {
                     TelebetTranDtlLstResult.Clear();
                 }
-                if (DisplayTelebetTranDtlLstResult != null)
-                    DisplayTelebetTranDtlLstResult.Clear();
+                if (DisplayTelebetTranDtlLstResult != null) {
+                    DisplayTelebetTranDtlLstResult = null;
+                    RaisePropertyChanged("DisplayTelebetTranDtlLstResult");
+                }
                 SelectedTelbTranResult = null;
                 GetTelebetTranLst_TelebetRt pRt = new GetTelebetTranLst_TelebetRt();
                 pRt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
@@ -375,28 +384,19 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
-        private async void LoadDtlData() {
+        private void LoadDtlData(long pRowID) {
             try {
                 IsDtlBusy = true;
-                int _sessionID = 0;
-                Int32.TryParse(_spvm.wText3, out _sessionID);
-                GetTelebetTranLst_TelebetRt pRt = new GetTelebetTranLst_TelebetRt();
-                pRt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
-                pRt.pCompNo = 0;// _spvm.UcCompanyVM.wCompNo;
-                pRt.pCageCodeIn = "";// _spvm.UcCompanyVM.wCageCodeIn;
-                pRt.pStatus = string.IsNullOrEmpty(_spvm.UcList2VM.SelectedItem.Key) ? "" : _spvm.UcList2VM.SelectedItem.Key;
-                pRt.pCustCName = _spvm.wText1;
-                pRt.pTelbCustomerID = _spvm.wText2;
-                pRt.pLocation = "";// _spvm.UcCompanyVM.wLocation;
-                pRt.pSessionID = _sessionID;
-                pRt.pFmDate = _spvm.UcDateTimePeriodVM.wFmDateTime;
-                pRt.pToDate = _spvm.UcDateTimePeriodVM.wToDateTime;
 
-                GetTelebetTranDtlLst_TelebetRp _rp = new GetTelebetTranDtlLst_TelebetRp();
-                _rp = await _repository.GetTelebetTranDtlLst_Telebet(pRt);
+                GetTelebetTranDtlLst_ByRowIDRt pRt = new GetTelebetTranDtlLst_ByRowIDRt();
+                pRt.pRowID = pRowID;
+
+
+                GetTelebetTranDtlLst_ByRowIDRp _rp = new GetTelebetTranDtlLst_ByRowIDRp();
+                _rp = _repository.GetTelebetTranDtlLst_ByRowID(pRt);
 
                 if (_rp.wRecordCount > 0 && _rp.msg == "OK") {
-                    TelebetTranDtlLstResult = new ObservableCollection<GetTelebetTranDtlLst_TelebetResult>(_rp.wLst);
+                    TelebetTranDtlLstResult = new ObservableCollection<GetTelebetTranDtlLst_ByRowIDResult>(_rp.wLst);
                     //_UcPagerVM.RecordCount = TelebetTranDtlLstResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 } else {
                     if (TelebetTranDtlLstResult != null) {
@@ -417,10 +417,13 @@ namespace RollsMary.TeleBet.ViewModel {
         private void LoadCustomerTelebetBuyChipLog(GetTelebetTranLst_TelebetResult pData) {
             try {
                 if (pData != null) {
+                    LoadDtlData(pData.RowID);
                     SelectedTelbTranResult = pData;
-                    wTotCapital = pData.wTotCapital ?? 0;
+                    wTotCapital = pData.wTotCapital;
                     wTotRolling = pData.wTotRolling ?? 0;
-                    wTotWinLoss = pData.wTotWinLoss ?? 0;
+                    wTotWinLoss = pData.wTotWinLoss;
+                    wCustCurTableBal = pData.wCustCurTableBal ?? 0;
+                    wTotFundOut = pData.wTotFundOut ?? 0;
 
                     IsDtlBusy = true;
                     //GetByRowIdRt pRt = new GetByRowIdRt();
@@ -443,7 +446,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     case "PageNum":
                     case "PageSize":
                         LoadData();
-                        LoadDtlData();
+                        //LoadDtlData();
                         break;
                 }
             }
@@ -489,25 +492,27 @@ namespace RollsMary.TeleBet.ViewModel {
             }
             if (_v2RespModel.errCd == 0) {
                 LoadData();
-                LoadDtlData();
+                //LoadDtlData();
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _v2RespModel.errMsg);
             }
         }
 
-        private async void OnRetryFundOutCommand(GetTelebetTranDtlLst_TelebetResult pData) {
+        private async void OnRetryFundOutCommand(GetTelebetTranDtlLst_ByRowIDResult pData) {
             SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
 
             if (pData.wVisRetryFundOutProcess == "Y") {
 
-                PreFundOutCompleteRt pRt = new PreFundOutCompleteRt() { pSessionID = pData.wSessionID, pGuid = pData.wGuid };
+                PreFundOutCompleteRt pRt = new PreFundOutCompleteRt() { pSessionID = pData.wSessionID ?? 0, pGuid = pData.wGuid };
 
                 _v2RespModel = await _repository.PreFundOutCompleteAsync(pRt);
             }
             if (_v2RespModel.errCd == 0) {
+                SendSMS(SelectedTelbTranResult.wAgentCodeIn, pData.RowID ?? 0);
+                SendExchangeSMS(pData.wGuid);
                 LoadData();
-                LoadDtlData();
+                LoadDtlData(pData.wSessionID ?? 0);
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _v2RespModel.errMsg);
@@ -525,10 +530,10 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void OnPopDetail(object pRecord) {
-            if (((GetTelebetTranDtlLst_TelebetResult)pRecord).wIsVoid == "Y")
-                CreatePopup_TransferAllTran(((GetTelebetTranDtlLst_TelebetResult)pRecord).wGuid, "");
+            if (((GetTelebetTranDtlLst_ByRowIDResult)pRecord).wIsVoid == "Y")
+                CreatePopup_TransferAllTran(((GetTelebetTranDtlLst_ByRowIDResult)pRecord).wGuid, "");
             else
-                CreatePopup_TransferAllTran(((GetTelebetTranDtlLst_TelebetResult)pRecord).wGuid, "TELEBET");
+                CreatePopup_TransferAllTran(((GetTelebetTranDtlLst_ByRowIDResult)pRecord).wGuid, "TELEBET");
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -583,7 +588,6 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private void RefreshData() {
             //if (SelectedCustomerTelbResult != null) {
-            LoadDtlData();
             //}
         }
 
@@ -605,10 +609,12 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void OnExchangeCommand(GetTelebetTranLst_TelebetResult pData) {
+            LoadCustomerTelebetBuyChipLog(pData);
             Check_ActionCodeProcess("EXCHANGE", new EditRemittanceTranMessage() { RowId = pData.RowID, bActionType = ActionType.EDIT, pActionType = 'U', bFunctionCd = "TELEBETTRANLST", bData = pData });
         }
 
         private void OnWithdrawCommand(GetTelebetTranLst_TelebetResult pData) {
+            LoadCustomerTelebetBuyChipLog(pData);
             Check_ActionCodeProcess("WITHDRAW", new EditRemittanceTranMessage() { RowId = pData.RowID, bActionType = ActionType.EDIT, pActionType = 'U', bFunctionCd = "TELEBETTRANLST", bData = pData });
         }
 
@@ -649,7 +655,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         SetTelebetExchangeRp _rp_Confirm = await _repository.SetTelebetExchangeAsync(rt);
                         if (_rp_Confirm.ErrCode == 0) {
                             if (TelebetTranDtlLstResult.Where(s => s.wTelebetTranRid == pData.RowID && s.wType == "PLAYEXIT").Count() > 0) {
-                                long _DtlRowID = TelebetTranDtlLstResult.Where(s => s.wTelebetTranRid == pData.RowID && s.wType == "PLAYEXIT").FirstOrDefault().RowID;
+                                long _DtlRowID = TelebetTranDtlLstResult.Where(s => s.wTelebetTranRid == pData.RowID && s.wType == "PLAYEXIT").FirstOrDefault().RowID ?? 0;
                                 SendSMS(pData.wAgentCodeIn, _DtlRowID);
                             }
 
@@ -678,8 +684,8 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private async void WithdrawData(GetTelebetTranLst_TelebetResult pData) {
             try {
-                List<GetTelebetTranDtlLst_TelebetResult> WithdrawDataLst = new List<GetTelebetTranDtlLst_TelebetResult>();
-                GetTelebetTranDtlLst_TelebetResult WithdrawDataResult = new GetTelebetTranDtlLst_TelebetResult();
+                List<GetTelebetTranDtlLst_ByRowIDResult> WithdrawDataLst = new List<GetTelebetTranDtlLst_ByRowIDResult>();
+                GetTelebetTranDtlLst_ByRowIDResult WithdrawDataResult = new GetTelebetTranDtlLst_ByRowIDResult();
 
                 WithdrawDataLst = TelebetTranDtlLstResult.Where(s => s.wTelebetTranRid == pData.RowID && s.wType == "FUND_OUT" && s.wGuid == "").OrderByDescending(s => s.wCurDateTime).ToList();
 
@@ -692,7 +698,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     bMainCageCodeIn = LoginInfo.wCageMainCodeIn,
                     bMainCounter = LoginInfo.wCounterMain,
                     pSession = pData.wSessionID,
-                    pRefRid = WithdrawDataResult.wRefRid,
+                    pRefRid = WithdrawDataResult.wRefRid ?? 0,
                     pUpdateBy = UpdateUserRid ?? 0,
                     pAuthBy = __UpdateAuthRid ?? 0,
                     pTryRun = 'Y'
@@ -721,12 +727,13 @@ namespace RollsMary.TeleBet.ViewModel {
                         rt.pTryRun = 'N';
                         SetTelebetFundOutRp _rp_Confirm = await _repository.SetTelebetFundOutAsync(rt);
                         if (_rp_Confirm.ErrCode == 0) {
-
+                            SendSMS(pData.wAgentCodeIn, WithdrawDataResult.RowID ?? 0);
                             SendExchangeSMS(_rp_Confirm.wGUID);
 
                             Run_SearchCommand();
                             ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                         } else {
+                            Run_SearchCommand();
                             ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp_Confirm.msg);
                         }
 

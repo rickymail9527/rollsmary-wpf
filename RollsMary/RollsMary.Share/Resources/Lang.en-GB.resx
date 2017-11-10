@@ -13961,4 +13961,7 @@ If the value of processing fee column is 0, the processing fee will be calculate
   <data name="wChangeCheckDate" xml:space="preserve">
     <value>Please change the check-in and check-out date</value>
   </data>
+  <data name="wCannotLessThan" xml:space="preserve">
+    <value>Cannot Be Less Than</value>
+  </data>
 </root>

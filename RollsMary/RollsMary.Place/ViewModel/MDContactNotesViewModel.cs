@@ -227,12 +227,12 @@ namespace RollsMary.Place.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-            DateTime? _travelPeriodFromDt = MDContactNotesLst.Select(s => s.wTravelPeriodFromDt).FirstOrDefault();
-            DateTime? _travelPeriodToDt = MDContactNotesLst.Select(s => s.wTravelPeriodToDt).FirstOrDefault();
-            if (_travelPeriodFromDt == null || _travelPeriodToDt == null) {
-                ShowMessage(DialogType.Caution, Lang.msgInfoInputMissing + ": " + Lang.global_txtStartDate + "," + Lang.global_txtEndDate);
-                return false;
-            }
+            //DateTime? _travelPeriodFromDt = MDContactNotesLst.Select(s => s.wTravelPeriodFromDt).FirstOrDefault();
+            //DateTime? _travelPeriodToDt = MDContactNotesLst.Select(s => s.wTravelPeriodToDt).FirstOrDefault();
+            //if (_travelPeriodFromDt == null || _travelPeriodToDt == null) {
+            //    ShowMessage(DialogType.Caution, Lang.msgInfoInputMissing + ": " + Lang.global_txtStartDate + "," + Lang.global_txtEndDate);
+            //    return false;
+            //}
 
             return base.Before_SaveCommand();
         }
@@ -251,10 +251,10 @@ namespace RollsMary.Place.ViewModel {
                         if (m.pResultModel != null) {
                             if (m.pResultModel is MDContactNotesModel && m.pResultModel != null) {
                                 MDContactNotesModel _rtnModel = (MDContactNotesModel)m.pResultModel;
-                                MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = null);
-                                MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = null);
-                                MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = _rtnModel.wStartDateTime);
-                                MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = _rtnModel.wEndDateTime);
+                                //MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = null);
+                                //MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = null);
+                                //MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = _rtnModel.wStartDateTime);
+                                //MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = _rtnModel.wEndDateTime);
 
                                 GetMDContactNote.wTripTitle = _rtnModel.wTripTitle;
                                 GetMDContactNote.wTripRemark = _rtnModel.wRemark;
@@ -284,8 +284,8 @@ namespace RollsMary.Place.ViewModel {
 
                 if (_a.msg == "OK") {
                     if (_a.wRecordCount > 0) {
-                        _a.wLst.ToList().ForEach(r => r.wTravelPeriodFromDt = r.wTravelPeriodFromDt == null ? r.wTripStartDateTime : r.wTravelPeriodFromDt);
-                        _a.wLst.ToList().ForEach(r => r.wTravelPeriodToDt = r.wTravelPeriodToDt == null ? r.wTripEndDateTime : r.wTravelPeriodToDt);
+                        //_a.wLst.ToList().ForEach(r => r.wTravelPeriodFromDt = r.wTravelPeriodFromDt == null ? r.wTripStartDateTime : r.wTravelPeriodFromDt);
+                        //_a.wLst.ToList().ForEach(r => r.wTravelPeriodToDt = r.wTravelPeriodToDt == null ? r.wTripEndDateTime : r.wTravelPeriodToDt);
 
                         MDContactNotesLstResult = new ObservableCollection<GetMDContactNotesLstResult>(_a.wLst);
                         MDContactNotesLstResult.ToList().ForEach(r => r.wMDContactCount = ParamIn.bFunctionCd == "ONSITECONTACT" ? r.wMDContactCount : r.wMDFollowCount);
@@ -295,8 +295,8 @@ namespace RollsMary.Place.ViewModel {
                         GetMDContactNote = (from o in _a.wLst
                                             select new GetMDContactNotesLstResult() {
                                                 RowID = o.RowID,
-                                                wTravelPeriodFromDt = o.wTravelPeriodFromDt,
-                                                wTravelPeriodToDt = o.wTravelPeriodToDt,
+                                                //wTravelPeriodFromDt = o.wTravelPeriodFromDt,
+                                                //wTravelPeriodToDt = o.wTravelPeriodToDt,
                                                 wAgentType = o.wAgentType,
                                                 wFieldIdentity = o.wFieldIdentity,
                                                 wContactRemark = o.wContactRemark,
@@ -310,12 +310,12 @@ namespace RollsMary.Place.ViewModel {
 
                         __refRowId = _a.wLst.ToList().Select(s => s.wMDContactRID).FirstOrDefault();
 
-                        DateTime? _travelPeriodFromDt = GetMDContactNote.wTravelPeriodFromDt;
-                        DateTime? _travelPeriodToDt = GetMDContactNote.wTravelPeriodToDt;
-                        if (_travelPeriodFromDt != null && _travelPeriodToDt != null) {
-                            TravelPeriod = (_travelPeriodToDt - _travelPeriodFromDt).Value.Days + 1;
-                            _IsTravelPeriodEnabled = false;
-                        }
+                        //DateTime? _travelPeriodFromDt = GetMDContactNote.wTravelPeriodFromDt;
+                        //DateTime? _travelPeriodToDt = GetMDContactNote.wTravelPeriodToDt;
+                        //if (_travelPeriodFromDt != null && _travelPeriodToDt != null) {
+                        //    TravelPeriod = (_travelPeriodToDt - _travelPeriodFromDt).Value.Days + 1;
+                        //    _IsTravelPeriodEnabled = false;
+                        //}
 
                         LoadOptionData();
                     } else {
@@ -339,11 +339,11 @@ namespace RollsMary.Place.ViewModel {
                     if (_a.wRecordCount > 0) {
                         List<GetMDContactNotesDtlLstResult> wLst = _a.wLst.ToList();
                         MDContactNotesDtlLstResult = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst);
-                        FatorLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wType == "MD_VISFATOR").ToList());//到訪因素
-                        TranFollowLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wType == "MD_TRANFOLLOW").ToList());//轉介原跟進
-                        SerCounterLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wType == "MD_SERCOUNTER").ToList());//服務接觸
-                        IdentityLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wType == "MD_IDENTITY").ToList());//本場接觸戶口身份
-                        SwitchedCommLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wType == "MD_SWITCHEDCOMM").ToList());//已交換通訊
+                        FatorLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_VISFATOR").ToList());//到訪因素
+                        TranFollowLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_TRANFOLLOW").ToList());//轉介原跟進
+                        SerCounterLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_SERCOUNTER").ToList());//服務接觸
+                        IdentityLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_IDENTITY").ToList());//本場接觸戶口身份
+                        SwitchedCommLst = new ObservableCollection<GetMDContactNotesDtlLstResult>(wLst.Where(r => r.wCategory == "MD_SWITCHEDCOMM").ToList());//已交換通訊
 
                     }
                 } else {
@@ -357,8 +357,8 @@ namespace RollsMary.Place.ViewModel {
 
         private async void SaveData() {
             GetMDContactNotesLstResult _model = MDContactNotesLstResult.FirstOrDefault();
-            _model.wTravelPeriodFromDt = MDContactNotesLst.Select(s => s.wTravelPeriodFromDt).FirstOrDefault();
-            _model.wTravelPeriodToDt = MDContactNotesLst.Select(s => s.wTravelPeriodToDt).FirstOrDefault();
+            //_model.wTravelPeriodFromDt = MDContactNotesLst.Select(s => s.wTravelPeriodFromDt).FirstOrDefault();
+            //_model.wTravelPeriodToDt = MDContactNotesLst.Select(s => s.wTravelPeriodToDt).FirstOrDefault();
             _model.wMDUpdBy = base.UpdateUserRid ?? 0;
             _model.wAgentType = string.IsNullOrEmpty(GetMDContactNote.wAgentType) ? "" : GetMDContactNote.wAgentType;
             _model.wFieldIdentity = string.IsNullOrEmpty(GetMDContactNote.wFieldIdentity) ? "" : GetMDContactNote.wFieldIdentity;
@@ -385,8 +385,8 @@ namespace RollsMary.Place.ViewModel {
             pDtlLst.AddRange(SwitchedCommLst.ToList());
 
             pDtlLst.ForEach(r => r.wMDContactNotesRid = __refRowId);
-            pDtlLst.ForEach(r => r.wCategory = string.IsNullOrEmpty(r.wCategory) ? r.wType : r.wCategory);
-            pDtlLst.ForEach(r => r.wOption = string.IsNullOrEmpty(r.wOption) ? r.wCode : r.wOption);
+            // pDtlLst.ForEach(r => r.wCategory = string.IsNullOrEmpty(r.wCategory) ? r.wType : r.wCategory);
+            //  pDtlLst.ForEach(r => r.wOption = string.IsNullOrEmpty(r.wOption) ? r.wCode : r.wOption);
 
 
             SetProcessMDContactNotesRt _rt = new SetProcessMDContactNotesRt();
@@ -428,28 +428,28 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void MDContactNotesLst_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wTravelPeriodFromDt":
-                case "wTravelPeriodToDt":
-                    TravelPeriod = 0;
-                    DateTime? _travelPeriodFromDt = MDContactNotesLst.Select(s => s.wTravelPeriodFromDt).FirstOrDefault();
-                    DateTime? _travelPeriodToDt = MDContactNotesLst.Select(s => s.wTravelPeriodToDt).FirstOrDefault();
-                    if (_travelPeriodFromDt > _travelPeriodToDt) {
-                        if (e.PropertyName == "wTravelPeriodFromDt") {
-                            ShowMessage(DialogType.Caution, string.Format(Lang.global_msgCheckFmDate, ((DateTime)_travelPeriodToDt).ToString(ConstantString.STR_DATE)));
-                            MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = null);
+            //switch (e.PropertyName) {
+            //    case "wTravelPeriodFromDt":
+            //    case "wTravelPeriodToDt":
+            //        TravelPeriod = 0;
+            //        DateTime? _travelPeriodFromDt = MDContactNotesLst.Select(s => s.wTravelPeriodFromDt).FirstOrDefault();
+            //        DateTime? _travelPeriodToDt = MDContactNotesLst.Select(s => s.wTravelPeriodToDt).FirstOrDefault();
+            //        if (_travelPeriodFromDt > _travelPeriodToDt) {
+            //            if (e.PropertyName == "wTravelPeriodFromDt") {
+            //                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgCheckFmDate, ((DateTime)_travelPeriodToDt).ToString(ConstantString.STR_DATE)));
+            //                MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = null);
 
-                        } else {
-                            ShowMessage(DialogType.Caution, string.Format(Lang.global_msgCheckToDate, ((DateTime)_travelPeriodFromDt).ToString(ConstantString.STR_DATE)));
-                            MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = null);
+            //            } else {
+            //                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgCheckToDate, ((DateTime)_travelPeriodFromDt).ToString(ConstantString.STR_DATE)));
+            //                MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = null);
 
-                        }
-                    } else if (_travelPeriodFromDt != null && _travelPeriodToDt != null && _travelPeriodToDt >= _travelPeriodFromDt) {
-                        TravelPeriod = (_travelPeriodToDt - _travelPeriodFromDt).Value.Days + 1;
-                    }
+            //            }
+            //        } else if (_travelPeriodFromDt != null && _travelPeriodToDt != null && _travelPeriodToDt >= _travelPeriodFromDt) {
+            //            TravelPeriod = (_travelPeriodToDt - _travelPeriodFromDt).Value.Days + 1;
+            //        }
 
-                    break;
-            }
+            //        break;
+            //}
         }
 
         private void OnEditTripCommand() {
@@ -459,8 +459,8 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void OnResetTripCommand() {
-            MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = null);
-            MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = null);
+            //MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodFromDt = null);
+            //MDContactNotesLst.ToList().ForEach(r => r.wTravelPeriodToDt = null);
             IsTravelPeriodEnabled = true;
         }
         #endregion

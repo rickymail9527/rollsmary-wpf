@@ -283,6 +283,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private System.DateTime wCurDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wCustCurTableBalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -471,6 +474,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.wCurDateTimeField.Equals(value) != true)) {
                     this.wCurDateTimeField = value;
                     this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wCustCurTableBal {
+            get {
+                return this.wCustCurTableBalField;
+            }
+            set {
+                if ((this.wCustCurTableBalField.Equals(value) != true)) {
+                    this.wCustCurTableBalField = value;
+                    this.RaisePropertyChanged("wCustCurTableBal");
                 }
             }
         }
@@ -8166,6 +8182,26 @@ namespace RollsMary.TeleBet.TelebetService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetTranDtlLst_ByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetTranDtlLst_ByRowIDRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                this.pRowIDField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCustomerTelbRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
     [System.SerializableAttribute()]
     public partial class GetCustomerTelbRp : RollsMary.Base.BaseService.BaseListRp {
@@ -8204,25 +8240,13 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wAmountPointField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wCapLimitField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCapitalTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCustCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRollSourceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wSessionIDField;
@@ -8234,19 +8258,10 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wSysStageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wTelBChipField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTelbBPlayRatioField;
+        private string wSysStage_BPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelbCashTypeStrField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wTelbCreditAvaliableField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wTelbCreditTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelbCurrCodeField;
@@ -8258,16 +8273,7 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wTelbSMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wTelbStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wTelebetTranDtlRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wTelebetTranRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wUpdByField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -8319,19 +8325,6 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wAmountPoint {
-            get {
-                return this.wAmountPointField;
-            }
-            set {
-                if ((this.wAmountPointField.Equals(value) != true)) {
-                    this.wAmountPointField = value;
-                    this.RaisePropertyChanged("wAmountPoint");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCName {
             get {
                 return this.wCNameField;
@@ -8340,32 +8333,6 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
                     this.wCNameField = value;
                     this.RaisePropertyChanged("wCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wCapLimit {
-            get {
-                return this.wCapLimitField;
-            }
-            set {
-                if ((this.wCapLimitField.Equals(value) != true)) {
-                    this.wCapLimitField = value;
-                    this.RaisePropertyChanged("wCapLimit");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCapitalType {
-            get {
-                return this.wCapitalTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCapitalTypeField, value) != true)) {
-                    this.wCapitalTypeField = value;
-                    this.RaisePropertyChanged("wCapitalType");
                 }
             }
         }
@@ -8392,19 +8359,6 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.wRecordCountField.Equals(value) != true)) {
                     this.wRecordCountField = value;
                     this.RaisePropertyChanged("wRecordCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRollSource {
-            get {
-                return this.wRollSourceField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRollSourceField, value) != true)) {
-                    this.wRollSourceField = value;
-                    this.RaisePropertyChanged("wRollSource");
                 }
             }
         }
@@ -8449,27 +8403,14 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wTelBChip {
+        public string wSysStage_BPlay {
             get {
-                return this.wTelBChipField;
+                return this.wSysStage_BPlayField;
             }
             set {
-                if ((this.wTelBChipField.Equals(value) != true)) {
-                    this.wTelBChipField = value;
-                    this.RaisePropertyChanged("wTelBChip");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTelbBPlayRatio {
-            get {
-                return this.wTelbBPlayRatioField;
-            }
-            set {
-                if ((this.wTelbBPlayRatioField.Equals(value) != true)) {
-                    this.wTelbBPlayRatioField = value;
-                    this.RaisePropertyChanged("wTelbBPlayRatio");
+                if ((object.ReferenceEquals(this.wSysStage_BPlayField, value) != true)) {
+                    this.wSysStage_BPlayField = value;
+                    this.RaisePropertyChanged("wSysStage_BPlay");
                 }
             }
         }
@@ -8483,32 +8424,6 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.wTelbCashTypeStrField, value) != true)) {
                     this.wTelbCashTypeStrField = value;
                     this.RaisePropertyChanged("wTelbCashTypeStr");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wTelbCreditAvaliable {
-            get {
-                return this.wTelbCreditAvaliableField;
-            }
-            set {
-                if ((this.wTelbCreditAvaliableField.Equals(value) != true)) {
-                    this.wTelbCreditAvaliableField = value;
-                    this.RaisePropertyChanged("wTelbCreditAvaliable");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wTelbCreditType {
-            get {
-                return this.wTelbCreditTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wTelbCreditTypeField, value) != true)) {
-                    this.wTelbCreditTypeField = value;
-                    this.RaisePropertyChanged("wTelbCreditType");
                 }
             }
         }
@@ -8553,19 +8468,6 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wTelbStatus {
-            get {
-                return this.wTelbStatusField;
-            }
-            set {
-                if ((this.wTelbStatusField.Equals(value) != true)) {
-                    this.wTelbStatusField = value;
-                    this.RaisePropertyChanged("wTelbStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wTelebetTranDtlRid {
             get {
                 return this.wTelebetTranDtlRidField;
@@ -8574,32 +8476,6 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.wTelebetTranDtlRidField.Equals(value) != true)) {
                     this.wTelebetTranDtlRidField = value;
                     this.RaisePropertyChanged("wTelebetTranDtlRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wTelebetTranRid {
-            get {
-                return this.wTelebetTranRidField;
-            }
-            set {
-                if ((this.wTelebetTranRidField.Equals(value) != true)) {
-                    this.wTelebetTranRidField = value;
-                    this.RaisePropertyChanged("wTelebetTranRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wUpdBy {
-            get {
-                return this.wUpdByField;
-            }
-            set {
-                if ((this.wUpdByField.Equals(value) != true)) {
-                    this.wUpdByField = value;
-                    this.RaisePropertyChanged("wUpdBy");
                 }
             }
         }
@@ -11223,6 +11099,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAgentTotCustCurTableBalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11244,7 +11123,7 @@ namespace RollsMary.TeleBet.TelebetService {
         private decimal wBPlayRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wBPlayRatioHoldField;
+        private decimal wBPlayRatioHoldField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBPlayRefNoField;
@@ -11260,6 +11139,9 @@ namespace RollsMary.TeleBet.TelebetService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wCustCurTableBalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wFxRateField;
@@ -11319,6 +11201,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAgentTotCustCurTableBal {
+            get {
+                return this.wAgentTotCustCurTableBalField;
+            }
+            set {
+                if ((this.wAgentTotCustCurTableBalField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBalField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal");
                 }
             }
         }
@@ -11415,7 +11310,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wBPlayRatioHold {
+        public decimal wBPlayRatioHold {
             get {
                 return this.wBPlayRatioHoldField;
             }
@@ -11488,6 +11383,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wCustCurTableBal {
+            get {
+                return this.wCustCurTableBalField;
+            }
+            set {
+                if ((this.wCustCurTableBalField.Equals(value) != true)) {
+                    this.wCustCurTableBalField = value;
+                    this.RaisePropertyChanged("wCustCurTableBal");
                 }
             }
         }
@@ -14569,6 +14477,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wCustCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCustCurTableBalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCustENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14614,13 +14525,16 @@ namespace RollsMary.TeleBet.TelebetService {
         private int wTelbTranVerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wTotCapitalField;
+        private decimal wTotCapitalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotFundOutField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTotRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wTotWinLossField;
+        private decimal wTotWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
@@ -14986,6 +14900,19 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCustCurTableBal {
+            get {
+                return this.wCustCurTableBalField;
+            }
+            set {
+                if ((this.wCustCurTableBalField.Equals(value) != true)) {
+                    this.wCustCurTableBalField = value;
+                    this.RaisePropertyChanged("wCustCurTableBal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCustEName {
             get {
                 return this.wCustENameField;
@@ -15181,7 +15108,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wTotCapital {
+        public decimal wTotCapital {
             get {
                 return this.wTotCapitalField;
             }
@@ -15189,6 +15116,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.wTotCapitalField.Equals(value) != true)) {
                     this.wTotCapitalField = value;
                     this.RaisePropertyChanged("wTotCapital");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotFundOut {
+            get {
+                return this.wTotFundOutField;
+            }
+            set {
+                if ((this.wTotFundOutField.Equals(value) != true)) {
+                    this.wTotFundOutField = value;
+                    this.RaisePropertyChanged("wTotFundOut");
                 }
             }
         }
@@ -15207,7 +15147,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wTotWinLoss {
+        public decimal wTotWinLoss {
             get {
                 return this.wTotWinLossField;
             }
@@ -15325,25 +15265,25 @@ namespace RollsMary.TeleBet.TelebetService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
+        private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wAmount_CField;
+        private System.Nullable<decimal> wAmount_CField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wAmount_CIField;
+        private System.Nullable<decimal> wAmount_CIField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wAmount_IField;
+        private System.Nullable<decimal> wAmount_IField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wAmount_MIField;
+        private System.Nullable<decimal> wAmount_MIField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wAmount_SField;
+        private System.Nullable<decimal> wAmount_SField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBPlayRefNoField;
@@ -15358,10 +15298,13 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wCompCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompNoField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCurDateTimeField;
+        private System.Nullable<System.DateTime> wCurDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCustCurTableBalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGuidField;
@@ -15376,31 +15319,31 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wIsVoidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wRefRidField;
+        private System.Nullable<long> wRefRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wResponseStatusField;
+        private System.Nullable<char> wResponseStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wSessionIDField;
+        private System.Nullable<long> wSessionIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wSysStatusField;
+        private System.Nullable<char> wSysStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wTelebetTranRidField;
+        private System.Nullable<long> wTelebetTranRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUpdByField;
+        private System.Nullable<long> wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
+        private System.Nullable<System.DateTime> wUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wVisDetailField;
@@ -15419,7 +15362,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
+        public System.Nullable<long> RowID {
             get {
                 return this.RowIDField;
             }
@@ -15445,7 +15388,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wAmount_C {
+        public System.Nullable<decimal> wAmount_C {
             get {
                 return this.wAmount_CField;
             }
@@ -15458,7 +15401,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wAmount_CI {
+        public System.Nullable<decimal> wAmount_CI {
             get {
                 return this.wAmount_CIField;
             }
@@ -15471,7 +15414,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wAmount_I {
+        public System.Nullable<decimal> wAmount_I {
             get {
                 return this.wAmount_IField;
             }
@@ -15484,7 +15427,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wAmount_MI {
+        public System.Nullable<decimal> wAmount_MI {
             get {
                 return this.wAmount_MIField;
             }
@@ -15497,7 +15440,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wAmount_S {
+        public System.Nullable<decimal> wAmount_S {
             get {
                 return this.wAmount_SField;
             }
@@ -15562,7 +15505,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompNo {
+        public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -15575,7 +15518,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCurDateTime {
+        public System.Nullable<System.DateTime> wCurDateTime {
             get {
                 return this.wCurDateTimeField;
             }
@@ -15583,6 +15526,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.wCurDateTimeField.Equals(value) != true)) {
                     this.wCurDateTimeField = value;
                     this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCustCurTableBal {
+            get {
+                return this.wCustCurTableBalField;
+            }
+            set {
+                if ((this.wCustCurTableBalField.Equals(value) != true)) {
+                    this.wCustCurTableBalField = value;
+                    this.RaisePropertyChanged("wCustCurTableBal");
                 }
             }
         }
@@ -15640,7 +15596,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wRefRid {
+        public System.Nullable<long> wRefRid {
             get {
                 return this.wRefRidField;
             }
@@ -15653,7 +15609,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wResponseStatus {
+        public System.Nullable<char> wResponseStatus {
             get {
                 return this.wResponseStatusField;
             }
@@ -15666,7 +15622,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wSessionID {
+        public System.Nullable<long> wSessionID {
             get {
                 return this.wSessionIDField;
             }
@@ -15679,7 +15635,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wSysStatus {
+        public System.Nullable<char> wSysStatus {
             get {
                 return this.wSysStatusField;
             }
@@ -15692,7 +15648,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wTelebetTranRid {
+        public System.Nullable<long> wTelebetTranRid {
             get {
                 return this.wTelebetTranRidField;
             }
@@ -15718,7 +15674,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUpdBy {
+        public System.Nullable<long> wUpdBy {
             get {
                 return this.wUpdByField;
             }
@@ -15744,7 +15700,521 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
+        public System.Nullable<System.DateTime> wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wVisDetail {
+            get {
+                return this.wVisDetailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wVisDetailField, value) != true)) {
+                    this.wVisDetailField = value;
+                    this.RaisePropertyChanged("wVisDetail");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wVisRetryFundOutProcess {
+            get {
+                return this.wVisRetryFundOutProcessField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wVisRetryFundOutProcessField, value) != true)) {
+                    this.wVisRetryFundOutProcessField = value;
+                    this.RaisePropertyChanged("wVisRetryFundOutProcess");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetTranDtlLst_ByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetTranDtlLst_ByRowIDRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetTranDtlLst_ByRowIDResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.TelebetContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetTranDtlLst_ByRowIDResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmount_CField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmount_CIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmount_IField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmount_MIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmount_SField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBPlayRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCompCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCurDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCustCurTableBalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHoldRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIOURefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsVoidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRefRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wResponseStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wSessionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wSysStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wTelebetTranRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wVisDetailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wVisRetryFundOutProcessField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount {
+            get {
+                return this.wAmountField;
+            }
+            set {
+                if ((this.wAmountField.Equals(value) != true)) {
+                    this.wAmountField = value;
+                    this.RaisePropertyChanged("wAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount_C {
+            get {
+                return this.wAmount_CField;
+            }
+            set {
+                if ((this.wAmount_CField.Equals(value) != true)) {
+                    this.wAmount_CField = value;
+                    this.RaisePropertyChanged("wAmount_C");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount_CI {
+            get {
+                return this.wAmount_CIField;
+            }
+            set {
+                if ((this.wAmount_CIField.Equals(value) != true)) {
+                    this.wAmount_CIField = value;
+                    this.RaisePropertyChanged("wAmount_CI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount_I {
+            get {
+                return this.wAmount_IField;
+            }
+            set {
+                if ((this.wAmount_IField.Equals(value) != true)) {
+                    this.wAmount_IField = value;
+                    this.RaisePropertyChanged("wAmount_I");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount_MI {
+            get {
+                return this.wAmount_MIField;
+            }
+            set {
+                if ((this.wAmount_MIField.Equals(value) != true)) {
+                    this.wAmount_MIField = value;
+                    this.RaisePropertyChanged("wAmount_MI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount_S {
+            get {
+                return this.wAmount_SField;
+            }
+            set {
+                if ((this.wAmount_SField.Equals(value) != true)) {
+                    this.wAmount_SField = value;
+                    this.RaisePropertyChanged("wAmount_S");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBPlayRefNo {
+            get {
+                return this.wBPlayRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBPlayRefNoField, value) != true)) {
+                    this.wBPlayRefNoField = value;
+                    this.RaisePropertyChanged("wBPlayRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCName {
+            get {
+                return this.wCageCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCNameField, value) != true)) {
+                    this.wCageCNameField = value;
+                    this.RaisePropertyChanged("wCageCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCodeIn {
+            get {
+                return this.wCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
+                    this.wCageCodeInField = value;
+                    this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCompCName {
+            get {
+                return this.wCompCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCompCNameField, value) != true)) {
+                    this.wCompCNameField = value;
+                    this.RaisePropertyChanged("wCompCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCompNo {
+            get {
+                return this.wCompNoField;
+            }
+            set {
+                if ((this.wCompNoField.Equals(value) != true)) {
+                    this.wCompNoField = value;
+                    this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCurDateTime {
+            get {
+                return this.wCurDateTimeField;
+            }
+            set {
+                if ((this.wCurDateTimeField.Equals(value) != true)) {
+                    this.wCurDateTimeField = value;
+                    this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCustCurTableBal {
+            get {
+                return this.wCustCurTableBalField;
+            }
+            set {
+                if ((this.wCustCurTableBalField.Equals(value) != true)) {
+                    this.wCustCurTableBalField = value;
+                    this.RaisePropertyChanged("wCustCurTableBal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHoldRefNo {
+            get {
+                return this.wHoldRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHoldRefNoField, value) != true)) {
+                    this.wHoldRefNoField = value;
+                    this.RaisePropertyChanged("wHoldRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIOURefNo {
+            get {
+                return this.wIOURefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIOURefNoField, value) != true)) {
+                    this.wIOURefNoField = value;
+                    this.RaisePropertyChanged("wIOURefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsVoid {
+            get {
+                return this.wIsVoidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsVoidField, value) != true)) {
+                    this.wIsVoidField = value;
+                    this.RaisePropertyChanged("wIsVoid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRefRid {
+            get {
+                return this.wRefRidField;
+            }
+            set {
+                if ((this.wRefRidField.Equals(value) != true)) {
+                    this.wRefRidField = value;
+                    this.RaisePropertyChanged("wRefRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wResponseStatus {
+            get {
+                return this.wResponseStatusField;
+            }
+            set {
+                if ((this.wResponseStatusField.Equals(value) != true)) {
+                    this.wResponseStatusField = value;
+                    this.RaisePropertyChanged("wResponseStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wSessionID {
+            get {
+                return this.wSessionIDField;
+            }
+            set {
+                if ((this.wSessionIDField.Equals(value) != true)) {
+                    this.wSessionIDField = value;
+                    this.RaisePropertyChanged("wSessionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wSysStatus {
+            get {
+                return this.wSysStatusField;
+            }
+            set {
+                if ((this.wSysStatusField.Equals(value) != true)) {
+                    this.wSysStatusField = value;
+                    this.RaisePropertyChanged("wSysStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wTelebetTranRid {
+            get {
+                return this.wTelebetTranRidField;
+            }
+            set {
+                if ((this.wTelebetTranRidField.Equals(value) != true)) {
+                    this.wTelebetTranRidField = value;
+                    this.RaisePropertyChanged("wTelebetTranRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wType {
+            get {
+                return this.wTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
+                    this.wTypeField = value;
+                    this.RaisePropertyChanged("wType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdByCName {
+            get {
+                return this.wUpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
+                    this.wUpdByCNameField = value;
+                    this.RaisePropertyChanged("wUpdByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wUpdDt {
             get {
                 return this.wUpdDtField;
             }
@@ -17764,6 +18234,12 @@ namespace RollsMary.TeleBet.TelebetService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetTranDtlLst_Telebet", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetTranDtlLst_TelebetResponse")]
         System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_TelebetRp> GetTelebetTranDtlLst_TelebetAsync(RollsMary.TeleBet.TelebetService.GetTelebetTranLst_TelebetRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetTranDtlLst_ByRowID", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetTranDtlLst_ByRowIDResponse")]
+        RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDRp GetTelebetTranDtlLst_ByRowID(RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetTranDtlLst_ByRowID", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetTranDtlLst_ByRowIDResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDRp> GetTelebetTranDtlLst_ByRowIDAsync(RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/CallPreFundInComplete", ReplyAction="http://tempuri.org/ITelebetService/CallPreFundInCompleteResponse")]
         RollsMary.Share.Models.SCMv2APIRespModel CallPreFundInComplete(RollsMary.TeleBet.TelebetService.CallPreFundInCompleteRt pRt);
         
@@ -18186,6 +18662,14 @@ namespace RollsMary.TeleBet.TelebetService {
         
         public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_TelebetRp> GetTelebetTranDtlLst_TelebetAsync(RollsMary.TeleBet.TelebetService.GetTelebetTranLst_TelebetRt pRt) {
             return base.Channel.GetTelebetTranDtlLst_TelebetAsync(pRt);
+        }
+        
+        public RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDRp GetTelebetTranDtlLst_ByRowID(RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDRt pRt) {
+            return base.Channel.GetTelebetTranDtlLst_ByRowID(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDRp> GetTelebetTranDtlLst_ByRowIDAsync(RollsMary.TeleBet.TelebetService.GetTelebetTranDtlLst_ByRowIDRt pRt) {
+            return base.Channel.GetTelebetTranDtlLst_ByRowIDAsync(pRt);
         }
         
         public RollsMary.Share.Models.SCMv2APIRespModel CallPreFundInComplete(RollsMary.TeleBet.TelebetService.CallPreFundInCompleteRt pRt) {

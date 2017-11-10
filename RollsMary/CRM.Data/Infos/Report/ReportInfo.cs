@@ -108,6 +108,21 @@ namespace CRM.Data.Infos.Report {
             return list;
         }
 
+        public List<GetServiceCounterResult> GetServiceCounter(GetServiceCounterRt pRt, ref string pMsg) {
+            List<GetServiceCounterResult> list = null;
+            try {
+                using (var dc = new ReportDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetServiceCounter(pRt.pDefaultHotelCode, pRt.pRegion, pRt.pName, pRt.pStatus, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ReportInfo.GetCRMReportLst", e);
+            }
+
+            return list;
+        }
+
         public string GetAccessToken(GetAccessTokenRt pRt, ref string pMsg) {
             string token = Guid.NewGuid().ToString();
             try {
@@ -203,6 +218,10 @@ namespace CRM.Data.Infos.Report {
                 case "FERRYALLOTMENTTICKETRPT":
                     report = new FerryAllotmentTicketReport(@params);
                     break;
+                case "SERVERCOUNTERLOGRPT":
+                    report = new ServiceCounterLogReport(@params);
+                    break;
+
                 default:
                     break;
             }

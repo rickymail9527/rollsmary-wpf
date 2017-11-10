@@ -25,6 +25,10 @@
 
         public int wSeqNo { get; set; }
 
+        public string wStoreAgentCodeIn { get; set; }
+
+        public decimal wHandlingFee { get; set; }
+
         //public DateTime wCreateDate { get; set; }          
 
     }

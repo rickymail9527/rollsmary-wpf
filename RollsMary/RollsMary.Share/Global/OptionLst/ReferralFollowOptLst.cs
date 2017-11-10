@@ -1,5 +1,4 @@
 ﻿using RollsMary.Share.Models;
-using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -14,7 +13,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
 
             if (SysInfo.mLookup.Count > 0) {
-                __lst.AddRange(SysInfo.mLookup.Where(w => w.wType == "REFERRALFOLLOW").Select(s => new Option() { Key = s.wCode, Title = s.wTitle }).ToList());
+                __lst.AddRange(SysInfo.mLookup.Where(w => w.wType == "MD_TRANFOLLOW").Select(s => new Option() { Key = s.wCode, Title = s.wTitle }).ToList());
             }
         }
 

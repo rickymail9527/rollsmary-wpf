@@ -13,10 +13,10 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Controls;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -231,6 +231,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private GetItemResult __oldItemResultData;
         //private ObservableCollection<GetItemLstResult> __ItemLstData;
         //public ObservableCollection<GetItemLstResult> ItemLstData {
         //    get { return __ItemLstData; }
@@ -279,17 +280,22 @@ namespace CRM.Inventory.ViewModel {
                 wIsSerialItem = 'N',
                 wStatus = 'A'
             };
-
+            __oldItemResultData = new GetItemResult();
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
                     LoadItem(ParamIn.bRowID);
                     ItemRid = ParamIn.bRowID;
                     LoadLstData(ItemRid);
+                    GetItemResult temp = new GetItemResult();
+                    RollsMary.Share.Utils.CopyClassProperties(ItemResultData, ref temp);
+                    __oldItemResultData = temp;
                 } else {
                     ItemResultData.wStatus = 'A';
+                    __oldItemResultData.wStatus = 'A';
                 }
             } else {
                 ItemResultData.wStatus = 'A';
+                __oldItemResultData.wStatus = 'A';
                 SelectedStatus = "A";
                 IsSerialItem = false;
             }
@@ -545,6 +551,39 @@ namespace CRM.Inventory.ViewModel {
                 }
             }
             LoadLstData(ItemRid);
+        }
+        #endregion
+        #region CloseCommand
+        public override bool Before_CloseCommand() {
+            if (!IsDirty) {
+                IsDirty = CompareItemDtl();
+            }
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
+        }
+        private bool CompareItemDtl() {
+            if (ItemResultData.wCName != __oldItemResultData.wCName)
+                return true;
+            else if (ItemResultData.wEName != __oldItemResultData.wEName)
+                return true;
+            else if (ItemResultData.wPrice != __oldItemResultData.wPrice)
+                return true;
+            else if (ItemResultData.wBarcode != __oldItemResultData.wBarcode)
+                return true;
+            else if (SelectedStatus != __oldItemResultData.wStatus.ToString())
+                return true;
+            else if (SelectedCategory != __oldItemResultData.wCategoryRid.ToString())
+                return true;
+            else if (SelectedCurrency != __oldItemResultData.wCurrCode)
+                return true;
+            else if ((IsSerialItem ? 'Y' : 'N') != __oldItemResultData.wIsSerialItem)
+                return true;
+
+
+            return false;
         }
         #endregion
     }

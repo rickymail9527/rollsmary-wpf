@@ -14,7 +14,7 @@
     xmlns:local="clr-namespace:RollsMary.Base.View"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     d:DesignHeight="430"
-    d:DesignWidth="430"
+    d:DesignWidth="3000"
     Background="Transparent"
     mc:Ignorable="d">
 
@@ -176,7 +176,7 @@
                 <Border Style="{StaticResource BorderStyle_MDChart_TopLeft}">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="20" />
+                            <!--<ColumnDefinition Width="20" />
                             <ColumnDefinition Width="127" />
                             <ColumnDefinition Width="127" />
                             <ColumnDefinition Width="127" />
@@ -186,42 +186,132 @@
                             <ColumnDefinition Width="127" />
                             <ColumnDefinition Width="127" />
                             <ColumnDefinition Width="127" />
+                            <ColumnDefinition Width="*" />-->
+
+                            
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="110" />
                             <ColumnDefinition Width="*" />
+
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="105" />
                         </Grid.RowDefinitions>
-                        <StackPanel
+                        <!--<StackPanel
                             Grid.Row="0"
                             Grid.Column="1"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
-                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingMarker}" />
-                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingMarker, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingMarker}" />
+                                <Ellipse
+                                        Width="8"
+                                        Height="8"
+                                        Fill="Red"
+                                        VerticalAlignment="Top"
+                                        Visibility="{Binding IsNotMeetTarget_Marker, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingMarker, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" ToolTip="{Binding TargetRollingMarkerTips}" >
+                                <TextBlock.Resources>
+                                    <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                        <Setter Property="BorderBrush" Value="#6daded" />
+                                        <Setter Property="Foreground" Value="#6daded" />
+                                        <Setter Property="FontWeight" Value="Bold"/>
+
+                                    </Style>
+                                </TextBlock.Resources>
+
+                            </TextBlock>
                         </StackPanel>
                         <StackPanel
                             Grid.Row="0"
                             Grid.Column="2"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
-                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingCash_10M}" />
-                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingCash, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingCash_10M}" />
+                                <Ellipse
+                                        Width="8"
+                                        Height="8"
+                                        Fill="Red"
+                                        VerticalAlignment="Top"
+                                        Visibility="{Binding IsNotMeetTarget_Cash, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingCash, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" ToolTip="{Binding TargetRollingCashTips}" >
+                                <TextBlock.Resources>
+                                    <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                        <Setter Property="BorderBrush" Value="#6daded" />
+                                        <Setter Property="Foreground" Value="#6daded" />
+                                        <Setter Property="FontWeight" Value="Bold"/>
+
+                                    </Style>
+                                </TextBlock.Resources>
+                                
+                            </TextBlock>
+                          
                         </StackPanel>
                         <StackPanel
                             Grid.Row="0"
                             Grid.Column="3"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
-                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingCNY_10M}" />
-                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingCNY, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingCNY_10M}" />
+                                <Ellipse
+                                        Width="8"
+                                        Height="8"
+                                        Fill="Red"
+                                        VerticalAlignment="Top"
+                                        Visibility="{Binding IsNotMeetTarget_CNY, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingCNY, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" ToolTip="{Binding TargetRollingCNYTips}" >
+                                <TextBlock.Resources>
+                                    <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                        <Setter Property="BorderBrush" Value="#6daded" />
+                                        <Setter Property="Foreground" Value="#6daded" />
+                                        <Setter Property="FontWeight" Value="Bold"/>
+
+                                    </Style>
+                                </TextBlock.Resources>
+
+                            </TextBlock>
                         </StackPanel>
                         <StackPanel
                             Grid.Row="0"
                             Grid.Column="4"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
-                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingOperate_10M}" />
-                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingOperate, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingOperate_10M}" />
+                                <Ellipse
+                                        Width="8"
+                                        Height="8"
+                                        Fill="Red"
+                                        VerticalAlignment="Top"
+                                        Visibility="{Binding IsNotMeetTarget_Operate, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingOperate, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" ToolTip="{Binding TargetRollingOperateTips}" >
+                                <TextBlock.Resources>
+                                    <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                        <Setter Property="BorderBrush" Value="#6daded" />
+                                        <Setter Property="Foreground" Value="#6daded" />
+                                        <Setter Property="FontWeight" Value="Bold"/>
+
+                                    </Style>
+                                </TextBlock.Resources>
+
+                            </TextBlock>
                         </StackPanel>
                         <StackPanel
                             Grid.Row="0"
@@ -262,7 +352,206 @@
                             VerticalAlignment="Center">
                             <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtFirstUseProdAgentCnt}" />
                             <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.FirstUseProdAgentCnt}" />
+                        </StackPanel>-->
+
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingMarker}" />
+                                <Ellipse
+                                        Width="8"
+                                        Height="8"
+                                        Fill="Red"
+                                        VerticalAlignment="Top"
+                                        Visibility="{Binding IsNotMeetTarget_Marker, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingMarker, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" ToolTip="{Binding TargetRollingMarkerTips}" >
+                                <TextBlock.Resources>
+                                    <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                        <Setter Property="BorderBrush" Value="#6daded" />
+                                        <Setter Property="Foreground" Value="#6daded" />
+                                        <Setter Property="FontWeight" Value="Bold"/>
+
+                                    </Style>
+                                </TextBlock.Resources>
+
+                            </TextBlock>
                         </StackPanel>
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingCash_10M}" />
+                                <Ellipse
+                                        Width="8"
+                                        Height="8"
+                                        Fill="Red"
+                                        VerticalAlignment="Top"
+                                        Visibility="{Binding IsNotMeetTarget_Cash, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingCash, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" ToolTip="{Binding TargetRollingCashTips}" >
+                                <TextBlock.Resources>
+                                    <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                        <Setter Property="BorderBrush" Value="#6daded" />
+                                        <Setter Property="Foreground" Value="#6daded" />
+                                        <Setter Property="FontWeight" Value="Bold"/>
+
+                                    </Style>
+                                </TextBlock.Resources>
+
+                            </TextBlock>
+
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingCNY_10M}" />
+                                <Ellipse
+                                        Width="8"
+                                        Height="8"
+                                        Fill="Red"
+                                        VerticalAlignment="Top"
+                                        Visibility="{Binding IsNotMeetTarget_CNY, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingCNY, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" ToolTip="{Binding TargetRollingCNYTips}" >
+                                <TextBlock.Resources>
+                                    <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                        <Setter Property="BorderBrush" Value="#6daded" />
+                                        <Setter Property="Foreground" Value="#6daded" />
+                                        <Setter Property="FontWeight" Value="Bold"/>
+
+                                    </Style>
+                                </TextBlock.Resources>
+
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="3"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingOperate_10M}" />
+                                <Ellipse
+                                        Width="8"
+                                        Height="8"
+                                        Fill="Red"
+                                        VerticalAlignment="Top"
+                                        Visibility="{Binding IsNotMeetTarget_Operate, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalRollingOperate, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}" ToolTip="{Binding TargetRollingOperateTips}" >
+                                <TextBlock.Resources>
+                                    <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                        <Setter Property="BorderBrush" Value="#6daded" />
+                                        <Setter Property="Foreground" Value="#6daded" />
+                                        <Setter Property="FontWeight" Value="Bold"/>
+
+                                    </Style>
+                                </TextBlock.Resources>
+
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="4"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalOverSeaAgentCnt}" />
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalOverSeaAgentCnt}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="5"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalForeignAgentCnt}" />
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.TotalForeignAgentCnt}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="6"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtFlowAwayAgentCnt}" />
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.FlowAwayAgentCnt}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="7"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txttmpRollingMultiple}" />
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.tmpRollingMultiple}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="8"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtFirstUseProdAgentCnt}" />
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue}" Text="{Binding TopAccountData.FirstUseProdAgentCnt}" />
+                        </StackPanel>
+
+                        <Grid Grid.Row="0" Grid.Column="9" HorizontalAlignment="Center"  ToolTip="{Binding wGoalPercent_TargetLeft}">
+                            <Grid.Resources>
+                                <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                    <Setter Property="BorderBrush" Value="#6daded" />
+                                    <Setter Property="Foreground" Value="{Binding wRecColor}" />
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    
+
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                
+
+                            </Grid.RowDefinitions>
+
+
+                            <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left">
+
+                                <Rectangle Width="200" Height="30" Fill="WhiteSmoke" Grid.Row="0" Grid.Column="0" Stroke="LightGray"  StrokeDashArray="1" />
+
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left">
+                                <!--<Rectangle Width="200" Fill="Green" />-->
+                                <Rectangle HorizontalAlignment="Center" Width="{Binding wRecWidth}" Fill="{Binding wRecColor}" Height="30"/>
+
+                                <!--<StackPanel HorizontalAlignment="Right" Visibility="Visible" Orientation="Horizontal" Margin="10,0,0,0">
+                                    <TextBlock Text="{Binding  wGoalPercent, TargetNullValue='0%', 
+                                                StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Foreground="{Binding RecColor}" FontSize="12" VerticalAlignment="Center"/>
+                                </StackPanel>-->
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left">
+
+                                <Border BorderBrush="#f05050" BorderThickness="0,0,2,0" Width="120" Height="30"/>
+                                
+                                
+                            </StackPanel>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtCompliance}" Margin="35,50,0,0" />
+
+
+
+                        </Grid>
 
                     </Grid>
                 </Border>
@@ -279,7 +568,8 @@
                             Margin="20,0,0,0"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Top">
-                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Max}" Text="{Binding TopAccountData.TotalAchieve, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k_EXT}}" />
+                            <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Max}" Text="{Binding TopAccountData.TotalAchieve, Converter={StaticResource AmountConvertor}, ConverterParameter='M4',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" />
+
                             <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Max}" Text="{x:Static lang:Lang.txtAchievements}" />
                         </StackPanel>
                     </Border>
@@ -404,10 +694,12 @@
                                 <ColumnDefinition Width="190" />
                                 <ColumnDefinition Width="20" />
                                 <ColumnDefinition Width="150" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="100" />
+                                
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="171" />
+                                <RowDefinition Height="95" />
+                                <RowDefinition Height="100" />
                             </Grid.RowDefinitions>
                             <StackPanel
                                 Grid.Row="0"
@@ -440,6 +732,15 @@
                                 VerticalAlignment="Top">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Main}" Text="{Binding TopAccountData.tmpTotalAgentMarkerRate, StringFormat='{}{0}%'}" />
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Main}" Text="{x:Static lang:Lang.txtTotalAgentMarkerRate}" />
+                            </StackPanel>
+                            <StackPanel
+                                Grid.Row="1"
+                                Grid.Column="3"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top">
+                                
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Main}" Text="{Binding TopAccountData.TotalCreditAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k_EXT}}" />
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Main}" Text="{x:Static lang:Lang.txtCRMTotalCredit}" />
                             </StackPanel>
                         </Grid>
                     </Border>

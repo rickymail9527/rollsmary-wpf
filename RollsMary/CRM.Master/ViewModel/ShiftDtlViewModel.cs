@@ -164,7 +164,7 @@ namespace CRM.Master.ViewModel {
             base.Preload();
         }
 
-       
+
         #endregion
 
         #region ResetCommand
@@ -179,9 +179,12 @@ namespace CRM.Master.ViewModel {
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
                 IsDirty = CompareShiftSetting();
-                return base.Before_CloseCommand();
             }
-            return base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         private bool CompareShiftSetting() {
             if (__oldshowResultData.RowID != ShowResultData.RowID)

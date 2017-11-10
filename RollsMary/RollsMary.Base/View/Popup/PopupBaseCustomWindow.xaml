@@ -11,13 +11,13 @@
 
         Title="{Binding PageTitle}"
         WindowStartupLocation="CenterOwner"
+        WindowState="{Binding PopupWindowState}"
         HorizontalAlignment="Center"
         VerticalAlignment="Top"
         ResizeMode="NoResize"
-        WindowState="Normal"
         ShowInTaskbar="False"
         SizeToContent="WidthAndHeight"
-        MaxWidth="1360"
+        MaxWidth="{Binding PopupMaxWidth}"
         MaxHeight="{Binding PopupMaxHeight}"
         WindowStyle="None"
         AllowsTransparency="True">
@@ -39,7 +39,7 @@
         <KeyBinding Command="{Binding CoreSMSCommand}" Key="F11" />
         <KeyBinding Command="{Binding CoreCloseCommand}" Key="F12" />
     </Window.InputBindings>
-    <Border BorderThickness="1" CornerRadius="7,7,0,0" >
+    <Border BorderThickness="2" CornerRadius="7,7,0,0" >
         <Border.BorderBrush>
             <LinearGradientBrush StartPoint="1,1" EndPoint="1,0">
                 <GradientStop Color="LightGray" Offset="0.7" />

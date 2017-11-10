@@ -156,6 +156,20 @@ namespace RollsMary.Place.Service {
 
         Task<GetRollTranInForPlaceByCageV2Rp> GetRollTranInForPlaceByCageV2(GetRollTranInForPlaceByCageV2Rt pRt);
         Task<GetCustWinLossTranByCompV2Rp> GetCustWinLossTranByCompV2(GetCustWinLossTranByCompV2Rt pRt);
+        Task<GetAgentTripDtlByTranRp> GetAgentTripDtlByTranAsync(GetAgentTripDtlByTranRt pRt);
+
+        Task<GetRollTranPlaceAgentPhotoRp> GetRollTranPlaceAgentPhoto(GetRollTranInForPlaceByCageV2Rt pRt);
+
+        Task<GetRollTranDtlByTranV2Rp> GetRollTranDtlByTranV2(GetRollTranDtlByTranV2Rt pRt);
+
+        Task<GetAgentTripListByRollInTimeRp> GetAgentTripListByRollInTime(GetAgentTripListByRollInTimeRt pRt);
+
+        Task<SetBaseRp> SetProcessTrip(SetProcessTripRt pRt);
+        Task<SetBaseRp> SetProcessWinLoss_MDTravelMeetUp(SetProcessWinLoss_MDTravelMeetUpRt pRt);
+        Task<GetMDContactNotesByRowIDRp> GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt);
+
+
+
 
     }
 }

@@ -46,6 +46,7 @@ namespace RollsMary.Operate.ViewModel {
             __repositoryDb = new OperateDbRepository();
         }
         #endregion
+
         #region properties
         private ObservableCollection<GetOperateTranStaffResult> __FollowStaffResult;
         public ObservableCollection<GetOperateTranStaffResult> FollowStaffResult {
@@ -87,7 +88,6 @@ namespace RollsMary.Operate.ViewModel {
             }
             set { Set(() => wSameOperateRefNo, ref _wSameOperateRefNo, value); }
         }
-
 
         #endregion
 

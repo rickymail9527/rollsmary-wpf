@@ -475,7 +475,7 @@ namespace CRM.Master.ViewModel {
                     if (PersonResultData == null)
                         return;
 
-                    ActionClientSettingResult ActionClientSetting = new ActionClientSettingResult();
+                    ActionClientSettingSubRt ActionClientSetting = new ActionClientSettingSubRt();
                     ActionClientSetting.pClientInfoResult = SetClienInfo();
 
                     SetAndSaveDocumentDataInformation();
@@ -568,8 +568,9 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private async void AddPersonMemberCardData(object pRecord) {
-            PersonResultData.RowID = await this.AddPersonAsync(this.PersonResultData);
+        private void AddPersonMemberCardData(object pRecord) {
+            //要先存儲客戶資料在填寫grid的資料，否則會造成重複客戶
+            //PersonResultData.RowID = await this.AddPersonAsync(this.PersonResultData);
 
             if (PersonResultData.RowID > 0) {
                 if (!ValidationPerson()) {
@@ -577,8 +578,10 @@ namespace CRM.Master.ViewModel {
                 }
 
                 GetPersonMemberCardResult result = new GetPersonMemberCardResult();
-                if (PersonResultData != null)
+                if (PersonResultData != null) {
                     result.wPersonCName = PersonResultData.wCName;
+                    result.wPersonRID = PersonResultData.RowID;
+                }
 
                 ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CASINOCARDDTL };
                 bool isNew = CreatePopup(typeof(CasinoCardDtlView), "", _param, true, ActionType.INSERT);
@@ -670,8 +673,9 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private async void AddPersonRelationshipData(object pRecord) {
-            PersonResultData.RowID = await this.AddPersonAsync(this.PersonResultData);
+        private void AddPersonRelationshipData(object pRecord) {
+            //要先存儲客戶資料在填寫grid的資料，否則會造成重複客戶
+            //PersonResultData.RowID = await this.AddPersonAsync(this.PersonResultData);
 
             if (PersonResultData.RowID > 0) {
                 if (!ValidationPerson()) {
@@ -794,8 +798,9 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private async void AddPersonPreferenceData(object pRecord) {
-            PersonResultData.RowID = await this.AddPersonAsync(this.PersonResultData);
+        private void AddPersonPreferenceData(object pRecord) {
+            //要先存儲客戶資料在填寫grid的資料，否則會造成重複客戶
+            //PersonResultData.RowID = await this.AddPersonAsync(this.PersonResultData);
 
             if (PersonResultData.RowID > 0) {
                 if (!ValidationPerson()) {
@@ -805,6 +810,7 @@ namespace CRM.Master.ViewModel {
                 GetPersonPreferenceResult result = new GetPersonPreferenceResult();
                 if (IsClientSettingInfo && PersonResultData != null) {
                     result.wPersonCName = PersonResultData.wCName;
+                    result.wPersonRid = PersonResultData.RowID;
                 }
 
                 ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PREFERENCETYPEDTL };
@@ -893,9 +899,10 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private async void AddPersonTravelDocData(object pRecord) {
+        private void AddPersonTravelDocData(object pRecord) {
             //GetPersonTravelDocResult result = pRecord as GetPersonTravelDocResult;
-            PersonResultData.RowID = await this.AddPersonAsync(this.PersonResultData);
+            //要先存儲客戶資料在填寫grid的資料，否則會造成重複客戶
+            //PersonResultData.RowID = await this.AddPersonAsync(this.PersonResultData);
 
             if (PersonResultData.RowID > 0) {
                 if (!ValidationPerson()) {
@@ -907,6 +914,7 @@ namespace CRM.Master.ViewModel {
                     result.wCName = PersonResultData.wCName;
                     result.wEName = PersonResultData.wEName;
                     result.wAgentCodeIn = PersonResultData.wAgentCodeIn;
+                    result.wPersonRID = PersonResultData.RowID;
                 }
                 ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PERSONTRAVELDOCDTL };
                 _param.bPageActionType = "ClientSettingPageGridList";

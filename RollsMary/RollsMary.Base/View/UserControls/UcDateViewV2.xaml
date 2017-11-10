@@ -26,7 +26,7 @@
             <StackPanel Orientation="Horizontal" Visibility="{Binding VisDate}">
                 <TextBlock Text="{Binding wDateText}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisDateText}"/>
                 <DatePicker SelectedDate="{Binding wDate}" Style="{StaticResource CRM_DatePickerStyle}" IsEnabled="{Binding wIsEnabled}"/>
-                <inputTookkit:TimePicker Value="{Binding wTime}" Visibility="{Binding VisShowTime}" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource CRM_TimePickerStyle}" ShowButtonSpinner="False"/>
+                <inputTookkit:TimePicker TimeInterval="00:30:00.000" Name="timePicker1" Value="{Binding wTime}" Visibility="{Binding VisShowTime}" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource CRM_TimePickerStyle}" ShowButtonSpinner="False"/>
             </StackPanel>
         </StackPanel>
     </Grid>

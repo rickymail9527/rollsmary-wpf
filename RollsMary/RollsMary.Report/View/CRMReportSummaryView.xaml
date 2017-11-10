@@ -145,22 +145,26 @@
                         <!--  戶口  -->
                         <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" Visibility="{Binding Value.IsUC_AGENTVisible, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}" />
                         <!--<uc:UcCustomerIDView DataContext="{Binding UcCustVM}" Visibility="{Binding Value.IsShowUC_CUST, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}"/>-->
-                        <!--<uc:UcLevelSetView DataContext="{Binding UcLevelSetVM}" Visibility="{Binding IsShowUC_LEVELSET, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                        <ListBox Margin="0,5" Visibility="{Binding IsShowTextBox, Converter={StaticResource BoolToVisibilityConverter}}" ItemsSource="{Binding InsertTextBoxs}">
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock ToolTip="{Binding wDesc}" Text="{Binding wTextBlock}" Style="{StaticResource LabelStyle}"/>
-                                        <TextBox Text="{Binding wTextBox, Mode=TwoWay}" Style="{StaticResource TextBoxStyle}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
-                        <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" Visibility="{Binding IsShowUC_COMP, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                        -->
+                        <!-- <uc:UcLevelSetView DataContext="{Binding UcLevelSetVM}" Visibility="{Binding IsShowUC_LEVELSET, Converter={StaticResource BoolToVisibilityConverter}}"/> -->
+                        <!-- <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" Visibility="{Binding IsShowUC_COMP, Converter={StaticResource BoolToVisibilityConverter}}"/> -->
                         <!--  日期/時間段  -->
                         <uc:UcDateTimePeriodView DataContext="{Binding UcDateTimePeriodVM}" Visibility="{Binding Value.IsUC_DATE_PVisible, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}" />
-
+                        <ItemsControl
+                            Margin="0,5"
+                            ItemsSource="{Binding InsertTextBoxs}"
+                            Visibility="{Binding Value.IsShowTextBox, Source={StaticResource DataContextProxy}, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{Binding wTextBlock}"
+                                            ToolTip="{Binding wDesc}" />
+                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wTextBox, Mode=TwoWay}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                         <!--<ItemsControl Visibility="{Binding IsShowUC_DATE, Converter={StaticResource BoolToVisibilityConverter}}" ItemsSource="{Binding InsertDates}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -299,8 +303,9 @@
                                                 <ListBox.ItemsPanel>
                                                     <ItemsPanelTemplate>
                                                         <UniformGrid
-                                                            MinWidth="400"
+                                                            MinWidth="900"
                                                             MaxWidth="900"
+                                                            VerticalAlignment="Top"
                                                             Columns="5"
                                                             VirtualizingPanel.IsContainerVirtualizable="True"
                                                             VirtualizingPanel.IsVirtualizing="True" />
@@ -309,19 +314,24 @@
                                                 </ListBox.ItemsPanel>
                                                 <ListBox.ItemTemplate>
                                                     <DataTemplate>
-                                                        <StackPanel Margin="3,0" Orientation="Horizontal">
+                                                        <Border Height="32" Margin="3,0">
                                                             <TextBlock
                                                                 VerticalAlignment="Center"
                                                                 Text="{Binding Title}"
                                                                 TextWrapping="Wrap" />
-                                                        </StackPanel>
+                                                        </Border>
                                                     </DataTemplate>
                                                 </ListBox.ItemTemplate>
                                             </ListBox>
-                                            <StackPanel Grid.Column="1" Margin="8">
+                                            <StackPanel
+                                                Grid.Column="1"
+                                                Margin="5,0"
+                                                VerticalAlignment="Top"
+                                                Orientation="Horizontal">
                                                 <Button
-                                                    Width="64"
+                                                    Width="80"
                                                     Height="32"
+                                                    Margin="5,0"
                                                     Content="{x:Static lang:Lang.global_txtSelectAll}">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Click">
@@ -330,7 +340,7 @@
                                                     </i:Interaction.Triggers>
                                                 </Button>
                                                 <Button
-                                                    Width="64"
+                                                    Width="80"
                                                     Height="32"
                                                     Margin="8"
                                                     Content="{x:Static lang:Lang.global_txtUnSelectAll}">

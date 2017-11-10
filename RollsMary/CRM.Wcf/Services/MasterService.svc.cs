@@ -2033,5 +2033,40 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
         #endregion
+
+        #region 
+        public GetTravelPackageTypeRp GetTravelPackageType(GetTravelPackageTypeRt pRt) {
+            GetTravelPackageTypeRp _rp = new GetTravelPackageTypeRp();
+            string _msg = String.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetTravelPackageType(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType type) {
+            SetTravelPackageTypeRp _rp = new SetTravelPackageTypeRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.WLst = _info.SetTravelPackageType(pRt, type, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.WLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.WLst = null;
+            }
+            return _rp;
+        }
+        #endregion
     }
 }
