@@ -96,15 +96,15 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (var item in _expList) {
                         _i++;
                         if (_currentAgent == item.wAgentCodeIn) {
-                            _agentExpTotal_Int = _agentExpTotal_Int + ((item.wExpType == "J") ? (item.wAmount ?? 0) : 0);
-                            _agentExpTotal_Ext = _agentExpTotal_Ext + ((item.wExpType != "J") ? (item.wAmount ?? 0) : 0);
+                            _agentExpTotal_Int = _agentExpTotal_Int + ((item.wExpType == "I") ? (item.wAmount ?? 0) : 0);
+                            _agentExpTotal_Ext = _agentExpTotal_Ext + ((item.wExpType == "E") ? (item.wAmount ?? 0) : 0);
                         } else {
                             _ws.Cells["N" + (_rowNum - 1).ToString()].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
                             _ws.Cells["N" + (_rowNum - 1).ToString()].Value = _agentExpTotal_Int;
                             _ws.Cells["O" + (_rowNum - 1).ToString()].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
                             _ws.Cells["O" + (_rowNum - 1).ToString()].Value = _agentExpTotal_Ext;
-                            _agentExpTotal_Int = ((item.wExpType == "J") ? (item.wAmount ?? 0) : 0);
-                            _agentExpTotal_Ext = ((item.wExpType != "J") ? (item.wAmount ?? 0) : 0);
+                            _agentExpTotal_Int = ((item.wExpType == "I") ? (item.wAmount ?? 0) : 0);
+                            _agentExpTotal_Ext = ((item.wExpType == "E") ? (item.wAmount ?? 0) : 0);
                             _currentAgent = item.wAgentCodeIn;
                         }
                         _ws.Cells["A" + _rowNumStr].Value = Convert.ToDateTime(item.wDate).ToString(ConstantString.STR_DATE);
@@ -117,9 +117,9 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["H" + _rowNumStr].Value = item.wProductDetail;
                         _ws.Cells["I" + _rowNumStr].Value = item.wVoucherNo;
                         _ws.Cells["J" + _rowNumStr].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                        _ws.Cells["J" + _rowNumStr].Value = ((item.wExpType == "J") ? (item.wAmount ?? 0) : 0);
+                        _ws.Cells["J" + _rowNumStr].Value = ((item.wExpType == "I") ? (item.wAmount ?? 0) : 0);
                         _ws.Cells["K" + _rowNumStr].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                        _ws.Cells["K" + _rowNumStr].Value = ((item.wExpType != "J") ? (item.wAmount ?? 0) : 0);
+                        _ws.Cells["K" + _rowNumStr].Value = ((item.wExpType == "E") ? (item.wAmount ?? 0) : 0);
                         _ws.Cells["L" + _rowNumStr].Style.WrapText = true;
                         _ws.Cells["L" + _rowNumStr].Value = item.wRemark;
                         _ws.Cells["M" + _rowNumStr].Value = item.wUpdCName;
