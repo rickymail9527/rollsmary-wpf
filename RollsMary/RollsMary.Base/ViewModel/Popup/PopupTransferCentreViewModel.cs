@@ -148,8 +148,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Set_FunctionEvent("wAmountHKD_IVR", 0, typeof(decimal));
             }
 
-            __PageAgentCodeIn = TransferResult.FirstOrDefault().wTranAgentCodeIn;
-            __storeOut_Limit_Check = ((TransferCentreModel)ParamIn).TransferCentreResult.Where(q => q.wTransferTranType == "CHECK" && q.wTransferType == "STOREOUT_LIMIT").Any();
+            if (TransferResult.Any()) {
+                __PageAgentCodeIn = TransferResult.FirstOrDefault().wTranAgentCodeIn;
+                __storeOut_Limit_Check = ((TransferCentreModel)ParamIn).TransferCentreResult.Where(q => q.wTransferTranType == "CHECK" && q.wTransferType == "STOREOUT_LIMIT").Any();
+            }
 
             return base.Before_SaveCommand();
         }
