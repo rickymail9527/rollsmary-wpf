@@ -538,6 +538,9 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     if (_errCode == 0) {
                         _rp.code = "0001";
                         _rp.msg = "Success";
+                    } else if (_errCode == 1019) {
+                        _rp.code = "7078";
+                        _rp.msg = _errMsg;
                     } else {
                         _rp.code = "999";
                         _rp.msg = _errMsg;
