@@ -2397,8 +2397,14 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (ParamIn.bRowID != 0) {
                 if (ParamIn.bData != null && (ParamIn.bData.GetType() == typeof(UcPassengerInfoModel) || ParamIn.bData.GetType() == typeof(List<UcPassengerInfoModel>))) {
 
-                    this.ClientData = ClientLst.FirstOrDefault(item => item.RowID == PassengerInfoLst.FirstOrDefault().GetPassengerDetailsResult.wPersonRid);
-                    ClientId = PassengerInfoLst.FirstOrDefault().GetPassengerDetailsResult.wPersonRid;
+                    long _personRid = 0;
+                    if (PassengerInfoLst != null && PassengerInfoLst.Count() > 0 && PassengerInfoLst.Select(obj => obj.GetPassengerDetailsResult).FirstOrDefault() != null)
+                        _personRid = PassengerInfoLst.FirstOrDefault().GetPassengerDetailsResult.wPersonRid;
+                    else if (PassengerInfoModel != null && PassengerInfoModel.GetPassengerDetailsResult != null)
+                        _personRid = PassengerInfoModel.GetPassengerDetailsResult.wPersonRid;
+
+                    this.ClientData = ClientLst.FirstOrDefault(item => item.RowID == _personRid);
+                    ClientId = _personRid;
                     CheckSelectedDocument();
 
                 }
