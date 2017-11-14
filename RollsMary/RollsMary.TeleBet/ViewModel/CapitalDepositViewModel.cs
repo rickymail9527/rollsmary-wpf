@@ -223,7 +223,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 //wEnableChipCode = (((Model.TelebetModel)ParamIn).wIsAddCapital == "Y") ? false : true;
                 wRollingAmt = ((Model.TelebetModel)ParamIn).wAmount;
                 wTelebetTranDtlRid = ((Model.TelebetModel)ParamIn).wTelebetTranDtlRid;
-                if (IsEastBetNewFlow == "Y") {
+                if (IsEastBetNewFlow == "Y" && ((Model.TelebetModel)ParamIn).bFlowCd != "TelebetB_V2") {
                     wRatio = ((Model.TelebetModel)ParamIn).wRatio;
                 }
                 if (wTelebetTranDtlRid != null)
