@@ -516,6 +516,13 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     _dc.CommandTimeout = 90;
                     SCM_GetTelebetTranLstResult _telebetTranLstResult = new SCM_GetTelebetTranLstResult();
 
+                    if (pRt.pDataList.Any()) {
+                        foreach (var item in pRt.pDataList) {
+                            item.wAgentTotCustCurTableBal = pRt.wAgentTotCustCurTableBal;
+                            item.wCustCurTableBal = pRt.wCustCurTableBal;
+                        }
+                    }
+
                     //TelebetTranTranInfo
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetCustFundOutDataModel>(pRt.pDataList).InnerXml;
