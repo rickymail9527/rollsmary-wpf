@@ -1284,14 +1284,14 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private void AddVoucherLstData(ModelBase pRtn) {
-            List<GetVoucher_BookingResult> result = pRtn.bData as List<GetVoucher_BookingResult>;
+            List<GetVoucherResult> result = pRtn.bData as List<GetVoucherResult>;
 
             if (VoucherLstData == null) {
                 VoucherLstData = new ObservableCollection<VoucherDetails>();
             }
             VoucherDetails _rt;
             if (result != null && result.Count > 0) {
-                foreach (GetVoucher_BookingResult item in result) {
+                foreach (var item in result) {
                     _rt = new VoucherDetails();
                     _rt.wVoucherRid = item.RowID;
                     _rt.wVoucherNo = item.wVoucherRefNo.ToString();
@@ -1785,13 +1785,6 @@ namespace CRM.Booking.ViewModel.UserControls {
                 case "GC":
                     AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = TotalAmoumt;
                     ExpAmount = TotalAmoumt;
-                    CRM_GetAgentAuthList_ByAgentCodeRp objDetails = __bookingRepository.CRM_GetAgentAuthList_ByAgentCode(new CRM_GetAgentAuthList_ByAgentCodeRt { pAgentCode = "ZZ2936", bLangCd = LoginInfo.wUsrSysLang });
-                    if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                        UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = "ZZ2936";
-                        UcStrCounterAndAccountVM.wDebitAccount = objDetails.wLst[0].wAgentCodeIn;
-                        UcStrCounterAndAccountVM.UcAgentVM1.wAgentCName = objDetails.wLst[0].wCName;
-                        UcStrCounterAndAccountVM.wDebitAccountName = objDetails.wLst[0].wCName;
-                    }
                     break;
             }
 
