@@ -1,0 +1,534 @@
+﻿using RollsMary.Data.DataContext.WebApiContext;
+using RollsMary.Data.Infos.WebApi;
+using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.Share;
+using RollsMary.Share.Helper;
+using RollsMary.WebAPI.LIMO.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Http;
+
+namespace RollsMary.WebAPILIMO.Controllers.V1 {
+
+    public class ApiLIMOController : ApiController {
+        WebApiInfo _webApiInfo = new WebApiInfo();
+        private string __errMsg = string.Empty;
+        private string __dtFormat = "yyyy-MM-dd HH:mm:ss";
+        private string __dFormat = "yyyy-MM-dd";
+
+        [HttpPost]
+        public string GetVersion() {
+            return "v1";
+        }
+
+        //  1.1 SyncExpense
+        [HttpPost]
+        public LIMO_ExpenSync SyncExpense(LIMO_SetExpRt _rp) {
+            LIMO_ExpenSync _rtn = new LIMO_ExpenSync();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.AgentId)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: AgentId;";
+                        _isValid = false;
+                    }
+                    if (_rp.CompNo == 0) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: CompNo;";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.LimoSysId)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: RefSysId;";
+                        _isValid = false;
+                    }
+                } else if (_rp == null) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+
+                    // long _rowID;
+                    // long.TryParse(_rp.AgentId, out _rowID);
+                    long? _sRowID = 0;
+                    int? _sErrCode = 0;
+                    string _sErrMsg = "";
+                    List<LIMO_SetExpTranResult> _resultLst = _webApiInfo.LIMO_SetExpTran(_rp, ref __errMsg, ref _sRowID, ref _sErrCode, ref _sErrMsg);
+                    if (_sErrCode == 0) {
+                        _rtn.AcsId = _sRowID.ToString();
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg = "";
+
+                    } else {
+                        _rtn.AcsId = "";
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg = _sErrMsg;
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+
+        // 2.1 Get Agent Summary
+        [HttpPost]
+        public LIMO_AgentInfo AgentSummary(LIMO_GetAgentRt _rp) {
+            LIMO_AgentInfo _rtn = new LIMO_AgentInfo();
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_code)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_code; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    LIMO_GetAgentInfoResult _info = _webApiInfo.LIMO_GetAgentInfo(_rp, ref __errMsg);
+                    if (_info == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Information Not Found by Agent Code ";
+                        _isValid = false;
+                        return _rtn;
+                    }
+                    _rtn.agent_rid = _info.wAgentCodeIn;
+                    _rtn.agent_name = _info.wAgentCName;
+                    _rtn.agent_tel = _info.wTel;
+                    _rtn.agent_type = _info.wAccountType;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // Get Customer Profile
+        [HttpPost]
+        public LIMO_CustomerProfileList GetCustomerProfile(LIMO_GetCustomerProfileRt _rp) {
+            LIMO_CustomerProfileList _rtn = new LIMO_CustomerProfileList();
+            _rtn.Data = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile>();
+
+            try {
+                if (ModelState.IsValid) {
+                    if (_rp == null) {
+                        _rp = new LIMO_GetCustomerProfileRt() { };
+                    }
+                    List<LIMO_GetCustomerProfileResult> _info = _webApiInfo.LIMO_GetCustomerProfile(_rp, ref __errMsg);
+
+                    if (_info == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Information Not Found by Date Rage ";
+                        return _rtn;
+                    }
+
+                    //get Agent List
+                    var _q =
+                        from agentlist in _info
+                        group agentlist by agentlist.AgentId into newGroup
+                        where newGroup.Key != null
+                        orderby newGroup.Key
+                        select new { wAgentCodeIn = newGroup.Key };
+
+                    List<LIMO_GetCustomerProfile_Tel_Agent> _agentlist = new List<LIMO_GetCustomerProfile_Tel_Agent>();
+                    _q.ToList().ForEach(e => _agentlist.Add(e.CastWithPropertyNames<LIMO_GetCustomerProfile_Tel_Agent>()));
+
+                    List<LIMO_GetCustomerProfile_TelResult> _info_Tel = _webApiInfo.LIMO_GetCustomerProfile_Tel(new LIMO_GetCustomerProfile_TelRt() { pAgentList = _agentlist }, ref __errMsg);
+
+
+                    var _preAgent = new LIMO_CustomerProfileList.LIMO_CustomerProfile();
+
+                    foreach (var _item in _info) {
+                        // Check if it should create an new object
+                        if (_item.AgentId != _preAgent.AgentId) {
+                            var _temp = new LIMO_CustomerProfileList.LIMO_CustomerProfile {
+                                AgentId = _item.AgentId,
+                                AgentName = _item.AgentName,
+                                AgentCode = _item.AgentCode,
+                                AgentCodeOld = _item.AgentCodeOld,
+                                AgentCodeSrc = _item.AgentCodeSrc,
+                                LineGrp = _item.LineGrp,
+                                IsShareholder = _item.IsShareholder,
+                                AgentLevel = _item.AgentLevel,
+                                MarketLevelType = _item.MarketLevelType,
+                                StopExp = _item.StopExp.ToString(),
+                                PhoneNo = _item.PhoneNo,
+                                Status = _item.Status.ToString(),
+                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat),
+                                AccountType = _item.wAccountType,
+                                IsNewAccount = (System.DateTime.UtcNow.AddHours(8).Subtract((DateTime)_item.wCreateDate).Days < 15) ? "Y" : "N",
+                                AuthType = _item.wType,
+                                UpLvlAgentId = _item.wUpLvlAgentCodeIn,
+                                CreateDate = ((DateTime)_item.wCreateDate).ToString(__dtFormat),
+                                IsMarketingClient = _item.IsMarketingClient,
+                                Country = _item.wCountry,
+                                Province = _item.wProvince,
+                                City = _item.wCity,
+                                County = _item.wCounty,
+                                Street = _item.wStreet,
+                                IsPatron = _item.wIsPatron.ToString(),
+                                HiddenBossName = _item.wHiddenBossName,
+                                wAuthIdentity = _item.wAuthIdentity,
+                                AgentType = _item.wAgentType,
+                                RemarkHistoryList = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile.RemarkHistory>(),
+                                TelList = new List<LIMO_CustomerProfileList.LIMO_CustomerProfile.TelModel>()
+                            };
+                            if (_item.DescId != null) {
+                                _temp.RemarkHistoryList.Add(new LIMO_CustomerProfileList.LIMO_CustomerProfile.RemarkHistory {
+                                    DescId = _item.DescId,
+                                    DescDetail = _item.DescDetail,
+                                    DescCreatedOn = ((DateTime)_item.DescCreatedOn).ToString(__dtFormat),
+                                    DescOwner = _item.DescOwner,
+                                    DescStatus = _item.DescStatus,
+                                    Location = _item.Location,
+                                    ExpireDatetime = ((DateTime)(_item.ExpireDatetime ?? DateTime.MaxValue)).ToString(__dtFormat)
+                                });
+                            }
+                            if (_info_Tel.Where(q => q.wAgentCodeIn == _item.AgentId).Count() > 0) {
+                                foreach (var Telitem in _info_Tel.Where(q => q.wAgentCodeIn == _item.AgentId)) {
+                                    _temp.TelList.Add(new LIMO_CustomerProfileList.LIMO_CustomerProfile.TelModel() {
+                                        wAgentCodeIn = Telitem.wAgentCodeIn,
+                                        wSMSGrp = Telitem.wSMSGrp,
+                                        wDialCode = Telitem.wDialCode,
+                                        wTel = Telitem.wTel,
+                                        wSeq = Telitem.wSeq
+                                    });
+                                }
+                            }
+
+                            _rtn.Data.Add(_temp);
+                            _preAgent = _temp;
+                        } else {
+                            _preAgent.RemarkHistoryList.Add(new LIMO_CustomerProfileList.LIMO_CustomerProfile.RemarkHistory {
+                                DescId = _item.DescId,
+                                DescDetail = _item.DescDetail,
+                                DescCreatedOn = ((DateTime)_item.DescCreatedOn).ToString(__dtFormat),
+                                DescOwner = _item.DescOwner,
+                                DescStatus = _item.DescStatus,
+                                Location = _item.Location,
+                                ExpireDatetime = ((DateTime)(_item.ExpireDatetime ?? DateTime.MaxValue)).ToString(__dtFormat)
+                            });
+                        }
+                    }
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        //1.4 Get Customer Profile By Agent Code In
+        [HttpPost]
+        public LIMO_CustomerProfileByAgentCodeInList GetCustomerProfileByAgentCodeIn(LIMO_GetCustomerProfileByAgentCodeInRt _rp) {
+            LIMO_CustomerProfileByAgentCodeInList _rtn = new LIMO_CustomerProfileByAgentCodeInList();
+            _rtn.Data = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile>();
+
+            try {
+                if (ModelState.IsValid) {
+                    if (_rp == null) {
+                        _rp = new LIMO_GetCustomerProfileByAgentCodeInRt() { };
+                    }
+                    List<LIMO_GetCustomerProfileByAgentCodeInResult> _info = _webApiInfo.LIMO_GetCustomerProfileByAgentCodeInResult(_rp, ref __errMsg);
+
+                    if (_info == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Information Not Found by Date Rage ";
+                        return _rtn;
+                    }
+
+                    //get Agent List
+                    var _q =
+                        from agentlist in _info
+                        group agentlist by agentlist.AgentId into newGroup
+                        where newGroup.Key != null
+                        orderby newGroup.Key
+                        select new { wAgentCodeIn = newGroup.Key };
+
+                    List<LIMO_GetCustomerProfile_Tel_Agent> _agentlist = new List<LIMO_GetCustomerProfile_Tel_Agent>();
+                    _q.ToList().ForEach(e => _agentlist.Add(e.CastWithPropertyNames<LIMO_GetCustomerProfile_Tel_Agent>()));
+
+                    List<LIMO_GetCustomerProfile_TelResult> _info_Tel = _webApiInfo.LIMO_GetCustomerProfile_Tel(new LIMO_GetCustomerProfile_TelRt() { pAgentList = _agentlist }, ref __errMsg);
+
+
+                    var _preAgent = new LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile();
+
+                    foreach (var _item in _info) {
+                        // Check if it should create an new object
+                        if (_item.AgentId != _preAgent.AgentId) {
+                            var _temp = new LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile {
+                                AgentId = _item.AgentId,
+                                AgentName = _item.AgentName,
+                                AgentCode = _item.AgentCode,
+                                AgentCodeOld = _item.AgentCodeOld,
+                                AgentCodeSrc = _item.AgentCodeSrc,
+                                AgentType = _item.wAgentType,
+                                LineGrp = _item.LineGrp,
+                                IsShareholder = _item.IsShareholder,
+                                AgentLevel = _item.AgentLevel,
+                                MarketLevelType = _item.MarketLevelType,
+                                StopExp = _item.StopExp.ToString(),
+                                PhoneNo = _item.PhoneNo,
+                                Status = _item.Status.ToString(),
+                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat),
+                                AccountType = _item.wAccountType,
+                                IsNewAccount = (System.DateTime.UtcNow.AddHours(8).Subtract((DateTime)_item.wCreateDate).Days < 15) ? "Y" : "N",
+                                AuthType = _item.wType,
+                                UpLvlAgentId = _item.wUpLvlAgentCodeIn,
+                                CreateDate = ((DateTime)_item.wCreateDate).ToString(__dtFormat),
+                                IsMarketingClient = _item.IsMarketingClient,
+                                Country = _item.wCountry,
+                                Province = _item.wProvince,
+                                City = _item.wCity,
+                                County = _item.wCounty,
+                                Street = _item.wStreet,
+                                IsPatron = _item.wIsPatron.ToString(),
+                                HiddenBossName = _item.wHiddenBossName,
+                                wAuthIdentity = _item.wAuthIdentity,
+
+
+                                RemarkHistoryList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.RemarkHistory>(),
+                                TelList = new List<LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.TelModel>()
+                            };
+                            if (_item.DescId != null) {
+                                _temp.RemarkHistoryList.Add(new LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.RemarkHistory {
+                                    DescId = _item.DescId,
+                                    DescDetail = _item.DescDetail,
+                                    DescCreatedOn = ((DateTime)_item.DescCreatedOn).ToString(__dtFormat),
+                                    DescOwner = _item.DescOwner,
+                                    DescStatus = _item.DescStatus,
+                                    Location = _item.Location,
+                                    ExpireDatetime = ((DateTime)(_item.ExpireDatetime ?? DateTime.MaxValue)).ToString(__dtFormat)
+                                });
+                            }
+                            if (_info_Tel.Where(q => q.wAgentCodeIn == _item.AgentId).Count() > 0) {
+                                foreach (var Telitem in _info_Tel.Where(q => q.wAgentCodeIn == _item.AgentId)) {
+                                    _temp.TelList.Add(new LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.TelModel() {
+                                        wAgentCodeIn = Telitem.wAgentCodeIn,
+                                        wSMSGrp = Telitem.wSMSGrp,
+                                        wDialCode = Telitem.wDialCode,
+                                        wTel = Telitem.wTel,
+                                        wSeq = Telitem.wSeq
+                                    });
+                                }
+                            }
+
+                            _rtn.Data.Add(_temp);
+                            _preAgent = _temp;
+                        } else {
+                            _preAgent.RemarkHistoryList.Add(new LIMO_CustomerProfileByAgentCodeInList.LIMO_CustomerByAgentCodeInProfile.RemarkHistory {
+                                DescId = _item.DescId,
+                                DescDetail = _item.DescDetail,
+                                DescCreatedOn = ((DateTime)_item.DescCreatedOn).ToString(__dtFormat),
+                                DescOwner = _item.DescOwner,
+                                DescStatus = _item.DescStatus,
+                                Location = _item.Location,
+                                ExpireDatetime = ((DateTime)(_item.ExpireDatetime ?? DateTime.MaxValue)).ToString(__dtFormat)
+                            });
+                        }
+                    }
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // Get Customer Daily Rolling
+        [HttpPost]
+        public LIMO_CustomerDailyRollingList GetCustomerDailyRolling(LIMO_GetCustomerDailyRollingRt _rp) {
+            LIMO_CustomerDailyRollingList _rtn = new LIMO_CustomerDailyRollingList();
+            _rtn.Data = new List<LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling>();
+
+            try {
+                if (ModelState.IsValid) {
+                    if (_rp == null) {
+                        _rp = new LIMO_GetCustomerDailyRollingRt() { };
+                    }
+                    List<LIMO_GetCustomerDailyRollingResult> _info = _webApiInfo.LIMO_GetCustomerDailyRolling(_rp, ref __errMsg);
+
+                    if (_info == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Information Not Found";
+                        return _rtn;
+                    }
+
+                    var _preAgentPeriod = new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling();
+
+                    foreach (var _item in _info) {
+                        // Check if it should create an new object
+                        if (_item.AgentId != _preAgentPeriod.AgentId || _item.Period != _preAgentPeriod.Period) {
+                            var _temp = new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling() {
+                                AgentId = _item.AgentId,
+                                Period = _item.Period,
+                                RollHeadCount = _item.RollHeadCount,
+                                RollList = new List<LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling>()
+                            };
+                            if (_item.Date != null) {
+                                _temp.RollList.Add(new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling() {
+                                    Date = ((DateTime)_item.Date).ToString(__dFormat),
+                                    HKDRolling = _item.HKDRolling,
+                                    UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat)
+                                });
+                            }
+                            _rtn.Data.Add(_temp);
+                            _preAgentPeriod = _temp;
+                        } else {
+                            _preAgentPeriod.RollList.Add(new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling() {
+                                Date = ((DateTime)_item.Date).ToString(__dFormat),
+                                HKDRolling = _item.HKDRolling,
+                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat)
+                            });
+                            _preAgentPeriod.RollHeadCount += _item.RollHeadCount;
+                        }
+                    }
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // Get Point Commission Information
+        [HttpPost]
+        public LIMO_GetPointCommInfoList GetPointCommInfo(LIMO_GetPointCommInfoRt _rp) {
+            LIMO_GetPointCommInfoList _rtn = new LIMO_GetPointCommInfoList();
+            _rtn.Data = new List<LIMO_GetPointCommInfoList.LIMO_PointCommInfo>();
+
+            try {
+                if (ModelState.IsValid) {
+                    if (_rp == null) {
+                        _rp = new LIMO_GetPointCommInfoRt() { };
+                    }
+                    List<LIMO_GetPointCommInfoResult> _info = _webApiInfo.LIMO_GetPointCommInfo(_rp, ref __errMsg);
+
+                    if (_info == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Information Not Found";
+                        return _rtn;
+                    }
+
+                    foreach (var _item in _info) {
+                        // Check if it should create an new object
+                        var _temp = new LIMO_GetPointCommInfoList.LIMO_PointCommInfo() {
+                            Type = _item.wType,
+                            CurrCode = _item.wCurrCode,
+                            Amount_Share = _item.wAmount_Share ?? 0,
+                            Amount_NonShare = _item.wAmount_NonShare ?? 0
+                        };
+                        _rtn.Data.Add(_temp);
+                    }
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        [HttpPost]
+        public LIMO_ExpTranUpdate SetExpTran_Update(LIMO_SetExpTranUpdateRt _rp) {
+            LIMO_ExpTranUpdate _rtn = new LIMO_ExpTranUpdate();
+
+            try {
+                if (ModelState.IsValid) {
+                    if (_rp == null) {
+                        _rp = new LIMO_SetExpTranUpdateRt();
+                    }
+
+
+                    var _info = _webApiInfo.LIMO_SetExpTranUpdate(_rp, ref __errMsg);
+
+                    if (_info == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Information Not Found";
+                        return _rtn;
+                    }
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
+                }
+
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        [HttpPost]
+        public WsMsg SetProcessLimoOrder(LIMO_SetProcessLimoOrderRt _rp) {
+            WsMsg _rtn = new WsMsg();
+
+            try {
+                if (ModelState.IsValid) {
+                    if (_rp == null) {
+                        _rp = new LIMO_SetProcessLimoOrderRt();
+                    }
+
+
+                    var _info = _webApiInfo.LIMO_SetProcessLimoOrder(_rp, ref __errMsg);
+                    if (__errMsg == "OK") {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg = "";
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg = __errMsg;
+                    }
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
+                }
+
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+    }
+}

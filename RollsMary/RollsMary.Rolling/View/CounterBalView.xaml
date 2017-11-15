@@ -1,0 +1,682 @@
+﻿<local:BaseCore  x:Class="RollsMary.Rolling.View.CounterBalView"
+       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <!--櫃數表V2 CounterBalV2
+        Old View: Rollex.Views.Rolling.CounterBalV2.xaml-->
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <uc:UcBusyCtrl x:Key="BusyCtrlSummary" />
+        <Style x:Key="flatButton" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="Blue" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style x:Key="RightAlignStyle" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+        </Style>
+    </local:BaseCore.Resources>
+    <DockPanel VerticalAlignment="Stretch">
+        <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <local:SearchPanelView DockPanel.Dock="Top" Margin="7,0,0,0" DataContext="{Binding SearchPanelVM}"/>
+            <!--<Border BorderThickness="1" BorderBrush="LightBlue" Padding="3" Margin="3,5">
+                <AdornerDecorator>
+                    <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrlSummary}" b:AdornerBehaviour.ShowAdorner="{Binding IsCompSummaryBusy}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource LabelStyle}" />
+                            <b:ListBoxEx ItemsSource="{Binding CompSummaryCurrList}" IsEnabled="{Binding wIsEnabled}" DisplayMemberPath="Title" 
+                            SelectedValue="{Binding CompSummaryCurrSelectedItem}" Visibility="{Binding VisCompSummaryCurrCode}" Width="200"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" >
+                                <TextBlock Text="{x:Static lang:Lang.wTotalIOU}" Style="{StaticResource LabelStyle}" Foreground="Red" />
+                                <TextBlock x:Name="txtTotalIOUVal" Text="{Binding CompSummaryResult.wTotalIOU, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="15" FontFamily="Segoe"/>
+                                <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Width="20" VerticalAlignment="Center" FontSize="15" FontFamily="Segoe" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.wtotalCashDeposite}" Style="{StaticResource LabelStyle}" Foreground="Green" />
+                                <TextBlock x:Name="txtTotalCashDepositeVal" Text="{Binding CompSummaryResult.wTotalCashDeposite, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="15" FontFamily="Segoe"/>
+                                <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Width="20" VerticalAlignment="Center" FontSize="15" FontFamily="Segoe" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.wTotalCardDeposite}" Style="{StaticResource LabelStyle}" Foreground="Purple" />
+                                <TextBlock x:Name="txtTotalCardDepositeVal" Text="{Binding CompSummaryResult.wTotalCardDeposite, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="15" FontFamily="Segoe" />
+                                <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Width="20" VerticalAlignment="Center" FontSize="15" FontFamily="Segoe" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtTotalRolling}" Style="{StaticResource LabelStyle}" Foreground="Brown" />
+                                <TextBlock x:Name="txtTotalRollingVal" Text="{Binding CompSummaryResult.wTotalRolling, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="15" FontFamily="Segoe"/>
+                                <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Width="20" VerticalAlignment="Center" FontSize="15" FontFamily="Segoe" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </AdornerDecorator>
+            </Border>-->
+            <Border BorderThickness="1" BorderBrush="LightBlue" Padding="3" Margin="3,5">
+                <AdornerDecorator>
+                    <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrlSummary}" b:AdornerBehaviour.ShowAdorner="{Binding IsCompSummaryBusy}">
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" >
+                                    <TextBlock Text="{x:Static lang:Lang.wTotalIOU}" Style="{StaticResource LabelStyle}" Foreground="Red" />
+                                    <TextBlock Text="{Binding TotalIOUAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="15" FontFamily="Segoe"/>
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Width="20" VerticalAlignment="Center" FontSize="15" FontFamily="Segoe" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.wtotalCashDeposite}" Style="{StaticResource LabelStyle}" Foreground="Green" />
+                                    <TextBlock Text="{Binding TotalCashDepositeAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="15" FontFamily="Segoe"/>
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Width="20" VerticalAlignment="Center" FontSize="15" FontFamily="Segoe" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.wTotalCardDeposite}" Style="{StaticResource LabelStyle}" Foreground="Purple" />
+                                    <TextBlock Text="{Binding TotalCardDepositeAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="15" FontFamily="Segoe" />
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Width="20" VerticalAlignment="Center" FontSize="15" FontFamily="Segoe" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.txtTotalRolling}" Style="{StaticResource LabelStyle}" Foreground="Brown" />
+                                    <TextBlock Text="{Binding TotalRollingAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="15" FontFamily="Segoe"/>
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Width="20" VerticalAlignment="Center" FontSize="15" FontFamily="Segoe" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.txtAppsPayAmt}" Style="{StaticResource LabelStyle}" Foreground="Blue" />
+                                    <TextBlock Text="{Binding TotalAppsAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="15" FontFamily="Segoe"/>
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Width="20" VerticalAlignment="Center" FontSize="15" FontFamily="Segoe" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <b:ListViewEx Margin="0,0,0,3" HorizontalAlignment="Left" ItemsSource="{Binding CompSummaryTotalResult}" MinHeight="100"  ItemContainerStyle="{StaticResource CounterBalListViewItemStyle}">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtCurrency}" DisplayMemberBinding="{Binding wCurrCode}"/>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wTotalIOU}" DisplayMemberBinding="{Binding wTotalIOU}"/>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wtotalCashDeposite}" DisplayMemberBinding="{Binding wTotalCashDeposite}"/>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wTotalCardDeposite}" DisplayMemberBinding="{Binding wTotalCardDeposite}"/>
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtTotalRolling}" DisplayMemberBinding="{Binding wTotalRolling}"/>
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </AdornerDecorator>
+            </Border>
+
+        </StackPanel>
+
+        <AdornerDecorator Visibility="{Binding VisPanel}">
+            <DockPanel b:AdornerBehaviour.ShowAdorner="{Binding IsMainBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                <Line DockPanel.Dock="Top" HorizontalAlignment="Stretch" StrokeThickness="1" Stroke="#FFBBBBBB" Margin="0,0,0,5" />
+                <!--公司Summary總數-->
+
+                <!--<StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                    <TextBlock Text="{x:Static lang:Lang.txtLineGrp}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                    <TextBox Text="{Binding CounterBalV3Result.rLineGrp,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" x:Name="txtLineGrp" IsEnabled="False"  MaxLength="30" MinWidth="120">
+                                    </TextBox>
+                                </StackPanel>
+                            </StackPanel>-->
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <StackPanel Name="SPanel1" HorizontalAlignment="Stretch">
+                        <StackPanel x:Name="spCounterBal" Orientation="Horizontal" HorizontalAlignment="Stretch">
+                            <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="0,0,0,0">
+                                <StackPanel Margin="10">
+                                    <Line HorizontalAlignment="Stretch" StrokeThickness="1" Stroke="#FFBBBBBB" Margin="0,0,0,5" />
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.wChipCode}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rCounterChipCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CounterBalChipCodeTypeOptLst.Options}}" Width="120"  IsReadOnly="True" IsEnabled="False"></TextBox>
+                                    </StackPanel>
+
+                                    <!--上更余泥碼-->
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtNNChip_BF}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rNNChip_BF, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--上月余泥碼-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtNNChipMth_BF}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rNNChipMth_BF,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                    </StackPanel>
+                                    <!--本更買泥碼-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtNNChip_Buy}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rNNChip_Buy,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                        <Button x:Name="btnBuyChip" Command="{Binding BuyChipCommand}" Content="{x:Static lang:Lang.txtBuyChip}" Padding="5" MinWidth="50" Margin="3,0,0,0" />
+                                    </StackPanel>
+                                    <!--對外借入銀頭  B數Hidden-->
+                                    <StackPanel  Visibility="{Binding VisHiddenIsBShowType}" Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtCompCapital_Lend}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rCompCapital_Lend,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--借入客人存碼  B數Hidden-->
+                                    <StackPanel Visibility="{Binding VisHiddenIsBShowType}"  Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtSTORECHIP_LEND}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rStoreChip_Lend,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--本更余泥碼-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtNNChip_Cur}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rNNChip_Cur, Mode=TwoWay,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--本更余現金碼-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtCChip_Cur}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rCChip_Cur,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--現金-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtCash}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rCash,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--銀頭對比-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtCounterBalAmt}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rCounterBalAmt,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                    </StackPanel>
+                                    <!--轉碼對比-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtRollingBalAmt}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rRollingBalAmt,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="3,0,0,0">
+                                <StackPanel Margin="10">
+                                    <Line HorizontalAlignment="Stretch" StrokeThickness="1" Stroke="#FFBBBBBB" Margin="0,0,0,5" />
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                        <!--櫃面銀頭-->
+                                        <TextBlock Text="{x:Static lang:Lang.txtCompCapital}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rCompCapital,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--本月買碼數-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtMthBuyChipTot}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rMthBuyChipTot,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                    </StackPanel>
+                                    <!--本廳Marker  -B數隱藏-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding VisHiddenIsBShowType}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtIOU}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rIOU,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--支票/本票   B數隱藏-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding VisHiddenIsBShowType}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtCheque}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rCheque,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Amount_LostFocusCommmand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <!--本月轉碼數-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtMthRollingTot}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rMthRollingTot,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                    </StackPanel>
+                                    <!--本日轉碼數-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtRollingDaily}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rRollingDaily,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                    </StackPanel>
+                                    <!--本更轉碼數-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtRollingShift}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rRollingShift,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                    </StackPanel>
+                                    <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                                <TextBlock Text="{x:Static lang:Lang.txtChipTranBShift}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                                <TextBox Text="{Binding ChipTranBShiftAmt,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                                <Button x:Name="btnChipTranBShift" Command="{Binding ChipTranBShiftCommand}" Content="{x:Static lang:Lang.txtRptDtl}" Padding="5" MinWidth="50" Margin="3,0,0,0" />
+                                            </StackPanel>-->
+                                    <!--銀頭結算-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtCounterBalNoIOU}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rCounterBalNoIOU,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                    </StackPanel>
+                                    <!--可動用銀頭-->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtCanUsedCompCapital}" Style="{StaticResource RightAlignStyle}" Width="130" />
+                                        <TextBox Text="{Binding CounterBalV3Result.rCanUsedCompCapital,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="120"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True" IsEnabled="False"></TextBox>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0,0,0" HorizontalAlignment="Stretch">
+                                <StackPanel >
+                                    <StackPanel x:Name="spAction" Margin="10">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtActionCode}" FontSize="14" FontWeight="Bold" Margin="0,0,0,5" />
+                                        <Line HorizontalAlignment="Stretch" StrokeThickness="1" Stroke="#FFBBBBBB" Margin="0,0,0,5" />
+                                        <!--btn 列印三更結算表-->
+                                        <Button x:Name="btnPrintAllSettle" Command="{Binding PrintAllSettleCommand}" Content="{x:Static lang:Lang.global_btnPrintCounterAllSettle}" Padding="5" Margin="0,0,0,5" MinWidth="120"/>
+                                        <!--btn 列印轉碼細數表-->
+                                        <Button x:Name="btnPrintRollDtl" Command="{Binding PrintRollDtlCommand}" Content="{x:Static lang:Lang.btnPrintRollDtl}" Padding="5" Margin="0,5,0,0" MinWidth="120" />
+
+                                        <!--btn 本月買碼表-->
+                                        <Button x:Name="btnBuyChipCurrMthRpt" Command="{Binding BuyChipCurrMthRptCommand}" Content="{x:Static lang:Lang.txtBuyChipCurrMthRpt}" Padding="5" Margin="0,5,0,0" MinWidth="120" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                        <!--櫃數表備註-->
+                        <StackPanel Orientation="Vertical"  Visibility="{Binding VisHiddenIsBShowType}" >
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtCounterBalRemark1}" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static lang:Lang.txtCounterBalRemark1a}" VerticalAlignment="Center" Margin="40,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Text="{x:Static lang:Lang.txtCounterBalRemark2}" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Static lang:Lang.txtCounterBalRemark3}" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Static lang:Lang.txtCounterBalRemark4}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <!--B數櫃數表備註-->
+                        <StackPanel Orientation="Vertical"  Visibility="{Binding VisHiddenIsBShowType,Converter={converter:ValueToVisibilityConverter IsInverse=True}}" >
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtCounterBalBPlayRemark1}" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static lang:Lang.txtCounterBalBPlayRemark1a}" VerticalAlignment="Center" Margin="40,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Text="{x:Static lang:Lang.txtCounterBalBPlayRemark2}" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Static lang:Lang.txtCounterBalBPlayRemark3}" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Static lang:Lang.txtCounterBalBPlayRemark4}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel>
+                                    <Line HorizontalAlignment="Stretch" StrokeThickness="1" Stroke="#FFBBBBBB" Margin="0,0,0,5" />
+                                    <!--以卡號分開-->
+                                    <CheckBox x:Name="chkGroupByCardCode" VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.GroupByCardCode}" 
+                                                        Margin="0,0,0,0" Visibility="Visible" IsChecked="{Binding IsGroupByCardCode}" >
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Click">
+                                                <i:InvokeCommandAction Command="{Binding GroupByCardCodeChangeCommand,ConverterParameter=IsChecked}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </CheckBox>
+                                    <b:ListViewEx x:Name="lvCounterRollInfoList" Margin="0,0,0,3" HorizontalAlignment="Left" 
+                                                          ItemsSource="{Binding CounterRollInfoV2Result}" MaxHeight="500">
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridViewColumn Header="" DisplayMemberBinding="{Binding RowID}" Width="0"/>
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}"  CellTemplate="{StaticResource Template_AgentCode_rAgentCode_Display}"/>
+                                                <!--<GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" >
+                                                                            <GridViewColumn.CellTemplate>
+                                                                                <DataTemplate>
+                                                                                    <StackPanel Orientation="Horizontal" Margin="3" VerticalAlignment="Center">
+                                                                                        <Button x:Name="btnAgentInfoLite" Content="{Binding rAgentCode_Display}" DataContext="{Binding}" 
+                                                    Style="{StaticResource FlatButtonStyle}" Command="{Binding Path=DataContext.AgentInfoLiteCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" />
+                                                                                    </StackPanel>
+                                                                                </DataTemplate>
+                                                                            </GridViewColumn.CellTemplate>
+                                                                        </GridViewColumn>-->
+                                                <GridViewColumn Header="{x:Static lang:Lang.wCardCode}" 
+                                                                        DisplayMemberBinding="{Binding rCardCode}"/>
+
+                                                <GridViewColumn Header="{x:Static lang:Lang.wCName}" 
+                                                                        DisplayMemberBinding="{Binding rCName}"/>
+
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" 
+                                                                        DisplayMemberBinding="{Binding rCurrCode}"/>
+
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtShiftRolling}" 
+                                                                        DisplayMemberBinding="{Binding rSumRollTot, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtLastRollingTime}"
+                                                                        DisplayMemberBinding="{Binding rLastRollTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtLastRolling}"
+                                                                        DisplayMemberBinding="{Binding rLastRollAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+
+                                                <GridViewColumn Header="{x:Static lang:Lang.txtMthRollingBal}"
+                                                                        DisplayMemberBinding="{Binding rMthBal, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Margin="10,0,0,0">
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel x:Name="spCurr" Orientation="Horizontal" Margin="0,10,0,5" >
+                            <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource RightAlignStyle}" Width="150"/>
+                            <!--貨幣-->
+                            <ComboBox x:Name="cbCurrCode" IsEnabled="{Binding IsCurrCodeEnabled}" ItemsSource="{x:Static  opt:CounterBalCurrCodeTypeOptLst.Options}" SelectedValue="{Binding SelectedCurrCode,Mode=TwoWay}"
+                                              DisplayMemberPath="Title" SelectedValuePath="Key"  Width="80">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding CurrCodeChangCommand}" CommandParameter="{Binding}"/>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel x:Name="biChipTranShift">
+                            <StackPanel Orientation="Vertical">
+                                <!--本更存數卡 ->B數隱藏-->
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding VisHiddenIsBShowType}">
+                                    <TextBlock x:Name="lblChipTranShift" Text="{x:Static lang:Lang.txtChipTranBShift}" Style="{StaticResource RightAlignStyle}" Width="150"/>
+                                    <TextBox x:Name="txtChipTranBShift" IsEnabled="False" Text="{Binding ChipTranBShiftAmount,Mode=OneWay,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" PreviewTextInput="NumberValidationTextBox" MinWidth="120" />
+                                    <Button x:Name="btnChipTranBShift" Content="{x:Static lang:Lang.txtRptDtl}" Command="{Binding ChipTranBShiftCommand}"  Padding="5" MinWidth="50" Margin="3,0,0,0" />
+                                </StackPanel>
+                                <!--本更電投存數卡-->
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBlock x:Name="lblCustChipTranShift" Text="{x:Static lang:Lang.txtCustChipTranBShift}" Style="{StaticResource RightAlignStyle}" Width="150"/>
+                                    <TextBox x:Name="txtCustChipTranBShift" IsEnabled="False" Text="{Binding CustChipTranBShiftAmount,Mode=OneWay,Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="120" />
+                                    <Button x:Name="btnCustChipTranBShift" Content="{x:Static lang:Lang.txtRptDtl}" Command="{Binding CustChipTranBShiftCommand}"  Padding="5" MinWidth="50" Margin="3,0,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel x:Name="spCounterBalAuditVis" Orientation="Horizontal" Margin="0,3" Visibility="{Binding VisCounterBalAuditV2}">
+                            <Border x:Name="brdCounterBalAudit"  BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" HorizontalAlignment="Stretch" Padding="5" >
+                                <StackPanel x:Name="spCounterBalAudit">
+                                    <TextBlock Text="{x:Static lang:Lang.wCounterBalAudit}" FontWeight="Bold" FontSize="14"/>
+                                    <Grid x:Name="grdCounterBalAudit">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="0" />
+                                            <ColumnDefinition Width="0" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="5" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                            <RowDefinition Height="28" />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static lang:Lang.wTotalCardDeposite}" Style="{StaticResource RightAlignStyle}" />
+                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding CounterBalAuditV2Result.wTotalChipBAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="2" Text="{x:Static lang:Lang.wCashAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBox Grid.Row="0" Grid.Column="3" MinWidth="100" Text="{Binding CounterBalAuditV2Result.wCashAmt,Mode=TwoWay,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT},UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="TextChanged">
+                                                    <i:InvokeCommandAction Command="{Binding CashAmtValueChangedCommand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{x:Static lang:Lang.wtotalCashDeposite}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CounterBalAuditV2Result.wTotalChipIAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="2" Text="{x:Static lang:Lang.wNNChipForeignAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding CounterBalAuditV2Result.wNNChipForeignAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor},UpdateSourceTrigger=PropertyChanged}" MinWidth="100" PreviewTextInput="NumberValidationTextBox" >
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="TextChanged">
+                                                    <i:InvokeCommandAction Command="{Binding CashAmtValueChangedCommand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{x:Static lang:Lang.wTotalIOU}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding CounterBalAuditV2Result.wTotalIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="2" Text="{x:Static lang:Lang.wCashChipAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding CounterBalAuditV2Result.wCashChipAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor},UpdateSourceTrigger=PropertyChanged}" MinWidth="100"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="TextChanged">
+                                                    <i:InvokeCommandAction Command="{Binding CashAmtValueChangedCommand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+
+                                        <TextBlock Grid.Row="3" Grid.Column="2" Text="{x:Static lang:Lang.wNNChipAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBox  Grid.Row="3" Grid.Column="3" Text="{Binding CounterBalAuditV2Result.wNNChipAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor},UpdateSourceTrigger=PropertyChanged}" MinWidth="100"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="TextChanged">
+                                                    <i:InvokeCommandAction Command="{Binding CashAmtValueChangedCommand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+
+                                        <TextBlock Grid.Row="4" Grid.Column="2" Text="{x:Static lang:Lang.wPromissoryNoteAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBox  Grid.Row="4" Grid.Column="3" Text="{Binding CounterBalAuditV2Result.wPromissoryNoteAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor},UpdateSourceTrigger=PropertyChanged}" MinWidth="100"  PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="TextChanged">
+                                                    <i:InvokeCommandAction Command="{Binding CashAmtValueChangedCommand}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+
+                                        <TextBlock Grid.Row="5" Grid.Column="0" Text="{x:Static lang:Lang.wTranCompCapitalAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding CounterBalAuditV2Result.wTranCompCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  FontWeight="Bold" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="2" Text="{x:Static lang:Lang.wCountCompCapitalAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBox  Grid.Row="5" Grid.Column="3" MinWidth="100" Text="{Binding CounterBalAuditV2Result.wCountCompCapitalAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}}"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True"></TextBox>
+
+                                        <Border Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="4" BorderThickness="2" BorderBrush="Black" Height="2" Width="600" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                                        <TextBlock Grid.Row="7" Grid.Column="0" Text="{x:Static lang:Lang.wShiftChipIInAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="7" Grid.Column="1" x:Name="btnShiftChipIInAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftChipIInAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftChipIInAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+                                        <TextBlock Grid.Row="7" Grid.Column="2" Text="{x:Static lang:Lang.wBalToBeSettledAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <StackPanel Grid.Row="7" Grid.Column="3" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button x:Name="btnAddNewBalanceToBe" Command="{Binding AddNewBalanceToBeCommand}" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAddNew}" Width="20" Height="20">
+                                                    <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png"/>
+                                                </Button>
+                                                <TextBox Text="{Binding CounterBalAuditV2Result.wBalToBeSettledAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor},UpdateSourceTrigger=PropertyChanged}" Width="80"  PreviewTextInput="NumberValidationTextBox" IsReadOnly="True">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="TextChanged">
+                                                            <i:InvokeCommandAction Command="{Binding CashAmtValueChangedCommand}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </TextBox>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Row="8" Grid.Column="0" Text="{x:Static lang:Lang.wShiftChipIOutAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="8" Grid.Column="1" x:Name="btnShiftChipIOutAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftChipIOutAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftChipIOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="9" Grid.Column="0" Text="{x:Static lang:Lang.wShiftCapitalMInAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="9" Grid.Column="1" x:Name="btnShiftCapitalMInAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftCapitalMInAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftCapitalMInAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+
+                                        <TextBlock Grid.Row="10" Grid.Column="0" Text="{x:Static lang:Lang.wShiftCapitalMOutAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="10" Grid.Column="1" x:Name="btnShiftCapitalMOutAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftCapitalMOutAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftCapitalMOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+
+                                        <TextBlock Grid.Row="11" Grid.Column="0" Text="{x:Static lang:Lang.wShiftChipBInAmt}"  Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="11" Grid.Column="1" x:Name="btnShiftChipBInAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftChipBInAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftChipBInAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+                                        <Border Grid.Row="11" Grid.Column="2" Grid.ColumnSpan="2" BorderThickness="0,1" BorderBrush="Black" Height="3" Width="250" HorizontalAlignment="Right"  VerticalAlignment="Bottom" />
+
+                                        <TextBlock Grid.Row="12" Grid.Column="0" Text="{x:Static lang:Lang.wShiftChipBOutAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="12" Grid.Column="1" x:Name="btnShiftChipBOutAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftChipBOutAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center" >
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftChipBOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+                                        <TextBlock Grid.Row="12" Grid.Column="2" Text="{x:Static lang:Lang.wTotalAmount10k}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBlock Grid.Row="12" Grid.Column="3" x:Name="txtTotalCountAmt" Text="{Binding TotalCountAmt}"  FontWeight="Bold" Style="{StaticResource RightAlignStyle}" />
+
+                                        <TextBlock Grid.Row="13" Grid.Column="0" Text="{x:Static lang:Lang.wShiftCustChipBInAmt}" Style="{StaticResource RightAlignStyle}" />
+                                        <Button Grid.Row="13" Grid.Column="1" x:Name="btnShiftCustChipBInAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftCustChipBInAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftCustChipBInAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="14" Grid.Column="0" Text="{x:Static lang:Lang.wShiftCustChipBOutAmt}" Style="{StaticResource RightAlignStyle}" />
+                                        <Button Grid.Row="14" Grid.Column="1" x:Name="btnShiftCustChipBOutAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftCustChipBOutAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftCustChipBOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="15" Grid.Column="0" Text="{x:Static lang:Lang.wShiftCapitalInAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="15" Grid.Column="1" x:Name="btnShiftCapitalInAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftCapitalInAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftCapitalInAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+                                        <TextBlock Grid.Row="15" Grid.Column="2" Text="{x:Static lang:Lang.wDiffAmt10k}" Style="{StaticResource RightAlignStyle}"/>
+                                        <TextBlock Grid.Row="15" Grid.Column="3" x:Name="txtDiffAmt" Text="{Binding TxtDiffAmt}" FontSize="{Binding TxtDiffAmtFontSize}" Foreground="{Binding TxtDiffAmtForeground}" Style="{StaticResource RightAlignStyle}" />
+
+                                        <TextBlock Grid.Row="16" Grid.Column="0" Text="{x:Static lang:Lang.wShiftCapitalOutAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="16" Grid.Column="1" x:Name="btnShiftCapitalOutAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftCapitalOutAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftCapitalOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="17" Grid.Column="0" Text="{x:Static lang:Lang.wShiftFreezeInAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="17" Grid.Column="1" x:Name="btnShiftFreezeInAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftFreezeInAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftFreezeInAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="18" Grid.Column="0" Text="{x:Static lang:Lang.wShiftFreezeOutAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="18" Grid.Column="1" x:Name="btnShiftFreezeOutAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftFreezeOutAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftFreezeOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="19" Grid.Column="0" Text="{x:Static lang:Lang.wShiftYellowInAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="19" Grid.Column="1" x:Name="btnShiftYellowInAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftYellowInAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center" >
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftYellowInAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="20" Grid.Column="0" Text="{x:Static lang:Lang.wShiftYellowOutAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="20" Grid.Column="1" x:Name="btnShiftYellowOutAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftYellowOutAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftYellowOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="21" Grid.Column="0" Text="{x:Static lang:Lang.wCapitalGInAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="21" Grid.Column="1" x:Name="btnCapitalGInAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftCapitalGInAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center" >
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftCapitalGInAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="22" Grid.Column="0" Text="{x:Static lang:Lang.wCapitalGOutAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="22" Grid.Column="1" x:Name="btnCapitalGOutAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftCapitalGOutAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftCapitalGOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="23" Grid.Column="0" Text="{x:Static lang:Lang.wShiftIOUInAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="23" Grid.Column="1" x:Name="btnShiftIOUInAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftIOUInAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center" >
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftIOUInAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+
+                                        <TextBlock Grid.Row="24" Grid.Column="0" Text="{x:Static lang:Lang.wShiftIOUOutAmt}" Style="{StaticResource RightAlignStyle}"/>
+                                        <Button Grid.Row="24" Grid.Column="1" x:Name="btnShiftIOUOutAmt" Command="{Binding ShiftChipIOutAmtCommand}" CommandParameter="btnShiftIOUOutAmt" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftIOUOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Foreground="Blue"/>
+                                        </Button>
+
+                                        <TextBlock Grid.Row="25" Grid.Column="0" Text="{x:Static lang:Lang.wShiftRollingAmt}" Style="{StaticResource RightAlignStyle}" Visibility="Collapsed"/>
+                                        <Button Grid.Row="25" Grid.Column="1" x:Name="btnShiftRollingAmt" Command="{Binding ShiftChipIOutAmtCommand}" Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"  VerticalAlignment="Center" Visibility="Collapsed">
+                                            <TextBlock Text="{Binding CounterBalAuditV2Result.wShiftRollingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                        </Button>
+
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                                        <TextBlock Text="{x:Static lang:Lang.txtSignature}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{x:Static lang:Lang.txtPrintDate}" />
+                                        <TextBlock x:Name="txtNow" Text="{Binding PrintDate}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border  BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="3,0" HorizontalAlignment="Stretch" Padding="5" MinWidth="120" >
+                                <StackPanel>
+                                    <TextBlock Text="{x:Static lang:Lang.txtAction}" FontSize="14" FontWeight="Bold" Margin="0,0,0,5" />
+                                    <!--<Button x:Name="btnSaveCounterBalAudit" Content="{x:Static lang:Lang.global_btnSave}" Command="{Binding SaveCounterBalAuditCommand}" Margin="3" Background="Yellow" />-->
+                                    <Button x:Name="btnPrintBalAudit" Content="{x:Static lang:Lang.global_btnPrint}" Command="{Binding PrintBalAuditCommand}" Margin="3" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                        <Border x:Name="spPrint" Padding="10">
+                            <StackPanel x:Name="spReport" MaxWidth="850">
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </AdornerDecorator>
+
+    </DockPanel>
+</local:BaseCore >

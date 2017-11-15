@@ -1,0 +1,21 @@
+﻿<local:BaseCore  x:Class="RollsMary.Base.View.UserControls.UcPhotoUploadView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:design="clr-namespace:RollsMary.Base.Design"
+        mc:Ignorable="d ignore">
+
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+        <TextBlock Text="{Binding wTitle}" Width="80" Height="26" Style="{StaticResource LabelStyle}"/>
+        <TextBox   Text="{Binding wFilePath}" MinWidth="350" MaxWidth="400"  IsEnabled="{Binding IsFilePathEnabled}"/>
+        <Button Content="{x:Static lang:Lang.global_btnBrowse}" MinWidth="40"  Command="{Binding UploadFileCommand}" Style="{StaticResource ButtonStyle_Global}" Margin="0,0,0,0" IsEnabled="{Binding IsEnableItemUploadFile}"/>
+        
+    </StackPanel>
+
+</local:BaseCore>

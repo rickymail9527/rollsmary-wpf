@@ -1,0 +1,57 @@
+﻿<local:BaseCore x:Class="RollsMary.Accounting.View.FxRateLstView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"  
+            xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+            xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+            xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+            xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base" 
+            xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+            xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+            mc:Ignorable="d">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <StackPanel DockPanel.Dock="Top">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+        <uc:UcPagerView x:Name="pvFxRate" DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+        <AdornerDecorator>
+            <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                          b:GridViewSort.DataSort="True"
+                          b:GridViewSort.DataDetails="FXRATE_LIST|GetFxRateList"
+                          b:GridViewSort.PagerObj="{Binding ElementName=pvFxRate}"
+                          SelectionMode="Single" ItemsSource="{Binding FxRateLst,Mode=TwoWay}"
+                          VerticalAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource ButtonStyle_ListView_Edit}" Command="{Binding DataContext.EditCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}"
+                                            CommandParameter="{Binding}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}"
+                                        DisplayMemberBinding="{Binding wCurrCode}" b:GridViewSort.PropertyName="wCurrCode"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wName}"
+                                        DisplayMemberBinding="{Binding wCurrDesc}" b:GridViewSort.PropertyName="wCurrDesc"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wYearMth}"
+                                        DisplayMemberBinding="{Binding wYearMth}" b:GridViewSort.PropertyName="wYearMth"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateProduct}"
+                                        DisplayMemberBinding="{Binding wCurrRate}" b:GridViewSort.PropertyName="wCurrRate"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateDivide}"
+                                        DisplayMemberBinding="{Binding wCurrRateDivide}" b:GridViewSort.PropertyName="wCurrRateDivide"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtExchangeCurrCode}"
+                                        DisplayMemberBinding="{Binding wToCurrCode}" b:GridViewSort.PropertyName="wToCurrCode"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

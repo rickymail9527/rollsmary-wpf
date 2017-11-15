@@ -1,0 +1,55 @@
+﻿
+CREATE PROCEDURE [spq].[GetStockMovementDtlLst]
+    @pStockMovementRid BIGINT ,
+    @pLang VARCHAR(10) ,
+    @pStatus CHAR(1) ,
+    @pPageNum INT = 1 ,
+    @pPageSize INT = 999
+AS
+    BEGIN
+        SET NOCOUNT ON;	  	
+				
+        IF @@trancount = 0
+            SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
+
+        SET @pLang = LOWER(ISNULL(@pLang, ''));
+	
+        WITH    cteData
+                  AS ( SELECT   smd_t.RowID ,
+                                smd_t.wStockMovementRid ,
+                                smd_t.wTotalCostHKD ,
+                                smd_t.wItemRid ,
+                                smd_t.wItemQty ,
+                                smd_t.wStatus ,
+                                smd_t.wCrtDt ,
+                                smd_t.wCrtBy ,
+                                CASE WHEN @pLang = 'en-gb' THEN u_c.wName
+                                     ELSE u_c.wCName
+                                END AS wCrtByName ,
+                                smd_t.wUpdDt ,
+                                smd_t.wUpdBy ,
+                                CASE WHEN @pLang = 'en-gb' THEN u_u.wName
+                                     ELSE u_u.wCName
+                                END AS wUpdByName ,
+                                'N' AS RecordState
+                       FROM     dbo.eStockMovementDtl smd_t
+                                LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = smd_t.wCrtBy
+                                LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = smd_t.wUpdBy
+                       WHERE    smd_t.wStockMovementRid = @pStockMovementRid
+                                AND ( @pStatus = ' '
+                                      OR smd_t.wStatus = @pStatus
+                                    )
+                     ),
+                cteCount
+                  AS ( SELECT   wRecordCount = COUNT(*)
+                       FROM     cteData
+                     )
+            SELECT  d.* ,
+                    c.wRecordCount
+            FROM    cteData d ,
+                    cteCount c
+            ORDER BY d.RowID DESC
+                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
+	FETCH NEXT @pPageSize ROWS ONLY
+        OPTION  ( RECOMPILE );
+    END;

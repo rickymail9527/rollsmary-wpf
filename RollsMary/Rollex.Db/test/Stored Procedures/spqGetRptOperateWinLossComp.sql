@@ -1,0 +1,301 @@
+﻿----------------------------------------------------------------------------------------
+CREATE PROCEDURE [test].[spqGetRptOperateWinLossComp]
+(
+	/*
+		exec  [test].[spqGetRptOperateWinLossComp] 'COMP', '0', '', '2014-04-30', '2014-05-30', 'O'
+		exec  [test].[spqGetRptOperateWinLossComp] 'COMP', '0', '', '2014-04-30', '2014-05-30', 'S'
+		exec  [test].[spqGetRptOperateWinLossComp] 'COMP', '99999', '', '2013-05-01', '2014-05-30', 'S'
+	*/
+	@pType			AS		NVARCHAR(10),  -- COMP=Company, CUST=Customer, SHARE=ShareHolder(*IS NOT USED*)
+	@pOperateCompRID	AS		BIGINT,
+	@pAgentCodeIn	AS		NVARCHAR(20),
+	@pFDate			AS		DATETIME2,
+	@pTDate			AS		DATETIME2,
+	@pShowType		AS		nvarchar(1)		-- O - 未結算, S - 已結算
+)
+AS
+BEGIN
+	SET NOCOUNT ON
+	--/*
+	Create table #OperateList
+	(
+		wOperateTranRID			bigint,
+		wStartDate				datetime,
+		wEndDate				datetime,
+		wExternalAgentCodeName  nvarchar(100),
+		wCapitalCurrCode		nvarchar(5),
+		wFxRate					NUMERIC(18, 4),
+		wGameSite				nvarchar(30),
+		wGameSiteName			nvarchar(30),
+        wCapital				numeric(18, 4) default 0,
+        wRolling				numeric(18, 4) default 0,
+        wWinLoss				numeric(18, 4) default 0,		
+	);
+	Create table #sWinLossList
+    (
+		--RowID					bigint,
+		wRptType				NVARCHAR(1) NOT NULL,
+		wOperateTranRID			bigint,
+		wType					nvarchar(30),
+		wRefNo					nvarchar(20),
+		wStartDate				datetime,
+		wEndDate				datetime,
+		wOperateCompRID			bigint,
+		wCompCName				nvarchar(30),
+		wIntroducerCodeIn			varchar(18),
+		wIntroducerCode_Display		nvarchar(30),
+		wIntroducerCName			nvarchar(30),
+		wAgentCodeIn			varchar(18),
+		wAgentCode_Display		nvarchar(30),
+		wAgentCName				nvarchar(100),
+		wCustCName				nvarchar(30),		
+		wCapitalCurrCode		nvarchar(5),
+        wCapitalCurrCName		nvarchar(30),
+		wFxRate					NUMERIC(18, 4),
+        wRatio					numeric(18, 4) default 0,
+		wGameSite				nvarchar(30),
+		wGameSiteName			nvarchar(30),
+		wCapital				numeric(18, 4) default 0,
+        wRolling				numeric(18, 4) default 0,
+        wWinLoss	 			numeric(18, 4) default 0,
+        wCapitalHKD				numeric(18, 4) default 0,
+        wRollingHKD				numeric(18, 4) default 0,
+        wWinLossHKD 			numeric(18, 4) default 0,
+		wRealWinLossHKD_CompAll	numeric(18, 4) default 0,
+		wRealWinLossHKD			numeric(18, 4) default 0,
+		wRealWinLossDiffHKD		numeric(18, 4) default 0,
+		wRealWinLossHKD_Final	numeric(18, 4) default 0,
+		wCommissionDiffHKD		numeric(18, 4) default 0,
+		wCommRate				numeric(18, 4) default 0,
+		wRemark					nvarchar(200),
+		wCompStatisticRemark	nvarchar(500)
+	);
+	----
+	SET @pFDate = convert(date, @pFDate);
+	SET @pTDate = convert(date, @pTDate);
+	--------------------------------------------------------------------------------------------------------
+	Declare @sBase int	
+	set @sBase = 10000;
+	------
+	/* 	OperateTran wStatus: 1.設定中，未開場, 2: 在場, 3: 離場, 	4: 結算	
+		OperateTranDtl wOperateStatus: 1 設定中, 2 要求開場, 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場, 9 已取消, 10 已離場	 */	
+	With cteOperate as (
+		Select p.RowID as wOperateTranRID, p.wStartDate, p.wEndDate, pd.wExternalAgentCodeName, pd.wCapitalCurrCode,
+				dbo.fnCalcFxRate(pd.wCapitalFxRate, pd.wCapitalFxRateDiv, pd.wCustFxRate, pd.wCustFxRateDiv) as wFxRate,
+				pd.wGameSite, l.wTitle as wGameSiteName, pde.wCapital
+			From eOperateTran p
+				Left Join eOperateTranDtl pd on pd.wOperateTranRID = p.RowID And pd.wStatusOperate <> '9' And pd.wSeqNo = 1				-- first Tran
+				Left Join eOperateTranDtl pde on pde.wOperateTranRID = p.RowID And pde.wStatusOperate <> '9' And pde.wSeqNo = p.wLastSeqNo	-- Last Tran
+				LEFT JOIN (Select * from  mLookUp l WHERE l.wType = 'OPERATESITE') l ON pd.wGameSite = l.wCode
+			Where (@pAgentCodeIn = '' OR p.wIntroducer = @pAgentCodeIn)
+				And ((@pShowType = 'O' And p.wStatus In ('2', '3') And p.wStartDate BETWEEN @pFDate AND @pTDate ) Or 
+					 (@pShowType = 'S' And p.wStatus = '4' And p.wEndDate BETWEEN @pFDate AND @pTDate))
+	)
+	INSERT INTO #OperateList
+		SELECT t.wOperateTranRID, t.wStartDate, t.wEndDate, max(t.wExternalAgentCodeName), t.wCapitalCurrCode, t.wFxRate, 
+				t.wGameSite, t.wGameSiteName, max(isnull(t.wCapital,0)), SUM(td.wRolling), SUM(td.wWinLoss)
+			FROM cteOperate t
+				Left Join eOperateTranDtl td on td.wOperateTranRID = t.wOperateTranRID
+			Where 
+				((@pShowType = 'O' And Not ((td.wStatusOperate ='4' And td.wStatusPlace ='2') Or td.wStatusOperate ='9')) Or
+				 (@pShowType = 'S' And td.wStatusOperate = '11'))  -- 已結算
+			GROUP BY t.wOperateTranRID, t.wStartDate, t.wEndDate, t.wCapitalCurrCode, t.wFxRate, t.wGameSite, t.wGameSiteName						
+ --Select * from #OperateList;return;
+	--------------------------------------------------------------------------------------------------------  
+	--- Company Info
+	Declare @sCompStatisticRemark nvarchar(500) = ''
+	if (@pTDate <='12/30/2013') Begin
+		Select @sCompStatisticRemark=(
+				(Select '太股: 是日交易單數: ' + convert(nvarchar(15), count(*)) from eOperateTran Where wStartDate = @pTDate And wStatus !=1) + '單' + 
+					' (場次: ' + (Select convert(nvarchar(15), count(*)) from eOperateTranDtl Where Not (wStatusOperate In (1,9) or (wStatusOperate=2 and wStatusPlace=1)) and wDate = @pTDate) + '場), ' +
+				(Select '是日結帳單數: ' + convert(nvarchar(15), count(*)) from eOperateTran Where wEndDate = @pTDate) + '單, ' +
+				(Select '是日結帳前單數: ' + convert(nvarchar(15), count(*)) from eOperateTran Where wStartDate < @pTDate And wEndDate = @pTDate) + '單, ' +
+				(Select '總結帳單數: ' + convert(nvarchar(15), count(*)) from eOperateTran 
+					Where wEndDate is not null And wEndDate <= @pTDate) + '單, ' +
+				(Select '總交易單數: ' + convert(nvarchar(15), count(*)) from eOperateTran Where wStartDate <= @pTDate And wStatus !=1) + '單, ' +
+				(Select '沒結帳單數: ' + convert(nvarchar(15), count(*)) from eOperateTran 
+					Where (wEndDate is null or wEndDate > @pTDate) and wStartDate = @pTDate And wStatus !=1) + '單, ' +
+				(Select '累積未結單數: ' + convert(nvarchar(15), count(*)) from eOperateTran
+					Where (wEndDate is null or wEndDate > @pTDate) And wStartDate <= @pTDate And wStatus !=1) + '單, '  +
+				(Select '客戶贏單數: ' + convert(nvarchar(15), count(*)) from eOperateTran t
+					inner join eOperateTranSettle s on s.wOperateTranRID=t.RowID and s.wtype ='CUST'
+					Where t.wEndDate is not null And t.wEndDate = @pTDate And s.wRealWinLossHKD >= 0) + '單,' +
+				(Select '客戶輸單數: ' + convert(nvarchar(15), count(*)) from eOperateTran t
+					inner join eOperateTranSettle s on s.wOperateTranRID=t.RowID and s.wtype ='CUST'
+					Where t.wEndDate is not null And t.wEndDate = @pTDate And s.wRealWinLossHKD < 0)
+			)
+	end
+	else begin
+		;With cteOperateTran as (
+			Select *, (Select isnull(Max(wMainDailySeqNo),0) from eOperateTranDtl Where wDate=@pTDate) as wMainDailySeqNoMax
+				From eOperateTran tt
+				Where RowID In 
+					(Select td.wOperateTranRID
+						From eOperateTranDtl td
+						inner join (Select distinct wOperateTranRID from eOperateTranComp Where wOperateCompRID=(Select RowID from mOperateComp Where wMain=1)) tc on tc.wOperateTranRID = td.wOperateTranRID
+						Group by td.wOperateTranRID)
+		)
+		Select @sCompStatisticRemark=(
+				(Select '太股: 是日交易單數: ' + convert(nvarchar(15), count(*)) from cteOperateTran 
+					Where wStartDate = @pTDate And wStatus !=1) + '單' + 
+						--' (場次: ' + (Select top 1 convert(nvarchar(15), wMainDailySeqNoMax) from cteOperateTran) + '場), ' +
+						' (場次: ' + (Select convert(nvarchar(15), count(*)) from eOperateTranDtl td
+							inner join (Select distinct wOperateTranRID from eOperateTranComp Where wOperateCompRID=(Select RowID from mOperateComp Where wMain=1)) tc on tc.wOperateTranRID = td.wOperateTranRID
+							Where Not (wStatusOperate In (1,9) or (wStatusOperate=2 and wStatusPlace=1)) and wDate = @pTDate) + '場), ' +
+				--(Select '是日取消單數: ' + convert(nvarchar(15), count(*)) from eOperateTranDtl Where isnull(wMainDailySeqNo,0) != 0 
+				--		And (wStatusOperate In (1,9) or (wStatusOperate=2 and wStatusPlace=1)) and wDate = @pTDate) + '單, ' +
+				(Select '是日結帳單數: ' + convert(nvarchar(15), count(*)) from cteOperateTran Where wEndDate = @pTDate) + '單, ' +
+				(Select '是日結帳前單數: ' + convert(nvarchar(15), count(*)) from cteOperateTran Where wStartDate < @pTDate And wEndDate = @pTDate) + '單, ' +
+				(Select '總結帳單數: ' + convert(nvarchar(15), count(*)) from cteOperateTran
+					Where wEndDate is not null And wEndDate <= @pTDate) + '單, ' +
+				(Select '總交易單數: ' + convert(nvarchar(15), count(*)) from cteOperateTran Where wStartDate <= @pTDate And wStatus !=1) + '單, ' +
+				(Select '沒結帳單數: ' + convert(nvarchar(15), count(*)) from cteOperateTran 
+					Where (wEndDate is null or wEndDate > @pTDate) and wStartDate = @pTDate And wStatus !=1) + '單, ' +
+				(Select '累積未結單數: ' + convert(nvarchar(15), count(*)) from cteOperateTran
+					Where (wEndDate is null or wEndDate > @pTDate) And wStartDate <= @pTDate And wStatus !=1) + '單, '  +
+				(Select '客戶贏單數: ' + convert(nvarchar(15), count(*)) from cteOperateTran t
+					inner join eOperateTranSettle s on s.wOperateTranRID=t.RowID and s.wtype ='CUST'
+					Where t.wEndDate is not null And t.wEndDate = @pTDate And s.wRealWinLossHKD >= 0) + '單,' +
+				(Select '客戶輸單數: ' + convert(nvarchar(15), count(*)) from cteOperateTran t
+					inner join eOperateTranSettle s on s.wOperateTranRID=t.RowID and s.wtype ='CUST'
+					Where t.wEndDate is not null And t.wEndDate = @pTDate And s.wRealWinLossHKD < 0)
+			)
+	end
+	Insert into #sWinLossList (wRptType, wCompStatisticRemark)
+		Select '0', @sCompStatisticRemark	
+	--------------------------------------------------------------------------------------------------------
+	if (@pShowType = 'S')
+	BEGIN
+	INSERT INTO #sWinLossList
+		SELECT
+			'D', tmp.wOperateTranRID, tsc.wType, t.wRefNo, tmp.wStartDate, isnull(tmp.wEndDate, tmp.wStartDate), cp.RowID as wOperateCompRID, cp.wCompCName as wCompCName,
+			t.wIntroducer, a.wAgentCode_Display, a.wCName as wAgentCName, t.wAgentCodeIn, a1.wAgentCode_Display, 
+			(CASE WHEN t.wAgentCodeIn is null THEN tmp.wExternalAgentCodeName ELSE a1.wCName END) as wAgentCName, mc.wCustCName, 
+			tmp.wCapitalCurrCode, cu.wCName AS wCapitalCurrCName, tmp.wFxRate, isnull(oc.wRatio,0), tmp.wGameSite, tmp.wGameSiteName,
+			tmp.wCapital, tmp.wRolling, tmp.wWinLoss, t.wCapitalHKD, t.wRollingHKD, t.wWinLossHKD, 
+			(ts.wRealWinLossHKD + ts.wRealWinLossDiffHKD) AS wRealWinLossHKD_CompAll,
+			tsc.wRealWinLossHKD, tsc.wRealWinLossDiffHKD, (tsc.wRealWinLossHKD + tsc.wRealWinLossDiffHKD) as wRealWinLossHKD_Final,
+			tsc.wCommissionDiffHKD, isnull(tsc.wCommRate, t.wCompCommRate), '' as wRemark, '' as wCompStatisticRemark
+		FROM #OperateList tmp
+			Inner Join eOperateTran t ON t.RowID = tmp.wOperateTranRID 		
+			Left Join eOperateTranSettle tsc ON tsc.wOperateTranRID = t.RowID And tsc.wType In ('COMP', 'COMP_OPERATE', 'OVERSEA')
+			Left Join eOperateTranComp oc on oc.wOperateTranRID = t.RowID And oc.wOperateCompRID = tsc.wOperateCompRID
+			Left Join eOperateTranSettle ts ON ts.wOperateTranRID = t.RowID And ts.wType = 'COMP_ALL'
+			Left Join vwOperateComp cp on cp.RowID = tsc.wOperateCompRID
+			Left JOIN mAgent a ON a.wAgentCodeIn = t.wIntroducer
+			Left JOIN mAgent a1 ON a1.wAgentCodeIn = t.wAgentCodeIn
+			LEFT JOIN mCustomer mc on mc.RowID = t.wCustomerRid
+			Left JOIN mCurrency cu ON cu.wCurrCode = tmp.wCapitalCurrCode
+		Where 
+			(@pOperateCompRID = 0 Or tsc.wOperateCompRID = @pOperateCompRID)
+	END
+	ELSE IF (@pShowType = 'O')
+	BEGIN
+	INSERT INTO #sWinLossList
+		SELECT
+			'D', tmp.wOperateTranRID, '' as wType, t.wRefNo, tmp.wStartDate, isnull(tmp.wEndDate, tmp.wStartDate), cp.RowID as wOperateCompRID, cp.wCompCName as wCompCName,
+			t.wIntroducer, a.wAgentCode_Display, a.wCName as wAgentCName, t.wAgentCodeIn, a1.wAgentCode_Display, 
+			(CASE WHEN t.wAgentCodeIn is null THEN tmp.wExternalAgentCodeName ELSE a1.wCName END) as wAgentCName, mc.wCustCName, 
+			tmp.wCapitalCurrCode, cu.wCName AS wCapitalCurrCName, tmp.wFxRate, isnull(oc.wRatio,0), tmp.wGameSite, tmp.wGameSiteName,
+			tmp.wCapital, tmp.wRolling, tmp.wWinLoss, t.wCapitalHKD, t.wRollingHKD, t.wWinLossHKD, 
+			0 AS wRealWinLossHKD_CompAll,
+			0 AS wRealWinLossHKD, 0 AS wRealWinLossDiffHKD, 0 AS wRealWinLossHKD_Final,
+			0 AS wCommissionDiffHKD, t.wCompCommRate, '' as wRemark, '' as wCompStatisticRemark
+		FROM #OperateList tmp
+			Inner Join eOperateTran t ON t.RowID = tmp.wOperateTranRID
+			Left Join eOperateTranComp oc on oc.wOperateTranRID = t.RowID
+			Left Join vwOperateComp cp on cp.RowID = oc.wOperateCompRID
+			Left JOIN mAgent a ON a.wAgentCodeIn = t.wIntroducer
+			Left JOIN mAgent a1 ON a1.wAgentCodeIn = t.wAgentCodeIn
+			LEFT JOIN mCustomer mc on mc.RowID = t.wCustomerRid
+			Left JOIN mCurrency cu ON cu.wCurrCode = tmp.wCapitalCurrCode
+		Where 
+			(@pOperateCompRID = 0 Or cp.RowID = @pOperateCompRID)
+	END
+-- select * from #OperateList
+-- Select Sum(wRealWinLossHKD) from #sWinLossList;return
+-- Select * from #sWinLossList;return;
+
+	IF (Select count(*) From #sWinLossList) > 0 BEGIN
+		--------------------------------------------------------------------------------------------------------  
+		Insert into #sWinLossList (wRptType, wOperateTranRID, wType, wRefNo, wOperateCompRID, wCompCName, wRealWinLossHKD_CompAll,
+					wRealWinLossHKD, wRealWinLossDiffHKD, wRealWinLossHKD_Final, wCommissionDiffHKD)
+			Select 'S', 0, '', '', wOperateCompRID, wCompCName,	
+				sum(wRealWinLossHKD_CompAll) as wRealWinLossHKD_CompAll, sum(wRealWinLossHKD) as wRealWinLossHKD,
+				sum(wRealWinLossDiffHKD) as wRealWinLossDiffHKD, sum(wRealWinLossHKD_Final) as wRealWinLossHKD_Final,
+				sum(wCommissionDiffHKD) as wCommissionDiffHKD
+			from #sWinLossList 
+			Where wRptType = 'D'
+			group by wOperateCompRID, wCompCName
+		--------------------------------------------------------------------------------------------------------  
+		Insert into #sWinLossList (wRptType, wOperateTranRID, wType, wRefNo, wOperateCompRID, wCompCName, wRealWinLossHKD_CompAll,
+					wRealWinLossHKD, wRealWinLossDiffHKD, wRealWinLossHKD_Final, wCommissionDiffHKD)
+			Select 'B', 0, '', '', wOperateCompRID, wCompCName,			
+				0 as wRealWinLossHKD_CompAll, 0 as wRealWinLossHKD,
+				0 as wRealWinLossDiffHKD, 0 as wRealWinLossHKD_Final, 0 as wCommissionDiffHKD
+			from #sWinLossList Where wOperateCompRID is not null
+			group by wOperateCompRID, wCompCName
+		--------------------------------------------------------------------------------------------------------  
+		Insert into #sWinLossList (wRptType, wOperateTranRID, wType, wRefNo, wOperateCompRID, wCompCName, wRealWinLossHKD_CompAll,
+					wRealWinLossHKD, wRealWinLossDiffHKD, wRealWinLossHKD_Final, wCommissionDiffHKD)
+			Select 'Z', 0, '', '',  9999999, '',			
+				sum(wRealWinLossHKD_CompAll) as wRealWinLossHKD_CompAll, sum(wRealWinLossHKD) as wRealWinLossHKD,
+				sum(wRealWinLossDiffHKD) as wRealWinLossDiffHKD, sum(wRealWinLossHKD_Final) as wRealWinLossHKD_Final,
+				sum(wCommissionDiffHKD) as wCommissionDiffHKD
+			from #sWinLossList 
+			Where wRptType ='D'
+	END	
+	--------------------------------------------------------------------------------------------------------  
+	Select ROW_NUMBER() OVER (ORDER BY wOperateCompRID,wRptType) as RowID, * 
+		From #sWinLossList
+		Order by wOperateCompRID, wRptType, wEndDate, wRefNo
+	--	*/
+--/* FOR edmx */
+/*
+	Declare @sWinLossList table
+    (
+		RowID					bigint, 
+		wRptType				NVARCHAR(1) NOT NULL,
+		wOperateTranRID			bigint,
+		wType					nvarchar(30),
+		wRefNo					nvarchar(20),
+		wStartDate				datetime,
+		wEndDate				datetime,
+		wOperateCompRID			bigint,
+		wCompCName				nvarchar(30),
+		wIntroducerCodeIn			varchar(18),
+		wIntroducerCode_Display		nvarchar(30),
+		wIntroducerCName			nvarchar(30),
+		wAgentCodeIn			varchar(18),
+		wAgentCode_Display		nvarchar(30),
+		wAgentCName				nvarchar(100),
+		wCustCName				nvarchar(30),		
+		wCapitalCurrCode		nvarchar(5),
+        wCapitalCurrCName		nvarchar(30),
+		wFxRate					NUMERIC(18, 4),
+        wRatio					numeric(18, 4) default 0,
+		wGameSite				nvarchar(30),
+		wGameSiteName			nvarchar(30),
+		wCapital				numeric(18, 4) default 0,
+        wRolling				numeric(18, 4) default 0,
+        wWinLoss	 			numeric(18, 4) default 0,
+        wCapitalHKD				numeric(18, 4) default 0,
+        wRollingHKD				numeric(18, 4) default 0,
+        wWinLossHKD 			numeric(18, 4) default 0,
+		wRealWinLossHKD_CompAll	numeric(18, 4) default 0,
+		wRealWinLossHKD			numeric(18, 4) default 0,
+		wRealWinLossDiffHKD		numeric(18, 4) default 0,
+		wRealWinLossHKD_Final	numeric(18, 4) default 0,
+		wCommissionDiffHKD		numeric(18, 4) default 0,
+		wCommRate				numeric(18, 4) default 0,
+		wRemark					nvarchar(200),
+		wCompStatisticRemark	nvarchar(500)
+	);
+	Select * from @sWinLossList
+*/
+
+	IF OBJECT_ID('tempdb..#OperateList') IS NOT NULL
+		DROP TABLE #OperateList
+	IF OBJECT_ID('tempdb..#sWinLossList') IS NOT NULL
+		DROP TABLE #sWinLossList
+END

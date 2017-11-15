@@ -1,0 +1,196 @@
+﻿<local:BaseCore x:Class="RollsMary.Marker.View.SpecialMarkerReturnView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        mc:Ignorable="d ignore">
+
+    <DockPanel Margin="0,0,0,30" VerticalAlignment="Stretch">
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeChipAction_REPAYMENT}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="spMarkerReturn" Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" DataContext="{Binding SpecialIOUTranData}">
+                <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.global_txtRefNo}" Style="{StaticResource LabelStyle}" />
+                    <!--<TextBox x:Name="tbRefNo" MaxLength="40" MinWidth="120" IsEnabled="False">
+                        <TextBox.Text>
+                            <Binding Mode="TwoWay" Path="wRefNo" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                        </TextBox.Text>
+                    </TextBox>-->
+                    <TextBox Text="{Binding DataContext.wRefNo,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MaxLength="40" IsReadOnly="True" Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.wInputDate}" Style="{StaticResource LabelStyle}" />
+                    <DatePicker x:Name="dpSystemDate" SelectedDate="{Binding wDate}" IsEnabled="False" Style="{StaticResource DatePickerStyle}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.wSettleMan}" Style="{StaticResource LabelStyle}" />
+                    <uc:UcCustomerView DataContext="{Binding DataContext.UcCustomerVM,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
+                    <!--<TextBox x:Name="tbBorrower" Text="{Binding wBorrowser}" IsReadOnly="{Binding IsBorrowerEdit}" MinWidth="120"/>-->
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.wShift}" Style="{StaticResource LabelStyle}" />
+                    <b:ListBoxEx x:Name="lbShift" ItemsSource="{x:Static opt:ShiftLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectionMode="Single" 
+                             SelectedValue="{Binding wShift}" IsEnabled="False">
+                        <b:ListBoxEx.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal">
+
+                                </StackPanel>
+                            </ItemsPanelTemplate>
+                        </b:ListBoxEx.ItemsPanel>
+                    </b:ListBoxEx>
+                    <TextBox x:Name="tbInputShift" Text="{Binding wInputShift, TargetNullValue=''}" 
+                             Background="Transparent" Width="0" BorderThickness="0" HorizontalAlignment="Center" IsReadOnly="True"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.txtReturnDateTime}"  Style="{StaticResource LabelStyle}" />
+                    <DatePicker x:Name="dpRealDate" Width="130" Margin="0,0,0,0" IsEnabled="{Binding IsRealDateEdit}" Style="{StaticResource DatePickerStyle}">
+                        <DatePicker.SelectedDate>
+                            <Binding Mode="TwoWay" Path="wCheckOutDateTime" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                        </DatePicker.SelectedDate>
+                    </DatePicker>
+                </StackPanel>
+                <StackPanel>
+                    <!--<StackPanel Orientation="Horizontal" Margin="10,5,0,5" x:Name="spCurrCode">
+                                <TextBlock x:Name="lblCurrCode"  Text="{x:Static lang:Lang.txtReturnCurrency}" Style="{StaticResource LabelStyle}" />
+                                <ComboBox x:Name="cbCurrCode" DisplayMemberPath="wCName" SelectedValuePath="wCurrCode" MinWidth="120" Margin="0,0,3,0" SelectionChanged="{Binding CurrCodeCommand}">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="wCurrCode" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                                <TextBlock x:Name="txtCurrRate" Text="{x:Static lang:Lang.wCurrRate}" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="numFxRate" Text="{Binding wFxRate,Mode=TwoWay}"  Width="120" PreviewTextInput="NumberValidationTextBox">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding FxRateCommand}" CommandParameter="{Binding Text,ElementName=numFxRate}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding VisAmountForeign}" Margin="10,0,0,5">
+                                <TextBlock x:Name="lblNumAmountForeign" Text="{x:Static lang:Lang.wSumAmount}" Style="{StaticResource LabelStyle}" />
+                                <TextBox x:Name="numAmountForeign" Width="120" Text="{Binding wAmountForeign,Mode=TwoWay,Converter={StaticResource Amount10kConvertor}}"  PreviewTextInput="NumberValidationTextBox">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding AmountForeignCommand}" CommandParameter="{Binding Text,ElementName=numAmountForeign}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </StackPanel>-->
+                    <uc:UcAmountView DataContext="{Binding DataContext.UcAmountVM1,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" 
+                                             HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Visibility="Collapsed">
+                        <uc:UcAmountView DataContext="{Binding DataContext.UcAmountVM2,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                        <StackPanel x:Name="spPendingAmount" Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.wPendingAmount}" Style="{StaticResource LabelStyle}"/>
+                            <TextBlock Text="{Binding Path=wPendingAmount, Converter={StaticResource Amount10kConvertor}, 
+                                            StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HorizontalAlignment="Left" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <!--<StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="10,5,0,5">
+                                        <TextBlock Text="{x:Static lang:Lang.txtSettleCurrency}" Style="{StaticResource LabelStyle}" Margin="-5,0,0,0"/>
+                                        <ComboBox x:Name="cbSettleCurrCode" DisplayMemberPath="wCName" IsEnabled="{Binding IsSettleCurrCodeEdit}"
+                                                  SelectedValuePath="wCurrCode" MinWidth="120" Margin="0,0,3,0" SelectionChanged="{Binding SettleCurrCodeCommand}">
+                                            <ComboBox.SelectedValue>
+                                                <Binding Mode="TwoWay" Path="wSettleCurrCode" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                            </ComboBox.SelectedValue>
+                                        </ComboBox>
+                                        <StackPanel Orientation="Horizontal" Visibility="{Binding VisSpFxRateHKD}">
+                                            <TextBlock x:Name="txtCurrRateHKD" Text="{x:Static lang:Lang.txtHKDFxRate}" Style="{StaticResource LabelStyle}" Margin="15,0,0,0"  />
+                                            <TextBox x:Name="numFxRateHKD" Text="{Binding wFxRateHKD,Mode=TwoWay}" IsEnabled="{Binding IsFxRateHKDEdit}" Width="120"  PreviewTextInput="NumberValidationTextBox">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding FxRateHKDCommand}" CommandParameter="{Binding Text,ElementName=numFxRateHKD}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                                        <TextBlock x:Name="lblNumAmount" Text="{x:Static lang:Lang.wSumAmount}" Style="{StaticResource LabelStyle}" Margin="-5,0,0,0"/>
+                                        <TextBox x:Name="numAmount" Width="120" Text="{Binding wAmount,Mode=TwoWay,Converter={StaticResource Amount10kConvertor}}" PreviewTextInput="NumberValidationTextBox">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding AmountCommand}" CommandParameter="{Binding Text,ElementName=numAmount}"/>
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                        
+                                    </StackPanel>
+                                </StackPanel>-->
+
+                    <!--<StackPanel x:Name="spHkAmount" Visibility="{Binding DataContext.VisSpHKDAmount,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" Orientation="Horizontal" Margin="0,0,0,5">
+                            <TextBlock x:Name="lblNumAmountHKD" Text="{x:Static lang:Lang.wHKAmount}" Style="{StaticResource LabelStyle}" Margin="10,0,0,0"/>
+                            <b:TextBoxEx x:Name="numAmountHKD" Text="{Binding wAmountHKD,Mode=TwoWay,Converter={StaticResource Amount10kConvertorNoShowZero}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                             IsEnabled="{Binding DataContext.IsAmountHKDEdit,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" Width="120"  
+                                             PreviewTextInput="NumberValidationTextBox">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="LostFocus">
+                                        <i:InvokeCommandAction Command="{Binding DataContext.TotSettleAmount_LostFocusCommand,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding Text,ElementName=numAmountHKD}"/>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </b:TextBoxEx>
+                            <Button x:Name="btnEditAmtHKD" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnEdit}" Command="{Binding DataContext.EditAmountHKDCommand,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
+                                            Style="{StaticResource GridEditButton}" Width="24" Height="24"  Margin="5,0,0,0"/>
+
+                        </StackPanel>-->
+                    <StackPanel x:Name="spPenaltyRtn" Orientation="Horizontal" Margin="10,0,0,5" >
+                        <TextBlock Text="{x:Static lang:Lang.txtPenaltyRtnAmount}" Style="{StaticResource LabelStyle}" />
+
+                        <b:TextBoxEx Text="{Binding wPenaltyRtnAmount, Converter={StaticResource Amount10kConvertor}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" />
+
+                        <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource TextStyle_Data}" Margin="3,3,0,0"  />
+                    </StackPanel>
+                    <StackPanel x:Name="spTotSettleAmount" Orientation="Horizontal" Margin="5,0,0,5" Visibility="Collapsed">
+                        <!--<StackPanel x:Name="spTotSettleAmount" Orientation="Horizontal" Margin="5,0,0,5" Visibility="{Binding DataContext.VisSpTotSettleAmount,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}">-->
+                        <TextBlock Text="{x:Static lang:Lang.txtTotSettleAmount}" Style="{StaticResource LabelStyle}" />
+                        <TextBox x:Name="numTotSettleAmount" Text="{Binding TotSettleAmount,Mode=OneWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Width="120" IsEnabled="False" PreviewTextInput="NumberValidationTextBox"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.wReturnType}" VerticalAlignment="Center"  Style="{StaticResource LabelStyle}"/>
+                    <TextBlock x:Name="txtTS" Text="{x:Static lang:Lang.txtReturnType_TS}" Visibility="{Binding DataContext.VisTxtTS,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                    <TextBlock x:Name="txtCW" Text="{x:Static lang:Lang.txtReturnType_CW}" Visibility="{Binding DataContext.VisTxtCW,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                    <b:ListBoxEx x:Name="cbReturnType" ItemsSource="{x:Static opt:SpIOUReturnTypeOptLst.Options }" Visibility="{Binding DataContext.VisReturnType,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
+                                 DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100" Margin="0,0,3,0" SelectionMode="Single">
+                        <b:ListBoxEx.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                </StackPanel>
+                            </ItemsPanelTemplate>
+                        </b:ListBoxEx.ItemsPanel>
+                        <b:ListBoxEx.SelectedValue>
+                            <Binding Mode="TwoWay" Path="wReturnType" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                        </b:ListBoxEx.SelectedValue>
+                    </b:ListBoxEx>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,10">
+                    <!--<TextBlock Text="{x:Static lang:Lang.txtIsSkipSpecialIOU}" Style="{StaticResource LabelStyle}" />-->
+                    <CheckBox x:Name="cbSkipSpecialIOU" Content="{x:Static lang:Lang.txtIsSkipSpecialIOU}" VerticalAlignment="Center" Margin="115,0,0,0" 
+                              IsChecked="{Binding DataContext.IsSkipSpecialIOU,Mode=TwoWay,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="10,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}" />
+                    <TextBox Style="{StaticResource TextContentStyle}" MinWidth="460" AcceptsReturn="True" MinHeight="100" MaxLength="200" 
+                                 MaxWidth="200" Text="{Binding wRemark, Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

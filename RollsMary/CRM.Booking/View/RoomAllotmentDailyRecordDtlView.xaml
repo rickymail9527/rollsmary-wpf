@@ -1,0 +1,255 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.RoomAllotmentDailyRecordDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries />
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.typeROOMALLOTMENTDAILYRECORDDTL_Core}" />
+        <AdornerDecorator>
+            <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                <DockPanel.Resources>
+                    <ResourceDictionary>
+                        <convert:CRMStatusConverter x:Key="StatusConverterKey" />
+                        <convert:CRMDateConverter x:Key="DateConverterKey" />
+                    </ResourceDictionary>
+                </DockPanel.Resources>
+                <StackPanel Orientation="Vertical">
+                    <StackPanel.Resources>
+                        <Style x:Key="LabelStyle" TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="16" />
+                            <Setter Property="VerticalAlignment" Value="Top" />
+                            <Setter Property="Padding" Value="5" />
+                            <Setter Property="MinWidth" Value="100" />
+                            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                            <Setter Property="Margin" Value="15,0,5,0" />
+                            <Setter Property="Width" Value="150" />
+                            <Setter Property="TextAlignment" Value="Right" />
+                        </Style>
+                        <Style
+                            x:Key="BigLabelStyle"
+                            BasedOn="{StaticResource LabelStyle}"
+                            TargetType="TextBlock">
+                            <Setter Property="Margin" Value="10,0,5,0" />
+                            <Setter Property="Width" Value="200" />
+                            <Setter Property="TextAlignment" Value="Left" />
+                        </Style>
+                        <Style
+                            x:Key="KeyBigLabelStyle"
+                            BasedOn="{StaticResource LabelStyle}"
+                            TargetType="TextBlock">
+                            <Setter Property="Margin" Value="10,0,5,0" />
+                            <Setter Property="Width" Value="200" />
+                            <Setter Property="FontWeight" Value="Bold" />
+                        </Style>
+                        <Style
+                            x:Key="TitleLabelStyle"
+                            BasedOn="{StaticResource LabelStyle}"
+                            TargetType="TextBlock">
+                            <Setter Property="Margin" Value="10,0,5,0" />
+                            <Setter Property="Width" Value="230" />
+                        </Style>
+                        <Style
+                            x:Key="BigTitleLabelStyle"
+                            BasedOn="{StaticResource LabelStyle}"
+                            TargetType="TextBlock">
+                            <Setter Property="Margin" Value="25,0,5,0" />
+                            <Setter Property="Width" Value="700" />
+                        </Style>
+                        <Style
+                            x:Key="SmallLabelStyle"
+                            BasedOn="{StaticResource LabelStyle}"
+                            TargetType="TextBlock">
+                            <Setter Property="Margin" Value="0,0,5,0" />
+                            <Setter Property="MinWidth" Value="40" />
+                            <Setter Property="Width" Value="40" />
+                        </Style>
+                        <Style
+                            x:Key="TextBoxStyle"
+                            BasedOn="{StaticResource TextBoxStyle}"
+                            TargetType="TextBox">
+                            <Setter Property="Margin" Value="10,0,0,0" />
+                        </Style>
+                        <Style TargetType="ComboBox">
+                            <Setter Property="Margin" Value="10" />
+                            <Setter Property="Width" Value="200" />
+                            <Setter Property="HorizontalAlignment" Value="Left" />
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                        <StackPanel Margin="10" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wStatus}" />
+                                <Run Text=":" />
+                                <Run Text="{Binding RoomAllotmentDailyRecordResult.wAllotmentStatus, Converter={StaticResource CRMLookupConverterKey},ConverterParameter='ROOM_BOOKING_STATUS'}" />
+                            </TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,0,0,5"
+                        IsEnabled="{Binding IsDetailEnable}"
+                        Orientation="Horizontal">
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wDate}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <TextBox
+                                    Width="220"
+                                    Margin="10,0,0,0"
+                                    IsEnabled="{Binding IsEnableEdit}"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding RoomAllotmentDailyRecordResult.wDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                    <i:Interaction.Behaviors>
+                                        <basebehav:ClickSelectAllBehavior />
+                                    </i:Interaction.Behaviors>
+                                </TextBox>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.txtHotelName}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource BigLabelStyle}">
+                                    <Run Text="{Binding RoomAllotmentDailyRecordResult.wHotelName}" />
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.txtRoom}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource BigLabelStyle}">
+                                    <Run Text="{Binding RoomAllotmentDailyRecordResult.wHotelRoomName}" />
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.txtRoomAllotmentName}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource BigLabelStyle}">
+                                    <Run Text="{Binding RoomAllotmentDailyRecordResult.wAllotmentGroupName}" />
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <StackPanel Margin="0,0,0,5" Orientation="Vertical">
+                                    <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                                        <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wNoOfRoomsInTotal}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="200"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding RoomAllotmentDailyRecordResult.wAllotmentQty}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                                        <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wNoOfExtraRooms}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="200"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding RoomAllotmentDailyRecordResult.wExtraQty}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wNoOfRoomsBooked}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="200"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding RoomAllotmentDailyRecordResult.wBookedQty}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wNoOfRoomsLeft}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="200"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding NoOfRoomsLeft}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Margin="25,0,0,5" Orientation="Vertical">
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wPriceOfBreakfast}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource SmallLabelStyle}">
+                                            <Run Text="{Binding RoomAllotmentDailyRecordResult.wCurrCode}" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="200"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding RoomAllotmentDailyRecordResult.wBreakfastPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wPriceOfRoom}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource SmallLabelStyle}">
+                                            <Run Text="{Binding RoomAllotmentDailyRecordResult.wCurrCode}" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="200"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding RoomAllotmentDailyRecordResult.wRoomPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock Width="200" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wHaveEditedYN}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <CheckBox
+                                            Name="IsCustomized"
+                                            Margin="55,0,0,0"
+                                            IsChecked="{Binding wIsCustomized}"
+                                            IsEnabled="{Binding IsEnableEdit}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,0,10,5"
+                                    HorizontalAlignment="Right"
+                                    Orientation="Vertical">
+                                    <ucShare:UcUpdatedbyView VerticalAlignment="Bottom" DataContext="{Binding UcUpdatedbyVM}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
