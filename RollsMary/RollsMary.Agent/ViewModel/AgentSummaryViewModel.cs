@@ -3734,17 +3734,17 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private void OnShowIVRStatusCommand() {
-            IsActivated = !IsActivated;
-            IsActivated = CheckAgentIVRResult.has_mapped == "Y";
-            if (IsActivated) {
-                CreatePopup(typeof(PopupIVRStatusView), "", new ModelBase() {
-                    bData = CheckAgentIVRResult,
-                    bFunctionCd = ViewModelCode.IVRSTATUS,
-                    bAgentCodeIn = AgentSummaryData.wAgentCodeIn
-                });
-            } else {
-                ShowMessage(DialogType.Warning, "戶口apps未激活");
-            }
+
+            SearchStr = "Check IVR Status";
+            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
+
+                bActionType = ActionType.UPDATE,
+                bData = "IVRStatus"
+
+            }, ViewModelCode.AGENT_SUMMARY);
+            SearchStr = "";
+
+
         }
 
         private void OnEditAgentCommand() {
@@ -4103,7 +4103,20 @@ namespace RollsMary.Agent.ViewModel {
                             });
                         } else if ((string)pParam.bData == "MDEDIT_Auth") {
                             CreatePage(typeof(AgentDtlMDBossView).Module.Name, typeof(AgentDtlMDBossView).FullName, "AGENT_SUMMARY", pParam, pParam.bActionType);
+                        } else if ((string)pParam.bData == "IVRStatus") {
+                            IsActivated = !IsActivated;
+                            IsActivated = CheckAgentIVRResult.has_mapped == "Y";
+                            if (IsActivated) {
+                                CreatePopup(typeof(PopupIVRStatusView), "", new ModelBase() {
+                                    bData = CheckAgentIVRResult,
+                                    bFunctionCd = ViewModelCode.IVRSTATUS,
+                                    bAgentCodeIn = AgentSummaryData.wAgentCodeIn
+                                });
+                            } else {
+                                ShowMessage(DialogType.Warning, "戶口apps未激活");
+                            }
                         }
+
 
 
                     break;

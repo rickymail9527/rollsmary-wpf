@@ -2051,7 +2051,7 @@ namespace RollsMary.Rolling.ViewModel {
                             pUpdBy = base.UpdateUserRid ?? 0
                         });
 
-                        if (_afrp.msg == "OK") {
+                        if (_afrp.msg == "OK" && _afrp.wLst.Count() > 0) {
                             SendFirstRollFollowSMS(_afrp.wLst.FirstOrDefault());
 
                             var _ADAccount = new Dictionary<long, string>();
