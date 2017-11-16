@@ -2055,14 +2055,14 @@ namespace RollsMary.Rolling.ViewModel {
                             SendFirstRollFollowSMS(_afrp.wLst.FirstOrDefault());
 
                             var _ADAccount = new Dictionary<long, string>();
-                            _ADAccount.Add(_afrp.wLst.FirstOrDefault().wUsrRid ?? 0, _afrp.wLst.FirstOrDefault().wADAccount);
+                            _ADAccount.Add(_afrp.wLst.FirstOrDefault().wUsrRid ?? 0, _afrp.wLst.Select(s => s.wADAccount).FirstOrDefault() ?? "");
 
                             SendAgentFollowUpdSMS(new SMSAgentFollowUpdModel() {
-                                wAgentCodeIn = _afrp.wLst.FirstOrDefault().wAgentCodeIn,
+                                wAgentCodeIn = _afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault() ?? "",
                                 wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
                                 wDateTime = DateTime.UtcNow.AddHours(8),
                                 wCompNo = LoginInfo.wCompNo,
-                                wAgentFollow = string.Format("{0}", "MD跟進人:" + _afrp.wLst.FirstOrDefault().wTeamName + "-" + _afrp.wLst.FirstOrDefault().wUsrCName),
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + _afrp.wLst.Select(s => s.wTeamName).FirstOrDefault() ?? "" + "-" + _afrp.wLst.Select(s => s.wUsrCName).FirstOrDefault() ?? ""),
                                 wADAccounts = _ADAccount
                             });
                         }
@@ -2579,9 +2579,20 @@ namespace RollsMary.Rolling.ViewModel {
                             pUpdBy = base.UpdateUserRid ?? 0
                         });
 
-                        if (_afrp.msg == "OK") {
+                        if (_afrp.msg == "OK" && _afrp.wLst.Count() > 0) {
                             SendFirstRollFollowSMS(_afrp.wLst.FirstOrDefault());
 
+                            var _ADAccount = new Dictionary<long, string>();
+                            _ADAccount.Add(_afrp.wLst.FirstOrDefault().wUsrRid ?? 0, _afrp.wLst.Select(s => s.wADAccount).FirstOrDefault() ?? "");
+
+                            SendAgentFollowUpdSMS(new SMSAgentFollowUpdModel() {
+                                wAgentCodeIn = _afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault() ?? "",
+                                wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
+                                wDateTime = DateTime.UtcNow.AddHours(8),
+                                wCompNo = LoginInfo.wCompNo,
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + _afrp.wLst.Select(s => s.wTeamName).FirstOrDefault() ?? "" + "-" + _afrp.wLst.Select(s => s.wUsrCName).FirstOrDefault() ?? ""),
+                                wADAccounts = _ADAccount
+                            });
                         }
 
                         LoadData(true);

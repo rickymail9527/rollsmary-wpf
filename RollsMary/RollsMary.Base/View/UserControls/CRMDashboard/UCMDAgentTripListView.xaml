@@ -323,8 +323,8 @@
                                                     <ColumnDefinition Width="35" />
                                                     <ColumnDefinition Width="35" />
                                                     <ColumnDefinition Width="26" />
-                                                    <ColumnDefinition Width="80" />
-                                                    <ColumnDefinition Width="40" />
+                                                    <ColumnDefinition Width="35" />
+                                                    <ColumnDefinition Width="90" />
                                                     <ColumnDefinition Width="75" />
                                                     <ColumnDefinition MinWidth="200" />
                                                     <ColumnDefinition MinWidth="200" />
@@ -412,8 +412,8 @@
                                                                 <ColumnDefinition Width="35" />
                                                                 <ColumnDefinition Width="35" />
                                                                 <ColumnDefinition Width="26" />
+                                                                <ColumnDefinition Width="35" />
                                                                 <ColumnDefinition Width="80" />
-                                                                <ColumnDefinition Width="40" />
                                                                 <ColumnDefinition Width="75" />
                                                                 <ColumnDefinition MinWidth="200" />
                                                                 <ColumnDefinition MinWidth="200" />
@@ -529,17 +529,17 @@
                                                                         <RowDefinition Height="*"/>
                                                                     </Grid.RowDefinitions>
 
-                                                                    <Ellipse Width="35" Height="35"  StrokeThickness="2" Grid.Column="0" Grid.Row="0">
+                                                                    <Ellipse Width="35" Height="35"  StrokeThickness="2" Grid.Column="0" Grid.Row="0" HorizontalAlignment="Left">
                                                                         <Ellipse.Stroke>
                                                                             <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
                                                                         </Ellipse.Stroke>
                                                                         <Ellipse.Fill>
-                                                                            <ImageBrush ImageSource="{Binding wPhotoImage}" />
+                                                                            <ImageBrush ImageSource="{Binding wPhoto}" />
                                                                         </Ellipse.Fill>
                                                                     </Ellipse>
 
 
-                                                                    <Border VerticalAlignment="Top" Margin="40,15,0,0" Visibility="{Binding wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row="0" Width="25">
+                                                                    <Border VerticalAlignment="Center" Margin="35,-10,0,0" Visibility="{Binding wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row="0" Width="25">
 
                                                                         <Border.Background>
                                                                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -586,13 +586,36 @@
                                                             <TextBlock
                                                                 Grid.Row="0"
                                                                 Grid.Column="7"
-                                                                Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                Text="{Binding wCName}" />
+                                                                Text="{Binding wCName}" >
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
+                                                                        <Setter Property="HorizontalAlignment" Value="Left" />
+                                                                        <Setter Property="Margin" Value="0" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                                <Setter Property="Foreground" Value="#682626" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+
+                                                            </TextBlock>
                                                             <TextBlock
                                                                 Grid.Row="0"
                                                                 Grid.Column="8"
-                                                                Style="{StaticResource TextStyle_CRMAgent_Data}"
-                                                                Text="{Binding wNickName}" />
+                                                                Text="{Binding wNickName}" >
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
+                                                                        <Setter Property="HorizontalAlignment" Value="Left" />
+                                                                        <Setter Property="Margin" Value="0" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                                <Setter Property="Foreground" Value="#682626" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
                                                             <TextBlock
                                                                 Grid.Row="0"
                                                                 Grid.Column="9"
