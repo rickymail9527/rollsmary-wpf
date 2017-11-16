@@ -2958,7 +2958,7 @@ namespace CRM.Booking.ViewModel {
 
             if (ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus == "P") {
                 ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollDate = null;
-                ActionBookingVisaDtlResultData.pVisaCollectionResult.wTicCollPoint = string.Empty;
+                //ActionBookingVisaDtlResultData.pVisaCollectionResult.wTicCollPoint = string.Empty;
             }
         }
 

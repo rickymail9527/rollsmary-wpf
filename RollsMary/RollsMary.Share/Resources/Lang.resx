@@ -24019,4 +24019,7 @@
   <data name="SMS_AGENT_FOLLOW_UPD" xml:space="preserve">
     <value>戶口跟進人變動</value>
   </data>
+  <data name="txtTotalRollingReturnM" xml:space="preserve">
+    <value>已回M轉碼 (億)</value>
+  </data>
 </root>

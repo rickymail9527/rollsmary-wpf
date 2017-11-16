@@ -222,8 +222,8 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             if (TopAccountData.GoalPercent >= 100) wRecColor = "#17b498";
             else if (TopAccountData.GoalPercent < 100) wRecColor = "#f05050";
 
-            if (TopAccountData.GoalPercent >= 160) wRecWidth = 200;
-            else if (TopAccountData.GoalPercent != 0) wRecWidth = 200 * TopAccountData.GoalPercent / 160;
+            if (TopAccountData.GoalPercent >= 160) wRecWidth = 180;
+            else if (TopAccountData.GoalPercent != 0) wRecWidth = 180 * TopAccountData.GoalPercent / 160;
 
             wGoalPercent_TargetLeft = (TopAccountData.GoalPercent - 100).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
 

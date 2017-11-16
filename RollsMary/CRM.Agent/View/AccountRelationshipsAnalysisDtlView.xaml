@@ -70,7 +70,7 @@
 
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right">
                                                 <Run Text="{x:Static lang:Lang.wAgentAccount}" />
@@ -85,7 +85,7 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Margin="5"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right"
@@ -110,7 +110,7 @@
                                                 </StackPanel>-->
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Margin="5"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right"
@@ -126,7 +126,7 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Margin="5"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right"
@@ -142,7 +142,7 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Margin="5"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right"
@@ -166,7 +166,7 @@
                                                 </StackPanel>-->
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Margin="5"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right"
@@ -182,7 +182,7 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Margin="5"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right"
@@ -198,7 +198,7 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Margin="5"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right"
@@ -214,7 +214,7 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Margin="5"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right"
@@ -246,7 +246,7 @@
                                                 </StackPanel>-->
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Margin="5"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right"
@@ -262,7 +262,7 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
-                                                Width="250"
+                                                Width="160"
                                                 Margin="5"
                                                 Style="{StaticResource LabelStyle}"
                                                 TextAlignment="Right"
@@ -301,7 +301,7 @@
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
                                                     Width="120"
-                                                    Margin="220,0,0,0"
+                                                    Margin="180,0,0,0"
                                                     FontWeight="Bold"
                                                     Text="{x:Static lang:Lang.txtARolling}"
                                                     TextAlignment="Center" />
@@ -322,7 +322,7 @@
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -350,7 +350,7 @@
                                             </StackPanel>
                                             <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -378,7 +378,7 @@
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -406,7 +406,7 @@
                                             </StackPanel>
                                             <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -434,7 +434,7 @@
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -462,7 +462,7 @@
                                             </StackPanel>
                                             <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -490,7 +490,7 @@
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -518,7 +518,7 @@
                                             </StackPanel>
                                             <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -546,7 +546,7 @@
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -574,7 +574,7 @@
                                             </StackPanel>
                                             <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -602,7 +602,7 @@
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -630,7 +630,7 @@
                                             </StackPanel>
                                             <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -658,7 +658,7 @@
                                             </StackPanel>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"
@@ -686,7 +686,7 @@
                                             </StackPanel>
                                             <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                                                 <TextBlock
-                                                    Width="200"
+                                                    Width="160"
                                                     Margin="5"
                                                     Style="{StaticResource LabelStyle}"
                                                     TextAlignment="Right"

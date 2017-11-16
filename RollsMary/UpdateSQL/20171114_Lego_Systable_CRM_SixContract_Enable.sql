@@ -13,7 +13,7 @@ IF NOT EXISTS ( SELECT  *
                 )
                 SELECT  'IS_ENABLE_CRM_AGENT_CONTRACT' ,
                         N'6¤j¦X¦P' ,
-                        '	Y' ,
+                        'Y' ,
                         'SYS' ,
                         0 ,
                         0 ,

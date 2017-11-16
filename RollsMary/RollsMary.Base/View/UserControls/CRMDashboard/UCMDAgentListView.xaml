@@ -256,13 +256,28 @@
                                     </GridViewColumn>
 
 
-
-
                                     <GridViewColumn
                                         Width="auto"
                                         b:GridViewSort.PropertyName="LastContactDate"
-                                        DisplayMemberBinding="{Binding wContactDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
-                                        Header="{x:Static lang:Lang.txtLastContactDate}" />
+                                        Header="{x:Static lang:Lang.txtLastContactDate}" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wContactDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" >
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
+                                                            <Setter Property="HorizontalAlignment" Value="Left" />
+                                                            <Setter Property="Margin" Value="0" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                    <Setter Property="Foreground" Value="#682626" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
 
                                     <GridViewColumn Width="auto" Header="{x:Static lang:Lang.wReason}">
                                         <GridViewColumn.CellTemplate>
@@ -310,14 +325,49 @@
                                     <GridViewColumn
                                         Width="auto"
                                         b:GridViewSort.PropertyName="CName"
-                                        DisplayMemberBinding="{Binding wCName}"
-                                        Header="{x:Static lang:Lang.wAgentName}" />
-                                    
+                                        Header="{x:Static lang:Lang.wAgentName}" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wCName}" >
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
+                                                            <Setter Property="HorizontalAlignment" Value="Left" />
+                                                            <Setter Property="Margin" Value="0" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                    <Setter Property="Foreground" Value="#682626" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                        
+                                    </GridViewColumn>
+
                                     <GridViewColumn
                                         Width="auto"
                                         b:GridViewSort.PropertyName="wNickName"
-                                        DisplayMemberBinding="{Binding wNickName}"
-                                        Header="{x:Static lang:Lang.wNickName}" />
+                                        Header="{x:Static lang:Lang.wNickName}" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wNickName}" >
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
+                                                            <Setter Property="HorizontalAlignment" Value="Left" />
+                                                            <Setter Property="Margin" Value="0" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                    <Setter Property="Foreground" Value="#682626" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
 
                                     <GridViewColumn
                                         Width="auto"

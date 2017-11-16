@@ -1,5 +1,4 @@
-﻿using CRM.Data.Infos.Inventory;
-using CRM.Data.DataContext.InventoryDataContext;
+﻿using CRM.Data.DataContext.InventoryDataContext;
 using CRM.Data.RequestModels.Inventory;
 using Newtonsoft.Json;
 using NUnit.Framework;
@@ -116,7 +115,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
-              
+
 
         [Test()]
         public void GetItemSerialLstByItemTest() {
@@ -205,7 +204,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
-              
+
 
         [Test()]
         public void GetVendorLstTest() {
@@ -383,7 +382,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-       [Test()]
+        [Test()]
         public void GetStockAdjustmentLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockAdjustmentLst").ToList();
 
@@ -493,7 +492,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-       [Test()]
+        [Test()]
         public void GetStockAdjustmentItemLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockAdjustmentItemLst").ToList();
 
@@ -558,7 +557,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
-             
+
 
         [Test()]
         public void GetStockSalesDtlLstTest() {
@@ -575,7 +574,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
             // Skip due to Extend field!
             /*
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockSalesDtlLstResult)),
-                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockSalesDtlLst", "CRM"), new List<string>());
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockSalesDtlLst", "CRM"), new List<string> { "TempRowID" });
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
@@ -631,7 +630,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        }   
+        }
 
         [Test()]
         public void GetStockSalesLstTest() {
@@ -654,7 +653,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
-           
+
 
         [Test()]
         public void GetStockMovementTest() {

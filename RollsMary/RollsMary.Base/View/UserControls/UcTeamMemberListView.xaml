@@ -51,7 +51,21 @@
                                         <Button HorizontalAlignment="Right" HorizontalContentAlignment="Right" Width="28" Height="28" MinHeight="28" MinWidth="28" Padding="2"
                                             Command="{Binding Path=DataContext.getMDTeamContact, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}">
-                                            <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/iconContact.png" Stretch="Fill" />
+
+                                            <Button.Template>
+                                                <ControlTemplate>
+                                                    <Border x:Name="border" Background="Transparent">
+                                                        <Image Stretch="Fill" Width="22" Height="22" Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/iconContact.png"
+                                                               RenderOptions.BitmapScalingMode="HighQuality">
+                                                        </Image>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Cursor" Value="Hand" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
                                         </Button>
                                     </Grid>
                                 </DataTemplate>

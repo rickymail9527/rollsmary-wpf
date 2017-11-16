@@ -616,7 +616,7 @@ namespace RollsMary.Agent.ViewModel {
                                 wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
                                 wDateTime = DateTime.UtcNow.AddHours(8),
                                 wCompNo = LoginInfo.wCompNo,
-                                wAgentFollow = string.Format("{0}", "MD跟進人:" + team.wTeamName + "-" + item.wCName),
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + team.wTeamName + "-" + item.wCName),
                                 wADAccounts = _ADAccounts
                             };
 
@@ -626,7 +626,7 @@ namespace RollsMary.Agent.ViewModel {
                                 wAgentCodeIn = team.wAgentCodeIn,
                                 wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
                                 wContent = string.Empty,
-                                wAgentFollow = string.Format("{0}", "MD跟進人:" + team.wTeamName + "-" + item.wCName),
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + team.wTeamName + "-" + item.wCName),
                                 wADAccounts = _ADAccounts
                             };
 
