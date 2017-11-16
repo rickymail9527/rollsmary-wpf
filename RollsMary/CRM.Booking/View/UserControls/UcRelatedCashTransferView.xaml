@@ -1,0 +1,158 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.UserControls.UcRelatedCashTransferView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries />
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <DockPanel Margin="0,0,10,0" DockPanel.Dock="Top">
+            <StackPanel Margin="0,0,10,0">
+                <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeUCRELATEDCASHTRANSFER_Core}" />
+            </StackPanel>
+        </DockPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <Style x:Key="LabelStyle" TargetType="TextBlock">
+                        <Setter Property="FontSize" Value="16" />
+                        <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                        <Setter Property="Padding" Value="5" />
+                        <Setter Property="TextAlignment" Value="Right" />
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="Width" Value="160" />
+                    </Style>
+                </DockPanel.Resources>
+                <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                    <DockPanel
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                        DockPanel.Dock="Top">
+                        <StackPanel Margin="0,10,0,0">
+                            <StackPanel Margin="0,5,0,0">
+                                <uc:UcAgentView DataContext="{Binding UcOutAgentVM}" />
+                            </StackPanel>
+                            <StackPanel Margin="0,10,0,0">
+                                <DockPanel DockPanel.Dock="Top">
+                                    <TextBlock VerticalAlignment="Top" Style="{StaticResource LabelStyle}">
+                                        <Run Text="{x:Static lang:Lang.txtRelatedRefNo}" />
+                                        <Run Foreground="Red" Text="*" />
+                                    </TextBlock>
+                                    <DockPanel DockPanel.Dock="Left">
+                                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                            <Button
+                                                Margin="5,0,0,0"
+                                                Command="{Binding AddCashTransferRefNoCommand}"
+                                                Content="{x:Static lang:Lang.global_btnAdd}"
+                                                DockPanel.Dock="Left"
+                                                Style="{StaticResource ButtonStyle_Default}" />
+                                            <Button
+                                                Margin="5,0,0,0"
+                                                Command="{Binding ResetCashTransferRefNoCommand}"
+                                                Content="{x:Static lang:Lang.global_btnReset}"
+                                                DockPanel.Dock="Left"
+                                                Style="{StaticResource ButtonStyle_Default}" />
+                                        </StackPanel>
+                                        <StackPanel DockPanel.Dock="Top">
+                                            <b:ListViewEx
+                                                x:Name="lvCashTransferByBookingData"
+                                                MaxHeight="300"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Stretch"
+                                                ItemsSource="{Binding CashTransferByBookingData}"
+                                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                                SelectionMode="Single">
+                                                <b:ListViewEx.View>
+                                                    <GridView>
+                                                        <GridViewColumn>
+                                                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding IsAllSelected}" />
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <CheckBox VerticalAlignment="Center" IsChecked="{Binding wIsSelected, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" />
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtBookingRefNo}" />
+                                                    </GridView>
+                                                </b:ListViewEx.View>
+                                            </b:ListViewEx>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel Margin="0,10,0,0">
+                                <DockPanel DockPanel.Dock="Top">
+                                    <TextBlock
+                                        VerticalAlignment="Top"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtRelatedCashTransferDetails}" />
+                                    <DockPanel DockPanel.Dock="Left">
+                                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                            <Button
+                                                Margin="5,0,0,0"
+                                                Command="{Binding RemoveSelectedCashTransferRefNoCommand}"
+                                                Content="{x:Static lang:Lang.global_btnDel}"
+                                                DockPanel.Dock="Left"
+                                                Style="{StaticResource ButtonStyle_Default}" />
+                                            <Button
+                                                Margin="5,0,0,0"
+                                                Command="{Binding ResetSelectedCashTransferRefNoCommand}"
+                                                Content="{x:Static lang:Lang.global_btnReset}"
+                                                DockPanel.Dock="Left"
+                                                Style="{StaticResource ButtonStyle_Default}" />
+                                        </StackPanel>
+                                        <StackPanel DockPanel.Dock="Top">
+                                            <b:ListViewEx
+                                                x:Name="lvSelectedCashTransferByBookingData"
+                                                MaxHeight="300"
+                                                HorizontalAlignment="Stretch"
+                                                ItemsSource="{Binding SelectedCashTransferByBookingData}"
+                                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                                SelectionMode="Single">
+                                                <b:ListViewEx.View>
+                                                    <GridView>
+                                                        <GridViewColumn>
+                                                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding IsAllChosenRefNoSelected}" />
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <CheckBox VerticalAlignment="Center" IsChecked="{Binding wIsSelected, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" />
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtCashTransferRefNo}" />
+                                                        <GridViewColumn CellTemplate="{StaticResource Template_OutAgentCode}" Header="{x:Static lang:Lang.txtOutAgentCodeIn}" />
+                                                        <GridViewColumn CellTemplate="{StaticResource Template_InAgentCode}" Header="{x:Static lang:Lang.txtInAgentCodeIn}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.wCurrCode}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wCashTransferStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CASH_TRANSFER_STATUS'}" Header="{x:Static lang:Lang.txtStatus}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wRelatedBookingRefNo}" Header="{x:Static lang:Lang.txtRelatedRefNo}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                                                    </GridView>
+                                                </b:ListViewEx.View>
+                                            </b:ListViewEx>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DockPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+                </DockPanel>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

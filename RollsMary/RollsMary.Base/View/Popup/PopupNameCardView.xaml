@@ -1,0 +1,74 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.Popup.PopupNameCardView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    MinWidth="500"
+    mc:Ignorable="d">
+    <DockPanel Margin="5">
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.typePopupNameCard_Core}" />
+
+        <!--<StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView
+                x:Name="pv"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>-->
+
+        <AdornerDecorator>
+            <StackPanel
+                VerticalAlignment="Stretch"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                <!--  地區  -->
+                <StackPanel Margin="0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCountry}" />
+                    <ComboBox
+                        DisplayMemberPath="Title"
+                        ItemsSource="{Binding CountryList}"
+                        SelectedValue="{Binding wCountry, Mode=TwoWay}"
+                        SelectedValuePath="Key" />
+                </StackPanel>
+                <!--  公司  -->
+                <StackPanel Margin="0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCompany}" />
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding NameCardData.wCompanyName}" />
+                </StackPanel>
+                <!--  身份/頭銜  -->
+                <StackPanel Margin="0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTitle}" />
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding NameCardData.wTitle}" />
+                </StackPanel>
+                <!--  地址  -->
+                <StackPanel Margin="0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAddress}" />
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding NameCardData.wAddress}" />
+                </StackPanel>
+                <!--  電話  -->
+                <StackPanel Margin="0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTel}" />
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding NameCardData.wPhone}" />
+                </StackPanel>
+                <!--  電郵  -->
+                <StackPanel Margin="0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtEmail}" />
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding NameCardData.wEmail}" />
+                </StackPanel>
+            </StackPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

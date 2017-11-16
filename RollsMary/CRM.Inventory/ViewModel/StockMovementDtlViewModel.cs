@@ -1,0 +1,698 @@
+﻿using CRM.Inventory.InventoryService;
+using CRM.Inventory.Service;
+using CRM.Inventory.View;
+using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Controls;
+
+namespace CRM.Inventory.ViewModel {
+
+    /// <summary>
+    /// CRM > 庫存 > 貨品轉倉記錄 
+    /// </summary>
+    public class StockMovementDtlViewModel : ViewModelBase {
+        #region Clean up
+        //Cleanup Action
+        public override void Cleanup() {
+            //Clean all the vm which u use in this vm
+            if (__UcPagerVM != null) {
+                __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
+                __UcPagerVM.Cleanup();
+            }
+            base.Cleanup();
+
+            /***************** 一定要加 ************************************/
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<StockMovementDtlViewModel>(TypeKey);
+            /**************************************************************/
+        }
+        #endregion
+
+        #region private properties
+        private IInventoryRepository _repository;
+        #endregion private properties
+        public StockMovementDtlViewModel(IInventoryRepository pRepository) {
+            _repository = pRepository;
+        }
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.STOCKMOVEMENTDTL;
+            ModuleTitle = "STOCKMOVEMENTDTL";
+            TitleName = Lang.typeSTOCKMOVEMENTDTL_Core;
+            base.Set_ViewModel();
+        }
+
+        private UcPagerViewModel __UcPagerVM;
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (__UcPagerVM == null) {
+                    __UcPagerVM = new UcPagerViewModel();
+                    //__UcPagerVM.PageSize = 999;
+                    __UcPagerVM.PageNum = 1;
+                    __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                }
+                return __UcPagerVM;
+            }
+        }
+        private UcUserViewModel __ucUserVM_Out;
+        public UcUserViewModel UcUserVM_Out {
+            get {
+                if (__ucUserVM_Out == null) {
+                    __ucUserVM_Out = new UcUserViewModel();
+                    __ucUserVM_Out.PropertyChanged += __ucUserVM_Out_PropertyChanged;
+                }
+                return __ucUserVM_Out;
+            }
+        }
+
+        private void __ucUserVM_Out_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wUsrRid":
+                    if (StockMovementResultData != null) {
+                        StockMovementResultData.wOutUsrRid = __ucUserVM_Out.wUsrRid ?? 0;
+                    }
+                    break;
+                default:
+                    break;
+            }
+            if (e.PropertyName == "wUsrRid") {
+
+            } else if (e.PropertyName == "UsrDataIndex") {
+
+            }
+        }
+
+        private UcUserViewModel __ucUserVM_In;
+        public UcUserViewModel UcUserVM_In {
+            get {
+                if (__ucUserVM_In == null) {
+                    __ucUserVM_In = new UcUserViewModel();
+                    __ucUserVM_In.PropertyChanged += __ucUserVM_In_PropertyChanged;
+                }
+                return __ucUserVM_In;
+            }
+        }
+
+        private void __ucUserVM_In_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wUsrRid":
+                    if (StockMovementResultData != null) {
+                        StockMovementResultData.wInUsrRid = __ucUserVM_In.wUsrRid ?? 0;
+                    }
+                    break;
+                default:
+                    break;
+            }
+            if (e.PropertyName == "wUsrRid") {
+
+            } else if (e.PropertyName == "UsrDataIndex") {
+
+            }
+        }
+
+        #region Command
+        private ICommand __newDtlCmd;
+        public ICommand NewDtlCmd {
+            get {
+                if (__newDtlCmd == null) {
+                    __newDtlCmd = new RelayCommand(() => NewItemDtl());
+                }
+                return __newDtlCmd;
+            }
+        }
+        #endregion
+
+        private Visibility __IsVisEditMode;
+        public Visibility IsVisEditMode {
+            get { return __IsVisEditMode; }
+            set {
+                Set(() => IsVisEditMode, ref __IsVisEditMode, value);
+            }
+        }
+
+        private string _SelectedOutWarehouse;
+        public string SelectedOutWarehouse {
+            get { return this._SelectedOutWarehouse; }
+            set {
+                Set(() => SelectedOutWarehouse, ref _SelectedOutWarehouse, value);
+            }
+        }
+
+        private string _SelectedInWarehouse;
+        public string SelectedInWarehouse {
+            get { return this._SelectedInWarehouse; }
+            set {
+                Set(() => SelectedInWarehouse, ref _SelectedInWarehouse, value);
+            }
+        }
+
+        private ObservableCollection<Option> __InWarehouseLst;
+        public ObservableCollection<Option> InWarehouseLst {
+            get { return this.__InWarehouseLst; }
+            set {
+                Set(() => InWarehouseLst, ref __InWarehouseLst, value);
+                RaisePropertyChanged("InWarehouseLst");
+            }
+        }
+
+        private ObservableCollection<Option> __OutWarehouseLst;
+        public ObservableCollection<Option> OutWarehouseLst {
+            get { return this.__OutWarehouseLst; }
+            set {
+                Set(() => OutWarehouseLst, ref __OutWarehouseLst, value);
+                RaisePropertyChanged("OutWarehouseLst");
+            }
+        }
+
+        private string _SelectedMovementStatus;
+        public string SelectedMovementStatus {
+            get { return this._SelectedMovementStatus; }
+            set {
+                Set(() => SelectedMovementStatus, ref _SelectedMovementStatus, value);
+            }
+        }
+
+        private ObservableCollection<Option> __MovementStatusLst;
+        public ObservableCollection<Option> MovementStatusLst {
+            get { return this.__MovementStatusLst; }
+            set {
+                Set(() => MovementStatusLst, ref __MovementStatusLst, value);
+                RaisePropertyChanged("MovementStatusLst");
+            }
+        }
+
+
+        private string _SelectedStatus;
+        public string SelectedStatus {
+            get { return this._SelectedStatus; }
+            set {
+                Set(() => SelectedStatus, ref _SelectedStatus, value);
+            }
+        }
+        private ObservableCollection<Option> __StatusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return this.__StatusLst; }
+            set {
+                Set(() => StatusLst, ref __StatusLst, value);
+                RaisePropertyChanged("StatusLst");
+            }
+        }
+
+        private long _CurrentRid;
+        public long CurrentRid {
+            get { return this._CurrentRid; }
+            set {
+                Set(() => CurrentRid, ref _CurrentRid, value);
+
+            }
+        }
+
+        private GetStockMovementResult __StockMovementResultData;
+        public GetStockMovementResult StockMovementResultData {
+            get { return __StockMovementResultData; }
+            set {
+                Set(() => StockMovementResultData, ref __StockMovementResultData, value);
+                RaisePropertyChanged("GetStockMovementResultData");
+            }
+        }
+
+        private GetStockMovementDtlResult __StockMovementDtlResultData;
+        public GetStockMovementDtlResult StockMovementDtlResultData {
+            get { return __StockMovementDtlResultData; }
+            set {
+                Set(() => StockMovementDtlResultData, ref __StockMovementDtlResultData, value);
+                RaisePropertyChanged("GetStockMovementDtlResultData");
+            }
+        }
+
+        private ObservableCollection<GetStockMovementDtlLstResult> __StockMovementDtlLstData;
+        public ObservableCollection<GetStockMovementDtlLstResult> StockMovementDtlLstData {
+            get { return __StockMovementDtlLstData; }
+            set {
+                Set(() => StockMovementDtlLstData, ref __StockMovementDtlLstData, value);
+                RaisePropertyChanged("StockMovementDtlLstData");
+            }
+        }
+
+        private ObservableCollection<GetItemLstResult> __ItemLstData;
+        public ObservableCollection<GetItemLstResult> ItemLstData {
+            get { return __ItemLstData; }
+            set { Set(() => ItemLstData, ref __ItemLstData, value); }
+        }
+        private Option __selectedOuthouse;
+        public Option SelectedOuthouse {
+            get { return this.__selectedOuthouse; }
+            set {
+                Set(() => SelectedOuthouse, ref __selectedOuthouse, value);
+                SelectedOutWarehouse = value != null ? value.Key : string.Empty;
+            }
+        }
+        private Option __selectedInhouse;
+        public Option SelectedInhouse {
+            get { return this.__selectedInhouse; }
+            set {
+                Set(() => SelectedInhouse, ref __selectedInhouse, value);
+                SelectedInWarehouse = value != null ? value.Key : string.Empty;
+            }
+        }
+
+
+        public override void Preload() {
+            Set_CommandEnable(CommandLst.SearchCommand, false);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
+            Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.DelCommand, false);
+            //Set_CommandEnable(CommandLst.SaveCommand, true);
+
+            IsVisEditMode = Visibility.Collapsed;
+            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                if (ParamIn.bRowID > 0) {
+                    LoadData(ParamIn.bRowID);
+                    LoadDtlLstData(ParamIn.bRowID);
+                    CurrentRid = ParamIn.bRowID;
+                    IsVisEditMode = Visibility.Visible;
+                } else {
+                    StockMovementResultData.wStatus = 'A';
+                }
+            } else {
+                StockMovementResultData = new GetStockMovementResult {
+                    wOutWarehouseRid = 0,
+                    wInWarehouseRid = 0,
+                    wInDt = DateTime.UtcNow.AddHours(8),
+                    wOutDt = DateTime.UtcNow.AddHours(8),
+                    wRemarks = "",
+                    wMovementStatus = "OPEN",
+                    wStatus = 'A'
+                };
+                SelectedOutWarehouse = "";
+                SelectedInWarehouse = "";
+                SelectedMovementStatus = StockMovementResultData.wMovementStatus;
+                SelectedStatus = "A";
+            }
+            LoadInWarehouse();
+            LoadOutWarehouse();
+            LoadMovementStatus();
+            LoadStatus();
+            if (InWarehouseLst != null && InWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedInWarehouse)) {
+                SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
+            }
+            if (OutWarehouseLst != null && OutWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedOutWarehouse)) {
+                SelectedOuthouse = OutWarehouseLst.Where(obj => obj.Key == SelectedOutWarehouse).FirstOrDefault();
+            }
+            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
+                (string.Equals(StockMovementResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
+            base.Preload();
+        }
+
+        private void NewItemDtl() {
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKMOVEMENTDTL };
+            _param.bPageActionType = "StockMovementDetail";
+            _param.bData = StockMovementResultData;
+            _param.bRowID = CurrentRid;
+            CreatePopup(typeof(StockMovementItemDtlView), "", _param, true, ActionType.INSERT, true, false);
+            LoadDtlLstData(CurrentRid);
+        }
+
+        #region EditCommand
+        private ICommand __editGrid;
+        public ICommand editGrid {
+            get {
+                if (__editGrid == null) {
+                    __editGrid = new RelayCommand<object>((param) => EditData(param));
+                }
+                return __editGrid;
+            }
+        }
+        private void EditData(object pRecord) {
+            GetStockMovementDtlLstResult result = pRecord as GetStockMovementDtlLstResult;            
+            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = StockMovementResultData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKMOVEMENTDTL };
+            CreatePopup(typeof(StockMovementItemDtlView), "", _param, true, ActionType.UPDATE, true, false);
+            LoadDtlLstData(CurrentRid);
+        }
+        #endregion
+
+        #region DelCommand
+        private ICommand __delGrid;
+        public ICommand delGrid {
+            get {
+                if (__delGrid == null) {
+                    __delGrid = new RelayCommand<object>((param) => DelData(param));
+                }
+                return __delGrid;
+            }
+        }
+        private void DelData(object pRecord) {
+            Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
+        }
+
+        public override void Run_DelCommand() {
+            try {
+                StockMovementResultData.wUpdBy = (long)base.UpdateUserRid;
+                StockMovementResultData.RecordState = Utils.ParseActionType(ActionType.DELETE).ToString();
+
+                SetStockMovementRt _rt = new SetStockMovementRt();
+                GetStockMovementResult[] _lst = new GetStockMovementResult[1];
+                _lst[0] = StockMovementResultData;
+                _rt.pLst = _lst;
+                _rt.bMainCompNo = LoginInfo.wCompMainNo;
+
+                SetStockMovementRp _rp = _repository.SetStockMovement(_rt);
+                if (!_rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), _rp.msg));
+                } else {
+                    base.Run_DelCommand();
+                    base.Run_CloseCommand();
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), ex.Message));
+            }
+        }
+        #endregion
+
+        #region ProcessAction
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pActionType) {
+                case "DELETE":
+                    DelItem(pParam.bData);
+                    LoadData(CurrentRid);
+                    LoadDtlLstData(CurrentRid);
+                    break;
+            }
+        }
+        #endregion
+
+        private void LoadData(long pRowID) {
+            try {
+                GetStockMovementRp _u = _repository.GetStockMovement(new GetStockMovementRt() {
+                    pRowID = pRowID
+                });
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        GetStockMovementResult[] _lst = _u.wLst;
+                        StockMovementResultData = _lst.FirstOrDefault();
+                        CurrentRid = _lst.FirstOrDefault().RowID;
+                        SelectedOutWarehouse = StockMovementResultData.wOutWarehouseRid.ToString();
+                        if (OutWarehouseLst != null && OutWarehouseLst.Count > 0 && SelectedOutWarehouse != null) {
+                            SelectedOuthouse = OutWarehouseLst.Where(obj => obj.Key == SelectedOutWarehouse).FirstOrDefault();
+                        }
+                        UcUserVM_Out.SetUsrData(StockMovementResultData.wOutUsrRid);
+
+                        SelectedInWarehouse = StockMovementResultData.wInWarehouseRid.ToString();
+                        if (InWarehouseLst != null && InWarehouseLst.Count > 0 && SelectedInWarehouse != null) {
+                            SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
+                        }
+                        UcUserVM_In.SetUsrData(StockMovementResultData.wInUsrRid);
+                        SelectedMovementStatus = StockMovementResultData.wMovementStatus;
+                        SelectedStatus = StockMovementResultData.wStatus.ToString();
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+        }
+
+        private void LoadDtlLstData(long pRowID) {
+            this.IsBusy = true;
+
+            var list = this.LoadDtlLstData(pRowID, __UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            if (list?.Any() == true) {
+                StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(list);
+                __UcPagerVM.RecordCount = StockMovementDtlLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+
+            } else {
+                if (StockMovementDtlLstData != null)
+                    StockMovementDtlLstData.Clear();
+
+                __UcPagerVM.RecordCount = 0;
+            }
+
+            this.IsBusy = false;
+        }
+        private GetStockMovementDtlLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
+            try {
+
+                GetItemLstRp _itemRp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999 });
+                GetStockMovementDtlLstRt _rt = new GetStockMovementDtlLstRt() {
+                    pStockMovementRid = pRowID,
+                    pLang = LoginInfo.wUsrSysLang,
+                    pStatus = 'A',
+                    pPageNum = pageNum,
+                    pPageSize = pageSize
+                };
+                GetStockMovementDtlLstRp _u = _repository.GetStockMovementDtlLst(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        GetStockMovementDtlLstResult[] _lst = _u.wLst;
+                        _u.wLst.ToList().ForEach(fe => fe.wItemName = _itemRp.wLst.Where(v => v.RowID == fe.wItemRid).Select(s => LoginInfo.wUsrSysLang == "zh-TW" ? s.wCName : s.wEName).FirstOrDefault() ?? "");
+                        return _lst;
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+            return null;
+        }
+        #region Command
+
+        //#region SaveCommand
+        public override bool Before_SaveCommand() {
+            if (string.IsNullOrEmpty(SelectedOutWarehouse)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOutWarehouse)));
+                return false;
+            } else if (string.IsNullOrEmpty(SelectedInWarehouse)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wInWarehouse)));
+                return false;
+            } else if (SelectedInWarehouse == SelectedOutWarehouse) {
+                ShowMessage(DialogType.Caution, string.Format("{0}/{1} - {2}", Lang.wInWarehouse, Lang.wOutWarehouse, Lang.msgNotAllowInSame));
+                return false;
+            } else if (UcUserVM_Out == null || UcUserVM_Out.UsrData.RowID == 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOutUsr)));
+                return false;
+            } else if (UcUserVM_In == null || UcUserVM_In.UsrData.RowID == 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wInUsr)));
+                return false;
+            } else if (StockMovementResultData.wInDt == null) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wInStockDt)));
+                return false;
+            } else if (StockMovementResultData.wOutDt == null) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOutStockDt)));
+                return false;
+            }
+            return base.Before_SaveCommand();
+        }
+
+        public override void Run_SaveCommand() {
+            try {
+                bool isNoError = SaveResults();
+                if (isNoError) {
+                    if (ParamIn.bActionType == ActionType.INSERT) {
+                        ParamIn.bActionType = ActionType.UPDATE;
+                        IsVisEditMode = Visibility.Visible;
+                        LoadMovementStatus();
+                        LoadData(CurrentRid);
+                    } else {
+                        Run_CloseCommand();
+                    }
+
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), ex.Message));
+            } finally {
+                IsBusy = false;
+            }
+            base.Run_SaveCommand();
+        }
+
+        #region ListViewExportAllCommand
+        public override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+            var list = this.LoadDtlLstData(CurrentRid, 1, int.MaxValue);
+            if (list?.Any() == true) {
+                ExportToExcel.ExportFromListView<GetStockMovementDtlLstResult>(pListView as ListView, list);
+            }
+            base.Run_ListViewExportAllCommand(pListView);
+            this.IsBusy = false;
+        }
+        #endregion
+
+        private bool SaveResults() {
+            try {
+                if ((base.UpdateUserRid ?? 0) == 0) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Stock Movement Details - Missing UpdateUserRid", ParamIn.bActionType.ToString()));
+                    return false;
+                }
+                StockMovementResultData.RowID = CurrentRid;
+                StockMovementResultData.wOutWarehouseRid = Convert.ToInt64(SelectedOutWarehouse);
+                StockMovementResultData.wOutUsrRid = UcUserVM_Out.UsrData.RowID;
+                StockMovementResultData.wInWarehouseRid = Convert.ToInt64(SelectedInWarehouse);
+                StockMovementResultData.wInUsrRid = UcUserVM_In.UsrData.RowID;
+                StockMovementResultData.wMovementStatus = SelectedMovementStatus;
+                StockMovementResultData.wStatus = Convert.ToChar(SelectedStatus);
+                if (ParamIn.bActionType == ActionType.INSERT) {
+                    StockMovementResultData.wCrtBy = (long)base.UpdateUserRid;
+                }
+                StockMovementResultData.wUpdBy = (long)base.UpdateUserRid;
+
+                StockMovementResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
+
+                SetStockMovementRt _rt = new SetStockMovementRt();
+                GetStockMovementResult[] _lst = new GetStockMovementResult[1];
+                _lst[0] = StockMovementResultData;
+                _rt.pLst = _lst;
+                _rt.bMainCompNo = LoginInfo.wCompMainNo;
+
+                SetStockMovementRp _rp = _repository.SetStockMovement(_rt);
+                if (!_rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), _rp.msg));
+                    return false;
+                } else {
+                    if (_rp != null && _rp.wLst.Count() > 0) {
+                        StockMovementResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
+                        CurrentRid = StockMovementResultData.RowID;
+                    }
+                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), ex.Message));
+                return false;
+            }
+            return true;
+        }
+        #endregion
+
+        #region Del Record
+        private void DelItem(object pRecord) {
+            try {
+                GetStockMovementDtlLstResult _result = pRecord as GetStockMovementDtlLstResult;
+                _result.wUpdBy = (long)base.UpdateUserRid;
+                _result.RecordState = "D";
+
+                SetStockMovementDtlRt _setRt = new SetStockMovementDtlRt();
+                GetStockMovementDtlResult[] _lst = new GetStockMovementDtlResult[1];
+                _lst[0] = Utils.CastWithPropertyNames<GetStockMovementDtlResult>(_result);
+                _setRt.pLst = _lst;
+                _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+
+                SetStockMovementDtlRp _setRp = _repository.SetStockMovementDtl(_setRt);
+                if (!_setRp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details - Delete", ParamIn.bActionType.ToString(), _setRp.msg));
+                } else {
+                    ShowMessage(DialogType.Information, Lang.Msg_DelSuccess);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Stock Movement Details - Delete", ex.Message));
+            }
+        }
+        #endregion
+
+        #region UcPagerVM
+        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    LoadDtlLstData(CurrentRid);
+                    break;
+            }
+        }
+        #endregion
+
+
+
+
+        private void LoadStatus() {
+            //IsBusy = true;
+            try {
+                ObservableCollection<Option> sList = new ObservableCollection<Option>();
+                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
+                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                }
+                StatusLst = sList;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                //IsBusy = false;
+            }
+        }
+        private void LoadMovementStatus() {
+            IsBusy = true;
+            try {
+                string _scopeType = "STATE";
+                string _processType = "INVENTORY_MOVEMENT";
+
+                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+
+                // add current status
+                //_lst.Add(new Option { Title = RollsMary.Share.Utils.GetLangByKey(_processType + "_" + SelectedMovementStatus), Key = SelectedMovementStatus });
+                _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals(_processType) && x.wCode.Equals(SelectedMovementStatus)).FirstOrDefault().wTitle, Key = SelectedMovementStatus });
+
+                if (ParamIn.bActionType == ActionType.UPDATE) {
+                    if (_rp != null && _rp.wLst.Count() > 0) {
+                        foreach (GetProcessLst_InventoryResult result in _rp.wLst.Where(q => q.wPreviousStepValue == SelectedMovementStatus).ToList())
+                            //_lst.Add(new Option { Title = RollsMary.Share.Utils.GetLangByKey(_processType + "_" + result.wCurrectStepValue), Key = result.wCurrectStepValue });
+                            _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals(_processType) && x.wCode.Equals(result.wCurrectStepValue)).FirstOrDefault().wTitle, Key = result.wCurrectStepValue });
+                    }
+                }
+                MovementStatusLst = _lst;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void LoadInWarehouse() {
+            IsBusy = true;
+            try {
+                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+                GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pName = "", pWarehouseCd = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedInWarehouse) ? "0" : SelectedInWarehouse)).ToList())
+                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                }
+                InWarehouseLst = _lst;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+        private void LoadOutWarehouse() {
+            IsBusy = true;
+            try {
+                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+                GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pName = "", pWarehouseCd = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedOutWarehouse) ? "0" : SelectedOutWarehouse)).ToList())
+                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                }
+                OutWarehouseLst = _lst;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+    }
+
+}

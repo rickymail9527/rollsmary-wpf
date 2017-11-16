@@ -1,0 +1,72 @@
+﻿<local:BaseCore x:Class="RollsMary.Accounting.View.UserControls.UcChartOfAccView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        mc:Ignorable="d ignore">
+    <Grid>
+        <Grid>
+            <StackPanel x:Name="spData" Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12,10,10,10">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.txtAccountCode}" Style="{StaticResource LabelStyle}"></TextBlock>
+                    <TextBox x:Name="tbAccountCode" Text="{Binding GlCoaResult.wAcctCode,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" MaxLength="40" MinWidth="100" IsEnabled="{Binding AccCodeIsEnabled}"></TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.txtUpperAccountCode}" Style="{StaticResource LabelStyle}"></TextBlock>
+                    <TextBox x:Name="tbUpperAccountCode" Text="{Binding GlCoaResult.wParentAcctCode,Mode=TwoWay}" MaxLength="4" MinWidth="100" IsEnabled="False"></TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.txtAccountGroup}" Style="{StaticResource LabelStyle}"></TextBlock>
+                    <Border Width="250">
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.global_txtBalanceSheet}" Style="{StaticResource LabelStyle}"></TextBlock>
+                                <TextBlock Text="{x:Static lang:Lang.txtProfitAndLossSheet}" Style="{StaticResource LabelStyle}"></TextBlock>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Vertical" Width="125">
+                                    <RadioButton x:Name="rbFixedAssets" Content="{x:Static lang:Lang.FixedAssets}" GroupName="AccTypeSelect" Margin="10,0,0,0" IsChecked="{Binding FixedAssetsIsChecked}"/>
+                                    <RadioButton x:Name="rbCurrentAssets" Content="{x:Static lang:Lang.txtCurrentAssets}" GroupName="AccTypeSelect" Margin="10,0,0,0" IsChecked="{Binding CurrentAssetsIsChecked}"/>
+                                    <RadioButton x:Name="rbCurrentLib" Content="{x:Static lang:Lang.txtCurrentLib}" GroupName="AccTypeSelect" Margin="10,0,0,0" IsChecked="{Binding CurrentLibIsChecked}"/>
+                                    <RadioButton x:Name="rbCapital" Content="{x:Static lang:Lang.Capital}" GroupName="AccTypeSelect" Margin="10,0,0,0" IsChecked="{Binding CapitalIsChecked}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" Width="125">
+                                    <RadioButton x:Name="rbManufacturingAcc" Content="{x:Static lang:Lang.txtManufacturingAcc}" GroupName="AccTypeSelect" Margin="10,0,0,0" IsChecked="{Binding ManufacturingAccIsChecked}"/>
+                                    <RadioButton x:Name="rbTradingAccount" Content="{x:Static lang:Lang.txtTradingAccount}" GroupName="AccTypeSelect" Margin="10,0,0,0" IsChecked="{Binding TradingAccountIsChecked}"/>
+                                    <RadioButton x:Name="rbGeneralExpense" Content="{x:Static lang:Lang.GeneralExpense}" GroupName="AccTypeSelect" Margin="10,0,0,0" IsChecked="{Binding GeneralExpenseIsChecked}"/>
+                                    <RadioButton x:Name="rbProvisionForTaxation" Content="{x:Static lang:Lang.ProvisionForTaxation}" GroupName="AccTypeSelect" Margin="10,0,0,0" IsChecked="{Binding ProvisionForTaxationIsChecked}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.txtAccountSeq}" Style="{StaticResource LabelStyle}" MinWidth="110"></TextBlock>
+                    <TextBox x:Name="tbAccountSeq" Text="{Binding GlCoaResult.wAcctNo,Mode=TwoWay}" MaxLength="40" MinWidth="100"></TextBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.txtAccountName}" Style="{StaticResource LabelStyle}" MinWidth="110"></TextBlock>
+                    <TextBox x:Name="tbAccountName" Text="{Binding GlCoaResult.wAcctName,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" MaxLength="40" MinWidth="100"></TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.txtAccountEName}" Style="{StaticResource LabelStyle}" MinWidth="110"></TextBlock>
+                    <TextBox x:Name="tbAccountEName" Text="{Binding GlCoaResult.wAcctEName,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" MaxLength="40" MinWidth="100"></TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.txtDebitCredit}" MinWidth="80" TextAlignment="Right" Style="{StaticResource LabelStyle}"></TextBlock>
+                    <!--<RadioButton x:Name="rbDebit" Content="{x:Static lang:Lang.txtAccountingDebit}" GroupName="AccDebitCredit" Margin="10,0,0,0" VerticalContentAlignment="Center" IsChecked="{Binding DebitIsChecked}"/>
+                    <RadioButton x:Name="rbCredit" Content="{x:Static lang:Lang.txtAccountingCredit}" GroupName="AccDebitCredit" Margin="10,0,0,0" VerticalContentAlignment="Center" IsChecked="{Binding CreditIsChecked}"/>-->
+                    <b:ListBoxEx ItemsSource="{x:Static opt:NormBalOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding GlCoaResult.wNormBal,Mode=TwoWay}"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</local:BaseCore>

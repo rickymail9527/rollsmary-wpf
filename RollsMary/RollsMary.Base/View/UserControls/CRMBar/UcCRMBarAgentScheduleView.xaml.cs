@@ -1,0 +1,24 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace RollsMary.Base.View.UserControls.CRMBar {
+    /// <summary>
+    /// Interaction logic for UcCRMBarAgentScheduleView.xaml
+    /// </summary>
+    public partial class UcCRMBarAgentScheduleView : BaseCore {
+        public UcCRMBarAgentScheduleView() {
+            InitializeComponent();
+        }
+    }
+}

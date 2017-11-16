@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Class="OperateDbDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Function Name="spa.eOperateSettleProcess" Method="eOperateSettleProcess" IsComposable="true">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pOperateRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSettleDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pIsSettle" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIsReGen" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIsDelete" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDefaultMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCurSettleDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pSettleShift" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pCompNoMain" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPeriodCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShiftDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pShift" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pIsBPlayCutOff" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pCustRealWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" Direction="InOut" />
+    <Parameter Name="pRtnSettleDate" Type="System.DateTime" DbType="DateTime" Direction="InOut" />
+    <Parameter Name="pOpearateRefNo" Type="System.String" DbType="VarChar(20)" Direction="InOut" />
+    <Parameter Name="pMarkerDays" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="object" />
+  </Function>
+  <Function Name="apiGet.OPDB_GetValue_eRollTranRecordInsertXML" Method="OPDB_GetValue_eRollTranRecordInsertXML">
+    <Parameter Name="pRefNoOperate" Type="System.String" DbType="VarChar(400)" />
+    <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="OPDB_GetValue_eRollTranRecordInsertXMLResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.OPDB_GetValue_SetPlaceQuitRollTran" Method="OPDB_GetValue_SetPlaceQuitRollTran">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCustWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pCntProblemOperateStatusFirst" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pCntProblemOperateStatusSecond" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pMessage" Type="System.String" DbType="NVarChar(MAX)" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(MAX)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.OPDB_GetValue_UpdateRollTranDtlOperate" Method="OPDB_GetValue_UpdateRollTranDtlOperate">
+    <Parameter Name="pOperateRefNo" Type="System.String" DbType="VarChar(MAX)" />
+    <ElementType Name="OPDB_GetValue_UpdateRollTranDtlOperateResult">
+      <Column Name="wRowNum" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.OPDB_GetOPTranDtlSection_ByRefNo" Method="OPDB_GetOPTranDtlSection_ByRefNo">
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="OPDB_GetOPTranDtlSection_ByRefNoResult">
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSectionNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wIntroducer" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wMutiplyPercentage" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCommType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wStatusPlace" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wStatusOperate" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wCapital" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCapitalFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCapitalFxRateDiv" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCustAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCustCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCustFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCustFxRateDiv" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wImportRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

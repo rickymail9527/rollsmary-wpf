@@ -1,0 +1,415 @@
+CREATE PROCEDURE [spq].[GetSMSOperateCustStatus]
+(
+	/*
+		版面：營運-->營運管理操作之後發送SMS
+
+		exec [spq].[GetSMSOperateCustStatus] 'SMS_OPERATE_RM_CLOSE',110593, 2, 0
+		exec [spq].[GetSMSOperateCustStatus] 30074
+		exec [spq].[GetSMSOperateCustStatus] 1
+	*/
+	@pTemplateType VARCHAR(50),
+	@pOperateTranDtlRID  AS			BIGINT,		--- eOperateTranDtl RowID
+	@pSectionNo AS      INT = 0,
+	@pIsUpdateRatio BIT --1,是,0,否; 是否來自修改占成/不修改佔成
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+	--Create Table #OperateSmsAmount(
+	declare @sOperateSmsAmount table (
+	    wOperateTranRID bigint,
+		wBFRollingTotal numeric(18,4) default 0,
+		wBFWinLossTotal numeric(18,4) default 0,
+		wBFWinLossTotalHKD numeric(18,4) default 0,
+		wBFWinLossTotalHKD_Comp numeric(18,4) default 0,
+		wTotRollingHKD_Comp numeric(18,4) default 0,
+		wTotWinLossHKD_Comp numeric(18,4) default 0
+	)
+
+	declare @sOpSMSRtnAmountResult  TABLE(
+		wRecipientType  INT, --3 INTRODUCER 來貨人, 5 MANAGEMENT 管理層/股東， 注：股東與管理層用同樣的金額數據
+		wOperateTranRID BIGINT,
+		wOperateTranDtlRID BIGINT,
+		wSectionNo  BIGINT,
+		wTemplateType  VARCHAR(50),
+		wIsUpdateRatio  BIT,
+		
+		wCapitalSMSStr VARCHAR(200),
+		wCapitalSMS_HKDStr VARCHAR(200),
+		wCapitalSMS_HKD_CompStr  VARCHAR(200),
+
+		wRolling NUMERIC(18,4),
+		wRollingHKD NUMERIC(18,4),
+		wRollingHKD_Comp NUMERIC(18,4),
+
+		wTotalRolling  NUMERIC(18,4),
+		wTotalRollingHKD  NUMERIC(18,4),
+		wTotalRollingHKD_Comp  NUMERIC(18,4),
+
+		wWinLoss	NUMERIC(18,4),
+		wWinLossHKD	NUMERIC(18,4),
+		wWinLossHKD_Comp	NUMERIC(18,4),
+
+		wTotalWinLoss  NUMERIC(18,4),
+		wTotalWinLossHKD  NUMERIC(18,4),
+		wTotalWinLossHKD_Comp  NUMERIC(18,4),
+
+		wOpenAmountSMSStr  VARCHAR(200),			
+		wOpenAmountSMS_HKDStr  VARCHAR(200),
+		wOpenAmountSMS_HKD_CompStr  VARCHAR(200),
+
+		wPreSectionSeqNo  INT,
+		wPreSectionNo	INT,
+		wIsNeedSend BIT,
+		wIsNeedSendAdmin  BIT
+	);
+
+	--來貨人
+	
+	INSERT INTO @sOpSMSRtnAmountResult(
+				wRecipientType,
+				wOperateTranRID, wOperateTranDtlRID, wSectionNo, wTemplateType, wIsUpdateRatio,
+				wCapitalSMSStr,wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,
+				wRolling, wRollingHKD,wRollingHKD_Comp,
+				wTotalRolling, wTotalRollingHKD, wTotalRollingHKD_Comp, 
+				wWinLoss, wWinLossHKD, wWinLossHKD_Comp,
+				wTotalWinLoss, wTotalWinLossHKD, wTotalWinLossHKD_Comp,
+				wOpenAmountSMSStr, wOpenAmountSMS_HKDStr, wOpenAmountSMS_HKD_CompStr,
+				wIsNeedSend)
+		SELECT   '3',wOperateTranRID, wOperateTranDtlRID, wSectionNo, wTemplateType, wIsUpdateRatio,
+				  wCapitalSMSStr,wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,
+				  wRolling, wRollingHKD,wRollingHKD_Comp,
+				  wTotalRolling, wTotalRollingHKD, wTotalRollingHKD_Comp, 
+				  wWinLoss, wWinLossHKD, wWinLossHKD_Comp,
+				  wTotalWinLoss, wTotalWinLossHKD, wTotalWinLossHKD_Comp,
+				  wOpenAmountSMSStr, wOpenAmountSMS_HKDStr, wOpenAmountSMS_HKD_CompStr,
+				  wIsNeedSeed
+			  FROM [dbo].[fnGetOperateSMSIntroduceAmount](@pTemplateType,@pOperateTranDtlRID,@pSectionNo,@pIsUpdateRatio);
+
+
+	--管理層/股東
+	INSERT INTO @sOpSMSRtnAmountResult(
+				  wRecipientType,
+				  wOperateTranRID, wOperateTranDtlRID, wSectionNo, wTemplateType, wIsUpdateRatio,
+				  wCapitalSMSStr,wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,
+				  wRolling, wRollingHKD,wRollingHKD_Comp,
+				  wTotalRolling, wTotalRollingHKD, wTotalRollingHKD_Comp, 
+				  wWinLoss, wWinLossHKD, wWinLossHKD_Comp,
+				  wTotalWinLoss, wTotalWinLossHKD, wTotalWinLossHKD_Comp,
+				  wOpenAmountSMSStr, wOpenAmountSMS_HKDStr, wOpenAmountSMS_HKD_CompStr,
+				  wIsNeedSend,wIsNeedSendAdmin)
+		SELECT   '5',wOperateTranRID, wOperateTranDtlRID, wSectionNo, wTemplateType, wIsUpdateRatio,
+				  wCapitalSMSStr,wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,
+				  wRolling, wRollingHKD,wRollingHKD_Comp,
+				  wTotalRolling, wTotalRollingHKD, wTotalRollingHKD_Comp, 
+				  wWinLoss, wWinLossHKD, wWinLossHKD_Comp,
+				  wTotalWinLoss, wTotalWinLossHKD, wTotalWinLossHKD_Comp,
+				  wOpenAmountSMSStr, wOpenAmountSMS_HKDStr, wOpenAmountSMS_HKD_CompStr,
+				  wIsNeedSend,wIsNeedSendAdmin
+			  FROM [dbo].[fnGetOpSMSManageAmount](@pTemplateType,@pOperateTranDtlRID,@pSectionNo,@pIsUpdateRatio);
+
+
+	--SELECT *  FROM @sOpSMSRtnAmountResult;
+	declare @pOperateTranRID bigint
+	declare @pOperateStatus varchar(5)
+	declare @pSeqNo int
+    declare @pTotSectionNo int
+
+	select @pOperateStatus = wStatusOperate,@pSeqNo = wSeqNo from eOperateTranDtl where RowId = @pOperateTranDtlRID 
+	select @pOperateTranRID = wOperateTranRID from eOperateTranDtl where RowId = @pOperateTranDtlRID 
+	--結算SMS需要顯示總局數
+	select @pTotSectionNo = SUM(ISNULL(wLastSectionNo,0)) from dbo.eOperateTranDtl where wOperateTranRID = @pOperateTranRID;
+
+
+	--返回
+
+	--print @pOperateTranRID 
+	--print @pSeqNo		
+	---------------------------------------------------------------------------------------------------------------------------------------------------------
+	-- Create All Company Rate Portion
+	declare @cuCompRId bigint
+	declare @cuCompName nvarchar(100)
+	declare @cuRatio numeric(18,4)
+	declare @pCompPortionStr nvarchar(300), @pPrevRatio numeric(18,4), @pCompCount int, @pRecCount int
+	SET @pCompCount = 0
+	SET @pRecCount = 0
+	DECLARE cuCompPortion CURSOR local static read_only		
+	FOR 
+		--OP#4531 改為每場有可以轉變佔成比例 Updated On 2016-10-21
+		Select tc.wOperateCompRID, c.wCName, wRatio from eOperateTranComp tc 
+			Inner Join mOperateComp c on c.RowID = tc.wOperateCompRID
+		Where tc.wOperateTranRID = @pOperateTranRID AND ( tc.wOperateTranDtlRID = @pOperateTranDtlRID  OR tc.wOperateTranDtlRID = -1 ) AND tc.wSectionNo = @pSectionNo AND c.wStatus='O'
+		group by tc.wOperateCompRID, c.wCName, wRatio 
+		UNION ALL Select 999999, '', 999999
+		Order by wRatio, wCName
+	OPEN cuCompPortion
+	FETCH NEXT FROM cuCompPortion INTO @cuCompRId, @cuCompName, @cuRatio
+	WHILE (@@FETCH_STATUS = 0)
+	BEGIN			
+		IF (@pRecCount = 0) BEGIN	-- Start Record
+			SET @pCompPortionStr = @cuCompName
+			SET @pPrevRatio = @cuRatio
+			SET @pCompCount = 1;
+		END
+		ELSE BEGIN	-- Process
+			IF (@pPrevRatio !=@cuRatio) BEGIN
+				SET @pCompPortionStr = @pCompPortionStr + (CASE WHEN @pCompCount > 1 THEN N'各' + CAST(convert(int, @pPrevRatio) as varchar(10)) +'%'
+																WHEN @pCompCount = 1 THEN ' ' + CAST(convert(int, @pPrevRatio) as varchar(10)) +'%' END) +
+										(CASE WHEN @cuCompRId = 999999 THEN '' ELSE ', ' + @cuCompName END)				
+				SET @pPrevRatio = @cuRatio;
+				SET @pCompCount = 1;
+			END
+			ELSE BEGIN
+				SET @pCompPortionStr = @pCompPortionStr + ', ' + @cuCompName
+				SET @pCompCount += 1;
+			END
+		END
+		SET @pRecCount += 1;
+		FETCH NEXT FROM cuCompPortion INTO @cuCompRId, @cuCompName, @cuRatio
+	END
+	CLOSE cuCompPortion
+	DEALLOCATE cuCompPortion
+	--print @pCompPortionStr
+
+		SELECT  DISTINCT  N'營運' AS wOperateCompany,
+			( (CASE WHEN  @pOperateStatus = '1' AND @pSeqNo = 1 THEN  N'開場'  ELSE
+		   (CASE WHEN  @pOperateStatus = '5' AND @pSeqNo = 1 THEN  N'離場'  ELSE
+		   (CASE WHEN  @pOperateStatus = '1' AND @pSeqNo <> 1 THEN N'開場(續場)' ELSE N'離場(續場)' END ) END) END )) AS wOperateStatus,
+		   eDtl.wStatusOperate, eDtl.wSeqNo,
+		   e.wAgentCodeIn, 
+		   e.wIntroducer AS wIntroducerCodeIn,
+		   ISNULL(e.wCustomerRID,'') AS wCustomerRID,
+		   eDtl.wGameSite,  eDtl.wTableName, ISNULL(e.wRefNo,'') AS wRefNo, 
+		   ----
+		   eDtl.wCapitalCurrCode AS wCapitalCurrCode, 
+		   ISNULL(eDtl.wCapitalFxRate,0) AS wCapitalFxRate, ISNULL(eDtl.wCapitalFxRateDiv,0) AS wCapitalFxRateDiv,
+		   eDtl.wCustCurrCode AS wCustCurrCode, 
+		   ISNULL(eDtl.wCustFxRate,0) AS wCustFxRate, ISNULL(eDtl.wCustFxRateDiv,0) AS wCustFxRateDiv,
+		   ----		   
+		   ISNULL(eDtl.wCapitalToCompFxRate, 0) AS wCapitalToCompFxRate, ISNULL(eDtl.wCapitalToCompFxRateDiv, 0) AS wCapitalToCompFxRateDiv,
+		   ISNULL(eDtl.wCustToCompFxRate, 0) AS wCustToCompFxRate, ISNULL(eDtl.wCustToCompFxRateDiv, 0) AS wCustToCompFxRateDiv,
+		   ----
+		    wOnTableCapitalAmt = ISNULL(eDtl.wOnTableCapitalAmt, 0),
+		   osrn.wRecipientType,
+		   osrn.wIsNeedSend,
+		   osrn.wIsNeedSendAdmin,
+			--wCapital本金
+		   osrn.wCapitalSMSStr,
+		   osrn.wCapitalSMS_HKDStr,
+		   osrn.wCapitalSMS_HKD_CompStr,
+		   --wRolling轉碼
+		  osrn.wRolling, 
+		  osrn.wRollingHKD,
+		  osrn.wRollingHKD_Comp,
+
+		  --TotalRolling
+		  osrn.wTotalRolling,
+		  osrn.wTotalRollingHKD, 
+		  osrn.wTotalRollingHKD_Comp,
+
+          --WinLoss上下數
+		  osrn.wWinLoss, 
+		  osrn.wWinLossHKD,	
+		  osrn.wWinLossHKD_Comp,	
+  
+		   ----TotalWinLoss 
+		  osrn.wTotalWinLoss,
+		  osrn.wTotalWinLossHKD, 
+		  osrn.wTotalWinLossHKD_Comp, 
+
+		   --OpenAmountSMSStr
+		   osrn.wOpenAmountSMSStr,
+		   osrn.wOpenAmountSMS_HKDStr,
+		   osrn.wOpenAmountSMS_HKD_CompStr,
+		    
+		   (CASE WHEN (wCapitalFxRate <> wCapitalToCompFxRate) OR (wCustFxRate <> wCustToCompFxRate) OR
+					  (wCapitalFxRateDiv <> wCapitalToCompFxRateDiv) OR (wCustFxRateDiv <> wCustToCompFxRateDiv) THEN 'Y' ELSE 'N' END) AS wHaveExchangeDiff,
+
+		   ROUND(ISNULL((CASE WHEN otsd.RowID IS NULL THEN ISNULL(eDtl.wCapital,0) ELSE ISNULL(otsd.wCapital,0) END),0) * 
+				dbo.fnZeroThanOneElseValue(wCapitalToCompFxRate) * dbo.fnZeroThanOneElseValue(wCustToCompFxRate) / 
+				dbo.fnZeroThanOneElseValue(wCapitalToCompFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustToCompFxRateDiv), 0) AS wCapitalHKD_Comp,
+ 		   (CASE WHEN otsd.RowID IS NULL THEN ISNULL(eDtl.wCapital,0) ELSE ISNULL(otsd.wCapital,0) END) AS wCapital,
+
+		   ROUND(ISNULL((CASE WHEN otsd.RowID IS NULL THEN ISNULL(eDtl.wCapital,0) ELSE ISNULL(otsd.wCapital,0) END),0) * 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRate) * dbo.fnZeroThanOneElseValue(wCustFxRate) / 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustFxRateDiv), 0) AS wCapitalHKD,
+		   ROUND(ISNULL(eDtl.wOnTableCapitalAmt,0) * 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRate) * dbo.fnZeroThanOneElseValue(wCustFxRate) / 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustFxRateDiv), 0) AS wOnTableCapitalAmtHKD,
+
+		
+		   ----
+		   ISNULL(eDtl.wAmount,0) AS wAmount, @pCompPortionStr AS wCompPortion, 
+		   ISNULL(eDtl.wMutiplyPercentage,0) AS wMutiplyPercentage, ISNULL(eDtl.wCommRate,0) AS wCommRate, eDtl.wPlayType, 
+		   ISNULL(eDtl.wOpenBalance,0) AS wOpenBalance, ISNULL(eDtl.wOpenBalanceRemark,'') AS wOpenBalanceRemark, ISNULL(eDtl.wCapitalTempSMS,0) AS wCapitalTempSMS,
+		   ISNULL(wGunterLogin, '') AS wGunterLogin, ISNULL(wGunterPassword, '') AS wGunterPassword, 
+		   ISNULL(wExternalAgentCodeName,'') AS wExternalAgentCodeName,
+		    --ISNULL(wFollowStaff, '') AS wFollowStaff, 
+			CONVERT(NVARCHAR(100),(SELECT TOP 1 flw.wFollowBy
+			FROM dbo.eOperateTranStaff flw 
+			WHERE (flw.wStatus = 'O' OR flw.wStatus = 'C' OR flw.wStatus = 'S') AND flw.wOperateTranDtlRID = eDtl.RowID
+			ORDER BY flw.wStartDt DESC))AS wFollowStaff,
+		   ISNULL(wCapitalTempRemark, '') AS wCapitalTempRemark,
+		   ----
+		   ISNULL(e.wCompCommRate,0) AS wCompCommRate,		  
+		   CONVERT(NUMERIC(18,4), ISNULL(t.wBFRollingTotal,0)) AS wBFRollingTotal, 
+		   CONVERT(NUMERIC(18,4), ISNULL(t.wBFWinLossTotal,0)) AS wBFWinLossTotal, 
+		   ----
+		   ISNULL(t.wBFWinLossTotalHKD,0) AS wBFWinLossTotalHKD,
+		   ISNULL(t.wBFWinLossTotalHKD_Comp,0) AS wBFWinLossTotalHKD_Comp,
+		   ----
+		   ISNULL(os.wRealWinLossHKD,0) AS wRealWinLossHKD_CustSettle,
+		   CASE WHEN eDtl.wLastSectionNo = @pSectionNo THEN CONCAT(eDtl.wRemark,eDtl.wExtRemark) ELSE CONCAT( otsd.wRemark,eDtl.wExtRemark) END AS wRemark, eDtl.wCapitalTempSMSStr,eDtl.wSettleCurrCode,
+		   eDtl.wUpdBy AS wUpdByRowID, '' AS wGameSiteName, @pSectionNo AS wSectionNo, @pTotSectionNo  AS wTotSectionNo, ISNULL(eDtl.wTotCapitalTempSMS,0) AS wTotCapitalTempSMS
+		   -- wCapitalSMSStr, wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,  本金/本金港幣 /本金港幣 公司
+		   --wOpenAmountSMSStr,wOpenAmountSMS_HKDStr,wOpenAmountSMS_HKD_CompStr，開工金額/開工金額港幣 /開工金額港幣公司
+	FROM 
+		eOperateTranDtl eDtl 
+	LEFT OUTER JOIN	
+	    @sOpSMSRtnAmountResult as osrn  ON eDtl.RowID = osrn.wOperateTranDtlRID
+	INNER JOIN 
+		eOperateTran e ON eDtl.wOperateTranRID =  e.RowId   
+	LEFT JOIN 
+		dbo.eOperateTranSettleDtl otsd ON otsd.wOperateTranDtlRID = eDtl.RowID AND otsd.wSectionNo = @pSectionNo AND otsd.wOperateCompRID NOT IN('99999')
+	LEFT JOIN
+		@sOperateSmsAmount t ON t.wOperateTranRID = eDtl.wOperateTranRID
+	LEFT JOIN 
+		eOperateTranSettle os ON os.wOperateTranRID = eDtl.wOperateTranRID AND os.wType = 'CUST'
+	-- #26556 移到Mary 的db
+	--LEFT JOIN
+	--	mLookUp lu on lu.wCode = eDtl.wGameSite and lu.wType = 'OPERATESITE'
+  	WHERE
+		eDtl.RowID = @pOperateTranDtlRID ;
+
+	/*
+	佔成有新修改@ 2017-2-28
+	-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+	--因為修改佔成的時候發的SMS,離場是上一局的,加彩、修成、續場都是新局，所以如果是上一局，需要注意wRolling和wLastSectionRolling和wLastRoling之間的關係,還有wRemark
+    insert into @sOperateSmsAmount
+	     select eDtl.wOperateTranRID, 
+				sum((CASE WHEN eDtl.wSeqNo < isnull(@pSeqNo,0) THEN eDtl.wRolling ELSE (CASE WHEN eDtl.wSeqNo = isnull(@pSeqNo,0) THEN (CASE WHEN eDtl.wLastSectionNo = @pSectionNo THEN eDtl.wRolling - eDtl.wLastSectionRolling ELSE eDtl.wRolling - eDtl.wLastRolling END) END) END)) as wBFRollingTotal, 
+				sum((CASE WHEN eDtl.wSeqNo < isnull(@pSeqNo,0) THEN eDtl.wWinLoss ELSE (CASE WHEN eDtl.wSeqNo = isnull(@pSeqNo,0) THEN (CASE WHEN eDtl.wLastSectionNo = @pSectionNo THEN eDtl.wWinLoss - eDtl.wLastSectionWinLoss ELSE eDtl.wWinLoss - eDtl.wLastWinLoss END) END) END)) as wBFWinLossTotal, 
+				sum((CASE WHEN eDtl.wSeqNo < isnull(@pSeqNo,0) THEN eDtl.wWinLoss ELSE (CASE WHEN eDtl.wSeqNo = isnull(@pSeqNo,0) THEN (CASE WHEN eDtl.wLastSectionNo = @pSectionNo THEN eDtl.wWinLoss - eDtl.wLastSectionWinLoss ELSE eDtl.wWinLoss - eDtl.wLastWinLoss END) END) END) * 
+						dbo.fnZeroThanOneElseValue(wCapitalFxRate) * dbo.fnZeroThanOneElseValue(wCustFxRate) / 
+						dbo.fnZeroThanOneElseValue(wCapitalFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustFxRateDiv) 
+					) as wBFWinLossTotalHKD,
+				sum((CASE WHEN eDtl.wSeqNo < isnull(@pSeqNo,0) THEN eDtl.wWinLoss ELSE (CASE WHEN eDtl.wSeqNo = isnull(@pSeqNo,0) THEN (CASE WHEN eDtl.wLastSectionNo = @pSectionNo THEN eDtl.wWinLoss - eDtl.wLastSectionWinLoss ELSE eDtl.wWinLoss - eDtl.wLastWinLoss END) END) END) * 
+						dbo.fnZeroThanOneElseValue(wCapitalToCompFxRate) * dbo.fnZeroThanOneElseValue(wCustToCompFxRate) / 
+						dbo.fnZeroThanOneElseValue(wCapitalToCompFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustToCompFxRateDiv)
+					) as wBFWinLossTotalHKD_Comp,
+				sum(eDtl.wRolling * 
+						dbo.fnZeroThanOneElseValue(wCapitalToCompFxRate) * dbo.fnZeroThanOneElseValue(wCustToCompFxRate) / 
+						dbo.fnZeroThanOneElseValue(wCapitalToCompFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustToCompFxRateDiv)
+					) as wTotRollingHKD_Comp,
+				sum(eDtl.wWinLoss * 
+						dbo.fnZeroThanOneElseValue(wCapitalToCompFxRate) * dbo.fnZeroThanOneElseValue(wCustToCompFxRate) / 
+						dbo.fnZeroThanOneElseValue(wCapitalToCompFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustToCompFxRateDiv)
+					) as wTotWinLossHKD_Comp
+    	   from 
+		        eOperateTranDtl eDtl 
+		  WHERE
+		        eDtl.wOperateTranRID = isnull(@pOperateTranRID,0) and eDtl.wSeqNo <= isnull(@pSeqNo,0) 
+	   GROUP BY
+	            eDtl.wOperateTranRID
+	---------------------------------------------
+	*/
+	
+	--@pOperateStatus 1 已確認, 5 已離場計數
+	/* 	未修改前的版本 @2017-2-28
+	SELECT N'營運' AS wOperateCompany,
+			( (CASE WHEN  @pOperateStatus = '1' AND @pSeqNo = 1 THEN  N'開場'  ELSE
+		   (CASE WHEN  @pOperateStatus = '5' AND @pSeqNo = 1 THEN  N'離場'  ELSE
+		   (CASE WHEN  @pOperateStatus = '1' AND @pSeqNo <> 1 THEN N'開場(續場)' ELSE N'離場(續場)' END ) END) END )) AS wOperateStatus,
+		   eDtl.wStatusOperate, eDtl.wSeqNo,
+		   e.wAgentCodeIn, 
+		   e.wIntroducer AS wIntroducerCodeIn,
+		   ISNULL(e.wCustomerRID,'') AS wCustomerRID,
+		   eDtl.wGameSite,  eDtl.wTableName, ISNULL(e.wRefNo,'') AS wRefNo, 
+		   ----
+		   eDtl.wCapitalCurrCode AS wCapitalCurrCode, 
+		   ISNULL(eDtl.wCapitalFxRate,0) AS wCapitalFxRate, ISNULL(eDtl.wCapitalFxRateDiv,0) AS wCapitalFxRateDiv,
+		   eDtl.wCustCurrCode AS wCustCurrCode, 
+		   ISNULL(eDtl.wCustFxRate,0) AS wCustFxRate, ISNULL(eDtl.wCustFxRateDiv,0) AS wCustFxRateDiv,
+		   ----		   
+		   ISNULL(eDtl.wCapitalToCompFxRate, 0) AS wCapitalToCompFxRate, ISNULL(eDtl.wCapitalToCompFxRateDiv, 0) AS wCapitalToCompFxRateDiv,
+		   ISNULL(eDtl.wCustToCompFxRate, 0) AS wCustToCompFxRate, ISNULL(eDtl.wCustToCompFxRateDiv, 0) AS wCustToCompFxRateDiv,
+		   ----
+		   (CASE WHEN otsd.RowID IS NULL THEN ISNULL(eDtl.wCapital,0) ELSE ISNULL(otsd.wCapital,0) END) AS wCapital, wOnTableCapitalAmt = ISNULL(eDtl.wOnTableCapitalAmt, 0), ISNULL(otsd.wRolling,0) AS wRolling, ISNULL(otsd.wWinLoss,0) AS wWinLoss, 
+		   ROUND(ISNULL(otsd.wRolling,0) * 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRate) * dbo.fnZeroThanOneElseValue(wCustFxRate) / 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustFxRateDiv), 0) AS wRollingHKD,
+		   ROUND(ISNULL((CASE WHEN otsd.RowID IS NULL THEN ISNULL(eDtl.wCapital,0) ELSE ISNULL(otsd.wCapital,0) END),0) * 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRate) * dbo.fnZeroThanOneElseValue(wCustFxRate) / 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustFxRateDiv), 0) AS wCapitalHKD,
+		   ROUND(ISNULL(eDtl.wOnTableCapitalAmt,0) * 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRate) * dbo.fnZeroThanOneElseValue(wCustFxRate) / 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustFxRateDiv), 0) AS wOnTableCapitalAmtHKD,
+		   ROUND(ISNULL(otsd.wWinLoss,0) * 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRate) * dbo.fnZeroThanOneElseValue(wCustFxRate) / 
+				dbo.fnZeroThanOneElseValue(wCapitalFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustFxRateDiv), 0) AS wWinLossHKD,	  
+		   ----
+		   (CASE WHEN (wCapitalFxRate <> wCapitalToCompFxRate) OR (wCustFxRate <> wCustToCompFxRate) OR
+					  (wCapitalFxRateDiv <> wCapitalToCompFxRateDiv) OR (wCustFxRateDiv <> wCustToCompFxRateDiv) THEN 'Y' ELSE 'N' END) AS wHaveExchangeDiff,
+		   ROUND(ISNULL(otsd.wRolling,0) * 
+				dbo.fnZeroThanOneElseValue(wCapitalToCompFxRate) * dbo.fnZeroThanOneElseValue(wCustToCompFxRate) / 
+				dbo.fnZeroThanOneElseValue(wCapitalToCompFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustToCompFxRateDiv), 0) AS wRollingHKD_Comp,
+		   ROUND(ISNULL((CASE WHEN otsd.RowID IS NULL THEN ISNULL(eDtl.wCapital,0) ELSE ISNULL(otsd.wCapital,0) END),0) * 
+				dbo.fnZeroThanOneElseValue(wCapitalToCompFxRate) * dbo.fnZeroThanOneElseValue(wCustToCompFxRate) / 
+				dbo.fnZeroThanOneElseValue(wCapitalToCompFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustToCompFxRateDiv), 0) AS wCapitalHKD_Comp,
+		   ROUND(ISNULL(otsd.wWinLoss,0) * 
+				dbo.fnZeroThanOneElseValue(wCapitalToCompFxRate) * dbo.fnZeroThanOneElseValue(wCustToCompFxRate) / 
+				dbo.fnZeroThanOneElseValue(wCapitalToCompFxRateDiv) / dbo.fnZeroThanOneElseValue(wCustToCompFxRateDiv), 0) AS wWinLossHKD_Comp,	 
+		   ----
+		   ISNULL(eDtl.wAmount,0) AS wAmount, @pCompPortionStr AS wCompPortion, 
+		   ISNULL(eDtl.wMutiplyPercentage,0) AS wMutiplyPercentage, ISNULL(eDtl.wCommRate,0) AS wCommRate, eDtl.wPlayType, 
+		   ISNULL(eDtl.wOpenBalance,0) AS wOpenBalance, ISNULL(eDtl.wOpenBalanceRemark,'') AS wOpenBalanceRemark, ISNULL(eDtl.wCapitalTempSMS,0) AS wCapitalTempSMS,
+		   ISNULL(wGunterLogin, '') AS wGunterLogin, ISNULL(wGunterPassword, '') AS wGunterPassword, 
+		   ISNULL(wExternalAgentCodeName,'') AS wExternalAgentCodeName,
+		    --ISNULL(wFollowStaff, '') AS wFollowStaff, 
+			CONVERT(NVARCHAR(100),(SELECT TOP 1 flw.wFollowBy
+			FROM dbo.eOperateTranStaff flw 
+			WHERE (flw.wStatus = 'O' OR flw.wStatus = 'C' OR flw.wStatus = 'S') AND flw.wOperateTranDtlRID = eDtl.RowID
+			ORDER BY flw.wStartDt DESC))AS wFollowStaff,
+		   ISNULL(wCapitalTempRemark, '') AS wCapitalTempRemark,
+		   ISNULL(e.wRollingHKD,0) AS wTotRollingHKD, ISNULL(e.wWinLossHKD,0) AS wTotWinLossHKD, 
+		   ISNULL(t.wTotRollingHKD_Comp,0) AS wTotRollingHKD_Comp, ISNULL(t.wTotWinLossHKD_Comp,0) AS wTotWinLossHKD_Comp, 
+		   ----
+		   ISNULL(e.wCompCommRate,0) AS wCompCommRate,		  
+		   CONVERT(NUMERIC(18,4), ISNULL(t.wBFRollingTotal,0)) AS wBFRollingTotal, 
+		   CONVERT(NUMERIC(18,4), ISNULL(t.wBFWinLossTotal,0)) AS wBFWinLossTotal, 
+		   ----
+		   ISNULL(t.wBFWinLossTotalHKD,0) AS wBFWinLossTotalHKD,
+		   ISNULL(t.wBFWinLossTotalHKD_Comp,0) AS wBFWinLossTotalHKD_Comp,
+		   ----
+		   ISNULL(os.wRealWinLossHKD,0) AS wRealWinLossHKD_CustSettle,
+		   CASE WHEN eDtl.wLastSectionNo = @pSectionNo THEN eDtl.wRemark ELSE otsd.wRemark END AS wRemark, eDtl.wCapitalTempSMSStr,eDtl.wSettleCurrCode,
+		   eDtl.wUpdBy AS wUpdByRowID, '' AS wGameSiteName, @pSectionNo AS wSectionNo, @pTotSectionNo  AS wTotSectionNo, ISNULL(eDtl.wTotCapitalTempSMS,0) AS wTotCapitalTempSMS
+		   -- wCapitalSMSStr, wCapitalSMS_HKDStr,wCapitalSMS_HKD_CompStr,  本金/本金港幣 /本金港幣 公司
+		   --wOpenAmountSMSStr,wOpenAmountSMS_HKDStr,wOpenAmountSMS_HKD_CompStr，開工金額/開工金額港幣 /開工金額港幣公司
+	FROM 
+		eOperateTranDtl eDtl 
+	INNER JOIN 
+		eOperateTran e ON eDtl.wOperateTranRID =  e.RowId   
+	LEFT JOIN 
+		dbo.eOperateTranSettleDtl otsd ON otsd.wOperateTranDtlRID = eDtl.RowID AND otsd.wSectionNo = @pSectionNo AND otsd.wOperateCompRID NOT IN('99999')
+	LEFT JOIN
+		@sOperateSmsAmount t ON t.wOperateTranRID = eDtl.wOperateTranRID
+	LEFT JOIN 
+		eOperateTranSettle os ON os.wOperateTranRID = eDtl.wOperateTranRID AND os.wType = 'CUST'
+	-- #26556 移到Mary 的db
+	--LEFT JOIN
+	--	mLookUp lu on lu.wCode = eDtl.wGameSite and lu.wType = 'OPERATESITE'
+  	WHERE
+		eDtl.RowID = @pOperateTranDtlRID 
+
+	*/
+	
+END
+
+
+
+
+
+GO
+
+
