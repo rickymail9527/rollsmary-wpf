@@ -88,6 +88,10 @@
       <Project>{3556EFA7-8CF2-47CF-A5C1-4A62E91B1F90}</Project>
       <Name>CRM.Data</Name>
     </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
     <ProjectReference Include="..\RollsMary.UnitTest\RollsMary.UnitTest.csproj">
       <Project>{30b44357-b9f0-482c-98c3-28331dfb5772}</Project>
       <Name>RollsMary.UnitTest</Name>

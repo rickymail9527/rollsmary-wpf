@@ -13,8 +13,16 @@ namespace UpdateRollsClient.Service {
             if (!string.IsNullOrEmpty(pEndPoint)) {
                 using (var _client = new UpdateClientServiceClient(ConnectionSet.BaseBinding, new EndpointAddress(pEndPoint + "UpdateClientService.svc"))) {
                     try {
+                        //if (new EndpointAddress(pEndPoint + "UpdateClientService.svc") == ConnectionSet.UpdateClientEndpointAddress) {
+                        //    _rtn = await _client.CheckUpdateAppFileAsync(pRt);
+                        //} else {
+                        //    _rtn = await _client.CheckUpdateAppFile_WithOutDBAsync(pRt);
+                        //}
+
                         _rtn = await _client.CheckUpdateAppFileAsync(pRt);
+
                     } catch (Exception _ex) {
+                        _rtn.msg = _ex.Message;
                         throw _ex;
                     }
                 }
@@ -36,8 +44,8 @@ namespace UpdateRollsClient.Service {
                 using (var _client = new UpdateClientServiceClient(ConnectionSet.BaseBinding, new EndpointAddress(pEndPoint + "UpdateClientService.svc"))) {
                     try {
                         _rtn = _client.CheckUpdateAppFile(pRt);
-                    } catch (Exception) {
-                        throw;
+                    } catch (Exception _ex) {
+                        throw _ex;
                     }
                 }
             } else {

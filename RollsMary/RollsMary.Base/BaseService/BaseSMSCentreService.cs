@@ -199,6 +199,7 @@ namespace RollsMary.Base.ViewModel {
             List<GetTransferAllTranResult> transferAllTranLst = new List<GetTransferAllTranResult>();
             GetByGUIDRt pRt = new GetByGUIDRt() { pGuid = wGuid };
             GetTransferAllTranRp _u = await _repository.GetTransferAllTranAsync(pRt);
+            decimal chipBAmt = decimal.Zero;
             if (_u.wLst.Any()) {
                 transferAllTranLst = _u.wLst.ToList();
                 List<long> _excludeTranIDLst = new List<long>();
@@ -224,10 +225,13 @@ namespace RollsMary.Base.ViewModel {
                                         && ((_result.wTranType == _tmpResult.wTranType && _tmpResult.wType == "I") || _tmpResult.wType == "B")
                                         && _result.wCurrCode == _tmpResult.wCurrCode
                                         && _result.wTransferType == _tmpResult.wTransferType) {
-                                        //if (_tmpResult.wIsInternal == "N") {  //ref EXEC [spq].[GetTransferAllTran] '20171108185723780_3400_TBE' < 內部數唔平,引致SMS 比現問題
+                                        //if (_tmpResult.wIsInternal == "N") {  //ref EXEC [spq].[GetTransferAllTran] '20171108185723780_3400_TBE' < 內部數唔平,引致SMS 出現問題
                                         _TranRowIDLst.Add((long)_tmpResult.RowID);
                                         _excludeTranIDLst.Add((long)_tmpResult.RowID);
                                         //}
+                                        if (_tmpResult.wType == "B") {
+                                            chipBAmt = chipBAmt + ((_tmpResult.wAmount ?? 0) * ((_tmpResult.wTranType == "CS") ? 1 : -1));
+                                        }
                                     }
                                 }
                                 _smsModel.pRowIDList = _TranRowIDLst;
@@ -262,7 +266,7 @@ namespace RollsMary.Base.ViewModel {
                         //} 
                         else {
                             if (_result.wTransferType == TransferType.CHIP.ToString()) {
-                                if (_result.wIsInternal == "N")
+                                if (_result.wIsInternal == "N" && (_result.wType != "B" || (_result.wType == "B" && chipBAmt != 0)))
                                     smsModelList.Add(_smsModel);
                             } else {
                                 if (_result.wType != "H")

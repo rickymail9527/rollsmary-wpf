@@ -452,9 +452,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                                                          wMDBossCName = o.wMDBossCName,
                                                                                          wMDBossNickName = o.wMDBossNickName,
                                                                                          wHasMDBoss = !string.IsNullOrEmpty(o.wMDBossCName) ? "Y" : "N",
+                                                                                         //wHasMDBoss = "Y",
                                                                                          wPhotoStrokeColor = !string.IsNullOrEmpty(o.wMDBossCName) ? "#682626" : "Transparent",
                                                                                          wMDFontColor = !string.IsNullOrEmpty(o.wMDBossCName) ? "#682626" : "#c4c4c4",
-
+                                                                                         wNickName = o.wNickName
 
 
                                                                                      }).ToList();
@@ -463,7 +464,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                         }
 
                         _tripDataLst = (from o in _tempTripDataLst
-                                        group o by new { o.wAgentCodeIn, o.wAgentCode_Display, o.wCName, o.wTripTitleLstStr, o.wTripTypeLstStr, o.wTripDateStrForDtlLstStr, o.wTripDateLstStr, o.wTripRIDLst } into g
+                                        group o by new {
+                                            o.wAgentCodeIn, o.wAgentCode_Display, o.wCName, o.wTripTitleLstStr, o.wTripTypeLstStr, o.wTripDateStrForDtlLstStr, o.wTripDateLstStr, o.wTripRIDLst,
+                                            o.wNickName, o.wHasMDBoss, o.wMDBossCName, o.wMDBossNickName, o.wMDBossPhotoImage, o.wMDFontColor, o.wPhotoStrokeColor
+                                        } into g
                                         select new MDAgentTripDataList_Month_MDDModel {
                                             wAgentCodeIn = g.Key.wAgentCodeIn,
                                             wAgentCode_Display = g.Key.wAgentCode_Display,
@@ -472,7 +476,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                             wTripTypeLstStr = g.Key.wTripTypeLstStr,
                                             wTripDateStrForDtlLstStr = g.Key.wTripDateStrForDtlLstStr,
                                             wTripDateLstStr = g.Key.wTripDateLstStr,
-                                            wTripRIDLst = g.Key.wTripRIDLst
+                                            wTripRIDLst = g.Key.wTripRIDLst,
+                                            wNickName = g.Key.wNickName,
+                                            wHasMDBoss = g.Key.wHasMDBoss,
+                                            wMDBossCName = g.Key.wMDBossCName,
+                                            wMDBossNickName = g.Key.wMDBossNickName,
+                                            wMDFontColor = g.Key.wMDFontColor,
+                                            wPhotoStrokeColor = g.Key.wPhotoStrokeColor,
+                                            wMDBossPhotoImage = g.Key.wMDBossPhotoImage,
                                         }).ToList();
 
                         if (_tripDataLst.Count > 0) {
@@ -498,7 +509,18 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                     if (bin != null) {
                                         BitmapImage wPhoto = GetPhoto(bin.ToArray());
                                         item.wPhoto = wPhoto;
+                                    } else {
+
+                                        var defaultImage = new System.Windows.Controls.Image {
+                                            Source = new BitmapImage(
+                                                    new Uri(
+                                                        "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+                                        };
+
+                                        item.wPhoto = defaultImage.Source as BitmapImage;
                                     }
+
+
 
 
                                 }

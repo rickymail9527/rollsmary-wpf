@@ -42694,6 +42694,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已回M轉碼 (億).
+        /// </summary>
+        public static string txtTotalRollingReturnM {
+            get {
+                return ResourceManager.GetString("txtTotalRollingReturnM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 總上.
         /// </summary>
         public static string txtTotalRollingWin {

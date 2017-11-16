@@ -11,6 +11,7 @@ namespace RollsMary.Base.Model {
         public string wAgentCodeIn { get; set; }
         public string wAgentCode_Display { get; set; }
         public string wCName { get; set; }
+        public string wNickName { get; set; }
         public string wTripTitle { get; set; }
         public string wTripDateStr { get; set; }
         public string wTripType { get; set; }

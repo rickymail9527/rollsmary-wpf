@@ -18,6 +18,7 @@ namespace CRM.Data.Infos.Share.Tests {
         [OneTimeSetUp]
         public void Setup() {
             RollsMary.UnitTest.Data.Repository.InitRepository("CRM");
+            RollsMary.UnitTest.Data.Repository.InitRepository("ROLLSMARY");
             if (__testCaseList == null)
                 __testCaseList = RollsMary.UnitTest.Data.Repository.GetUnitTestQueryList("", "Share", "CRM");
 
@@ -116,28 +117,6 @@ namespace CRM.Data.Infos.Share.Tests {
 
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetTaskSheetType_ShareResult)),
                             RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetTaskSheetType", "CRM"), new List<string>());
-
-            if (_mismatchColList.Count() > 0)
-                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        }
-
-        [Test()]
-        public void GetAgentAuthList_ByAgentCodeTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentAuthList_ByAgentCode").ToList();
-
-            foreach (TestCaseModel _t in _tcl) {
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                List<GetAgentAuthList_ByAgentCodeInResult> _rtnList = __info.GetAgentAuthList_ByAgentCode(JsonConvert.DeserializeObject<GetAgentAuthList_AgentCode_ShareRt>(_t.wInputJson), ref _rtnMsg);
-
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
-            }
-
-            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAgentAuthList_ByAgentCodeInResult)),
-                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAgentAuthList_ByAgentCode", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
@@ -543,7 +522,7 @@ namespace CRM.Data.Infos.Share.Tests {
             }
 
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetCmpyLineGrpResult)),
-                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetCmpyLineGrp", "CRM"), new List<string>());
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetCmpyLineGrp"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));

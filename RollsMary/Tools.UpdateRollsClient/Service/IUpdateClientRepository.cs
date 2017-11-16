@@ -7,6 +7,7 @@ namespace UpdateRollsClient.Service {
 
         Task<CheckUpdateAppFileRp> CheckUpdateAppFileAsync(CheckUpdateAppFileRt pRt, string pEndPoint);
 
+
         CheckUpdateAppFileRp CheckUpdateAppFile(CheckUpdateAppFileRt pRt, string pEndPoint);
 
         string GetEndPointByCageCodeIn(string pCageCodeIn);
