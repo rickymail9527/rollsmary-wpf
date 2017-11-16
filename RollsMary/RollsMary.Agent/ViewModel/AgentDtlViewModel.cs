@@ -4098,7 +4098,7 @@ namespace RollsMary.Agent.ViewModel {
 
                             if (rp.msg == "OK") {
                                 foreach (var s in rp.wLst) {
-                                    _agentFollow += "MD跟進人:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                                    _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
                                     _ADAccounts.Add(s.wUsrRid, s.wADAccount);
                                 }
 
@@ -4112,7 +4112,8 @@ namespace RollsMary.Agent.ViewModel {
                                     wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                                     wType = _type,
                                     wContent = string.Empty,
-                                    wAgentFollow = _agentFollow
+                                    wAgentFollow = _agentFollow,
+                                    wADAccounts = _ADAccounts
                                 };
 
                                 //_smsfollowUpdLst.Add(_smsfollowUpd);
