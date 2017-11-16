@@ -317,7 +317,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext()) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetMD_AgentRollingAndWinLossRank(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pDataTye, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetMD_AgentRollingAndWinLossRank(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pDataTye, pRt.pIsWin, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
                 }
                 return _rtnList;

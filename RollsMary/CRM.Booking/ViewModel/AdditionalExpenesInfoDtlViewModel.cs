@@ -335,7 +335,7 @@ namespace CRM.Booking.ViewModel {
                             #endregion
 
                             ucAdditionalExpensesDtlVM.UcCashTransferVM.BookingRid = BookingResultData.RowID;
-                            ucAdditionalExpensesDtlVM.UcCashTransferVM.LoadData();
+                            await ucAdditionalExpensesDtlVM.UcCashTransferVM.LoadData();
                         }
                     }
 
@@ -628,7 +628,7 @@ namespace CRM.Booking.ViewModel {
                         #endregion
 
                         ucAdditionalExpensesDtlVM.UcCashTransferVM.BookingRid = _rp.wBookingId;
-                        ucAdditionalExpensesDtlVM.UcCashTransferVM.LoadData();
+                        await ucAdditionalExpensesDtlVM.UcCashTransferVM.LoadData();
 
                         if (ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus.ToLower().Equals("rf")) {
                             ucAdditionalExpensesDtlVM.UcDebitDateVM.IsEnableCancelDebitDate = false;
@@ -1813,7 +1813,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void OpenRelatedCashTransfer() {
+        private async void OpenRelatedCashTransfer() {
             if (ucAdditionalExpensesDtlVM != null &&
                 ucAdditionalExpensesDtlVM.AdditionalExpensesModel != null &&
                 ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails != null &&
@@ -1826,7 +1826,7 @@ namespace CRM.Booking.ViewModel {
                 if (ucAdditionalExpensesDtlVM != null && !string.IsNullOrEmpty(_param.bRefNo) && ucAdditionalExpensesDtlVM.ReceiptNo != _param.bRefNo)
                     ucAdditionalExpensesDtlVM.ReceiptNo = _param.bRefNo;
                 ucAdditionalExpensesDtlVM.UcCashTransferVM.BookingRid = ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid;
-                ucAdditionalExpensesDtlVM.UcCashTransferVM.LoadData();
+                await ucAdditionalExpensesDtlVM.UcCashTransferVM.LoadData();
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }

@@ -182,25 +182,6 @@
       <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetMD_AgentRollingAndWinLossRank" Method="GetMD_AgentRollingAndWinLossRank">
-    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pDataType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetMD_AgentRollingAndWinLossRankResult">
-      <Column Name="wLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAgentRank_Display" Type="System.String" DbType="NVarChar(112) NOT NULL" CanBeNull="false" />
-      <Column Name="wTotalRollingHKD" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wTotalWinLossHKD" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wRollingRank" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wWinLossRank" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetMD_AgentDataAnalysis" Method="GetMD_AgentDataAnalysis">
     <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -316,6 +297,29 @@
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
       <Column Name="wUpdby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMD_AgentRollingAndWinLossRank" Method="GetMD_AgentRollingAndWinLossRank">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pDataType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pIsWin" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetMD_AgentRollingAndWinLossRankResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsStar" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsShareHolder" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTotalRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingRank" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wWinLossRank" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

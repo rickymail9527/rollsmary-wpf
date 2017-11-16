@@ -378,7 +378,7 @@
     <Compile Include="Extend\Master\GetGiftResult.cs" />
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
-    <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />  
+    <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranLstResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranSectionTempResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranDtl_ByCustomerListResult.cs" />
@@ -1511,6 +1511,7 @@
     <Compile Include="RequestModels\Agent\GetRoveIdentity_ByRefRIDRt.cs" />
     <Compile Include="RequestModels\Agent\GetRoveIdentity_ByTranNoRt.cs" />
     <Compile Include="RequestModels\Agent\GetRoveDtlListRt.cs" />
+    <Compile Include="RequestModels\Agent\GetSMSAgentFollowRt.cs" />
     <Compile Include="RequestModels\Agent\GetStaffFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetStaffFollowLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberListByAgentRt.cs" />
@@ -1539,7 +1540,9 @@
     <Compile Include="RequestModels\Base\GetMDAgentTripList_MonthSchedule_MDDRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentTripListByRollInTimeRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentSearchRt.cs" />
+    <Compile Include="RequestModels\Base\GetMDBossPhoto_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetMDTeamAnalysisRt.cs" />
+    <Compile Include="RequestModels\Base\GetMDTeamContactRt.cs" />
     <Compile Include="RequestModels\Base\GetMD_AgentDataAnalysis_BaseRt.cs" />
     <Compile Include="RequestModels\Base\GetTeamMemberList_MDDRt.cs" />
     <Compile Include="RequestModels\Base\SetCalendarInfoRt.cs" />
@@ -2021,6 +2024,7 @@
     <Compile Include="RequestModels\Place\CheckPlaceShiftRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentRelation_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTripDtlByTranRt.cs" />
+    <Compile Include="RequestModels\Place\GetMDBossPhoto_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
     <Compile Include="RequestModels\Place\SetProcessWinLoss_MDTravelMeetUpRt.cs" />
     <Compile Include="RequestModels\Place\SetProcessTripRt.cs" />

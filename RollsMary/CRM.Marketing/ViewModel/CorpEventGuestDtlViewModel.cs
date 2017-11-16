@@ -49,7 +49,7 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-       
+
 
         private long _CorpEventRid;
         public long CorpEventRid {
@@ -64,12 +64,12 @@ namespace CRM.Marketing.ViewModel {
         public string CorpEventName {
             get { return this._CorpEventName; }
             set {
-                Set(() => CorpEventName, ref _CorpEventName, value);                
+                Set(() => CorpEventName, ref _CorpEventName, value);
             }
-        }         
+        }
 
-     
-      
+
+
         private bool __isEnable;
         public bool IsEnable {
             get { return __isEnable; }
@@ -103,22 +103,22 @@ namespace CRM.Marketing.ViewModel {
         public ObservableCollection<GetCorpEventAgentLstResult> CorpEventAgentLstData {
             get { return __CorpEventAgentLstData; }
             set { Set(() => CorpEventAgentLstData, ref __CorpEventAgentLstData, value); }
-        }      
+        }
 
         private ObservableCollection<GetCorpEventGuestLstResult> __CorpEventGuestLstData;
         public ObservableCollection<GetCorpEventGuestLstResult> CorpEventGuestLstData {
             get { return __CorpEventGuestLstData; }
             set { Set(() => CorpEventGuestLstData, ref __CorpEventGuestLstData, value); }
         }
-        
-              
 
-       
 
-      
-       
-       
-       
+
+
+
+
+
+
+
         public CorpEventGuestDtlViewModel(IMarketingRepository pRepository) {
             _repository = pRepository;
         }
@@ -148,17 +148,17 @@ namespace CRM.Marketing.ViewModel {
                         LoadCorpEventGuest(ParamIn.bRowID);
                     } else {
                         Status = 'A';
-                    }                   
+                    }
                 } else {
                     Status = 'A';
                 }
             } else {
-                if ((ParamIn.bData as GetCorpEventAgentResult) !=null ) {
+                if ((ParamIn.bData as GetCorpEventAgentResult) != null) {
                     CorpEventRid = (ParamIn.bData as GetCorpEventAgentResult).wCorpEventRid;
                 } else if ((ParamIn.bData as GetCorpEventAgentLstResult) != null) {
                     CorpEventRid = (ParamIn.bData as GetCorpEventAgentLstResult).wCorpEventRid;
                 }
-                
+
                 Status = 'A';
             }
             UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
@@ -198,10 +198,10 @@ namespace CRM.Marketing.ViewModel {
             }
             base.Run_SaveCommand();
         }
-       
+
         private bool SaveResults() {
             try {
-                CorpEventGuestResultData.wCorpEventRid = CorpEventRid;     
+                CorpEventGuestResultData.wCorpEventRid = CorpEventRid;
                 CorpEventGuestResultData.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
                 CorpEventGuestResultData.wStatus = Status;
                 CorpEventGuestResultData.wUpdBy = (long)LoginInfo.wUserRid;
@@ -245,8 +245,10 @@ namespace CRM.Marketing.ViewModel {
                         UcAgentVM.IsShowAgentRemark = false;
                         UcAgentVM.wIsEnabled = false;
                         UcAgentVM.isVisbrdShareInt = Visibility.Collapsed;
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = CorpEventGuestResultData.wAgentCodeIn;
-                        Status = CorpEventGuestResultData.wStatus;                    
+                        UcAgentVM.IncludeTerminate = string.Empty;
+                        Status = CorpEventGuestResultData.wStatus;
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
@@ -257,7 +259,7 @@ namespace CRM.Marketing.ViewModel {
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
-        }   
+        }
 
         private void LoadStatus() {
             //IsBusy = true;
@@ -277,8 +279,8 @@ namespace CRM.Marketing.ViewModel {
                 //IsBusy = false;
             }
         }
-     
-     
+
+
     }
 
 }

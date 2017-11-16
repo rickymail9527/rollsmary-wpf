@@ -82,8 +82,18 @@ namespace RollsMary.Expense.ViewModel {
                     wPrtPage = 1,
                     wPrtRow = 1,
                     wIsAdj = 'Y',
-
+                    wExpCategory = "",
+                    wGuid = "",
+                    wIsDeposit = 'N',
+                    wIsDepositDone = 'N',
+                    wProductCategory = "",
+                    wProductDetail = "",
+                    wBookingRid = -1,
+                    wBookingActionRid = -1,
+                    wIsDepositExposed = 'N',
+                    wBookingStatus = ""
                 };
+
                 if (!String.IsNullOrWhiteSpace(LoginInfo.wPeriodCodeIn)) {
                     var array = LoginInfo.wPeriodCodeIn.Split('_');
                     UcDateVM.wYearMth = array[1];

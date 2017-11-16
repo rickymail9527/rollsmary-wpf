@@ -2,7 +2,7 @@
 
 namespace RollsMary.Data.RequestModels.Marketing {
     [DataContract]
-  public  class GetMD_AgentRollingAndWinLossRankRt : BaseListRt {
+    public class GetMD_AgentRollingAndWinLossRankRt : BaseListRt {
         [DataMember]
         public long pUsrRid { get; set; }
         [DataMember]
@@ -13,8 +13,11 @@ namespace RollsMary.Data.RequestModels.Marketing {
         ///  Rolling, WinLoss  轉碼和輸贏數
         /// </summary>
         [DataMember]
-      
+
         public string pDataTye { get; set; }
+
+        [DataMember]
+        public char? pIsWin { get; set; }
 
     }
 }

@@ -116,19 +116,19 @@ namespace CRM.Data.Infos.Agent.Tests {
 
         [Test()]
         public void GetAccountRelationshipAnalysisTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountRelationshipAnalysis").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountRelationshipAnalysisLst").ToList();
 
             foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetAccountRelationshipAnalysisResult> _rtnList = __info.GetAccountRelationshipAnalysis(JsonConvert.DeserializeObject<GetAccountRelationshipAnalysisRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetAccountRelationshipAnalysisLstResult> _rtnList = __info.GetAccountRelationshipAnalysisLst(JsonConvert.DeserializeObject<GetAccountRelationshipAnalysisLstRt>(_t.wInputJson), ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
             }
 
-            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAccountRelationshipAnalysisResult)),
-                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAccountRelationshipAnalysis", "CRM"), new List<string>());
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAccountRelationshipAnalysisLstResult)),
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAccountRelationshipAnalysisLst", "CRM"), new List<string>());
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));

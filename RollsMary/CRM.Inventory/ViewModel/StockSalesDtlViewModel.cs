@@ -1,6 +1,7 @@
 ﻿using CRM.Inventory.InventoryService;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
+using CRM.Share.Global.Constants;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share;
@@ -11,11 +12,10 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-using CRM.Share.Global.Constants;
-using System.Collections.Specialized;
 
 
 //using CRM.Share.Global.Constants;
@@ -1838,7 +1838,9 @@ namespace CRM.Inventory.ViewModel {
                         SelectedPaymentMethod = StockSalesResultData.wPaymentMethod;
                         SelectedGiftReasonCd = StockSalesResultData.wGiftReasonCd;
                         SelectedCancelReasonCd = StockSalesResultData.wCancelReasonCd;
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = StockSalesResultData.wDebitAgentCodeIn;
+                        UcAgentVM.IncludeTerminate = string.Empty;
                         UcAgentVM_Recipient.wAgentCodeIn = StockSalesResultData.wRecipientAgentCodeIn;
                         //UcAmountVM.wAmount = StockSalesResultData.wSalesTotalPrice;
                         SelectedSalesStatus = StockSalesResultData.wSalesStatus.ToString();

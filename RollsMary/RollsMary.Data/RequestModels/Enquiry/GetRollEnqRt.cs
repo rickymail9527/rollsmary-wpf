@@ -56,5 +56,9 @@ namespace RollsMary.Data.RequestModels.Enquiry {
 
         [DataMember]
         public string pAgentCodeIn_CompRelate { get; set; }
+
+        [DataMember]
+        public string pIncludeRollingInstant { get; set; }
+
     }
 }

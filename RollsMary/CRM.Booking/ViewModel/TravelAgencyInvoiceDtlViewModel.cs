@@ -222,7 +222,9 @@ namespace CRM.Booking.ViewModel {
             LoadBedTypeList();
             TravelAgencyInvoiceResult = (GetTravelAgencyInvoiceResult)ParamIn.bData;
             NumberOfRoom = TravelAgencyInvoiceResult.wNumberOfRoom.ToString();
+            UcAgentVM.IncludeTerminate = "Y";
             UcAgentVM.wAgentCodeIn = TravelAgencyInvoiceResult.wAgentCode;
+            UcAgentVM.IncludeTerminate = string.Empty;
             if (NumberOfRoom.Equals("-1"))
                 NumberOfRoom = null;
 

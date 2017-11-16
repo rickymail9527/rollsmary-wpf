@@ -15681,6 +15681,184 @@ namespace CRM.Marketing.MarketingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPromotionSMSAgentByAgentCodeLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class GetPromotionSMSAgentByAgentCodeLstRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Marketing.MarketingService.GetPromotionSMSAgentByAgentCodeLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Marketing.MarketingService.GetPromotionSMSAgentByAgentCodeLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPromotionSMSAgentByAgentCodeLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.MarketingDataContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetPromotionSMSAgentByAgentCodeLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNickNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSMSTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wSexField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode {
+            get {
+                return this.wAgentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeField, value) != true)) {
+                    this.wAgentCodeField = value;
+                    this.RaisePropertyChanged("wAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wName {
+            get {
+                return this.wNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNameField, value) != true)) {
+                    this.wNameField = value;
+                    this.RaisePropertyChanged("wName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNickName {
+            get {
+                return this.wNickNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNickNameField, value) != true)) {
+                    this.wNickNameField = value;
+                    this.RaisePropertyChanged("wNickName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRolling {
+            get {
+                return this.wRollingField;
+            }
+            set {
+                if ((this.wRollingField.Equals(value) != true)) {
+                    this.wRollingField = value;
+                    this.RaisePropertyChanged("wRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSMSTel {
+            get {
+                return this.wSMSTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSMSTelField, value) != true)) {
+                    this.wSMSTelField = value;
+                    this.RaisePropertyChanged("wSMSTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wSex {
+            get {
+                return this.wSexField;
+            }
+            set {
+                if ((this.wSexField.Equals(value) != true)) {
+                    this.wSexField = value;
+                    this.RaisePropertyChanged("wSex");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetDocumentRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Marketing")]
     [System.SerializableAttribute()]
     public partial class SetDocumentRp : CRM.Share.ShareService.BaseListRp {
@@ -16425,6 +16603,131 @@ namespace CRM.Marketing.MarketingService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPromotionSMSAgentByAgentCodeLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class GetPromotionSMSAgentByAgentCodeLstRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAccountTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> pRollingAmountOverField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pRollingMthCntField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAccountType {
+            get {
+                return this.pAccountTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAccountTypeField, value) != true)) {
+                    this.pAccountTypeField = value;
+                    this.RaisePropertyChanged("pAccountType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCode {
+            get {
+                return this.pAgentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeField, value) != true)) {
+                    this.pAgentCodeField = value;
+                    this.RaisePropertyChanged("pAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentType {
+            get {
+                return this.pAgentTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentTypeField, value) != true)) {
+                    this.pAgentTypeField = value;
+                    this.RaisePropertyChanged("pAgentType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
+                    this.pLangCdField = value;
+                    this.RaisePropertyChanged("pLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> pRollingAmountOver {
+            get {
+                return this.pRollingAmountOverField;
+            }
+            set {
+                if ((this.pRollingAmountOverField.Equals(value) != true)) {
+                    this.pRollingAmountOverField = value;
+                    this.RaisePropertyChanged("pRollingAmountOver");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> pRollingMthCnt {
+            get {
+                return this.pRollingMthCntField;
+            }
+            set {
+                if ((this.pRollingMthCntField.Equals(value) != true)) {
+                    this.pRollingMthCntField = value;
+                    this.RaisePropertyChanged("pRollingMthCnt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="MarketingService.IMarketingService")]
     public interface IMarketingService {
@@ -16686,6 +16989,12 @@ namespace CRM.Marketing.MarketingService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetPromotionSMSAgentLst", ReplyAction="http://tempuri.org/IMarketingService/GetPromotionSMSAgentLstResponse")]
         System.Threading.Tasks.Task<CRM.Marketing.MarketingService.GetPromotionSMSAgentLstRp> GetPromotionSMSAgentLstAsync(CRM.Marketing.MarketingService.GetPromotionSMSAgentLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetPromotionSMSAgentByAgentCodeLst", ReplyAction="http://tempuri.org/IMarketingService/GetPromotionSMSAgentByAgentCodeLstResponse")]
+        CRM.Marketing.MarketingService.GetPromotionSMSAgentByAgentCodeLstRp GetPromotionSMSAgentByAgentCodeLst(CRM.Marketing.MarketingService.GetPromotionSMSAgentByAgentCodeLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetPromotionSMSAgentByAgentCodeLst", ReplyAction="http://tempuri.org/IMarketingService/GetPromotionSMSAgentByAgentCodeLstResponse")]
+        System.Threading.Tasks.Task<CRM.Marketing.MarketingService.GetPromotionSMSAgentByAgentCodeLstRp> GetPromotionSMSAgentByAgentCodeLstAsync(CRM.Marketing.MarketingService.GetPromotionSMSAgentByAgentCodeLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/CRMSetDocument", ReplyAction="http://tempuri.org/IMarketingService/CRMSetDocumentResponse")]
         CRM.Marketing.MarketingService.SetDocumentRp CRMSetDocument(CRM.Marketing.MarketingService.SetDocumentRt pRt);
@@ -17081,6 +17390,14 @@ namespace CRM.Marketing.MarketingService {
         
         public System.Threading.Tasks.Task<CRM.Marketing.MarketingService.GetPromotionSMSAgentLstRp> GetPromotionSMSAgentLstAsync(CRM.Marketing.MarketingService.GetPromotionSMSAgentLstRt pRt) {
             return base.Channel.GetPromotionSMSAgentLstAsync(pRt);
+        }
+        
+        public CRM.Marketing.MarketingService.GetPromotionSMSAgentByAgentCodeLstRp GetPromotionSMSAgentByAgentCodeLst(CRM.Marketing.MarketingService.GetPromotionSMSAgentByAgentCodeLstRt pRt) {
+            return base.Channel.GetPromotionSMSAgentByAgentCodeLst(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Marketing.MarketingService.GetPromotionSMSAgentByAgentCodeLstRp> GetPromotionSMSAgentByAgentCodeLstAsync(CRM.Marketing.MarketingService.GetPromotionSMSAgentByAgentCodeLstRt pRt) {
+            return base.Channel.GetPromotionSMSAgentByAgentCodeLstAsync(pRt);
         }
         
         public CRM.Marketing.MarketingService.SetDocumentRp CRMSetDocument(CRM.Marketing.MarketingService.SetDocumentRt pRt) {

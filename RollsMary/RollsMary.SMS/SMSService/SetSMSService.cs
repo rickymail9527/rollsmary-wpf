@@ -59,6 +59,8 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pPrevStatus = _result.pPrevStatus;
                 _smsRt.pCustWinLossDiffStr = _result.pCustWinLossDiffStr;
                 _smsRt.pSMSFirstRollFollowModel = _result.pSMSFirstRollFollowModel;
+                _smsRt.pOrgSMSTel = _result.pOrgSMSTel != null ? _result.pOrgSMSTel.ToArray() : null;
+                _smsRt.pSMSAgentFollowUpdModel = _result.pSMSAgentFollowUpdModel;
                 if (_result.pRowIDList != null)
                     _smsRt.pRowIDList = _result.pRowIDList.ToArray();
                 SetTransferSMSRp _sms = __repository.SetTransferSMS(_smsRt);

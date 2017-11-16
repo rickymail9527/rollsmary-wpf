@@ -85,9 +85,9 @@ namespace UpdateRollsClientWpf {
         }
 
         private WPFClientSetting GetClientSetting(string pEndPointAddress) {
+
             string __settingFilePath = __parentPath + "\\setting.xml";
             WPFClientSetting _rtn = new WPFClientSetting();
-
             XmlSerializer serializer = new XmlSerializer(typeof(SettingLst));
             if (!System.IO.File.Exists(__settingFilePath)) {
                 return _rtn;
@@ -96,6 +96,8 @@ namespace UpdateRollsClientWpf {
             string _settingXML = System.IO.File.ReadAllText(__settingFilePath);
             using (StringReader reader = new StringReader(_settingXML)) {
                 SettingLst _settingLst = (SettingLst)(serializer.Deserialize(reader));
+
+                _rtn.CageCodeIn = _settingLst.Items.Select(s => s.CageCodeIn).FirstOrDefault();
                 _rtn.TelExtNo = _settingLst.Items.Select(s => s.TelExtNo).FirstOrDefault();
                 var _qEndPoint = _settingLst.Items.Where(q => q.WCFEndPoint == pEndPointAddress);
                 if (_qEndPoint.Any()) {
@@ -253,10 +255,10 @@ namespace UpdateRollsClientWpf {
                     //UpdateLogText.Text += __registryCageValue;
                     string _endPoint = __repository.GetEndPointByCageCodeIn(__registryCageValue);
                     //UpdateLogText.Text += _endPoint;
-                    _Log.Fatal("Send request check update " + updateFolder + " " + DateTime.Now);
+                    _Log.Fatal("Send request check update " + updateFolder + " Path : " + _endPoint + " Cage Value : " + __registryCageValue + " " + DateTime.Now);
                     UpdateLogText.Text += Lang.txtCheckingUpdate + " \r\n";
                     rp = await __repository.CheckUpdateAppFileAsync(new CheckUpdateAppFileRt() { wFileInfoDict = fileDateTimeDict, wFolderName = updateFolder }, _endPoint);
-                    _Log.Fatal("Response check update " + updateFolder + " " + DateTime.Now);
+                    _Log.Fatal("Response check update " + updateFolder + " Rtn : " + rp.msg + " " + DateTime.Now);
 
                     if (rp != null && rp.wLst != null && rp.wLst.Count > 0) {
                         //if (isUpdateMary) {

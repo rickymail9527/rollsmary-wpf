@@ -329,6 +329,17 @@
                                         Style="{StaticResource TextBoxMultiple}"
                                         Text="{Binding GetRestaurantSettingByNameResultData.wWorkHours, Mode=TwoWay}"
                                         TextWrapping="Wrap" />
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDressRequire}" />
+                                    <TextBox
+                                        Width="220"
+                                        Height="90"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        AcceptsReturn="True"
+                                        IsEnabled="False"
+                                        Style="{StaticResource TextBoxMultiple}"
+                                        Text="{Binding GetRestaurantSettingByNameResultData.wDressRequire, Mode=TwoWay}"
+                                        TextWrapping="Wrap" />
                                 </StackPanel>
                             </StackPanel>
                         </StackPanel>

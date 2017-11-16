@@ -2396,7 +2396,6 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
             if (ParamIn.bRowID != 0) {
                 if (ParamIn.bData != null && (ParamIn.bData.GetType() == typeof(UcPassengerInfoModel) || ParamIn.bData.GetType() == typeof(List<UcPassengerInfoModel>))) {
-
                     long _personRid = 0;
                     if (PassengerInfoLst != null && PassengerInfoLst.Count() > 0 && PassengerInfoLst.Select(obj => obj.GetPassengerDetailsResult).FirstOrDefault() != null)
                         _personRid = PassengerInfoLst.FirstOrDefault().GetPassengerDetailsResult.wPersonRid;

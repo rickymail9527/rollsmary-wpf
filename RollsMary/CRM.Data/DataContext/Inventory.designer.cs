@@ -501,13 +501,6 @@ namespace CRM.Data.DataContext.InventoryDataContext
 			return ((ISingleResult<GetStockSalesDtlLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetStockSalesDtlLstByItem")]
-		public ISingleResult<GetStockSalesDtlLstByItemResult> GetStockSalesDtlLstByItem([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pWarehouseRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pItemRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pWarehouseRid, pItemRid, pLang, pPageNum, pPageSize);
-			return ((ISingleResult<GetStockSalesDtlLstByItemResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetStockSalesDtl")]
 		public ISingleResult<SetStockSalesDtlResult> SetStockSalesDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -515,6 +508,13 @@ namespace CRM.Data.DataContext.InventoryDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetStockSalesDtlResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetStockSalesDtlLstByItem")]
+		public ISingleResult<GetStockSalesDtlLstByItemResult> GetStockSalesDtlLstByItem([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pWarehouseRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pItemRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pWarehouseRid, pItemRid, pLang, pPageNum, pPageSize);
+			return ((ISingleResult<GetStockSalesDtlLstByItemResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -12790,6 +12790,32 @@ namespace CRM.Data.DataContext.InventoryDataContext
 		}
 	}
 	
+	public partial class SetStockSalesDtlResult
+	{
+		
+		private long _RowID;
+		
+		public SetStockSalesDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetStockSalesDtlLstByItemResult
 	{
 		
@@ -12830,8 +12856,6 @@ namespace CRM.Data.DataContext.InventoryDataContext
 		private decimal _wTotalCostHKD;
 		
 		private decimal _wTotalPriceHKD;
-		
-		private decimal _wUnitPriceHKD;
 		
 		private int _wQty;
 		
@@ -13161,22 +13185,6 @@ namespace CRM.Data.DataContext.InventoryDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnitPriceHKD", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wUnitPriceHKD
-		{
-			get
-			{
-				return this._wUnitPriceHKD;
-			}
-			set
-			{
-				if ((this._wUnitPriceHKD != value))
-				{
-					this._wUnitPriceHKD = value;
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQty", DbType="Int NOT NULL")]
 		public int wQty
 		{
@@ -13333,32 +13341,6 @@ namespace CRM.Data.DataContext.InventoryDataContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetStockSalesDtlResult
-	{
-		
-		private long _RowID;
-		
-		public SetStockSalesDtlResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
 				}
 			}
 		}

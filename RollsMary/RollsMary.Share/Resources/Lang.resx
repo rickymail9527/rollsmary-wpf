@@ -23964,4 +23964,62 @@
   <data name="txtFerryTicketType" xml:space="preserve">
     <value>船票類別</value>
   </data>
+  <data name="txtImportFromExcel" xml:space="preserve">
+    <value>導入戶口</value>
+  </data>
+  <data name="txtPointRemain" xml:space="preserve">
+    <value>積分餘額/超額</value>
+  </data>
+  <data name="wIncludeRollingAmount_Instant" xml:space="preserve">
+    <value>包含即出轉碼</value>
+  </data>
+  <data name="wMDBossCName" xml:space="preserve">
+    <value>幕佬名稱</value>
+  </data>
+  <data name="wMDBossNickName" xml:space="preserve">
+    <value>幕佬別名</value>
+  </data>
+  <data name="wDressRequire" xml:space="preserve">
+    <value>服飾要求</value>
+  </data>
+  <data name="msgAllotmentNameError" xml:space="preserve">
+    <value>配額名稱輸入不正確，請重新填寫</value>
+  </data>
+  <data name="msgRoomNameError" xml:space="preserve">
+    <value>房間類型輸入不正確，請重新填寫</value>
+  </data>
+  <data name="wRollingRank" xml:space="preserve">
+    <value>轉碼排名</value>
+  </data>
+  <data name="wWinLossRank_Loss" xml:space="preserve">
+    <value>輸贏排名(輸)</value>
+  </data>
+  <data name="wWinLossRank_Win" xml:space="preserve">
+    <value>輸贏排名(贏)</value>
+  </data>
+  <data name="txtMDBossTips" xml:space="preserve">
+    <value>幕佬</value>
+  </data>
+  <data name="txtTableAmt_IPad" xml:space="preserve">
+    <value>iPad枱面數</value>
+  </data>
+  
+  <data name="txtSMSAGENTFOLLOWUPD_NEW" xml:space="preserve">
+    <value>新指派</value>
+  </data>
+  <data name="txtSMSAGENTFOLLOWUPD_CHG" xml:space="preserve">
+    <value>轉跟進人</value>
+  </data>
+  <data name="txtSMSAGENTFOLLOWUPD_DEL" xml:space="preserve">
+    <value>剔除</value>
+  </data>
+  <data name="txtSMSAGENTFOLLOWUPD_ACT" xml:space="preserve">
+    <value>不活躍復甦</value>
+  </data>
+  <data name="SMS_AGENT_FOLLOW_UPD" xml:space="preserve">
+    <value>戶口跟進人變動</value>
+  </data>
+  <data name="txtTotalRollingReturnM" xml:space="preserve">
+    <value>已回M轉碼 (億)</value>
+  </data>
 </root>

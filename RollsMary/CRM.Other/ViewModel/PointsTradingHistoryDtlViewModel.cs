@@ -1,7 +1,6 @@
 ﻿using CRM.Other.OtherService;
 using CRM.Other.Service;
 using RollsMary.Base.ViewModel;
-using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -246,7 +245,9 @@ namespace CRM.Other.ViewModel {
                         PointsTradingRid = _lst.FirstOrDefault().wPointsTradingRid;
                         UcAgentVM.IsShowAgentRemark = false;
                         UcAgentVM.isVisbrdShareInt = Visibility.Collapsed;
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = PointsTradingHistoryResultData.wAgentCodeIn;
+                        UcAgentVM.IncludeTerminate = string.Empty;
                         SelectedPointsType = PointsTradingHistoryResultData.wPointsType;
                         SelectedTradingType = PointsTradingHistoryResultData.wTradingType;
                         SelectedPaymentStatus = PointsTradingHistoryResultData.wPaymentStatus;

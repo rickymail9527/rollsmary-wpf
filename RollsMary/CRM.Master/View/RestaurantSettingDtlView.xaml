@@ -677,6 +677,20 @@
                             TextWrapping="Wrap"
                             VerticalScrollBarVisibility="Visible" />
                         <!--<TextBox Width="150" MaxWidth="220" Style="{StaticResource TextBoxMultiple}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Visible" Text="{Binding SetRestaurantSettingResultData.wWorkHours, Mode=TwoWay}" />-->
+                        <TextBlock                          
+                            Style="{StaticResource LabelStyle}">
+                           <Run Text="{x:Static lang:Lang.wDressRequire}" />
+                        </TextBlock>
+                        <TextBox
+                            Width="220"
+                            Height="120"                          
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            AcceptsReturn="True"
+                            Style="{StaticResource TextBoxMultiple}"
+                            Text="{Binding SetRestaurantSettingResultData.wDressRequire, Mode=TwoWay}"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Visible" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">

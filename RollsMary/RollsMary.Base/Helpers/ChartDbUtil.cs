@@ -62,7 +62,7 @@ namespace RollsMary.Base.Helpers {
         private static string GetGroupAgentName(List<GetMD_AgentDataAnalysisResult> pDataList, MDTopAccountType pFieldType) {
             GetMD_AgentDataAnalysisResult _data = pDataList.Where(s => s.wGroupType == pFieldType.ToString() && s.wTabType == "Top").FirstOrDefault();
             if (pFieldType == MDTopAccountType.TotalAchieveTeamRank) {
-                return (_data == null) ? "0/0" : string.Format("{0}/{1}", _data.wGroupAgentCnt, _data.wGroupOtherCnt);
+                return (_data == null) ? "1/0" : string.Format("{0}/{1}", _data.wGroupAgentCnt, _data.wGroupOtherCnt);
             }
             return (_data == null) ? "" : _data.wGroupName;
         }

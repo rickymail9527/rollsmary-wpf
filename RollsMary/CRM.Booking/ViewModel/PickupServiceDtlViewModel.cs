@@ -1069,7 +1069,7 @@ namespace CRM.Booking.ViewModel {
                             #endregion Booking Related Expenses Transaction
 
                             UcCashTransferVM.BookingRid = BookingPickUpResultData.wBookingRid;
-                            UcCashTransferVM.LoadData();
+                            await UcCashTransferVM.LoadData();
                         }
                         KeepPickUpOldValues();
                     }
@@ -1115,7 +1115,7 @@ namespace CRM.Booking.ViewModel {
                 UcBookingRelatedExpTranVM.LoadData();
                 #endregion Booking Related Expenses Transaction
                 UcCashTransferVM.BookingRid = BookingPickUpResultData.wBookingRid;
-                UcCashTransferVM.LoadData();
+                await UcCashTransferVM.LoadData();
                 LoadBookingDetails(BookingPickUpResultData);
                 LoadBookingResult();
                 if (BookingPickUpResultData != null && BookingPickUpResultData.wBookingRid > 0) {
@@ -1760,7 +1760,7 @@ namespace CRM.Booking.ViewModel {
                         UcBookingRelatedExpTranVM.LoadData();
                         #endregion Booking Related Expenses Transaction
                         UcCashTransferVM.BookingRid = _rp.wBookingRid;
-                        UcCashTransferVM.LoadData();
+                        await UcCashTransferVM.LoadData();
                         BookingPickUpResultData.RowID = _rp.wBookingPickUpRid;
                         StatusName = StatusLst.Find(x => x.Key == BookingPickUpResultData.wBookingStatus).Title;
                         //BookingPickUpResultData.wPickupStatusTitle = StatusName;
@@ -1861,13 +1861,14 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void AddCashTransfer() {
+        private async void AddCashTransfer() {
             if (BookingResultData.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = BookingResultData.RowID;
-                UcCashTransferVM.LoadData();
+                await UcCashTransferVM.LoadData();
+                ReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveBookingPickUpFirst);
             }
@@ -2267,7 +2268,7 @@ namespace CRM.Booking.ViewModel {
             ModelBase _param = new ModelBase() { bRowID = _rec.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
             UcCashTransferVM.BookingRid = BookingPickUpResultData.wBookingRid;
-            UcCashTransferVM.LoadData();
+            Task.Run(() => UcCashTransferVM.LoadData());
         }
 
         private void EditPassengerInfo(object pRecord) {
@@ -2384,6 +2385,8 @@ namespace CRM.Booking.ViewModel {
         private void LoadBookingDetailData() {
             if (BookingResultData != null) {
                 UcStrCounterAndAccountVM.IsEditMode = true;
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
                 UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                     BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
@@ -2391,6 +2394,8 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
                     BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
 
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                 UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
                 UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
                 UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt;
@@ -2869,7 +2874,7 @@ namespace CRM.Booking.ViewModel {
                 if (!string.IsNullOrEmpty(_param.bRefNo) && ReceiptNo != _param.bRefNo)
                     ReceiptNo = _param.bRefNo;
                 UcCashTransferVM.BookingRid = BookingResultData.RowID;
-                UcCashTransferVM.LoadData();
+                Task.Run(() => UcCashTransferVM.LoadData());
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }

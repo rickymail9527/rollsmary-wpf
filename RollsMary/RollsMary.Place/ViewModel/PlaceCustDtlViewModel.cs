@@ -1731,7 +1731,7 @@ namespace RollsMary.Place.ViewModel {
                 var wSMSRemark = GetOrgValueByProp("wSMSRemark") as string;
                 if (!string.IsNullOrEmpty(wSMSRemark))
                     _returnStr += "備註" + "：" + wSMSRemark + Environment.NewLine;
-           
+
                 var wEndTime = GetOrgValueByProp("wEndTime");
                 if (wEndTime != null)
                     _returnStr += "<wtxtExitTime>：" + Func.ConvertDateFormat(((DateTime)wEndTime), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;
@@ -2208,6 +2208,7 @@ namespace RollsMary.Place.ViewModel {
             //OnNowCommand();
 
             __custWinLossData.wStatus = 'C';
+            __custWinLossData.wIpadStatus = 'C';
             //__endUcDateVM.wDate = __endUcDateVM.wTime = __custWinLossData.wEndTime = DateTime.UtcNow.AddHours(8);
             if (Before_SaveCommand())
                 OnSaveCommand();

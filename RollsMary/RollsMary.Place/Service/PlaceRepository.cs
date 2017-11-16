@@ -1434,5 +1434,18 @@ namespace RollsMary.Place.Service {
         }
 
 
+        public async Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt) {
+            GetMDBossPhoto_ByAgentCodeInRp _rtn = new GetMDBossPhoto_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDBossPhoto_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

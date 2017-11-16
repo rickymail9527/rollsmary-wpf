@@ -581,7 +581,9 @@ namespace CRM.Inventory.ViewModel {
                         if (WarehouseLst != null && WarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedWarehouse)) {
                             Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
                         }
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = PurchaseResultData.wAgentCodeIn;
+                        UcAgentVM.IncludeTerminate = string.Empty;
                         UcAmountVM.wCurrCode = PurchaseResultData.wCurrCode;
                         UcAmountVM.wAmount = PurchaseResultData.wCost;
                         SelectedPurchaseType = PurchaseResultData.wType;
@@ -824,7 +826,7 @@ namespace CRM.Inventory.ViewModel {
                         LoadDtlLstData(CurrentRid);
                         //IsEnableCustomerOrder = false;
 
-                        if (SelectedPurchaseStatus =="OPEN")
+                        if (SelectedPurchaseStatus == "OPEN")
                             UcAgentVM.wIsEnabled = true;
                         else
                             UcAgentVM.wIsEnabled = false;

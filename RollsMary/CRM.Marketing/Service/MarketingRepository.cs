@@ -543,6 +543,12 @@ namespace CRM.Marketing.Service {
             }
             return _rtn;
         }
+
+        public GetPromotionSMSAgentByAgentCodeLstRp GetPromotionSMSAgentByAgentCodeLst(GetPromotionSMSAgentByAgentCodeLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetPromotionSMSAgentByAgentCodeLst(pRt);
+            }
+        }
         #endregion
 
         #region Document

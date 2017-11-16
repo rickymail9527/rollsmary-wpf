@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel.Popup {
@@ -47,6 +48,14 @@ namespace RollsMary.Base.ViewModel.Popup {
             ModuleTitle = Lang.txtUploadFile;
             base.Set_ViewModel();
         }
+
+        private GetDocumentByRowIDResult _GetDocumentByRowIDData;
+        public GetDocumentByRowIDResult GetDocumentByRowIDData {
+            get { return _GetDocumentByRowIDData; }
+            set { Set(() => GetDocumentByRowIDData, ref _GetDocumentByRowIDData, value); }
+        }
+
+
         public override void Preload() {
             if (ParamIn.bFunctionCd == ViewModelCode.AGENTDTL && ParamIn.bActionType == ActionType.INSERT) {
                 UcAgentVM.wAgentCodeIn = (((CRMUploadFileModel)ParamIn).wRefRID);
@@ -62,13 +71,41 @@ namespace RollsMary.Base.ViewModel.Popup {
                 wRefTable = "";
                 wByteFile = null;
                 List<Option> _optLst = new List<Option>();
-                foreach (var item in SysInfo.mCRMLookUp.Where(x => x.wType == "SIX_CONTRACTS").ToList()) {
+                foreach (var item in SysInfo.mCRMDBLookup.Where(x => x.wType == "SIX_CONTRACTS").ToList()) {
                     _optLst.Add(new Option() { Title = item.wTitle, Key = item.wType + "_" + item.wCode });
                 }
                 DocumentTypeLst = _optLst;
+                UcDateVM.wDate = DateTime.UtcNow.AddHours(8).Date;
+                IsVisFilePath = Visibility.Visible;
 
+            } else if (ParamIn.bActionType == ActionType.EDIT) {
+                UcUserVM_AccompaniedBy.SetUsrData((((CRMUploadFileModel)ParamIn).wAccompaniedBy));
+                UcAgentVM.wAgentCodeIn = (((CRMUploadFileModel)ParamIn).wRefRID);
+                //wFilePath = (((CRMUploadFileModel)ParamIn).wFile);
+                wDesc = (((CRMUploadFileModel)ParamIn).wDesc);
+                wCategory = (((CRMUploadFileModel)ParamIn).wCategory);
+                RowID = (((CRMUploadFileModel)ParamIn).RowID);
+                wIsExpiry = (((CRMUploadFileModel)ParamIn).wStatus);
+                wType = (((CRMUploadFileModel)ParamIn).wType);
+                //wFileName = (((CRMUploadFileModel)ParamIn).wFileName);
+                //wFileExtension = (((CRMUploadFileModel)ParamIn).wFileExt);
+                wBPlayRefNo = (((CRMUploadFileModel)ParamIn).wRefNo);
+                wRefTable = (((CRMUploadFileModel)ParamIn).wRefTable);
+                wDocumentRid = (((CRMUploadFileModel)ParamIn).wDocumentRid);
+                wByteFile = (((CRMUploadFileModel)ParamIn).wByteFile);
+                DocumentTypeLst = ((CRMUploadFileModel)ParamIn).pShowType.ToList();
+                UcDateVM.wDate = (((CRMUploadFileModel)ParamIn).wCompleteDt);
+                wAgentCodeIn = (((CRMUploadFileModel)ParamIn).wRefRID);
 
+                IsVisFilePath = Visibility.Visible;
+                GetDocumentByRowIDRp _rp = __repository.GetDocumentByRowID(new GetDocumentByRowIDRt() { pAgentCodeIn = wAgentCodeIn, pRowID = wDocumentRid });
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    GetDocumentByRowIDData = _rp.wLst.FirstOrDefault();
+                    wFileName = GetDocumentByRowIDData.wDocName;
+                    wFileExtension = GetDocumentByRowIDData.wDocExt;
+                }
             } else {
+                IsVisFilePath = Visibility.Visible;
                 UcAgentVM.wAgentCodeIn = (((CRMUploadFileModel)ParamIn).wRefRID);
                 wFilePath = (((CRMUploadFileModel)ParamIn).wFile);
                 wDesc = (((CRMUploadFileModel)ParamIn).wDesc);
@@ -83,9 +120,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                 wRefTable = (((CRMUploadFileModel)ParamIn).wRefTable);
                 wByteFile = (((CRMUploadFileModel)ParamIn).wByteFile);
                 DocumentTypeLst = ((CRMUploadFileModel)ParamIn).pShowType.ToList();
-
+                UcDateVM.wDate = DateTime.UtcNow.AddHours(8).Date;
             }
-            UcDateVM.wDate = DateTime.UtcNow.AddHours(8).Date;
             Set_CommandEnable(CommandLst.DelCommand, false, true);
 
             if (string.IsNullOrEmpty(wType)) {
@@ -103,6 +139,8 @@ namespace RollsMary.Base.ViewModel.Popup {
         private string _wDesc;
         private string _wCategory;
         private long _RowID = 0;
+        private long _wDocumentRid = 0;
+        private string _wAgentCodeIn;
         private char _wIsExpiry;
         private bool _isNewFile = false;
         private string __wType;
@@ -147,7 +185,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             try {
                 switch (pFunctionCd) {
                     case ViewModelCode.UCPHOTOENLARGE:
-                        if (pActionType == "INSERT") {
+                        if (pActionType == "INSERT" || pActionType == "EDIT") {
                             SaveFile();
                         }
                         break;
@@ -209,6 +247,20 @@ namespace RollsMary.Base.ViewModel.Popup {
             get { return _RowID; }
             set {
                 Set(() => RowID, ref _RowID, value);
+            }
+        }
+
+        public long wDocumentRid {
+            get { return _wDocumentRid; }
+            set {
+                Set(() => wDocumentRid, ref _wDocumentRid, value);
+            }
+        }
+
+        public string wAgentCodeIn {
+            get { return _wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref _wAgentCodeIn, value);
             }
         }
 
@@ -289,6 +341,10 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+
+        private Visibility _IsVisFilePath = Visibility.Visible;
+        public Visibility IsVisFilePath { get { return _IsVisFilePath; } set { Set(() => IsVisFilePath, ref _IsVisFilePath, value); } }
+
         private List<Share.Models.Option> __DocumentTypeLst;
         private object _UcAgentVM;
 
@@ -314,7 +370,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             } else if (UcDateVM.wDate == null || ((DateTime)UcDateVM.wDate).Year <= 2000) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCompleteDatetime)));
                 return false;
-            } else if (string.IsNullOrEmpty(wFilePath)) {
+            } else if (!IsEdit && string.IsNullOrEmpty(wFilePath)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtFilePath)));
                 return false;
             }
@@ -325,33 +381,52 @@ namespace RollsMary.Base.ViewModel.Popup {
         private async void SaveFile() {
             try {
                 List<GetDocumentResult> agentDocLst = new List<GetDocumentResult>();
-                agentDocLst.Add(new GetDocumentResult() {
-                    RowID = RowID,
-                    wCageCodeIn = LoginInfo.wCageCodeIn,
-                    wCompNo = LoginInfo.wCompNo,
-                    wRefTable = wRefTable,
-                    wRefRID = Convert.ToInt64(((CRMUploadFileModel)ParamIn).wRefRID),//Convert.ToInt64(UcAgentVM.wAgentCodeIn),
-                    wStatus = wIsExpiry,
-                    wType = wType,//FileType.DOC.ToString(),
-                    wUpdDt = DateTime.UtcNow.AddHours(8),
-                    wCategory = wCategory,
-                    wDesc = wDesc,
-                    wDocExt = wFileExtension,
-                    wDocName = wFileName,
-                    wUpdBy = base.UpdateUserRid ?? 0,
-                    wSysRemark = LoginInfo.wCompNo.ToString()
-                });
+                if (IsEdit) {
+                    agentDocLst.Add(new GetDocumentResult() {
+                        RowID = GetDocumentByRowIDData.RowID,
+                        wCageCodeIn = GetDocumentByRowIDData.wCageCodeIn,
+                        wCompNo = GetDocumentByRowIDData.wCompNo,
+                        wRefTable = GetDocumentByRowIDData.wRefTable,
+                        wRefRID = GetDocumentByRowIDData.wRefRID,
+                        wStatus = wIsExpiry,
+                        wType = wType,
+                        wUpdDt = DateTime.UtcNow.AddHours(8),
+                        wCategory = GetDocumentByRowIDData.wCategory,
+                        wDesc = wDesc,
+                        wDocExt = wFileExtension,
+                        wDocName = wFileName,
+                        wUpdBy = base.UpdateUserRid ?? 0,
+                        wSysRemark = LoginInfo.wCompNo.ToString()
+                    });
+                } else {
+                    agentDocLst.Add(new GetDocumentResult() {
+                        RowID = 0,
+                        wCageCodeIn = LoginInfo.wCageCodeIn,
+                        wCompNo = LoginInfo.wCompNo,
+                        wRefTable = wRefTable,
+                        wRefRID = Convert.ToInt64(((CRMUploadFileModel)ParamIn).wRefRID),//Convert.ToInt64(UcAgentVM.wAgentCodeIn),
+                        wStatus = wIsExpiry,
+                        wType = wType,//FileType.DOC.ToString(),
+                        wUpdDt = DateTime.UtcNow.AddHours(8),
+                        wCategory = wCategory,
+                        wDesc = wDesc,
+                        wDocExt = wFileExtension,
+                        wDocName = wFileName,
+                        wUpdBy = base.UpdateUserRid ?? 0,
+                        wSysRemark = LoginInfo.wCompNo.ToString()
+                    });
+                }
 
                 List<GetAgentContractResult> agentContractLst = new List<GetAgentContractResult>();
-                long _agentCodein = 0;
+                //long _agentCodein = 0;
                 agentContractLst.Add(new GetAgentContractResult() {
-                    RowID = 0,
+                    RowID = RowID,
                     wAgentCodeIn = ((CRMUploadFileModel)ParamIn).wRefRID,
                     wAccompaniedBy = UcUserVM_AccompaniedBy.UsrData.RowID,
                     wCompleteDt = (DateTime)UcDateVM.wDate,
-                    wStatus = 'A',
+                    wStatus = wIsExpiry,
                     wContractType = wType,
-                    wDocumentRid = 0,
+                    wDocumentRid = IsEdit ? GetDocumentByRowIDData.RowID : 0,
                     wCrtBy = (long)base.UpdateUserRid,
                     wCrtDt = DateTime.UtcNow.AddHours(8),
                     wUpdBy = (long)base.UpdateUserRid,

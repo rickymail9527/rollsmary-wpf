@@ -388,6 +388,7 @@
     <Parameter Name="pPlayType" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pCustType" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pChipType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pIncludeRollingInstant" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetRollEnqResult">
       <Column Name="wRowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
@@ -425,6 +426,7 @@
     <Parameter Name="pCustType" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pChipType" Type="System.String" DbType="VarChar(1)" />
     <Parameter Name="pAgentCodeIn_CompRelate" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIncludeRollingInstant" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetRollEnq_GrpResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />

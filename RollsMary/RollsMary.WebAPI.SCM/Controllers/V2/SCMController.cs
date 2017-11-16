@@ -480,17 +480,15 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                         _telebetTranLstResult = _telebetTranLstResultLst.FirstOrDefault();
 
                     //_rp.wData.wLst = _lst;
-                    if (_errCode == 0) {
+                    if (_errCode == 0 || _errCode == 1012) {
                         _rp.code = "0001";
                         _rp.msg = "Success";
-                        _rp.wData.wFxRate = _telebetTranLstResult.wFxRate;
-                        _rp.wData.wFxRateDiv = _telebetTranLstResult.wFxRateDivide;
                     } else {
                         _rp.code = "999";
                         _rp.msg = _errMsg;
-                        _rp.wData.wFxRate = _telebetTranLstResult.wFxRate;
-                        _rp.wData.wFxRateDiv = _telebetTranLstResult.wFxRateDivide;
                     }
+                    _rp.wData.wFxRate = _telebetTranLstResult.wFxRate;
+                    _rp.wData.wFxRateDiv = _telebetTranLstResult.wFxRateDivide;
                 }
 
                 return Json(_rp);

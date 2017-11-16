@@ -8,5 +8,7 @@
         public string wEName { get; set; }
 
         public string wAuthIdentity { get; set; }
+
+        public string wNickName { get; set; }
     }
 }

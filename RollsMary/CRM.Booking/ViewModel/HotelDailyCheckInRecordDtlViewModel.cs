@@ -78,7 +78,9 @@ namespace CRM.Booking.ViewModel {
             UcAgentVM.IsPopup = false;
             UcAgentVM.IsShowAgentRemark = false;
             if (HotelDailyCheckInResultData != null) {
+                UcAgentVM.IncludeTerminate = "Y";
                 UcAgentVM.wAgentCodeIn = HotelDailyCheckInResultData.wDebitAgentCodeIn;
+                UcAgentVM.IncludeTerminate = string.Empty;
                 wCounterRID = HotelDailyCheckInResultData.wDebitCounterRid.GetValueOrDefault(0);
                 BookingRefNo = HotelDailyCheckInResultData.wRoomBookingRefNo;
             }

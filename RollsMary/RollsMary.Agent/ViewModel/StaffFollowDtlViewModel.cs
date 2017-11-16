@@ -5,12 +5,14 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel {
@@ -454,6 +456,7 @@ namespace RollsMary.Agent.ViewModel {
             try {
                 List<GetStaffFollowDtlResult> _SetStaffFollowDtlLst = new List<GetStaffFollowDtlResult>();
                 List<GetStaffFollowDtlResult> _modifiedLst = new List<GetStaffFollowDtlResult>(StaffFollowDtlList.GetChange());
+                List<SMSAgentFollowUpdModel> _smsfollowUpdLst = new List<SMSAgentFollowUpdModel>();
 
                 foreach (GetStaffFollowDtlResult item in _modifiedLst) {
                     if (item.wTakeOverUsrRid != 0 && item.RowID != 0) {
@@ -478,8 +481,54 @@ namespace RollsMary.Agent.ViewModel {
 
                         _SetStaffFollowDtlLst.Add(item);
 
+                        var _newMD = UcCopyDepartmentVM.AllTeamMemberResult.Where(t => t.wUsrRID == item.wTakeOverUsrRid).FirstOrDefault();
+                        var _oldMD = UcDepartmentVM.SelectedTeamMember;
+
+                        Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+
+                        _ADAccounts.Add(_newMD.wUsrRID ?? 0, _newMD.wADAccount);
+                        _ADAccounts.Add(_oldMD.wUsrRID ?? 0, _oldMD.wADAccount);
+
+                        var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                            wAgentCodeIn = item.wAgentCodeIn,
+                            wType = Lang.txtSMSAGENTFOLLOWUPD_CHG,
+                            wContent = string.Empty,
+                            wAgentFollow = string.Format("{0}" + Environment.NewLine + "{1}",
+                            "新MD跟進人:" + UcCopyDepartmentVM.AllTeamResult.Where(t => t.RowID == item.wTeamRid).Select(s => s.wName).FirstOrDefault() + "-" + (_newMD != null ? _newMD.wCName : ""),
+                            "原MD跟進人:" + UcDepartmentVM.SelectedTeam.wName + "-" + UcDepartmentVM.SelectedTeamMember.wCName),
+                            wADAccounts = _ADAccounts
+                        };
+
+                        _smsfollowUpdLst.Add(_smsfollowUpd);
+
                     } else {
                         _SetStaffFollowDtlLst.Add(item);
+
+                        var _MD = UcDepartmentVM.SelectedTeamMember;
+                        Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+
+                        _ADAccounts.Add(_MD.wUsrRID ?? 0, _MD.wADAccount);
+
+                        if (item.RecordState == "I") {
+                            var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
+                                wDateTime = DateTime.UtcNow.AddHours(8),
+                                wCompNo = LoginInfo.wCompNo,
+                                wAgentFollow = string.Format("{0}", "MD跟進人:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName)
+                            };
+
+                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                        } else if (item.RecordState == "D") {
+                            var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
+                                wContent = string.Empty,
+                                wAgentFollow = string.Format("{0}", "MD跟進人:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName)
+                            };
+
+                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                        }
                     }
                 }
 
@@ -491,7 +540,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 SetStaffFollowInfoRp _rp = await __repository.SetStaffAgentFollow(_staffFollowInfoRt);
                 if (_rp.msg == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    await Task.Run(() => _smsfollowUpdLst.ForEach(e => SendAgentFollowUpdSMS(e)));
                     base.Run_CloseCommand();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
@@ -501,6 +550,24 @@ namespace RollsMary.Agent.ViewModel {
             } finally {
                 IsBusy = false;
             }
+
+        }
+
+        private void SendAgentFollowUpdSMS(SMSAgentFollowUpdModel _model) {
+            Task.Run(async () => {
+                await Task.Delay(1);
+                List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                SetSMSModel _smsModel = new SetSMSModel();
+                _smsModel.wAgentCodeIn = _model.wAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                _smsModel.pSMSAgentFollowUpdModel = _model;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            });
 
         }
         #endregion

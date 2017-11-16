@@ -1722,6 +1722,8 @@ namespace CRM.Booking.ViewModel {
             if (HotelChangeDateCheckInByBookingRoomIdResultData != null) {
                 UcStrCounterAndAccountVM.IsEditMode = true;
 
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
                 UcStrCounterAndAccountVM.SetServiceCounterAndAccount(HotelChangeDateCheckInByBookingRoomIdResultData.wDebitCounterRid,
                     HotelChangeDateCheckInByBookingRoomIdResultData.wReqCounterRid,
               HotelChangeDateCheckInByBookingRoomIdResultData.wReqAgentCodeIn, HotelChangeDateCheckInByBookingRoomIdResultData.wDebitAgentCodeIn,
@@ -1734,6 +1736,8 @@ namespace CRM.Booking.ViewModel {
               HotelChangeDateCheckInByBookingRoomIdResultData.wOwnerAuthTelephone, 0
               );
 
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.wClientRequested = HotelChangeDateCheckInByBookingRoomIdResultData.wReqCustomerRid.ToString();
                 UcStrCounterAndAccountVM.wDebitClientAccount = HotelChangeDateCheckInByBookingRoomIdResultData.wDebitCustomerRid.ToString();
                 UcStrCounterAndAccountVM.wStaffRequested = HotelChangeDateCheckInByBookingRoomIdResultData.wReqUserRid.ToString();

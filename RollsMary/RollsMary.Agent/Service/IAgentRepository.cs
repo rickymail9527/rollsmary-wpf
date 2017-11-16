@@ -307,5 +307,9 @@ namespace RollsMary.Agent.Service {
         Task<GetCRMAgentSMSPreferenceRp> GetCRMAgentSMSPreferenceAsync(GetCRMAgentSMSPreferenceRt pRt);
 
         Task<SetCRMAgentSMSPreferenceRp> SetCRMAgentSMSPreferenceAsync(SetCRMAgentSMSPreferenceRt pRt);
+
+        Task<GetSMSAgentFollowRp> GetSMSAgentFollowAsync(GetSMSAgentFollowRt pRt);
+
+        GetSMSAgentFollowRp GetSMSAgentFollow(GetSMSAgentFollowRt pRt);
     }
 }

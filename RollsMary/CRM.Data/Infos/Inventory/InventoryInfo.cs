@@ -486,7 +486,10 @@ namespace CRM.Data.Infos.Inventory {
                             }
                         }
 
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
+                            _ts.Dispose();
+                            pMsg = "OK";
+                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                             _ts.Complete();
                             pMsg = "OK";
                         }
@@ -590,7 +593,10 @@ namespace CRM.Data.Infos.Inventory {
                                 }
                             }
 
-                            if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                            if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
+                                _ts.Dispose();
+                                pMsg = "OK";
+                            } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                                 _ts.Complete();
                                 pMsg = "OK";
                             }
@@ -735,12 +741,18 @@ namespace CRM.Data.Infos.Inventory {
                                     List<SetStockAdjustmentResult> _rtnChangeTopLst = _dc.SetStockAdjustment(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                                 }
                             }
-                            _ts.Complete();
+
                         }
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+
+                        if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
+                            _ts.Dispose();
+                            pMsg = "OK";
+                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                            _ts.Complete();
                             pMsg = "OK";
                         }
                     } catch (System.Exception _ex) {
+                        _ts.Dispose();
                         pMsg = _ex.Message;
                         AcsUtils.WriteEvtLog("", _ex);
                         throw new Exception(_ex.Message);
@@ -819,10 +831,13 @@ namespace CRM.Data.Infos.Inventory {
                                     }
                                 }
                             }
-                            _ts.Complete();
-
                         }
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+
+                        if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
+                            _ts.Dispose();
+                            pMsg = "OK";
+                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                            _ts.Complete();
                             pMsg = "OK";
                         }
                     } catch (Exception _ex) {
@@ -1061,10 +1076,14 @@ namespace CRM.Data.Infos.Inventory {
                                         }
                                     }
                                 }
-                                _ts.Complete();
                             }
                         }
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+
+                        if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
+                            _ts.Dispose();
+                            pMsg = "OK";
+                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                            _ts.Complete();
                             pMsg = "OK";
                         }
                     } catch (Exception _ex) {
@@ -1201,10 +1220,14 @@ namespace CRM.Data.Infos.Inventory {
                                     }
                                 }
                             }
-                            _ts.Complete();
+
                         }
 
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
+                            _ts.Dispose();
+                            pMsg = "OK";
+                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                            _ts.Complete();
                             pMsg = "OK";
                         }
                     } catch (System.Exception _ex) {
@@ -1247,7 +1270,7 @@ namespace CRM.Data.Infos.Inventory {
 
                                 // Details List
                                 List<GetStockSalesDtlResult> _dtlLst = new List<GetStockSalesDtlResult>();
-                                if (pRt.pDtlLst != null) {
+                                if (pRt.pDtlLst != null && pRt.pDtlLst.Count > 0) {
                                     pRt.pDtlLst.Where(x => x.RecordState == "I").ToList().ForEach(fe => fe.wStockSalesRid = _hdrRid);
                                     foreach (GetStockSalesDtlLstResult _dtl in pRt.pDtlLst.ToList()) {
                                         _tempRid = _dtl.TempRowID;
@@ -1326,7 +1349,7 @@ namespace CRM.Data.Infos.Inventory {
                                             _rtnItemLst = _dc.SetStockSalesItem(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
                                             // Insert New Items List
-                                            if (pRt.pItemLst.Where(x => x.wStockSalesDtlRid == _dtlRid).Count() > 0) {
+                                            if (pRt.pItemLst != null && pRt.pItemLst.Where(x => x.wStockSalesDtlRid == _dtlRid).Count() > 0) {
                                                 foreach (GetStockSalesItemLstResult _item in pRt.pItemLst.Where(x => x.wStockSalesDtlRid == _dtlRid).ToList()) {
                                                     GetStockSalesItemResult _itemRec = new GetStockSalesItemResult() {
                                                         RecordState = "I",
@@ -1349,7 +1372,7 @@ namespace CRM.Data.Infos.Inventory {
                                                 }
                                             }
 
-                                        // New Items
+                                            // New Items
                                         } else if (_dtl.RecordState == "I") {
                                             if (pRt.pItemLst != null && _rtnDtlLst != null && _rtnDtlLst.Count() > 0) {
                                                 _dtlRid = _rtnDtlLst.FirstOrDefault().RowID;
@@ -1391,11 +1414,13 @@ namespace CRM.Data.Infos.Inventory {
                                     var _hdrRtn = _dc.SetStockSales(pXML, pRt.bMainCompNo, pRt.pCompNo, 0, "", ref pErrCode, ref pMsg).ToList();
                                 }
                             }
-
-                            _ts.Complete();
                         }
 
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
+                            _ts.Dispose();
+                            pMsg = "OK";
+                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                            _ts.Complete();
                             pMsg = "OK";
                         }
                     } catch (System.Exception _ex) {
@@ -1554,9 +1579,14 @@ namespace CRM.Data.Infos.Inventory {
                                     List<SetStockMovementResult> _rtnChangeTopLst = _dc.SetStockMovement(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                                 }
                             }
-                            _ts.Complete();
+
                         }
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+
+                        if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
+                            _ts.Dispose();
+                            pMsg = "OK";
+                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                            _ts.Complete();
                             pMsg = "OK";
                         }
                     } catch (System.Exception _ex) {
@@ -1640,10 +1670,13 @@ namespace CRM.Data.Infos.Inventory {
                                     }
                                 }
                             }
-                            _ts.Complete();
-
                         }
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+
+                        if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
+                            _ts.Dispose();
+                            pMsg = "OK";
+                        } else if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                            _ts.Complete();
                             pMsg = "OK";
                         }
                     } catch (Exception _ex) {

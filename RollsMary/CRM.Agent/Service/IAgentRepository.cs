@@ -11,8 +11,8 @@ namespace CRM.Agent.Service {
         GetAccountAnalysisRp GetAccountAnalysis(GetAccountAnalysisRt pRt);
         GetAccountAnalysisAgentInfoRp GetAccountAnalysisAgentInfo(GetAccountAnalysisAgentInfoRt pRt);
         GetAccountAnalysisAgentRollingRp GetAccountAnalysisAgentRolling(GetAccountAnalysisAgentRollingRt pRt);
-        GetAccountRelationshipAnalysisRp GetAccountRelationshipAnalysis(GetAccountRelationshipAnalysisRt pRt);
-        Task<GetAccountRelationshipAnalysisRp> GetAccountRelationshipAnalysisAsync(GetAccountRelationshipAnalysisRt pRt);
+        GetAccountRelationshipAnalysisLstRp GetAccountRelationshipAnalysisLst(GetAccountRelationshipAnalysisLstRt pRt);
+        Task<GetAccountRelationshipAnalysisLstRp> GetAccountRelationshipAnalysisLstAsync(GetAccountRelationshipAnalysisLstRt pRt);
         #endregion
 
         #region Alteration Of Share

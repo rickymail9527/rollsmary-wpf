@@ -656,6 +656,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private System.Nullable<System.DateTime> pFromDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIncludeRollingInstantField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -766,6 +769,16 @@ namespace RollsMary.Enquiry.EnquiryService {
             }
             set {
                 this.pFromDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIncludeRollingInstant {
+            get {
+                return this.pIncludeRollingInstantField;
+            }
+            set {
+                this.pIncludeRollingInstantField = value;
             }
         }
         

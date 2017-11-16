@@ -1088,8 +1088,10 @@ namespace RollsMary.Place.ViewModel {
             CapitalAmt = _capitalRemarkAmt;
             CapitalCashAmt = _capitalCashAmt;
 
-            if (UcDateVM_Out.wDate != null && UcDateVM_Out.wTime != null)
+            if (UcDateVM_Out.wDate != null && UcDateVM_Out.wTime != null) {
                 __custWinLossData.wStatus = 'C';
+                __custWinLossData.wIpadStatus = 'C';
+            }
 
             if (CustWinLossData.wStatus == 'C' && CustWinLossData.wDate == LoginInfo.wPlaceDate) {
                 isCheckCustWinLoss = SysInfo.GetLoginInfoSysParam("IS_CHECK_CUSTWINLOSS", "");

@@ -143,13 +143,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			return ((ISingleResult<GetTripDtlResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentRollingAndWinLossRank")]
-		public ISingleResult<GetMD_AgentRollingAndWinLossRankResult> GetMD_AgentRollingAndWinLossRank([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pDataType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRid, pYearMth, pLineGrp, pDataType, pPageNum, pPageSize);
-			return ((ISingleResult<GetMD_AgentRollingAndWinLossRankResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentDataAnalysis")]
 		public ISingleResult<GetMD_AgentDataAnalysisResult> GetMD_AgentDataAnalysis([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pTabType)
 		{
@@ -192,6 +185,13 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTripRID, pFromDate, pToDate);
 			return ((ISingleResult<GetCalendarInfoList_ByTripRidResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentRollingAndWinLossRank")]
+		public ISingleResult<GetMD_AgentRollingAndWinLossRankResult> GetMD_AgentRollingAndWinLossRank([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pDataType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsWin, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRid, pYearMth, pLineGrp, pDataType, pIsWin, pPageNum, pPageSize);
+			return ((ISingleResult<GetMD_AgentRollingAndWinLossRankResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2255,176 +2255,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		}
 	}
 	
-	public partial class GetMD_AgentRollingAndWinLossRankResult
-	{
-		
-		private string _wLvlAgentCodeIn;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wAgentType;
-		
-		private string _wAgentRank_Display;
-		
-		private System.Nullable<decimal> _wTotalRollingHKD;
-		
-		private System.Nullable<decimal> _wTotalWinLossHKD;
-		
-		private System.Nullable<long> _wRollingRank;
-		
-		private System.Nullable<long> _wWinLossRank;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetMD_AgentRollingAndWinLossRankResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLvlAgentCodeIn", DbType="VarChar(14)")]
-		public string wLvlAgentCodeIn
-		{
-			get
-			{
-				return this._wLvlAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wLvlAgentCodeIn != value))
-				{
-					this._wLvlAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(15)")]
-		public string wAgentType
-		{
-			get
-			{
-				return this._wAgentType;
-			}
-			set
-			{
-				if ((this._wAgentType != value))
-				{
-					this._wAgentType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentRank_Display", DbType="NVarChar(112) NOT NULL", CanBeNull=false)]
-		public string wAgentRank_Display
-		{
-			get
-			{
-				return this._wAgentRank_Display;
-			}
-			set
-			{
-				if ((this._wAgentRank_Display != value))
-				{
-					this._wAgentRank_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRollingHKD", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wTotalRollingHKD
-		{
-			get
-			{
-				return this._wTotalRollingHKD;
-			}
-			set
-			{
-				if ((this._wTotalRollingHKD != value))
-				{
-					this._wTotalRollingHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLossHKD", DbType="Decimal(38,4)")]
-		public System.Nullable<decimal> wTotalWinLossHKD
-		{
-			get
-			{
-				return this._wTotalWinLossHKD;
-			}
-			set
-			{
-				if ((this._wTotalWinLossHKD != value))
-				{
-					this._wTotalWinLossHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingRank", DbType="BigInt")]
-		public System.Nullable<long> wRollingRank
-		{
-			get
-			{
-				return this._wRollingRank;
-			}
-			set
-			{
-				if ((this._wRollingRank != value))
-				{
-					this._wRollingRank = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossRank", DbType="BigInt")]
-		public System.Nullable<long> wWinLossRank
-		{
-			get
-			{
-				return this._wWinLossRank;
-			}
-			set
-			{
-				if ((this._wWinLossRank != value))
-				{
-					this._wWinLossRank = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetMD_AgentDataAnalysisResult
 	{
 		
@@ -3684,6 +3514,230 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMD_AgentRollingAndWinLossRankResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentType;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wCName;
+		
+		private System.Nullable<char> _wIsStar;
+		
+		private System.Nullable<char> _wIsShareHolder;
+		
+		private System.Nullable<decimal> _wTotalRollingHKD;
+		
+		private System.Nullable<decimal> _wTotalWinLossHKD;
+		
+		private System.Nullable<long> _wRollingRank;
+		
+		private System.Nullable<long> _wWinLossRank;
+		
+		private System.Nullable<int> _wRecordCount;
+		
+		public GetMD_AgentRollingAndWinLossRankResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(15)")]
+		public string wAgentType
+		{
+			get
+			{
+				return this._wAgentType;
+			}
+			set
+			{
+				if ((this._wAgentType != value))
+				{
+					this._wAgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsStar", DbType="Char(1)")]
+		public System.Nullable<char> wIsStar
+		{
+			get
+			{
+				return this._wIsStar;
+			}
+			set
+			{
+				if ((this._wIsStar != value))
+				{
+					this._wIsStar = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShareHolder", DbType="Char(1)")]
+		public System.Nullable<char> wIsShareHolder
+		{
+			get
+			{
+				return this._wIsShareHolder;
+			}
+			set
+			{
+				if ((this._wIsShareHolder != value))
+				{
+					this._wIsShareHolder = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRollingHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalRollingHKD
+		{
+			get
+			{
+				return this._wTotalRollingHKD;
+			}
+			set
+			{
+				if ((this._wTotalRollingHKD != value))
+				{
+					this._wTotalRollingHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalWinLossHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalWinLossHKD
+		{
+			get
+			{
+				return this._wTotalWinLossHKD;
+			}
+			set
+			{
+				if ((this._wTotalWinLossHKD != value))
+				{
+					this._wTotalWinLossHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingRank", DbType="BigInt")]
+		public System.Nullable<long> wRollingRank
+		{
+			get
+			{
+				return this._wRollingRank;
+			}
+			set
+			{
+				if ((this._wRollingRank != value))
+				{
+					this._wRollingRank = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossRank", DbType="BigInt")]
+		public System.Nullable<long> wWinLossRank
+		{
+			get
+			{
+				return this._wWinLossRank;
+			}
+			set
+			{
+				if ((this._wWinLossRank != value))
+				{
+					this._wWinLossRank = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
 				}
 			}
 		}

@@ -393,6 +393,23 @@
         </Border>
     </DataTemplate>
 
+    <DataTemplate x:Key="Template_LvlAgentCode">
+        <Border Padding="3">
+            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wUpLvlAgentCode_Display}">
+                <TextBlock.InputBindings>
+                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=ListView}}" MouseAction="LeftClick">
+                        <MouseBinding.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="AgentSummary" />
+                                <Binding Path="wUpLvlAgentCodeIn" />
+                            </MultiBinding>
+                        </MouseBinding.CommandParameter>
+                    </MouseBinding>
+                </TextBlock.InputBindings>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
     <DataTemplate x:Key="Template_Solution">
         <Border Padding="3">
             <TextBlock

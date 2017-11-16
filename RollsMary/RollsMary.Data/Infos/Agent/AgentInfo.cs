@@ -4193,5 +4193,19 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _rtnList;
         }
+
+        public List<GetSMSAgentFollowResult> GetSMSAgentFollow(GetSMSAgentFollowRt pRt) {
+            List<GetSMSAgentFollowResult> _result = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetSMSAgentFollow(pRt.pSmsType, pRt.pReferRid, pRt.pAgentCodeIn, pRt.pDepartment, pRt.pIsMainInCharge).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetSMSAgentFollow", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
     }
 }

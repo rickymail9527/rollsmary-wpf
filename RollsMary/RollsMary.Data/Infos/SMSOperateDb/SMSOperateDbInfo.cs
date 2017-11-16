@@ -67,8 +67,10 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                         Share.Models.SMS.SMSOperateCustStatusModel _OperateCustIntroduceStatus = new SMSOperateCustStatusModel();
                         List<Share.Models.SMS.SMSOperateShareTelModel> _OperateShareTelLst = new List<SMSOperateShareTelModel>();
                         List<GetOpSMSShareTotalAmtResult> _OpSMSShareTotalAmtList = new List<GetOpSMSShareTotalAmtResult>();
+                        SMSOperateShareTelModel _OpsManTel = new SMSOperateShareTelModel();
                         List<string> ManageSMSTypeList = new List<string>();
                         string _custWrittenLang = "zh-TW";
+                        string _OpsManWrittenLang = "zh-TW";
                         string _telStr = "";
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_OPERATE_RM_OPEN:
@@ -109,6 +111,7 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
 
                                 string _msg = string.Empty;
                                 _agent = _os.OP_GetAgent_ByKey(new WS_OP.OP_GetAgent_ByKeyRt() { pAgentCodeIn = _OperateCustShareStatus.wIntroducerCodeIn }, ref _msg).FirstOrDefault();
+                                _OpsManWrittenLang = _agent.wWrittenLang;//為了send manage sms for sunpeople opsman   R#39820 營運管理 層訊息發送到OPSMAN
                                 _smsEbolaKey = "opstatus";
                                 _AgentLevelLstList = _os.OP_GetAgentLevelLst_ByAgentCodeIn(new WS_OP.OP_GetAgentLevelLst_ByAgentCodeInRt() { pAgentCodeIn = pRt.pAgentCodeIn }, ref pMsg).ToList();
                                 _checkStep = "5";
@@ -223,6 +226,7 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                                             _smsMessage.Add(new SMSMessage { wLang = __Lang.HKG, wMessage = _rtnStrList[0] });
                                             //_ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
                                             //_ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp, _smsType, _ForeignCustStatus.wAgentCodeIn, pRt.pCompNo).ToList();
+                                            _OpsManTel = _tel;//為了send manage sms for sunpeople opsman   R#39820 營運管理 層訊息發送到OPSMAN
                                             _telStr = "";
                                             _SMSTelDtl = new List<eSMSTelDtl>();
 
@@ -524,6 +528,60 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                             }
                         } // End _SMSLineIOUOutstanding foreach
 
+
+                        //Begin send manage sms for sunpeople opsman   R#39820 營運管理 層訊息發送到OPSMAN
+                        if (_OperateCustAdminStatus.wIsNeedSendAdmin) {
+                            _OperateCustAdminStatus.wIsNewOpen = "N";
+                            _OperateCustAdminStatus.wIsOpsMan = "Y";//2017-11-15 R#39820,營運管理層訊息發送到OpsMAN（營運幫SunPeople）
+                            GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, _lang, ref _l1List, ref _l2List, ref _l3List);
+                            _se.SetRules(_l1List, _l2List, _l3List);
+
+                            _SMSEbola = new SMSEbola() {
+                                Lang = "zh-TW",
+                                TemplateType = _smsEbolaTemplateType,
+                                RecipientType = RecipientType.MANAGEMENT,
+                            };
+                            _SMSEbola.Data.Add("opstatus", _OperateCustAdminStatus);
+                            _SMSEbola.Data.Add("telRec", _OpsManTel);
+                            _SMSEbola.Data.Add(_globalKey, _globalModel);
+                            _SMSEbola = _se.SMSEngineProcess(
+                            _SMSEbola
+                            , null);
+                            _checkStep = "12";
+                            _rtnStrList = new List<string>();
+                            _rtnStrList.Add(_SMSEbola.DebugStageList.Last().Content);
+                            _smsMessage = new List<SMSMessage>();
+                            _smsMessage.Add(new SMSMessage { wLang = __Lang.HKG, wMessage = _rtnStrList[0] });
+                            //_ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
+                            //_ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp, _smsType, _ForeignCustStatus.wAgentCodeIn, pRt.pCompNo).ToList();
+                            _telStr = "";
+                            _SMSTelDtl = new List<eSMSTelDtl>();
+
+                            string _OpsManGroupID = string.Empty;
+                            WS_OP.OP_GetSysTable_ByItemCodeRt _GetSysTable_ByItemCodeRt = new WS_OP.OP_GetSysTable_ByItemCodeRt() { pItemCode = "SMS_SUNPEOPLE_OPSMAN_GROUPID" };
+                            _OpsManGroupID = _os.OP_GetSysTable_ByItemCode(_GetSysTable_ByItemCodeRt, ref pMsg).ToList().Select(s => s.wValue).FirstOrDefault();
+                            string[] _operateTelLst = _OpsManGroupID.Split(',');
+                            foreach (string _operateTel in _operateTelLst) {
+                                _SMSTelDtl.Add(new eSMSTelDtl { wLang = _OpsManWrittenLang, wTelNo = _operateTel, wIsSunPeople = 'A' });
+                                if (!string.IsNullOrEmpty(_telStr))
+                                    _telStr += ", \r\n";
+                                _telStr += _operateTel;
+                            }
+                            if (!pIsSMSPreview) {       //Task #35272 營運重發 增加預覽功能 20170816
+                                SetBeforeProcessSMS_Operate(new WS_OP.OP_GetAgent_ByKeyResult(), _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
+                            } else {
+                                //2017-08-17 預覽需要顯示到
+                                _SMSResultModel = new Share.Models.SMS.SMSResultModel();
+                                _SMSResultModel.wAgentCName = string.Empty;//_agent.wCName;
+                                _SMSResultModel.wAgentCodeIn = string.Empty;//_agent.wAgentCodeIn;
+                                _SMSResultModel.wAgentCode = string.Empty;//_agent.wAgentCode;
+                                _SMSResultModel.wAgentEName = string.Empty;//_agent.wEName;
+                                _SMSResultModel.wTelNo = _telStr;
+                                _SMSResultModel.wMessage = _rtnStrList[0];
+                                _rtnSMSList.Add(_SMSResultModel);
+                            }
+                        }
+                        //End send manage sms for sunpeople opsman
 
                         #endregion
                         #endregion set sms ebola

@@ -20,6 +20,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -2050,8 +2051,21 @@ namespace RollsMary.Rolling.ViewModel {
                             pUpdBy = base.UpdateUserRid ?? 0
                         });
 
-                        if (_afrp.msg == "OK")
+                        if (_afrp.msg == "OK" && _afrp.wLst.Count() > 0) {
                             SendFirstRollFollowSMS(_afrp.wLst.FirstOrDefault());
+
+                            var _ADAccount = new Dictionary<long, string>();
+                            _ADAccount.Add(_afrp.wLst.FirstOrDefault().wUsrRid ?? 0, _afrp.wLst.FirstOrDefault().wADAccount);
+
+                            SendAgentFollowUpdSMS(new SMSAgentFollowUpdModel() {
+                                wAgentCodeIn = _afrp.wLst.FirstOrDefault().wAgentCodeIn,
+                                wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
+                                wDateTime = DateTime.UtcNow.AddHours(8),
+                                wCompNo = LoginInfo.wCompNo,
+                                wAgentFollow = string.Format("{0}", "MD跟進人:" + _afrp.wLst.FirstOrDefault().wTeamName + "-" + _afrp.wLst.FirstOrDefault().wUsrCName),
+                                wADAccounts = _ADAccount
+                            });
+                        }
 
                         LoadData(true);
 
@@ -2565,8 +2579,10 @@ namespace RollsMary.Rolling.ViewModel {
                             pUpdBy = base.UpdateUserRid ?? 0
                         });
 
-                        if (_afrp.msg == "OK")
+                        if (_afrp.msg == "OK") {
                             SendFirstRollFollowSMS(_afrp.wLst.FirstOrDefault());
+
+                        }
 
                         LoadData(true);
 
@@ -2760,6 +2776,24 @@ namespace RollsMary.Rolling.ViewModel {
                 smsModelList.Add(_smsModel);
                 BaseSetSMS(smsModelList);
             }
+        }
+
+        private void SendAgentFollowUpdSMS(SMSAgentFollowUpdModel _model) {
+            Task.Run(async () => {
+                await Task.Delay(1);
+                List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                SetSMSModel _smsModel = new SetSMSModel();
+                _smsModel.wAgentCodeIn = _model.wAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                _smsModel.pSMSAgentFollowUpdModel = _model;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            });
+
         }
 
         private void SetSlip(GetRollTranDtlByTranNoResult RollTranDtl) {

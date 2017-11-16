@@ -271,6 +271,7 @@ namespace CRM.Master.ViewModel {
                     SetRestaurantSettingResultData.wUpdBy = _result.wUpdBy;
                     SetRestaurantSettingResultData.wUpdDt = _result.wUpdDt;
                     SetRestaurantSettingResultData.wWorkHours = _result.wWorkHours;
+                    SetRestaurantSettingResultData.wDressRequire = _result.wDressRequire;
                     Address = _result.wAddress;
                     CreatedByName = _result.wCreatedByCName;
                     Set_CommandEnable(CommandLst.ResetCommand, false);

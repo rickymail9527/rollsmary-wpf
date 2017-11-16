@@ -4,6 +4,8 @@ using CRM.Marketing.Service;
 using CRM.Marketing.View;
 using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
+using GemBox.Spreadsheet;
+using Microsoft.Win32;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Base.Service;
@@ -21,6 +23,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -55,6 +58,7 @@ namespace CRM.Marketing.ViewModel {
         private string __wMessage;
         private bool __isAllSelected;
         private DataList<Option> __tabButtonLst;
+        private bool isAgentCodeImportFromExcel;
         #endregion Private Property
 
         #region Public Property
@@ -123,6 +127,12 @@ namespace CRM.Marketing.ViewModel {
         }
         #endregion Public Property
 
+        #region Constructor
+        static PromotionSMSAgentLstViewModel() {
+            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+        }
+        #endregion
+
         #region Command
         private ICommand __sendSMSCommand;
         private ICommand __tagButtonCommand;
@@ -142,6 +152,81 @@ namespace CRM.Marketing.ViewModel {
                     __tagButtonCommand = new RelayCommand<object>((param) => AddTag(param));
                 }
                 return __tagButtonCommand;
+            }
+        }
+
+        private ICommand __importAgentCommand;
+        public ICommand ImportAgentCommand {
+            get { return __importAgentCommand ?? (__importAgentCommand = new RelayCommand(ImportAgent)); }
+        }
+
+        private void ImportAgent() {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Title = Lang.txtImportFromExcel;
+            ofd.Filter = "Excel|*.xls;*.xlsx";
+            ofd.Multiselect = false;
+            if (ofd.ShowDialog(Application.Current.MainWindow) == true) {
+                this.IsBusy = true;
+                GetPromotionSMSAgentByAgentCodeLstRp _rtn = null;
+                var worker = new BackgroundWorker();
+                worker.DoWork += (sender, e) => {
+                    try {
+                        var excel = ExcelFile.Load(ofd.FileName);
+                        List<string> agent = new List<string>();
+                        foreach (var ws in excel.Worksheets) {
+                            agent.AddRange(ws.Rows.SelectMany(row => row.AllocatedCells, (cells, cell) => cell.Value?.ToString().Trim()).Where(item => !string.IsNullOrWhiteSpace(item)).Distinct());
+                        }
+
+                        if (agent.Count > 0) {
+                            _rtn = this.__repository.GetPromotionSMSAgentByAgentCodeLst(new GetPromotionSMSAgentByAgentCodeLstRt {
+                                pAgentCode = string.Join(",", agent),
+                                pRollingMthCnt = RollingMthCnt,
+                                pRollingAmountOver = RollingAmountOver,
+                                pAgentType = AgentType,
+                                pAccountType = AccountType,
+                                pLangCd = LoginInfo.wUsrSysLang
+                            });
+                        }
+                    } catch (Exception ex) {
+                        _rtn = new GetPromotionSMSAgentByAgentCodeLstRp {
+                            msg = ex.Message
+                        };
+                    }
+                };
+                worker.RunWorkerCompleted += (sender, e) => {
+                    if (_rtn?.msg == "OK") {
+                        if (_rtn.wLst?.Any() == true) {
+                            this.isAgentCodeImportFromExcel = true;
+                            foreach (var item in _rtn.wLst.Where(item => !this.UcAgentListVM.AgentList.Any(x => x.wAgentCodeIn == item.wAgentCodeIn))) {
+                                this.UcAgentListVM.AgentList.Add(new GetAgentByAgentCodeResult {
+                                    wAgentCode = item.wAgentCode,
+                                    wAgentCodeIn = item.wAgentCodeIn,
+                                    wCName = item.wName
+                                });
+                            }
+
+                            PromotionSMSAgentData = new DataList<GetPromotionSMSAgentLstResult>(_rtn.wLst.Select(item => new GetPromotionSMSAgentLstResult {
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wAgentCode_Display = item.wAgentCode_Display,
+                                wCName = item.wName,
+                                wNickName = item.wNickName,
+                                wRolling = item.wRolling,
+                                wSex = item.wSex,
+                                wSMSTel = item.wSMSTel
+                            }));
+                            loadIntoHolder(true);
+                            this.isAgentCodeImportFromExcel = false;
+                        } else {
+                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rtn.msg);
+                    }
+
+                    worker.Dispose();
+                    this.IsBusy = false;
+                };
+                worker.RunWorkerAsync();
             }
         }
 
@@ -424,6 +509,8 @@ namespace CRM.Marketing.ViewModel {
         /// <param name="sender">AgentList reference</param>
         /// <param name="e">AgentList data</param>
         private void OnAgentListCollectionChanged(object sender, NotifyCollectionChangedEventArgs e) {
+            if (isAgentCodeImportFromExcel) return;
+
             GetAgentByAgentCodeResult _item;
             switch (e.Action) {
                 case NotifyCollectionChangedAction.Add:

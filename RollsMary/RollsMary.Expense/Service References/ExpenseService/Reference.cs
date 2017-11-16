@@ -619,6 +619,15 @@ namespace RollsMary.Expense.ExpenseService {
         private System.Nullable<decimal> wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wBookingActionRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wBookingRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBookingStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -668,6 +677,9 @@ namespace RollsMary.Expense.ExpenseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wExpCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wExpCategoryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wExpCodeField;
@@ -730,10 +742,22 @@ namespace RollsMary.Expense.ExpenseService {
         private System.Nullable<decimal> wFxRateRMBField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wInAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsAdjField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsDepositField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsDepositDoneField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsDepositExposedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
@@ -755,6 +779,12 @@ namespace RollsMary.Expense.ExpenseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProductCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProductDetailField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPrtGrpField;
@@ -994,6 +1024,45 @@ namespace RollsMary.Expense.ExpenseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wBookingActionRid {
+            get {
+                return this.wBookingActionRidField;
+            }
+            set {
+                if ((this.wBookingActionRidField.Equals(value) != true)) {
+                    this.wBookingActionRidField = value;
+                    this.RaisePropertyChanged("wBookingActionRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wBookingRid {
+            get {
+                return this.wBookingRidField;
+            }
+            set {
+                if ((this.wBookingRidField.Equals(value) != true)) {
+                    this.wBookingRidField = value;
+                    this.RaisePropertyChanged("wBookingRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBookingStatus {
+            get {
+                return this.wBookingStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBookingStatusField, value) != true)) {
+                    this.wBookingStatusField = value;
+                    this.RaisePropertyChanged("wBookingStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCName {
             get {
                 return this.wCNameField;
@@ -1210,6 +1279,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((object.ReferenceEquals(this.wExpCNameField, value) != true)) {
                     this.wExpCNameField = value;
                     this.RaisePropertyChanged("wExpCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wExpCategory {
+            get {
+                return this.wExpCategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wExpCategoryField, value) != true)) {
+                    this.wExpCategoryField = value;
+                    this.RaisePropertyChanged("wExpCategory");
                 }
             }
         }
@@ -1475,6 +1557,19 @@ namespace RollsMary.Expense.ExpenseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wInAmt {
             get {
                 return this.wInAmtField;
@@ -1496,6 +1591,45 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((this.wIsAdjField.Equals(value) != true)) {
                     this.wIsAdjField = value;
                     this.RaisePropertyChanged("wIsAdj");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsDeposit {
+            get {
+                return this.wIsDepositField;
+            }
+            set {
+                if ((this.wIsDepositField.Equals(value) != true)) {
+                    this.wIsDepositField = value;
+                    this.RaisePropertyChanged("wIsDeposit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsDepositDone {
+            get {
+                return this.wIsDepositDoneField;
+            }
+            set {
+                if ((this.wIsDepositDoneField.Equals(value) != true)) {
+                    this.wIsDepositDoneField = value;
+                    this.RaisePropertyChanged("wIsDepositDone");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsDepositExposed {
+            get {
+                return this.wIsDepositExposedField;
+            }
+            set {
+                if ((this.wIsDepositExposedField.Equals(value) != true)) {
+                    this.wIsDepositExposedField = value;
+                    this.RaisePropertyChanged("wIsDepositExposed");
                 }
             }
         }
@@ -1587,6 +1721,32 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((this.wPriceField.Equals(value) != true)) {
                     this.wPriceField = value;
                     this.RaisePropertyChanged("wPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProductCategory {
+            get {
+                return this.wProductCategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProductCategoryField, value) != true)) {
+                    this.wProductCategoryField = value;
+                    this.RaisePropertyChanged("wProductCategory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProductDetail {
+            get {
+                return this.wProductDetailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProductDetailField, value) != true)) {
+                    this.wProductDetailField = value;
+                    this.RaisePropertyChanged("wProductDetail");
                 }
             }
         }

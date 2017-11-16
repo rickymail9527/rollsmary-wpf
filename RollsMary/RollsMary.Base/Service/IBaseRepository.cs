@@ -282,5 +282,7 @@ namespace RollsMary.Base.Service {
         Task<GetMDAgentTripDtlList_Month_MDDRp> GetMDAgentTripDtlList_Month_MDD(GetMDAgentTripDtlList_Month_MDDRt pRt);
         Task<GetDocumentLstByRefRIDRp> GetDocumentLstByRefRID(GetDocumentLstByRefRIDRt pRt);
 
+        Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt);
+
     }
 }

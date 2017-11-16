@@ -1,4 +1,7 @@
-﻿namespace RollsMary.Share.Models.SMS {
+﻿using System;
+using System.Collections.Generic;
+
+namespace RollsMary.Share.Models.SMS {
 
     public class SMSForeignShareTelModel {
         public System.Nullable<long> rowID { get; set; }
@@ -25,10 +28,36 @@
 
         public string wForeignAgent { get; set; }
 
+        public string wForeignAgentNickName { get; set; }
+
         public string wCustomerCName { get; set; }
 
         public string wForeignAgentEng { get; set; }
 
         public string wCustomerEName { get; set; }
+
+        public List<SMSAgentAuthModel> wSMSAgentAuthLst { get; set; }
+
+        public string wSMSAgentAuthStr {
+            get {
+                string _rtnStr = "";
+                int _count = 0;
+
+                if (wSMSAgentAuthLst.Count > 0) {
+                    _rtnStr += Environment.NewLine + "幕後老闆 : ";
+
+                    foreach (var _auth in wSMSAgentAuthLst) {
+                        if (_count > 0)
+                            _rtnStr += ", ";
+                        _rtnStr += _auth.wCName + (string.IsNullOrEmpty(_auth.wNickName) ? "" : " - " + _auth.wNickName);
+                        _count++;
+                    }
+                }
+
+                return _rtnStr;
+            }
+
+            set { wSMSAgentAuthStr = value; }
+        }
     }
 }

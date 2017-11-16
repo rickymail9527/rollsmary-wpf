@@ -606,7 +606,9 @@ namespace CRM.Share.ViewModel {
                         RollsMary.Share.Utils.CopyClassProperties(TaskSheetResultData, ref temp);
                         __oldTaskSheetResultData = temp;
                         UcUserVM.SetUsrData(__TaskSheetResultData.wUsrRid);
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = TaskSheetResultData.wRelateAgentCodeIn;
+                        UcAgentVM.IncludeTerminate = string.Empty;
                         if (!string.IsNullOrEmpty(TaskSheetResultData.wCounterRid.ToString())) {
                             if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
                                 ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();

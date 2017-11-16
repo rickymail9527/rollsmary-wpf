@@ -6,15 +6,13 @@ using System.Linq;
 
 namespace CRM.Data.Infos.Report.ExcelReport {
     class ExcelReportInfo {
-        private string crmConnectionString = Properties.Settings.Default.CRMConnectionString;
-        private string crmRptConnectionStringRpt = Properties.Settings.Default.CRMRptConnectionString;
-        private ReportDataContext ReportDataContext => new ReportDataContext(crmConnectionString);
-        private ReportDataContext ReportReadOnlyDataContext => new ReportDataContext(crmRptConnectionStringRpt);
+        private string crmRptConnectionString = Properties.Settings.Default.CRMRptConnectionString;
+        private ReportDataContext ReportDataContext => new ReportDataContext(crmRptConnectionString);
 
         public GetRptAdditionalExpensesResult[] GetRptAdditionalExpenses(GetRptAdditionalExpensesRt pRt, ref string pMsg) {
             GetRptAdditionalExpensesResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptAdditionalExpenses(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pExpenseType, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -30,7 +28,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptBookingFerryResult[] GetRptBookingFerry(GetRptBookingFerryRt pRt, ref string pMsg) {
             GetRptBookingFerryResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptBookingFerry(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pFDate, pRt.pTDate, pRt.pTicketType, pRt.pRouteRid, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -45,7 +43,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptBookingHeliResult[] GetRptBookingHeli(GetRptBookingHeliRt pRt, ref string pMsg) {
             GetRptBookingHeliResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptBookingHeli(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pFDate, pRt.pTDate, pRt.pSupplier, pRt.pRouteRid, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -60,7 +58,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptBookingShowTicketResult[] GetRptBookingShowTicket(GetRptBookingShowTicketRt pRt, ref string pMsg) {
             GetRptBookingShowTicketResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptBookingShowTicket(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pFDate, pRt.pTDate, pRt.pTicketType, pRt.pSupplierRid, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -75,7 +73,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptBookingAirTicketResult[] GetRptBookingAirTicket(GetRptBookingAirTicketRt pRt, ref string pMsg) {
             GetRptBookingAirTicketResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptBookingAirTicket(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pFDate, pRt.pTDate, pRt.pSupplierRid, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -90,7 +88,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptBookingPrivatePlaneResult[] GetRptBookingPrivatePlane(GetRptBookingPrivatePlaneRt pRt, ref string pMsg) {
             GetRptBookingPrivatePlaneResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptBookingPrivatePlane(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pFDate, pRt.pTDate, pRt.pSupplierType, pRt.pSupplierRid, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -105,7 +103,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptBookingPickupResult[] GetRptBookingPickup(GetRptBookingPickupRt pRt, ref string pMsg) {
             GetRptBookingPickupResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptBookingPickup(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -120,7 +118,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptBookingCheckInServiceResult[] GetRptBookingCheckInService(GetRptBookingCheckInServiceRt pRt, ref string pMsg) {
             GetRptBookingCheckInServiceResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptBookingCheckInService(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -135,7 +133,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptCheckBookingExpenseResult[] GetRptCheckBookingExpense(GetRptCheckBookingExpenseRt pRt, ref string pMsg) {
             GetRptCheckBookingExpenseResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     //list = dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
                     // 暫時用住 distinct 先, 飛機, 直昇機要諗下個結構實質上要點做
@@ -152,7 +150,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptFerryAllotmentTicketResult[] GetRptFerryAllotmentTicket(GetRptFerryAllotmentTicketRt pRt, ref string pMsg) {
             GetRptFerryAllotmentTicketResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptFerryAllotmentTicket(pRt.pAgentCodeIn, pRt.pTicketType, pRt.pTicketNo, pRt.pTicketClass, pRt.pTicketStaus, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -167,7 +165,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptHotelCheckInResult[] GetRptHotelCheckIn(GetRptHotelCheckInRt pRt, ref string pMsg) {
             GetRptHotelCheckInResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptHotelCheckIn(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pDebitCounterRegion, pRt.pHotelName, pRt.pAgencyRoom, pRt.pCheckInStatus, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -182,7 +180,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         public GetRptVoucherResult[] GetRptVoucher(GetRptVoucherRt pRt, ref string pMsg) {
             GetRptVoucherResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptVoucher(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pVoucherType, pRt.pVoucherStatus, pRt.pVoucherNo, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
                 }
@@ -194,39 +192,19 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             return list;
         }
 
-        #region CRM场馆日志报表 
-        public GetRptCounterLogResult[] GetRpteCounterLog(GetRpteCounterLogRt pRt, ref string pMsg) {
+        public GetRptCounterLogResult[] GetRpteCounterLog(GetRptCounterLogRt pRt, ref string pMsg) {
             GetRptCounterLogResult[] list = null;
             try {
-                using (var dc = this.ReportReadOnlyDataContext) {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptCounterLog(pRt.pCounterRid, pRt.pFromDt, pRt.pToDt, pRt.pType, pRt.bLangCd).ToArray();
                 }
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRpteCounterLog", e);
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptCounterLog", e);
             }
 
             return list;
         }
-
-        public GetRptVehicleUnqualifiedResult[] GetRptVehicleUnqualified(GetRpteCounterLogRt pRt, ref string pMsg) {
-            GetRptVehicleUnqualifiedResult[] list = null;
-            try {
-                using (var dc = this.ReportReadOnlyDataContext) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRptVehicleUnqualified(pRt.pFromDt, pRt.pToDt).ToArray();
-                }
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptVehicleUnqualified", e);
-            }
-
-            return list;
-        }
-
-        #endregion
-
-
     }
 }

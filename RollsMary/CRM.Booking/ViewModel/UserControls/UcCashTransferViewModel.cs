@@ -7,6 +7,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.UserControls {
@@ -79,7 +80,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         #endregion EVENTS
 
         #region ASYNC CALLS
-        public async void LoadData() {
+        public async Task LoadData() {
             IsBusy = true;
             try {
                 GetCashTransferLst_UserControlRt _rt = new GetCashTransferLst_UserControlRt() {

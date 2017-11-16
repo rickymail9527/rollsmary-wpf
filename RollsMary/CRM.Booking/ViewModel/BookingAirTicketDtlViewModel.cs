@@ -12,7 +12,6 @@ using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
-using CRM.Share.View.UserControls;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel.UserControls;
@@ -1187,7 +1186,7 @@ namespace CRM.Booking.ViewModel {
                                 #endregion Booking Related Expenses Transaction
 
                                 UcCashTransferVM.BookingRid = BookingAirTicketResultData.wBookingRid;
-                                UcCashTransferVM.LoadData();
+                                await UcCashTransferVM.LoadData();
                             }
 
                             // SMS - Keep the original value
@@ -1244,7 +1243,7 @@ namespace CRM.Booking.ViewModel {
                             #endregion Booking Related Expenses Transaction
 
                             UcCashTransferVM.BookingRid = BookingAirTicketResultData.wBookingRid;
-                            UcCashTransferVM.LoadData();
+                            await UcCashTransferVM.LoadData();
                         }
 
                         // Convert to Yes / No
@@ -1905,6 +1904,7 @@ namespace CRM.Booking.ViewModel {
                                 _rec.wType = "PASSENGER";
                                 _rec.wTypeRid = __passengerRoute[0].wTypeRid;
                                 _rec.wCrtBy = _rec.wUpdBy = (long)(base.UpdateUserRid ?? 0);
+                                _rec.wExpiryDt = ExpiryDate;
                                 foreach (var old in __passengerRoute) {
                                     if (_rec.wLine == old.wLine) {
                                         _rec.RowID = old.RowID;
@@ -2014,7 +2014,7 @@ namespace CRM.Booking.ViewModel {
                         #endregion Booking Related Expenses Transaction
 
                         UcCashTransferVM.BookingRid = _rp.wBookingId;
-                        UcCashTransferVM.LoadData();
+                        await UcCashTransferVM.LoadData();
 
                         if (RemoveVoucherLstData != null && RemoveVoucherLstData.Count > 0)
                             RemoveVoucherLstData.Clear();
@@ -2060,6 +2060,7 @@ namespace CRM.Booking.ViewModel {
                             if (MessageBox.Show(Lang.Msg_AddAdditionExpConfForChangeOrder, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK))
                                 await SetAdditionalExpensesServiceCounterAsync(10000000010061);
                             __isPassengerInfoCO = false;
+                            EditedPassInfoLst = null;//不清空 会出现这种情况 有两个客户 一个可以做退款 大单save 后，没退出大单继续做另一个客户改票动作 在大单save，会弹出退款消费 
                         }
                         // Send SMS for Change Order
                         if (ChangePassengerActionLst != null && ChangePassengerActionLst.Where(x => x.wChangeActionType == "CO").Any()) {
@@ -2086,6 +2087,7 @@ namespace CRM.Booking.ViewModel {
                             if (MessageBox.Show(Lang.Msg_AddAdditionExpConfForRefund, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK))
                                 await SetAdditionalExpensesServiceCounterAsync(10000000010062);
                             __isPassengerInfoRF = false;
+                            EditedPassInfoLst = null;
                         }
                         // Send SMS for Refund
                         if (ChangePassengerActionLst != null && ChangePassengerActionLst.Where(x => x.wChangeActionType == "RF").Any()) {
@@ -2257,13 +2259,14 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void AddCashTransfer() {
+        private async void AddCashTransfer() {
             if (ActionBookingAirTicketResultData.pBookingResult.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = ActionBookingAirTicketResultData.pBookingResult.RowID, wDebitAgentCodeIn = ActionBookingAirTicketResultData.pBookingResult.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = ActionBookingAirTicketResultData.pBookingResult.RowID;
-                UcCashTransferVM.LoadData();
+                await UcCashTransferVM.LoadData();
+                ActionBookingAirTicketResultData.pBookingAirTicketResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.Msg_SaveBookingValidationMessage);
             }
@@ -2928,7 +2931,7 @@ namespace CRM.Booking.ViewModel {
             ModelBase _param = new ModelBase() { bRowID = _rec.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
             UcCashTransferVM.BookingRid = BookingResultData.RowID;
-            UcCashTransferVM.LoadData();
+            Task.Run(() => UcCashTransferVM.LoadData());
         }
 
         private void EditPassengerInfo(object pRecord) {
@@ -3194,12 +3197,16 @@ namespace CRM.Booking.ViewModel {
         private void LoadBookingDetailData() {
             if (BookingResultData != null) {
                 UcStrCounterAndAccountVM.IsEditMode = true;
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
                 UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                     BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                     BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn, BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd,
                     BookingResultData.wStaffFollwedRid, BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
 
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                 UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
                 UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
                 UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt;
@@ -3763,7 +3770,7 @@ namespace CRM.Booking.ViewModel {
                 if (ActionBookingAirTicketResultData.pBookingAirTicketResult != null && !string.IsNullOrEmpty(_param.bRefNo) && ActionBookingAirTicketResultData.pBookingAirTicketResult.wReceiptNo != _param.bRefNo)
                     ActionBookingAirTicketResultData.pBookingAirTicketResult.wReceiptNo = _param.bRefNo;
                 UcCashTransferVM.BookingRid = ActionBookingAirTicketResultData.pBookingResult.RowID;
-                UcCashTransferVM.LoadData();
+                Task.Run(() => UcCashTransferVM.LoadData());
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }

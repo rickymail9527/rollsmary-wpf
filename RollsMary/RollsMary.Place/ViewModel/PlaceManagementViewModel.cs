@@ -412,6 +412,17 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private RelayCommand<object> __ShowMDBossCommand;
+
+        public RelayCommand<object> ShowMDBossCommand {
+            get {
+                if (__ShowMDBossCommand == null) {
+                    __ShowMDBossCommand = new RelayCommand<object>((param) => OnShowMDBossCommand(param));
+                }
+                return __ShowMDBossCommand;
+            }
+        }
+
         public override void Run_ExportCommand() {
             OnExportCommand();
             base.Run_ExportCommand();
@@ -487,6 +498,16 @@ namespace RollsMary.Place.ViewModel {
             }
             set { Set(() => ShowTelbDet, ref __showTelbDet, value); }
         }
+
+        private string __FilterCustomerName;
+        public string FilterCustomerName {
+            get {
+                return __FilterCustomerName;
+            }
+            set { Set(() => FilterCustomerName, ref __FilterCustomerName, value); }
+        }
+
+
 
 
         private BitmapImage _wDefaultPhoto;
@@ -777,8 +798,8 @@ namespace RollsMary.Place.ViewModel {
                     pCurrCode = UcCurrCodeVM.wCurrCode,
                     pLocation = "",
                     pLocationGrp = "",
-                    pStatus = UcStatusVM.SelectedValue
-
+                    pStatus = UcStatusVM.SelectedValue,
+                    pCustomerName = FilterCustomerName
 
                 };
 
@@ -803,7 +824,8 @@ namespace RollsMary.Place.ViewModel {
                     pDate = FilterDateTime ?? DateTime.Now,
                     pLineGrp = LoginInfo.wLineGrp,
                     pShowOffline = UcStatusVM.SelectedValue,
-                    pRowID = 0
+                    pRowID = 0,
+                    pCustomerName = this.FilterCustomerName
 
                 };
                 GetRollTranInForPlaceByCageV2Rp _u_Cage = await __repository.GetRollTranInForPlaceByCageV2(_rt_Cage);
@@ -815,6 +837,7 @@ namespace RollsMary.Place.ViewModel {
                         GetDefaultPhoto();
 
                         var _Task_LoadCustomerPhoto = Task.Run(() => __repository.GetRollTranPlaceAgentPhoto(_rt_Cage));
+
                         Task.WaitAll(_Task_LoadCustomerPhoto);
 
                         GetRollTranPlaceAgentPhotoLst = _Task_LoadCustomerPhoto.Result.wLst.ToList();
@@ -892,7 +915,8 @@ namespace RollsMary.Place.ViewModel {
 
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.txtAll,
-                        wMaxHeight = "500",
+                        //wMaxHeight = "500",
+                        wMaxHeight = "auto",
                         CustomerDataLst = GetCustomerDataLst(_u.wLst.ToList()),
                         wType = "ALL",
                         SortingList = new SortingList()
@@ -909,7 +933,8 @@ namespace RollsMary.Place.ViewModel {
                     foreach (var currCode in CurrCodeList) {
                         _lst.Add(new CustomerListItem {
                             wTitle = Share.Global.OptionLst.CurrCodeLst.Options.Where(x => x.Key == currCode).FirstOrDefault().Title,
-                            wMaxHeight = "250",
+                            //wMaxHeight = "250",
+                            wMaxHeight = "auto",
                             CustomerDataLst = GetCustomerDataLst(_u.wLst.Where(x => x.wCurrCode == currCode).ToList()),
                             wType = "CurrCode",
                             SortingList = new SortingList()
@@ -926,7 +951,7 @@ namespace RollsMary.Place.ViewModel {
                     foreach (var ProductType in ProductTypeList) {
                         _lst.Add(new CustomerListItem {
                             wTitle = Share.Global.OptionLst.ProductTypeLst.Options.Where(x => x.Key == ProductType).FirstOrDefault().Title,
-                            wMaxHeight = "250",
+                            wMaxHeight = "auto",
                             CustomerDataLst = GetCustomerDataLst(_u.wLst.Where(x => x.wProductType == ProductType).ToList()),
                             wType = "ProductType",
                             SortingList = new SortingList()
@@ -941,7 +966,7 @@ namespace RollsMary.Place.ViewModel {
 
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.global_txtCustTelB,
-                        wMaxHeight = "250",
+                        wMaxHeight = "auto",
                         CustomerDataLst = _u.wLst.Where(x => x.wPlayType == "TEL").Any() ? GetCustomerDataLst(_u.wLst.Where(x => x.wPlayType == "TEL").ToList()) : new List<CustomerDataItem>(),
                         wType = "D_TEL",
                         SortingList = new SortingList()
@@ -950,7 +975,7 @@ namespace RollsMary.Place.ViewModel {
 
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.global_txtLive,
-                        wMaxHeight = "250",
+                        wMaxHeight = "auto",
                         CustomerDataLst = _u.wLst.Where(x => x.wPlayType != "TEL").Any() ? GetCustomerDataLst(_u.wLst.Where(x => x.wPlayType != "TEL").ToList()) : new List<CustomerDataItem>(),
                         wType = "D_NOT_TEL",
                         SortingList = new SortingList()
@@ -1473,8 +1498,6 @@ namespace RollsMary.Place.ViewModel {
 
         private void OnSortingCommand(object pSortObj) {
 
-
-
             string _OrderByStr = (pSortObj as object[])[0].ToString();
 
             CustomerListItem _CustomerListItem = ((CustomerListItem)(pSortObj as object[])[1]);
@@ -1512,111 +1535,19 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void ClearSorting(string pOrderStr, SortingList pSortList) {
-            switch (pOrderStr) {
-                case "wAgentCode":
+            if (pOrderStr != "wAgentCode") pSortList.wAgentCodeDesc = true;
+            if (pOrderStr != "wCName") pSortList.wCNameDesc = true;
+            if (pOrderStr != "wNickName") pSortList.wNickNameDesc = true;
+            if (pOrderStr != "wInDateTime") pSortList.wInDateTimeDesc = true;
+            if (pOrderStr != "wCurrCode") pSortList.wCurrCodeDesc = true;
+            if (pOrderStr != "wProductType") pSortList.wProductTypeDesc = true;
+            if (pOrderStr != "wPlayType") pSortList.wPlayTypeDesc = true;
+            if (pOrderStr != "wStatus") pSortList.wStatusDesc = true;
+            if (pOrderStr != "wProductRefNo") pSortList.wProductRefNoDesc = true;
+            if (pOrderStr != "wMDBossNickName") pSortList.wMDBossNickNameDesc = true;
+            if (pOrderStr != "wMDBossCName") pSortList.wMDBossCNameDesc = true;
 
-                    pSortList.wCNameDesc = true;
-                    pSortList.wNickNameDesc = true;
-                    pSortList.wInDateTimeDesc = true;
-                    pSortList.wCurrCodeDesc = true;
-                    pSortList.wProductTypeDesc = true;
-                    pSortList.wPlayTypeDesc = true;
-                    pSortList.wStatusDesc = true;
-                    pSortList.wProductRefNoDesc = true;
-                    break;
-                case "wCName":
 
-                    pSortList.wAgentCodeDesc = true;
-                    pSortList.wNickNameDesc = true;
-                    pSortList.wInDateTimeDesc = true;
-                    pSortList.wCurrCodeDesc = true;
-                    pSortList.wProductTypeDesc = true;
-                    pSortList.wPlayTypeDesc = true;
-                    pSortList.wStatusDesc = true;
-                    pSortList.wProductRefNoDesc = true;
-                    break;
-                case "wNickName":
-
-                    pSortList.wAgentCodeDesc = true;
-                    pSortList.wCNameDesc = true;
-                    pSortList.wInDateTimeDesc = true;
-                    pSortList.wCurrCodeDesc = true;
-                    pSortList.wProductTypeDesc = true;
-                    pSortList.wPlayTypeDesc = true;
-                    pSortList.wStatusDesc = true;
-                    pSortList.wProductRefNoDesc = true;
-                    break;
-                case "wInDateTime":
-
-                    pSortList.wAgentCodeDesc = true;
-                    pSortList.wCNameDesc = true;
-                    pSortList.wNickNameDesc = true;
-                    pSortList.wCurrCodeDesc = true;
-                    pSortList.wProductTypeDesc = true;
-                    pSortList.wPlayTypeDesc = true;
-                    pSortList.wStatusDesc = true;
-                    pSortList.wProductRefNoDesc = true;
-                    break;
-                case "wCurrCode":
-
-                    pSortList.wAgentCodeDesc = true;
-                    pSortList.wCNameDesc = true;
-                    pSortList.wNickNameDesc = true;
-                    pSortList.wInDateTimeDesc = true;
-                    pSortList.wProductTypeDesc = true;
-                    pSortList.wPlayTypeDesc = true;
-                    pSortList.wStatusDesc = true;
-                    pSortList.wProductRefNoDesc = true;
-                    break;
-
-                case "wProductType":
-
-                    pSortList.wAgentCodeDesc = true;
-                    pSortList.wCNameDesc = true;
-                    pSortList.wNickNameDesc = true;
-                    pSortList.wInDateTimeDesc = true;
-                    pSortList.wCurrCodeDesc = true;
-                    pSortList.wPlayTypeDesc = true;
-                    pSortList.wStatusDesc = true;
-                    pSortList.wProductRefNoDesc = true;
-                    break;
-
-                case "wPlayType":
-
-                    pSortList.wAgentCodeDesc = true;
-                    pSortList.wCNameDesc = true;
-                    pSortList.wNickNameDesc = true;
-                    pSortList.wInDateTimeDesc = true;
-                    pSortList.wCurrCodeDesc = true;
-                    pSortList.wProductTypeDesc = true;
-                    pSortList.wStatusDesc = true;
-                    pSortList.wProductRefNoDesc = true;
-                    break;
-
-                case "wStatus":
-
-                    pSortList.wAgentCodeDesc = true;
-                    pSortList.wCNameDesc = true;
-                    pSortList.wNickNameDesc = true;
-                    pSortList.wInDateTimeDesc = true;
-                    pSortList.wCurrCodeDesc = true;
-                    pSortList.wProductTypeDesc = true;
-                    pSortList.wPlayTypeDesc = true;
-                    pSortList.wProductRefNoDesc = true;
-                    break;
-
-                case "wProductRefNo":
-
-                    pSortList.wAgentCodeDesc = true;
-                    pSortList.wCNameDesc = true;
-                    pSortList.wNickNameDesc = true;
-                    pSortList.wInDateTimeDesc = true;
-                    pSortList.wCurrCodeDesc = true;
-                    pSortList.wProductTypeDesc = true;
-                    pSortList.wPlayTypeDesc = true;
-                    pSortList.wStatusDesc = true;
-                    break;
-            }
         }
 
         private List<GetRollTranInForPlaceByCageV2Result> Sorted_GetRollTranInForPlaceByCageV2List(string pOrderStr, SortingList pSortList) {
@@ -1710,10 +1641,52 @@ namespace RollsMary.Place.ViewModel {
                     }
                     break;
 
+                case "wMDBossCName":
+
+                    pSortList.wMDBossCNameDesc = !pSortList.wMDBossCNameDesc;
+                    if (pSortList.wMDBossCNameDesc) {
+                        _list = GetRollTranInForPlaceByCageV2List.OrderByDescending(x => x.wMDBossCName).ToList();
+                    } else {
+                        _list = GetRollTranInForPlaceByCageV2List.OrderBy(x => x.wMDBossCName).ToList();
+                    }
+                    break;
+
+                case "wMDBossNickName":
+
+                    pSortList.wMDBossNickNameDesc = !pSortList.wMDBossNickNameDesc;
+                    if (pSortList.wMDBossNickNameDesc) {
+                        _list = GetRollTranInForPlaceByCageV2List.OrderByDescending(x => x.wMDBossNickName).ToList();
+                    } else {
+                        _list = GetRollTranInForPlaceByCageV2List.OrderBy(x => x.wMDBossNickName).ToList();
+                    }
+                    break;
+
+
+
 
             }
 
             return _list;
+        }
+
+        private async void OnShowMDBossCommand(object pData) {
+
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                   new Uri(
+                       "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+
+            if (((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage == null) {
+
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn });
+                if (_u.wRecordCount > 0) {
+                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
+                } else {
+
+                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = defaultImage.Source as BitmapImage;
+                }
+            }
         }
 
         private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
@@ -1932,6 +1905,24 @@ namespace RollsMary.Place.ViewModel {
             set {
                 _wProductRefNoDesc = value;
                 OnPropertyChanged("wProductRefNoDesc");
+            }
+        }
+
+        private bool _wMDBossCNameDesc = true;
+        public bool wMDBossCNameDesc {
+            get { return _wMDBossCNameDesc; }
+            set {
+                _wMDBossCNameDesc = value;
+                OnPropertyChanged("wMDBossCNameDesc");
+            }
+        }
+
+        private bool _wMDBossNickNameDesc = true;
+        public bool wMDBossNickNameDesc {
+            get { return _wMDBossNickNameDesc; }
+            set {
+                _wMDBossNickNameDesc = value;
+                OnPropertyChanged("wMDBossNickNameDesc");
             }
         }
 

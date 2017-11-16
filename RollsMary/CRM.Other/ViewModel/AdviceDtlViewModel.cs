@@ -337,7 +337,9 @@ namespace CRM.Other.ViewModel {
                         UcAgentVM.IsShowAgentRemark = false;
                         //UcAgentVM.wIsEnabled = false;
                         UcAgentVM.isVisbrdShareInt = Visibility.Collapsed;
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = AdviceResultData.wAgentCodeIn;
+                        UcAgentVM.IncludeTerminate = string.Empty;
                         //UcDateVM.wDate = AdviceResultData.wDate;
                         //UcDateVM.wTime = AdviceResultData.wDate;
 

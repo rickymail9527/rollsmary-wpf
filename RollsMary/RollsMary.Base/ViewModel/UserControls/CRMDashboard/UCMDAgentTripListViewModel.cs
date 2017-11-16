@@ -15,6 +15,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Media.Imaging;
+
 namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
     public class UCMDAgentTripListViewModel : ViewModelBase {
         public override void Cleanup() {
@@ -53,6 +54,17 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         }
 
         #region commands
+        private RelayCommand<object> __ShowMDBossCommand;
+
+        public RelayCommand<object> ShowMDBossCommand {
+            get {
+                if (__ShowMDBossCommand == null) {
+                    __ShowMDBossCommand = new RelayCommand<object>((param) => OnShowMDBossCommand(param));
+                }
+                return __ShowMDBossCommand;
+            }
+        }
+
         private RelayCommand _SearchLstCommand = null;
         public RelayCommand SearchLstCommand {
             get {
@@ -436,7 +448,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                                                          wTripType = o.wTripType,
                                                                                          wReason = o.wReason,
                                                                                          wReasonStr = o.wReasonStr,
-                                                                                         wTripDateStrForDtl = o.wTripDateStrForDtl
+                                                                                         wTripDateStrForDtl = o.wTripDateStrForDtl,
+                                                                                         wMDBossCName = o.wMDBossCName,
+                                                                                         wMDBossNickName = o.wMDBossNickName,
+                                                                                         wHasMDBoss = !string.IsNullOrEmpty(o.wMDBossCName) ? "Y" : "N",
+                                                                                         wPhotoStrokeColor = !string.IsNullOrEmpty(o.wMDBossCName) ? "#682626" : "Transparent",
+                                                                                         wMDFontColor = !string.IsNullOrEmpty(o.wMDBossCName) ? "#682626" : "#c4c4c4",
+
+
+
                                                                                      }).ToList();
                         foreach (string agentCodeIn in _agentLst) {
                             _tempTripDataLst = GetTripLstStr(_tempTripDataLst, agentCodeIn);
@@ -674,6 +694,50 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         private void onVisSearchPanelCommand() {
             VisSearchPanel = VisSearchPanel == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
         }
+
+        private async void OnShowMDBossCommand(object pData) {
+
+            var defaultImage = new System.Windows.Controls.Image {
+                Source = new BitmapImage(
+                    new Uri(
+                        "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+
+            if (((MDAgentTripDataList_Month_MDDModel)pData).wMDBossPhotoImage == null) {
+
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((MDAgentTripDataList_Month_MDDModel)pData).wAgentCodeIn });
+                if (_u.wRecordCount > 0) {
+                    ((MDAgentTripDataList_Month_MDDModel)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
+                } else {
+
+                    ((MDAgentTripDataList_Month_MDDModel)pData).wMDBossPhotoImage = defaultImage.Source as BitmapImage;
+                }
+            }
+        }
+
+        private BitmapImage LoadImage(System.Data.Linq.Binary imageBin) {
+            BitmapImage wPhoto = null;
+
+
+            if (imageBin != null) {
+                byte[] imageData = imageBin.ToArray();
+                if (imageData == null || imageData.Length == 0) return null;
+                var image = new BitmapImage();
+                using (var mem = new MemoryStream(imageData)) {
+                    mem.Position = 0;
+                    image.BeginInit();
+                    image.CreateOptions = BitmapCreateOptions.PreservePixelFormat;
+                    image.CacheOption = BitmapCacheOption.OnLoad;
+                    image.UriSource = null;
+                    image.StreamSource = mem;
+                    image.EndInit();
+                }
+                wPhoto = image;
+            }
+
+            return wPhoto;
+        }
+
 
     }
 }

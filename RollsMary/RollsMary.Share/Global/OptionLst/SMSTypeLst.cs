@@ -64,6 +64,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_DAILY_ACCOUNT.ToString(), Title = Lang.SMS_DAILY_ACCOUNT });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString(), Title = Lang.SMS_FIRST_ROLL_FOLLOW });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_WELCOME_UPAGENT_NOTICE.ToString(), Title = Lang.SMS_WELCOME_UPAGENT_NOTICE });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENT_FOLLOW_UPD.ToString(), Title = Lang.SMS_AGENT_FOLLOW_UPD });
         }
 
         public static List<Option> Options {

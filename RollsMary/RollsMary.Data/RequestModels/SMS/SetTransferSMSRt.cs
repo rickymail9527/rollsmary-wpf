@@ -155,5 +155,11 @@ namespace RollsMary.Data.RequestModels.SMS {
 
         [DataMember]
         public SMSFirstRollFollowModel pSMSFirstRollFollowModel { get; set; }
+
+        [DataMember]
+        public List<string> pOrgSMSTel { get; set; }
+
+        [DataMember]
+        public SMSAgentFollowUpdModel pSMSAgentFollowUpdModel { get; set; }
     }
 }

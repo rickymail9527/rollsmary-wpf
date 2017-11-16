@@ -17032,6 +17032,9 @@ namespace CRM.Master.MasterService {
         private string wCuisineField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDressRequireField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wHotelRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -17160,6 +17163,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wCuisineField, value) != true)) {
                     this.wCuisineField = value;
                     this.RaisePropertyChanged("wCuisine");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDressRequire {
+            get {
+                return this.wDressRequireField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDressRequireField, value) != true)) {
+                    this.wDressRequireField = value;
+                    this.RaisePropertyChanged("wDressRequire");
                 }
             }
         }
@@ -45220,6 +45236,9 @@ namespace CRM.Master.MasterService {
         private string wCuisineField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDressRequireField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wHotelRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -45370,6 +45389,19 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wCuisineField, value) != true)) {
                     this.wCuisineField = value;
                     this.RaisePropertyChanged("wCuisine");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDressRequire {
+            get {
+                return this.wDressRequireField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDressRequireField, value) != true)) {
+                    this.wDressRequireField = value;
+                    this.RaisePropertyChanged("wDressRequire");
                 }
             }
         }

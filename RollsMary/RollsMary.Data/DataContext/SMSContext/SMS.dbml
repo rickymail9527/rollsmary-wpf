@@ -365,26 +365,6 @@
       <Column Name="wTelbExpireDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSMSForeignShareTelLst" Method="GetSMSForeignShareTelLst">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetSMSForeignShareTelLstResult">
-      <Column Name="rowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wForeignTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(18)" CanBeNull="true" />
-      <Column Name="wShareCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wTelSMS" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="wIsSMSShowAllRatio" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsSMSShowAgent" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsManagement" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wAgentPortionStr" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wForeignAgent" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wCustomerCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wForeignAgentEng" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="wCustomerEName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSMSRollingCash" Method="GetSMSRollingCash">
     <Parameter Name="pRollID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetSMSRollingCashResult">
@@ -1835,16 +1815,6 @@
       <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSMSAgentAuth_BOSS" Method="GetSMSAgentAuth_BOSS">
-    <Parameter Name="pReferRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAuthIdentity" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetSMSAgentAuth_BOSSResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetCustomer_ByRowID" Method="GetCustomer_ByRowID">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetCustomer_ByRowIDResult">
@@ -2282,6 +2252,39 @@
       <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wManageLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSAgentAuth_BOSS" Method="GetSMSAgentAuth_BOSS">
+    <Parameter Name="pReferRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAuthIdentity" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetSMSAgentAuth_BOSSResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSForeignShareTelLst" Method="GetSMSForeignShareTelLst">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSForeignShareTelLstResult">
+      <Column Name="rowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wForeignTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wShareCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wIsSMSShowAllRatio" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsSMSShowAgent" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsManagement" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wAgentPortionStr" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wForeignAgent" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wForeignAgentNickName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCustomerCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wForeignAgentEng" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="wCustomerEName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

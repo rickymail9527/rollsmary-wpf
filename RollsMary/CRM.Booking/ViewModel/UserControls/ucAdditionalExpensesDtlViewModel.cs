@@ -18,6 +18,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -998,7 +999,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
-        public override void Preload() {
+        public async override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, true);
 
             AdditionalExpensesModel = new AdditionalExpensesModel();
@@ -1089,7 +1090,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 #endregion Booking Related Expenses Transaction
 
                 UcCashTransferVM.BookingRid = AdditionalExpensesModel.pAdditionalExpensesDetails.RowID;
-                UcCashTransferVM.LoadData();
+                await UcCashTransferVM.LoadData();
             }
             base.Preload();
         }
@@ -1259,13 +1260,14 @@ namespace CRM.Booking.ViewModel.UserControls {
         #endregion EVENTS
 
         #region PRIVATE FUNCTIONS
-        private void AddCashTransfer() {
+        private async void AddCashTransfer() {
             if (AdditionalExpensesModel != null && AdditionalExpensesModel.pAdditionalExpensesDetails != null && UcStrCounterAndAccountVM != null && AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid, wDebitAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid;
-                UcCashTransferVM.LoadData();
+                await UcCashTransferVM.LoadData();
+                ReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }
@@ -1443,7 +1445,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             ModelBase _param = new ModelBase() { bRowID = _rec.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
             UcCashTransferVM.BookingRid = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid;
-            UcCashTransferVM.LoadData();
+            Task.Run(() => UcCashTransferVM.LoadData());
         }
 
         private void EnableServiceCounterField() {

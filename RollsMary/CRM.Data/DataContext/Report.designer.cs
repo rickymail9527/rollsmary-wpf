@@ -204,13 +204,6 @@ namespace CRM.Data.DataContext.ReportDataContext
 			return ((ISingleResult<GetRptCounterLogResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptVehicleUnqualified")]
-		public ISingleResult<GetRptVehicleUnqualifiedResult> GetRptVehicleUnqualified([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDt)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFromDt, pToDt);
-			return ((ISingleResult<GetRptVehicleUnqualifiedResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetServiceCounter")]
 		public ISingleResult<GetServiceCounterResult> GetServiceCounter([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pDefaultHotelCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pRegion, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
@@ -8412,86 +8405,6 @@ namespace CRM.Data.DataContext.ReportDataContext
 				if ((this._wType != value))
 				{
 					this._wType = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRptVehicleUnqualifiedResult
-	{
-		
-		private System.Nullable<int> _MACAUCOMPLETED;
-		
-		private System.Nullable<int> _MACAUFAILED;
-		
-		private System.Nullable<int> _MACOMPLETED;
-		
-		private System.Nullable<int> _MAFAILED;
-		
-		public GetRptVehicleUnqualifiedResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MACAUCOMPLETED", DbType="Int")]
-		public System.Nullable<int> MACAUCOMPLETED
-		{
-			get
-			{
-				return this._MACAUCOMPLETED;
-			}
-			set
-			{
-				if ((this._MACAUCOMPLETED != value))
-				{
-					this._MACAUCOMPLETED = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MACAUFAILED", DbType="Int")]
-		public System.Nullable<int> MACAUFAILED
-		{
-			get
-			{
-				return this._MACAUFAILED;
-			}
-			set
-			{
-				if ((this._MACAUFAILED != value))
-				{
-					this._MACAUFAILED = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MACOMPLETED", DbType="Int")]
-		public System.Nullable<int> MACOMPLETED
-		{
-			get
-			{
-				return this._MACOMPLETED;
-			}
-			set
-			{
-				if ((this._MACOMPLETED != value))
-				{
-					this._MACOMPLETED = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MAFAILED", DbType="Int")]
-		public System.Nullable<int> MAFAILED
-		{
-			get
-			{
-				return this._MAFAILED;
-			}
-			set
-			{
-				if ((this._MAFAILED != value))
-				{
-					this._MAFAILED = value;
 				}
 			}
 		}

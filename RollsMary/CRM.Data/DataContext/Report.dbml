@@ -649,16 +649,6 @@
       <Column Name="wType" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptVehicleUnqualified" Method="GetRptVehicleUnqualified">
-    <Parameter Name="pFromDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDt" Type="System.DateTime" DbType="DateTime2" />
-    <ElementType Name="GetRptVehicleUnqualifiedResult">
-      <Column Name="MACAUCOMPLETED" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="MACAUFAILED" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="MACOMPLETED" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="MAFAILED" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetServiceCounter" Method="GetServiceCounter">
     <Parameter Name="pDefaultHotelCode" Type="System.String" DbType="NVarChar(20)" />
     <Parameter Name="pRegion" Type="System.String" DbType="NVarChar(20)" />

@@ -397,7 +397,8 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public Visibility VisAuthLst {
             get {
-                return (__IVRType == IVRType.CHECKING_PWD || AllowCiscoIVR == "Y") ? Visibility.Visible : Visibility.Collapsed;
+                //return (__IVRType == IVRType.CHECKING_PWD || AllowCiscoIVR == "Y") ? Visibility.Visible : Visibility.Collapsed;
+                return Visibility.Visible;
             }
         }
 

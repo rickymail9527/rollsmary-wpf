@@ -70,7 +70,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "reminder")]
         public string wReminder { get; set; }
         [JsonProperty(PropertyName = "reminderDatetime")]
-        public DateTime wReminderDt { get; set; }
+        public DateTime? wReminderDt { get; set; }
         [JsonProperty(PropertyName = "tripRowid")]
         public long wTripRid { get; set; }
         [JsonProperty(PropertyName = "requestUserId")]

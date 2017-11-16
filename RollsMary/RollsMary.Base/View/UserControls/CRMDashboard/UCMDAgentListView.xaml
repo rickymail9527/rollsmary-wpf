@@ -1,23 +1,32 @@
-﻿<local:BaseCore x:Class="RollsMary.Base.View.CRMDashboard.UCMDAgentListView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-        xmlns:ignore="http://www.ignore.com"
-        xmlns:local="clr-namespace:RollsMary.Base.View"
-        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
-        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
-        xmlns:base="clr-namespace:RollsMary.Base"
-        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
-        mc:Ignorable="d ignore"
-        d:DesignHeight="300">
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.CRMDashboard.UCMDAgentListView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:base="clr-namespace:RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    d:DesignHeight="600"
+    mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
-        <uc:UcBusyCtrl x:Key="BusyCtrl"/>
-        <Style x:Key="ListBoxItemStyle_Summary" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}" x:Key="ToolTipStyle">
+            <Setter Property="BorderBrush" Value="#682626" />
+            <Setter Property="Background" Value="#e1d3d3" />
+
+        </Style>
+        <Style
+            x:Key="ListBoxItemStyle_Summary"
+            BasedOn="{StaticResource {x:Type ListBoxItem}}"
+            TargetType="ListBoxItem">
             <Setter Property="Width" Value="Auto" />
             <Setter Property="Height" Value="Auto" />
             <Setter Property="Background" Value="Transparent" />
@@ -58,44 +67,79 @@
             <StackPanel>
                 <Border Style="{StaticResource CRMDashboardBorderStyle_ListHeader}">
                     <DockPanel LastChildFill="False">
-                        <TextBlock Text="{Binding Title}" Style="{StaticResource TextStyle_CRMDashboardListHeader}"  Margin="10,0,40,0" />
-                        <Button Style="{StaticResource ButtonStyle_Detail_CRM}" DockPanel.Dock="Right" Margin="10,0,10,0" Command="{Binding ShowDetailsCommand}"/>
-                        <Button Style="{StaticResource ButtonStyle_Filter_CRM}" DockPanel.Dock="Right" Margin="10,0,10,0" Command="{Binding VisSearchPanelCommand}"/>
+                        <TextBlock
+                            Margin="10,0,40,0"
+                            Style="{StaticResource TextStyle_CRMDashboardListHeader}"
+                            Text="{Binding Title}" />
+                        <Button
+                            Margin="10,0,10,0"
+                            Command="{Binding ShowDetailsCommand}"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource ButtonStyle_Detail_CRM}" />
+                        <Button
+                            Margin="10,0,10,0"
+                            Command="{Binding VisSearchPanelCommand}"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource ButtonStyle_Filter_CRM}" />
                     </DockPanel>
                 </Border>
-                <Border Style="{StaticResource CRMDashboardBorderStyle_Filter}"  Visibility="{Binding VisSearchPanel}" Height="Auto" >
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <local:SearchPanelV2View  DataContext="{Binding SearchPanelVM}" HorizontalAlignment="Center" />
+                <Border
+                    Height="Auto"
+                    Style="{StaticResource CRMDashboardBorderStyle_Filter}"
+                    Visibility="{Binding VisSearchPanel}">
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <local:SearchPanelV2View HorizontalAlignment="Center" DataContext="{Binding SearchPanelVM}" />
 
-                        <Button Margin="50,0,0,0" Padding="2" Command="{Binding SearchLstCommand}" MinWidth="24" VerticalAlignment="Top" Cursor="Hand"  HorizontalAlignment="Center" IsEnabled="{Binding wIsEnabled}">
-                            <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+                        <Button
+                            MinWidth="24"
+                            Margin="50,0,0,0"
+                            Padding="2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Command="{Binding SearchLstCommand}"
+                            Cursor="Hand"
+                            IsEnabled="{Binding wIsEnabled}">
+                            <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
                         </Button>
                     </StackPanel>
                 </Border>
 
-                <StackPanel Height="1" Background="#0C6ED3" Margin="5,5,5,5"/>
+                <StackPanel
+                    Height="1"
+                    Margin="5,5,5,5"
+                    Background="#0C6ED3" />
                 <AdornerDecorator>
                     <StackPanel>
 
-                        <b:ListViewEx x:Name="lvDevice" ItemsSource="{Binding DataSet_AgentLst}" Height="250" base:ListViewBehavior.HideColumns="{Binding HideColumns}" 
-                                           b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
-                                          b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                                        b:GridViewSort.DataSort="True"       
-                                        b:GridViewSort.DataDetails="MDAGENT_LST|GetMDAgentList_MDD"
-                                        b:GridViewSort.PagerObj = "{Binding ElementName=pvSysTable}"
-                                        IsSynchronizedWithCurrentItem="True"
-                                        
-                                          VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                        <b:ListViewEx
+                            x:Name="lvDevice"
+                            Height="500"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                            b:GridViewSort.DataDetails="MDAGENT_LST|GetMDAgentList_MDD"
+                            b:GridViewSort.DataSort="True"
+                            b:GridViewSort.PagerObj="{Binding ElementName=pvSysTable}"
+                            base:ListViewBehavior.HideColumns="{Binding HideColumns}"
+                            IsSynchronizedWithCurrentItem="True"
+                            ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
+                            ItemsSource="{Binding DataSet_AgentLst}">
                             <b:ListViewEx.View>
-                                <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                <GridView>
+                                    <GridView.ColumnHeaderContainerStyle>
+                                        <Style BasedOn="{StaticResource GridViewColumnHeaderStyle_CRM}" TargetType="{x:Type GridViewColumnHeader}">
+                                            <Setter Property="IsEnabled" Value="False" />
+                                        </Style>
+                                    </GridView.ColumnHeaderContainerStyle>
                                     <GridViewColumn Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
 
-                                                <Button Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                CommandParameter="{Binding}"
-                                                                Style="{StaticResource ButtonStyle_ListView_Phone}" >
-                                                </Button>
+                                                <Button
+                                                    Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}"
+                                                    Style="{StaticResource ButtonStyle_ListView_Phone}" />
 
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -118,10 +162,10 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
 
-                                                <Button Command="{Binding Path=DataContext.ContactCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                CommandParameter="{Binding}"
-                                                                Style="{StaticResource ButtonStyle_ListView_Detail}" >
-                                                </Button>
+                                                <Button
+                                                    Command="{Binding Path=DataContext.ContactCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}"
+                                                    Style="{StaticResource ButtonStyle_ListView_Detail}" />
 
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -131,11 +175,81 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
 
-                                                <Ellipse Height="35" Width="35">
-                                                    <Ellipse.Fill>
-                                                        <ImageBrush ImageSource="{Binding wPhotoImage}"/>
-                                                    </Ellipse.Fill>
-                                                </Ellipse>
+                                                <TextBlock Style="{DynamicResource FontAwesome}" Foreground="{Binding wMDFontColor}" FontSize="14" Margin="2,0,0,0" Cursor="Hand"
+                                                                                IsEnabled="{Binding wHasMDBoss, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=Y}" >
+                                                                            <Run Text="&#xf0c0;" />
+                                                                             <i:Interaction.Triggers>
+
+                                                                                <i:EventTrigger EventName="MouseEnter">
+
+                                                                                    <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowMDBossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"   CommandParameter="{Binding}"/>
+
+                                                                                </i:EventTrigger>
+
+                                                                            </i:Interaction.Triggers>
+                                                                            <TextBlock.ToolTip>
+
+                                                                        <ToolTip Style="{StaticResource  ToolTipStyle}">
+                                                                                        
+                                                                                     <Grid>
+                                                                                    <StackPanel Orientation="Horizontal">
+                                                                                        <Ellipse Height="35" Width="35" Margin="2,0,0,0" >
+                                                                                            <Ellipse.Fill>
+
+                                                                                                <ImageBrush ImageSource="{Binding wMDBossPhotoImage}"/>
+
+                                                                                            </Ellipse.Fill>
+                                                                                        </Ellipse>
+                                                                                        <StackPanel Orientation="Vertical">
+                                                                                            <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossCName}" />
+                                                                                            <StackPanel Orientation="Horizontal">
+                                                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
+                                                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickName}" />
+                                                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
+                                                                                            </StackPanel>
+                                                                                        </StackPanel>
+                                                                                    </StackPanel>
+
+                                                                                </Grid>
+                                                                            </ToolTip>
+                                                                        </TextBlock.ToolTip>
+                                                                        
+                                                                    </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+                                    <GridViewColumn Header="" Width="80">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    
+                                                    <Ellipse Width="35" Height="35"  StrokeThickness="2" Grid.Column="0" Grid.Row="0">
+                                                        <Ellipse.Stroke>
+                                                            <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
+                                                        </Ellipse.Stroke>
+                                                        <Ellipse.Fill>
+                                                            <ImageBrush ImageSource="{Binding wPhotoImage}" />
+                                                        </Ellipse.Fill>
+                                                    </Ellipse>
+
+
+                                                    <Border VerticalAlignment="Top" Margin="40,15,0,0" Visibility="{Binding wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row="0" Width="25">
+                                                        
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                <GradientStop Offset="0.5" Color="#682626" />
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                        <TextBlock Text="{x:Static lang:Lang.txtMDBossTips}" Foreground="White"  FontSize="12" />
+                                                    </Border>
+                                                </Grid>
 
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -144,17 +258,22 @@
 
 
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtLastContactDate}" b:GridViewSort.PropertyName="LastContactDate" 
-                                                    DisplayMemberBinding="{Binding wContactDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="LastContactDate"
+                                        DisplayMemberBinding="{Binding wContactDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                        Header="{x:Static lang:Lang.txtLastContactDate}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wReason}"  Width="auto">
+                                    <GridViewColumn Width="auto" Header="{x:Static lang:Lang.wReason}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel>
-                                                    <ToggleButton ToolTip="{Binding wReasonStr}" Style="{StaticResource ButtonStyle_ListView_Warning}"  
-                                                                  Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='H'}">
+                                                    <ToggleButton
+                                                        Style="{StaticResource ButtonStyle_ListView_Warning}"
+                                                        ToolTip="{Binding wReasonStr}"
+                                                        Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='H'}">
                                                         <ToggleButton.Resources>
-                                                            <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                                            <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
                                                                 <Setter Property="BorderBrush" Value="#6daded" />
                                                                 <Setter Property="Foreground" Value="#6daded" />
 
@@ -163,10 +282,12 @@
                                                     </ToggleButton>
 
 
-                                                    <ToggleButton ToolTip="{Binding wReasonStr}" Style="{StaticResource ButtonStyle_ListView_Bell}"  
-                                                            Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='L'}">
+                                                    <ToggleButton
+                                                        Style="{StaticResource ButtonStyle_ListView_Bell}"
+                                                        ToolTip="{Binding wReasonStr}"
+                                                        Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='L'}">
                                                         <ToggleButton.Resources>
-                                                            <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                                            <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
                                                                 <Setter Property="BorderBrush" Value="#6daded" />
                                                                 <Setter Property="Foreground" Value="#6daded" />
 
@@ -180,151 +301,297 @@
 
                                     </GridViewColumn>
 
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="AgentCode"
+                                        CellTemplate="{StaticResource Template_AgentCode}"
+                                        Header="{x:Static lang:Lang.wAgentCode}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" b:GridViewSort.PropertyName="AgentCode" 
-                                                    CellTemplate="{StaticResource Template_AgentCode}" Width="auto"/>
-
-                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentName}" b:GridViewSort.PropertyName="CName" 
-                                                    DisplayMemberBinding="{Binding wCName}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CName"
+                                        DisplayMemberBinding="{Binding wCName}"
+                                        Header="{x:Static lang:Lang.wAgentName}" />
                                     
-                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentType}" b:GridViewSort.PropertyName="AgentType" 
-                                                    DisplayMemberBinding="{Binding wAgentType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Width="auto"/>
-                                    
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtPlace}" b:GridViewSort.PropertyName="Place" 
-                                                    DisplayMemberBinding="{Binding wPlace}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="wNickName"
+                                        DisplayMemberBinding="{Binding wNickName}"
+                                        Header="{x:Static lang:Lang.wNickName}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtLanguage}" b:GridViewSort.PropertyName="Lang" 
-                                                    DisplayMemberBinding="{Binding wLang1,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:LangOpLst.Options}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="AgentType"
+                                        DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}"
+                                        Header="{x:Static lang:Lang.wAgentType}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wSex}" b:GridViewSort.PropertyName="Sex" 
-                                                    DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="Place"
+                                        DisplayMemberBinding="{Binding wPlace}"
+                                        Header="{x:Static lang:Lang.txtPlace}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtYearMth}" b:GridViewSort.PropertyName="InOutPeriod" 
-                                                    DisplayMemberBinding="{Binding wInOutPeriod}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="Lang"
+                                        DisplayMemberBinding="{Binding wLang1, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LangOpLst.Options}}"
+                                        Header="{x:Static lang:Lang.global_txtLanguage}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wAgentCreateDate}" b:GridViewSort.PropertyName="CreateDate"
-                                                    DisplayMemberBinding="{Binding wCreateDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CreateDate"
+                                        DisplayMemberBinding="{Binding wCreateDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                        Header="{x:Static lang:Lang.wAgentCreateDate}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wBirthDate}" b:GridViewSort.PropertyName="BirthDate"
-                                                    DisplayMemberBinding="{Binding wBirthDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="BirthDate"
+                                        DisplayMemberBinding="{Binding wBirthDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                        Header="{x:Static lang:Lang.wBirthDate}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtAge}" b:GridViewSort.PropertyName="Age"
-                                                    DisplayMemberBinding="{Binding wAge}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="Sex"
+                                        DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}"
+                                        Header="{x:Static lang:Lang.wSex}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingCurrMonth}" b:GridViewSort.PropertyName="Rolling"
-                                                    DisplayMemberBinding="{Binding wCurrTtlRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="Age"
+                                        DisplayMemberBinding="{Binding wAge}"
+                                        Header="{x:Static lang:Lang.txtAge}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingLastMonth}" b:GridViewSort.PropertyName="Rolling_last"
-                                                    DisplayMemberBinding="{Binding wTtlRolling_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="InOutPeriod"
+                                        DisplayMemberBinding="{Binding wInOutPeriod}"
+                                        Header="{x:Static lang:Lang.global_txtYearMth}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingLast2Month}" b:GridViewSort.PropertyName="Rolling_last2"
-                                                    DisplayMemberBinding="{Binding wTtlRolling_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CreditDate"
+                                        DisplayMemberBinding="{Binding wCreditDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                        Header="{x:Static lang:Lang.wCreditDate}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingLast3Month}" b:GridViewSort.PropertyName="Rolling_last3"
-                                                    DisplayMemberBinding="{Binding wTtlRolling_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CreditAmt"
+                                        DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtCashType_Credit}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCreditRollingRatio}" b:GridViewSort.PropertyName="CreditRollingRatio"
-                                                    DisplayMemberBinding="{Binding wCreditRollingRatio, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CapitalAmt"
+                                        DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtSO}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCashRollingCurrMonth}" b:GridViewSort.PropertyName="CurrTtlRolling_C"
-                                                    DisplayMemberBinding="{Binding wCurrTtlRolling_C, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="ForeignCapitalAmt"
+                                        DisplayMemberBinding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtCapitalTranC}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtMRollingCurrMonth}" b:GridViewSort.PropertyName="CurrTtlRolling_M"
-                                                    DisplayMemberBinding="{Binding wCurrTtlRolling_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="StoreCashChip"
+                                        DisplayMemberBinding="{Binding wStoreCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtAgentChipTranTypeB_10k}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCNYRollingCurrMonth}" b:GridViewSort.PropertyName="CurrTtlRolling_CNY"
-                                                    DisplayMemberBinding="{Binding wCurrTtlRolling_CNY, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="120"
+                                        b:GridViewSort.PropertyName="MthInterestAmt"
+                                        DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtCreditTypeMonRate}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtOPRollingCurrMonth}" b:GridViewSort.PropertyName="Rolling_OP"
-                                                    DisplayMemberBinding="{Binding wRolling_OP, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="MasterCasinoCreditAmt"
+                                        DisplayMemberBinding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.global_txtCasinoCreditAmt}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtForeignAreaRollingCurrMonth}" b:GridViewSort.PropertyName="CurrTtlRolling_NonMac"
-                                                    DisplayMemberBinding="{Binding wCurrTtlRolling_NonMac, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="HighRollingKey"
+                                        DisplayMemberBinding="{Binding wHighRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtMaxCustCapital}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtOverseaRollingCurrMonth}" b:GridViewSort.PropertyName="CurrForeign"
-                                                    DisplayMemberBinding="{Binding wCurrForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CreditRollingRatio"
+                                        DisplayMemberBinding="{Binding wCreditRollingRatio, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtCreditRollingRatio}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtTelbRollingCurrMonth}" b:GridViewSort.PropertyName="CurrTtlRollingTel"
-                                                    DisplayMemberBinding="{Binding wCurrTtlRollingTel, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="IOUPenalty"
+                                        DisplayMemberBinding="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtTotalInterestM}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossCurrMonth}" b:GridViewSort.PropertyName="CurrTtlWinLoss"
-                                                    DisplayMemberBinding="{Binding wCurrTtlWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="HoldChipAmt"
+                                        DisplayMemberBinding="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.wHoldChipAmt_10k}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossLastMonth}" b:GridViewSort.PropertyName="TtlWinLoss_last"
-                                                    DisplayMemberBinding="{Binding wTtlWinLoss_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TTLOutstanding"
+                                        DisplayMemberBinding="{Binding wTTLOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtCredited_10k}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossLast2Month}" b:GridViewSort.PropertyName="TtlWinLoss_last2"
-                                                    DisplayMemberBinding="{Binding wTtlWinLoss_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TTLOutstanding_M"
+                                        DisplayMemberBinding="{Binding wTTLOutstanding_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.wRealOutstanding_M}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtWinLossLast3Month}" b:GridViewSort.PropertyName="TtlWinLoss_last3"
-                                                    DisplayMemberBinding="{Binding wTtlWinLoss_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TTLOutstanding_F"
+                                        DisplayMemberBinding="{Binding wTTLOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.wRealOutstanding_F}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtMaxCustCapital}" b:GridViewSort.PropertyName="HighRollingKey"
-                                                    DisplayMemberBinding="{Binding wHighRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TTLOutstanding_Y"
+                                        DisplayMemberBinding="{Binding wTTLOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.wRealOutstanding_Y}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCashType_Credit}" b:GridViewSort.PropertyName="CreditAmt"
-                                                    DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="PaidAmt"
+                                        DisplayMemberBinding="{Binding wPaidAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtCashReturnM_10k}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtSO}" b:GridViewSort.PropertyName="CapitalAmt"
-                                                    DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TTLOutstanding_OD"
+                                        DisplayMemberBinding="{Binding wTTLOutstanding_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtTotalOverDue_10k}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCapitalTranC}" b:GridViewSort.PropertyName="ForeignCapitalAmt"
-                                                    DisplayMemberBinding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TTLOutstanding_M_OD"
+                                        DisplayMemberBinding="{Binding wTTLOutstanding_M_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtMarker_M_10k}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCreditTypeMonRate}" b:GridViewSort.PropertyName="MthInterestAmt"
-                                                    DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  Width="120" />
-                             
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TTLOutstanding_F_OD"
+                                        DisplayMemberBinding="{Binding wTTLOutstanding_F_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtOverDue_F}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtCasinoCreditAmt}" b:GridViewSort.PropertyName="MasterCasinoCreditAmt"
-                                                    DisplayMemberBinding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TTLOutstanding_Y_OD"
+                                        DisplayMemberBinding="{Binding wTTLOutstanding_Y_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtOverDue_OP}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wCreditDate}" b:GridViewSort.PropertyName="CreditDate"
-                                                    DisplayMemberBinding="{Binding wCreditDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TTLFreezeAmt"
+                                        DisplayMemberBinding="{Binding wTTLFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtCapitalTranF_10k}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCredited_10k}" b:GridViewSort.PropertyName="TTLOutstanding"
-                                                    DisplayMemberBinding="{Binding wTTLOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="Rolling"
+                                        DisplayMemberBinding="{Binding wCurrTtlRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtRollingCurrMonth}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wRealOutstanding_M}" b:GridViewSort.PropertyName="TTLOutstanding_M"
-                                                    DisplayMemberBinding="{Binding wTTLOutstanding_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="Rolling_last"
+                                        DisplayMemberBinding="{Binding wTtlRolling_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtRollingLastMonth}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wRealOutstanding_F}" b:GridViewSort.PropertyName="TTLOutstanding_F"
-                                                    DisplayMemberBinding="{Binding wTTLOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="Rolling_last2"
+                                        DisplayMemberBinding="{Binding wTtlRolling_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtRollingLast2Month}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wRealOutstanding_Y}" b:GridViewSort.PropertyName="TTLOutstanding_Y"
-                                                    DisplayMemberBinding="{Binding wTTLOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="Rolling_last3"
+                                        DisplayMemberBinding="{Binding wTtlRolling_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtRollingLast3Month}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtAgentChipTranTypeB_10k}" b:GridViewSort.PropertyName="StoreCashChip"
-                                                    DisplayMemberBinding="{Binding wStoreCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CurrTtlWinLoss"
+                                        DisplayMemberBinding="{Binding wCurrTtlWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtWinLossCurrMonth}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.wHoldChipAmt_10k}" b:GridViewSort.PropertyName="HoldChipAmt"
-                                                    DisplayMemberBinding="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TtlWinLoss_last"
+                                        DisplayMemberBinding="{Binding wTtlWinLoss_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtWinLossLastMonth}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCashReturnM_10k}" b:GridViewSort.PropertyName="PaidAmt"
-                                                    DisplayMemberBinding="{Binding wPaidAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TtlWinLoss_last2"
+                                        DisplayMemberBinding="{Binding wTtlWinLoss_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtWinLossLast2Month}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtTotalOverDue_10k}" b:GridViewSort.PropertyName="TTLOutstanding_OD"
-                                                    DisplayMemberBinding="{Binding wTTLOutstanding_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="TtlWinLoss_last3"
+                                        DisplayMemberBinding="{Binding wTtlWinLoss_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtWinLossLast3Month}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtMarker_M_10k}" b:GridViewSort.PropertyName="TTLOutstanding_M_OD"
-                                                    DisplayMemberBinding="{Binding wTTLOutstanding_M_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CurrTtlRolling_C"
+                                        DisplayMemberBinding="{Binding wCurrTtlRolling_C, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtCashRollingCurrMonth}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtOverDue_F}" b:GridViewSort.PropertyName="TTLOutstanding_F_OD"
-                                                    DisplayMemberBinding="{Binding wTTLOutstanding_F_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CurrTtlRolling_M"
+                                        DisplayMemberBinding="{Binding wCurrTtlRolling_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtMRollingCurrMonth}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtOverDue_OP}" b:GridViewSort.PropertyName="TTLOutstanding_Y_OD"
-                                                    DisplayMemberBinding="{Binding wTTLOutstanding_Y_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CurrTtlRolling_CNY"
+                                        DisplayMemberBinding="{Binding wCurrTtlRolling_CNY, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtCNYRollingCurrMonth}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCapitalTranF_10k}" b:GridViewSort.PropertyName="TTLFreezeAmt"
-                                                    DisplayMemberBinding="{Binding wTTLFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="Rolling_OP"
+                                        DisplayMemberBinding="{Binding wRolling_OP, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtOPRollingCurrMonth}" />
 
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtTotalInterestM}" b:GridViewSort.PropertyName="IOUPenalty"
-                                                    DisplayMemberBinding="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="auto"/>
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CurrTtlRolling_NonMac"
+                                        DisplayMemberBinding="{Binding wCurrTtlRolling_NonMac, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtForeignAreaRollingCurrMonth}" />
+
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CurrForeign"
+                                        DisplayMemberBinding="{Binding wCurrForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtOverseaRollingCurrMonth}" />
+
+                                    <GridViewColumn
+                                        Width="auto"
+                                        b:GridViewSort.PropertyName="CurrTtlRollingTel"
+                                        DisplayMemberBinding="{Binding wCurrTtlRollingTel, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.txtTelbRollingCurrMonth}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
 
                         <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
-                            <uc:UcPagerView x:Name="pvSysTable" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <uc:UcPagerView
+                                x:Name="pvSysTable"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                DataContext="{Binding UcPagerVM}" />
                         </Border>
                     </StackPanel>
                 </AdornerDecorator>

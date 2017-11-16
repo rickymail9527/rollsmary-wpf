@@ -304,7 +304,7 @@
     </Style>
 
     <Style x:Key="TextStyle_MDChart_TopFieldName" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontSize" Value="13" />
         <Setter Property="Margin" Value="0,5" />
         <Setter Property="Padding" Value="5,0" />
         <Setter Property="FontWeight" Value="Bold" />
@@ -313,7 +313,7 @@
         <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
     </Style>
     <Style x:Key="TextStyle_MDChart_TopFieldValue" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="25" />
+        <Setter Property="FontSize" Value="24" />
         <Setter Property="Margin" Value="0,5" />
         <Setter Property="Padding" Value="5,0" />
         <Setter Property="TextAlignment" Value="Center" />

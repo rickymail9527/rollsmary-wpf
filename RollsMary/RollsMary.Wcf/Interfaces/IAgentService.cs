@@ -1036,5 +1036,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCRMAgentSMSPreference")]
         SetCRMAgentSMSPreferenceRp SetCRMAgentSMSPreference(SetCRMAgentSMSPreferenceRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSAgentFollow")]
+        GetSMSAgentFollowRp GetSMSAgentFollow(GetSMSAgentFollowRt pRt);
     }
 }

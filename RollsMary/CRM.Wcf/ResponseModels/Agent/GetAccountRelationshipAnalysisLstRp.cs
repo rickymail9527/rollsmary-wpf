@@ -5,8 +5,8 @@ using System.Runtime.Serialization;
 namespace CRM.Wcf.ResponseModels.Agent {
 
     [DataContract]
-    public class GetAccountRelationshipAnalysisRp : BaseListRp {
+    public class GetAccountRelationshipAnalysisLstRp : BaseListRp {
         [DataMember]
-        public List<GetAccountRelationshipAnalysisResult> wLst { get; set; }
+        public List<GetAccountRelationshipAnalysisLstResult> wLst { get; set; }
     }
 }

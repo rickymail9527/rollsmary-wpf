@@ -4,11 +4,14 @@ using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel {
@@ -581,6 +584,8 @@ namespace RollsMary.Agent.ViewModel {
         private async void SaveData(bool isPrint = false) {
             IsBusy = true;
             try {
+                List<SMSAgentFollowUpdModel> _smsfollowUpdLst = new List<SMSAgentFollowUpdModel>();
+
                 foreach (var item in AgentFollowListFinal) {
                     item.wAgentCodeIn = UcAgentCodeVM.wAgentCodeIn;
                 }
@@ -597,10 +602,45 @@ namespace RollsMary.Agent.ViewModel {
                 _agentFollowInfoRt.pUpdBy = base.UpdateUserRid ?? 0;
                 _agentFollowInfoRt.bActionType = 'I';
 
+                foreach (var item in AgentFollowDtlListFinal) {
+                    var team = AgentFollowList.Concat(AgentFollowListFinal).ToList().Where(m => m.RowID == item.wAgentFollowRid).FirstOrDefault();
+
+                    if (team != null) {
+                        Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+
+                        _ADAccounts.Add(item.wUsrRid, item.wADAccount);
+
+                        if (item.RecordState == 'I') {
+                            var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                                wAgentCodeIn = team.wAgentCodeIn,
+                                wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
+                                wDateTime = DateTime.UtcNow.AddHours(8),
+                                wCompNo = LoginInfo.wCompNo,
+                                wAgentFollow = string.Format("{0}", "MD跟進人:" + team.wTeamName + "-" + item.wCName),
+                                wADAccounts = _ADAccounts
+                            };
+
+                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                        } else if (item.RecordState == 'D') {
+                            var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                                wAgentCodeIn = team.wAgentCodeIn,
+                                wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
+                                wContent = string.Empty,
+                                wAgentFollow = string.Format("{0}", "MD跟進人:" + team.wTeamName + "-" + item.wCName),
+                                wADAccounts = _ADAccounts
+                            };
+
+                            _smsfollowUpdLst.Add(_smsfollowUpd);
+                        }
+                    }
+
+                }
+
                 SetAgentFollowInfoRp _rp = await _repository.SetAgentFollowInfo(_agentFollowInfoRt);
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    await Task.Run(() => _smsfollowUpdLst.ForEach(e => SendAgentFollowUpdSMS(e)));
                     base.Run_CloseCommand();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
@@ -622,6 +662,24 @@ namespace RollsMary.Agent.ViewModel {
             AllTeamMemList = new ObservableCollection<GetTeamMemberList_AgentResult>();
             TeamMemList = new ObservableCollection<GetTeamMemberList_AgentResult>();
             NonTeamMemList = new ObservableCollection<GetTeamMemberList_AgentResult>();
+        }
+
+        private void SendAgentFollowUpdSMS(SMSAgentFollowUpdModel _model) {
+            Task.Run(async () => {
+                await Task.Delay(1);
+                List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                SetSMSModel _smsModel = new SetSMSModel();
+                _smsModel.wAgentCodeIn = _model.wAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                _smsModel.pSMSAgentFollowUpdModel = _model;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            });
+
         }
         #endregion
 

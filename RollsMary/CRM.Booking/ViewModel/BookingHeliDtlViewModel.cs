@@ -12,7 +12,6 @@ using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
-using CRM.Share.View.UserControls;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Share.Global;
@@ -1151,7 +1150,7 @@ namespace CRM.Booking.ViewModel {
                                 #endregion Booking Related Expenses Transaction
 
                                 UcCashTransferVM.BookingRid = GetHeliDetailsByPackageIdResultData.wBookingRid;
-                                UcCashTransferVM.LoadData();
+                                await UcCashTransferVM.LoadData();
                             }
                         }
                     }
@@ -1213,7 +1212,7 @@ namespace CRM.Booking.ViewModel {
                             #endregion Booking Related Expenses Transaction
 
                             UcCashTransferVM.BookingRid = BookingHeliResultData.wBookingRid;
-                            UcCashTransferVM.LoadData();
+                            await UcCashTransferVM.LoadData();
                         }
 
                         StatusName = BookingHeliResultData.wBookingStatus;
@@ -1928,7 +1927,7 @@ namespace CRM.Booking.ViewModel {
                             #endregion Booking Related Expenses Transaction
 
                             UcCashTransferVM.BookingRid = _rp.wBookingId;
-                            UcCashTransferVM.LoadData();
+                            await UcCashTransferVM.LoadData();
                         }
                         GeteVoucherRp _eVoucherLst = await Task.Factory.StartNew(() => __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingRid }));
                         if (_eVoucherLst.wRecordCount > 0) {
@@ -2123,13 +2122,17 @@ namespace CRM.Booking.ViewModel {
         #endregion ASYNC CALLS
 
         #region PRIVATE FUNCTIONS
-        private void AddCashTransfer() {
-            if (ActionBookingHelicopterResultData.pBookingResult.RowID > 0) {
-                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = ActionBookingHelicopterResultData.pBookingResult.RowID, wDebitAgentCodeIn = ActionBookingHelicopterResultData.pBookingResult.wDebitAgentCodeIn };
+        private async void AddCashTransfer() {
+            if (ActionBookingHelicopterResultData != null &&
+                ActionBookingHelicopterResultData.pBookingResult != null &&
+                UcStrCounterAndAccountVM != null &&
+                ActionBookingHelicopterResultData.pBookingResult.RowID > 0) {
+                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = ActionBookingHelicopterResultData.pBookingResult.RowID, wDebitAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = ActionBookingHelicopterResultData.pBookingResult.RowID;
-                UcCashTransferVM.LoadData();
+                await UcCashTransferVM.LoadData();
+                ActionBookingHelicopterResultData.pBookingHeliResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }
@@ -2589,8 +2592,8 @@ namespace CRM.Booking.ViewModel {
             GetCashTransferLst_UserControlResult _rec = pRecord as GetCashTransferLst_UserControlResult;
             ModelBase _param = new ModelBase() { bRowID = _rec.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
-            UcCashTransferVM.BookingRid = BookingResultData.RowID;
-            UcCashTransferVM.LoadData();
+            UcCashTransferVM.BookingRid = ActionBookingHelicopterResultData.pBookingResult.RowID;
+            Task.Run(() => UcCashTransferVM.LoadData());
         }
 
         private void EditPassengerInfo(object pRecord) {
@@ -2712,6 +2715,8 @@ namespace CRM.Booking.ViewModel {
         private void LoadBookingDetailData() {
             if (BookingResultData != null) {
                 UcStrCounterAndAccountVM.IsEditMode = true;
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
                 UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                     BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
@@ -2719,6 +2724,8 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid, BookingResultData.wStaffTelephone,
                     BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
 
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                 UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
                 UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
 
@@ -3350,14 +3357,18 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void OpenRelatedCashTransfer() {
-            if (ActionBookingHelicopterResultData.pBookingResult.RowID > 0) {
-                GetCashTransferByBookingResult _item = new GetCashTransferByBookingResult() { wOutAgentCodeIn = ActionBookingHelicopterResultData.pBookingResult.wDebitAgentCodeIn, wCrtDt = ActionBookingHelicopterResultData.pBookingResult.wDebitDt };
-                ModelBase _param = new ModelBase() { bData = _item, bFunctionCd = FunctionCd, bRowID = BookingResultData.RowID, bRefNo = "" };
+            if (UcStrCounterAndAccountVM != null &&
+                UCDebitDateVM != null &&
+                ActionBookingHelicopterResultData != null &&
+                ActionBookingHelicopterResultData.pBookingResult != null &&
+                ActionBookingHelicopterResultData.pBookingResult.RowID > 0) {
+                GetCashTransferByBookingResult _item = new GetCashTransferByBookingResult() { wOutAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount, wCrtDt = (DateTime)UCDebitDateVM.wDebitDate };
+                ModelBase _param = new ModelBase() { bData = _item, bFunctionCd = FunctionCd, bRowID = ActionBookingHelicopterResultData.pBookingResult.RowID, bRefNo = "" };
                 CreatePopup(typeof(UcRelatedCashTransferView), "", _param, true);
                 if (ActionBookingHelicopterResultData.pBookingHeliResult != null && !string.IsNullOrEmpty(_param.bRefNo) && ActionBookingHelicopterResultData.pBookingHeliResult.wReceiptNo != _param.bRefNo)
                     ActionBookingHelicopterResultData.pBookingHeliResult.wReceiptNo = _param.bRefNo;
                 UcCashTransferVM.BookingRid = ActionBookingHelicopterResultData.pBookingResult.RowID;
-                UcCashTransferVM.LoadData();
+                Task.Run(() => UcCashTransferVM.LoadData());
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }

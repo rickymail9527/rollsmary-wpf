@@ -81,7 +81,7 @@
     <Compile Include="ResponseModels\Agent\GetAccountAnalysisAgentRollingRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAccountAnalysisAgentInfoRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAccountAnalysisRp.cs" />
-    <Compile Include="ResponseModels\Agent\GetAccountRelationshipAnalysisRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAccountRelationshipAnalysisLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAuthList_ByAgentCodeInForPassengerRp.cs" />
     <Compile Include="ResponseModels\Agent\GetDownlineSettingsRp.cs" />
     <Compile Include="ResponseModels\Agent\GetUsers_ByDeptRp.cs" />
@@ -322,6 +322,7 @@
     <Compile Include="ResponseModels\Marketing\GetGiftRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetPreferenceOptionsLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetPreferenceOptionsRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetPromotionSMSAgentByAgentCodeLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetPromotionSMSAgentLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetRoomBookingDetailslRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTaskSheetLst_BaseRp.cs" />

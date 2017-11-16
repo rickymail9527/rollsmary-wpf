@@ -1,10 +1,15 @@
-﻿using RollsMary.Base.BaseService;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
 using RollsMary.Base.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel.UserControls {
     public class UcTeamMemberListViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -76,11 +81,20 @@ namespace RollsMary.Base.ViewModel.UserControls {
             base.Preload();
         }
 
+        private string _pYearMth;
+        public string pYearMth {
+            get { return _pYearMth; }
+            set {
+                Set(() => pYearMth, ref _pYearMth, value);
+
+            }
+        }
+
 
         private async void Loadata(GetMDTeamAnalysisRt pRt) {
 
             wTitle = Lang.txtMemberList;
-
+            pYearMth = pRt.pYearMth;
 
             try {
                 this.IsBusy = true;
@@ -106,8 +120,57 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         }
 
+        private ICommand __getMDTeamContact;
+        public ICommand getMDTeamContact {
+            get {
+                if (__getMDTeamContact == null)
+                    __getMDTeamContact = new RelayCommand<object>((param) => GetMDTeamContact(param));
 
+                return __getMDTeamContact;
+            }
+        }
 
+        private async void GetMDTeamContact(object pRecord) {
+            GetMDTeamAnalysisResult _pResult = ((GetMDTeamAnalysisResult)pRecord);
 
+            long? _wUsrRid = _pResult.wUsrRID;
+
+            try {
+                this.IsBusy = true;
+
+                GetMDTeamContactRt _rt = new GetMDTeamContactRt() {
+                    pUsrRid = _wUsrRid,
+                    pYearMth = pYearMth
+                };
+
+                GetMDTeamContactRp _u = await __repository.GetMDTeamContact(_rt);
+
+                if (_u.msg == "OK") {
+                    if (_u.wLst != null && _u.wRecordCount > 0) {
+
+                        wTitle = wTitle + " (" + (_u.wRecordCount - 1).ToString() + ")";
+                        //GetMDTeamContactLst = _u.wLst.ToList();
+
+                        var gridview = new GridView();
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtDateAndTime, DisplayMemberBinding = new Binding("wContactDateTime") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wContactMethod") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentContactMethodLst.Options } });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtQueryShowContent, DisplayMemberBinding = new Binding("wContactContent") });
+
+                        CreatePopup_List(new PopupListModel() {
+                            pView = gridview,
+                            pDataSet = new List<object>(_u.wLst),
+                            pTitle = Lang.txtDetailInfo
+                        });
+                    } else {
+
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
     }
 }

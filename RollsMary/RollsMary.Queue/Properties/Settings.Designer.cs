@@ -26,8 +26,19 @@ namespace RollsMary.Queue.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=V2-db01;Initial Catalog=RollsMary_Sync;Persist Security Info=True;Use" +
-            "r ID=sa;Password=781401314")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=win7-outsource;Initial Catalog=CRM;Persist Security Info=True;User ID" +
+            "=crmSA;Password=1qaz@WSX")]
+        public string CRMConnectionString {
+            get {
+                return ((string)(this["CRMConnectionString"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=win7-outsource;Initial Catalog=RollsMary_Sync;Persist Security Info=T" +
+            "rue;User ID=crmSA;Password=1qaz@WSX")]
         public string RollsMary_SyncConnectionString {
             get {
                 return ((string)(this["RollsMary_SyncConnectionString"]));
@@ -37,7 +48,8 @@ namespace RollsMary.Queue.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=V2-db01;Initial Catalog=RollsMary;User ID=sa;Password=781401314")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=win7-outsource;Initial Catalog=RollsMary;User ID=crmSA;Password=1qaz@" +
+            "WSX")]
         public string RollsMaryConnectionString {
             get {
                 return ((string)(this["RollsMaryConnectionString"]));
@@ -47,11 +59,11 @@ namespace RollsMary.Queue.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=win7-outsource;Initial Catalog=CRM;Persist Security Info=True;User ID" +
-            "=crmSA;Password=1qaz@WSX")]
-        public string CRMConnectionString {
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=" +
+            "sa;Password=781401314")]
+        public string RollsMaryConnectionString1 {
             get {
-                return ((string)(this["CRMConnectionString"]));
+                return ((string)(this["RollsMaryConnectionString1"]));
             }
         }
     }

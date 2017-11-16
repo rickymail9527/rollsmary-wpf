@@ -60,6 +60,36 @@ namespace RollsMary.Base.Model {
                 OnPropertyChanged("IsBtnShowUp");
             }
         }
+
+        private BitmapImage _wMDBossPhotoImage;
+        public BitmapImage wMDBossPhotoImage {
+            get {
+
+                return _wMDBossPhotoImage;
+            }
+            set {
+                _wMDBossPhotoImage = value;
+                OnPropertyChanged("wMDBossPhotoImage");
+            }
+        }
+
+        public string wPhotoStrokeColor { get; set; }
+
+        public string wHasMDBoss { get; set; }
+
+
+        public string wMDFontColor { get; set; }
+
+        public string wMDBossCName { get; set; }
+
+        public string wMDBossNickName { get; set; }
+
+
+
+
+
+
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         private void OnPropertyChanged(string propertyName) {
