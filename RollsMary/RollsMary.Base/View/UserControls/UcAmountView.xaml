@@ -1,19 +1,12 @@
 ﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcAmountView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-             xmlns:local="clr-namespace:RollsMary.Base.View"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-             xmlns:basebehav="clr-namespace:RollsMary.Base"
-             xmlns:sc="clr-namespace:RollsMary.Base.SystemClass"
-             xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
-             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-             mc:Ignorable="d"
-             d:DesignHeight="180" d:DesignWidth="600">
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+                xmlns:local="clr-namespace:RollsMary.Base.View"
+                xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+                xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+                xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+                xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share">
     <local:BaseCore.Resources>
         <converter:AmountConvertor x:Key="AmountConvertor" />
     </local:BaseCore.Resources>
