@@ -1,0 +1,123 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcCRMAgentTypeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:local="clr-namespace:RollsMary.Base.View"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:base="clr-namespace:RollsMary.Base"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+             xmlns:bv="clr-namespace:RollsMary.Base.View"
+             xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls"
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="360">
+    <bv:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="BusyCtrl1" />
+    </bv:BaseCore.Resources>
+    <Grid>
+        <StackPanel>
+            <!--<b:ListBoxEx ItemsSource="{Binding ShiftItemSource}" SelectedValue="{Binding wNumOfMonth}"
+                         DisplayMemberPath="Title" SelectedValuePath="Key" 
+                         Width="240" Margin="5,0,0,0" >
+            </b:ListBoxEx>-->
+            <TextBlock Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+            <AdornerDecorator>
+                <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}" Margin="0,0,0,10">
+                    <StackPanel Orientation="Vertical">
+                        <Grid Margin="0,0,0,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="360" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <StackPanel Background="#EDEDED">
+                                <Border Grid.Row="0" Grid.Column="0" Height="55" Margin="10">
+                                    <Border>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Grid>
+                                                <Rectangle HorizontalAlignment="Center" Width="{Binding wAgentCountPctBar}" Fill="#09509B" />
+                                                <StackPanel HorizontalAlignment="Right" Visibility="{Binding wAgentCountPctVis}">
+                                                    <TextBlock Text="{Binding wAgentCountPct, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                    <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid>
+                                                <Rectangle HorizontalAlignment="Center" Width="{Binding wGamblersCountPctBar}" Fill="#D34818" />
+                                                <StackPanel HorizontalAlignment="Right" Visibility="{Binding wGamblersCountPctVis}">
+                                                    <TextBlock Text="{Binding wGamblersCountPct, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                    <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding wCountPctBar}" Fill="WhiteSmoke" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+                                <Border Grid.Row="1" Grid.Column="0" Height="Auto" Margin="10,0,0,5">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                        <TextBlock Text="{x:Static lang:Lang.txtGame}" FontWeight="Bold" FontSize="22" Foreground="#09509B"/>
+                                        <TextBlock Text="{x:Static lang:Lang.txtShortFormAgent}" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="{Binding wAgentCount}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="|" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="{x:Static lang:Lang.txtShortFormPlayer}" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="{Binding wGamblersCount}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="360" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <StackPanel Background="#EDEDED">
+                                <Border Grid.Row="0" Grid.Column="0" Height="55" Margin="10">
+                                    <Border>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Grid>
+                                                <Rectangle HorizontalAlignment="Center" Width="{Binding wAgentCapitalPctBar}" Fill="#09509B" />
+                                                <StackPanel HorizontalAlignment="Right" Visibility="{Binding wAgentCapitalPctVis}">
+                                                    <TextBlock Text="{Binding wAgentCapitalPct, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                    <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid>
+                                                <Rectangle HorizontalAlignment="Center" Width="{Binding wGamblersCapitalPctBar}" Fill="#D34818" />
+                                                <StackPanel HorizontalAlignment="Right" Visibility="{Binding wGamblersCapitalPctVis}">
+                                                    <TextBlock Text="{Binding wGamblersCapitalPct, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Foreground="White" FontSize="22"/>
+                                                    <TextBlock Text="%" Foreground="White" FontSize="20" HorizontalAlignment="Right"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding wCapitalPctBar}" Fill="WhiteSmoke" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+                                <Border Grid.Row="1" Grid.Column="0" Height="Auto" Margin="10,0,0,5">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                        <TextBlock Text="{x:Static lang:Lang.txtCapital}" FontWeight="Bold" FontSize="22" Foreground="#09509B"/>
+                                        <TextBlock Text="{x:Static lang:Lang.txtShortFormAgent}" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="{Binding wAgentCapital, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="|" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="{x:Static lang:Lang.txtShortFormPlayer}" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                        <TextBlock Text="{Binding wGamblersCapital, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                           Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </AdornerDecorator>
+        </StackPanel>
+    </Grid>
+</local:BaseCore>

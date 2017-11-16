@@ -1,0 +1,3240 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Web;
+using System.Web.Http;
+using System.Linq;
+using System.Data.Linq;
+using System.Collections.Specialized;
+using AcsFabric.Data.Helper;
+using RollsMary.Data.Helpers;
+using RollsMary.WebAPI.UO.Models;
+using RollsMary.Data.Infos;
+using RollsMary.Data.Infos.WebApi;
+using RollsMary.Data.DataContext.WebApiContext;
+using RollsMary.Share.Resources;
+using RollsMary.Data.RequestModels.WebApi;
+using System.Xml.Linq;
+using Newtonsoft.Json;
+using System.IO;
+
+namespace RollsMary.WebAPI.UO.Controllers.V1 {
+
+    public class ApiUOController : ApiController {
+        WebApiInfo _webApiInfo = new WebApiInfo();
+        private string __errMsg = string.Empty;
+        private int? __errNo = 0;
+        NameValueCollection __valCollect = new NameValueCollection();
+
+        [HttpPost]
+        public string GetVersion() {
+            return "v1";
+        }
+
+        // 1.1   Get Agent Summary (戶口概況)
+        [HttpPost]
+        public AgentSummaryLst GetAgentSummary(string pData) {
+            AgentSummaryLst _rtn = new AgentSummaryLst();
+            List<AgentSummary> _list = new List<AgentSummary>();
+            bool _isValid = true;
+            try {
+                UO_AgentSummaryRt _rp = JsonConvert.DeserializeObject<UO_AgentSummaryRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+                if (_isValid) {
+                    List<UO_GetAgentSummaryResult> _resultLst = _webApiInfo.UO_GetAgentSummary(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentSummaryResult _m in _resultLst) {
+                        _list.Add(new AgentSummary() {
+                            agent_codein = _m.wAgentCodeIn,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            marker = _m.wIOU ?? 0,
+                            marker_overdue = _m.wIOUOverdue ?? 0,
+                            penalty_interest = _m.wIOUPenalty ?? 0,
+                            saving_balance = _m.wChipB ?? 0,
+                            savingbill_balance = _m.wChipI ?? 0,
+                            monthly_deposit = _m.wMthInterestAmt ?? 0,
+                            capital_deposit = _m.wCapitalAmt ?? 0,
+                            commission = _m.wComm ?? 0,
+                            rolling_self = _m.wRoll ?? 0,
+                            rolling_sub = _m.wRollDnLvl ?? 0,
+                            points_share = _m.wDrinkShare ?? 0,
+                            points_nonshare = _m.wDrinkNonShare ?? 0,
+                            points_bonus = _m.wBonusPoint ?? 0,
+                            win_loss_self = _m.wWinLoss ?? 0,
+                            win_loss_sub = _m.wWinLossDnLvl ?? 0,
+                            expense = _m.wExp ?? 0,
+                            freeze_deposit = _m.wHoldChipAmt ?? 0,
+                            freeze_marker_total = _m.wFreezeAmtTotal ?? 0,
+                            freeze_marker_self = _m.wFreezeAmt ?? 0,
+                            freeze_marker_sub = _m.wFreezeAmtUnderLine ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        //1.2   Get Agent Rolling Detail (戶口概況- 轉碼明細) 
+        //1.3   Get Agent Win Loss Detail(戶口概況-上下數明細)
+
+        [HttpPost]
+        public AgentSummaryDtlLst GetAgentSummaryDetail(string pData) {
+            AgentSummaryDtlLst _rtn = new AgentSummaryDtlLst();
+            List<AgentSummaryDtl> _list = new List<AgentSummaryDtl>();
+            bool _isValid = true;
+            try {
+
+                UO_AgentSummaryDetailRt _rp = JsonConvert.DeserializeObject<UO_AgentSummaryDetailRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.show_type)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: show_type; ";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+
+
+                if (_isValid) {
+                    List<UO_GetAgentSummaryDetailResult> _resultLst = _webApiInfo.UO_GetAgentSummaryDetail(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentSummaryDetailResult _m in _resultLst) {
+                        _list.Add(new AgentSummaryDtl() {
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            currency_name = _m.wCurrCName,
+                            amount = _m.wAmt ?? 0,
+                            date = _m.wDate
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        //1.4   Get Agent Card Balance (戶口結餘)
+        [HttpPost]
+        public AgentCardBalLst GetAgentCardBal(string pData) {
+            List<AgentCardBal> _list = new List<AgentCardBal>();
+            AgentCardBalLst _rtn = new AgentCardBalLst();
+            bool _isValid = true;
+            try {
+                UO_AgentCardBalRt _rp = JsonConvert.DeserializeObject<UO_AgentCardBalRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+
+
+
+                if (_isValid) {
+                    List<UO_GetAgentCardBalResult> _resultLst = _webApiInfo.UO_GetAgentCardBal(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentCardBalResult _m in _resultLst) {
+                        _list.Add(new AgentCardBal() {
+                            saving_balance = _m.wStoreCashChipBal
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 1.5   Get Agent Saving Details (戶口存咭明細)
+        [HttpPost]
+        public AgentSavingDetailLst GetAgentSavingDetail(string pData) {
+            AgentSavingDetailLst _rtn = new AgentSavingDetailLst();
+            List<AgentSavingDetail> _list = new List<AgentSavingDetail>();
+            bool _isValid = true;
+            try {
+                UO_AgentSavingDetailRt _rp = JsonConvert.DeserializeObject<UO_AgentSavingDetailRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+
+                if (_isValid) {
+                    List<UO_GetAgentSavingDetailResult> _resultLst = _webApiInfo.UO_GetAgentSavingDetail(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentSavingDetailResult _m in _resultLst) {
+                        _list.Add(new AgentSavingDetail() {
+                            depositor_name = _m.wDepositorCName,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            process_type_TT = _m.wActionCode_TT,
+                            process_time = _m.wCurDateTime,
+                            process_type = _m.wAction,
+                            deposit_type_code_TT = _m.wStoreTypeCode_TT,
+                            deposit_type_code = _m.wStoreTypeCode,
+                            deposit_type = _m.wStoreDesc,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            amount = _m.wCashChip ?? 0,
+                            balance = _m.wGrpTotAmt_Cash ?? 0,
+                            update_by_name = _m.wUpdByCName,
+                            remark = _m.wRemark
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 1.6   Get Agent Expense Detail (戶口消費明細)
+        [HttpPost]
+        public AgentExpenseDetailLst GetAgentExpenseDetail(string pData) {
+            AgentExpenseDetailLst _rtn = new AgentExpenseDetailLst();
+            List<AgentExpenseDetail> _list = new List<AgentExpenseDetail>();
+            bool _isValid = true;
+            try {
+                UO_AgentExpenseDetailRt _rp = JsonConvert.DeserializeObject<UO_AgentExpenseDetailRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+
+
+                if (_isValid) {
+                    List<UO_GetAgentExpenseDetailResult> _resultLst = _webApiInfo.UO_GetAgentExpenseDetail(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentExpenseDetailResult _m in _resultLst) {
+                        _list.Add(new AgentExpenseDetail() {
+                            process_time = _m.wCurDateTime,
+                            customer_Name = _m.wCustName,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            voucher_no = _m.wVoucherNo,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            amount = _m.wAmount ?? 0,
+                            expense_type_code_TT = _m.wExpTypeCode_TT,
+                            expense_type_code = _m.wExpTypeCode,
+                            expense_type = _m.wExpTypeDesc,
+                            shop_name = _m.wShopName,
+                            bonus_point_type_TT = _m.wBonusPtType_TT,
+                            bonus_point_type = _m.wBonusPtType ?? 0,
+                            cage_code_in_TT = _m.wCageCodeIn_TT,
+                            cage_code_in = _m.wCageCodeIn,
+                            cage_name = _m.wCageCName
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        // 1.7  Get Agent Current Month Detail Summary (本月積分明細)
+        [HttpPost]
+        public AgentPointDtlByMthLst GetAgentPointDtlByMth(string pData) {
+            AgentPointDtlByMthLst _rtn = new AgentPointDtlByMthLst();
+            List<AgentPointDtlByMth> _list = new List<AgentPointDtlByMth>();
+            bool _isValid = true;
+            try {
+                UO_AgentPointDtlByMthRt _rp = JsonConvert.DeserializeObject<UO_AgentPointDtlByMthRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    } else if (String.IsNullOrEmpty(_rp.currency_code)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: currency_code; ";
+                        _isValid = false;
+                    } else if (_rp.points_type > 1) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Invalid parameter: points_type; ";
+                        _isValid = false;
+                    }
+
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+
+
+                if (_isValid) {
+
+                    List<UO_GetAgentPointDtlByMthResult> _resultLst = _webApiInfo.UO_GetAgentPointDtlByMth(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentPointDtlByMthResult _m in _resultLst) {
+                        _list.Add(new AgentPointDtlByMth() {
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_code = _m.wAgentCode,
+                            agent_Name = _m.wAgentCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            point_amount = _m.wDrinkAmt ?? 0,
+                            rolling_amount = _m.wRollAmt ?? 0
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        // 1.8 Get Agent B/F Point Detail Summary   累計積分狀況明細 
+        [HttpPost]
+        public AgentBFSummaryPointLst GetAgentBFPointSummary(string pData) {
+            AgentBFSummaryPointLst _rtn = new AgentBFSummaryPointLst();
+            List<AgentBFSummaryPoint> _list = new List<AgentBFSummaryPoint>();
+            bool _isValid = true;
+            try {
+                UO_AgentBFSummaryRt _rp = JsonConvert.DeserializeObject<UO_AgentBFSummaryRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    } else if (String.IsNullOrEmpty(_rp.currency_code)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: currency_code; ";
+                        _isValid = false;
+                    } else if (_rp.points_type > 1) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Invalid parameter: points_type; ";
+                        _isValid = false;
+                    } else if (String.IsNullOrEmpty(_rp.expiry_type)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Invalid parameter: expiry_type; ";
+                        _isValid = false;
+                    }
+                    _rp.item_type = "DRINK";
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+
+                }
+
+
+                if (_isValid) {
+
+                    List<UO_GetAgentBFSummaryResult> _resultLst = _webApiInfo.UO_GetAgentBFSummary(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentBFSummaryResult _m in _resultLst) {
+                        _list.Add(new AgentBFSummaryPoint() {
+                            period = _m.wYearMth,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            point_amount = _m.wBal ?? 0,
+                            expiry_yearmth = _m.wExpirePeriod,
+                            cage_code_in_TT = _m.wCageCodeIn_TT,
+                            cage_code_in = _m.wCageCodeIn,
+                            cage_name = _m.wCageCName
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+        // 1.9  Get Agent B/F Expense Detail Summary 欠前消費明細 
+        [HttpPost]
+        public AgentBFSummaryExpLst GetAgentBFExpenseSummary(string pData) {
+            AgentBFSummaryExpLst _rtn = new AgentBFSummaryExpLst();
+            List<AgentBFSummaryExp> _list = new List<AgentBFSummaryExp>();
+            bool _isValid = true;
+            try {
+                UO_AgentBFSummaryRt _rp = JsonConvert.DeserializeObject<UO_AgentBFSummaryRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    } else if (String.IsNullOrEmpty(_rp.currency_code)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: currency_code; ";
+                        _isValid = false;
+                    } else if (_rp.points_type > 1) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Invalid parameter: points_type; ";
+                        _isValid = false;
+                    }
+                    _rp.item_type = "BFEXP";
+                    _rp.expiry_type = "";
+
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+
+
+                if (_isValid) {
+                    List<UO_GetAgentBFSummaryResult> _resultLst = _webApiInfo.UO_GetAgentBFSummary(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentBFSummaryResult _m in _resultLst) {
+                        _list.Add(new AgentBFSummaryExp() {
+                            period = _m.wYearMth,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            amount = _m.wBal ?? 0,
+                            cage_code_in_TT = _m.wCageCodeIn_TT,
+                            cage_code_in = _m.wCageCodeIn,
+                            cage_name = _m.wCageCName
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+        // 1.10   Get Agent Point Summary (積分概況)
+        [HttpPost]
+        public AgentPointLst GetAgentPoint(string pData) {
+            AgentPointLst _rtn = new AgentPointLst();
+            List<AgentPoint> _list = new List<AgentPoint>();
+            bool _isValid = true;
+            try {
+                UO_AgentPointRt _rp = JsonConvert.DeserializeObject<UO_AgentPointRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+                if (_isValid) {
+
+                    List<UO_GetAgentPointResult> _resultLst = _webApiInfo.UO_GetAgentPoint(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentPointResult _m in _resultLst) {
+                        _list.Add(new AgentPoint() {
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            share_netpoint = _m.wShareNetPoint ?? 0,
+                            share_point = _m.wSharePoint ?? 0,
+                            share_current_exp = _m.wShareCurrentExp ?? 0,
+                            share_bfexp = _m.wShareBFExp ?? 0,
+                            nonshare_netpoint = _m.wNonShareNetPoint ?? 0,
+                            nonshare_point = _m.wNonSharePoint ?? 0,
+                            nonshare_current_exp = _m.wNonShareCurrentExp ?? 0,
+                            nonshare_bfexp = _m.wNonShareBFExp ?? 0
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        // 1.11 Get Deposit Detail 凍結存款明細
+        [HttpPost]
+        public FreezeDepositDtlLst GetFreezeDepositDtl(string pData) {
+            FreezeDepositDtlLst _rtn = new FreezeDepositDtlLst();
+            List<FreezeDepositDtl> _list = new List<FreezeDepositDtl>();
+            bool _isValid = true;
+            try {
+                UO_GetFreezeDepositDtlRt _rp = JsonConvert.DeserializeObject<UO_GetFreezeDepositDtlRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+
+                    List<UO_GetFreezeDepositDtlResult> _resultLst = _webApiInfo.UO_GetFreezeDepositDtl(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetFreezeDepositDtlResult _m in _resultLst) {
+                        _list.Add(new FreezeDepositDtl() {
+                            process_type_TT = _m.wAction_TT,
+                            process_type = _m.wAction,
+                            process_time = _m.wCurDateTime,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            depositor = _m.wDepositor,
+                            reference_no = _m.wRefNo,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            freeze_deposit = _m.wHoldChipAmt ?? 0,
+                            remark = _m.wRemark
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+
+        // 2.1   Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
+        [HttpPost]
+        public ShareRollingRankLst GetShareRollingRank(string pData) {
+            ShareRollingRankLst _rtn = new ShareRollingRankLst();
+            List<ShareRollingRank> _list = new List<ShareRollingRank>();
+            bool _isValid = true;
+            try {
+
+                UO_ShareRollingRankRt _rp = JsonConvert.DeserializeObject<UO_ShareRollingRankRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.period)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: period; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetShareRollingRankResult> _resultLst = _webApiInfo.UO_GetShareRollingRank(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetShareRollingRankResult _m in _resultLst) {
+                        _list.Add(new ShareRollingRank() {
+                            rank = _m.wRank ?? 0,
+                            share_group_TT = _m.wShareGrp_TT,
+                            share_group = _m.wShareGrpName,
+                            share_name = _m.wShareCName,
+                            rolling = _m.wRoll ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 2.2   Get Agent Dashboard Top5 Rolling (戶口簡報-五大下線轉碼)
+        [HttpPost]
+        public AgentRollingRankLst GetAgentRollingRank(string pData) {
+            AgentRollingRankLst _rtn = new AgentRollingRankLst();
+            List<AgentRollingRank> _list = new List<AgentRollingRank>();
+            bool _isValid = true;
+            try {
+
+                UO_AgentRollingRankRt _rp = JsonConvert.DeserializeObject<UO_AgentRollingRankRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.period)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: period; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetAgentRollingRankResult> _resultLst = _webApiInfo.UO_GetAgentRollingRank(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentRollingRankResult _m in _resultLst) {
+                        _list.Add(new AgentRollingRank() {
+                            rank = _m.wRank ?? 0,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            rolling = _m.wRoll ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 2.3   Get Agent Dashboard Top5 Active (戶口簡報-五大最活躍戶口)
+        [HttpPost]
+        public AgentCheckInRankLst GetAgentActiveRank(string pData) {
+            AgentCheckInRankLst _rtn = new AgentCheckInRankLst();
+            List<AgentCheckInRank> _list = new List<AgentCheckInRank>();
+            bool _isValid = true;
+            try {
+
+                UO_AgentActiveRankRt _rp = JsonConvert.DeserializeObject<UO_AgentActiveRankRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.period)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: period; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetAgentActiveRankResult> _resultLst = _webApiInfo.UO_GetAgentActiveRank(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentActiveRankResult _m in _resultLst) {
+                        _list.Add(new AgentCheckInRank() {
+                            rank = _m.wRank ?? 0,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            checkin_count = _m.wCheckInCnt ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 2.4   Get Agent Dashboard Top5 Win / Loss (戶口簡報-五大下線贏/輸)
+        [HttpPost]
+        public AgentWinlossRankLst GetAgentWinlossRank(string pData) {
+            AgentWinlossRankLst _rtn = new AgentWinlossRankLst();
+            List<AgentWinlossRank> _list = new List<AgentWinlossRank>();
+            bool _isValid = true;
+            try {
+
+                UO_AgentWinLossRankRt _rp = JsonConvert.DeserializeObject<UO_AgentWinLossRankRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.period)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: period; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetAgentWinLossRankResult> _resultLst = _webApiInfo.UO_GetAgentWinLossRank(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentWinLossRankResult _m in _resultLst) {
+                        _list.Add(new AgentWinlossRank() {
+                            rank = _m.wRank ?? 0,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            win_loss = _m.wWinLoss ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 2.5   Get Agent Dashboard Top5 Marker (戶口簡報-五大下線貸款)
+        [HttpPost]
+        public AgentIOURankLst GetAgentMarkerRank(string pData) {
+            AgentIOURankLst _rtn = new AgentIOURankLst();
+            List<AgentIOURank> _list = new List<AgentIOURank>();
+            bool _isValid = true;
+            try {
+
+                UO_AgentMarkerRankRt _rp = JsonConvert.DeserializeObject<UO_AgentMarkerRankRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.period)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: period; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetAgentMarkerRankResult> _resultLst = _webApiInfo.UO_GetAgentMarkerRank(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentMarkerRankResult _m in _resultLst) {
+                        _list.Add(new AgentIOURank() {
+                            rank = _m.wRank ?? 0,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            marker = _m.wIOU ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 3.1   Get Agent In House Summary (戶口動態)
+        [HttpPost]
+        public AgentSummaryPlaceLst GetAgentInHouseSummary(string pData) {
+            AgentSummaryPlaceLst _rtn = new AgentSummaryPlaceLst();
+            List<AgentSummaryPlace> _list = new List<AgentSummaryPlace>();
+
+            bool _isValid = true;
+            try {
+                UO_AgentInHouseSummaryRt _rp = JsonConvert.DeserializeObject<UO_AgentInHouseSummaryRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (_rp.date == null && _rp.company_no == 0) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: either date or company_no must have value; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    bool _firstOrDefault = false;
+                    List<RollingCageTotalLst> _rollingCageTotal = new List<RollingCageTotalLst>();
+                    List<UO_GetAgentInHouseSummaryResult> _resultLst = _webApiInfo.UO_GetAgentInHouseSummary(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0 || _resultLst.Where(q => q.wCompNo > 0).Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    if (_firstOrDefault == false) {
+                        _firstOrDefault = true;
+                        _rtn.num_customer_in = _resultLst.Where(q => q.wCompNo > 0).FirstOrDefault().wCustomer_In ?? 0;
+                        _rtn.num_customer_out = _resultLst.Where(q => q.wCompNo > 0).FirstOrDefault().wCustomer_Out ?? 0;
+                        _rtn.num_customer_total = _resultLst.Where(q => q.wCompNo > 0).FirstOrDefault().wCustomer_Total ?? 0;
+                    }
+                    /*
+                    var _grpResult= from p in _resultLst
+                          group p by new { p.wCurrCode} into g
+                          select new { wCurrCode = g.Key.wCurrCode, wRolling = g.Sum(p => p.wRoll)};
+                    foreach (var _m in _grpResult.Where(q=>q.wRolling!=0).OrderBy(q=>q.wCurrCode)) {
+                        //if ((decimal)_m.wRolling != 0) {
+                            _rollingCageTotal.Add(new RollingCageTotalLst() {
+                                currency_code = _m.wCurrCode,
+                                rolling = (decimal)_m.wRolling 
+                            });
+                        //}
+                    }
+                    */
+                    foreach (UO_GetAgentInHouseSummaryResult _m in _resultLst.Where(q => q.wCompNo == 0 && q.RowID == 0)) {
+                        _rollingCageTotal.Add(new RollingCageTotalLst() {
+                            currency_code = _m.wCurrCode,
+                            rolling = (decimal)_m.wRoll
+                        });
+                    }
+                    _rtn.rolling_cage_total = _rollingCageTotal;
+
+                    foreach (UO_GetAgentInHouseSummaryResult _m in _resultLst.Where(q => q.wCompNo > 0)) {
+                        List<CustWinLossRemarkLst> _remarklist = new List<CustWinLossRemarkLst>();
+                        List<UO_GetAgentInHouseSummaryRemarkResult> _resultRemarkLst = _webApiInfo.UO_GetAgentInHouseSummaryRemark(_m.RowID, _rp.date, ref __errMsg);
+
+
+
+                        foreach (UO_GetAgentInHouseSummaryRemarkResult _r in _resultRemarkLst) {
+                            _remarklist.Add(new CustWinLossRemarkLst() {
+                                datetime = _r.wDateTime,
+                                type = _r.wActionType,
+                                remark = _r.wRemark
+                            });
+                        }
+                        _list.Add(new AgentSummaryPlace() {
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            customer_name = _m.wCustCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            currency_name = _m.wCurrCName,
+                            win_loss = _m.wWinLoss ?? 0,
+                            rolling = _m.wRoll ?? 0,
+                            checkin_time = _m.wInDateTime,
+                            exit_time = _m.wOutDateTime,
+                            is_bplay = _m.wIsBPlay,
+                            is_telebet = _m.wIsTelebet,
+                            is_operate = _m.wIsOperate,
+                            capital_remark = _remarklist,             // _m.wCapitalRemark
+                            customer_count = _m.wCustomerCount ?? 0,
+                            cage_code_in_TT = _m.wCageCodeIn_TT,
+                            cage_code_in = _m.wCageCodeIn,
+                            cage_name = _m.wCageCName
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 3.2   Get Agent In House Summary (戶口動態 - ALL)
+        [HttpPost]
+        public AgentSummaryPlaceByCageLst GetAgentInHouseSummaryByCage(string pData) {
+            AgentSummaryPlaceByCageLst _rtn = new AgentSummaryPlaceByCageLst();
+            List<AgentSummaryPlaceByCage> _list = new List<AgentSummaryPlaceByCage>();
+            bool _isValid = true;
+            try {
+                UO_AgentInHouseSummaryByCageRt _rp = JsonConvert.DeserializeObject<UO_AgentInHouseSummaryByCageRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetAgentInHouseSummaryByCageResult> _resultLst = _webApiInfo.UO_GetAgentInHouseSummaryByCage(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentInHouseSummaryByCageResult _m in _resultLst) {
+                        _list.Add(new AgentSummaryPlaceByCage() {
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            rolling = _m.wRollingAmount ?? 0,
+                            cage_code_in_TT = _m.wCageCodeIn_TT,
+                            cage_code_in = _m.wCageCodeIn,
+                            cage_name = _m.wCageCName
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 4.1   Get Agent Marker Summary (貸款批額)
+        [HttpPost]
+        public AgentSummaryIOULst GetAgentMakerSummary(string pData) {
+            AgentSummaryIOULst _rtn = new AgentSummaryIOULst();
+            List<AgentSummaryIOU> _list = new List<AgentSummaryIOU>();
+            bool _isValid = true;
+            try {
+
+                UO_AgentMarkerSummaryRt _rp = JsonConvert.DeserializeObject<UO_AgentMarkerSummaryRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+
+                    List<UO_GetAgentMarkerSummaryResult> _resultLst = _webApiInfo.UO_GetAgentMarkerSummary(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentMarkerSummaryResult _m in _resultLst) {
+                        _list.Add(new AgentSummaryIOU() {
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            credit_total = (_m.wCreditTotal ?? 0),
+                            // credit_total = (_m.wCredit ?? 0) + (_m.wCreditO ?? 0) + (_m.wCreditF ?? 0),                   
+                            credit = _m.wCredit ?? 0,
+                            credit_operate = _m.wCreditO ?? 0,
+                            credit_foreign = _m.wCreditF ?? 0,
+                            credit_capital = _m.wCapital ?? 0,
+                            credit_mthinterest = _m.wMthInterest ?? 0,
+                            credit_mastercasino = _m.wMasterCasinoCredit ?? 0,
+                            credit_cashloan = _m.wCreditC ?? 0,
+                            marker_total = (_m.wIOU ?? 0) + (_m.wIOUDnLvl ?? 0),
+                            marker = _m.wIOU ?? 0,
+                            marker_under = _m.wIOUDnLvl ?? 0,
+                            marker_overdue_total = (_m.wIOUOverdue ?? 0) + (_m.wIOUOverdueDnLvl ?? 0),
+                            marker_overdue = _m.wIOUOverdue ?? 0,
+                            marker_overdue_under = _m.wIOUOverdueDnLvl ?? 0,
+                            penalty_interest_total = (_m.wIOUPenalty ?? 0) + (_m.wIOUPenaltyDnLvl ?? 0),
+                            penalty_interest = _m.wIOUPenalty ?? 0,
+                            penalty_interest_under = _m.wIOUPenaltyDnLvl ?? 0,
+                            freeze_marker_total = _m.wFreezeAmtTotal ?? 0,
+                            freeze_marker_self = _m.wFreezeAmt ?? 0,
+                            freeze_marker_sub = _m.wFreezeAmtUnderLine ?? 0,
+                            freeze_penalty_total = _m.wFreezePenaltyTotal ?? 0,
+                            freeze_penalty = _m.wFreezePenalty ?? 0,
+                            freeze_penalty_sub = _m.wFreezePenaltyUnderLine ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 4.2   Get Agent Marker Detail by Type (貸款批額-Marker明細)
+        [HttpPost]
+        public AgentSummaryIOUDtlLst GetAgentMakerDetailByType(string pData) {
+            AgentSummaryIOUDtlLst _rtn = new AgentSummaryIOUDtlLst();
+            List<AgentSummaryIOUDtl> _list = new List<AgentSummaryIOUDtl>();
+            bool _isValid = true;
+            try {
+
+                UO_AgentMarkerDetailByTypeRt _rp = JsonConvert.DeserializeObject<UO_AgentMarkerDetailByTypeRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.show_type)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: show_type; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+
+                    List<UO_GetAgentMarkerDetailByTypeResult> _resultLst = _webApiInfo.UO_GetAgentMarkerDetailByType(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentMarkerDetailByTypeResult _m in _resultLst) {
+                        _list.Add(new AgentSummaryIOUDtl() {
+                            //iou_type = _m.wIOUType,
+                            //marker_type = _m.wTranType,                       
+
+                            // 因Apps 問題, 所以特別處理, 互轉個Fields iou_type<--->marker_type
+                            iou_type_TT = _m.wTranType_TT,
+                            iou_type = _m.wTranType,
+                            marker_type_TT = _m.wIOUType_TT,
+                            marker_type = _m.wIOUType,
+
+                            datetime = _m.wCurDateTime,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            amount = _m.wAmt ?? 0,
+                            reference_no = _m.wRefNo,
+                            credit_day = _m.wCreditDay,
+                            passed_day = _m.wDayPassed,
+                            borrower = _m.wBorrower,
+                            outstanding = _m.wOutstanding,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            update_by_name = _m.wUpdByCName,
+                            is_expired = _m.wIsExpired,
+                            penalty = _m.wPenalty,
+                            remark = _m.wRemark
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 4.3  Get Agent Credit Interest Calc  (貸款批額-計算利息小工具)
+        [HttpPost]
+        public AgentInterest GetAgentInterestCalc(string pData) {
+            AgentInterest _rtn = new AgentInterest();
+            bool _isValid = true;
+            try {
+                UO_AgentInterestCalcRt _rp = JsonConvert.DeserializeObject<UO_AgentInterestCalcRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.currency_code)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: currency_code; ";
+                        _isValid = false;
+                    }
+                    if (_rp.credit_date == DateTime.MinValue || _rp.return_date == DateTime.MinValue) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: credit_date & return_date must have values; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    UO_GetAgentInterestCalcResult _result = _webApiInfo.UO_GetAgentInterestCalc(_rp, ref __errMsg);
+
+                    _rtn.interest = _result.wInterest ?? 0;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        // 4.4   Get Agent Penalty Detail (貸款批額--罰息明細)
+        [HttpPost]
+        public PenaltySummaryLst GetPenaltyDetail(string pData) {
+            PenaltySummaryLst _rtn = new PenaltySummaryLst();
+            List<PenaltySummary> _list = new List<PenaltySummary>();
+            bool _isValid = true;
+            try {
+
+                UO_GetPenaltySummaryRt _rp = JsonConvert.DeserializeObject<UO_GetPenaltySummaryRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.show_type)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: show_type; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+
+                    List<UO_GetPenaltySummaryResult> _resultLst = _webApiInfo.UO_GetPenaltySummary(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetPenaltySummaryResult _m in _resultLst) {
+                        _list.Add(new PenaltySummary() {
+                            trantype_TT = _m.wType_TT,
+                            trantype = _m.wType,
+                            datetime = _m.wCurDateTime,
+                            borrower = _m.wBorrowerCName,
+                            reference_no = _m.wRefNo,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            amount = _m.wAmount ?? 0,
+                            penalty_amount = _m.wPenaltyAmt ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 4.5   Get Freeze Marker Detail 凍結貸款明細
+        [HttpPost]
+        public FreezeMarkerDtlLst GetFreezeMarkerDtl(string pData) {
+            FreezeMarkerDtlLst _rtn = new FreezeMarkerDtlLst();
+            List<FreezeMarkerDtl> _list = new List<FreezeMarkerDtl>();
+            bool _isValid = true;
+            try {
+                UO_GetFreezeMarkerDtlRt _rp = JsonConvert.DeserializeObject<UO_GetFreezeMarkerDtlRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    } else if (String.IsNullOrEmpty(_rp.show_subsidiary)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: show_subsidiary; ";
+                        _isValid = false;
+                    }
+                    //else if (String.IsNullOrEmpty(_rp.currency_code)) {
+                    //    _rtn.wSuccess = false;
+                    //    _rtn.wMsg += "Missing parameter: currency_code; ";
+                    //    _isValid = false;
+                    //}
+                }
+                if (_isValid) {
+
+                    List<UO_GetFreezeMarkerDtlResult> _resultLst = _webApiInfo.UO_GetFreezeMarkerDtl(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetFreezeMarkerDtlResult _m in _resultLst) {
+                        _list.Add(new FreezeMarkerDtl() {
+                            process_type_TT = _m.wAction_TT,
+                            process_type = _m.wAction,
+                            process_date = _m.wStartDate,
+                            agent_codein = _m.wIOUAgentCodeIn,
+                            agent_code = _m.wIOUAgentCode,
+                            agent_name = _m.wIOUAgentCode_Display,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            reference_no = _m.wRefNo,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            marker_type_TT = _m.wIOUType_TT,
+                            marker_type = _m.wIOUType,
+                            iou_type = _m.wTranType,
+                            freeze_marker = _m.wFreezeAmt ?? 0,
+                            //freeze_day = _m.wFreezeDay ?? 0,
+                            //penalty_amount = _m.wPenaltyAmt ?? 0,
+                            remark = _m.wRemark
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 4.6  新API - 凍結罰息明細  (參考4.4)
+        //http://localhost/RollsMary.WebAPI.UO//apiUO/v1/GetFreezePenaltyDetail/?pData={"agent_codein":"1000010180","show_type":"A","currency_code":"HKD"} 
+        [HttpPost]
+        public FreezePenaltySummaryLst GetFreezePenaltyDetail(string pData) {
+            FreezePenaltySummaryLst _rtn = new FreezePenaltySummaryLst();
+            List<FreezePenaltySummary> _list = new List<FreezePenaltySummary>();
+            bool _isValid = true;
+            try {
+
+                UO_GetFreezePenaltySummaryRt _rp = JsonConvert.DeserializeObject<UO_GetFreezePenaltySummaryRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.show_type)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: show_type; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+
+                    List<UO_GetFreezePenaltySummaryResult> _resultLst = _webApiInfo.UO_GetFreezePenaltySummary(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetFreezePenaltySummaryResult _m in _resultLst) {
+                        _list.Add(new FreezePenaltySummary() {
+                            agent_code = _m.wAgentCode,
+                            agent_name = _m.wCName,
+                            iou_agent_code = _m.wIOUAgentCode,
+                            iou_agent_name = _m.wIOUCName,
+                            reference_no = _m.wRefNo,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            freeze_amount = _m.wNetFreezeAmt ?? 0,
+                            penalty_freeze_amount = _m.wNetFreezePenaltyAmt ?? 0
+                        }
+    );
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 5.1  Get Daily Foreign Exchange Rates (即日貨幣兌換)
+        [HttpPost]
+        public CurrencyRateLst GetDailyForeignExchangeRate(string pData = "") {
+            CurrencyRateLst _rtn = new CurrencyRateLst();
+            List<CurrencyRate> _list = new List<CurrencyRate>();
+            try {
+                UO_GetCurrencyRateRt _rp = new UO_GetCurrencyRateRt();
+
+                if (!string.IsNullOrEmpty(pData))
+                    _rp = JsonConvert.DeserializeObject<UO_GetCurrencyRateRt>(pData);
+
+                //checking parameters
+                if (string.IsNullOrEmpty(_rp.currency_code_from)) {
+                    _rp.currency_code_from = "";
+                }
+
+                List<UO_GetCurrencyRateResult> _resultLst = _webApiInfo.UO_GetCurrencyRate(_rp, ref __errMsg);
+                if (_resultLst == null || _resultLst.Count() == 0) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += "Record Not Found";
+                    return _rtn;
+                }
+                foreach (UO_GetCurrencyRateResult _m in _resultLst) {
+                    _list.Add(new CurrencyRate() {
+                        currency_code_TT = _m.wCurrCode_TT,
+                        currency_code = _m.wToCurrCode,
+                        exchange_rate = _m.wFxRate ?? 0
+                    });
+                }
+                _rtn.data = _list;
+                _rtn.wSuccess = true;
+                _rtn.wMsg = "";
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        [HttpPost]
+        public void testReport() {
+            ReportInfo _reportInfo = new ReportInfo();
+        }
+
+
+        // 6.1   Get Marker Report (報表- 借貸現況表)
+        [HttpPost]
+        //public HttpResponseMessage GetReportMarker(string pData) {
+        public byte[] GetReportMarker(string pData) {
+
+            ReportInfo _reportInfo = new ReportInfo();
+            byte[] _rtnArr = new byte[0];
+            bool _isValid = true;
+            UO_ReportMarkerRt _rp = JsonConvert.DeserializeObject<UO_ReportMarkerRt>(pData);
+            //checking parameters
+            if (_rp != null) {
+                //if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                //    //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                //    _isValid = false;
+                //}
+            }
+            if (_isValid) {
+                if (!String.IsNullOrEmpty(_rp.language) && _rp.language == "en-US")
+                    _rp.language = "en-GB";
+
+                _rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
+                string strExtend = string.Format("pReport={0}&pAgentCodeIn={1}&pIOUType={2}&pSearchType={3}&pCompanies={4}&pRefNo={5}&pSettleDate={6}&pLineGrp={7}&pShift={8}&pAgentID={9}&" +
+                                     "pAgentCName={10}&pShowSubLevel={11}&pShowOverDueOnly={12}&pAgentSubLevelCName={13}&pShowLevel={14}&pShowLineGrp={15}&pIncludeOthLineGrp={16}&" +
+                                     "pOverDueDays={17}&pType={18}&pLocation={19}&pLocationName={20}&pLocationGrp={21}&pLangCode={22}&pKioskType={23}",
+                        "RMARKERRPT", _rp.agent_codein, _rp.marker_type, _rp.return_type,
+                        _rp.company_no, "", _rp.date, "", "",
+                        "",
+                        "",
+                        _rp.include_under, _rp.show_overdue_only,
+                        "", 0, "", "Y", null,
+                        "IOU", "", "", "", String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language, "N");
+
+                //string strExtend = "pReport=RMARKERRPT&pAgentCodeIn=7000029576&pIOUType=N&pSearchType=O&pCompanies=10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90&pRefNo=&pSettleDate=2012-08-09&pLineGrp=&pShift=3&pAgentID=&" +
+                //         "pAgentCName=&pShowSubLevel=N&pShowOverDueOnly=N&pAgentSubLevelCName=&pShowLevel=0&pShowLineGrp=&pIncludeOthLineGrp=Y&" +
+                //         "pOverDueDays=-5&pType=IOU&pLocation=&pLocationName=&pLocationGrp=&pLangCode=HKG";
+
+                if (strExtend != "") {
+                    __valCollect = HttpUtility.ParseQueryString(strExtend);
+                }
+
+                string _token = _webApiInfo.GenToken(strExtend);
+
+                _rtnArr = _reportInfo.GetActiveReport(_token);
+            }
+
+            // Test Output
+            //StreamByteToPDF(_rtnArr);
+
+            return _rtnArr;
+        }
+
+        // 6.2   Get Marker Tran Report (報表- 借貸提存表)
+        [HttpPost]
+        public byte[] GetReportMarkerTran(string pData) {
+
+            ReportInfo _reportInfo = new ReportInfo();
+            byte[] _rtnArr = new byte[0];
+            bool _isValid = true;
+            UO_ReportMarkerTranRt _rp = JsonConvert.DeserializeObject<UO_ReportMarkerTranRt>(pData);
+            //checking parameters
+            if (_rp != null) {
+            }
+            if (_isValid) {
+                if (!String.IsNullOrEmpty(_rp.language) && _rp.language == "en-US")
+                    _rp.language = "en-GB";
+
+                _rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
+                string _startDate = (_rp.date_from == null) ? "" : ((DateTime)_rp.date_from).ToString("yyyy-MM-dd");
+                string _endDate = (_rp.date_to == null) ? "" : ((DateTime)_rp.date_to).ToString("yyyy-MM-dd");
+
+                string strExtend = string.Format("pReport={0}&pAgentCodeIn={1}&pCompanies={2}&pFDate={3}&pTDate={4}&pIOUType={5}&pRefNo={6}&pLineGrp={7}&pAgentID={8}&" +
+                                 "pAgentCName={9}&pShowSubLevel={10}&pKioskType={11}&pLangCode={12}&pIsFromAPI={13}",
+                                "RMARKERTRANRPT", _rp.agent_codein, _rp.company_no, _startDate, _endDate, _rp.marker_type, "", "", "", "", _rp.include_under, "Y",
+                                String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language, "Y");
+
+                if (strExtend != "") {
+                    __valCollect = HttpUtility.ParseQueryString(strExtend);
+                }
+
+                string _token = _webApiInfo.GenToken(strExtend);
+                _rtnArr = _reportInfo.GetActiveReport(_token);
+            }
+            // Test Output
+            //StreamByteToPDF(_rtnArr);
+            return _rtnArr;
+        }
+
+        // 6.3   Get Store Report (報表- 存碼細數表)
+        [HttpPost]
+        public byte[] GetReportStore(string pData) {
+
+            ReportInfo _reportInfo = new ReportInfo();
+            byte[] _rtnArr = new byte[0];
+            bool _isValid = true;
+            UO_ReportStoreRt _rp = JsonConvert.DeserializeObject<UO_ReportStoreRt>(pData);
+            //checking parameters
+            if (_rp != null) {
+            }
+            if (_isValid) {
+                if (!String.IsNullOrEmpty(_rp.language) && _rp.language == "en-US")
+                    _rp.language = "en-GB";
+
+                //_rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
+                string _startDate = (_rp.date_from == null) ? "" : ((DateTime)_rp.date_from).ToString("yyyy-MM-dd");
+                string _endDate = (_rp.date_to == null) ? "" : ((DateTime)_rp.date_to).ToString("yyyy-MM-dd");
+
+                string strExtend = string.Format("pReport={0}&pCompNo={1}&pCageCodeIn={2}&pAgentCodeIn={3}&pTAgentCode={4}&pFDate={5}&pTDate={6}&pType={7}&pSearchType={8}&pLineGrp={9}&" +
+                                          "pCompanies={10}&pVoucherNo={11}&pIsInternal={12}&pKioskType={13}&pLangCode={14}",
+                                   "CHIPSTORE1RPT", _rp.company_no.ToString(), "", _rp.agent_codein, "", _startDate,
+                                   _endDate, "DTL", _rp.return_type, "", "", "", "N", "Y",
+                                   String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language);
+
+                if (strExtend != "") {
+                    __valCollect = HttpUtility.ParseQueryString(strExtend);
+                }
+
+                string _token = _webApiInfo.GenToken(strExtend);
+
+                _rtnArr = _reportInfo.GetActiveReport(_token);
+            }
+            // Test Output
+            //StreamByteToPDF(_rtnArr);
+            return _rtnArr;
+        }
+
+        // 6.4   Get Rolling Summary Report (報表- 轉碼總數表)
+        [HttpPost]
+        public byte[] GetReportRollingSummary(string pData) {
+
+            ReportInfo _reportInfo = new ReportInfo();
+            byte[] _rtnArr = new byte[0];
+            bool _isValid = true;
+            UO_ReportRollingSummaryRt _rp = JsonConvert.DeserializeObject<UO_ReportRollingSummaryRt>(pData);
+            //checking parameters
+            if (_rp != null) {
+            }
+            if (_isValid) {
+                if (!String.IsNullOrEmpty(_rp.language) && _rp.language == "en-US")
+                    _rp.language = "en-GB";
+                _rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
+                string strExtend = string.Format("pReport={0}&pAgentLevel={1}&pAgentCodeIn={2}&pCompanies={3}&pShowSubLevel={4}&pFDate={5}&pTDate={6}&pYearMth={7}&pAmt={8}&pLineGrp={9}&" +
+                                          "pAgentCName={10}&pAgentSubLevelCName={11}&pAgentCode={12}&pIncludeOthLineGrp={13}&pShowLineGrp={14}&pGroupByCardCode={15}&pKioskType={16}&" +
+                                          "pRtnCur={17}&pLocationGrp={18}&pLangCode={19}&pIsFromAPI={20}",
+                                          "ROLLING1RPT", 0, _rp.agent_codein, _rp.company_no, _rp.include_under, null,
+                                          null, _rp.period, null,
+                                          "", "", "", "", "Y", "", "Y",
+                                          "Y",      // KiokskType
+                                          "", "", String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language, "Y");
+
+                if (strExtend != "") {
+                    __valCollect = HttpUtility.ParseQueryString(strExtend);
+                }
+
+                string _token = _webApiInfo.GenToken(strExtend);
+
+                _rtnArr = _reportInfo.GetActiveReport(_token);
+            }
+            // Test Output
+            //StreamByteToPDF(_rtnArr);
+            return _rtnArr;
+        }
+
+        // 6.5   Get Rolling Detail Report (報表- 轉碼細數表)
+        [HttpPost]
+        public byte[] GetReportRollingDetail(string pData) {
+
+            ReportInfo _reportInfo = new ReportInfo();
+            byte[] _rtnArr = new byte[0];
+            bool _isValid = true;
+            UO_ReportRollingDetailRt _rp = JsonConvert.DeserializeObject<UO_ReportRollingDetailRt>(pData);
+            //checking parameters
+            if (_rp != null) {
+            }
+            if (_isValid) {
+                if (!String.IsNullOrEmpty(_rp.language) && _rp.language == "en-US")
+                    _rp.language = "en-GB";
+                //_rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
+                string strExtend = string.Format("pReport={0}&pAgentCodeIn={1}&pCompanies={2}&pFDate={3}&pTDate={4}&pYearMth={5}&pAmt={6}&pLevelSet={7}&pLineGrp={8}&pGroupByCardCode={9}&pKioskType={10}&pLangCode={11}",
+                                "Rolling2", _rp.agent_codein, _rp.company_no, null, null, _rp.period, null,
+                                0, "", "N", "Y",
+                                String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language);
+
+                if (strExtend != "") {
+                    __valCollect = HttpUtility.ParseQueryString(strExtend);
+                }
+
+                string _token = _webApiInfo.GenToken(strExtend);
+
+                _rtnArr = _reportInfo.GetActiveReport(_token);
+            }
+
+            // Test Output
+            //StreamByteToPDF(_rtnArr);
+            return _rtnArr;
+        }
+
+        // 6.6   Get Expenses Report (報表-消費報表)
+        [HttpPost]
+        public byte[] GetReportExpense(string pData) {
+
+            ReportInfo _reportInfo = new ReportInfo();
+            byte[] _rtnArr = new byte[0];
+            bool _isValid = true;
+            UO_ReportExpenseRt _rp = JsonConvert.DeserializeObject<UO_ReportExpenseRt>(pData);
+            //checking parameters
+            if (_rp != null) {
+            }
+            if (_isValid) {
+                if (!String.IsNullOrEmpty(_rp.language) && _rp.language == "en-US")
+                    _rp.language = "en-GB";
+                //_rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
+                string _startDate = (_rp.date_from == null) ? "" : ((DateTime)_rp.date_from).ToString("yyyy-MM-dd");
+                string _endDate = (_rp.date_to == null) ? "" : ((DateTime)_rp.date_to).ToString("yyyy-MM-dd");
+                string strExtend = string.Format("pReport={0}&pCompNo={1}&pCageCodeIn={2}&pExpCode={3}&pPrtGrp={4}" +
+                                               "&pFDate={5}&pTDate={6}&pLineGrp={7}&pAgentCode={8}&pYearMth={9}&pVoucherNo={10}" +
+                                               "&pRoomNo={11}&pExpSite={12}&&pKioskType={13}&pLangCode={14}"
+                                               , "rExpenseTranKioskReport", _rp.company_no, "", "", ""
+                                               , _startDate, _endDate
+                                               , "", _rp.agent_codein, "", "", "", "", "Y",
+                                               String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language);
+
+                if (strExtend != "") {
+                    __valCollect = HttpUtility.ParseQueryString(strExtend);
+                }
+
+                string _token = _webApiInfo.GenToken(strExtend);
+
+                _rtnArr = _reportInfo.GetActiveReport(_token);
+            }
+            // Test Output
+            //StreamByteToPDF(_rtnArr);
+            return _rtnArr;
+        }
+
+        // 6.7   Get Commission Report (報表-出糧報表)
+        [HttpPost]
+        public byte[] GetReportCommission(string pData) {
+
+            ReportInfo _reportInfo = new ReportInfo();
+            byte[] _rtnArr = new byte[0];
+            bool _isValid = true;
+            UO_ReportCommissionRt _rp = JsonConvert.DeserializeObject<UO_ReportCommissionRt>(pData);
+            //checking parameters
+            if (_rp != null) {
+            }
+            if (_isValid) {
+                if (!String.IsNullOrEmpty(_rp.language) && _rp.language == "en-US")
+                    _rp.language = "en-GB";
+                //_rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
+                List<GetSettleTranByAgentCodeInYearMthResult> _Lst = _webApiInfo.GetSettleTranByAgentCodeInYearMth(_rp.agent_codein, _rp.period);
+                if (_Lst.Any()) {
+
+                    GetSettleTranByAgentCodeInYearMthResult __workingRecord = new GetSettleTranByAgentCodeInYearMthResult();
+                    GetSettleTranByAgentCodeInYearMthResult _temp = _Lst.FirstOrDefault();
+                    __workingRecord.wAgentCodeIn = _temp.wAgentCodeIn.ToString();
+                    __workingRecord.wYearMth = _temp.wYearMth.ToString();
+                    __workingRecord.wPaidCompNo = _temp.wPaidCompNo;
+                    __workingRecord.wLineGrp = _temp.wLineGrp.ToString();
+                    __workingRecord.wPaidBy = _temp.wPaidBy;
+                    __workingRecord.wLocationGrp = _Lst.Where(q => q.wLocationGrp == "mac01").Any() ? "mac01" : _temp.wLocationGrp;
+                    string strExtend = "";
+                    if (string.Compare(__workingRecord.wYearMth, "201508") <= 0) {
+                        strExtend = string.Format("pReport={0}&pAgentCodeIns={1}&pYearMth={2}&pCompNo={3}&pLineGrp={4}&pUpdBy={5}&pKioskType={6}&pLocationGrp={7}&" +
+                                                        "pIsIncludeSummaryDownDtl={8}&pIsIncludeFoodDrinkBF={9}&pIsIncludeMarkerRpt={10}&pIsIncludeExpenseBF={11}&pWatermark={12}",
+                                           "rSalarySummary", __workingRecord.wAgentCodeIn,
+                                           __workingRecord.wYearMth,
+                                           __workingRecord.wPaidCompNo,
+                                           __workingRecord.wLineGrp,
+                                           __workingRecord.wPaidBy, "Y", __workingRecord.wLocationGrp,
+                                           "Y", "Y", "Y", "Y", "PREVIEW"
+                                           );
+                    } else {
+                        string _reportName = "";
+                        //_reportName = string.Compare(__workingRecord.wYearMth, "201512") >= 0 ? "rSalaryComplex2" : "rSalaryComplex";
+                        if (string.Compare(__workingRecord.wYearMth, "201512") < 0)
+                            _reportName = "rSalaryComplex";
+                        else if (string.Compare(__workingRecord.wYearMth, "201512") >= 0 && string.Compare(__workingRecord.wYearMth, "201604") < 0)
+                            _reportName = "rSalaryComplex2";
+                        else
+                            _reportName = "rSalaryStatement";
+
+                        strExtend = string.Format("pReport={0}&pAgentCodeIns={1}&pYearMth={2}&pCompNo={3}&pLineGrp={4}&pUpdBy={5}&pUseOldFormat={6}&pReprint=1&pPreview=1&" +
+                                                  "pLocationGrp={7}&pTryRunMode={8}&" +
+                                                  "pIsIncludeSummaryDownDtl={9}&pIsIncludeFoodDrinkBF={10}&pIsIncludeMarkerRpt={11}&pIsIncludeExpenseBF={12}&pIsIncludeMthEndExpense={13}&pLangCode={14}&pLocationGrpDtl={15}&pWatermark={16}",
+                                          _reportName, __workingRecord.wAgentCodeIn,
+                                          __workingRecord.wYearMth,
+                                          "95",         //中中央賬房 //  __workingRecord.wPaidCompNo,                                                        
+                                          __workingRecord.wLineGrp,
+                                          __workingRecord.wPaidBy,
+                                          "N",
+                                          "",
+                                          "N",     // TryRunMode
+                                          "Y",
+                                          "Y",
+                                          "Y",
+                                          "Y",
+                                          "Y",
+                                          String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language,
+                                           "",
+                                           "PREVIEW"
+                                          );
+                    }
+                    if (strExtend != "") {
+                        __valCollect = HttpUtility.ParseQueryString(strExtend);
+                    }
+
+                    string _token = _webApiInfo.GenToken(strExtend);
+                    _rtnArr = _reportInfo.GetActiveReport(_token);
+                }
+
+            }
+            // Test Output
+            //StreamByteToPDF(_rtnArr);
+            return _rtnArr;
+        }
+
+        // 6.8   Get Marker Report (報表- 借貸現況表 (海外))
+        [HttpPost]
+        //http://localhost/RollsMary.WebAPI.UO/apiUO/v1/GetReportMarkerForeign/?pData={"agent_codein":"","return_type":"O","include_under":"N","show_overdue_only":"N","company_no":"10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90","date":"2014-04-20","language":"zh-TW"}
+        public byte[] GetReportMarkerForeign(string pData) {
+
+            ReportInfo _reportInfo = new ReportInfo();
+            byte[] _rtnArr = new byte[0];
+            bool _isValid = true;
+            UO_ReportSpecialMarkerRt _rp = JsonConvert.DeserializeObject<UO_ReportSpecialMarkerRt>(pData);
+            //checking parameters
+            if (_rp != null) {
+                //if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                //    //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                //    _isValid = false;
+                //}
+            }
+            if (_isValid) {
+                if (!String.IsNullOrEmpty(_rp.language) && _rp.language == "en-US")
+                    _rp.language = "en-GB";
+                _rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
+                string strExtend =
+
+                string.Format(string.Concat("pReport={0}&pAgentCodeIn={1}&pSearchType={2}&pShowSubLevel={3}&pShowOverDueOnly={4}&pCompanies={5}&pRefNo={6}",
+                    "&pSettleDate={7}&pShift={8}&pShowLevel={9}&pShowLineGrp={10}&pIncludeOthLineGrp={11}&pOverDueDays={12}&pLineGrp={13}",
+                    "&pShowNonSettle={14}&pOperateRefNo={15}&pForeignTourNo={16}&pLangCode={17}"),
+                    "RFORSPECIALMARKERRPT", _rp.agent_codein, _rp.return_type, _rp.include_under, _rp.show_overdue_only, _rp.company_no, "",
+                    _rp.date, "3", 0, "", "Y", null, "", "N", "", "", String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language
+                    );
+
+                if (strExtend != "") {
+                    __valCollect = HttpUtility.ParseQueryString(strExtend);
+                }
+
+                string _token = _webApiInfo.GenToken(strExtend);
+
+                _rtnArr = _reportInfo.GetActiveReport(_token);
+            }
+
+            // Test Output
+            //StreamByteToPDF(_rtnArr);
+            return _rtnArr;
+        }
+
+        // 6.9   Get Marker Report (報表- 借貸現況表 (營運))
+        //http://localhost/RollsMary.WebAPI.UO/apiUO/v1/GetReportMarkerOperate/?pData={"agent_codein":"","return_type":"O","include_under":"N","show_overdue_only":"","company_no":"10,40,50,90,27,16,86,19,21,24,29,22,60,70,18,61,15,23,25,26,80,28,85,62,95","date":"2015-09-17","language":"zh-TW"}
+        [HttpPost]
+        public byte[] GetReportMarkerOperate(string pData) {
+
+            ReportInfo _reportInfo = new ReportInfo();
+            byte[] _rtnArr = new byte[0];
+            bool _isValid = true;
+            UO_ReportSpecialMarkerRt _rp = JsonConvert.DeserializeObject<UO_ReportSpecialMarkerRt>(pData);
+            //checking parameters
+            if (_rp != null) {
+                //if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                //    //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                //    _isValid = false;
+                //}
+            }
+            if (_isValid) {
+                if (!String.IsNullOrEmpty(_rp.language) && _rp.language == "en-US")
+                    _rp.language = "en-GB";
+                _rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
+                string strExtend =
+
+                string.Format(string.Concat("pReport={0}&pAgentCodeIn={1}&pSearchType={2}&pShowSubLevel={3}&pShowOverDueOnly={4}&pCompanies={5}&pRefNo={6}",
+                    "&pSettleDate={7}&pShift={8}&pShowLevel={9}&pShowLineGrp={10}&pIncludeOthLineGrp={11}&pOverDueDays={12}&pLineGrp={13}",
+                    "&pShowNonSettle={14}&pOperateRefNo={15}&pForeignTourNo={16}&pLangCode={17}"),
+                    "RSPECIALMARKERRPT", _rp.agent_codein, _rp.return_type, _rp.include_under, _rp.show_overdue_only, _rp.company_no, "",
+                    _rp.date, "3", 0, "", "Y", null, "", "N", "", "", String.IsNullOrEmpty(_rp.language) ? "zh-TW" : _rp.language
+                    );
+
+                if (strExtend != "") {
+                    __valCollect = HttpUtility.ParseQueryString(strExtend);
+                }
+
+                string _token = _webApiInfo.GenToken(strExtend);
+
+                _rtnArr = _reportInfo.GetActiveReport(_token);
+            }
+            // Test Output
+            //StreamByteToPDF(_rtnArr);
+            return _rtnArr;
+        }
+
+
+
+        private void StreamByteToPDF(byte[] byteData) {
+            string filename = "D:\\Temp\\Test.pdf";
+            FileStream fs = new FileStream(filename, FileMode.Create, FileAccess.Write);
+
+            //Read block of bytes from stream into the byte array
+            fs.Write(byteData, 0, byteData.Length);
+
+            //Close the File Stream
+            fs.Close();
+        }
+        //public void GetReportMarker(string pData) {
+        //    bool _isValid = true;
+        //    try {
+        //        UO_ReportMarkerRt _rp = JsonConvert.DeserializeObject<UO_ReportMarkerRt>(pData);
+
+        //        //checking parameters
+        //        if (_rp != null) {
+        //            if (String.IsNullOrEmpty(_rp.agent_codein)) {
+        //                //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+        //                _isValid = false;
+        //            }
+        //        }
+        //        if (_isValid) {
+        //            _webApiInfo.UO_GetRptMarker(_rp, ref __errMsg);
+        //UO_ReportParamRt _result = _webApiInfo.UO_GetRptMarker(_rp, ref __errMsg);
+        //Here i need to redirect to a aspx page.
+        //var response = Request.CreateResponse(HttpStatusCode.Moved);
+        //response.Headers.Location = new Uri(String.Format("http://{0}/Rollex.Web/ActiveReport.aspx?token={1}", _result.uri_host + ":" + _result.uri_port, _result.token));
+        //return response;
+        //        }
+        //    } catch (Exception ex) {
+        //        //_rtn.ThrowException(ex);
+        //        //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+        //    }
+
+        //}
+
+        // 7.1   Get SMS Notify Settting
+        [HttpPost]
+        public SMSNotifySettingLst GetSMSNotifySetting(string pData) {
+            List<SMSNotifySetting> _list = new List<SMSNotifySetting>();
+            SMSNotifySettingLst _rtn = new SMSNotifySettingLst();
+
+            bool _isValid = true;
+            try {
+                UO_SMSNotifySettingRt _rp = JsonConvert.DeserializeObject<UO_SMSNotifySettingRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetSMSNotifySettingResult> _resultLst = _webApiInfo.UO_GetSMSSetting(_rp, ref __errMsg);
+                    if (_resultLst == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Agent Not Found; ";
+                        _isValid = false;
+                        return _rtn;
+                    }
+                    foreach (UO_GetSMSNotifySettingResult _m in _resultLst) {
+                        _list.Add(new SMSNotifySetting() {
+                            GroupID = _m.wGrpID,
+                            Type = _m.wType,
+                            Status = _m.wStatus
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        // 7.2   Set SMS Notify Settting
+        [HttpPost]
+        public RequestRtn SetSMSNotifySetting(string pData) {
+            List<SMSSetNotifySetting> _list = new List<SMSSetNotifySetting>();
+            RequestRtn _rtn = new RequestRtn();
+
+            bool _isValid = true;
+            try {
+                SMSSetNotifySettingLst _rp = JsonConvert.DeserializeObject<SMSSetNotifySettingLst>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (_rp.data.Count() == 0) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Not Record to update; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    foreach (SMSNotifySetting _m in _rp.data) {
+                        _list.Add(new SMSSetNotifySetting() {
+                            wGroupID = _m.GroupID,
+                            wType = _m.Type,
+                            wStatus = _m.Status
+                        });
+                    }
+                    XElement _sXML = null;
+                    string _sXMLStr = Transform.ToXML<SMSSetNotifySetting>(_list).InnerXml;
+                    _sXML = XElement.Parse(_sXMLStr);
+                    List<UO_SetSMSNotifySettingResult> _resultLst = _webApiInfo.UO_SetSMSSetting(_rp.agent_codein, _sXML, ref __errNo, ref __errMsg);
+                    if (_resultLst == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Agent Not Found; ";
+                        _isValid = false;
+                        return _rtn;
+                    }
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+        // 7.3   Get Agent SMS (SMS 查詢)
+        [HttpPost]
+        public AgentSMSLst GetAgentSMS(string pData) {
+            AgentSMSLst _rtn = new AgentSMSLst();
+            List<AgentSMS> _list = new List<AgentSMS>();
+            bool _isValid = true;
+            try {
+                UO_GetAgentSMSRt _rp = JsonConvert.DeserializeObject<UO_GetAgentSMSRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (_rp.datetime_from == DateTime.MinValue || _rp.datetime_to == DateTime.MinValue) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: datetime_from & datetime_to must have values; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetAgentSMSResult> _resultLst = _webApiInfo.UO_GetAgentSMS(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentSMSResult _m in _resultLst) {
+                        _list.Add(new AgentSMS() {
+                            datetime = _m.wSendDateTime,
+                            sms_type_TT = _m.wSMSType_TT,
+                            sms_type = _m.wSMSType,
+                            sms_grp_TT = _m.wSMSGrp_TT,
+                            sms_grp = _m.wSMSGrp,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo ?? 0,
+                            company_name = _m.wCompCName,
+                            sms_message = _m.wMessage
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        // 7.4   Get Agent SMS By Phone No. (SMS 查詢 依開Phone No.)
+        [HttpPost]
+        public AgentSMSByPhoneNoLst GetAgentSMSByPhoneNo(string pData) {
+            AgentSMSByPhoneNoLst _rtn = new AgentSMSByPhoneNoLst();
+            List<AgentSMSByPhoneNo> _list = new List<AgentSMSByPhoneNo>();
+            bool _isValid = true;
+            try {
+                UO_GetAgentSMSByPhoneNoRt _rp = JsonConvert.DeserializeObject<UO_GetAgentSMSByPhoneNoRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.dial_code)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: dial_code; ";
+                        _isValid = false;
+                    } else if (String.IsNullOrEmpty(_rp.phone_no)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: phone_no; ";
+                        _isValid = false;
+                    }
+                    if (_rp.datetime_from == DateTime.MinValue || _rp.datetime_to == DateTime.MinValue) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: datetime_from & datetime_to must have values; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetAgentSMSByPhoneNoResult> _resultLst = _webApiInfo.UO_GetAgentSMSByPhoneNo(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentSMSByPhoneNoResult _m in _resultLst) {
+                        _list.Add(new AgentSMSByPhoneNo() {
+                            agent_codein = _m.wAgentCodeIn,
+                            datetime = _m.wSendDateTime,
+                            sms_type_TT = _m.wSMSType_TT,
+                            sms_type = _m.wSMSType,
+                            sms_grp_TT = _m.wSMSGrp_TT,
+                            sms_grp = _m.wSMSGrp,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo ?? 0,
+                            company_name = _m.wCompCName,
+                            sms_message = _m.wMessage
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+
+        // 7.5   Get Agent SMS By Phone No By Sequence. (SMS 查詢 依 Phone No.)
+        [HttpPost]
+        public AgentSMSByPhoneNoBySequenceLst GetAgentSMSByPhoneNoBySequence(string pData) {
+            AgentSMSByPhoneNoBySequenceLst _rtn = new AgentSMSByPhoneNoBySequenceLst();
+            List<AgentSMSByPhoneNoBySequence> _list = new List<AgentSMSByPhoneNoBySequence>();
+            bool _isValid = true;
+            try {
+                UO_GetAgentSMSByPhoneNoBySequenceRt _rp = JsonConvert.DeserializeObject<UO_GetAgentSMSByPhoneNoBySequenceRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.dial_code)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: dial_code; ";
+                        _isValid = false;
+                    } else if (String.IsNullOrEmpty(_rp.phone_no)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: phone_no; ";
+                        _isValid = false;
+                    }
+                    if (_rp.top <= 0) {
+                        _rp.top = 50;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetAgentSMSByPhoneNoBySequenceResult> _resultLst = _webApiInfo.UO_GetAgentSMSByPhoneNoBySequence(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentSMSByPhoneNoBySequenceResult _m in _resultLst) {
+                        _list.Add(new AgentSMSByPhoneNoBySequence() {
+                            agent_codein = _m.wAgentCodeIn,
+                            datetime = _m.wSendDateTime,
+                            sms_type_TT = _m.wSMSType_TT,
+                            sms_type = _m.wSMSType,
+                            sms_grp_TT = _m.wSMSGrp_TT,
+                            sms_grp = _m.wSMSGrp,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            messageid = _m.wMessageId,
+                            company_name = _m.wCompCName,
+                            sms_message = _m.wMessage
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 8.1   Get Sub Agent By Create Date (下線管理列表-依開戶日期)
+        [HttpPost]
+        public AgentInfoLst GetSubAgentByCreateDate(string pData) {
+            AgentInfoLst _rtn = new AgentInfoLst();
+            List<AgentInfo> _list = new List<AgentInfo>();
+            bool _isValid = true;
+            try {
+                UO_AgentInfoRt _rp = JsonConvert.DeserializeObject<UO_AgentInfoRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein) && String.IsNullOrEmpty(_rp.agent_name)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetSubAgentInfoResult> _resultLst = _webApiInfo.UO_GetSubAgentInfo(_rp, ref __errMsg);
+
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    UO_GetSubAgentInfoResult _agent_up = _resultLst.FirstOrDefault();
+                    _rtn.agent_codein_up = _agent_up.wAgentCodeIn_up;
+                    _rtn.agent_code_up = _agent_up.wAgentCode_up;
+                    _rtn.agent_name_up = _agent_up.wAgentCName_up;
+                    _rtn.agent_level_up = _agent_up.wAgentLevel_up;
+
+                    foreach (UO_GetSubAgentInfoResult _m in _resultLst) {
+                        _list.Add(new AgentInfo() {
+
+                            //直屬上線                        
+                            agent_code_uplevel = _m.wUpLvlAgentCode,
+                            agent_codein_uplevel = _m.wUpLvlAgentCodeIn,
+                            agent_name_uplevel = _m.wUpLvlAgentCName,
+                            agent_level_uplevel = _m.wUpLvlAgentLevel,
+
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            create_date = _m.wCreateDate,
+                            agent_level = _m.wAgentLevel
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 8.2   Get Sub Agent Latest (下線管理列表-依類型)
+        [HttpPost]
+        public AgentInfoByTypeLst GetSubAgentLatest(string pData) {
+            AgentInfoByTypeLst _rtn = new AgentInfoByTypeLst();
+            List<AgentInfoByType> _list = new List<AgentInfoByType>();
+            bool _isValid = true;
+            try {
+                UO_AgentInfoByTypeRt _rp = JsonConvert.DeserializeObject<UO_AgentInfoByTypeRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rp.show_type)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: show_type; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    _rtn.agent_codein_up = _rp.agent_codein;
+                    GetAgentByCodeInResult _agent = _webApiInfo.UO_GetAgentByCodeIn(_rp.agent_codein, ref __errMsg);
+                    if (_agent != null) {
+                        _rtn.agent_code_up = _agent.wAgentCode;
+                        _rtn.agent_name_up = _agent.wCName;
+                    }
+
+                    List<UO_GetSubAgentInfoByTypeResult> _resultLst = _webApiInfo.UO_GetSubAgentInfoByType(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    UO_GetSubAgentInfoByTypeResult _agent_up = _resultLst.FirstOrDefault();
+                    _rtn.agent_codein_up = _agent_up.wAgentCodeIn_up;
+                    _rtn.agent_code_up = _agent_up.wAgentCode_up;
+                    _rtn.agent_name_up = _agent_up.wAgentCName_up;
+                    _rtn.agent_level_up = _agent_up.wAgentLevel_up;
+
+                    foreach (UO_GetSubAgentInfoByTypeResult _m in _resultLst) {
+                        _list.Add(new AgentInfoByType() {
+                            //直屬上線                        
+                            agent_code_uplevel = _m.wUpLvlAgentCode,
+                            agent_codein_uplevel = _m.wUpLvlAgentCodeIn,
+                            agent_name_uplevel = _m.wUpLvlAgentCName,
+                            agent_level_uplevel = _m.wUpLvlAgentLevel,
+
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_level = _m.wAgentLevel,
+                            agent_name = _m.wAgentCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            amount = _m.wAmount ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 8.2.1  Get Sub Agent Detail Latest (下線管理列表-各種類型)
+        [HttpPost]
+        public SubAgentInfoSummaryLst GetSubAgentInfoSummary(string pData) {
+            SubAgentInfoSummaryLst _rtn = new SubAgentInfoSummaryLst();
+            List<SubAgentInfoSummary> _list = new List<SubAgentInfoSummary>();
+            bool _isValid = true;
+            try {
+                UO_AgentInfoSummaryRt _rp = JsonConvert.DeserializeObject<UO_AgentInfoSummaryRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetSubAgentInfoSummaryResult> _resultLst = _webApiInfo.UO_GetSubAgentInfoSummary(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetSubAgentInfoSummaryResult _m in _resultLst) {
+                        _list.Add(new SubAgentInfoSummary() {
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            iou_amount = _m.wIOU_Amount ?? 0,
+                            penality_amount = _m.wPenaltyAmt ?? 0,
+                            penality_operate_amount = _m.wPenaltyOperateAmt ?? 0,
+                            penality_foreign_amount = _m.wPenaltyForeignAmt ?? 0,
+                            operate_amount = _m.wOperateAmt ?? 0,
+                            foreign_amount = _m.wForeignAmt ?? 0,
+                            rolling_amount = _m.wRollingAmt ?? 0,
+                            commission_amount = _m.wCommissionAmt ?? 0,
+                            sharepoint = _m.wSharePointAmt ?? 0,
+                            nonsharepoint = _m.wNonSharePointAmt ?? 0
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 8.3   Get Sub Agent Information(下線管理 – 下線戶口資料)
+        [HttpPost]
+        public AgentInfoDtl GetSubAgentInfo(string pData) {
+            AgentInfoDtl _rtn = new AgentInfoDtl();
+            bool _isValid = true;
+            try {
+                UO_AgentSummaryRt _rp = JsonConvert.DeserializeObject<UO_AgentSummaryRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    UO_GetAgentInfoResult _result = _webApiInfo.UO_GetAgentInfo(_rp.agent_codein, ref __errMsg);
+                    if (_result == null) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    if (_result != null) {
+                        _rtn.agent_code = _result.wAgentCode;
+                        _rtn.agent_codein = _result.wAgentCodeIn;
+                        _rtn.agent_name = _result.wCName;
+                        _rtn.nationality_code_TT = _result.wNationalityCode_TT;
+                        _rtn.nationality_code = _result.wNationalityCode;
+                        _rtn.nationality = _result.wNationality;
+                        _rtn.gender = _result.wSex.ToString();
+                        _rtn.account_type_code_TT = _result.wAccountTypeCode_TT;
+                        _rtn.account_type_code = _result.wAccountTypeCode;
+                        _rtn.account_type = _result.wAccountType;
+                        _rtn.create_date = _result.wCreateDate;
+                        _rtn.phone_no = _result.wTel;
+                        _rtn.sms_no = _result.wTelSMS;
+                        _rtn.sms_no_rolling = _result.wTelSMS_Roll;
+                        _rtn.id_no = _result.wIDNo;
+
+                    }
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        // 8.3.1   Get Sub Agent Level Info (上線列表)
+        [HttpPost]
+        public AgentLevelInfoLst GetAgentLevelInfo(string pData) {
+            AgentLevelInfoLst _rtn = new AgentLevelInfoLst();
+            List<AgentLevelInfo> _list = new List<AgentLevelInfo>();
+            bool _isValid = true;
+            try {
+                UO_AgentLevelInfoRt _rp = JsonConvert.DeserializeObject<UO_AgentLevelInfoRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetAgentLevelInfoResult> _resultLst = _webApiInfo.UO_GetAgentLevelInfo(_rp, ref __errMsg);
+
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentLevelInfoResult _m in _resultLst) {
+                        _list.Add(new AgentLevelInfo() {
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            agent_level = _m.wAgentLevel
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 8.4  Get Sub Agent ID Copy  (下線管理 – 下線戶口資料 – 證件副本)
+        [HttpPost]
+        public byte[] GetAgentIDCopy(string pData) {
+            byte[] _rtnArr = new byte[0];
+            bool _isValid = true;
+            UO_AgentCodeInRt _rp = JsonConvert.DeserializeObject<UO_AgentCodeInRt>(pData);
+            UO_GetAgentPhotoByAgentCodeInWithTypeResult _resultLst = new UO_GetAgentPhotoByAgentCodeInWithTypeResult();
+
+            //checking parameters
+            if (_rp != null) {
+            }
+            if (_isValid) {
+                _resultLst = _webApiInfo.UO_GetAgentPhotoByAgentCodeInWithType(_rp.agent_codein, "ID", ref __errMsg);
+                if (_resultLst.wFileData != null)
+                    _rtnArr = _resultLst.wFileData.ToArray();
+
+            }
+            return _rtnArr;
+        }
+
+
+        /*
+                        mAgentPhoto _c = __wcf.GetMAgentPhotoByAgentCodeIn(__agentCodeIn).FirstOrDefault();
+                if (_c != null) {
+                    if (_c.wIDCopy != null) {
+                        Response.ContentType = "Image/jpg";
+                        Response.OutputStream.Write(_c.wIDCopy, 0, _c.wIDCopy.Length);
+                        Response.OutputStream.Flush();
+                        Response.End();
+                    }
+                }
+        */
+
+        // 8.5   Get Sub Agent Credit (下線管理 – 下線戶口資料 – 批額資料)
+        [HttpPost]
+        public AgentCreditLst GetSubAgentCredit(string pData) {
+            AgentCreditLst _rtn = new AgentCreditLst();
+            List<AgentCredit> _list = new List<AgentCredit>();
+            bool _isValid = true;
+            try {
+                UO_AgentCreditRt _rp = JsonConvert.DeserializeObject<UO_AgentCreditRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetSubAgentCreditResult> _resultLst = _webApiInfo.UO_GetSubAgentCredit(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetSubAgentCreditResult _m in _resultLst) {
+                        _list.Add(new AgentCredit() {
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            credit = _m.wCredit ?? 0,
+                            credit_operate = _m.wCredit_Y ?? 0,
+                            credit_foreign = _m.wCredit_F ?? 0,
+                            credit_capital = _m.wCapital ?? 0,
+                            month_interest = _m.wMthInterest ?? 0,
+                            marker = _m.wIOU ?? 0,
+                            credit_balace = (_m.wCredit ?? 0) + _m.wCredit_F ?? 0 + _m.wCredit_Y ?? 0 + (_m.wCapital ?? 0) + _m.wMthInterest ?? 0 - _m.wIOU ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 8.6   Get Sub Agent Rolling By Months (下線管理 – 下線戶口資料 – 最近3個月轉碼)
+        [HttpPost]
+        public AgentRollingByMonthLst GetSubAgentRollingByMonths(string pData) {
+            AgentRollingByMonthLst _rtn = new AgentRollingByMonthLst();
+            List<AgentRollingByMonth> _list = new List<AgentRollingByMonth>();
+            bool _isValid = true;
+            try {
+
+                UO_AgentRollingByMonthRt _rp = JsonConvert.DeserializeObject<UO_AgentRollingByMonthRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+
+                    if (_rp.show_months == 0) {
+                        _rp.show_months = 3;
+                    }
+                }
+                if (_isValid) {
+
+                    List<UO_GetAgentRollingByMonthsResult> _resultLst = _webApiInfo.UO_GetSubAgentRollingByMonths(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentRollingByMonthsResult _m in _resultLst) {
+                        _list.Add(new AgentRollingByMonth() {
+                            month = _m.wMonth ?? 0,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            rolling = _m.wRoll ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        // 8.7   Get Sub Agent Penalty List (下線管理 –下線罰息)
+        [HttpPost]
+        public AgentPenaltyLst GetSubAgentPenaltyLst(string pData) {
+            AgentPenaltyLst _rtn = new AgentPenaltyLst();
+            List<AgentPenalty> _list = new List<AgentPenalty>();
+            bool _isValid = true;
+            try {
+
+                UO_GetAgentPenaltyRt _rp = JsonConvert.DeserializeObject<UO_GetAgentPenaltyRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+
+                    List<UO_GetAgentPenaltyLstResult> _resultLst = _webApiInfo.UO_GetSubAgentPenalty(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentPenaltyLstResult _m in _resultLst) {
+                        _list.Add(new AgentPenalty() {
+                            agent_codein = _m.wAgentCodeIn,
+                            penalty_type_TT = _m.wType_TT,
+                            penalty_type = (_m.wType == "IOU" ? "I" : _m.wType == "Y" ? "O" : "F"),
+                            datetime = _m.wCurDateTime,
+                            borrower = _m.wBorrowerCName,
+                            reference_no = _m.wRefNo,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            amount = _m.wAmount ?? 0,
+                            penalty = _m.wPenaltyAmt ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        // 8.8   Get IOU Record History (下線管理 –詳細罰息)
+        [HttpPost]
+        public IOURecordHistLst GetIOURecordHis(string pData) {
+            IOURecordHistLst _rtn = new IOURecordHistLst();
+            List<IOURecordHist> _list = new List<IOURecordHist>();
+            bool _isValid = true;
+            try {
+                UO_GetIOURecordHisRt _rp = JsonConvert.DeserializeObject<UO_GetIOURecordHisRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.reference_no)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: reference_no; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+
+                    List<UO_GetIOURecordHisResult> _resultLst = _webApiInfo.UO_GetIOURecordHis(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetIOURecordHisResult _m in _resultLst) {
+                        _list.Add(new IOURecordHist() {
+                            datetime = _m.wCurDateTime,
+                            penalty = _m.wPenaltyAmt ?? 0,
+                            amount = _m.wAmount ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 9.1   Get Sub Agent Marker (下線管理 - 下線貸款/下線營運 /下線海外)
+        [HttpPost]
+        public AgentMarkerLst GetSubAgentMarker(string pData) {
+            AgentMarkerLst _rtn = new AgentMarkerLst();
+            List<AgentMarker> _list = new List<AgentMarker>();
+            bool _isValid = true;
+            try {
+
+                UO_AgentMarkerRt _rp = JsonConvert.DeserializeObject<UO_AgentMarkerRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+
+                    List<UO_GetSubAgentMarkerResult> _resultLst = _webApiInfo.UO_GetSubAgentMarker(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetSubAgentMarkerResult _m in _resultLst) {
+                        _list.Add(new AgentMarker() {
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_code = _m.wAgentCode,
+                            agent_name = _m.wAgentCName,
+                            iou_type_TT = _m.wIOUType_TT,
+                            iou_type = _m.wIOUType,
+                            marker_type_TT = _m.wTranType_TT,
+                            marker_type = _m.wTranType,
+                            marker_datetime = _m.wCurDateTime,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            marker = _m.wIOU,
+                            reference_no = _m.wRefNo,
+                            credit_day = _m.wCreditDay,
+                            passed_day = _m.wDayPassed,
+                            borrower = _m.wBorrower,
+                            outstanding = _m.wOutstanding,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            update_by_name = _m.wUpdByCName,
+                            is_expired = _m.wIsExpired,
+                            penalty = _m.wPenalty,
+                            remark = _m.wRemark
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 9.2   Get Sub Agent Rolling (下線管理 - 下線轉碼)
+        [HttpPost]
+        public AgentRollingLst GetSubAgentRolling(string pData) {
+            AgentRollingLst _rtn = new AgentRollingLst();
+            List<AgentRolling> _list = new List<AgentRolling>();
+            bool _isValid = true;
+            try {
+
+                UO_AgentRollingRt _rp = JsonConvert.DeserializeObject<UO_AgentRollingRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+
+                    List<UO_GetSubAgentRollingResult> _resultLst = _webApiInfo.UO_GetSubAgentRolling(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetSubAgentRollingResult _m in _resultLst) {
+                        _list.Add(new AgentRolling() {
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_code = _m.wAgentCode,
+                            agent_name = _m.wAgentCName,
+                            company_no = _m.wCompNo,
+                            company_no_TT = _m.wCompNo_TT,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            rolling = _m.wRoll,
+                            win_loss = _m.wWinLoss,
+                            checkin_time = _m.wCheckInDateTime,
+                            exit_time = _m.wCheckOutDateTime,
+                            customer_name = _m.wCustCName,
+                            cage_code_in_TT = _m.wCageCodeIn_TT,
+                            cage_code_in = _m.wCageCodeIn,
+                            cage_name = _m.wCageCName
+                        });
+                    }
+                    if (!String.IsNullOrEmpty(_rp.currency_code))
+                        _rtn.currency_code = _rp.currency_code;
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        // 9.3  Get Sub Agent IOU Summary (下線管理-貸款概覽/營運概覽/海外概覽)
+        /*
+        [HttpPost]
+        public IOUSummaryLst GetIOUSummary(string pData) {
+            IOUSummaryLst _rtn = new IOUSummaryLst();
+            List<IOUSummary> _list = new List<IOUSummary>();
+            bool _isValid = true;
+            try {
+                UO_GetIOUSummaryRt _rp = JsonConvert.DeserializeObject<UO_GetIOUSummaryRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    if (_rp.iou_type == "N") {
+                        List<UO_GetIOUSummaryResult> _resultLst = _webApiInfo.UO_GetIOUSummary(_rp, ref __errMsg);
+                        if (_resultLst == null || _resultLst.Count() == 0) {
+                            _rtn.wSuccess = true;
+                            _rtn.wMsg += "Record Not Found";
+                            return _rtn;
+                        }
+
+                        if (_rp.ispenalty_or_overdue  == "Y") {
+                            _resultLst = _resultLst.Where(q => q.wIsOverDue > 0 || q.wPenaltyAmt > 0).ToList();
+                        }
+                        if (_resultLst.Count > 0) {
+                             _resultLst.Insert(0, new UO_GetIOUSummaryResult() {
+                                 wAgentCName = Lang.txtTotal,
+                                 wAgentCode = "Total",
+                                 wAgentCodeIn = "-1",
+                                 wAmount = _resultLst.Sum(q => q.wAmount),
+                                 wIsOverDue = _resultLst.Where(q => q.wIsOverDue > 0).Count(),
+                                 wPenaltyAmt = _resultLst.Sum(q => q.wPenaltyAmt)
+                             });                            
+                        }
+                        foreach (UO_GetIOUSummaryResult _m in _resultLst) {
+                            _list.Add(new IOUSummary() {
+                                agent_codein = _m.wAgentCodeIn,
+                                agent_code = _m.wAgentCode,
+                                agent_name = _m.wAgentCName,                              
+                                iou_amount = _m.wAmount ?? 0,
+                                penalty_amount = _m.wPenaltyAmt ?? 0,
+                                isoverdue = _m.wIsOverDue > 0 ? "Y" : "N"
+                            });
+                        }
+
+                    } else {
+                        UO_GetSpecialIOUSummaryRt _rpSpecial = JsonConvert.DeserializeObject<UO_GetSpecialIOUSummaryRt>(pData);
+                        List<UO_GetSpecialIOUSummaryResult> _resultLst = _webApiInfo.UO_GetSpecialIOUSummary(_rpSpecial, ref __errMsg);
+                        if (_resultLst == null || _resultLst.Count() == 0) {
+                            _rtn.wSuccess = true;
+                            _rtn.wMsg += "Record Not Found";
+                            return _rtn;
+                        }
+                        if (_rp.ispenalty_or_overdue == "Y") {
+                            _resultLst = _resultLst.Where(q => q.wIsOverDue > 0 || q.wPenaltyAmt > 0).ToList();
+                        }
+                        if (_resultLst.Count > 0) {
+                            _resultLst.Insert(0, new UO_GetSpecialIOUSummaryResult() {
+                                wAgentCName = Lang.txtTotal,
+                                wAgentCode = "Total",
+                                wAgentCodeIn = "-1",
+                                wAmount = _resultLst.Sum(q => q.wAmount),
+                                wIsOverDue = _resultLst.Where(q => q.wIsOverDue > 0).Count(),
+                                wPenaltyAmt = _resultLst.Sum(q => q.wPenaltyAmt)
+                            });
+                        }
+                        foreach (UO_GetSpecialIOUSummaryResult _m in _resultLst) {
+                            _list.Add(new IOUSummary() {
+                                agent_codein = _m.wAgentCodeIn,
+                                agent_code = _m.wAgentCode,
+                                agent_name = _m.wAgentCName,
+                                iou_amount = _m.wAmount ?? 0,
+                                penalty_amount = _m.wPenaltyAmt ?? 0,
+                                isoverdue = _m.wIsOverDue> 0 ? "Y" : "N"
+                            });
+                        }
+
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        */
+        /*
+        // 9.4  Get Sub Agent IOU Operate List (下線管理-營運單)
+        [HttpPost]
+        public AgentSPIOUYLst GetAgentSPIouList_Y(string pData) {
+            AgentSPIOUYLst _rtn = new AgentSPIOUYLst();
+            List<AgentSPIOUY> _list = new List<AgentSPIOUY>();
+            bool _isValid = true;
+            try {
+                UO_GetSpecialIOUByCageByAgentRt _rp = JsonConvert.DeserializeObject<UO_GetSpecialIOUByCageByAgentRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {                   
+                        List<UO_GetSpecialIOUByCageByAgentResult> _resultLst = _webApiInfo.UO_GetAgentSPIouList(_rp, "Y", ref __errMsg);
+                        if (_resultLst == null || _resultLst.Count() == 0) {
+                            _rtn.wSuccess = true;
+                            _rtn.wMsg += "Record Not Found";
+                            return _rtn;
+                        }                     
+                        foreach (UO_GetSpecialIOUByCageByAgentResult _m in _resultLst) {
+                            _list.Add(new AgentSPIOUY() {
+                                rowid = _m.RowID ,
+                                agent_codein = _m.wAgentCodeIn,
+                                borrower_cname = _m.wBorrower,
+                                borrower_iou_amount = _m.wAmount ?? 0,
+                                pending_amount = (_m.wAmount ?? 0) - (_m.wTotSetAmt ?? 0),
+                                bet_location = _m.wBetLocation,
+                                refNo = _m.wRefNo,
+                                curdatetime = _m.wCurDateTime,
+                                creditday= _m.wCreditDay
+                            });
+                        }                  
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        */
+        // 9.5  Get Sub Agent IOU Foreign List   (下線管理-海外單)
+        /*
+        [HttpPost]
+        public AgentSPIOUFLst GetAgentSPIouList_F(string pData) {
+            AgentSPIOUFLst _rtn = new AgentSPIOUFLst();
+            List<AgentSPIOUF> _list = new List<AgentSPIOUF>();
+            bool _isValid = true;
+            try {
+                UO_GetSpecialIOUByCageByAgentRt _rp = JsonConvert.DeserializeObject<UO_GetSpecialIOUByCageByAgentRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetSpecialIOUByCageByAgentResult> _resultLst = _webApiInfo.UO_GetAgentSPIouList(_rp, "F", ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetSpecialIOUByCageByAgentResult _m in _resultLst) {
+                        _list.Add(new AgentSPIOUF() {
+                            rowid = _m.RowID,
+                            agent_codein = _m.wAgentCodeIn,
+                            borrower_cname = _m.wBorrower,
+                            borrower_iou_amount = _m.wAmount ?? 0,
+                            pending_amount = (_m.wAmount ?? 0) - (_m.wTotSetAmt ?? 0),
+                            siteName =_m.wSiteName,
+                            bet_location = _m.wBetLocation,
+                            refno = _m.wRefNo,
+                            curdatetime = _m.wCurDateTime,
+                            creditday = _m.wCreditDay,
+                            dayspassed = DateTime.UtcNow.AddHours(8).Date.Subtract(((DateTime)_m.wCurDateTime).Date).Days + 1
+                    });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        */
+        // 9.6 Special IOU Record Detail Y (營運單記錄明細) 
+        /*
+        [HttpPost]
+        public BorrowerSpecialIOURecYLst GetBorrowerIOURecord_Y(string pData) {
+            BorrowerSpecialIOURecYLst _rtn = new BorrowerSpecialIOURecYLst();
+            List<BorrowerSpecialIOURecY> _list = new List<BorrowerSpecialIOURecY>();
+            bool _isValid = true;
+            try {
+                UO_GetBorrowerSpecialIOURecRt _rp = JsonConvert.DeserializeObject<UO_GetBorrowerSpecialIOURecRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetBorrowerSpecialIouRecordResult> _resultLst = _webApiInfo.UO_GetBorrowerSpecialIOURecord(_rp, "Y", ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetBorrowerSpecialIouRecordResult _m in _resultLst) {
+                        _list.Add(new BorrowerSpecialIOURecY() {                            
+                            borrower_cname= _m.wBorrower,
+                            borrower_iou_amount= _m.wAmount ?? 0,
+                            pending_amount = _m.wOutStandingAmount ?? 0,
+                            penalty_amount = _m.wPenaltyAmt ?? 0,
+                            company_name = _m.wCompName,
+                            org_datetime = _m.wOrgDate,
+                            bet_location = _m.wBetLocation,
+                            reference_no = _m.wRefNo,
+                            credit_day = _m.wCreditDay ?? 0,
+                            dayspassed = _m.wDaysPassed ?? 0,
+                            trantype = _m.wTranType.Substring(0, _m.wTranType.Length - 1),                            
+                            updbyname = _m.wUpDByCName,
+                            remark = _m.wRemark
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        */
+        // 9.7 Special IOU Record Detail F (海外單記錄明細) 
+        /*
+        [HttpPost]
+        public BorrowerSpecialIOURecFLst GetBorrowerIOURecord_F(string pData) {
+            BorrowerSpecialIOURecFLst _rtn = new BorrowerSpecialIOURecFLst();
+            List<BorrowerSpecialIOURecF> _list = new List<BorrowerSpecialIOURecF>();
+            bool _isValid = true;
+            try {
+                UO_GetBorrowerSpecialIOURecRt _rp = JsonConvert.DeserializeObject<UO_GetBorrowerSpecialIOURecRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetBorrowerSpecialIouRecordResult> _resultLst = _webApiInfo.UO_GetBorrowerSpecialIOURecord(_rp, "F", ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetBorrowerSpecialIouRecordResult _m in _resultLst) {
+                        _list.Add(new BorrowerSpecialIOURecF() {
+                            borrower_cname = _m.wBorrower,
+                            borrower_iouamount = _m.wAmount ?? 0,
+                            pending_amount = _m.wOutStandingAmount ?? 0,
+                            penalty_amount = _m.wPenaltyAmt ?? 0,
+                            company_name = _m.wCompName,
+                            org_datetime = _m.wOrgDate,
+                            site_name = _m.wSiteName,
+                            reference_no = _m.wRefNo,
+                            credit_day = _m.wCreditDay ?? 0,
+                            dayspassed = _m.wDaysPassed ?? 0,
+                            trantype = _m.wTranType.Substring(0, _m.wTranType.Length - 1),
+                            updbyname = _m.wUpDByCName,
+                            remark = _m.wRemark
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        */
+        // 9.3 Commission from sub agent (下線收益)
+        [HttpPost]
+        public CompCommDrinkDtlByAgentLst GetCompanyCommByAgent(string pData) {
+            CompCommDrinkDtlByAgentLst _rtn = new CompCommDrinkDtlByAgentLst();
+            List<CompCommDrinkDtlByAgent> _list = new List<CompCommDrinkDtlByAgent>();
+            bool _isValid = true;
+            try {
+                UO_GetCompCommDrinkDtlByAgentRt _rp = JsonConvert.DeserializeObject<UO_GetCompCommDrinkDtlByAgentRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetCompCommDrinkDtlByAgentResult> _resultLst = _webApiInfo.UO_GetCompCommDrinkDtlByAgent(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetCompCommDrinkDtlByAgentResult _m in _resultLst) {
+                        _list.Add(new CompCommDrinkDtlByAgent() {
+                            agent_name = _m.wAgentCName,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo ?? 0,
+                            company_name = _m.wCompCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            rolling_amount = _m.wRolling ?? 0,
+                            commission_amount = _m.wComm ?? 0,
+                            drink_share = _m.wDrinkShare ?? 0,
+                            drink_wynn = _m.wDrinkNonShare ?? 0
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+        // 9.9 Agent Commission by Company (下線帳戶)
+        /*
+        [HttpPost]
+        public AgentCommByCompLst GetAgentCommByComp(string pData) {
+            AgentCommByCompLst _rtn = new AgentCommByCompLst();
+            List<AgentCommByComp> _list = new List<AgentCommByComp>();
+            bool _isValid = true;
+            try {
+                UO_GetAgentCommByCompRt _rp = JsonConvert.DeserializeObject<UO_GetAgentCommByCompRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetAgentCommByCompResult> _resultLst = _webApiInfo.UO_GetAgentCommByComp(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetAgentCommByCompResult _m in _resultLst) {
+                        _list.Add(new AgentCommByComp() {
+                            company_no = _m.wCompNo ?? 0,
+                            company_cname = _m.wCompCName,
+                            commission_amount = _m.wComm ?? 0
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+        */
+
+        //10.1 getCodeDict
+        [HttpPost]
+        public LookUpLangLst GetCodeDict(string pData) {
+            LookUpLangLst _rtn = new LookUpLangLst();
+            List<LookUpLang> _list = new List<LookUpLang>();
+            bool _isValid = true;
+            try {
+                UO_GetCodeDictRt _rp = JsonConvert.DeserializeObject<UO_GetCodeDictRt>(pData);
+                //Checking parameters
+                if (_rp != null) {
+                    if (string.IsNullOrEmpty(_rp.code)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: code; ";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rp.lang)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: lang; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    List<UO_GetCodeDictResult> _resultLst = _webApiInfo.UO_GetCodeDict(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (UO_GetCodeDictResult _m in _resultLst) {
+                        _list.Add(new LookUpLang() {
+                            Key = _m.wType,
+                            Code = _m.wCode,
+                            Lang = _m.wLang,
+                            Value = _m.wTitle
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+    }
+}

@@ -1,0 +1,4608 @@
+﻿using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
+using RollsMary.Agent.AgentService;
+using RollsMary.Agent.Model;
+using RollsMary.Agent.Service;
+using RollsMary.Agent.View;
+using RollsMary.Agent.ViewModel.UserControls;
+using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
+using RollsMary.Share.Models.SMS;
+using RollsMary.Share.OptionItem;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+
+namespace RollsMary.Agent.ViewModel {
+
+    /// <summary>
+    /// 戶口資料 > 戶口列表 > 戶口管理
+    /// </summary>
+    public class AgentDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+
+        public override void Cleanup() {
+
+            if (UcPhotoVM1 != null) {
+                UcPhotoVM1.ClearPhoto();
+            }
+            if (UcPhotoVM2 != null) {
+                UcPhotoVM2.ClearPhoto();
+            }
+            if (UcPhotoVM3 != null) {
+                UcPhotoVM3.ClearPhoto();
+            }
+            if (UcPhotoVM4 != null) {
+                UcPhotoVM4.ClearPhoto();
+            }
+            if (UcPhotoVM5 != null) {
+                UcPhotoVM5.ClearPhoto();
+            }
+            if (UcPhotoVM6 != null) {
+                UcPhotoVM6.ClearPhoto();
+            }
+
+            if (UcNationVM != null) {
+                UcNationVM.Cleanup();
+            }
+
+            if (UcAgentCdVM1 != null) {
+                UcAgentCdVM1.Cleanup();
+            }
+            if (UcAgentCdVM2 != null) {
+                UcAgentCdVM2.Cleanup();
+            }
+            if (UcAgentCdVM3 != null) {
+                UcAgentCdVM3.Cleanup();
+            }
+
+            if (UcTelVM != null) {
+                UcTelVM.PropertyChanged -= UcTelVM_PropertyChanged;
+                UcTelVM.Cleanup();
+            }
+
+            if (UcNameCardVM != null) {
+                UcNameCardVM.Cleanup();
+            }
+
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentDtlViewModel>(TypeKey);
+        }
+
+        private AgentRepository _repository = new AgentRepository();
+        public bool __isNew = false;
+        public string __key;
+        public string __agentType;
+        public int __thisLv = 1;
+        public string __needGroupNo;
+        public int __Level_wo_ShareGrp = 0;
+        public string __sunCityline;
+        public string __chkDuplicateType = "";
+        private bool __btnDelete_IsEnabled = false;
+        private string __currentIVRPwd;
+        public object __orgAgent = new GetAgent_ByKeyResult();
+        private GetAgent_ByKeyResult __orgAgent2 = new GetAgent_ByKeyResult();
+        private string __wWebPassword = "";
+        private bool __IsGenWebPassword = false;
+        private char _actionType = 'U';
+        private string __UpLvAgentGroupNo = "";
+        private bool __IsAuthNeeded = false;
+        private char __orgStatus = 'A';
+        private bool __isModified = false;
+        private GetAgentExtByAgentCodeInResult __orgAgentExt = new GetAgentExtByAgentCodeInResult();
+        private string AgentNation = string.Empty;
+        private bool _sendSMS = true;
+        private string _adminActionCode = "123";
+
+        private ObservableCollection<SMSTelModel> __TelData = new ObservableCollection<SMSTelModel>();
+        private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
+        private List<GetUsrSMSGroupSetResult> __AppData = new List<GetUsrSMSGroupSetResult>();
+        private List<GetCRMAgentSMSPreferenceResult> __SMSCRMData = new List<GetCRMAgentSMSPreferenceResult>();
+        private DataList<GetUsrSMSTel_ByAgentCodeInResult> __SMSInputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
+
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.AGENTDTL;
+            SetDtlTitleName(Lang.txtAgentDtl);
+            ModuleTitle = Lang.txtAgentDtl;
+
+            base.Set_ViewModel();
+        }
+
+        public override void Preload() {
+            base.Preload();
+
+            var param = ((EditAgentMessage)ParamIn);
+            PageActionType = ParamIn.bActionType;
+            RaisePropertyChanged("VisRemarkHis");
+
+            IsNew = param.bActionType == ActionType.INSERT;
+            __key = param.Key;
+            __agentType = "AGENT";
+            if (param.Key == "NewAgent" || param.Key == "EditAgent" || param.Key == "NewUnderAgent" || param.Key == "New2ndShareHolderGroup") {
+                __agentType = "AGENT";
+                SetDtlTitleName(Lang.txtAgentDtl);
+                if (param.Key == "EditAgent" && LoginInfo.wIsCRM_AgentContactMethod) {
+                    VisAddEditAgentExtMembership = Visibility.Visible;
+                } else {
+                    VisAddEditAgentExtMembership = Visibility.Collapsed;
+                }
+
+            } else if (param.Key == "NewStore" || param.Key == "EditStore") {
+                __agentType = "STORE";
+                SetDtlTitleName(Lang.txtTransferCard);
+            } else if (param.Key == "NewAuthorize") {
+                __agentType = "AUTH";
+                SetDtlTitleName(Lang.wAuthoize);
+            } else {
+                __agentType = param.Key;
+            }
+
+            if (__isNew) {
+                if (param.Agent != null) {
+                    UpLvAgent = param.Agent;
+                }
+            }
+            UcNationVM.StartAddressList = new AddressList();
+            UcNationVM.VisDetail = Visibility.Collapsed;
+            LoadData();
+            LoadAgentLangLst();
+            LoadCountryLst();
+            LoadPlaceOfIssueLst();
+            ChangeCreateBTMCardVisibility = Visibility.Collapsed;
+            if (param.Key == "EditAgent" && LoginInfo.wIsBTM_Api) {
+                CheckAgentCardExist(param.RowId.ToString());
+            }
+            if (param.Key == "EditAgent" && LoginInfo.wIsBTM_Api) {
+                CheckAgentCardExist(param.RowId.ToString());
+            }
+
+            if (LoginInfo.wLineGrp == "JD") {
+                if ((param.pAgentType != null && param.pAgentType.ToUpper() == "AGENT") && param.bActionType == ActionType.EDIT) {
+                    SetIsEnabledAgentWithJDLineGrp(false);
+                } else if ((param.pAgentType != null && param.pAgentType.ToUpper() == "AUTH") && param.bActionType == ActionType.EDIT) {
+                    SetIsEnabledAuthWithJDLineGrp(false);
+                } else {
+                    SetIsEnabledAllWithJDLineGrp(true);
+                }
+
+            }
+
+            if (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_CRM_AGENT_CONTRACT" && x.wValue == "Y").Any()) {
+                IsShowAgentContract = Visibility.Visible;
+            } else {
+                IsShowAgentContract = Visibility.Collapsed;
+            }
+
+
+        }
+
+        //Command Function
+
+
+        public override bool Before_SaveCommand() {
+
+            if (AgentDtlResult == null || OverseasAreaList == null) {
+                return false;
+            }
+            if (string.IsNullOrEmpty(AgentDtlResult.wAgentCode) || string.IsNullOrEmpty(AgentDtlResult.wCName)) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData + ": " + Lang.wAgentCode + ", " + Lang.wCName);
+                return false;
+            } else if (!string.IsNullOrEmpty(AgentDtlResult.wIOUContractNo) && !string.IsNullOrEmpty(AgentDtlResult.wLvl2CreditContractNo)) {
+                ShowMessage(DialogType.Error, Lang.msgCannotExistSameTime_IOUAndCreditContractNo);
+                return false;
+            }
+            // 
+            var isAgentModified = CheckDataModified(__orgAgent2, AgentDtlResult);
+            var isAgentExtMod = CheckDataModified(__orgAgentExt, AgentExtResult);
+            var isAgentTelSMSMod = UcTelInputVM.InputDataList.GetChange().Count() > 0 || UsrSMSTel_ByUser.GetChange().Count() > 0;
+
+            __isModified = isAgentModified || isAgentExtMod || isAgentTelSMSMod;
+            if ((AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') && (__orgStatus == AgentDtlResult.wStatus) || ((__orgStatus == 'I' && AgentDtlResult.wStatus == 'T' && __isModified) || (__orgStatus == 'T' && AgentDtlResult.wStatus == 'I' && __isModified))) {
+                ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                return false;
+            }
+
+            // 鉅星新戶口格式
+            if (
+                 (IsNewFormatAgentCodeLineGrpVList != null) && IsNew &&
+                 AgentDtlResult.wLineGrp == "V" && AgentDtlResult.wType == "AGENT") {
+                Regex rg_numeric = new Regex("[0-9]");
+                Regex rg_alpha = new Regex("[A-Z]");
+                MatchCollection mc_numeric;
+                MatchCollection mc_alpha;
+                string _code = "";
+                bool _isValidAgentCodeFormat;
+                int _level = 0;
+                _isValidAgentCodeFormat = true;
+                _code = AgentDtlResult.wGroupNo.ToUpper();
+                AgentDtlResult.wGroupNo = _code;
+                _level = AgentDtlResult.wAgentLevel;
+
+                /*
+                    鉅星新戶口格式 update as 2016/08/26
+                    Group No: 第1個位必須是 V, 後面必須是3個數字
+
+                    Agent No: 第2層必須是英文
+                              第3層之後, 第1個位必須是英文[ A - Z ], 同最少要有1個數字
+                */
+
+                // Check Group No
+                if (string.IsNullOrEmpty(_code))
+                    _isValidAgentCodeFormat = false;
+                else if (!Regex.IsMatch(_code, @"V[0-9][0-9][0-9]$"))                                               // Check 最左手面第一個位必須是 V
+                    _isValidAgentCodeFormat = false;
+
+                // Check Agent No
+                if (_level == 2) {
+                    if (!Regex.IsMatch(AgentDtlResult.wAgentNo, @"^[A-Z]*$"))
+                        _isValidAgentCodeFormat = false;
+                } else if (_level >= 3) {
+                    if (rg_alpha.Matches(AgentDtlResult.wAgentNo.Substring(0, 1).ToUpper()).Count == 0) {
+                        _isValidAgentCodeFormat = false;
+                        ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgBeginAgentNoMustBeAlpha);        //下線編號開始必須是英文字
+                        return false;
+                    }
+
+                    if (!Regex.IsMatch(AgentDtlResult.wAgentNo, @"(^[A-Z])(?=[^0-9]*[0-9])\w+\Z"))
+                        _isValidAgentCodeFormat = false;
+                }
+
+                if (!_isValidAgentCodeFormat) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.wAgentCode + " (" + AgentDtlResult.wLineGrp + " " + Lang.txtLineGrp + ")");
+                    return false;
+                }
+
+                // Check Agent Code old
+                if (string.IsNullOrEmpty(AgentDtlResult.wAgentCode_Old)) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.txtAgentCodeOld + " " + Lang.global_txtInvalid);
+                    return false;
+                }
+
+                // Check wAuthIdentity
+                if (string.IsNullOrEmpty(AgentDtlResult.wAuthIdentity)) {
+                    ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing + " - " + Lang.wAuthIdentity);
+                    return false;
+                }
+
+                // Old ver.
+                //if (_level >= 3) {
+                //    if (string.IsNullOrEmpty(_code) || string.IsNullOrEmpty(AgentDtlResult.wAgentNo) ||
+                //            _code.Length <= 3 ||
+                //            Regex.IsMatch(_code, "[^0-9A-Za-z]")
+                //            //|| Regex.IsMatch(AgentDtlResult.wAgentNo, "[^0-9]")
+                //        )
+                //        _isValidAgentCodeFormat = false;
+                //    //2016-07-20 Lego
+                //    else if (rg_alpha.Matches(AgentDtlResult.wAgentNo.Substring(0, 1).ToUpper()).Count == 0) {
+                //        _isValidAgentCodeFormat = false;
+                //        ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgBeginAgentNoMustBeAlpha);        //下線編號開始必須是英文字
+                //        return false;
+                //    }
+                //    //下線開 must V005[A-Z]
+                //    else if (!string.IsNullOrEmpty(__UpLvAgentGroupNo) && __UpLvAgentGroupNo.Substring(0, __UpLvAgentGroupNo.Length - 1).ToUpper() != _code.Substring(0, __UpLvAgentGroupNo.Length - 1).ToUpper()) {
+                //        _isValidAgentCodeFormat = false;
+                //        ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + string.Format(Lang.msgMustMatchUpLevelGroupNo, __UpLvAgentGroupNo));
+                //        return false;
+                //    }
+                //    ////下線開 must V005[A - Z] ===> must A to Z
+                //    //else if (!string.IsNullOrEmpty(__UpLvAgentGroupNo) && (_code.Length < __UpLvAgentGroupNo.Length || rg_alpha.Matches(_code.Substring(__UpLvAgentGroupNo.Length - 1, 1).ToUpper()).Count == 0)) {
+                //    //    _isValidAgentCodeFormat = false;
+                //    //    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgMustAlpha_AfterUpLevelGroupNo);
+                //    //    return false;
+                //    //}
+                //    else if (string.IsNullOrEmpty(AgentDtlResult.wAgentCode_Old)) {
+                //        _isValidAgentCodeFormat = false;
+                //        ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.txtAgentCodeOld + " " + Lang.global_txtInvalid + " " + Lang.emptyString);
+                //        return false;
+                //    } else {           // Format ===> [First 3 numeric string] + [Alpha String] + [wAgentNo 's numeric string) ]  e.g. 001VADBD1234657
+                //        mc_numeric = rg_numeric.Matches(_code);
+                //        mc_alpha = rg_alpha.Matches(_code);
+                //        if (mc_numeric.Count == 0 || mc_alpha.Count == 0)                               // Not accept pure numeric or alpha chars
+                //            _isValidAgentCodeFormat = false;
+                //        // else if (rg_alpha.Matches(_code.Substring(_code.Length - 1, 1)).Count == 0)     // Check 最右手面必須是 [A-Z]
+                //        //     _isValidAgentCodeFormat = false;
+                //        else if (_code.Length < 3)                                                      // Check 長度必須3個或以上
+                //            _isValidAgentCodeFormat = false;
+                //        else if (_code.Substring(0, 1) != "V")                                          // Check 最左手面第一個位必須是 V
+                //            _isValidAgentCodeFormat = false;
+                //        //  else if (rg_numeric.Matches(_code.Substring(1, 1)).Count == 0)                  // Check 最左手面第二個開始1個位必須是 [0-9]
+                //        //      _isValidAgentCodeFormat = false;
+                //        else if (rg_numeric.Matches(_code.Substring(1, _code.Length - 1)).Count == 0)   // at least 1 numeric e.g. V1X, ......
+                //            _isValidAgentCodeFormat = false;
+                //    }
+                //} else {
+                //    if (string.IsNullOrEmpty(_code))
+                //        _isValidAgentCodeFormat = false;
+                //    else if (_code.Substring(0, 1) != "V")                                          // Check 最左手面第一個位必須是 V
+                //        _isValidAgentCodeFormat = false;
+                //    //else {           // Accept only pure alpha chars
+                //    //    mc_numeric = rg_numeric.Matches(_code);
+                //    //    mc_alpha = rg_alpha.Matches(_code);
+                //    //    if (mc_numeric.Count > 0 || mc_alpha.Count == 0)
+                //    //        _isValidAgentCodeFormat = false;
+                //    //}
+                //}
+
+                //if (!_isValidAgentCodeFormat) {
+                //    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.wAgentCode + " (" + AgentDtlResult.wLineGrp + " " + Lang.txtLineGrp + ")");
+                //    return false;
+                //}
+            }
+
+            //Checking Tel-----------------------------------
+
+            foreach (var item in UcTelVM.TelData) {
+                if (item.wTel == null || !Regex.IsMatch(item.wTel, @"^\d+$")) {
+                    ShowMessage(DialogType.Error, (string.IsNullOrEmpty(item.wTel) ? "" : item.wTel.ToString()) + " " + Lang.msgErrIncorrectPhoneFormat);
+                    return false;
+                }
+            }
+
+
+            foreach (var item in UcTelInputVM.InputDataList) {
+                if (item.wTel == null || !Regex.IsMatch(item.wTel, @"^\d+$")) {
+                    ShowMessage(DialogType.Error, (string.IsNullOrEmpty(item.wTel) ? "" : item.wTel.ToString()) + " " + Lang.msgErrIncorrectPhoneFormat);
+                    return false;
+                }
+            }
+
+
+            //----------------------------------------------
+
+            if (__TelData.Count != UcTelVM.TelData.Count)
+                __IsAuthNeeded = true;
+            if (__SMSData.Count != UcTelVM.SMSData.Count)
+                __IsAuthNeeded = true;
+            if (__AppData.Count != UcTelVM.AppData.Count)
+                __IsAuthNeeded = true;
+            if (__SMSCRMData.Count != UcTelVM.SMSCRMData.Count)
+                __IsAuthNeeded = true;
+            if (__SMSInputDataList.Count != UcTelInputVM.InputDataList.Count)
+                __IsAuthNeeded = true;
+
+            if (!__IsAuthNeeded) {
+                for (int i = 0; i < __TelData.Count; i++) {
+                    if (!__TelData[i].wDialCode.Equals((UcTelVM.TelData[i] as SMSTelModel).wDialCode) ||
+                        !__TelData[i].wSeq.Equals((UcTelVM.TelData[i] as SMSTelModel).wSeq) ||
+                        !__TelData[i].wTel.Equals((UcTelVM.TelData[i] as SMSTelModel).wTel) ||
+                        !__TelData[i].SMS_GRP_ACCOUNT.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_ACCOUNT) ||
+                        !__TelData[i].SMS_GRP_COMMISSION.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_COMMISSION) ||
+                        !__TelData[i].SMS_GRP_EXPENSE.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_EXPENSE) ||
+                        !__TelData[i].SMS_GRP_IOU.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_IOU) ||
+                        !__TelData[i].SMS_GRP_OTHER.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_OTHER) ||
+                        !__TelData[i].SMS_GRP_PROMO.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_PROMO) ||
+                        !__TelData[i].SMS_GRP_ROLLING.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_ROLLING) ||
+                        !__TelData[i].SMS_GRP_STORE.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_STORE) ||
+                        !__TelData[i].SMS_GRP_TELEBET.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_TELEBET)
+                        ) {
+                        __IsAuthNeeded = true;
+                        break;
+                    }
+                }
+            }
+            if (!__IsAuthNeeded) {
+                for (int i = 0; i < __SMSData.Count; i++) {
+                    if (UcTelVM.SMSData[i] != null &&
+                        (!__SMSData[i].wSMSGrp.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
+                        !__SMSData[i].wStatus.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
+                        !__SMSData[i].wOutputType.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
+                        !__SMSData[i].wAgentCodeIn.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn) ||
+                        !ParamIn.bActionType.Equals(ActionType.INSERT))) {
+
+                        __IsAuthNeeded = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!__IsAuthNeeded) {
+                for (int i = 0; i < __AppData.Count; i++) {
+                    if (UcTelVM.AppData[i] != null &&
+                       (!__AppData[i].wSMSGrp.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wSMSGrp) ||
+                        !__SMSData[i].wStatus.Equals((UcTelVM.SMSData[i] as GetUsrSMSGroupSetResult).wStatus) ||
+                        !__AppData[i].wOutputType.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wOutputType)) && (
+                        !__AppData[i].wAgentCodeIn.Equals((UcTelVM.AppData[i] as GetUsrSMSGroupSetResult).wAgentCodeIn) ||
+                        !ParamIn.bActionType.Equals(ActionType.INSERT))) {
+                        __IsAuthNeeded = true;
+                        break;
+                    }
+                }
+
+            }
+
+            if (!__IsAuthNeeded) {
+                for (int i = 0; i < __SMSCRMData.Count; i++) {
+                    if (UcTelVM.SMSCRMData[i] != null &&
+                        (!__SMSCRMData[i].wTemplateType.Equals((UcTelVM.SMSCRMData[i] as GetCRMAgentSMSPreferenceResult).wTemplateType) ||
+                        !__SMSCRMData[i].wStatus.Equals((UcTelVM.SMSCRMData[i] as GetCRMAgentSMSPreferenceResult).wStatus) ||
+                        !ParamIn.bActionType.Equals(ActionType.INSERT))) {
+
+                        __IsAuthNeeded = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!__IsAuthNeeded) {
+                for (int i = 0; i < __SMSInputDataList.Count; i++) {
+                    if (UcTelInputVM.InputDataList[i] != null &&
+                        (!__SMSInputDataList[i].wTel.Equals(UcTelInputVM.InputDataList[i].wTel) ||
+                        !__SMSInputDataList[i].wSMSGrp.Equals(UcTelInputVM.InputDataList[i].wSMSGrp) ||
+                        !__SMSInputDataList[i].wDialCode.Equals(UcTelInputVM.InputDataList[i].wDialCode) ||
+                        !__SMSInputDataList[i].wSeq.Equals(UcTelInputVM.InputDataList[i].wSeq))
+
+                        ) {
+
+                        __IsAuthNeeded = true;
+                        break;
+                    }
+                }
+
+            }
+
+            if (AgentExtResult.wSunAppTransferLimit > 1000000) {
+                ShowMessage(DialogType.Error, Lang.msgSunAppTransferLimitError);
+                return false;
+            }
+
+            if (!__IsAuthNeeded) {
+                Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE }, ViewModelCode.AGENTMEMBERCARDOTHER);
+                __IsAuthNeeded = false;
+                return false;
+            }
+            return base.Before_SaveCommand();
+        }
+
+        public override void Run_SaveCommand() {
+            SaveData();
+            base.Run_SaveCommand();
+        }
+
+        public bool IsNew { get { return __isNew; } set { Set(() => IsNew, ref __isNew, value); } }
+
+        //tbAgentNo
+        private bool __AgentNoEnabled = false;
+
+        public bool AgentNoEnabled { get { return __AgentNoEnabled; } set { Set(() => AgentNoEnabled, ref __AgentNoEnabled, value); } }
+        private Visibility __AgentNoVisibility;
+        public Visibility AgentNoVisibility { get { return __AgentNoVisibility; } set { Set(() => AgentNoVisibility, ref __AgentNoVisibility, value); } }
+
+        //tbGroupNo
+        private bool __GroupNoEnabled = false;
+
+        public bool GroupNoEnabled { get { return __GroupNoEnabled; } set { Set(() => GroupNoEnabled, ref __GroupNoEnabled, value); } }
+        private Visibility __GroupNoVisibility = Visibility.Collapsed;
+        public Visibility GroupNoVisibility { get { return __GroupNoVisibility; } set { Set(() => GroupNoVisibility, ref __GroupNoVisibility, value); } }
+
+        //spAgentCodeOld
+        private Visibility __AgentCodeOldVisibility = Visibility.Collapsed;
+
+        public Visibility AgentCodeOldVisibility { get { return __AgentCodeOldVisibility; } set { Set(() => AgentCodeOldVisibility, ref __AgentCodeOldVisibility, value); } }
+
+        private Visibility __IsShowAgentContract;
+        public Visibility IsShowAgentContract { get { return __IsShowAgentContract; } set { Set(() => IsShowAgentContract, ref __IsShowAgentContract, value); } }
+
+        //tbAgentCode_Old
+        private bool __AgentCode_OldEnabled = false;
+
+        public bool AgentCode_OldEnabled { get { return __AgentCode_OldEnabled; } set { Set(() => AgentCode_OldEnabled, ref __AgentCode_OldEnabled, value); } }
+
+        #region  如果佢Login係JD線的話, edit戶口只可以改紅圈的地方, 其他只可以睇. 20170602
+        private bool _IsEnabledBasicInfoA = true;
+        public bool IsEnabledBasicInfoA {
+            get { return _IsEnabledBasicInfoA; }
+            set { Set(() => IsEnabledBasicInfoA, ref _IsEnabledBasicInfoA, value); }
+        }
+
+        private bool _IsEnabledBasicInfoB = true;
+        public bool IsEnabledBasicInfoB {
+            get { return _IsEnabledBasicInfoB; }
+            set { Set(() => IsEnabledBasicInfoB, ref _IsEnabledBasicInfoB, value); }
+        }
+
+
+        private bool _IsEnabledAccountType = true;
+        public bool IsEnabledAccountType {
+            get { return _IsEnabledAccountType; }
+            set { Set(() => IsEnabledAccountType, ref _IsEnabledAccountType, value); }
+        }
+
+        private bool _IsEnabledWrittenLang = true;
+        public bool IsEnabledWrittenLang {
+            get { return _IsEnabledWrittenLang; }
+            set { Set(() => IsEnabledWrittenLang, ref _IsEnabledWrittenLang, value); }
+        }
+
+
+        private bool _IsEnabledContactMethod = true;
+        public bool IsEnabledContactMethod {
+            get { return _IsEnabledContactMethod; }
+            set { Set(() => IsEnabledContactMethod, ref _IsEnabledContactMethod, value); }
+        }
+
+
+        private bool _IsEnabledVisBasicInfoC = true;
+        public bool IsEnabledVisBasicInfoC {
+            get { return _IsEnabledVisBasicInfoC; }
+            set { Set(() => IsEnabledVisBasicInfoC, ref _IsEnabledVisBasicInfoC, value); }
+        }
+
+
+        private bool _IsEnabledForAgent = true;
+        public bool IsEnabledForAgent {
+            get { return _IsEnabledForAgent; }
+            set { Set(() => IsEnabledForAgent, ref _IsEnabledForAgent, value); }
+        }
+
+
+        private bool _IsEnabledIntroducerStaff = true;
+        public bool IsEnabledIntroducerStaff {
+            get { return _IsEnabledIntroducerStaff; }
+            set { Set(() => IsEnabledIntroducerStaff, ref _IsEnabledIntroducerStaff, value); }
+        }
+
+        private bool _IsEnabledEmail = true;
+        public bool IsEnabledEmail {
+            get { return _IsEnabledEmail; }
+            set { Set(() => IsEnabledEmail, ref _IsEnabledEmail, value); }
+        }
+
+        private bool _IsEnabledSMS_Remark = true;
+        public bool IsEnabledSMS_Remark {
+            get { return _IsEnabledSMS_Remark; }
+            set { Set(() => IsEnabledSMS_Remark, ref _IsEnabledSMS_Remark, value); }
+        }
+
+
+        private bool _IsEnabledQQ = true;
+        public bool IsEnabledQQ {
+            get { return _IsEnabledQQ; }
+            set { Set(() => IsEnabledQQ, ref _IsEnabledQQ, value); }
+        }
+
+        private bool _IsEnabledWeChat = true;
+        public bool IsEnabledWeChat {
+            get { return _IsEnabledWeChat; }
+            set { Set(() => IsEnabledWeChat, ref _IsEnabledWeChat, value); }
+        }
+
+
+        private bool _IsEnabledOtherB = true;
+        public bool IsEnabledOtherB {
+            get { return _IsEnabledOtherB; }
+            set { Set(() => IsEnabledOtherB, ref _IsEnabledOtherB, value); }
+        }
+
+
+        private bool _IsEnabledOtherC = true;
+        public bool IsEnabledOtherC {
+            get { return _IsEnabledOtherC; }
+            set { Set(() => IsEnabledOtherC, ref _IsEnabledOtherC, value); }
+        }
+
+        private bool _IsEnabledOtherD = true;
+        public bool IsEnabledOtherD {
+            get { return _IsEnabledOtherD; }
+            set { Set(() => IsEnabledOtherD, ref _IsEnabledOtherD, value); }
+        }
+
+
+        private bool _IsEnabledOtherE = true;
+        public bool IsEnabledOtherE {
+            get { return _IsEnabledOtherE; }
+            set { Set(() => IsEnabledOtherE, ref _IsEnabledOtherE, value); }
+        }
+
+        private bool _IsEnabledOtherF = true;
+        public bool IsEnabledOtherF {
+            get { return _IsEnabledOtherF; }
+            set { Set(() => IsEnabledOtherF, ref _IsEnabledOtherF, value); }
+        }
+
+
+        private bool _IsEnabledRelEmpBySunGroup = true;
+        public bool IsEnabledRelEmpBySunGroup {
+            get { return _IsEnabledRelEmpBySunGroup; }
+            set { Set(() => IsEnabledRelEmpBySunGroup, ref _IsEnabledRelEmpBySunGroup, value); }
+        }
+
+
+        private bool _IsEnabledOtherG = true;
+        public bool IsEnabledOtherG {
+            get { return _IsEnabledOtherG; }
+            set { Set(() => IsEnabledOtherG, ref _IsEnabledOtherG, value); }
+        }
+
+        private bool _IsEnabledEffectYearMth = true;
+        public bool IsEnabledEffectYearMth {
+            get { return _IsEnabledEffectYearMth; }
+            set { Set(() => IsEnabledEffectYearMth, ref _IsEnabledEffectYearMth, value); }
+        }
+
+
+        private bool _IsEnabledUcPhotoVM1 = true;
+        public bool IsEnabledUcPhotoVM1 {
+            get { return _IsEnabledUcPhotoVM1; }
+            set { Set(() => IsEnabledUcPhotoVM1, ref _IsEnabledUcPhotoVM1, value); }
+        }
+
+        private bool _IsEnabledUcPhotoVM2 = true;
+        public bool IsEnabledUcPhotoVM2 {
+            get { return _IsEnabledUcPhotoVM2; }
+            set { Set(() => IsEnabledUcPhotoVM2, ref _IsEnabledUcPhotoVM2, value); }
+        }
+
+        private bool _IsEnabledUcPhotoVM4 = true;
+        public bool IsEnabledUcPhotoVM4 {
+            get { return _IsEnabledUcPhotoVM4; }
+            set { Set(() => IsEnabledUcPhotoVM4, ref _IsEnabledUcPhotoVM4, value); }
+        }
+
+        private bool _IsEnabledUcPhotoVM6 = true;
+        public bool IsEnabledUcPhotoVM6 {
+            get { return _IsEnabledUcPhotoVM6; }
+            set { Set(() => IsEnabledUcPhotoVM6, ref _IsEnabledUcPhotoVM6, value); }
+        }
+
+        private bool _IsEnabledOtherPanel = true;
+        public bool IsEnabledOtherPanel {
+            get { return _IsEnabledOtherPanel; }
+            set { Set(() => IsEnabledOtherPanel, ref _IsEnabledOtherPanel, value); }
+        }
+        #endregion
+
+        //spShowAgentCode
+        private Visibility __ShowAgentCodeVisibility = Visibility.Collapsed;
+
+        public Visibility ShowAgentCodeVisibility { get { return __ShowAgentCodeVisibility; } set { Set(() => ShowAgentCodeVisibility, ref __ShowAgentCodeVisibility, value); } }
+
+        //spIVRButtons
+        private Visibility __IVRButtonsVisibility = Visibility.Visible;
+
+        public Visibility IVRButtonsVisibility { get { return __IVRButtonsVisibility; } set { Set(() => IVRButtonsVisibility, ref __IVRButtonsVisibility, value); } }
+
+        //btnChangeIVRPwd
+        private Visibility __ChangeIVRPwdVisibility = Visibility.Visible;
+
+        public Visibility ChangeIVRPwdVisibility { get { return __ChangeIVRPwdVisibility; } set { Set(() => ChangeIVRPwdVisibility, ref __ChangeIVRPwdVisibility, value); } }
+
+        //btnNewUnderAgent,btnNewAuthorize
+        private Visibility __UnderAgentAndAuthorizeButtonsVisibility = Visibility.Visible;
+
+        public Visibility UnderAgentAndAuthorizeButtonsVisibility { get { return __UnderAgentAndAuthorizeButtonsVisibility; } set { Set(() => UnderAgentAndAuthorizeButtonsVisibility, ref __UnderAgentAndAuthorizeButtonsVisibility, value); } }
+
+        //btnSMS
+        private Visibility __SMSButtonVisibility = Visibility.Collapsed;
+
+        public Visibility SMSButtonVisibility { get { return __SMSButtonVisibility; } set { Set(() => SMSButtonVisibility, ref __SMSButtonVisibility, value); } }
+
+        //cbMembership, tbMembership
+        private Visibility __MembershipVisibility = Visibility.Collapsed;
+
+        public Visibility MembershipVisibility { get { return __MembershipVisibility; } set { Set(() => MembershipVisibility, ref __MembershipVisibility, value); } }
+
+        //chkSmsTelSingleRoom
+        private Visibility __SmsTelSingleRoomVisibility = Visibility.Collapsed;
+
+        public Visibility SmsTelSingleRoomVisibility { get { return __SmsTelSingleRoomVisibility; } set { Set(() => SmsTelSingleRoomVisibility, ref __SmsTelSingleRoomVisibility, value); } }
+
+        //spContractNo
+        private Visibility __ContractNoVisibility = Visibility.Collapsed;
+
+        public Visibility ContractNoVisibility { get { return __ContractNoVisibility; } set { Set(() => ContractNoVisibility, ref __ContractNoVisibility, value); } }
+
+        //spCrContractNo
+        private Visibility __CrContractNoVisibility = Visibility.Collapsed;
+
+        public Visibility CrContractNoVisibility { get { return __CrContractNoVisibility; } set { Set(() => CrContractNoVisibility, ref __CrContractNoVisibility, value); } }
+
+        //spFormNumber
+        private Visibility __FormNumberVisibility = Visibility.Collapsed;
+
+        public Visibility FormNumberVisibility { get { return __FormNumberVisibility; } set { Set(() => FormNumberVisibility, ref __FormNumberVisibility, value); } }
+
+        public Visibility VisAgentJunket { get { return !__isNew && AgentDtlResult != null && AgentDtlResult.wType == "AGENT" ? Visibility.Visible : Visibility.Collapsed; } }
+
+        //btnCreateBTMCard
+        private Visibility __ChangeCreateBTMCardVisibility = Visibility.Visible;
+
+        public Visibility ChangeCreateBTMCardVisibility { get { return __ChangeCreateBTMCardVisibility; } set { Set(() => ChangeCreateBTMCardVisibility, ref __ChangeCreateBTMCardVisibility, value); } }
+
+        //btnCreateAgentExtMembership
+        private Visibility __VisAddEditAgentExtMembership = Visibility.Visible;
+        public Visibility VisAddEditAgentExtMembership { get { return __VisAddEditAgentExtMembership; } set { Set(() => VisAddEditAgentExtMembership, ref __VisAddEditAgentExtMembership, value); } }
+
+        // Print AccAppForm
+        private Visibility __ChangePrintAccAppFormVisibility = Visibility.Collapsed;
+
+        public Visibility ChangePrintAccAppFormVisibility { get { return __ChangePrintAccAppFormVisibility; } set { Set(() => ChangePrintAccAppFormVisibility, ref __ChangePrintAccAppFormVisibility, value); } }
+
+        // Print AccQueForm
+        private Visibility __ChangePrintAccQueFormVisibility = Visibility.Collapsed;
+
+        public Visibility ChangePrintAccQueFormVisibility { get { return __ChangePrintAccQueFormVisibility; } set { Set(() => ChangePrintAccQueFormVisibility, ref __ChangePrintAccQueFormVisibility, value); } }
+
+        // Detail Address
+        private Visibility __ChangeDetailAddressVisibility = Visibility.Collapsed;
+        public Visibility ChangeDetailAddressVisibility { get { return __ChangeDetailAddressVisibility; } set { Set(() => ChangeDetailAddressVisibility, ref __ChangeDetailAddressVisibility, value); } }
+
+        //rbYes,rbNo
+        private bool __HasRelation;
+
+        public bool HasRelation { get { return __HasRelation; } set { Set(() => HasRelation, ref __HasRelation, value); } }
+
+        private string __wRelation;
+
+        public string wRelation {
+            get { return __wRelation; }
+            set {
+                Set(() => wRelation, ref __wRelation, value);
+                HasRelation = wRelation == "F" ? false : true;
+            }
+        }
+
+        //btnEditIOUContractNo
+        private Visibility __EditIOUContractNoVisibility = Visibility.Visible;
+
+        public Visibility EditIOUContractNoVisibility { get { return __EditIOUContractNoVisibility; } set { Set(() => ContractNoVisibility, ref __EditIOUContractNoVisibility, value); } }
+
+        //btnEditCrContractNo
+        private Visibility __EditCrContractNoVisibility = Visibility.Visible;
+
+        public Visibility EditCrContractNoVisibility { get { return __EditCrContractNoVisibility; } set { Set(() => CrContractNoVisibility, ref __EditCrContractNoVisibility, value); } }
+
+        //ucRelatedAgent
+        private Visibility __RelatedAgentVisibility = Visibility.Visible;
+
+        public Visibility RelatedAgentVisibility { get { return __RelatedAgentVisibility; } set { Set(() => RelatedAgentVisibility, ref __RelatedAgentVisibility, value); } }
+
+        private Visibility __VisAgentRelate = Visibility.Collapsed;
+
+        public Visibility VisAgentRelate { get { return __VisAgentRelate; } set { Set(() => VisAgentRelate, ref __VisAgentRelate, value); } }
+
+
+        private UcAgentViewModel __ucAgentCdVM1;
+
+        public UcAgentViewModel UcAgentCdVM1 {
+            get {
+                //Load when using control
+                if (__ucAgentCdVM1 == null) {
+                    __ucAgentCdVM1 = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    __ucAgentCdVM1.wAgentCodeText = Lang.wRelatedAgentCodeIn;
+                }
+                return __ucAgentCdVM1;
+            }
+        }
+
+        private UcAgentViewModel __ucAgentCdVM2;
+
+        public UcAgentViewModel UcAgentCdVM2 {
+            get {
+                //Load when using control
+                if (__ucAgentCdVM2 == null) {
+                    __ucAgentCdVM2 = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    __ucAgentCdVM2.wAgentCodeText = Lang.wIntroducerCodeIn + " 1";
+                }
+                return __ucAgentCdVM2;
+            }
+        }
+
+        private UcAgentViewModel __ucAgentCdVM3;
+
+        public UcAgentViewModel UcAgentCdVM3 {
+            get {
+                //Load when using control
+                if (__ucAgentCdVM3 == null) {
+                    __ucAgentCdVM3 = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    __ucAgentCdVM3.wAgentCodeText = Lang.wIntroducerCodeIn + " 2";
+                }
+                return __ucAgentCdVM3;
+            }
+        }
+
+        private UcPhotoViewModel _ucPhotoVM1;
+
+        public UcPhotoViewModel UcPhotoVM1 {
+            get {
+                if (_ucPhotoVM1 == null) {
+                    _ucPhotoVM1 = new UcPhotoViewModel(Lang.txtUploadID, FileCategory.AGENT.ToString(), "mAgent", null, FileType.ID.ToString(), true);
+                    _ucPhotoVM1.borderThickness = 0;
+                    _ucPhotoVM1.IsUseWaterMark = true;
+                    _ucPhotoVM1.IsAutoSave = true;
+                }
+                return _ucPhotoVM1;
+            }
+        }
+
+        private UcPhotoViewModel _ucPhotoVM2;
+
+        public UcPhotoViewModel UcPhotoVM2 {
+            get {
+                if (_ucPhotoVM2 == null) {
+                    _ucPhotoVM2 = new UcPhotoViewModel(Lang.txtUploadPassport, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PASSPORT.ToString(), true);
+                    _ucPhotoVM2.borderThickness = 0;
+                    _ucPhotoVM2.IsUseWaterMark = true;
+                    _ucPhotoVM2.IsAutoSave = true;
+                }
+                return _ucPhotoVM2;
+            }
+        }
+
+
+        private UcPhotoViewModel _ucPhotoVM3;
+
+        public UcPhotoViewModel UcPhotoVM3 {
+            get {
+                if (_ucPhotoVM3 == null) {
+                    _ucPhotoVM3 = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "mAgent", null, FileType.PHOTO.ToString(), true);
+                    _ucPhotoVM3.borderThickness = 0;
+                    _ucPhotoVM3.IsUseWaterMark = true;
+                    _ucPhotoVM3.IsAutoSave = true;
+                }
+                return _ucPhotoVM3;
+            }
+        }
+
+
+        private UcPhotoViewModel _ucPhotoVM4;
+
+        public UcPhotoViewModel UcPhotoVM4 {
+            get {
+                if (_ucPhotoVM4 == null) {
+                    _ucPhotoVM4 = new UcPhotoViewModel(Lang.txtUploadAppForm, FileCategory.AGENT.ToString(), "mAgent", null, FileType.APPLICATION.ToString(), true);
+                    _ucPhotoVM4.borderThickness = 0;
+                    _ucPhotoVM4.IsUseWaterMark = true;
+                    _ucPhotoVM4.IsAutoSave = true;
+                }
+                return _ucPhotoVM4;
+            }
+        }
+
+
+        private UcPhotoViewModel _ucPhotoVM5;
+
+        public UcPhotoViewModel UcPhotoVM5 {
+            get {
+                if (_ucPhotoVM5 == null) {
+                    _ucPhotoVM5 = new UcPhotoViewModel(Lang.txtUploadSignature, FileCategory.AGENT.ToString(), "mAgent", null, FileType.SIGNATURE.ToString(), true);
+                    _ucPhotoVM5.borderThickness = 0;
+                    _ucPhotoVM5.IsUseWaterMark = true;
+                    _ucPhotoVM5.IsAutoSave = true;
+                }
+                return _ucPhotoVM5;
+            }
+        }
+
+        private UcPhotoViewModel _ucPhotoVM6;
+
+        public UcPhotoViewModel UcPhotoVM6 {
+            get {
+                if (_ucPhotoVM6 == null) {
+                    _ucPhotoVM6 = new UcPhotoViewModel(Lang.txtWeChatQR, FileCategory.AGENT.ToString(), "mAgent", null, FileType.WeChat.ToString(), true);
+                    _ucPhotoVM6.borderThickness = 0;
+                    _ucPhotoVM6.IsUseWaterMark = true;
+                    _ucPhotoVM6.IsAutoSave = true;
+                }
+                return _ucPhotoVM6;
+            }
+        }
+
+        private UcTelViewModel __UcTelVM;
+
+        public UcTelViewModel UcTelVM {
+            get {
+                if (__UcTelVM == null) {
+                    __UcTelVM = new UcTelViewModel();
+                    __UcTelVM.PropertyChanged += UcTelVM_PropertyChanged;
+                }
+                return __UcTelVM;
+            }
+        }
+
+        private UcNationViewModel __UcNationVM;
+
+        public UcNationViewModel UcNationVM {
+            get {
+                if (__UcNationVM == null) {
+                    __UcNationVM = new UcNationViewModel();
+                    __UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
+                }
+                return __UcNationVM;
+            }
+        }
+        private UcTelInputViewModel __UcTelInputVM;
+
+        public UcTelInputViewModel UcTelInputVM {
+            get {
+                if (__UcTelInputVM == null) {
+                    __UcTelInputVM = new UcTelInputViewModel();
+                }
+                return __UcTelInputVM;
+            }
+        }
+
+        #region Name Card
+        private UcNameCardViewModel __UcNameCardVM;
+
+        public UcNameCardViewModel UcNameCardVM {
+            get {
+                if (__UcNameCardVM == null) {
+                    __UcNameCardVM = new UcNameCardViewModel() {
+                        wRefTable = "mAgent"
+                    };
+                }
+                return __UcNameCardVM;
+            }
+        }
+        #endregion
+
+        private GetAgent_ByKeyResult _agentDtlResult;
+
+        public GetAgent_ByKeyResult AgentDtlResult {
+            get {
+                //if (_agentDtlResult == null) {
+                //    _agentDtlResult = new GetAgent_ByKeyResult();
+                //    _agentDtlResult.PropertyChanged += AgentDtlResult_PropertyChanged;
+                //}
+                return _agentDtlResult;
+            }
+            set {
+                if (_agentDtlResult != null)
+                    _agentDtlResult.PropertyChanged -= AgentDtlResult_PropertyChanged;
+
+                Set(() => AgentDtlResult, ref _agentDtlResult, value);
+
+                if (_agentDtlResult != null)
+                    _agentDtlResult.PropertyChanged += AgentDtlResult_PropertyChanged;
+
+            }
+        }
+
+        private GetAgentExtByAgentCodeInResult _agentExtResult;
+
+        public GetAgentExtByAgentCodeInResult AgentExtResult {
+            get {
+                //if (_agentExtResult == null) {
+                //    _agentExtResult = new GetAgentExtByAgentCodeInResult();
+                //    _agentExtResult.PropertyChanged += AgentExtResult_PropertyChanged;
+                //}
+                return _agentExtResult;
+            }
+            set {
+                if (_agentExtResult != null)
+                    _agentExtResult.PropertyChanged -= AgentExtResult_PropertyChanged;
+
+                Set(() => AgentExtResult, ref _agentExtResult, value);
+
+                if (_agentExtResult != null)
+                    _agentExtResult.PropertyChanged += AgentExtResult_PropertyChanged;
+            }
+
+        }
+
+        private GetAgentExtByAgentCodeInResult _agentExtResult_ORG;
+
+        public GetAgentExtByAgentCodeInResult AgentExtResult_ORG {
+            get { return _agentExtResult_ORG; }
+            set {
+                Set(() => AgentExtResult_ORG, ref _agentExtResult_ORG, value);
+            }
+        }
+
+
+        private ObservableCollection<GetAgentRemarkHisForAgentSummayResult> _agentRemarkHisList;
+
+        public ObservableCollection<GetAgentRemarkHisForAgentSummayResult> AgentRemarkHisList {
+            get { return _agentRemarkHisList; }
+            set {
+                Set(() => AgentRemarkHisList, ref _agentRemarkHisList, value);
+            }
+        }
+
+        private ObservableCollection<GetAgentJunketResult> _agentJunketList;
+
+        public ObservableCollection<GetAgentJunketResult> AgentJunketList {
+            get { return _agentJunketList; }
+            set {
+                Set(() => AgentJunketList, ref _agentJunketList, value);
+            }
+        }
+
+        private ObservableCollection<GetAgentJunketSalesResult> _agentJunketSalesList;
+
+        public ObservableCollection<GetAgentJunketSalesResult> AgentJunketSalesList {
+            get { return _agentJunketSalesList; }
+            set {
+                Set(() => AgentJunketSalesList, ref _agentJunketSalesList, value);
+            }
+        }
+
+        private ObservableCollection<CountryCodeModel> _countryList;
+
+        public ObservableCollection<CountryCodeModel> CountryList {
+            get { return _countryList; }
+            set {
+                Set(() => CountryList, ref _countryList, value);
+            }
+        }
+
+        private ObservableCollection<UcCompanyModel> _compList;
+
+        public ObservableCollection<UcCompanyModel> CompList {
+            get { return _compList; }
+            set {
+                Set(() => CompList, ref _compList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _provinceList;
+
+        public ObservableCollection<mLookupModel> ProvinceList {
+            get { return _provinceList; }
+            set {
+                Set(() => ProvinceList, ref _provinceList, value);
+            }
+        }
+
+        private ObservableCollection<PlaceOfIssueModel> _placeOfIssueList;
+
+        public ObservableCollection<PlaceOfIssueModel> PlaceOfIssueList {
+            get { return _placeOfIssueList; }
+            set {
+                Set(() => PlaceOfIssueList, ref _placeOfIssueList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _agentTypeList;
+
+        public ObservableCollection<mLookupModel> AgentTypeList {
+            get { return _agentTypeList; }
+            set {
+                Set(() => AgentTypeList, ref _agentTypeList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _agentLevelList;
+
+        public ObservableCollection<mLookupModel> AgentLevelList {
+            get { return _agentLevelList; }
+            set {
+                Set(() => AgentLevelList, ref _agentLevelList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _agentAcctTypeList;
+
+        public ObservableCollection<mLookupModel> AgentAcctTypeList {
+            get { return _agentAcctTypeList; }
+            set {
+                Set(() => AgentAcctTypeList, ref _agentAcctTypeList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _agentAppliedByList;
+
+        public ObservableCollection<mLookupModel> AgentAppliedByList {
+            get { return _agentAppliedByList; }
+            set {
+                Set(() => AgentAppliedByList, ref _agentAppliedByList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _spokenLangList;
+
+        public ObservableCollection<mLookupModel> SpokenLangList {
+            get { return _spokenLangList; }
+            set {
+                Set(() => SpokenLangList, ref _spokenLangList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _writtenLangList;
+
+        public ObservableCollection<mLookupModel> WrittenLangList {
+            get { return _writtenLangList; }
+            set {
+                Set(() => WrittenLangList, ref _writtenLangList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _contactMethodList;
+
+        public ObservableCollection<mLookupModel> ContactMethodList {
+            get { return _contactMethodList; }
+            set {
+                Set(() => ContactMethodList, ref _contactMethodList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _overseasFrequencyList;
+
+        public ObservableCollection<mLookupModel> OverseasFrequencyList {
+            get { return _overseasFrequencyList; }
+            set {
+                Set(() => OverseasFrequencyList, ref _overseasFrequencyList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _otherCageTypeList;
+
+        public ObservableCollection<mLookupModel> OtherCageTypeList {
+            get { return _otherCageTypeList; }
+            set {
+                Set(() => OtherCageTypeList, ref _otherCageTypeList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _overseasAreaList;
+
+        public ObservableCollection<mLookupModel> OverseasAreaList {
+            get { return _overseasAreaList; }
+            set {
+                Set(() => OverseasAreaList, ref _overseasAreaList, value);
+            }
+        }
+
+        /*
+        private ObservableCollection<mLookupModel> _isNewFormatAgentCodeLineGrpVList;
+        public ObservableCollection<mLookupModel> IsNewFormatAgentCodeLineGrpVList {
+            get { return _isNewFormatAgentCodeLineGrpVList; }
+            set {
+                Set(() => IsNewFormatAgentCodeLineGrpVList, ref _isNewFormatAgentCodeLineGrpVList, value);
+            }
+        }*/
+        private ObservableCollection<mSysTableModel> _isNewFormatAgentCodeLineGrpVList;
+
+        public ObservableCollection<mSysTableModel> IsNewFormatAgentCodeLineGrpVList {
+            get { return _isNewFormatAgentCodeLineGrpVList; }
+            set {
+                Set(() => IsNewFormatAgentCodeLineGrpVList, ref _isNewFormatAgentCodeLineGrpVList, value);
+            }
+        }
+
+        private ObservableCollection<GetAgentLangResult> _agentLangList;
+
+        public ObservableCollection<GetAgentLangResult> AgentLangList {
+            get { return _agentLangList; }
+            set {
+                Set(() => AgentLangList, ref _agentLangList, value);
+            }
+        }
+
+        private ObservableCollection<GetAgentExistsResult> _agentExistsList;
+
+        public ObservableCollection<GetAgentExistsResult> AgentExistsList {
+            get { return _agentExistsList; }
+            set {
+                Set(() => AgentExistsList, ref _agentExistsList, value);
+            }
+        }
+
+        private DataList<GetUsrSMSGroupSetResult> __UsrSMSGroupSet;
+
+        public DataList<GetUsrSMSGroupSetResult> UsrSMSGroupSet {
+            get { return __UsrSMSGroupSet; }
+            set {
+                Set(() => UsrSMSGroupSet, ref __UsrSMSGroupSet, value);
+            }
+        }
+
+        private DataList<GetUsrSMSTel_ByUserResult> __UsrSMSTel_ByUser;
+
+        public DataList<GetUsrSMSTel_ByUserResult> UsrSMSTel_ByUser {
+            get { return __UsrSMSTel_ByUser; }
+            set {
+                Set(() => UsrSMSTel_ByUser, ref __UsrSMSTel_ByUser, value);
+            }
+        }
+
+        private List<SMSTelModel> __UsrSMSTel_ByUser_Display;
+
+        public List<SMSTelModel> UsrSMSTel_ByUser_Display {
+            get { return __UsrSMSTel_ByUser_Display; }
+            set {
+                Set(() => UsrSMSTel_ByUser_Display, ref __UsrSMSTel_ByUser_Display, value);
+            }
+        }
+
+        private DataList<GetUsrSMSTel_ByUserResult> __OrgUsrSMSTel_ByUser;
+
+        public DataList<GetUsrSMSTel_ByUserResult> OrgUsrSMSTel_ByUser {
+            get { return __OrgUsrSMSTel_ByUser; }
+            set {
+                Set(() => OrgUsrSMSTel_ByUser, ref __OrgUsrSMSTel_ByUser, value);
+            }
+        }
+
+        public List<Share.Models.Option> CurrCodeSource { get { return Share.Global.OptionLst.CurrCodeLst.Options.Where(q => LoginInfo.wCurrCodeAvailable.Contains(q.Key)).ToList(); } }
+
+        public List<Share.Models.Option> ChipCodeSource {
+            get {
+                return Share.Global.OptionLst.ChipCodeOptLst.Options.ToList();
+            }
+        }
+
+        //OverseasTimesOthers
+        private string _overseasTimesOthers = null;
+
+        public string OverseasTimesOthers {
+            get {
+                return _overseasTimesOthers;
+            }
+            set {
+                if (_overseasTimesOthers != value) {
+                    Set(() => OverseasTimesOthers, ref _overseasTimesOthers, value);
+                }
+            }
+        }
+
+        private string _iouContractNoAgentCode = null;
+
+        public string IOUContractNoAgentCode {
+            get {
+                return _iouContractNoAgentCode;
+            }
+            set {
+                if (_iouContractNoAgentCode != value) {
+                    _iouContractNoAgentCode = value;
+                    this.RaisePropertyChanged("IOUContractNoAgentCode");
+                }
+            }
+        }
+
+        private string _crContractNoAgentCode = null;
+
+        public string CrContractNoAgentCode {
+            get {
+                return _crContractNoAgentCode;
+            }
+            set {
+                if (_crContractNoAgentCode != value) {
+                    _crContractNoAgentCode = value;
+                    this.RaisePropertyChanged("CrContractNoAgentCode");
+                }
+            }
+        }
+
+        private string _iouContractNoCode = null;
+
+        public string IOUContractNoCode {
+            get {
+                return _iouContractNoCode;
+            }
+            set {
+                if (_iouContractNoCode != value) {
+                    _iouContractNoCode = value;
+                    this.RaisePropertyChanged("IOUContractNoCode");
+                }
+            }
+        }
+
+        private string _crContractNoCode = null;
+
+        public string CrContractNoCode {
+            get {
+                return _crContractNoCode;
+            }
+            set {
+                if (_crContractNoCode != value) {
+                    _crContractNoCode = value;
+                    this.RaisePropertyChanged("CrContractNoCode");
+                }
+            }
+        }
+
+        private string _iouContractNoSuffix = null;
+
+        public string IOUContractNoSuffix {
+            get {
+                return _iouContractNoSuffix;
+            }
+            set {
+                if (_iouContractNoSuffix != value) {
+                    _iouContractNoSuffix = value;
+                    this.RaisePropertyChanged("IOUContractNoSuffix");
+                }
+            }
+        }
+
+        private string _crContractNoSuffix = null;
+
+        public string CrContractNoSuffix {
+            get {
+                return _crContractNoSuffix;
+            }
+            set {
+                if (_crContractNoSuffix != value) {
+                    _crContractNoSuffix = value;
+                    this.RaisePropertyChanged("CrContractNoSuffix");
+                }
+            }
+        }
+
+        private string _cashIouContractNoAgentCode = null;
+
+        public string CashIOUContractNoAgentCode {
+            get {
+                return _cashIouContractNoAgentCode;
+            }
+            set {
+                if (_cashIouContractNoAgentCode != value) {
+                    _cashIouContractNoAgentCode = value;
+                    this.RaisePropertyChanged("CashIOUContractNoAgentCode");
+                }
+            }
+        }
+
+        private string _cashIouContractNoCode = null;
+
+        public string CashIOUContractNoCode {
+            get {
+                return _cashIouContractNoCode;
+            }
+            set {
+                if (_cashIouContractNoCode != value) {
+                    _cashIouContractNoCode = value;
+                    this.RaisePropertyChanged("CashIOUContractNoCode");
+                }
+            }
+        }
+
+        private string _cashIouContractNoSuffix = null;
+
+        public string CashIOUContractNoSuffix {
+            get {
+                return _cashIouContractNoSuffix;
+            }
+            set {
+                if (_cashIouContractNoSuffix != value) {
+                    _cashIouContractNoSuffix = value;
+                    this.RaisePropertyChanged("CashIOUContractNoSuffix");
+                }
+            }
+        }
+
+        private bool _iouContractNoSuffixIsEnabled = false;
+
+        public bool IOUContractNoSuffix_IsEnabled {
+            get {
+                return _iouContractNoSuffixIsEnabled;
+            }
+            set {
+                if (_iouContractNoSuffixIsEnabled != value) {
+                    _iouContractNoSuffixIsEnabled = value;
+                    this.RaisePropertyChanged("IOUContractNoSuffix_IsEnabled");
+                }
+            }
+        }
+
+        private bool _crContractNoSuffixIsEnabled = false;
+
+        public bool CrContractNoSuffix_IsEnabled {
+            get {
+                return _crContractNoSuffixIsEnabled;
+            }
+            set {
+                if (_crContractNoSuffixIsEnabled != value) {
+                    _crContractNoSuffixIsEnabled = value;
+                    this.RaisePropertyChanged("CrContractNoSuffix_IsEnabled");
+                }
+            }
+        }
+
+        private bool _cashIouContractNoSuffixIsEnabled = false;
+
+        public bool CashIOUContractNoSuffix_IsEnabled {
+            get {
+                return _cashIouContractNoSuffixIsEnabled;
+            }
+            set {
+                if (_cashIouContractNoSuffixIsEnabled != value) {
+                    _cashIouContractNoSuffixIsEnabled = value;
+                    this.RaisePropertyChanged("CashIOUContractNoSuffix_IsEnabled");
+                }
+            }
+        }
+
+        private bool _iouContractNoCodeIsEnabled = false;
+
+        public bool IOUContractNoCode_IsEnabled {
+            get {
+                return _iouContractNoCodeIsEnabled;
+            }
+            set {
+                if (_iouContractNoCodeIsEnabled != value) {
+                    _iouContractNoCodeIsEnabled = value;
+                    this.RaisePropertyChanged("IOUContractNoCode_IsEnabled");
+                }
+            }
+        }
+
+        private bool _crContractNoCodeIsEnabled = false;
+
+        public bool CrContractNoCode_IsEnabled {
+            get {
+                return _crContractNoCodeIsEnabled;
+            }
+            set {
+                if (_crContractNoCodeIsEnabled != value) {
+                    _crContractNoCodeIsEnabled = value;
+                    this.RaisePropertyChanged("CrContractNoCode_IsEnabled");
+                }
+            }
+        }
+
+        private bool _btnEditIOUContractNo_IsEnabled = false;
+
+        public bool btnEditIOUContractNo_IsEnabled {
+            get {
+                return _btnEditIOUContractNo_IsEnabled;
+            }
+            set {
+                if (_btnEditIOUContractNo_IsEnabled != value) {
+                    _btnEditIOUContractNo_IsEnabled = value;
+                    this.RaisePropertyChanged("btnEditIOUContractNo_IsEnabled");
+                }
+            }
+        }
+
+        private bool _btnEditCrContractNo_IsEnabled = false;
+
+        public bool btnEditCrContractNo_IsEnabled {
+            get {
+                return _btnEditCrContractNo_IsEnabled;
+            }
+            set {
+                if (_btnEditCrContractNo_IsEnabled != value) {
+                    _btnEditCrContractNo_IsEnabled = value;
+                    this.RaisePropertyChanged("btnEditCrContractNo_IsEnabled");
+                }
+            }
+        }
+
+        private string _countryCodeWTelSms = null;
+
+        public string CountryCode_wTelSMS {
+            get {
+                return _countryCodeWTelSms;
+            }
+            set {
+                if (_countryCodeWTelSms != value) {
+                    _countryCodeWTelSms = value;
+                    if (AgentDtlResult != null) {
+                        AgentDtlResult.wTelSMS = (_countryCodeWTelSms ?? "") + (AgentDtlResult.wTelSMS ?? "");
+                    }
+                    this.RaisePropertyChanged("CountryCode_wTelSMS");
+                }
+            }
+        }
+
+        private string _countryCodeWTelSmsIou = null;
+
+        public string CountryCode_wTelSMS_IOU {
+            get {
+                return _countryCodeWTelSmsIou;
+            }
+            set {
+                if (_countryCodeWTelSmsIou != value) {
+                    _countryCodeWTelSmsIou = value;
+                    if (AgentDtlResult != null) {
+                        AgentDtlResult.wTelSMS_IOU = (_countryCodeWTelSmsIou ?? "") + (AgentDtlResult.wTelSMS_IOU ?? "");
+                    }
+                    this.RaisePropertyChanged("CountryCode_wTelSMS_IOU");
+                }
+            }
+        }
+
+        private string _countryCodeWTelSmsRoll = null;
+
+        public string CountryCode_wTelSMS_Roll {
+            get {
+                return _countryCodeWTelSmsRoll;
+            }
+            set {
+                if (_countryCodeWTelSmsRoll != value) {
+                    _countryCodeWTelSmsRoll = value;
+                    if (AgentDtlResult != null) {
+                        AgentDtlResult.wTelSMS_Roll = (_countryCodeWTelSmsRoll ?? "") + (AgentDtlResult.wTelSMS_Roll ?? "");
+                    }
+                    this.RaisePropertyChanged("CountryCode_wTelSMS_Roll");
+                }
+            }
+        }
+
+        private string _countryCodeWTelSmsExp = null;
+
+        public string CountryCode_wTelSMS_Exp {
+            get {
+                return _countryCodeWTelSmsExp;
+            }
+            set {
+                if (_countryCodeWTelSmsExp != value) {
+                    _countryCodeWTelSmsExp = value;
+                    if (AgentDtlResult != null) {
+                        AgentDtlResult.wTelSMS_Exp = (_countryCodeWTelSmsExp ?? "") + (AgentDtlResult.wTelSMS_Exp ?? "");
+                    }
+                    this.RaisePropertyChanged("CountryCode_wTelSMS_Exp");
+                }
+            }
+        }
+
+        private string _countryCodeWTelSmsOpIntroducer = null;
+
+        public string CountryCode_wTelSMS_OpIntroducer {
+            get {
+                return _countryCodeWTelSmsOpIntroducer;
+            }
+            set {
+                if (_countryCodeWTelSmsOpIntroducer != value) {
+                    _countryCodeWTelSmsOpIntroducer = value;
+                    if (AgentDtlResult != null) {
+                        AgentDtlResult.wTelSMS_OpIntroducer = (_countryCodeWTelSmsOpIntroducer ?? "") + (AgentDtlResult.wTelSMS_OpIntroducer ?? "");
+                    }
+                    this.RaisePropertyChanged("CountryCode_wTelSMS_OpIntroducer");
+                }
+            }
+        }
+
+        private string _countryCodeWTelSmsForeign = null;
+
+        public string CountryCode_wTelSMS_Foreign {
+            get {
+                return _countryCodeWTelSmsForeign;
+            }
+            set {
+                if (_countryCodeWTelSmsForeign != value) {
+                    _countryCodeWTelSmsForeign = value;
+                    if (AgentDtlResult != null) {
+                        AgentDtlResult.wTelSMS_Foreign = (_countryCodeWTelSmsForeign ?? "") + (AgentDtlResult.wTelSMS_Foreign ?? "");
+                    }
+                    this.RaisePropertyChanged("CountryCode_wTelSMS_Foreign");
+                }
+            }
+        }
+
+        private GetAgent_ByKeyResult _upLvAgent = new GetAgent_ByKeyResult();
+
+        public GetAgent_ByKeyResult UpLvAgent {
+            get {
+                return _upLvAgent;
+            }
+            set {
+                Set(() => UpLvAgent, ref _upLvAgent, value);
+                RaisePropertyChanged("UpLvAgent");
+                RaisePropertyChanged("UpLvAgentCName");
+            }
+        }
+
+        public string UpLvAgentCName {
+            get {
+                if (UpLvAgent != null && UpLvAgent.RowID > 0) {
+                    return UpLvAgent.wAgentCode + " (" + UpLvAgent.wCName + ")";
+                } else {
+                    return " -- ";
+                }
+            }
+        }
+
+        private bool _isProvEnable;
+
+        public bool IsProvEnable {
+            get { return _isProvEnable; }
+            set {
+                Set(() => IsProvEnable, ref _isProvEnable, value);
+            }
+        }
+
+        public string btnGenWebPWContent {
+            get { return AgentDtlResult == null ? Lang.btnSetPassword : string.IsNullOrEmpty(AgentDtlResult.wWebPassword) ? Lang.btnSetPassword : Lang.txtResetPwd; }
+            //set {
+            //    Set(() => btnGenWebPWContent, ref _btnGenWebPWContent, value);
+            //}
+        }
+
+        public bool VisRemarkHis {
+            get { return PageActionType != ActionType.INSERT; }
+        }
+
+        public bool IsShowAgentSpecial {
+            get {
+                return Check_RoleFunction("VIEW", "AGENTSPECIAL");
+            }
+        }
+
+        public bool IsShowAgentSpecialAccountType {
+            get {
+                return Check_RoleFunction("VIEW", "AGENTSPECIALACCTYPE");
+            }
+        }
+
+        private string _AgentRelateDisplay = "XXXXX";
+
+        public string AgentRelateDisplay {
+            get { return _AgentRelateDisplay; }
+            set {
+                Set(() => AgentRelateDisplay, ref _AgentRelateDisplay, value);
+            }
+        }
+
+        private string _adminAction;
+
+        public string AdminAction {
+            get { return _adminAction; }
+            set {
+                Set(() => AdminAction, ref _adminAction, value);
+            }
+        }
+
+        public bool IsSendSMS {
+            get { return _sendSMS; }
+            set {
+                Set(() => IsSendSMS, ref _sendSMS, value);
+            }
+        }
+
+        #region ICommand
+
+        private RelayCommand _deleteCommand = null;
+
+        public RelayCommand DeleteCommand {
+            get {
+                if (_deleteCommand == null) {
+                    _deleteCommand = new RelayCommand(
+                       () => this.OnDeleteCommand(),
+                      () => __btnDelete_IsEnabled);
+                }
+                return _deleteCommand;
+            }
+        }
+
+        private RelayCommand<TextBox> _similarAgentExistsCommand = null;
+
+        public RelayCommand<TextBox> SimilarAgentExistsCommand {
+            get {
+                if (_similarAgentExistsCommand == null) {
+                    _similarAgentExistsCommand = new RelayCommand<TextBox>(
+                       (tb) => this.OnSimilarAgentExistsCommand(tb),
+                      (tb) => tb != null && !String.IsNullOrWhiteSpace(tb.Text));
+                }
+                return _similarAgentExistsCommand;
+            }
+        }
+
+        private RelayCommand<string> _smsSameAboveCommand = null;
+
+        public RelayCommand<string> SMSSameAboveCommand {
+            get {
+                if (_smsSameAboveCommand == null) {
+                    _smsSameAboveCommand = new RelayCommand<string>(
+                       (value) => this.OnSMSSameAboveCommand(value),
+                      (value) => value != null);
+                }
+                return _smsSameAboveCommand;
+            }
+        }
+
+        private RelayCommand<TextBox> _contractNoLostFocusCommand = null;
+
+        public RelayCommand<TextBox> ContractNo_LostFocusCommand {
+            get {
+                if (_contractNoLostFocusCommand == null) {
+                    _contractNoLostFocusCommand = new RelayCommand<TextBox>(
+                       (tb) => this.OnContractNo_LostFocusCommand(tb),
+                      (tb) => tb != null && !String.IsNullOrWhiteSpace(tb.Text));
+                }
+                return _contractNoLostFocusCommand;
+            }
+        }
+
+        public RelayCommand _EditIOUContractNoCommand = null;
+
+        public RelayCommand EditIOUContractNoCommand {
+            get {
+                if (_EditIOUContractNoCommand == null) {
+                    _EditIOUContractNoCommand = new RelayCommand(
+                       () => this.OnEditIOUContractNoCommand(),
+                      () => true);
+                }
+                return _EditIOUContractNoCommand;
+            }
+        }
+
+        public RelayCommand _EditCrContractNoCommand = null;
+
+        public RelayCommand EditCrContractNoCommand {
+            get {
+                if (_EditCrContractNoCommand == null) {
+                    _EditCrContractNoCommand = new RelayCommand(
+                       () => this.OnEditCrContractNoCommand(),
+                      () => true);
+                }
+                return _EditCrContractNoCommand;
+            }
+        }
+
+        private RelayCommand<TextBox> _SameAboveCommand = null;
+
+        public RelayCommand<TextBox> SameAboveCommand {
+            get {
+                if (_SameAboveCommand == null) {
+                    _SameAboveCommand = new RelayCommand<TextBox>(
+                       (tb) => this.OnSameAboveCommand(tb),
+                      (tb) => tb != null);
+                }
+                return _SameAboveCommand;
+            }
+        }
+
+        private RelayCommand<TextBox> _SetEmptyStringCommand = null;
+
+        public RelayCommand<TextBox> SetEmptyStringCommand {
+            get {
+                if (_SetEmptyStringCommand == null) {
+                    _SetEmptyStringCommand = new RelayCommand<TextBox>(
+                       (tb) => this.OnSetEmptyStringCommand(tb),
+                      (tb) => tb != null);
+                }
+                return _SetEmptyStringCommand;
+            }
+        }
+
+        public RelayCommand<CountryCodeModel> _country_SelectionChangedCommand;
+
+        public RelayCommand<CountryCodeModel> Country_SelectionChangedCommand {
+            get {
+                if (_country_SelectionChangedCommand == null) {
+                    _country_SelectionChangedCommand = new RelayCommand<CountryCodeModel>(
+                       (g) => OnCountry_SelectionChangedCommand(g));
+                }
+                return _country_SelectionChangedCommand;
+            }
+        }
+
+        private RelayCommand<string> _AddDayCommand = null;
+
+        public RelayCommand<string> AddDayCommand {
+            get {
+                if (_AddDayCommand == null) {
+                    _AddDayCommand = new RelayCommand<string>(
+                       (days) => this.OnAddDayCommand(days),
+                      (days) => true);
+                }
+                return _AddDayCommand;
+            }
+        }
+
+        private RelayCommand _GenWebPasswordCommand = null;
+
+        public RelayCommand GenWebPasswordCommand {
+            get {
+                if (_GenWebPasswordCommand == null) {
+                    _GenWebPasswordCommand = new RelayCommand(
+                       () => this.OnGenWebPasswordCommand(),
+                      () => true);
+                }
+                return _GenWebPasswordCommand;
+            }
+        }
+
+        private RelayCommand<string> _AddMonthCommand = null;
+
+        public RelayCommand<string> AddMonthCommand {
+            get {
+                if (_AddMonthCommand == null) {
+                    _AddMonthCommand = new RelayCommand<string>(
+                       (m) => this.OnAddMonthCommand(m),
+                      (m) => true);
+                }
+                return _AddMonthCommand;
+            }
+        }
+
+        private RelayCommand _DateNeverCommand = null;
+
+        public RelayCommand DateNeverCommand {
+            get {
+                if (_DateNeverCommand == null) {
+                    _DateNeverCommand = new RelayCommand(
+                       () => this.OnDateNeverCommand(),
+                      () => true);
+                }
+                return _DateNeverCommand;
+            }
+        }
+
+        public RelayCommand _AddNewAgentRemarkHisCommand = null;
+
+        public RelayCommand AddNewAgentRemarkHisCommand {
+            get {
+                if (_AddNewAgentRemarkHisCommand == null) {
+                    _AddNewAgentRemarkHisCommand = new RelayCommand(
+                       () => this.OnAddNewAgentRemarkHisCommand(),
+                      () => true);
+                }
+                return _AddNewAgentRemarkHisCommand;
+            }
+        }
+
+        public RelayCommand<GetAgentRemarkHisForAgentSummayResult> _EditAgentRemarkHisCommand = null;
+
+        public RelayCommand<GetAgentRemarkHisForAgentSummayResult> EditAgentRemarkHisCommand {
+            get {
+                if (_EditAgentRemarkHisCommand == null) {
+                    _EditAgentRemarkHisCommand = new RelayCommand<GetAgentRemarkHisForAgentSummayResult>(
+                       (g) => this.OnEditAgentRemarkHisCommand(g));
+                }
+                return _EditAgentRemarkHisCommand;
+            }
+        }
+
+        public RelayCommand _popUpAgentManagerCommand = null;
+
+        public RelayCommand PopUpAgentManagerCommand {
+            get {
+                if (_popUpAgentManagerCommand == null) {
+                    _popUpAgentManagerCommand = new RelayCommand(
+                       () => this.OnPopUpAgentManagerCommand());
+                }
+                return _popUpAgentManagerCommand;
+            }
+        }
+
+        private ICommand _newAuthorizeCommand;
+
+        public ICommand NewAuthorizeCommand {
+            get {
+                if (_newAuthorizeCommand == null) {
+                    _newAuthorizeCommand = new RelayCommand(() => OnNewAuthorizeCommand());
+                }
+                return _newAuthorizeCommand;
+            }
+        }
+
+        public ICommand __addTelCommand;
+
+        public ICommand AddTelCommand {
+            get {
+                if (__addTelCommand == null) {
+                    __addTelCommand = new RelayCommand(() => this.OnAddTelCommand(), () => true);
+                }
+
+                return __addTelCommand;
+            }
+        }
+
+        public RelayCommand _AddSMSTel = null;
+
+        public RelayCommand AddSMSTel {
+            get {
+                if (_AddSMSTel == null) {
+                    _AddSMSTel = new RelayCommand(
+                       () => this.OnAddSMSTelCommand(),
+                      () => true);
+                }
+                return _AddSMSTel;
+            }
+        }
+
+        public RelayCommand _AddNewAgentJunketCommand = null;
+
+        public RelayCommand AddNewAgentJunketCommand {
+            get {
+                if (_AddNewAgentJunketCommand == null) {
+                    _AddNewAgentJunketCommand = new RelayCommand(
+                       () => this.OnAddNewAgentJunketCommand(),
+                      () => true);
+                }
+                return _AddNewAgentJunketCommand;
+            }
+        }
+
+        public RelayCommand<GetAgentJunketResult> _EditAgentJunketCommand = null;
+
+        public RelayCommand<GetAgentJunketResult> EditAgentJunketCommand {
+            get {
+                if (_EditAgentJunketCommand == null) {
+                    _EditAgentJunketCommand = new RelayCommand<GetAgentJunketResult>(
+                       (g) => this.OnEditAgentJunketCommand(g));
+                }
+                return _EditAgentJunketCommand;
+            }
+        }
+
+        public RelayCommand _AddNewAgentJunketSalesCommand = null;
+
+        public RelayCommand AddNewAgentJunketSalesCommand {
+            get {
+                if (_AddNewAgentJunketSalesCommand == null) {
+                    _AddNewAgentJunketSalesCommand = new RelayCommand(
+                       () => this.OnAddNewAgentJunketSalesCommand(),
+                      () => true);
+                }
+                return _AddNewAgentJunketSalesCommand;
+            }
+        }
+
+        public RelayCommand _AccAppFormCommand = null;
+
+        public RelayCommand AccAppFormCommand {
+            get {
+                if (_AccAppFormCommand == null) {
+                    _AccAppFormCommand = new RelayCommand(
+                       () => this.OnAccAppFormCommand(),
+                      () => true);
+                }
+                return _AccAppFormCommand;
+            }
+        }
+
+        public RelayCommand _AccQueFormCommand = null;
+
+        public RelayCommand AccQueFormCommand {
+            get {
+                if (_AccQueFormCommand == null) {
+                    _AccQueFormCommand = new RelayCommand(
+                       () => this.OnAccQueFormCommand(),
+                      () => true);
+                }
+                return _AccQueFormCommand;
+            }
+        }
+
+        public RelayCommand<GetAgentJunketSalesResult> _EditAgentJunketSalesCommand = null;
+
+        public RelayCommand<GetAgentJunketSalesResult> EditAgentJunketSalesCommand {
+            get {
+                if (_EditAgentJunketSalesCommand == null) {
+                    _EditAgentJunketSalesCommand = new RelayCommand<GetAgentJunketSalesResult>(
+                       (g) => this.OnEditAgentJunketSalesCommand(g));
+                }
+                return _EditAgentJunketSalesCommand;
+            }
+        }
+
+        public RelayCommand __ChangeIVRPwdCommand = null;
+        public RelayCommand __ResetIVRPwdAuthCommand = null;
+        public RelayCommand __CreateBTMCardCommand = null;
+        public RelayCommand __AddEditAgentExtMembershipCommand = null;
+        public RelayCommand<object> __ChangeAddressCommand = null;
+
+        public RelayCommand ChangeIVRPwdCommand {
+            get {
+                if (__ChangeIVRPwdCommand == null) {
+                    __ChangeIVRPwdCommand = new RelayCommand(() => this.OnChangeIVRPwdCommand());
+                }
+                return __ChangeIVRPwdCommand;
+            }
+        }
+
+        public RelayCommand ResetIVRPwdAuthCommand {
+            get {
+                if (__ResetIVRPwdAuthCommand == null) {
+                    __ResetIVRPwdAuthCommand = new RelayCommand(() => this.OnResetIVRPwdAuthCommand());
+                }
+                return __ResetIVRPwdAuthCommand;
+            }
+        }
+
+        public RelayCommand CreateBTMCardCommand {
+            get {
+                if (__CreateBTMCardCommand == null) {
+                    __CreateBTMCardCommand = new RelayCommand(() => this.OnCreateBTMCardCommand());
+                }
+                return __CreateBTMCardCommand;
+            }
+        }
+
+        public RelayCommand AddEditAgentExtMembershipCommand {
+            get {
+                if (__AddEditAgentExtMembershipCommand == null) {
+                    __AddEditAgentExtMembershipCommand = new RelayCommand(() => this.OnAddEditAgentExtMembershipCommand());
+                }
+                return __AddEditAgentExtMembershipCommand;
+            }
+        }
+        public RelayCommand<object> ChangeAddressCommand {
+            get {
+                if (__ChangeAddressCommand == null) {
+                    __ChangeAddressCommand = new RelayCommand<object>((param) => this.OnChangeAddressCommand(param as string));
+                }
+                return __ChangeAddressCommand;
+            }
+        }
+
+        private RelayCommand<object> __PopAgentSummaryCommand;
+        public RelayCommand<object> PopAgentSummaryCommand {
+            get {
+                if (__PopAgentSummaryCommand == null) {
+
+                    __PopAgentSummaryCommand = new RelayCommand<object>((param) => this.CreatePopup_AgentSummary(param as string));
+                }
+                return __PopAgentSummaryCommand;
+            }
+        }
+
+        private RelayCommand _UploadRelatedContractCommand = null;
+        public RelayCommand UploadRelatedContractCommand {
+            get {
+                if (_UploadRelatedContractCommand == null) {
+                    _UploadRelatedContractCommand = new RelayCommand(() => this.CreatePopup_AgentContract());
+                }
+                return _UploadRelatedContractCommand;
+            }
+        }
+
+        private ICommand _adminActionCommand;
+        public ICommand AdminActionCommand {
+            get {
+                if (_adminActionCommand == null)
+                    _adminActionCommand = new RelayCommand(CheckAdminAction);
+                return _adminActionCommand;
+            }
+        }
+        #endregion ICommand
+
+        #region Function
+
+        public override void Run_SMSCommand() {
+            SendWelcomeSMS();
+
+            SendSMSToUpLvAgent();
+        }
+
+        public override void Run_AddCommand() {
+            var _data = AgentDtlResult;
+            ParamIn = new EditAgentMessage() {
+                RowId = _data.RowID,
+                pActionType = 'I',
+                bActionType = ActionType.INSERT,
+                Key = "NewUnderAgent",
+                Agent = new GetAgent_ByKeyResult() {
+                    RowID = _data.RowID,
+                    wAgentCode = _data.wAgentCode,
+                    wGroupNo = _data.wGroupNo,
+                    wAgentCodeIn = _data.wAgentCodeIn,
+                    wCName = _data.wCName,
+                    wAgentLevel = _data.wAgentLevel,
+                    wIsShareGrp = _data.wIsShareGrp,
+                    wShareLevel = _data.wShareLevel,
+                    wShareGrp = _data.wShareGrp,
+                    wLineGrp = _data.wLineGrp
+                }
+            };
+
+            this.Preload();
+            ClearData();
+            base.Run_AddCommand();
+        }
+
+        private void SendWelcomeSMS() {
+            if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn)) && IsSendSMS == true) {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_WELCOME;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            }
+        }
+
+        private void SendAgentFollowUpdSMS(SMSAgentFollowUpdModel _model) {
+            Task.Run(async () => {
+                await Task.Delay(1);
+                List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                SetSMSModel _smsModel = new SetSMSModel();
+                _smsModel.wAgentCodeIn = _model.wAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                _smsModel.pSMSAgentFollowUpdModel = _model;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            });
+
+        }
+
+        private void SendSMSToUpLvAgent() {
+            if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn)) && IsSendSMS == true) {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_WELCOME_UPAGENT_NOTICE;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            }
+        }
+
+        private void OnNewAuthorizeCommand() {
+            var _data = AgentDtlResult;
+            ParamIn = new EditAgentMessage() {
+                RowId = _data.RowID,
+                pActionType = 'I',
+                bActionType = ActionType.INSERT,
+                Key = "NewAuthorize",
+                Agent = new GetAgent_ByKeyResult() {
+                    RowID = _data.RowID,
+                    wAgentCode = _data.wAgentCode,
+                    wGroupNo = _data.wGroupNo,
+                    wAgentNo = _data.wAgentNo,
+                    wAgentCode_Src = _data.wAgentCode_Src,
+                    wAgentCode_Old = _data.wAgentCode_Old,
+                    wAgentCode_Display = _data.wAgentCode_Display,
+                    wAgentCodeIn = _data.wAgentCodeIn,
+                    wCName = _data.wCName,
+                    wAgentLevel = _data.wAgentLevel,
+                    wShareGrp = _data.wShareGrp,
+                    wLineGrp = _data.wLineGrp
+                }
+            };
+
+            ClearData();
+            this.Preload();
+        }
+
+        private void OnPopUpAgentManagerCommand() {
+            try {
+                if (AgentDtlResult != null) {
+                    Check_ActionCodeProcess("EDIT", new EditAgentManagerMessage() { bData = AgentDtlResult, bActionType = ActionType.EDIT });
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnAddNewAgentRemarkHisCommand() {
+            try {
+                if (AgentDtlResult != null && ((!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) || AgentDtlResult.wAgentCodeIn != ".")) {
+                    Check_ActionCodeProcess("INSERT", new EditAgentRemarkHisMessage() { RowId = -1, pActionType = 'I', bActionType = ActionType.INSERT, AgentCodeIn = AgentDtlResult.wAgentCodeIn });
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnEditAgentRemarkHisCommand(GetAgentRemarkHisForAgentSummayResult record) {
+            try {
+                if (AgentDtlResult != null && ((!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) || AgentDtlResult.wAgentCodeIn != ".")) {
+                    Check_ActionCodeProcess("EDIT", new EditAgentRemarkHisMessage() { RowId = record.RowID, pActionType = 'U', bActionType = ActionType.EDIT, AgentCodeIn = AgentDtlResult.wAgentCodeIn });
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnAddNewAgentJunketCommand() {
+            try {
+                if (AgentDtlResult != null && ((!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) || AgentDtlResult.wAgentCodeIn != ".")) {
+                    Check_ActionCodeProcess("INSERT", new ModelBase() { bRowID = -1, bActionType = ActionType.INSERT, bAgentCodeIn = AgentDtlResult.wAgentCodeIn }, ViewModelCode.AGENTJUNKETLST);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnEditAgentJunketCommand(GetAgentJunketResult record) {
+            try {
+                if (AgentDtlResult != null && ((!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) || AgentDtlResult.wAgentCodeIn != ".")) {
+                    Check_ActionCodeProcess("EDIT", new ModelBase() { bRowID = record.RowID, bActionType = ActionType.EDIT, bAgentCodeIn = AgentDtlResult.wAgentCodeIn }, ViewModelCode.AGENTJUNKETLST);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnAddNewAgentJunketSalesCommand() {
+            try {
+                if (AgentDtlResult != null && ((!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) || AgentDtlResult.wAgentCodeIn != ".")) {
+                    Check_ActionCodeProcess("INSERT", new ModelBase() { bRowID = -1, bActionType = ActionType.INSERT, bAgentCodeIn = AgentDtlResult.wAgentCodeIn }, ViewModelCode.AGENTJUNKETSALESLST);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnAccAppFormCommand() {
+            Check_ActionCodeProcess("VIEW", new ModelBase(), ViewModelCode.APPLICATIONFORM);
+        }
+
+        private void OnAccQueFormCommand() {
+            string strExtend = "";
+
+            if (AgentDtlResult != null) {
+                strExtend = string.Format("pReport={0}&pAgentCodeIn={1}", "RACCQUEFORM", AgentDtlResult.wAgentCodeIn);
+            }
+
+            Call_ActiveReport(strExtend, base.FunctionCd, Lang.txtQuestionnaireForm);
+        }
+
+        private async void Call_ActiveReport(string pParam, string pFunctionCd = null, string pReportName = "", int filterRowNumber = 0) {
+            GetActiveRptRp _grp = new GetActiveRptRp();
+            string _taskKey = Variable.Get_IncrementTaskKey("Report");
+            bool _isNoData = false;
+            IsBusy = true;
+
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    SetTaskInProgress(true, "Pdf", _taskKey, pReportName, true, null, "", "", null);
+                    _grp = await _repository.GetActiveReport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0) {
+                            _isNoData = true;
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        }
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.PDF, 0);
+                    } else {
+                        _isNoData = true;
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg + _grp.msgInfo);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+                bool _isShowMsg = (_isNoData) ? false : true;
+                bool _isRemoveProgress = (_isNoData) ? true : false;
+                SetTaskInProgress(false, "Pdf", _taskKey, pReportName, true, new ModelBase() { bData = _grp.pData, bFunctionCd = pFunctionCd, bActionType = ActionType.PRINT }, "RollsMary.Report.dll", "RollsMary.Report.View.ReportOperationView", null, _isRemoveProgress, _isShowMsg);
+            }
+        }
+
+        private void OnEditAgentJunketSalesCommand(GetAgentJunketSalesResult record) {
+            try {
+                if (AgentDtlResult != null && ((!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) || AgentDtlResult.wAgentCodeIn != ".")) {
+                    Check_ActionCodeProcess("EDIT", new ModelBase() { bRowID = record.RowID, bActionType = ActionType.EDIT, bAgentCodeIn = AgentDtlResult.wAgentCodeIn }, ViewModelCode.AGENTJUNKETSALESLST);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnCountry_SelectionChangedCommand(CountryCodeModel g) {
+            IsProvEnable = g == null || g.wCountryCode == "CHN";
+            if (!IsProvEnable) {
+                AgentDtlResult.wProvince = "";
+            }
+        }
+
+        private void OnDateNeverCommand() {
+            AgentDtlResult.wExpireDatetime = null;
+        }
+
+        private void OnAddMonthCommand(string months) {
+            AgentDtlResult.wExpireDatetime = (AgentDtlResult.wExpireDatetime ?? DateTime.UtcNow.AddHours(8)).AddMonths(Convert.ToInt32(months));
+        }
+
+        private void OnAddDayCommand(string days) {
+            if (days == "-1") {
+                AgentDtlResult.wExpireDatetime = DateTime.UtcNow.AddHours(8).AddDays(-1);
+            } else {
+                AgentDtlResult.wExpireDatetime = (AgentDtlResult.wExpireDatetime ?? DateTime.UtcNow.AddHours(8)).AddDays(Convert.ToInt32(days));
+            }
+        }
+
+        private void OnSetEmptyStringCommand(TextBox tb) {
+            if (!HasRelation)
+                tb.Text = String.Empty;
+        }
+
+        private void OnSameAboveCommand(TextBox tb) {
+            tb.Text = AgentDtlResult.wTel;
+        }
+
+        private void OnDeleteCommand() {
+        }
+
+        private void OnEditIOUContractNoCommand() {
+            try {
+                if ((AgentDtlResult.wIOUContractNo ?? "") != "") {
+                    if (MessageBox.Show(Lang.global_txtAskConfirmCancelIOUContractNo, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
+                        IOUContractNoAgentCode = "";
+                        IOUContractNoCode = "";
+                        IOUContractNoSuffix = "";
+                        AgentDtlResult.wIOUContractNo = "";
+                        IOUContractNoSuffix_IsEnabled = false;
+                    }
+                } else {
+                    if (MessageBox.Show(Lang.global_txtAskConfirmNewIOUContractNo, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
+                        IOUContractNoAgentCode = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo;
+                        IOUContractNoCode = "LANCM";
+                        IOUContractNoSuffix = "001";
+                        AgentDtlResult.wIOUContractNo = IOUContractNoAgentCode + "-" + (IOUContractNoCode ?? "").Trim().ToUpper() + "-" + IOUContractNoSuffix;
+                        IOUContractNoSuffix_IsEnabled = true;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnEditCrContractNoCommand() {
+            try {
+                if ((AgentDtlResult.wLvl2CreditContractNo ?? "") != "") {
+                    if (MessageBox.Show(Lang.global_txtAskConfirmCancelIOUContractNo, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
+                        CrContractNoAgentCode = "";
+                        CrContractNoCode = "";
+                        CrContractNoSuffix = "";
+                        AgentDtlResult.wLvl2CreditContractNo = "";
+                        CrContractNoSuffix_IsEnabled = false;
+                    }
+                } else {
+                    if (MessageBox.Show(Lang.global_txtAskConfirmNewCrContractNo, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
+                        CrContractNoAgentCode = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo;
+                        CrContractNoCode = "LANCM";
+                        CrContractNoSuffix = "001";
+                        AgentDtlResult.wLvl2CreditContractNo = CrContractNoAgentCode + "-" + (CrContractNoCode ?? "").Trim().ToUpper() + "-" + CrContractNoSuffix;
+                        CrContractNoSuffix_IsEnabled = true;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnContractNo_LostFocusCommand(TextBox tb) {
+            try {
+                string _1stWord = "", _2ndWord = "";
+                int _1stHypenPost = 0, _2ndHypenPost = 0, _IOUContractNoLength = 0, _CrContractNoLength = 0;
+
+                if (tb.Name == "tbIOUContractNoCode") {
+                    if (!string.IsNullOrEmpty(AgentDtlResult.wIOUContractNo)) {
+                        _IOUContractNoLength = AgentDtlResult.wIOUContractNo.Length;
+                        _1stHypenPost = AgentDtlResult.wIOUContractNo.IndexOf("-");
+                        _2ndHypenPost = AgentDtlResult.wIOUContractNo.LastIndexOf("-");
+                        _1stWord = AgentDtlResult.wIOUContractNo.Substring((_1stHypenPost + 1), (_2ndHypenPost - (_1stHypenPost + 1)));
+
+                        if ((_2ndHypenPost + 1) <= _IOUContractNoLength) {
+                            _2ndWord = AgentDtlResult.wIOUContractNo.Substring((_2ndHypenPost + 1), (_IOUContractNoLength - (_2ndHypenPost + 1)));
+                            IOUContractNoSuffix_IsEnabled = true;
+                        }
+                    }
+
+                    AgentDtlResult.wIOUContractNo = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo + "-" + IOUContractNoCode.Trim().ToUpper() + "-" + _2ndWord;
+                }
+
+                if (tb.Name == "tbCashIOUContractNoCode") {
+                    if (!string.IsNullOrEmpty(AgentDtlResult.wCashIOUContractNo)) {
+                        _IOUContractNoLength = AgentDtlResult.wCashIOUContractNo.Length;
+                        _1stHypenPost = AgentDtlResult.wCashIOUContractNo.IndexOf("-");
+                        _2ndHypenPost = AgentDtlResult.wCashIOUContractNo.LastIndexOf("-");
+                        _1stWord = AgentDtlResult.wCashIOUContractNo.Substring((_1stHypenPost + 1), (_2ndHypenPost - (_1stHypenPost + 1)));
+                    }
+
+                    AgentDtlResult.wCashIOUContractNo = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo + "-" + CashIOUContractNoCode.Trim().ToUpper() + "-" + CashIOUContractNoSuffix;
+                }
+
+                if (tb.Name == "tbIOUContractNoSuffix") {
+                    if (!string.IsNullOrEmpty(AgentDtlResult.wIOUContractNo)) {
+                        _IOUContractNoLength = AgentDtlResult.wIOUContractNo.Length;
+                        _1stHypenPost = AgentDtlResult.wIOUContractNo.IndexOf("-");
+                        _2ndHypenPost = AgentDtlResult.wIOUContractNo.LastIndexOf("-");
+                        _1stWord = AgentDtlResult.wIOUContractNo.Substring((_1stHypenPost + 1), (_2ndHypenPost - (_1stHypenPost + 1)));
+                        _2ndWord = AgentDtlResult.wIOUContractNo.Substring((_2ndHypenPost + 1), (_IOUContractNoLength - (_2ndHypenPost + 1)));
+                    }
+
+                    if ((_2ndHypenPost - _1stHypenPost) == 1) {
+                        IOUContractNoCode_IsEnabled = true;
+                        _1stWord = "";
+                    }
+
+                    AgentDtlResult.wIOUContractNo = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo + "-" + _1stWord + "-" + IOUContractNoSuffix;
+                }
+                if (tb.Name == "tbCrContractNoCode") {
+                    if (!string.IsNullOrEmpty(AgentDtlResult.wLvl2CreditContractNo)) {
+                        _CrContractNoLength = AgentDtlResult.wLvl2CreditContractNo.Length;
+                        _1stHypenPost = AgentDtlResult.wLvl2CreditContractNo.IndexOf("-");
+                        _2ndHypenPost = AgentDtlResult.wLvl2CreditContractNo.LastIndexOf("-");
+                        _1stWord = AgentDtlResult.wLvl2CreditContractNo.Substring((_1stHypenPost + 1), (_2ndHypenPost - (_1stHypenPost + 1)));
+
+                        if ((_2ndHypenPost + 1) <= _CrContractNoLength) {
+                            _2ndWord = AgentDtlResult.wLvl2CreditContractNo.Substring((_2ndHypenPost + 1), (_IOUContractNoLength - (_2ndHypenPost + 1)));
+                            CrContractNoSuffix_IsEnabled = true;
+                        }
+                    }
+
+                    AgentDtlResult.wLvl2CreditContractNo = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo + "-" + CrContractNoCode.Trim().ToUpper() + "-" + _2ndWord;
+                }
+
+                if (tb.Name == "tbCrContractNoSuffix") {
+                    if (!string.IsNullOrEmpty(AgentDtlResult.wLvl2CreditContractNo)) {
+                        _CrContractNoLength = AgentDtlResult.wLvl2CreditContractNo.Length;
+                        _1stHypenPost = AgentDtlResult.wLvl2CreditContractNo.IndexOf("-");
+                        _2ndHypenPost = AgentDtlResult.wLvl2CreditContractNo.LastIndexOf("-");
+                        _1stWord = AgentDtlResult.wLvl2CreditContractNo.Substring((_1stHypenPost + 1), (_2ndHypenPost - (_1stHypenPost + 1)));
+                        _2ndWord = AgentDtlResult.wLvl2CreditContractNo.Substring((_2ndHypenPost + 1), (_CrContractNoLength - (_2ndHypenPost + 1)));
+                    }
+
+                    if ((_2ndHypenPost - _1stHypenPost) == 1) {
+                        CrContractNoCode_IsEnabled = true;
+                        _1stWord = "";
+                    }
+
+                    AgentDtlResult.wIOUContractNo = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo + "-" + _1stWord + "-" + IOUContractNoSuffix;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnSMSSameAboveCommand(string value) {
+            try {
+                CountryCode_wTelSMS = value;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnSimilarAgentExistsCommand(TextBox tb) {
+            try {
+                string _agentCode = "";
+                int _groupNoLen = 3;
+                string _lineGrp = AgentDtlResult.wLineGrp ?? "";
+                string _agentCodeFormatTemplate = SysInfo.GetLoginInfoCtrlParam("AGENTCODE_FORMAT_GROUP" +
+                                ((LoginInfo.wExtLineGrp ?? "").Contains('|' + _lineGrp + '|') ? '_' + _lineGrp : "")) ?? "";
+                __chkDuplicateType = "";
+
+                if (tb.Name == "tbTel") {
+                    if (AgentDtlResult.wType == "AUTH") {
+                        tb.Text = new Regex(@"[^0-9+,]*").Replace(tb.Text, "");
+                    }
+                }
+
+                if (tb.Name == "tbGroupNo" && _lineGrp != "V" || (tb.Name == "tbGroupNo" && _lineGrp == "V" && AgentDtlResult.wAgentLevel < 3) || tb.Name == "tbAgentNo") {
+                    if (__isNew && AgentDtlResult.wGroupNo != "") {
+                        if (Regex.IsMatch(AgentDtlResult.wGroupNo, @"^[0-9]+$")) {
+                            string _tempGroupNo = ("000" + AgentDtlResult.wGroupNo);
+                            AgentDtlResult.wGroupNo = _tempGroupNo.Substring(_tempGroupNo.Length - _groupNoLen, _groupNoLen);
+                        }
+                    }
+                    _agentCode = AgentDtlResult.wGroupNo + (AgentDtlResult.wAgentNo ?? "").ToUpper();
+                    AgentDtlResult.wAgentNo = (AgentDtlResult.wAgentNo ?? "").ToUpper();
+                    AgentDtlResult.wAgentCode = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo;
+                    if (_agentCodeFormatTemplate != "" && __agentType == "AGENT" && __needGroupNo == "Y" && AgentDtlResult.wIsShareGrp != 'Y') {
+                        string _sCode = "";
+                        if (!string.IsNullOrEmpty(AgentDtlResult.wAgentNo))
+                            _sCode = AgentDtlResult.wAgentNo;
+                        if (_sCode.Substring(0, 1).ToUpper() == "V")
+                            _sCode = _sCode.Substring(1, _sCode.Length - 1);
+
+                        AgentDtlResult.wAgentCode_Old = (AgentDtlResult.wShareGrp + _sCode).ToUpper();
+                    }
+                    if (__isNew && __agentType != "NewAuthorize") {
+                        CheckSameAgentCode(_agentCode, AgentDtlResult.wAgentCode_Old);
+                    }
+                    __chkDuplicateType = "wAgentCode";
+                } else if (tb.Name == "tbAgentCode_Old") {
+                    if (__isNew) {
+                        _agentCode = AgentDtlResult.wAgentCode_Old.ToUpper();
+                        if (__agentType != "NewAuthorize") {
+                            CheckSameAgentCode(_agentCode, "");
+                        }
+                        AgentDtlResult.wAgentCode_Old = (AgentDtlResult.wAgentCode_Old ?? "").ToUpper();
+                        __chkDuplicateType = "wAgentCode_Old";
+                    } else { return; }
+                } else if (tb.Name == "tbCName")
+                    __chkDuplicateType = "wCName";
+                else if (tb.Name == "tbEName")
+                    __chkDuplicateType = "wEName";
+                else if (tb.Name == "tbTel")
+                    __chkDuplicateType = "wTel";
+                else if (tb.Name == "tbTelSMS")
+                    __chkDuplicateType = "wTelSMS";
+                else if (tb.Name == "tbIDNo")
+                    __chkDuplicateType = "wIDNo";
+                else
+                    __chkDuplicateType = "";
+
+                if (__isNew) {
+                    LoadAgentExists(__chkDuplicateType, tb.Text, -1);
+                } else {
+                    LoadAgentExists(__chkDuplicateType, tb.Text, AgentDtlResult.RowID);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void OnAddTelCommand() {
+            UcTelInputVM.AddData(new GetUsrSMSTel_ByAgentCodeInResult() { wDialCode = "86", wType = AgentDtlResult.wType, wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wSMSGrp = "TEL_GRP_TEL" });
+        }
+
+        private void OnAddSMSTelCommand() {
+            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86" });
+        }
+
+        private void OnChangeIVRPwdCommand() {
+            bool rtnResult = false;
+            rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                IVRType = IVRType.RESET_PWD,
+                pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                pType = AgentDtlResult.wType
+            });
+            if (rtnResult)
+                base.Run_CloseCommand(PopupResultType.Success);
+        }
+
+        private void OnResetIVRPwdAuthCommand() {
+            bool rtnResult = false;
+            rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                IVRType = IVRType.FIRST_SET_PWD,
+                pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                pType = AgentDtlResult.wType
+            });
+            if (rtnResult)
+                base.Run_CloseCommand(PopupResultType.Success);
+        }
+
+        private void OnCreateBTMCardCommand() {
+            GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
+            CreatePopup("RollsMary.Agent.dll", "RollsMary.Agent.View.NewMemberCardLstView", "MEMBERCARD_RTN",
+                           new PopupEmptyMemberCardListModel {
+                               bAgentCodeIn = _oldAgent.wAgentCodeIn,
+                               bActionType = ActionType.INSERT,
+                               bData = _oldAgent
+                           },
+                           true, ActionType.EDIT, true, false);
+
+            ChangeCreateBTMCardVisibility = Visibility.Collapsed;
+        }
+
+        private void OnAddEditAgentExtMembershipCommand() {
+            GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
+            ModelBase _param = new ModelBase() { bData = _oldAgent, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.AGENTDTL, bRowID = _oldAgent.RowID, bAgentCodeIn = _oldAgent.wAgentCodeIn };
+            CreatePopup(typeof(AgentExtMembershipView), "", _param, true, ActionType.EDIT);
+        }
+
+        private void OnChangeAddressCommand(string pAddressType) {
+            if (pAddressType == null)
+                return;
+
+            switch (pAddressType) {
+                //國籍
+                case "NATIONALITY":
+                    ModelBase _cparam = new ModelBase() {
+                        bData = new PopupAddressModel {
+                            AddressType = AddressType.Nationality,
+                            wCode = AgentDtlResult.wNationality ?? "",
+                            wCName = AgentDtlResult.wNationalityDesc ?? "",
+                            wCountryCode = ""
+                        }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                    };
+                    CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeNationality", _cparam);
+                    break;
+                case "BIRTHNATIONALITY":
+                    if (AgentDtlResult.wNationality == "CHN") {
+                        ModelBase _bparam = new ModelBase() {
+                            bData = new PopupAddressModel {
+                                AddressType = AddressType.BirthNationality,
+                                //wCode = AgentDtlResult.wProvince ?? "",
+                                //wCName = AgentDtlResult.wProvinceDesc ?? "",
+                                //wCountryCode = AgentDtlResult.wNationality ?? ""
+                                wCode = UcNationVM.EnteredProvince.wCountryCode ?? "",
+                                wCName = UcNationVM.EnteredProvince.wCName ?? "",
+                                wCountryCode = UcNationVM.EnteredCountry.wCountryCode ?? ""
+                            }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                        };
+                        CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeProvince", _bparam);
+                    }
+                    break;
+                case "PLACEOFISSUE":
+                    ModelBase _iparam = new ModelBase() {
+                        bData = new PopupAddressModel {
+                            AddressType = AddressType.PlaceOfIssue,
+                            wCode = AgentExtResult.wPlaceOfIssue ?? "",
+                            wCName = AgentExtResult.wPlaceOfIssueDesc ?? "",
+                            wCountryCode = ""
+                        }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                    };
+                    CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangePlaceOfIssue", _iparam);
+                    break;
+                case "ADDRESS":
+                    ModelBase _aparam = new ModelBase() {
+                        bData = new PopupAddressModel {
+                            AddressType = AddressType.Address,
+                            wCName = AgentDtlResult.wAddress,
+                            //wCountryCode = AgentDtlResult.wNationality ?? ""
+                            wCountryCode = UcNationVM.EnteredCountry.wCountryCode ?? ""
+                        }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                    };
+                    CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeAddress", _aparam);
+                    break;
+                case "PROVINCE":
+                    ModelBase _provinceparam = new ModelBase() {
+                        bData = new PopupAddressModel {
+                            AddressType = AddressType.Province,
+                            //wCode = AgentExtResult.wProvinceCode ?? "",
+                            //wCName = AgentExtResult.wProvinceDesc ?? "",
+                            //wCountryCode = AgentDtlResult.wNationality ?? ""
+                            wCode = UcNationVM.EnteredProvince.wCountryCode ?? "",
+                            wCName = UcNationVM.EnteredProvince.wCName ?? "",
+                            wCountryCode = UcNationVM.EnteredCountry.wCountryCode ?? ""
+                        }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                    };
+                    CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeAddress", _provinceparam);
+                    break;
+                case "CITY":
+                    if (!string.IsNullOrEmpty(AgentExtResult.wProvinceCode)) {
+                        ModelBase _cityparam = new ModelBase() {
+                            bData = new PopupAddressModel {
+                                AddressType = AddressType.City,
+                                //wCode = AgentExtResult.wCityCode ?? "",
+                                //wCName = AgentExtResult.wCityDesc ?? "",
+                                //wCountryCode = AgentDtlResult.wNationality ?? "",
+                                //wRefCode = AgentExtResult.wProvinceCode
+                                wCode = UcNationVM.EnteredCity.wCountryCode ?? "",
+                                wCName = UcNationVM.EnteredCity.wCName ?? "",
+                                wCountryCode = UcNationVM.EnteredCountry.wCountryCode ?? "",
+                                wRefCode = UcNationVM.EnteredProvince.wCountryCode
+                            }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                        };
+                        CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeAddress", _cityparam);
+                    }
+                    break;
+                case "COUNTY":
+                    if (!string.IsNullOrEmpty(AgentExtResult.wCityCode)) {
+                        ModelBase _cityparam = new ModelBase() {
+                            bData = new PopupAddressModel {
+                                AddressType = AddressType.County,
+                                //wCode = AgentExtResult.wCountyCode ?? "",
+                                //wCName = AgentExtResult.wCountyDesc ?? "",
+                                //wCountryCode = AgentDtlResult.wNationality ?? "",
+                                //wRefCode = AgentExtResult.wCityCode,
+                                wCode = UcNationVM.EnteredCity.wCountryCode ?? "",
+                                wCName = UcNationVM.EnteredCity.wCName ?? "",
+                                wCountryCode = UcNationVM.EnteredCountry.wCountryCode ?? "",
+                                wRefCode = UcNationVM.EnteredCity.wCountryCode
+                            }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                        };
+                        CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeAddress", _cityparam);
+                    }
+                    break;
+                case "STREET":
+                    if (!string.IsNullOrEmpty(AgentExtResult.wCountyCode)) {
+                        ModelBase _streetparam = new ModelBase() {
+                            bData = new PopupAddressModel {
+                                AddressType = AddressType.Street,
+                                wCode = AgentExtResult.wStreetCode ?? "",
+                                wCName = AgentExtResult.wStreetDesc ?? "",
+                                wCountryCode = AgentDtlResult.wNationality ?? "",
+                                wRefCode = AgentExtResult.wCountyCode
+                            }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                        };
+                        CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeAddress", _streetparam);
+                    }
+                    break;
+            }
+        }
+
+
+        private void LoadData() {
+            if (__isNew) {
+                Set_CommandEnable(CommandLst.AddCommand, false);
+
+                if (UpLvAgent.RowID > 0) {
+                    __thisLv = (Convert.ToInt32(UpLvAgent.wAgentLevel) + 1);
+                    __Level_wo_ShareGrp = Convert.ToInt16(__thisLv) - (UpLvAgent.wShareLevel ?? 1);
+                }
+
+                //Reset 借貸合同號
+                IOUContractNoAgentCode = "";
+                IOUContractNoCode = "";
+                IOUContractNoSuffix = "";
+
+                //Reset 二級授信合同號
+                CrContractNoAgentCode = "";
+                CrContractNoCode = "";
+                CrContractNoSuffix = "";
+
+                //Reset個人借貸合同號
+                CashIOUContractNoAgentCode = "";
+                CashIOUContractNoCode = "";
+                CashIOUContractNoSuffix = "";
+                // Get GroupNo Setting
+                __needGroupNo = SysInfo.GetLoginInfoCtrlParam("IS_ENABLE_AGENT_GROUPNO" +
+                                ((LoginInfo.wExtLineGrp ?? "").Contains('|' + UpLvAgent.wLineGrp + '|') ? '_' + UpLvAgent.wLineGrp : "")) ?? "N";
+                AgentDtlResult = new GetAgent_ByKeyResult() {
+                    RowID = 0,
+                    wStatus = 'A',
+                    wType = __agentType,
+                    wCompNo = LoginInfo.wCompNo,
+                    wSex = 'M',
+                    wLang1 = "CN",
+                    wLang2 = "EN",
+                    wIDType = "ID",
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wGroupNo = (__agentType == "STORE") ? "" : ((__needGroupNo == "Y") ? UpLvAgent.wGroupNo : ""),
+                    wAgentNo = "",
+                    wAgentCodeIn = ".",
+                    wUpLvlAgentCodeIn = UpLvAgent.wAgentCodeIn,
+                    wAgentLevel = __thisLv,
+                    wRelateAgentCodeIn = "",
+                    wAccountType = "1",
+                    wStoreLock = 'N',
+                    wStoreNegative = 'N',
+                    wStoreNoInt = "N",
+                    wCreateDate = LoginInfo.wInputDate ?? DateTime.Now.Date,
+                    wIsShareGrp = __thisLv == 2 ? 'Y' : 'N',
+                    wShareLevel = UpLvAgent.wShareLevel,
+                    wShareGrp = UpLvAgent.wShareGrp,
+                    wLineGrp = UpLvAgent.wLineGrp,
+                    wCanBeElite = ' ',
+                    wIsInterestedInGoft = ' ',
+                    wIsBindingMobileSunApps = ' ',
+                    wIsNameCardProvided = ' ',
+                    wOverseasVIPExp = ' ',
+                    wOverseasVIPExpDtl = "",
+                    wSpokenLang = "",
+                    wSpokenOther = "",
+                    wWrittenLang = "",
+                    wContactMethod = "",
+                    wAgentType = "",
+                    wLevelType = "",
+                    wHoldStoreCashChip = 0,
+                    wStoreNegativeAmt = 0,
+                    wIOUContractNo = "",
+                    wCashIOUContractNo = "",
+                    wIsDirectCreditAcc = 'N',
+                    wNoIVR = "N",
+                    wTelebetCurrCode = "CNY",
+                    wTelbCashType = "CREDIT"
+                };
+
+                #region Init AgentExt Model
+                AgentExtResult = new GetAgentExtByAgentCodeInResult {
+                    wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                    wMarketLevelType = "EMPTY",
+                    wBindingSunAppTel = "",
+                    wStoreOutOneTimeLimitAmt = Decimal.Zero,
+                    wStoreOutPeriodLimitAmt = Decimal.Zero,
+                    wSunAppTransferLimit = 1000000
+                };
+                #endregion
+
+                if (__agentType != "STORE" && __needGroupNo == "Y" && !string.IsNullOrEmpty(AgentDtlResult.wGroupNo))
+                    __UpLvAgentGroupNo = AgentDtlResult.wGroupNo;
+
+                //授權人
+                if (__key == "NewAuthorize") {
+                    AgentDtlResult.wType = "AUTH";
+                    AgentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
+                    AgentDtlResult.wAgentNo = UpLvAgent.wAgentNo;
+                    AgentDtlResult.wAgentCode = UpLvAgent.wAgentCode;
+                    AgentDtlResult.wAgentCode_Src = UpLvAgent.wAgentCode_Src;
+                    AgentDtlResult.wAgentCode_Old = UpLvAgent.wAgentCode_Old;
+                    AgentDtlResult.wAgentCode_Display = UpLvAgent.wAgentCode_Display;
+                    AgentDtlResult.wUpLvlAgentCodeIn = UpLvAgent.wAgentCodeIn;
+                    AgentDtlResult.wAgentLevel = UpLvAgent.wAgentLevel;
+                    AgentDtlResult.wStoreLock = 'N';
+                    AgentDtlResult.wStoreNegative = 'N';
+                    //AgentDtlResult.wStoreNoInt = "N";
+                    //AgentDtlResult.wStoreNegativeAmt = 0;
+                    ////tbAgentCode.IsReadOnly = true;
+                    //tblblUpLvAgent.Text = Lang.txtAgent + " : ";
+                } else if (__key == "New2ndShareHolderGroup") {
+                    AgentDtlResult.wGroupNo = "";
+                    AgentDtlResult.wIsShareGrp = 'Y';
+                    AgentDtlResult.wShareLevel = UpLvAgent.wShareLevel + 1;
+                } else if (__key == "AgentSummary") {
+                    //已賦值
+                    //Agent.wUpLvlAgentCodeIn = (Param.ReturnKey as spqGetAgentByAgentCodeResult).wAgentCodeIn;
+                }
+
+                if (UpLvAgent.wAgentLevel.Equals("1")) {
+                    AgentDtlResult.wIsShareGrp = 'Y';
+                }
+
+                AgentDtlResult.wEliteMember = "";
+                LoadLookup();
+
+                IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mSysTableModel>(SysInfo.mSysTable.Where(x => x.wItemCode == "CHK_AGENTCODE_V" && x.wValue == "Y"));
+
+                SetControlState();
+                //OnViewModelInitDone();
+                RaisePropertyChanged("btnGenWebPWContent");
+
+                UsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>();
+                UsrSMSTel_ByUser_Display = new List<SMSTelModel>();
+                UcTelVM.TelData = new ObservableCollection<dynamic>(UsrSMSTel_ByUser_Display);
+
+                foreach (SMSTelModel model in UcTelVM.TelData)
+                    __TelData.Add(new SMSTelModel {
+                        wTel = model.wTel,
+                        wDialCode = model.wDialCode,
+                        wSeq = model.wSeq,
+                        SMS_GRP_ACCOUNT = model.SMS_GRP_ACCOUNT,
+                        SMS_GRP_COMMISSION = model.SMS_GRP_COMMISSION,
+                        SMS_GRP_EXPENSE = model.SMS_GRP_EXPENSE,
+                        SMS_GRP_IOU = model.SMS_GRP_IOU,
+                        SMS_GRP_OTHER = model.SMS_GRP_OTHER,
+                        SMS_GRP_PROMO = model.SMS_GRP_PROMO,
+                        SMS_GRP_ROLLING = model.SMS_GRP_ROLLING,
+                        SMS_GRP_STORE = model.SMS_GRP_STORE,
+                        SMS_GRP_TELEBET = model.SMS_GRP_TELEBET
+                    });
+
+                UsrSMSGroupSet = new DataList<GetUsrSMSGroupSetResult>();
+
+                foreach (var item in Share.Global.OptionLst.SMSGroupTypeLst.Options_Agent) {
+                    UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A' });
+                    UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A' });
+                }
+
+                UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO"));
+                UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO"));
+                foreach (GetUsrSMSGroupSetResult result in UcTelVM.SMSData)
+                    __SMSData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "SMS_UO", wStatus = result.wStatus });
+                foreach (GetUsrSMSGroupSetResult result in UcTelVM.AppData)
+                    __AppData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "APP_UO", wStatus = result.wStatus });
+
+                LoadCRMAgentSMSPreference("");
+
+            } else {
+                var param = ((EditAgentMessage)ParamIn);
+                //load agent
+                LoadAgent(param.RowId, param.UpLvlAgentCodeIn);
+            }
+        }
+
+        private void AgentDtlResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            List<string> _AuthList = new List<string> {
+                "wFormNumber","wIOUContractNo", "wIsShareGrp", "wLvl2CreditContractNo", "wNickName", "wCreateDate", "wShareJoinDate", "wCName",
+                "wPinyin", "wSex", "wBirthDate", "wAgentType", "wLevelType", "wAcctTpe", "wAppliedBy", "wLang1", "wAccountType", "wWrittenLang",
+                "wContactMethod", "wStatus", "wTerminateDate", "wTel", "wTelOther", "wNationality", "wCounty", "wCity", "wAddress", "wStoreLock",
+                "wStockNoInt", "wNoIVR", "wStoreNegative", "wStoreNegativeAmt","wCompNo","wGroupNo","wAgentNo","wAgentCode","wAgentCode_Old",
+                "wCreateDate","wShareJoinDate","wEName", "wPercentAgent","wPercentPlayer","wHoldStoreCashChip","wProvince",
+                "wAuthIdentity","wAuComm","wAuExp","wAuIOU","wAuRoom","wAuStore","wAuTicket","wAuShopping","wAuOther","wAuOtherRemark"};
+
+            if (_AuthList.Contains(e.PropertyName))
+                __IsAuthNeeded = true;
+        }
+
+        private void AgentExtResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            List<string> _AuthList = new List<string> { "wSmallAmount", "wRoll", "wRollSMSUnderAgent", "wBindingSunAppTel", "wIsSupremacy", "wInternalUse" };
+
+            if (_AuthList.Contains(e.PropertyName))
+                __IsAuthNeeded = true;
+        }
+
+        private void UcNationVMCountry_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "EnteredCountry") {
+                if (UcNationVM.EnteredCountry != null && AgentExtResult != null && AgentDtlResult != null) {
+                    if (UcNationVM.EnteredCountry.wCountryCode != "CHN") {
+                        AgentExtResult.wProvinceCode = "";
+                        AgentExtResult.wProvinceDesc = "";
+                        //AgentDtlResult.wProvince = "";
+                        //AgentDtlResult.wProvinceDesc = "";
+                        AgentExtResult.wCityCode = "";
+                        AgentExtResult.wCityDesc = "";
+                        AgentExtResult.wCountyCode = "";
+                        AgentExtResult.wCountyDesc = "";
+                        AgentExtResult.wStreetCode = "";
+                        AgentExtResult.wStreetDesc = "";
+                    }
+
+                    AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
+                }
+            }
+            //if (UcNationVM.EnteredProvince != null && AgentDtlResult != null) {
+
+            //    AgentDtlResult.wProvince = UcNationVM.EnteredProvince.wCountryCode ?? "";
+            //    AgentDtlResult.wProvinceDesc = UcNationVM.EnteredProvince.wCName ?? "";
+            //}
+
+            //if (UcNationVM.EnteredCity != null && AgentExtResult != null) {
+            //    AgentExtResult.wCityCode = UcNationVM.EnteredCity.wCountryCode ?? "";
+            //    AgentExtResult.wCityDesc = UcNationVM.EnteredCity.wCName ?? "";
+            //}
+
+            //if (UcNationVM.EnteredCounty != null && AgentExtResult != null) {
+            //    AgentExtResult.wCountyCode = UcNationVM.EnteredCounty.wCountryCode ?? "";
+            //    AgentExtResult.wCountyDesc = UcNationVM.EnteredCounty.wCName ?? "";
+            //}
+        }
+
+        private async void LoadUsrSMSGeoupSet(string pAgentCodeIn) {
+            GetUsrSMSGroupSetRp _rp = await _repository.GetUsrSMSGroupSetAsync(new GetUsrSMSRt() {
+                pAgentCodeIn = pAgentCodeIn
+            });
+            if (_rp.msg == "OK") {
+                if (_rp.wLst.Count() > 0) {
+                    UsrSMSGroupSet = new DataList<GetUsrSMSGroupSetResult>(_rp.wLst);
+                } else {
+                    UsrSMSGroupSet = new DataList<GetUsrSMSGroupSetResult>();
+
+                    foreach (var item in Share.Global.OptionLst.SMSGroupTypeLst.Options_Agent) {
+                        UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A', wAgentCodeIn = pAgentCodeIn });
+                        UsrSMSGroupSet.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A', wAgentCodeIn = pAgentCodeIn });
+                    }
+                }
+
+                UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO"));
+                UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO"));
+                foreach (GetUsrSMSGroupSetResult result in UcTelVM.SMSData)
+                    __SMSData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "SMS_UO", wStatus = result.wStatus, wAgentCodeIn = result.wAgentCodeIn });
+                foreach (GetUsrSMSGroupSetResult result in UcTelVM.AppData)
+                    __AppData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "APP_UO", wStatus = result.wStatus, wAgentCodeIn = result.wAgentCodeIn });
+
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
+        }
+
+        private async void LoadUsrSMSTel_ByAgentCodeIn(string pAgentCodeIn) {
+            GetUsrSMSTel_ByAgentCodeInRp _rp = await _repository.GetUsrSMSTel_ByAgentCodeInAsync(new GetUsrSMSRt() {
+                pAgentCodeIn = pAgentCodeIn
+            });
+
+            if (_rp.msg == "OK") {
+                UcTelInputVM.InputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("TEL_")).OrderBy(o => o.wSeq).ToList());
+                foreach (GetUsrSMSTel_ByAgentCodeInResult result in _rp.wLst.Where(w => w.wSMSGrp.StartsWith("TEL_")).OrderBy(o => o.wSeq).ToList())
+                    __SMSInputDataList.Add(new GetUsrSMSTel_ByAgentCodeInResult { wDialCode = result.wDialCode, wSeq = result.wSeq, wSMSGrp = result.wSMSGrp, wTel = result.wTel, wType = result.wType, wUserLineGrp = result.wUserLineGrp });
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
+        }
+
+        private async void LoadUsrSMSTel_ByUser(string pAgentCodeIn) {
+            GetUsrSMSTel_ByUserRp _rp = await _repository.GetUsrSMSTel_ByUserAsync(new GetUsrSMSRt() {
+                pAgentCodeIn = pAgentCodeIn
+            });
+
+            if (_rp.msg == "OK") {
+                UsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("SMS_")).ToList());
+                OrgUsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("SMS_")).ToList());
+
+                UsrSMSTel_ByUser_Display = new List<SMSTelModel>();
+                foreach (var item in UsrSMSTel_ByUser) {
+                    var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel);
+                    if (!_DisplayData.Any()) {
+                        UsrSMSTel_ByUser_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode });
+                    }
+
+                    PropertyInfo _propInfo = typeof(SMSTelModel).GetProperty(item.wSMSGrp);
+
+                    _propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
+                }
+
+                UcTelVM.TelData = new ObservableCollection<dynamic>(UsrSMSTel_ByUser_Display);
+                foreach (SMSTelModel model in UcTelVM.TelData)
+                    __TelData.Add(new SMSTelModel {
+                        wTel = model.wTel,
+                        wDialCode = model.wDialCode,
+                        wSeq = model.wSeq,
+                        SMS_GRP_ACCOUNT = model.SMS_GRP_ACCOUNT,
+                        SMS_GRP_COMMISSION = model.SMS_GRP_COMMISSION,
+                        SMS_GRP_EXPENSE = model.SMS_GRP_EXPENSE,
+                        SMS_GRP_IOU = model.SMS_GRP_IOU,
+                        SMS_GRP_OTHER = model.SMS_GRP_OTHER,
+                        SMS_GRP_PROMO = model.SMS_GRP_PROMO,
+                        SMS_GRP_ROLLING = model.SMS_GRP_ROLLING,
+                        SMS_GRP_STORE = model.SMS_GRP_STORE,
+                        SMS_GRP_TELEBET = model.SMS_GRP_TELEBET
+                    });
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
+        }
+
+        private async void LoadAgentHasTran(string pAgentCodeIn) {
+            GetAgentAnyTranRp _rp = await _repository.GetAgentAnyTran(new GetAgentAnyTranRt() {
+                pAgentCodeIn = pAgentCodeIn,
+                pIsBalanceMode = "Y"
+            });
+            if (_rp.msg == "OK") {
+                GetAgentAnyTranResult _data = _rp.wResult;
+                __btnDelete_IsEnabled = (_data.wChipTranCnt + _data.wIOUTranCnt + _data.wRollTranCnt + _data.wExpTranCnt + _data.wDownAgentCnt + _data.wOtherCnt == 0);
+                DeleteCommand.RaiseCanExecuteChanged();
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
+        }
+
+        private async void LoadAgentRemarkHis(string pAgentCodeIn) {
+            GetAgentRemarkHistoryRp _rp = await _repository.GetAgentRemarkHistoryListAsync(new GetAgentRemarkHistoryRt() {
+                pAgentCodeIn = pAgentCodeIn,
+                pUserRid = LoginInfo.wUserRid,
+                pCompNo = LoginInfo.wCompNo
+            });
+            if (_rp.msg == "OK") {
+                AgentRemarkHisList = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>(_rp.mLst);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
+        }
+
+        private async void LoadAgentJunket(string pAgentCodeIn) {
+            GetAgentJunketRp _rp = await _repository.GetAgentJunket(new GetByAgentCodeIn() {
+                pAgentCodeIn = pAgentCodeIn,
+                bPageNum = 1,
+                bPageSize = int.MaxValue
+            });
+            if (_rp.msg == "OK") {
+                AgentJunketList = new ObservableCollection<GetAgentJunketResult>(_rp.wLst);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
+        }
+
+        private async void LoadAgentJunketSales(string pAgentCodeIn) {
+            GetAgentJunketSalesRp _rp = await _repository.GetAgentJunketSales(new GetByAgentCodeIn() {
+                pAgentCodeIn = pAgentCodeIn,
+                bPageNum = 1,
+                bPageSize = int.MaxValue
+            });
+            if (_rp.msg == "OK") {
+                AgentJunketSalesList = new ObservableCollection<GetAgentJunketSalesResult>(_rp.wLst);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
+        }
+
+        private async void LoadAgent(long? id, string upLvlAgentCodeIn) {
+            try {
+                IsBusy = true;
+                GetAgent_ByKeyRp _rp = await _repository.GetAgent_ByKey((ParamIn == null) ? -1 : ((EditAgentMessage)ParamIn).RowId);
+
+                if (_rp != null) {
+                    if (_rp.msg == "OK" && _rp.wResult != null) {
+                        __isModified = false;
+                        AgentDtlResult = _rp.wResult;
+                        __orgStatus = _rp.wResult.wStatus;
+                        Share.Utils.CopyClassProperties(_rp.wResult, ref __orgAgent);
+                        Share.Utils.CopyClassProperties(_rp.wResult, ref __orgAgent2);
+                        this.CheckAgentAppForm(AgentDtlResult.wAgentCodeIn);
+                        this.CheckAgentQueForm(AgentDtlResult.wAgentCodeIn);
+                        this.ChangeDetailAddressVisibility = AgentDtlResult.wNationality == "CHN" ? Visibility.Visible : Visibility.Collapsed;
+
+                        AgentNation = AgentDtlResult.wNationality;
+
+                        //upload
+                        if (!IsNew) {
+                            UcPhotoVM1.isVisReadOnly = UcPhotoVM2.isVisReadOnly = UcPhotoVM3.isVisReadOnly = UcPhotoVM4.isVisReadOnly = UcPhotoVM5.isVisReadOnly = UcPhotoVM6.isVisReadOnly = Visibility.Visible;
+                            UcPhotoVM1.wRefRID = AgentDtlResult.RowID;
+                            UcPhotoVM2.wRefRID = AgentDtlResult.RowID;
+                            UcPhotoVM3.wRefRID = AgentDtlResult.RowID;
+                            UcPhotoVM4.wRefRID = AgentDtlResult.RowID;
+                            UcPhotoVM5.wRefRID = AgentDtlResult.RowID;
+                            UcPhotoVM6.wRefRID = AgentDtlResult.RowID;
+
+
+                            // Set name card Direct Save and Ref ID
+                            __UcNameCardVM.directSave = true;
+                            __UcNameCardVM.wRefRid = Convert.ToInt64(AgentDtlResult.wAgentCodeIn);
+                        }
+
+                        __Level_wo_ShareGrp = Convert.ToInt16(AgentDtlResult.wAgentLevel) - (AgentDtlResult.wShareLevel ?? 1);
+                        __sunCityline = ((LoginInfo.wExtLineGrp ?? "").Contains('|' + AgentDtlResult.wLineGrp + '|') ? "N" : "Y") ?? "N";
+
+                        if (__sunCityline == "Y") {
+                            LoadContractno(AgentDtlResult.wIOUContractNo, AgentDtlResult.wCashIOUContractNo);
+                        }
+
+                        SetControlState();
+
+                        if ((AgentDtlResult.wType == "AGENT" || AgentDtlResult.wType == "STORE" || AgentDtlResult.wType == "STOREC") && !string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) {
+                            LoadAgentHasTran(AgentDtlResult.wAgentCodeIn);
+                            LoadAgentRemarkHis(AgentDtlResult.wAgentCodeIn);
+                            LoadAgentJunket(AgentDtlResult.wAgentCodeIn);
+                            LoadAgentJunketSales(AgentDtlResult.wAgentCodeIn);
+                        }
+
+                        // up level agent;
+                        //GetMAgentByCodeInRt _rt2 = new GetMAgentByCodeInRt();
+                        //AcsShared.SetBaseRt(_rt);
+                        //_rt2.pAgentCodeIn = agentCodeIn;
+                        if (!String.IsNullOrWhiteSpace(upLvlAgentCodeIn)) {
+                            _rp = await _repository.GetAgent_ByKey(null, upLvlAgentCodeIn);
+
+                            if (_rp != null && _rp.msg == "OK") {
+                                UpLvAgent = _rp.wResult;
+
+                                //OnViewModelInitDone();
+                                //Messenger.Default.Send<string>("", "AgentDtl_ViewModel_Init_Done");
+                            } else {
+                                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                            }
+                        }
+
+                        LoadUsrSMSGeoupSet(AgentDtlResult.wAgentCodeIn);
+                        LoadUsrSMSTel_ByUser(AgentDtlResult.wAgentCodeIn);
+                        LoadUsrSMSTel_ByAgentCodeIn(AgentDtlResult.wAgentCodeIn);
+                        LoadCRMAgentSMSPreference(AgentDtlResult.wAgentCodeIn);
+
+                        LoadLookup();
+                        RaisePropertyChanged("btnGenWebPWContent");
+                        RaisePropertyChanged("VisAgentJunket");
+
+                        LoadAgentExt(AgentDtlResult.wAgentCodeIn);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private async void LoadAgentExt(string AgentCodeIn) {
+            try {
+                IsBusy = true;
+                GetAgentExtByAgentCodeInRt _rt = new GetAgentExtByAgentCodeInRt() {
+                    pAgentCodeIn = AgentCodeIn
+                };
+                GetAgentExtByAgentCodeInRp _rp = await _repository.GetAgentExtByAgentCodeInAsync(_rt);
+
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Any()) {
+                        AgentExtResult = _rp.wLst.FirstOrDefault();
+
+                        AgentExtResult_ORG = (GetAgentExtByAgentCodeInResult)Share.Utils.CloneObject(_rp.wLst.FirstOrDefault());
+
+
+                        LoadAgentRelateInfo(AgentExtResult.wAgentCodeIn_CompRelate);
+                        UcNationVM.StartAddressList = new AddressList {
+                            CountryCode = AgentNation,
+                            ProvinceCode = AgentExtResult.wProvinceCode,
+                            CountyCode = AgentExtResult.wCountyCode,
+                            CityCode = AgentExtResult.wCityCode
+
+                        };
+                        if (AgentNation == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }
+                        _actionType = 'U';
+                    } else {
+                        AgentExtResult = new GetAgentExtByAgentCodeInResult {
+                            wAgentCodeIn = _rt.pAgentCodeIn,
+                            wMarketLevelType = "EMPTY",
+                            wBindingSunAppTel = "",
+                            wStoreOutOneTimeLimitAmt = Decimal.Zero,
+                            wStoreOutPeriodLimitAmt = Decimal.Zero,
+                            wAgentTypeRemark = "EMPTY",
+                            wSunAppTransferLimit = 1000000
+
+                        };
+
+                        UcNationVM.StartAddressList = new AddressList {
+                            CountryCode = AgentNation,
+                            CityCode = string.Empty,
+                            CountyCode = string.Empty,
+                            ProvinceCode = string.Empty
+                        };
+
+                        _actionType = 'I';
+                    }
+                    Share.Utils.CopyClassProperties(AgentExtResult, ref __orgAgentExt);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private async void LoadAgentRelateInfo(string pAgentCodeIn_CompRelate) {
+            if (pAgentCodeIn_CompRelate != string.Empty) {
+                GetAgent_ByKeyRp _rp = await _repository.GetAgent_ByKey(Convert.ToInt64(pAgentCodeIn_CompRelate));
+                if (_rp.wResult != null) {
+                    AgentRelateDisplay = _rp.wResult.wAgentCode_Display;
+                    VisAgentRelate = Visibility.Visible;
+                }
+            }
+
+
+        }
+
+
+        private void CheckAgentAppForm(string pAgentCodeIn) {
+            if (string.IsNullOrEmpty(pAgentCodeIn)) {
+                ChangePrintAccAppFormVisibility = Visibility.Collapsed;
+                return;
+            }
+
+            try {
+                GetAgentExtByAgentCodeInRp _agentExtRp = _repository.GetAgentExtByAgentCodeIn(new GetAgentExtByAgentCodeInRt() { pAgentCodeIn = pAgentCodeIn });
+                if (_agentExtRp.wLst.Count() > 0) {
+                    GetAgentExtByAgentCodeInResult _agentExt = _agentExtRp.wLst.FirstOrDefault();
+
+                    if (!string.IsNullOrEmpty(_agentExt.wAccAppFormData)) // && _agentExt.wAccAppFormSignRID != null
+                        ChangePrintAccAppFormVisibility = Visibility.Visible;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void CheckAgentQueForm(string pAgentCodeIn) {
+            if (string.IsNullOrEmpty(pAgentCodeIn)) {
+                ChangePrintAccQueFormVisibility = Visibility.Collapsed;
+                return;
+            }
+
+            try {
+                GetQuestByAgentCodeInRp _questRp = _repository.GetQuestByAgentCodeIn(new GetQuestByAgentCodeInRt() { pAgentCodeIn = pAgentCodeIn });
+                if (_questRp.wLst.Count() > 0) {
+                    ChangePrintAccQueFormVisibility = Visibility.Visible;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private void SetControlState() {
+            var param = ((EditAgentMessage)ParamIn);
+            //if (SysInfo.GetLoginInfoCtrlParam("IS_ENABLE_AGENT_SMS") == "Y") {
+            //    SMSButtonVisibility = Visibility.Visible;
+            //    Set_CommandEnable(CommandLst.SMSCommand, true);
+            //    //AcsUtils.SetHelpMsg(MessageType.Information, Lang.msgInfoAgentAlertSMSRemark);
+            //} else {
+            //    Set_CommandEnable(CommandLst.SMSCommand, false);
+            //    SMSButtonVisibility = Visibility.Collapsed;
+            //}
+            SmsTelSingleRoomVisibility = SysInfo.GetLoginInfoCtrlParam("HAS_SMS_SINGLE_ROOM") == "Y" ? Visibility.Visible : Visibility.Collapsed;
+            IVRButtonsVisibility = SysInfo.GetLoginInfoCtrlParam("IS_ENABLE_IVR", LoginInfo.wLineGrp) == "Y" ? Visibility.Visible : Visibility.Collapsed;
+
+            if (param.Key == "NewAgent" || param.Key == "EditAgent" || param.Key == "NewUnderAgent") {
+                MembershipVisibility = Visibility.Visible;
+            }
+
+            if (IsNew) {
+                AgentNoEnabled = true;
+                btnEditIOUContractNo_IsEnabled = true;
+                btnEditCrContractNo_IsEnabled = true;
+                AgentCodeOldVisibility = (__needGroupNo == "Y") ? Visibility.Visible : Visibility.Collapsed;
+                UnderAgentAndAuthorizeButtonsVisibility = Visibility.Collapsed;
+                IVRButtonsVisibility = Visibility.Collapsed;
+                if (AgentDtlResult.wIsShareGrp == 'Y') {
+                    GroupNoEnabled = true;
+                    AgentCode_OldEnabled = true;
+                    GroupNoVisibility = (__needGroupNo == "Y") ? Visibility.Visible : Visibility.Collapsed;
+                    AgentNoVisibility = (__needGroupNo == "Y") ? Visibility.Collapsed : Visibility.Visible;
+                    ShowAgentCodeVisibility = (__needGroupNo == "Y") ? Visibility.Visible : Visibility.Collapsed;
+                } else {
+                    GroupNoEnabled = false;
+                    AgentCode_OldEnabled = false;
+                    GroupNoVisibility = (AgentDtlResult.wGroupNo == "") ? Visibility.Collapsed : Visibility.Visible;
+                    ShowAgentCodeVisibility = (AgentDtlResult.wGroupNo == "") ? Visibility.Collapsed : Visibility.Visible;
+                }
+
+                // V Line for New Format
+                if (IsNewFormatAgentCodeLineGrpVList != null && AgentDtlResult.wLineGrp == "V" && AgentDtlResult.wType == "AGENT") {
+                    GroupNoEnabled = (AgentDtlResult.wAgentLevel == 2) ? true : GroupNoEnabled;
+                    GroupNoVisibility = (AgentDtlResult.wAgentLevel == 2) ? Visibility.Visible : GroupNoVisibility;
+                    AgentCode_OldEnabled = true;
+                    AgentNoVisibility = (AgentDtlResult.wAgentLevel == 2) ? Visibility.Visible : AgentNoVisibility;
+                }
+            } else {
+                AgentNoEnabled = false;
+                bool IsEnableContractNo = Check_RoleFunction("CONTRACTNO", FunctionCd);
+                IOUContractNoCode_IsEnabled = IsEnableContractNo;
+                btnEditIOUContractNo_IsEnabled = IsEnableContractNo;
+                btnEditCrContractNo_IsEnabled = true;
+
+                //if ((_agent.wType == "AGENT" || _agent.wType == "STORE" || _agent.wType == "STOREC") && !string.IsNullOrEmpty(_agent.wAgentCodeIn)) {
+                //    LoadAgentHasTran(_agent.wAgentCodeIn);
+                //    __isQLine = (_agent.wLineGrp == "Q") ? true : false;
+                //    if (__isQLine) {
+                //        CheckAgentTerminable(_agent.wAgentCodeIn);
+                //    }
+                //    if (ddsAgentRemarkHis.QueryParameters.Any()) ddsAgentRemarkHis.QueryParameters.Clear();
+                //    ddsAgentRemarkHis.QueryParameters.Add(new Parameter() { ParameterName = "pAgentCodeIn", Value = _agent.wAgentCodeIn });
+                //    ddsAgentRemarkHis.QueryParameters.Add(new Parameter() { ParameterName = "pUserRid", Value = AcsShared.LoginInfo.wUserRid ?? 0 });
+                //    ddsAgentRemarkHis.QueryParameters.Add(new Parameter() { ParameterName = "pCompNo", Value = AcsShared.LoginInfo.wCompNo });
+                //    ddsAgentRemarkHis.Load();
+                //}
+
+                if (IVRButtonsVisibility == Visibility.Visible) {
+                    string[] _authIdentity = { "BOSS", "OWNER", "AUTH" };
+                    IVRButtonsVisibility = (AgentDtlResult.wType == "AGENT" || (AgentDtlResult.wType == "AUTH" && _authIdentity.Contains(AgentDtlResult.wAuthIdentity))) ? Visibility.Visible : Visibility.Collapsed;
+                    ChangeIVRPwdVisibility = string.IsNullOrEmpty(AgentDtlResult.wIVRPwd) ? Visibility.Collapsed : Visibility.Visible;
+                }
+
+                // Show Old Agent Code
+                if ((AgentDtlResult.wAgentCode_Old ?? "") != AgentDtlResult.wAgentCode && !string.IsNullOrEmpty(AgentDtlResult.wAgentCode_Old)) {
+                    AgentCodeOldVisibility = Visibility.Visible;
+                }
+                // hide tbGroupNo
+                GroupNoVisibility = (AgentDtlResult.wGroupNo == "") ? Visibility.Collapsed : Visibility.Visible;
+                ShowAgentCodeVisibility = (AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo == AgentDtlResult.wAgentCode) ? Visibility.Collapsed : Visibility.Visible;
+
+                if (__sunCityline == "Y") {
+                    ContractNoVisibility = Visibility.Visible;
+                    CrContractNoVisibility = Visibility.Visible;
+                    if (string.IsNullOrEmpty(AgentDtlResult.wIOUContractNo) == false || AgentDtlResult.wIOUContractNo != null)
+                        EditIOUContractNoVisibility = Visibility.Collapsed;
+                    else
+                        EditIOUContractNoVisibility = Visibility.Visible;
+                } else {
+                    ContractNoVisibility = Visibility.Collapsed;
+                    CrContractNoVisibility = Visibility.Collapsed;
+                }
+            }
+
+            //2015-6-24
+            //Bug:如果在DTL 版面 > 新增下線, 介紹人沒有清除,
+            //Fix:moved from LoadAgent
+            if (UcAgentCdVM1 != null) {
+                UcAgentCdVM1.wAgentCodeIn = AgentDtlResult.wRelateAgentCodeIn;
+                UcAgentCdVM1.GetAgentCommand.Execute(null);
+            }
+            if (UcAgentCdVM2 != null) {
+                UcAgentCdVM2.wAgentCodeIn = AgentDtlResult.wIntroducerCodeIn;
+                UcAgentCdVM2.GetAgentCommand.Execute(null);
+            }
+            if (UcAgentCdVM3 != null) {
+                UcAgentCdVM3.wAgentCodeIn = AgentDtlResult.wIntroducerCodeIn2;
+                UcAgentCdVM3.GetAgentCommand.Execute(null);
+            }
+
+            FormNumberVisibility = (AgentDtlResult.wFormNumber == null) ? Visibility.Collapsed : Visibility.Visible;
+
+            HasRelation = !String.IsNullOrEmpty(AgentDtlResult.wRelation) || !String.IsNullOrEmpty(AgentDtlResult.wRelativeName) || !String.IsNullOrEmpty(AgentDtlResult.wRelativeDepartment);
+            wRelation = HasRelation ? "T" : "F";
+
+            if (AgentDtlResult.wType == "AUTH") {
+                UnderAgentAndAuthorizeButtonsVisibility = Visibility.Collapsed;
+                AgentNoEnabled = false;
+                ContractNoVisibility = Visibility.Collapsed;
+                CrContractNoVisibility = Visibility.Collapsed;
+                AgentCodeOldVisibility = Visibility.Visible;
+            } else if (AgentDtlResult.wType == "STORE") {
+                UnderAgentAndAuthorizeButtonsVisibility = Visibility.Collapsed;
+                ContractNoVisibility = Visibility.Collapsed;
+                CrContractNoVisibility = Visibility.Collapsed;
+            } else if (AgentDtlResult.wType == "AGENT") {
+                ContractNoVisibility = Visibility.Visible;
+                CrContractNoVisibility = Visibility.Visible;
+                AgentCodeOldVisibility = Visibility.Visible;
+            }
+
+            //bind to chkOverseasVIPExp.IsChecked
+            ////if (_data.wOverseasVIPExp == "Y") {
+            ////    tbOverseasVIPExpDtl.IsEnabled = true;
+            ////}
+            ////else {
+            ////    tbOverseasVIPExpDtl.IsEnabled = false;
+            ////    tbOverseasVIPExpDtl.Text = "";
+            ////}
+
+            // for Suncity Version and level 2 股東組
+            if (LoginInfo.wRollVer == AcsRollVer.MVC_SUN01.ToString() && AgentDtlResult.wType == "AGENT" && AgentDtlResult.wIsShareGrp.Equals('Y')) {
+                RelatedAgentVisibility = Visibility.Visible;
+            } else {
+                RelatedAgentVisibility = Visibility.Collapsed;
+            }
+
+            IsProvEnable = AgentDtlResult.wProvince == "CHN";
+        }
+
+        private void LoadLookup() {
+            CompList = new ObservableCollection<UcCompanyModel>(SysInfo.UcCompany);
+            CompList.Insert(0, new UcCompanyModel() {
+                wCompNo = 0,
+                wCName = Lang.txtSearchComboEmpty,
+                wEName = Lang.txtSearchComboEmpty
+            });
+
+            ProvinceList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "PROVI" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo).ThenBy(q => q.wTitle));
+            ProvinceList.Insert(0, new mLookupModel() { wType = "PROVI", wSeqNo = -1, wCode = "0", wTitle = "" });
+
+            AgentTypeList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "AGENTTYPE" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            //AgentTypeList.Insert(0, new mLookupModel() { wType = "AGENTTYPE", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            AgentLevelList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "AGENTLEVEL" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            AgentLevelList.Insert(0, new mLookupModel() { wType = "AGENTLEVEL", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            AgentAcctTypeList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_APPTYPE" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            AgentAcctTypeList.Insert(0, new mLookupModel() { wType = "ACCT_APPTYPE", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            AgentAppliedByList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_APPLIEDBY" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            AgentAppliedByList.Insert(0, new mLookupModel() { wType = "ACCT_APPLIEDBY", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            SpokenLangList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_SPOKEN" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            SpokenLangList.Insert(0, new mLookupModel() { wType = "ACCT_SPOKEN", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            WrittenLangList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_WRITTEN" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            WrittenLangList.Insert(0, new mLookupModel() { wType = "ACCT_WRITTEN", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            ContactMethodList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_COMMU" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            ContactMethodList.Insert(0, new mLookupModel() { wType = "ACCT_COMMU", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            OverseasFrequencyList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_OVERSEAS_F" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            OverseasFrequencyList.Insert(0, new mLookupModel() { wType = "ACCT_OVERSEAS_F", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            OtherCageTypeList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_VIP_TYPE" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            OtherCageTypeList.Insert(0, new mLookupModel() { wType = "ACCT_VIP_TYPE", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            OverseasAreaList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_AREA" && x.wCode != "OTHERS" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+
+            // IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "CHK_AGENTCODE" && x.wCode == "V"));
+
+            List<string> _areasList = (AgentDtlResult.wOverseasArea ?? "").Split(',').ToList();
+            foreach (string _a in _areasList) {
+                foreach (mLookupModel _lu in OverseasAreaList) {
+                    if (_a.Contains("OTHERS")) {
+                        OverseasTimesOthers = _a.Replace("OTHERS|", "").Replace("|", "");
+                    } else if (_lu.wCode == _a) {
+                        _lu.wIsSelected = true;
+                    }
+                }
+            }
+        }
+
+        private void LoadContractno(string pContractNo, string pCashContractNo) {
+            try {
+                int _2ndHypenPost = 0;
+                string _2ndWord = "";
+
+                if (!string.IsNullOrEmpty(AgentDtlResult.wIOUContractNo)) {
+                    int _iouContractNoLength = AgentDtlResult.wIOUContractNo.Length;
+                    int _1stHypenPost = AgentDtlResult.wIOUContractNo.IndexOf("-", System.StringComparison.Ordinal);
+                    _2ndHypenPost = AgentDtlResult.wIOUContractNo.LastIndexOf("-", System.StringComparison.Ordinal);
+                    string _1stWord = AgentDtlResult.wIOUContractNo.Substring((_1stHypenPost + 1), (_2ndHypenPost - (_1stHypenPost + 1)));
+
+                    if ((_2ndHypenPost + 1) <= _iouContractNoLength) {
+                        _2ndWord = AgentDtlResult.wIOUContractNo.Substring((_2ndHypenPost + 1), (_iouContractNoLength - (_2ndHypenPost + 1)));
+                        IOUContractNoSuffix_IsEnabled = true;
+                    }
+
+                    IOUContractNoCode = _1stWord;
+                    IOUContractNoSuffix = _2ndWord;
+                }
+
+                string _cash2NdWord = "";
+
+                if (!string.IsNullOrEmpty(AgentDtlResult.wCashIOUContractNo)) {
+                    int _cashIouContractNoLength = AgentDtlResult.wCashIOUContractNo.Length;
+                    int _cash1StHypenPost = AgentDtlResult.wCashIOUContractNo.IndexOf("-", System.StringComparison.Ordinal);
+                    int _cash2NdHypenPost = AgentDtlResult.wCashIOUContractNo.LastIndexOf("-", System.StringComparison.Ordinal);
+                    string _Cash1stWord = AgentDtlResult.wCashIOUContractNo.Substring((_cash1StHypenPost + 1), (_cash2NdHypenPost - (_cash1StHypenPost + 1)));
+
+                    if ((_2ndHypenPost + 1) <= _cashIouContractNoLength) {
+                        _cash2NdWord = AgentDtlResult.wCashIOUContractNo.Substring((_cash2NdHypenPost + 1), (_cashIouContractNoLength - (_cash2NdHypenPost + 1)));
+                        CashIOUContractNoSuffix_IsEnabled = true;
+                    }
+
+                    CashIOUContractNoCode = _Cash1stWord;
+                    CashIOUContractNoSuffix = _cash2NdWord;
+                }
+
+                if (!string.IsNullOrEmpty(AgentDtlResult.wLvl2CreditContractNo)) {
+                    int _crContractNoLength = AgentDtlResult.wLvl2CreditContractNo.Length;
+                    int _1stHypenPost = AgentDtlResult.wLvl2CreditContractNo.IndexOf("-", System.StringComparison.Ordinal);
+                    _2ndHypenPost = AgentDtlResult.wLvl2CreditContractNo.LastIndexOf("-", System.StringComparison.Ordinal);
+                    string _1stWord = AgentDtlResult.wLvl2CreditContractNo.Substring((_1stHypenPost + 1), (_2ndHypenPost - (_1stHypenPost + 1)));
+
+                    if ((_2ndHypenPost + 1) <= _crContractNoLength) {
+                        _2ndWord = AgentDtlResult.wLvl2CreditContractNo.Substring((_2ndHypenPost + 1), (_crContractNoLength - (_2ndHypenPost + 1)));
+                        CrContractNoSuffix_IsEnabled = true;
+                    }
+
+                    CrContractNoCode = _1stWord;
+                    CrContractNoSuffix = _2ndWord;
+                }
+
+                if (AgentDtlResult.wIOUContractNo != null) {
+                    IOUContractNoAgentCode = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo;
+                }
+                if (AgentDtlResult.wCashIOUContractNo != null) {
+                    CashIOUContractNoAgentCode = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo;
+                }
+                if (AgentDtlResult.wLvl2CreditContractNo != null) {
+                    CrContractNoAgentCode = AgentDtlResult.wGroupNo + AgentDtlResult.wAgentNo;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private async void LoadAgentLangLst() {
+            try {
+                GetAgentLangRp _rp = await _repository.GetAgentLang();
+                if (_rp != null) {
+                    if (_rp.msg == "OK") {
+                        AgentLangList = new ObservableCollection<GetAgentLangResult>(_rp.wLst);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+        private async void LoadAgentExists(string pType, string pValue, long pRowID) {
+            try {
+                var _rp = await _repository.GetAgentExists(pType, pValue, pRowID);
+                if (_rp != null) {
+                    if (_rp.msg == "OK") {
+                        AgentExistsList = new ObservableCollection<GetAgentExistsResult>(_rp.wLst);
+
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+
+
+        private void LoadCountryLst() {
+            CountryList = new ObservableCollection<CountryCodeModel>(SysInfo.CountryCode);
+        }
+
+        private void LoadPlaceOfIssueLst() {
+            List<PlaceOfIssueModel> _placeOfIssueLst = new List<PlaceOfIssueModel>();
+            _placeOfIssueLst = (from record in SysInfo.CountryCode
+                                select new PlaceOfIssueModel() {
+                                    wCode = record.wCountryCode,
+                                    wTitle = record.wCName
+                                }).ToList();
+
+            var _proviLst = SysInfo.mLookup.Where(x => x.wType == "PROVI" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo).ThenBy(q => q.wTitle);
+            _placeOfIssueLst.AddRange((from record in _proviLst
+                                       select new PlaceOfIssueModel() {
+                                           wCode = record.wCode,
+                                           wTitle = record.wTitle
+                                       }).ToList());
+
+            PlaceOfIssueList = new ObservableCollection<PlaceOfIssueModel>(_placeOfIssueLst);
+        }
+
+        private async void CheckSameAgentCode(string pAgentCode, string pAgentCode_Old) {
+            try {
+                var _rp = await _repository.GetAgentSameCode(pAgentCode, pAgentCode_Old);
+
+                if (_rp != null) {
+                    if (_rp.msg == "OK") {
+                        var list = new ObservableCollection<GetAgentSameCodeResult>(_rp.wLst);
+
+                        if ((list != null && list.Count > 0)) {
+                            ShowMessage(DialogType.Caution, Lang.global_msgErrAgentCodeExists + " (" + AgentDtlResult.wAgentCode +
+                                                                ((AgentDtlResult.wAgentCode_Old != "") ? ", " + AgentDtlResult.wAgentCode_Old : "") + ")");
+                            if (__chkDuplicateType == "wAgentCode") {
+                                if (AgentDtlResult.wIsShareGrp == 'Y' && __isNew) {//tbGroupNo.IsEnabled == true
+                                    AgentDtlResult.wGroupNo = "";
+                                } else {
+                                    AgentDtlResult.wAgentNo = "";
+                                }
+                                AgentDtlResult.wAgentCode = "";
+                                AgentDtlResult.wAgentCode_Old = "";
+                            } else if (__chkDuplicateType == "wAgentCode_Old") {
+                                AgentDtlResult.wAgentCode_Old = "";
+                            }
+
+                            //ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+                            //PopErrorMessage = Lang.msgErrAgentCodeExists + " (" + pAgentCode +
+                            //        ((pAgentCode_Old != "") ? ", " + pAgentCode_Old : "") + ")";
+                        }
+                        if (__Level_wo_ShareGrp > 9) {
+                            ShowMessage(DialogType.Caution, Lang.txtMaxLevelHit);
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+        }
+
+
+        private async void LoadCRMAgentSMSPreference(string pAgentCodeIn) {
+            GetCRMAgentSMSPreferenceRp _rp = await _repository.GetCRMAgentSMSPreferenceAsync(new GetCRMAgentSMSPreferenceRt() {
+                pAgentCodeIn = pAgentCodeIn
+            });
+
+            if (_rp.msg == "OK") {
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    UcTelVM.SMSCRMData = new List<object>(new List<GetCRMAgentSMSPreferenceResult>());
+                    foreach (GetCRMAgentSMSPreferenceResult result in _rp.wLst) {
+                        UcTelVM.SMSCRMData.Add(new GetCRMAgentSMSPreferenceResult() { wTemplateType = result.wTemplateType, wTemplateTypeName = Utils.GetLangByKey(result.wTemplateType), wStatus = result.wStatus, RecordState = result.RecordState, wUpdBy = result.wUpdBy, wUpdDt = result.wUpdDt });
+                        __SMSCRMData.Add(new GetCRMAgentSMSPreferenceResult() { wTemplateType = result.wTemplateType, wTemplateTypeName = Utils.GetLangByKey(result.wTemplateType), wStatus = result.wStatus, RecordState = result.RecordState, wUpdBy = result.wUpdBy, wUpdDt = result.wUpdDt });
+                    }
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+            }
+        }
+        private async void SaveData() {
+            //if (AgentDtlResult.wAuthIdentity != "MDBOSS" || 
+            //    (LoginInfo.wDept == "DEVELOP" && AgentDtlResult.wAuthIdentity == "MDBOSS")) {
+            Cal_UsrSMSTel_ByUser();
+
+            Fill_SMSTel();
+
+            // SaveCommand.RaiseCanExecuteChanged();
+            var selectedAreas = OverseasAreaList.Where(x => x.wIsSelected == true);
+            string _bindingSunAppTel = string.Empty;
+
+            string _selectedAreas = string.Join(",", selectedAreas.Select(s => s.wCode));
+            _selectedAreas += (!string.IsNullOrEmpty(OverseasTimesOthers)) ? ((!string.IsNullOrEmpty(_selectedAreas) ? "," : "") + "OTHERS|" + OverseasTimesOthers + "|") : "";
+
+            AgentDtlResult.wRelateAgentCodeIn = UcAgentCdVM1.wAgentCodeIn;
+            AgentDtlResult.wIntroducerCodeIn = UcAgentCdVM2.wAgentCodeIn;
+            AgentDtlResult.wIntroducerCodeIn2 = UcAgentCdVM3.wAgentCodeIn;
+            AgentDtlResult.wOverseasArea = _selectedAreas;
+            AgentDtlResult.wUpdBy = base.UpdateUserRid ?? 0;
+            AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
+            AgentDtlResult.wAuthBy = base.UpdateAuthRid ?? 0;
+            AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
+            AgentDtlResult.wIsShareGrp = AgentDtlResult.wIsShareGrp == 'N' ? ' ' : AgentDtlResult.wIsShareGrp;
+            if (UcNationVM.EnteredCountry != null) {
+                AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
+                AgentDtlResult.wNationalityDesc = UcNationVM.EnteredCountry.wCName ?? "";
+            }
+
+            //Web password encryption
+            if (!__IsGenWebPassword && PageActionType == ActionType.INSERT) {
+                __wWebPassword = GenAgentWebPassword();
+                __IsGenWebPassword = true;
+            }
+            SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+            _symCrpt.Salt = Lang.wSaltAgentWebPassword;
+            if (__IsGenWebPassword) {
+                AgentDtlResult.wWebPassword = _symCrpt.Encrypt(__wWebPassword);
+                AgentDtlResult.wIsSysTelbPw = 'Y';
+            }
+
+            Set_CommandEnable(CommandLst.SaveCommand, false);
+            IsBusy = true;
+            try {
+                List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = UsrSMSTel_ByUser.GetChange().ToList();
+
+                if (UcTelInputVM != null && UcTelInputVM.InputDataList != null) {
+                    _usrSMSTelChangeList.AddRange(UcTelInputVM.InputDataList.GetChange().Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
+
+                    if (_usrSMSTelChangeList.Where(x => x.RecordState.Equals("I") && x.wTel == null).Count() > 0) {
+                        ShowMessage(DialogType.Warning, Lang.MsgSaveFailTel);
+                        IsBusy = false;
+                        return;
+                    }
+                    //this code will be used after data modification finished in LIVE -- 2016-11-14
+                    //    string _telStr = "";
+                    //    if (UcTelInputVM.InputDataList.Where(w => w.wSMSGrp == "TEL_GRP_TEL").Any())
+                    //        _telStr = string.Join(", ", UcTelInputVM.InputDataList.Where(w => w.wSMSGrp == "TEL_GRP_TEL").Select(s => (s.wDialCode != null ? " + " : "") + (s.wDialCode ?? "") + (s.wDialCode != null ? "-" : "") + (s.wTel ?? "")).ToList());
+
+                    //    AgentDtlResult.wTel = _telStr;
+
+                    //    string _othersTelStr = "";
+                    //    if (UcTelInputVM.InputDataList.Where(w => w.wSMSGrp == "TEL_GRP_OTHERS").Any())
+                    //        _othersTelStr = string.Join(", ", UcTelInputVM.InputDataList.Where(w => w.wSMSGrp == "TEL_GRP_OTHERS").Select(s => (s.wDialCode != null ? " + " : "") + (s.wDialCode ?? "") + (s.wDialCode != null ? "-" : "") + (s.wTel ?? "")).ToList());
+
+                    //    AgentDtlResult.wTelOther = _othersTelStr;
+                }
+
+                var _rtn = await _repository.SetAgent(
+                     new List<GetAgent_ByKeyResult>() { AgentDtlResult },
+                     //new List<GetUsrSMSTel_ByUserResult>(UsrSMSTel_ByUser.GetChange()),
+                     _usrSMSTelChangeList,
+                     new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
+                     ((EditAgentMessage)ParamIn).pActionType);
+                if (_rtn.msg == "OK") {
+                    //if (AgentDtlResult.wType == "AGENT") {
+                    if (((EditAgentMessage)ParamIn).pActionType == 'I') {
+                        AgentExtResult.wAgentCodeIn = _rtn.wResult.RowID.ToString();
+                    }
+                    if (UcNationVM.EnteredProvince != null) {
+                        AgentExtResult.wProvinceCode = UcNationVM.EnteredProvince.wCountryCode;
+
+                        _rtn.wResult.wProvince = UcNationVM.EnteredProvince.wCountryCode;
+                        _rtn.wResult.wProvinceDesc = UcNationVM.EnteredProvince.wCName;
+                        //AgentExtResult.wProvinceDesc = UcNationVM.EnteredProvince.wCName;
+                    }
+                    if (UcNationVM.EnteredCounty != null) {
+                        AgentExtResult.wCountyCode = UcNationVM.EnteredCounty.wCountryCode;
+
+                        _rtn.wResult.wCounty = UcNationVM.EnteredCounty.wCountryCode;
+                        _rtn.wResult.wCountyDesc = UcNationVM.EnteredCounty.wCName;
+
+                        //AgentExtResult.wCountyDesc = UcNationVM.EnteredCounty.wCName;
+                    }
+                    if (UcNationVM.EnteredCity != null) {
+                        AgentExtResult.wCityCode = UcNationVM.EnteredCity.wCountryCode;
+                        //AgentExtResult.wCityDesc = UcNationVM.EnteredCity.wCName;
+
+                        _rtn.wResult.wCity = UcNationVM.EnteredCity.wCountryCode;
+                        _rtn.wResult.wCityDesc = UcNationVM.EnteredCity.wCName;
+
+
+                        // AgentExtResult.wCityDesc = UcNationVM.EnteredCity.wCName;
+                    }
+
+                    // Update CRM SMS Template Setting
+                    if (AgentDtlResult.wType == "AGENT") {
+                        __SMSCRMData.ForEach(s => s.wAgentCodeIn = (((EditAgentMessage)ParamIn).pActionType == 'I' ? _rtn.wResult.RowID.ToString() : AgentDtlResult.wAgentCodeIn));
+                        __SMSCRMData.ForEach(s => s.wUpdBy = base.UpdateUserRid);
+                        foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
+                            if (__SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wStatus != _rec.wStatus && _rec.RecordState != "I") {
+                                __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wStatus = _rec.wStatus;
+                                __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().RecordState = "U";
+                            } else if (_rec.RecordState == "I") {
+                                __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wStatus = _rec.wStatus;
+                                __SMSCRMData.Where(x => x.wTemplateType == _rec.wTemplateType).FirstOrDefault().wUpdDt = DateTime.UtcNow.AddHours(8); ;
+                            }
+                        }
+                        var _rp = await _repository.SetCRMAgentSMSPreferenceAsync(new SetCRMAgentSMSPreferenceRt() { pData = __SMSCRMData.ToArray() });
+                        if (_rp.msg != "OK") {
+                            ShowMessage(DialogType.Error, Lang.txtSetCRMAgentSMSPreferenceFail + "\r\n" + _rp.msg);
+                        } else {
+                            foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
+                                _rec.RecordState = "N";
+                            }
+                        }
+                    }
+
+                    List<GetAgentExtByAgentCodeInResult> _tempResult = new List<GetAgentExtByAgentCodeInResult>();
+                    //New mAgentExt model
+                    if (AgentExtResult == null) {
+                        GetAgentExtByAgentCodeInRp _agentExtRp = _repository.GetAgentExtByAgentCodeIn(new GetAgentExtByAgentCodeInRt() { pAgentCodeIn = AgentDtlResult.wAgentCodeIn });
+                        if (_agentExtRp.wLst.Count() > 0) {
+                            AgentExtResult = _agentExtRp.wLst.FirstOrDefault();
+                        } else {
+                            AgentExtResult = new GetAgentExtByAgentCodeInResult {
+                                wAgentCodeIn = _rtn.wResult.RowID.ToString(),
+                                wMarketLevelType = "EMPTY",
+                                wBindingSunAppTel = "",
+                                wStoreOutOneTimeLimitAmt = Decimal.Zero,
+                                wStoreOutPeriodLimitAmt = Decimal.Zero
+                            };
+                        }
+                    }
+                    _tempResult.Add(AgentExtResult);
+
+                    if (_tempResult.Count > 0) {
+
+                        SetGroupMarkerSetRt s = new SetGroupMarkerSetRt();
+                        List<GetGroupMarkerSetResult> groupMarkerList = new List<GetGroupMarkerSetResult>();
+                        foreach (var item in _tempResult) {
+                            item.wUpdBy = base.UpdateUserRid ?? 0;
+                            item.wUpdDt = DateTime.UtcNow.AddHours(8);
+
+                            foreach (var _col in item.GetType().GetProperties()) {
+                                // Check char column and value is null, set default value for Transform XML
+                                if (_col.PropertyType.Equals(typeof(char)) &&
+                                    _col.GetValue(item).Equals(char.MinValue)) {
+                                    _col.SetValue(item, 'N');
+                                }
+                            }
+                            if (item.wIsExtGrp == 'Y') {
+                                var grt = await _repository.GetGroupMarkerSetAsync(new GetGroupMarkerSetRt() { pAgentCodeIn = item.wAgentCodeIn, pCageCodeIn = "", pCompNo = 0, pCurrCode = "" });
+                                if (grt.wRecordCount == 0) {
+                                    groupMarkerList.Add(new GetGroupMarkerSetResult() {
+                                        wAgentCode = AgentDtlResult.wAgentCode_Old,
+                                        wAgentCodeIn = item.wAgentCodeIn,
+                                        wCurDateTime = DateTime.UtcNow.AddHours(8),
+                                        wCageCodeIn = "",
+                                        LineGrp = LoginInfo.wLineGrp,
+                                        RecordState = "I",
+                                        wCurrCode = "",
+                                        wStatus = 'A',
+                                        wCompNo = 0,
+                                        wProfitRate = 0,
+                                        wUpdDt = DateTime.UtcNow.AddHours(8),
+                                        wUpdby = UpdateUserRid ?? 0,
+                                    });
+                                }
+                            }
+                        }
+                        s.pData = groupMarkerList.ToArray();
+                        var _rp = _repository.SetGroupMarkerSet(s);
+
+                        SetAgentExtRt _rt = new SetAgentExtRt() { pData = _tempResult.ToArray(), bActionType = _actionType, bMainCompNo = LoginInfo.wCompMainNo };
+                        string _msg = await _repository.SetAgentExt(_rt);
+                        if (_msg == "OK") {
+                            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                            base.Run_CloseCommand(PopupResultType.Success);
+                            Set_CommandEnable(CommandLst.SaveCommand, true);
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _msg);
+                        }
+                    }
+
+                //}
+                else {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        Set_CommandEnable(CommandLst.SaveCommand, true);
+                    }
+
+                    //var _result = true;
+                    //// Add Photo
+                    //if (_rtn.wResult != null) {
+                    //    if (UcPhotoVM1.NewPhoto == true) {
+                    //        _result &= UcPhotoVM1.SaveFile(_rtn.wResult.RowID.ToString(), base.UpdateUserRid);
+                    //    }
+                    //    if (UcPhotoVM2.NewPhoto == true) {
+                    //        _result &= UcPhotoVM2.SaveFile(_rtn.wResult.RowID.ToString(), base.UpdateUserRid);
+                    //    }
+                    //    if (UcPhotoVM3.NewPhoto == true) {
+                    //        _result &= UcPhotoVM3.SaveFile(_rtn.wResult.RowID.ToString(), base.UpdateUserRid);
+                    //    }
+                    //    if (UcPhotoVM4.NewPhoto == true) {
+                    //        _result &= UcPhotoVM4.SaveFile(_rtn.wResult.RowID.ToString(), base.UpdateUserRid);
+                    //    }
+                    //    if (UcPhotoVM5.NewPhoto == true) {
+                    //        _result &= UcPhotoVM5.SaveFile(_rtn.wResult.RowID.ToString(), base.UpdateUserRid);
+                    //    }
+                    //}
+
+                    if (PageActionType == ActionType.INSERT && __agentType == "AGENT" && _rtn.wResult != null && AgentDtlResult.wAuthIdentity != "MDBOSS") {
+                        AgentDtlResult.wAgentCodeIn = _rtn.wResult.wAgentCodeIn;
+
+                        //if (SMSButtonVisibility == Visibility.Visible)
+                        SendWelcomeSMS();
+
+                        SendSMSToUpLvAgent();
+
+                        //Insert new agent exclude V line and ZU Share Group Agent
+                        SendAgentWebPasswordTelebet(AgentDtlResult.wLineGrp, AgentDtlResult.wShareGrp);
+
+                        CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", "CREDITDTL_RTN",
+                            new ModelBase {
+                                bAgentCodeIn = _rtn.wResult.wAgentCodeIn,
+                                bActionType = ActionType.INSERT
+                            },
+                            true, ActionType.INSERT, true, false);
+
+                        // Create BTM Card by API
+                        // Check Enable/Diable
+                        if (LoginInfo.wIsBTM_Api) {
+                            CreatePopup("RollsMary.Agent.dll", "RollsMary.Agent.View.NewMemberCardLstView", "MEMBERCARD_RTN",
+                               new PopupEmptyMemberCardListModel {
+                                   bAgentCodeIn = _rtn.wResult.wAgentCodeIn,
+                                   bActionType = ActionType.INSERT,
+                                   bData = _rtn.wResult
+                               },
+                               true, ActionType.EDIT, true, false);
+                        }
+                    } else if (PageActionType == ActionType.EDIT && _rtn.wResult != null && __orgAgent != null && LoginInfo.wLineGrp == "" && AgentDtlResult.wAuthIdentity != "MDBOSS") {
+                        GetAgent_ByKeyResult _newAgent = _rtn.wResult;
+                        GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
+                        string _contentChangeStr = "";
+                        SexOptLst _sexOptLst = new SexOptLst();
+                        AgentStatusLstAll _agentStatusLst = new AgentStatusLstAll();
+                        string _fromValue, _toValue;
+
+                        _contentChangeStr += Environment.NewLine;
+                        if (_oldAgent.wCName != _newAgent.wCName) {
+                            _contentChangeStr += "<wtxtAgentCName> \r\n<wtxtFr> " + _oldAgent.wCName + " <wtxtChangeTo> " + _newAgent.wCName + Environment.NewLine;
+                        }
+                        if (_oldAgent.wEName != _newAgent.wEName) {
+                            _contentChangeStr += "<wtxtAgentEName> \r\n<wtxtFr> " + _oldAgent.wEName + " <wtxtChangeTo> " + _newAgent.wEName + Environment.NewLine;
+                        }
+                        if (_oldAgent.wNickName != _newAgent.wNickName) {
+                            _contentChangeStr += "<wtxtAgentNickName> \r\n<wtxtFr> " + _oldAgent.wNickName + " <wtxtChangeTo> " + _newAgent.wNickName + Environment.NewLine;
+                        }
+                        if (_oldAgent.wSex != _newAgent.wSex) {
+                            if (_oldAgent.wSex == 'M') {
+                                _contentChangeStr += "<wtxtAgentGender> \r\n<wtxtFr> " + "<wtxtAgentGender_M>" + " <wtxtChangeTo> " + "<wtxtAgentGender_F>" + Environment.NewLine;
+                            } else {
+                                _contentChangeStr += "<wtxtAgentGender> \r\n<wtxtFr> " + "<wtxtAgentGender_F>" + " <wtxtChangeTo> " + "<wtxtAgentGender_M>" + Environment.NewLine;
+                            }
+                        }
+                        if (_oldAgent.wBirthDate != _newAgent.wBirthDate) {
+                            _contentChangeStr += "<wtxtAgentBDay> \r\n<wtxtFr> " + (_oldAgent.wBirthDate != null ? ((DateTime)_oldAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + " <wtxtChangeTo> " + (_newAgent.wBirthDate != null ? ((DateTime)_newAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + Environment.NewLine;
+                        }
+
+                        if (CompareIsTelChange(_oldAgent.wTel, _newAgent.wTel)) {
+                            _contentChangeStr += "<wtxtAgentTel> \r\n<wtxtFr> " + _oldAgent.wTel + " <wtxtChangeTo> " + _newAgent.wTel + Environment.NewLine;
+                        }
+                        if (CompareIsTelChange(_oldAgent.wTelSMS, _newAgent.wTelSMS)) {
+                            _contentChangeStr += "<wtxtAgentTelSMS> \r\n<wtxtFr> " + _oldAgent.wTelSMS + " <wtxtChangeTo> " + _newAgent.wTelSMS + Environment.NewLine;
+                        }
+                        if (CompareIsTelChange(_oldAgent.wTelSMS_IOU, _newAgent.wTelSMS_IOU)) {
+                            _contentChangeStr += "<wtxtAgentTelSMS_IOU> \r\n<wtxtFr> " + _oldAgent.wTelSMS_IOU + " <wtxtChangeTo> " + _newAgent.wTelSMS_IOU + Environment.NewLine;
+                        }
+                        if (CompareIsTelChange(_oldAgent.wTelSMS_Roll, _newAgent.wTelSMS_Roll)) {
+                            _contentChangeStr += "<wtxtAgentTelSMS_Roll> \r\n<wtxtFr> " + _oldAgent.wTelSMS_Roll + " <wtxtChangeTo> " + _newAgent.wTelSMS_Roll + Environment.NewLine;
+                        }
+                        if (CompareIsTelChange(_oldAgent.wTelSMS_Exp, _newAgent.wTelSMS_Exp)) {
+                            _contentChangeStr += "<wtxtAgentTelSMS_Exp> \r\n<wtxtFr> " + _oldAgent.wTelSMS_Exp + " <wtxtChangeTo> " + _newAgent.wTelSMS_Exp + Environment.NewLine;
+                        }
+
+                        if (_oldAgent.wIntroducerStaff != _newAgent.wIntroducerStaff) {
+                            _contentChangeStr += "<wtxtAgentIntroducerStaff> \r\n<wtxtFr> " + _oldAgent.wIntroducerStaff + " <wtxtChangeTo> " + _newAgent.wIntroducerStaff + Environment.NewLine;
+                        }
+                        if (_oldAgent.wIDNo != _newAgent.wIDNo) {
+                            _contentChangeStr += "\r\n<wtxtFr> <wtxtAgent_" + _oldAgent.wIDType + "> " + _oldAgent.wIDNo + " <wtxtChangeTo> <wtxtAgent_" + _newAgent.wIDType + "> " + _newAgent.wIDNo + Environment.NewLine;
+                        }
+                        if (_oldAgent.wNationality != _newAgent.wNationality) {
+                            _fromValue = _countryList.Where(q => q.wCountryCode == _oldAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _oldAgent.wNationality).FirstOrDefault().wCName : "";
+                            _toValue = _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).FirstOrDefault().wCName : "";
+                            _contentChangeStr += "<wtxtAgentNationality> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                        }
+                        if ((AgentExtResult_ORG.wProvinceDesc == null ? "" : AgentExtResult_ORG.wProvinceDesc) != (_newAgent.wProvinceDesc == null ? "" : _newAgent.wProvinceDesc)) {
+                            //_fromValue = ProvinceList.Where(q => q.wCode == _oldAgent.wProvince).Any() ? ProvinceList.Where(q => q.wCode == _oldAgent.wProvince).FirstOrDefault().wTitle : "";
+                            //_toValue = ProvinceList.Where(q => q.wCode == _newAgent.wProvince).Any() ? ProvinceList.Where(q => q.wCode == _newAgent.wProvince).FirstOrDefault().wTitle : "";
+                            _fromValue = AgentExtResult_ORG.wProvinceDesc;
+                            _toValue = _newAgent.wProvinceDesc;
+                            _contentChangeStr += "<wtxtAgentProvince> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                        }
+                        if ((AgentExtResult_ORG.wCityCode == null ? "" : AgentExtResult_ORG.wCityCode) != (_newAgent.wCity == null ? "" : _newAgent.wCity)) {
+                            _fromValue = AgentExtResult_ORG.wCityDesc;
+                            _toValue = _newAgent.wCityDesc;
+
+                            //_contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _oldAgent.wCity + " <wtxtChangeTo> " + _newAgent.wCity + Environment.NewLine;
+                            _contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                        }
+
+                        //if (_oldAgent.wCounty != _newAgent.wCounty) {
+                        //    _fromValue = AgentExtResult_ORG.wCountyDesc;
+                        //    _toValue = _newAgent.wCountyDesc;
+
+                        //    //_contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _oldAgent.wCity + " <wtxtChangeTo> " + _newAgent.wCity + Environment.NewLine;
+                        //    _contentChangeStr += "<wtxtAgentCounty> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                        //}
+
+                        if (_oldAgent.wLang1 != _newAgent.wLang1) {
+                            _contentChangeStr += "<wtxtAgentLang1> \r\n<wtxtFr> " + "<wtxtAgentLang_" + _oldAgent.wLang1 + ">" + " <wtxtChangeTo> " + "<wtxtAgentLang_" + _newAgent.wLang1 + ">" + Environment.NewLine;
+                        }
+                        if (_oldAgent.wStatus != _newAgent.wStatus) {
+                            string _statusStr = "<wtxtAgentStatus>"; // (__orgAgent.wType == "AGENT") ? "<wtxtAgentStatus>" : "<wtxtAuthoriserStatus>";
+                            _fromValue = _agentStatusLst.Where(q => q.Key == _oldAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _oldAgent.wStatus.ToString()).FirstOrDefault().Title : "";
+                            _toValue = _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).FirstOrDefault().Title : "";
+                            _contentChangeStr += _statusStr + " \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                        }
+                        string _oldAuthAction = "";
+                        string _newAuthAction = "";
+                        if (_newAgent.wType == "AUTH") {
+                            _oldAuthAction += _oldAgent.wAuComm == 'Y' ? "<wtxtAuComm> " : "";
+                            _oldAuthAction += _oldAgent.wAuExp == 'Y' ? "<wtxtAuExp> " : "";
+                            _oldAuthAction += _oldAgent.wAuIOU == 'Y' ? "<wtxtAuIOU> " : "";
+                            _oldAuthAction += _oldAgent.wAuTicket == 'Y' ? "<wtxtAuTicket> " : "";
+                            _oldAuthAction += _oldAgent.wAuRoom == 'Y' ? "<wtxtAuRoom> " : "";
+                            _oldAuthAction += _oldAgent.wAuStore == 'Y' ? "<wtxtAuStore> " : "";
+                            _oldAuthAction += _oldAgent.wAuShopping == 'Y' ? "<wtxtAuShopping> " : "";
+                            _oldAuthAction += _oldAgent.wAuOther == 'Y' ? ("<wtxtAuOther> " + _oldAgent.wAuOtherRemark) : "";
+
+                            _newAuthAction += _newAgent.wAuComm == 'Y' ? "<wtxtAuComm> " : "";
+                            _newAuthAction += _newAgent.wAuExp == 'Y' ? "<wtxtAuExp> " : "";
+                            _newAuthAction += _newAgent.wAuIOU == 'Y' ? "<wtxtAuIOU> " : "";
+                            _newAuthAction += _newAgent.wAuTicket == 'Y' ? "<wtxtAuTicket> " : "";
+                            _newAuthAction += _newAgent.wAuRoom == 'Y' ? "<wtxtAuRoom> " : "";
+                            _newAuthAction += _newAgent.wAuStore == 'Y' ? "<wtxtAuStore> " : "";
+                            _newAuthAction += _newAgent.wAuShopping == 'Y' ? "<wtxtAuShopping> " : "";
+                            _newAuthAction += _newAgent.wAuOther == 'Y' ? ("<wtxtAuOther> " + _newAgent.wAuOtherRemark) : "";
+                            if (_oldAuthAction != _newAuthAction) {
+                                string _authActionStr = "<wtxtAuthAction>";
+                                _contentChangeStr += _authActionStr + " \r\n<wtxtFr> " + _oldAuthAction + " <wtxtChangeTo> " + _newAuthAction + Environment.NewLine;
+                            }
+                        }
+                        // remark this and send using sp
+                        ///*
+                        if (_oldAgent.wStoreNegativeAmt != _newAgent.wStoreNegativeAmt) {
+                            //可負數卡Send Email
+                            SetNegativeStoreSendEmailRt _rt = new SetNegativeStoreSendEmailRt {
+                                wStoreNegativeAmt_Orign = _oldAgent.wStoreNegative == 'N' ? 0 : _oldAgent.wStoreNegativeAmt ?? 0,
+                                wStoreNegativeAmt = _newAgent.wStoreNegative == 'N' ? 0 : _newAgent.wStoreNegativeAmt ?? 0,
+                                pAgentCode_Display = _newAgent.wAgentCode_Display,
+                                pCName = _newAgent.wCName,
+                                pUpdBy = base.UpdateUserRid,
+                                pAuthoize = base.UpdateAuthRid,
+                            };
+                            string msg = await _repository.SetNegativeStoreSendEmail(_rt);
+                            if (msg != "OK") {
+                                ShowMessage(DialogType.Error, Lang.txtSendEmaiFail + "\r\n" + msg);
+                            }
+                        }
+                        //*/
+
+                        if (!string.IsNullOrEmpty(_contentChangeStr)) {
+                            _contentChangeStr = _contentChangeStr.Substring(0, _contentChangeStr.Length - 2);
+                        }
+                        if (!string.IsNullOrEmpty(_contentChangeStr) && IsSendSMS == true) {
+                            List<object> _smsResultList = new List<object>();
+                            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                            _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                            _smsModel.SMSType = SMSTemplateType.SMS_AGENTUPD;
+                            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                            _smsModel.ActionType = 'I';
+
+                            Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
+                            _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;
+                            _smsTmp.wAgentCName = AgentDtlResult.wCName;
+                            _smsTmp.wAgentEName = AgentDtlResult.wEName;
+                            _smsTmp.wType = AgentDtlResult.wType;
+                            _smsTmp.wChangedContent = _contentChangeStr;
+                            _smsTmp.wCageCName = LoginInfo.wCageCName;
+                            _smsTmp.wCageEName = LoginInfo.wCageEName;
+                            _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
+                            _smsModel.pAgnetUpdateModel = _smsTmp;
+                            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
+                            _smsModel.pOrgSMSTel = new List<string>();
+                            _smsModel.pOrgSMSTel = OrgUsrSMSTel_ByUser.Where(m => m.wSMSGrp == "SMS_GRP_ACCOUNT").Select(s => "+" + s.wDialCode + "-" + s.wTel).ToList();
+
+                            smsModelList.Add(_smsModel);
+                            BaseSetSMS(smsModelList);
+                        }
+                        //可負數帳戶監控 SMS
+                        if ((_oldAgent.wStoreNegative != _newAgent.wStoreNegative || (_newAgent.wStoreNegative == 'Y' && _oldAgent.wStoreNegativeAmt != _newAgent.wStoreNegativeAmt))
+                            && IsSendSMS == true) {
+                            List<object> _smsResultList = new List<object>();
+                            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                            _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                            _smsModel.SMSType = SMSTemplateType.SMS_STORE_NEGATIVE;
+                            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                            _smsModel.ActionType = 'I';
+
+                            Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
+                            _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;
+                            _smsTmp.wAgentCName = AgentDtlResult.wCName;
+                            _smsTmp.wAgentEName = AgentDtlResult.wEName;
+                            _smsTmp.wType = AgentDtlResult.wType;
+                            _smsTmp.wPrevStoreNegativeAmt = _oldAgent.wStoreNegative == 'N' ? 0 : _oldAgent.wStoreNegativeAmt ?? 0;
+                            _smsTmp.wNewStoreNegativeAmt = _newAgent.wStoreNegative == 'N' ? 0 : _newAgent.wStoreNegativeAmt ?? 0;
+                            _smsTmp.wCageCName = LoginInfo.wCageCName;
+                            _smsTmp.wCageEName = LoginInfo.wCageEName;
+                            _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
+                            _smsModel.pAgnetUpdateModel = _smsTmp;
+                            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                            smsModelList.Add(_smsModel);
+                            BaseSetSMS(smsModelList);
+                        }
+
+
+                        // 戶口跟進人變動
+                        if (__orgStatus != AgentDtlResult.wStatus) {
+                            string _agentFollow = "";
+                            string _type = "";
+                            Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+                            //List<SMSAgentFollowUpdModel> _smsfollowUpdLst = new List<SMSAgentFollowUpdModel>();
+
+                            GetSMSAgentFollowRp rp = await _repository.GetSMSAgentFollowAsync(new GetSMSAgentFollowRt() {
+                                pSmsType = "SMS_AGENT_FOLLOW_UPD",
+                                pReferRid = 0,
+                                pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                pDepartment = "",
+                                pIsMainInCharge = "N"
+                            });
+
+                            if (rp.msg == "OK") {
+                                foreach (var s in rp.wLst) {
+                                    _agentFollow += "MD跟進人:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                                    _ADAccounts.Add(s.wUsrRid, s.wADAccount);
+                                }
+
+                                if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
+                                    _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
+                                } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
+                                    _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
+                                }
+
+                                var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                                    wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                    wType = _type,
+                                    wContent = string.Empty,
+                                    wAgentFollow = _agentFollow
+                                };
+
+                                //_smsfollowUpdLst.Add(_smsfollowUpd);
+
+                                SendAgentFollowUpdSMS(_smsfollowUpd);
+
+                            }
+                        }
+
+                        //Edit need send web password to agent
+                        SendAgentWebPasswordTelebet("", "");
+                    }
+
+                    // New Name Card
+                    __UcNameCardVM.wRefRid = _rtn.wResult.RowID;
+                    UcNameCardVM.SaveNameCard();
+
+                    //if (_result) {
+                    Run_CloseCommand(PopupResultType.Success);
+                    //}
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn.msg);
+                }
+            } finally {
+                IsBusy = false;
+                Set_CommandEnable(CommandLst.SaveCommand, true);
+            }
+            //} else {
+            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtMDBoss);
+            //}
+        }
+
+        private void SendAgentWebPasswordTelebet(string pLineGrp, string pShareGrp) {
+            if ((!(pLineGrp == "V" || pShareGrp.StartsWith("ZU"))) && IsSendSMS == true) {
+                if (__IsGenWebPassword) {
+                    List<object> _smsResultList = new List<object>();
+                    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                    _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                    _smsModel.SMSType = SMSTemplateType.SMS_TELB_AGENT_WEBPW;
+                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                    smsModelList.Add(_smsModel);
+                    BaseSetSMS(smsModelList);
+                }
+            }
+        }
+
+        private bool CompareIsTelChange(string _oldTel, string _newTel) {
+            bool result = false;
+            if (_oldTel == null || _newTel == null) {
+                if (string.IsNullOrEmpty(_oldTel) == true && string.IsNullOrEmpty(_newTel) == true) {// null和""算沒改變
+                    result = false;
+                } else {
+                    result = true;
+                }
+            } else {
+                string[] _newTelList = _newTel.Split(',');
+                string[] _oldTelList = _oldTel.Split(',');
+
+                if (_newTelList.Length != _oldTelList.Length)
+                    result = true;
+
+                for (int i = 0; i < _newTelList.Length; i++) {
+                    if (!_oldTelList.Contains(_newTelList[i]))
+                        result = true;
+                }
+            }
+
+            return result;
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+            if (pRtnType == PopupResultType.Success) {
+                if (pFunctionCd == "AGENTREMARKHISDTL") {
+                    if (AgentDtlResult != null && (AgentDtlResult.wType == "AGENT" || AgentDtlResult.wType == "STORE" || AgentDtlResult.wType == "STOREC") && !string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn)) {
+                        LoadAgentRemarkHis(AgentDtlResult.wAgentCodeIn);
+                    }
+                } else if (pFunctionCd == ViewModelCode.AGENTJUNKETDTL) {
+                    LoadAgentJunket(AgentDtlResult.wAgentCodeIn);
+                } else if (pFunctionCd == ViewModelCode.AGENTJUNKETSALESDTL) {
+                    LoadAgentJunketSales(AgentDtlResult.wAgentCodeIn);
+                } else if (FunctionCd == "PopupIVR") {
+                    __currentIVRPwd = "";
+                } else if (pFunctionCd == ViewModelCode.POPUPADDRESS) {
+                    if (pRtn.bData is PopupAddressModel) {
+                        PopupAddressModel _data = (PopupAddressModel)pRtn.bData;
+                        switch (_data.AddressType) {
+                            case AddressType.Nationality:
+                                //Check Origin Nationality.
+                                if ((AgentDtlResult.wNationality == "HKG" && _data.wCode != "HKG") || (AgentDtlResult.wNationality == "MAC" && _data.wCode != "MAC")) {
+                                    AgentDtlResult.wCounty = "";
+                                    AgentDtlResult.wCity = "";
+                                }
+                                AgentDtlResult.wNationality = _data.wCode;
+                                AgentDtlResult.wNationalityDesc = _data.wCName;
+                                if (AgentDtlResult.wNationality != "CHN") {
+                                    AgentExtResult.wProvinceCode = "";
+                                    AgentExtResult.wProvinceDesc = "";
+                                    AgentDtlResult.wProvince = "";
+                                    AgentDtlResult.wProvinceDesc = "";
+                                    AgentExtResult.wCityCode = "";
+                                    AgentExtResult.wCityDesc = "";
+                                    AgentExtResult.wCountyCode = "";
+                                    AgentExtResult.wCountyDesc = "";
+                                    AgentExtResult.wStreetCode = "";
+                                    AgentExtResult.wStreetDesc = "";
+                                }
+                                this.ChangeDetailAddressVisibility = AgentDtlResult.wNationality == "CHN" ? Visibility.Visible : Visibility.Collapsed;
+                                if (AgentDtlResult.wNationality == "HKG" || AgentDtlResult.wNationality == "MAC") {
+                                    AgentDtlResult.wCounty = AgentDtlResult.wNationality == "HKG" ? Lang.txtHK : Lang.txtMAC;
+                                    AgentDtlResult.wCity = AgentDtlResult.wNationality == "HKG" ? Lang.txtHK : Lang.txtMAC;
+                                }
+                                break;
+                            case AddressType.BirthNationality:
+                                AgentDtlResult.wProvince = _data.wCode;
+                                AgentDtlResult.wProvinceDesc = _data.wCName;
+                                break;
+                            case AddressType.PlaceOfIssue:
+                                AgentExtResult.wPlaceOfIssue = _data.wCode;
+                                AgentExtResult.wPlaceOfIssueDesc = _data.wCName;
+                                break;
+                            case AddressType.Address:
+                                AgentDtlResult.wAddress = _data.wCName;
+                                break;
+                            case AddressType.Province:
+                                if (AgentExtResult.wProvinceCode != _data.wCode) {
+                                    AgentExtResult.wCityCode = "";
+                                    AgentExtResult.wCityDesc = "";
+                                    AgentExtResult.wCountyCode = "";
+                                    AgentExtResult.wCountyDesc = "";
+                                    AgentExtResult.wStreetCode = "";
+                                    AgentExtResult.wStreetDesc = "";
+                                    AgentExtResult.wProvinceCode = _data.wCode;
+                                    AgentExtResult.wProvinceDesc = _data.wCName;
+                                }
+                                break;
+                            case AddressType.City:
+                                if (AgentExtResult.wCityCode != _data.wCode) {
+                                    AgentExtResult.wCountyCode = "";
+                                    AgentExtResult.wCountyDesc = "";
+                                    AgentExtResult.wStreetCode = "";
+                                    AgentExtResult.wStreetDesc = "";
+                                    AgentExtResult.wCityCode = _data.wCode;
+                                    AgentExtResult.wCityDesc = _data.wCName;
+                                }
+                                break;
+                            case AddressType.County:
+                                if (AgentExtResult.wCityCode != _data.wCode) {
+                                    AgentExtResult.wStreetCode = "";
+                                    AgentExtResult.wStreetDesc = "";
+                                    AgentExtResult.wCountyCode = _data.wCode;
+                                    AgentExtResult.wCountyDesc = _data.wCName;
+                                }
+                                break;
+                            case AddressType.Street:
+                                AgentExtResult.wStreetCode = _data.wCode;
+                                AgentExtResult.wStreetDesc = _data.wCName;
+                                break;
+                        }
+                    }
+                }
+            } else {
+                if (FunctionCd == "PopupIVR") {
+                    if (__currentIVRPwd != "") {
+                        AgentDtlResult.wIVRPwd = __currentIVRPwd;
+                        __currentIVRPwd = "";
+                    }
+                }
+            }
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pParam is EditAgentRemarkHisMessage) {
+                CreatePopup(typeof(AgentRemarkHisDtlView), "AgentRemarkRtn", pParam, true, pParam.bActionType);
+            } else if (pParam is EditAgentManagerMessage) {
+                CreatePopup(typeof(AgentManagerView), "", pParam, true, pParam.bActionType);
+            } else if (pFunctionCd == ViewModelCode.AGENTJUNKETLST) {
+                CreatePopup(typeof(AgentJunketDtlView), ViewModelCode.AGENTJUNKETLST, pParam, true, pParam.bActionType);
+            } else if (pFunctionCd == ViewModelCode.AGENTJUNKETSALESLST) {
+                CreatePopup(typeof(AgentJunketSalesDtlView), ViewModelCode.AGENTJUNKETSALESLST, pParam, true, pParam.bActionType);
+            } else if (pFunctionCd == ViewModelCode.AGENTMEMBERCARDOTHER) {
+                SaveData();
+            } else if (pFunctionCd == ViewModelCode.APPLICATIONFORM) {
+                string strExtend = "";
+                if (AgentDtlResult != null) {
+                    strExtend = string.Format("pReport={0}&pAgentCodeIn={1}", "RACCAPPFORM", AgentDtlResult.wAgentCodeIn);
+                }
+                Call_ActiveReport(strExtend, base.FunctionCd, Lang.txtPrintAppForm);
+            }
+            //else if (pParam is EditAgentMessage) {
+            //    Messenger.Default.Send<FunctionMessage>(new FunctionMessage() {
+            //        pLibraryName = typeof(AgentDtlView).Module.Name,
+            //        pNamespace = typeof(AgentDtlView).FullName,
+            //        pMenuFunctionCd = "AGENTDTL",
+            //        pParentTypeKey = TypeKey,
+            //        pParam = pParam
+            //    });
+            //}
+        }
+
+        private void Cal_UsrSMSTel_ByUser() {
+            var _GroupQuery = from p in UcTelVM.TelData
+                              group p by new { p.wDialCode, p.wTel } into g
+                              select new {
+                                  wDialCode = g.Key.wDialCode,
+                                  wTel = g.Key.wTel
+                              };
+
+            foreach (var item in UsrSMSTel_ByUser.ToList()) {
+                if (!_GroupQuery.Where(q => q.wDialCode == item.wDialCode && q.wTel == item.wTel).Any()) {
+                    UsrSMSTel_ByUser.Remove(item);
+                }
+            }
+
+            var _properties = typeof(SMSTelModel).GetProperties();
+
+            PropertyInfo _propInfo_wDialCode = typeof(SMSTelModel).GetProperty("wDialCode");
+            PropertyInfo _propInfo_wTel = typeof(SMSTelModel).GetProperty("wTel");
+
+            foreach (var item in UcTelVM.TelData) {
+                string _wDialCode = _propInfo_wDialCode.GetValue(item);
+                string _wTel = _propInfo_wTel.GetValue(item);
+
+                foreach (var prop in _properties.Where(q => q.Name.Contains("SMS_GRP_"))) {
+                    var _query = UsrSMSTel_ByUser.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name);
+                    char _itemvalue = prop.GetValue(item);
+                    if (_query.Any()) {
+                        if (_itemvalue == 'T') {
+                            UsrSMSTel_ByUser.Remove(_query.FirstOrDefault());
+                        }
+                    } else if (_itemvalue == 'A') {
+                        UsrSMSTel_ByUser.Add(new GetUsrSMSTel_ByUserResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = prop.Name, wType = AgentDtlResult.wType });
+                    }
+                }
+            }
+        }
+
+        private async void CheckAgentCardExist(string pAgentCodeIn) {
+            GetAgentCardInfoListRp _agentCardInfoListRp = await _repository.GetAgentCardInfoList(new GetAgentCardInfoListRt() {
+                pAgentCodeIn = pAgentCodeIn,
+                pCardCodeIn = "",
+                pYear = "",
+                pMonth = "",
+                bSort = "",
+                bPageNum = 1,
+                bPageSize = 1
+            });
+            if (_agentCardInfoListRp.wLst.Count() == 0)
+                ChangeCreateBTMCardVisibility = Visibility.Visible;
+            else
+                ChangeCreateBTMCardVisibility = Visibility.Collapsed;
+        }
+
+        private void CreatePopup_AgentSummary(string pAgentCodeIn) {
+            Messenger.Default.Send(new Base.Model.FunctionMessage {
+                pLibraryName = "RollsMary.Agent.dll",
+                pNamespace = "RollsMary.Agent.View.AgentSummaryMainView",
+                pRtnToken = "",
+                pAuthorized = null,
+                pParentTypeKey = TypeKey,
+                pCallMethod = CallMethod.Popup,
+                IsPopupButton = true,
+                pActionType = ActionType.NONE,
+                IsPopupAutoLocation = false,
+                pScrollBarVisibility = ScrollBarVisibility.Disabled,
+
+                IsPopupFullScreen = true,
+                pParam = new ModelBase() { bAgentCodeIn = pAgentCodeIn }
+            });
+
+        }
+
+        private void CreatePopup_AgentContract() {
+            ModelBase _param = new CRMUploadFileModel() {
+                wRefRID = AgentDtlResult.RowID.ToString(),
+                wCategory = "",
+                wRefTable = "mAgent",
+                wType = "",
+                bActionType = ActionType.INSERT,
+                bFunctionCd = ViewModelCode.AGENTDTL
+            };
+            CreatePopup(typeof(RollsMary.Base.View.Popup.PopupCRMUploadFileView), ViewModelCode.AGENTDTL, _param, true, ActionType.INSERT);
+
+        }
+
+        private void Fill_SMSTel() {
+            // Add back to wTelSMS
+
+            var _properties = typeof(SMSTelModel).GetProperties();
+
+            PropertyInfo _propInfo_wDialCode = typeof(SMSTelModel).GetProperty("wDialCode");
+            PropertyInfo _propInfo_wTel = typeof(SMSTelModel).GetProperty("wTel");
+
+            AgentDtlResult.wTelSMS = AgentDtlResult.wTelSMS_IOU = AgentDtlResult.wTelSMS_Roll = AgentDtlResult.wTelSMS_Exp = "";
+
+            foreach (var prop in _properties.Where(q => q.Name.Contains("SMS_GRP_"))) {
+                foreach (var item in UsrSMSTel_ByUser.Where(q => q.RecordState != "D" && q.wSMSGrp == prop.Name)) {
+                    switch (prop.Name) {
+                        case "SMS_GRP_ACCOUNT":
+                        case "SMS_GRP_COMMISSION":
+                        case "SMS_GRP_OTHER":
+                        case "SMS_GRP_PROMO":
+                        case "SMS_GRP_STORE":
+                        case "SMS_GRP_TELEBET":
+                            if (!AgentDtlResult.wTelSMS.Contains(item.wDialCode + item.wTel)) {
+                                AgentDtlResult.wTelSMS = AgentDtlResult.wTelSMS + (AgentDtlResult.wTelSMS.Length > 0 ? "," : "") + "+" + item.wDialCode + item.wTel;
+                            }
+                            break;
+
+                        case "SMS_GRP_IOU":
+                            if (!AgentDtlResult.wTelSMS_IOU.Contains(item.wDialCode + item.wTel)) {
+                                AgentDtlResult.wTelSMS_IOU = AgentDtlResult.wTelSMS_IOU + (AgentDtlResult.wTelSMS_IOU.Length > 0 ? "," : "") + "+" + item.wDialCode + item.wTel;
+                            }
+                            break;
+
+                        case "SMS_GRP_ROLLING":
+                            if (!AgentDtlResult.wTelSMS_Roll.Contains(item.wDialCode + item.wTel)) {
+                                AgentDtlResult.wTelSMS_Roll = AgentDtlResult.wTelSMS_Roll + (AgentDtlResult.wTelSMS_Roll.Length > 0 ? "," : "") + "+" + item.wDialCode + item.wTel;
+                            }
+                            break;
+
+                        case "SMS_GRP_EXPENSE":
+                            if (!AgentDtlResult.wTelSMS_Exp.Contains(item.wDialCode + item.wTel)) {
+                                AgentDtlResult.wTelSMS_Exp = AgentDtlResult.wTelSMS_Exp + (AgentDtlResult.wTelSMS_Exp.Length > 0 ? "," : "") + "+" + item.wDialCode + item.wTel;
+                            }
+                            break;
+                    }
+                }
+            }
+        }
+
+        private void ClearData() {
+            AgentJunketSalesList = new ObservableCollection<GetAgentJunketSalesResult>();
+            AgentJunketList = new ObservableCollection<GetAgentJunketResult>();
+            AgentRemarkHisList = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>();
+
+            if (UcPhotoVM1 != null) {
+                UcPhotoVM1.ClearPhoto();
+            }
+            if (UcPhotoVM2 != null) {
+                UcPhotoVM2.ClearPhoto();
+            }
+            if (UcPhotoVM3 != null) {
+                UcPhotoVM3.ClearPhoto();
+            }
+            if (UcPhotoVM4 != null) {
+                UcPhotoVM4.ClearPhoto();
+            }
+            if (UcPhotoVM5 != null) {
+                UcPhotoVM5.ClearPhoto();
+            }
+            if (UcPhotoVM6 != null) {
+                UcPhotoVM6.ClearPhoto();
+            }
+
+            if (UcNationVM != null) {
+                UcNationVM.EnteredCountry.PropertyChanged -= UcNationVMCountry_PropertyChanged;
+                UcNationVM.Cleanup();
+            }
+
+            AgentNation = string.Empty;
+
+            RaisePropertyChanged("VisAgentJunket");
+            RaisePropertyChanged("VisRemarkHis");
+
+        }
+
+        private void OnGenWebPasswordCommand() {
+            if (!__IsGenWebPassword) {
+                __wWebPassword = GenAgentWebPassword();
+                __IsGenWebPassword = true;
+            }
+            Run_Base_Command(CommandLst.SaveCommand);
+        }
+
+        public string GenAgentWebPassword() {
+            // Generate agent web password.
+            int _rndInt;
+            string _wWebPassword = "";
+            Random _rnd1 = new Random(Environment.TickCount);
+            _rndInt = _rnd1.Next(100000, 999999);
+            // Action Code
+            _wWebPassword = _rndInt.ToString();
+            return _wWebPassword;
+        }
+
+        private void SetIsEnabledAgentWithJDLineGrp(bool _isEnabled) {
+            IsEnabledBasicInfoA = _isEnabled;
+            IsEnabledBasicInfoB = _isEnabled;
+            IsEnabledAccountType = _isEnabled;
+            IsEnabledContactMethod = _isEnabled;
+            IsEnabledVisBasicInfoC = _isEnabled;
+            IsEnabledForAgent = _isEnabled;
+            IsEnabledSMS_Remark = _isEnabled;
+            IsEnabledQQ = _isEnabled;
+            IsEnabledOtherB = _isEnabled;
+            IsEnabledOtherE = _isEnabled;
+            IsEnabledOtherF = _isEnabled;
+            IsEnabledOtherG = _isEnabled;
+            IsEnabledEffectYearMth = _isEnabled;
+            IsEnabledUcPhotoVM1 = _isEnabled;
+            IsEnabledUcPhotoVM2 = _isEnabled;
+            IsEnabledUcPhotoVM4 = _isEnabled;
+            IsEnabledOtherPanel = _isEnabled;
+        }
+
+        private void SetIsEnabledAuthWithJDLineGrp(bool _isEnabled) {
+            IsEnabledBasicInfoA = _isEnabled;
+            IsEnabledBasicInfoB = _isEnabled;
+            IsEnabledAccountType = _isEnabled;
+            IsEnabledWrittenLang = _isEnabled;
+            IsEnabledContactMethod = _isEnabled;
+            IsEnabledVisBasicInfoC = _isEnabled;
+            IsEnabledIntroducerStaff = _isEnabled;
+            IsEnabledEmail = _isEnabled;
+            IsEnabledSMS_Remark = _isEnabled;
+            IsEnabledQQ = _isEnabled;
+            IsEnabledWeChat = _isEnabled;
+            IsEnabledOtherB = _isEnabled;
+            IsEnabledOtherC = _isEnabled;
+            IsEnabledOtherD = _isEnabled;
+            IsEnabledOtherE = _isEnabled;
+            IsEnabledOtherF = _isEnabled;
+            IsEnabledRelEmpBySunGroup = _isEnabled;
+            IsEnabledEffectYearMth = _isEnabled;
+            IsEnabledUcPhotoVM1 = _isEnabled;
+            IsEnabledUcPhotoVM2 = _isEnabled;
+            IsEnabledUcPhotoVM6 = _isEnabled;
+            IsEnabledUcPhotoVM4 = _isEnabled;
+            IsEnabledOtherPanel = _isEnabled;
+        }
+
+        private void SetIsEnabledAllWithJDLineGrp(bool _isEnabled) {
+            IsEnabledBasicInfoA = _isEnabled;
+            IsEnabledBasicInfoB = _isEnabled;
+            IsEnabledAccountType = _isEnabled;
+            IsEnabledWrittenLang = _isEnabled;
+            IsEnabledContactMethod = _isEnabled;
+            IsEnabledVisBasicInfoC = _isEnabled;
+            IsEnabledForAgent = _isEnabled;
+            IsEnabledIntroducerStaff = _isEnabled;
+            IsEnabledEmail = _isEnabled;
+            IsEnabledSMS_Remark = _isEnabled;
+            IsEnabledQQ = _isEnabled;
+            IsEnabledWeChat = _isEnabled;
+            IsEnabledOtherB = _isEnabled;
+            IsEnabledOtherC = _isEnabled;
+            IsEnabledOtherD = _isEnabled;
+            IsEnabledOtherE = _isEnabled;
+            IsEnabledOtherF = _isEnabled;
+            IsEnabledRelEmpBySunGroup = _isEnabled;
+            IsEnabledOtherG = _isEnabled;
+            IsEnabledEffectYearMth = _isEnabled;
+            IsEnabledUcPhotoVM1 = _isEnabled;
+            IsEnabledUcPhotoVM2 = _isEnabled;
+            IsEnabledUcPhotoVM4 = _isEnabled;
+            IsEnabledUcPhotoVM6 = _isEnabled;
+            IsEnabledOtherPanel = _isEnabled;
+
+        }
+
+        private bool CheckDataModified(object org, object cur) {
+            foreach (var p in org.GetType().GetProperties().Where(x => x.Name != "wStatus")) {
+                if (!object.Equals(p.GetValue(org), p.GetValue(cur))) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void CheckAdminAction() {
+            RaisePropertyChanged("AdminAction");
+            if (AdminAction == "#" + _adminActionCode + "#") {
+                IsSendSMS = !IsSendSMS;
+            }
+        }
+
+        private void UcTelVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "SetCheckAll") {
+
+                foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
+                    _rec.wStatus = UcTelVM.SetCheckAll ? "A" : "T";
+                }
+            }
+        }
+
+        #endregion Function
+    }
+}

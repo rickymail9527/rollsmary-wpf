@@ -1,0 +1,180 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcTeamMemberListView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+        xmlns:base="clr-namespace:RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
+        mc:Ignorable="d ignore"
+         d:DesignWidth="1500" d:DesignHeight="2000">
+
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyTeamCtrl"/>
+    </local:BaseCore.Resources>
+
+    <StackPanel Background="White">
+
+
+        <!--Captail Detail-->
+        <Border BorderThickness="0,0,0,1" BorderBrush="#347bcc" Margin="10,10,10,0">
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                    <TextBlock Text="{Binding wTitle}" Style="{StaticResource TextStyle_CRMDashboardListHeader}" />
+                </StackPanel>
+
+                <!--<Button Style="{StaticResource ButtonStyle_Detail}" DockPanel.Dock="Right"></Button>-->
+            </DockPanel>
+        </Border>
+        <AdornerDecorator>
+            <b:ListViewEx  Tag="GetMDTeamAnalysisResult" ItemsSource="{Binding GetMDTeamAnalysisLst}"
+                                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                                            b:AdornerBehaviour.Control="{StaticResource BusyTeamCtrl}"
+                                            b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}" Margin="10">
+                <b:ListViewEx.View>
+                    <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                        <GridViewColumn  >
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid HorizontalAlignment="Left" MinWidth="130">
+                                        <Rectangle Fill="#eff9ff" Width="130" Height="30"/>
+
+                                        <TextBlock Text="{Binding wUsrCName}" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TextStyle_Data_V2}" FontWeight="Bold" MinWidth="100"/>
+
+                                        <Button HorizontalAlignment="Right" HorizontalContentAlignment="Right" Width="28" Height="28" MinHeight="28" MinWidth="28" Padding="2"
+                                            Command="{Binding Path=DataContext.getMDTeamContact, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}">
+
+                                            <Button.Template>
+                                                <ControlTemplate>
+                                                    <Border x:Name="border" Background="Transparent">
+                                                        <Image Stretch="Fill" Width="22" Height="22" Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/iconContact.png"
+                                                               RenderOptions.BitmapScalingMode="HighQuality">
+                                                        </Image>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Cursor" Value="Hand" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <!--<GridViewColumn Header="">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+
+                                <Button Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                CommandParameter="{Binding}"
+                                                                Visibility="{Binding wVisDial}" HorizontalAlignment="Center"                                                
+                                                                IsEnabled="{Binding wAllowDial}"  Style="{StaticResource ButtonStyle_ListView_Phone}" >
+                                </Button>
+
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>-->
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingMarker}" DisplayMemberBinding="{Binding wRollingIOU, Converter={StaticResource AmountConvertor}, ConverterParameter='M4',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingCash_10M}" DisplayMemberBinding="{Binding wRollingCash, Converter={StaticResource AmountConvertor}, ConverterParameter='M4',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingCNY_10M}" DisplayMemberBinding="{Binding wRollingCNY, Converter={StaticResource AmountConvertor}, ConverterParameter='M4',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingOperate_10M}" DisplayMemberBinding="{Binding wRollingOperate, Converter={StaticResource AmountConvertor}, ConverterParameter='M4',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalForeignAgentCnt}" DisplayMemberBinding="{Binding wForeignAgentCnt, TargetNullValue='',     StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalOverSeaAgentCnt}" DisplayMemberBinding="{Binding wOverSeaAgentCnt, TargetNullValue='',     StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtNotActiveRatio}" DisplayMemberBinding="{Binding  wNotActivePercent,  TargetNullValue='' ,         StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" />
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtForeignExtraRollTime}" DisplayMemberBinding="{Binding  wRollingRatio,  TargetNullValue='' ,    StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" />-->
+
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtLastMthRank}" DisplayMemberBinding="{Binding  wRollingRatio,  TargetNullValue='' ,    StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" />-->
+
+
+                        <GridViewColumn Width="auto"  Header="{x:Static lang:Lang.txtLastMthRank}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <!--<StackPanel>-->
+                                    <Grid VerticalAlignment="Center">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wLastMthRank}"/>
+                                        <Image Grid.Column="1" Grid.Row="0" Source="{Binding wRankImage}" Width="20" Height="15" />
+                                    </Grid>
+                                    <!--</StackPanel>-->
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+
+
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="300" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+
+                                        </Grid.RowDefinitions>
+
+
+
+                                        <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left">
+
+                                            <Rectangle Width="200" Height="30" Fill="WhiteSmoke" Grid.Row="0" Grid.Column="0" Stroke="LightGray"  StrokeDashArray="1" />
+
+
+
+                                        </StackPanel>
+
+
+
+                                        <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left">
+                                            <!--<Rectangle Width="200" Fill="Green" />-->
+                                            <Rectangle HorizontalAlignment="Center" Width="{Binding wRecWidth}" Fill="{Binding wRecColor}" Height="30"/>
+
+                                            <StackPanel HorizontalAlignment="Right" Visibility="Visible" Orientation="Horizontal" Margin="10,0,0,0">
+                                                <TextBlock Text="{Binding wGoalPercent_TargetLeft}" Foreground="{Binding wRecColor}" FontSize="12"  VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left">
+
+                                            <Border BorderBrush="#f05050" BorderThickness="0,0,2,0" Width="120" Height="30"/>
+                                        </StackPanel>
+
+
+
+                                    </Grid>
+
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+
+
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </StackPanel>
+
+</local:BaseCore>
+
