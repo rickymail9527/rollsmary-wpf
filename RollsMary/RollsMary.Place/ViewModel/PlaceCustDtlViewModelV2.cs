@@ -1703,7 +1703,7 @@ namespace RollsMary.Place.ViewModel {
                 }
 
                 var wSMSRemark = GetOrgValueByProp("wSMSRemark") as string;
-                if (!string.IsNullOrEmpty(wSMSRemark))
+                if (wSMSRemark != null)
                     _returnStr += "備註" + "：" + wSMSRemark + Environment.NewLine;
 
                 var wEndTime = GetOrgValueByProp("wEndTime");
