@@ -1979,6 +1979,28 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingAirTicketResultData.pBookingResult.wCancelDt = null;
                 }
 
+                if (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus != "P" && ActionBookingAirTicketResultData.pPassengerDetailsResult?.Length > 0) {
+                    foreach (var item in ActionBookingAirTicketResultData.pPassengerDetailsResult.Where(item => item.wStatus == "A")) {
+                        switch (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus) {
+                            case "CL":
+                            case "UQ":
+                                item.wPassengerBookingStatus = "CL";
+                                break;
+                            case "C": // C狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "C";
+                                break;
+                            case "RF":// RF狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "RF";
+                                break;
+                            default:
+                                break;
+                        }
+
+                    }
+                }
+
                 //获取扣數櫃台的貨幣
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wCurrCode = this.GetDebitCounterCurrrCode(ActionBookingAirTicketResultData.pBookingResult.wDebitCounterRid);
                 ActionBookingAirTicketRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAirTicket(ActionBookingAirTicketResultData, ParamIn.bActionType));

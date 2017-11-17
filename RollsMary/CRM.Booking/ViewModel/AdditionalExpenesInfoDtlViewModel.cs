@@ -1258,6 +1258,8 @@ namespace CRM.Booking.ViewModel {
                 ActionAdditionalExpensesResultData.pBookingResult.wUpdDt = BookingResultData.wUpdDt;
 
                 ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsEditMode = true;
+                ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
+                ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
                 ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                     BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
@@ -1265,6 +1267,8 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid, BookingResultData.wStaffTelephone,
                     BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
 
+                ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
+                ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                 ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
                 ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
                 ucAdditionalExpensesDtlVM.UcDebitDateVM.Status = ucAdditionalExpensesDtlVM.ExpenseStatusId;
