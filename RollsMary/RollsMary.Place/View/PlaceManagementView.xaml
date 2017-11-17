@@ -401,7 +401,8 @@
                                             <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Background="AliceBlue" Grid.Column="0" Grid.Row="1">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="230" />
+                                                        <ColumnDefinition Width="150" />
+                                                        <ColumnDefinition Width="120" />
                                                         <!--1-->
                                                         <ColumnDefinition Width="180" />
                                                         <!--2-->
@@ -445,7 +446,23 @@
 
                                                     </Grid.RowDefinitions>
 
-                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="1" Grid.Row="0" >
+                                                    <!--<Button Grid.Column="1" Grid.Row="0"  Command="{Binding Path=DataContext.ShowSubCustomerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Down_List}" 
+                                                                            Visibility="Visible" HorizontalAlignment="Left"
+                                                                        />-->
+
+
+                                                    <Button Grid.Column="1" Grid.Row="0"  Command="{Binding Path=DataContext.ShowTabCustomerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Down_List}" 
+                                                                            Visibility="{Binding IsShowTabCustomer,Converter={converter:ValueToVisibilityConverter IsInverse=True}}" HorizontalAlignment="Left"
+                                                                        />
+
+                                                    <Button Grid.Column="1" Grid.Row="0"  Command="{Binding Path=DataContext.ShowTabCustomerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Up_List}" 
+                                                                            Visibility="{Binding IsShowTabCustomer, Converter={StaticResource BoolToVisibilityConverter}}" HorizontalAlignment="Left"
+                                                                            />
+
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="2" Grid.Row="0" >
                                                         <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
                                                             <Run Text="&#xf0dc;" />
                                                             <TextBlock.InputBindings>
@@ -474,7 +491,7 @@
                                                         </TextBlock>
                                                     </StackPanel>
 
-                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="2" Grid.Row="0" >
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="3" Grid.Row="0" >
                                                         <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
                                                             <Run Text="&#xf0dc;" />
                                                             <TextBlock.InputBindings>
@@ -504,7 +521,7 @@
                                                         </TextBlock>
                                                     </StackPanel>
 
-                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="3" Grid.Row="0" >
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="4" Grid.Row="0" >
                                                         <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
                                                             <Run Text="&#xf0dc;" />
                                                             <TextBlock.InputBindings>
@@ -535,10 +552,10 @@
 
                                                     
 
-                                                    <TextBlock Grid.Column="4" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtVIPCard}"/>
-                                                    <TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtIdentityLevel}"/>
+                                                    <TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtVIPCard}"/>
+                                                    <TextBlock Grid.Column="6" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtIdentityLevel}"/>
 
-                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="6" Grid.Row="0" >
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="7" Grid.Row="0" >
                                                         <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
                                                             <Run Text="&#xf0dc;" />
                                                             <TextBlock.InputBindings>
@@ -566,7 +583,7 @@
                                                         </TextBlock>
                                                     </StackPanel>
 
-                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="7" Grid.Row="0" >
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="8" Grid.Row="0" >
                                                         <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
                                                             <Run Text="&#xf0dc;" />
                                                             <TextBlock.InputBindings>
@@ -594,10 +611,10 @@
                                                         </TextBlock>
                                                     </StackPanel>
 
-                                                    <TextBlock Grid.Column="8" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.Capital}"/>
-                                                    <TextBlock Grid.Column="9" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wNumberOfPeople}"/>
+                                                    <TextBlock Grid.Column="9" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.Capital}"/>
+                                                    <TextBlock Grid.Column="10" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.wNumberOfPeople}"/>
 
-                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="10" Grid.Row="0" >
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="11" Grid.Row="0" >
                                                         <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
                                                             <Run Text="&#xf0dc;" />
                                                             <TextBlock.InputBindings>
@@ -626,7 +643,7 @@
                                                     </StackPanel>
 
 
-                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="11" Grid.Row="0" >
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="12" Grid.Row="0" >
                                                         <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
                                                             <Run Text="&#xf0dc;" />
                                                             <TextBlock.InputBindings>
@@ -655,7 +672,7 @@
 
                                                     </StackPanel>
 
-                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="12" Grid.Row="0" >
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="13" Grid.Row="0" >
                                                         <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
                                                             <Run Text="&#xf0dc;" />
                                                             <TextBlock.InputBindings>
@@ -683,13 +700,13 @@
 
                                                         </TextBlock>
                                                     </StackPanel>
-                                                    <TextBlock Grid.Column="13" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtB_Hold}"/>
-                                                    <TextBlock Grid.Column="14" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtCheckInInfo}"/>
-                                                    <TextBlock Grid.Column="15" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtLeaveCage}"/>
-                                                    <TextBlock Grid.Column="16" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtWinLoss}"/>
-                                                    <TextBlock Grid.Column="17" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.global_txtRollTran}"/>
+                                                    <TextBlock Grid.Column="14" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtB_Hold}"/>
+                                                    <TextBlock Grid.Column="15" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtCheckInInfo}"/>
+                                                    <TextBlock Grid.Column="16" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtLeaveCage}"/>
+                                                    <TextBlock Grid.Column="17" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtWinLoss}"/>
+                                                    <TextBlock Grid.Column="18" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.global_txtRollTran}"/>
 
-                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="18" Grid.Row="0" >
+                                                    <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="19" Grid.Row="0" >
                                                         <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand">
                                                             <Run Text="&#xf0dc;" />
                                                             <TextBlock.InputBindings>
@@ -722,16 +739,42 @@
 
                                             <!--<ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"  MaxHeight="{Binding wMaxHeight}" Grid.Column="0" Grid.Row="2">-->
 
-                                                <ItemsControl ItemsSource="{Binding CustomerDataLst}"  MaxHeight="{Binding wMaxHeight}" Grid.Column="0" Grid.Row="2">
+                                            <ItemsControl ItemsSource="{Binding CustomerDataLst}"  MaxHeight="{Binding wMaxHeight}" Grid.Column="0" Grid.Row="2" 
+                                                         
+                                                          Visibility="{Binding IsShowTabCustomer, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                
 
 
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
-                                                            <Border BorderBrush="LightGray" BorderThickness="0,0,0,1">
+                                                            <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" >
 
-                                                                <Grid Background="{Binding wBackColor}">
+                                                            <Grid Background="{Binding wBackColor}" >
+                                                                <!--<Grid.Style>
+                                                                    <Style TargetType="Grid">
+                                                                        <Style.Triggers>
 
-                                                                    <Grid.ColumnDefinitions>
+                                                                            --><!--<Trigger Property="IsMouseOver" Value="true">
+                                                                                <Setter Property="Background" Value="Red" />
+                                                                            </Trigger>--><!--
+                                                                            <EventTrigger RoutedEvent="Mouse.MouseEnter">
+                                                                                <BeginStoryboard>
+                                                                                    <Storyboard>
+                                                                                        <ColorAnimation Duration="0:0:1"
+                                                                                                 Storyboard.TargetName="MyBorder"
+                                                                                                 Storyboard.TargetProperty="Color"
+                                                                                                 To="Gray" />
+                                                                                    </Storyboard>
+                                                                                </BeginStoryboard>
+                                                                            </EventTrigger>
+
+                                                                        </Style.Triggers>
+                                                                        
+                                                                    </Style>
+                                                                </Grid.Style>-->
+                                                               
+
+                                                                <Grid.ColumnDefinitions>
                                                                         <ColumnDefinition Width="auto" />
                                                                         <ColumnDefinition Width="auto" />
                                                                         <ColumnDefinition Width="auto" />
@@ -739,7 +782,7 @@
                                                                         <ColumnDefinition Width="auto" />
                                                                         <ColumnDefinition Width="auto" />
                                                                         <ColumnDefinition Width="auto" />
-                                                                        <ColumnDefinition Width="auto" />
+                                                                        <ColumnDefinition Width="80" />
 
 
                                                                         <!--text-->
@@ -866,7 +909,7 @@
                                                                     </TextBlock>
 
 
-                                                                    <Ellipse Grid.Column="7" Grid.Row="0" Height="25" Width="25" Margin="5,0,0,0" StrokeThickness="2">
+                                                                    <Ellipse Grid.Column="7" Grid.Row="0" Height="35" Width="35" Margin="5,0,0,0" StrokeThickness="2">
                                                                         <Ellipse.Stroke>
                                                                         <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
                                                                         </Ellipse.Stroke>
@@ -882,23 +925,23 @@
                                                                         </Ellipse.ToolTip>
                                                                     </Ellipse>
 
-                                                                    <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Top" Margin="20,0,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wIsMDAgent, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                    <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Top" Margin="20,0,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wIsMDAgent, Converter={StaticResource BoolToVisibilityConverter}}" Width="25">
                                                                         <Border.Background>
                                                                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                                                 <GradientStop Offset="0.5" Color="#f5a623" />
                                                                             </LinearGradientBrush>
                                                                         </Border.Background>
-                                                                        <TextBlock Text="MD" Foreground="White" FontWeight="Bold" FontSize="10" />
+                                                                        <TextBlock Text="MD" Foreground="White" FontWeight="Bold" FontSize="12" />
                                                                     </Border>
 
 
-                                                                    <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Top" Margin="20,15,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Center" Margin="20,20,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}" Width="25">
                                                                         <Border.Background>
                                                                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                                             <GradientStop Offset="0.5" Color="#682626" />
                                                                             </LinearGradientBrush>
                                                                         </Border.Background>
-                                                                    <TextBlock Text="{x:Static lang:Lang.txtMDBossTips}" Foreground="White"  FontSize="10" />
+                                                                    <TextBlock Text="{x:Static lang:Lang.txtMDBossTips}" Foreground="White"  FontSize="12" />
                                                                     </Border>
 
 

@@ -25,9 +25,9 @@
     <DockPanel LastChildFill="True">
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
+                <!--<ResourceDictionary.MergedDictionaries>
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
-                </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary.MergedDictionaries>-->
                 <providers:ComplainCompNoSuggestionProvider x:Key="ComplainCompNoSuggestionProvider" />
                 <providers:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
@@ -147,23 +147,26 @@
                         Text="{x:Static lang:Lang.wReceivedLocation}" />
                     <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding ComplaintResultData.wReceivedLocation, Mode=TwoWay}" />
                 </StackPanel>-->
-                <StackPanel Margin="0,0,0,5" DockPanel.Dock="Top" Orientation="Horizontal">
-                    <!-- Received Department -->
+                <StackPanel
+                    Margin="0,0,0,5"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal">
+                    <!--  Received Department  -->
                     <TextBlock Width="80" Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wReceivedDeptCd}"/>
+                        <Run Text="{x:Static lang:Lang.wReceivedDeptCd}" />
                     </TextBlock>
                     <editors:AutoCompleteTextBox
-                                            Width="220"
-                                            Height="26"
-                                            HorizontalAlignment="Left"
-                                            CharacterCasing="Upper"
-                                            DisplayMember="Title"
-                                            IsEnabled="{Binding IsDeptReqEnable}"
-                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                            MaxLength="50"
-                                            Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
-                                            Text=""
-                                            Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
+                        Width="220"
+                        Height="26"
+                        HorizontalAlignment="Left"
+                        CharacterCasing="Upper"
+                        DisplayMember="Title"
+                        IsEnabled="{Binding IsDeptReqEnable}"
+                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                        MaxLength="50"
+                        Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
+                        Text=""
+                        Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding
                                 Mode="TwoWay"
@@ -173,21 +176,23 @@
                         </editors:AutoCompleteTextBox.SelectedItem>
                     </editors:AutoCompleteTextBox>
 
-                    <!-- Received Staff -->
-                    <TextBlock Width="50" VerticalAlignment="Center" Style="{StaticResource LabelStyle}">
-                                            <Run Text="{x:Static lang:Lang.wReceivedBy}" />
+                    <!--  Received Staff  -->
+                    <TextBlock
+                        Width="50"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.wReceivedBy}" />
                     </TextBlock>
                     <ComboBox
                         Width="200"
                         DisplayMemberPath="wCName"
-                        IsEditable="True"                                            
+                        IsEditable="True"
+                        IsTextSearchEnabled="True"
                         ItemsSource="{Binding ReceivedStaffLst}"
                         SelectedItem="{Binding SelectedReceivedStaff}"
                         SelectedValue="{Binding wReceivedStaffName, Mode=TwoWay}"
                         SelectedValuePath="wCName"
-                        Text="{Binding cmbReceivedStaffText, Mode=TwoWay}"
-                        IsTextSearchEnabled="True">                        
-                    </ComboBox>
+                        Text="{Binding cmbReceivedStaffText, Mode=TwoWay}" />
                     <TextBlock
                         IsEnabled="True"
                         Style="{StaticResource LabelStyle}"
@@ -205,23 +210,26 @@
                         Text="{x:Static lang:Lang.wComplaintContent}"
                         TextAlignment="Left" />
                 </StackPanel>
-                <StackPanel Margin="0,0,0,5" DockPanel.Dock="Top" Orientation="Horizontal">
-                    <!-- Complaint Department -->
+                <StackPanel
+                    Margin="0,0,0,5"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal">
+                    <!--  Complaint Department  -->
                     <TextBlock Width="80" Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wComplainDeptCd}"/>
+                        <Run Text="{x:Static lang:Lang.wComplainDeptCd}" />
                     </TextBlock>
                     <editors:AutoCompleteTextBox
-                                            Width="220"
-                                            Height="26"
-                                            HorizontalAlignment="Left"
-                                            CharacterCasing="Upper"
-                                            DisplayMember="Title"
-                                            IsEnabled="{Binding IsDeptReqEnable}"
-                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                            MaxLength="50"
-                                            Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
-                                            Text=""
-                                            Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
+                        Width="220"
+                        Height="26"
+                        HorizontalAlignment="Left"
+                        CharacterCasing="Upper"
+                        DisplayMember="Title"
+                        IsEnabled="{Binding IsDeptReqEnable}"
+                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                        MaxLength="50"
+                        Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
+                        Text=""
+                        Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding
                                 Mode="TwoWay"
@@ -231,21 +239,23 @@
                         </editors:AutoCompleteTextBox.SelectedItem>
                     </editors:AutoCompleteTextBox>
 
-                    <!-- be complainted Staff -->
-                    <TextBlock Width="50" VerticalAlignment="Center" Style="{StaticResource LabelStyle}">
-                                            <Run Text="{x:Static lang:Lang.wComplainBy}" />
+                    <!--  be complainted Staff  -->
+                    <TextBlock
+                        Width="50"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.wComplainBy}" />
                     </TextBlock>
                     <ComboBox
                         Width="200"
                         DisplayMemberPath="wCName"
-                        IsEditable="True"                                            
+                        IsEditable="True"
+                        IsTextSearchEnabled="True"
                         ItemsSource="{Binding ComplainStaffLst}"
                         SelectedItem="{Binding SelectedComplainStaff}"
                         SelectedValue="{Binding wComplainStaffName, Mode=TwoWay}"
                         SelectedValuePath="wCName"
-                        Text="{Binding cmbComplainStaffText, Mode=TwoWay}"
-                        IsTextSearchEnabled="True">
-                    </ComboBox>
+                        Text="{Binding cmbComplainStaffText, Mode=TwoWay}" />
                     <TextBlock
                         IsEnabled="True"
                         Style="{StaticResource LabelStyle}"
@@ -382,7 +392,6 @@
                         DockPanel.Dock="Top" />
                     <b:ListViewEx
                         x:Name="lvGuet"
-                        MaxHeight="300"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Top"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
