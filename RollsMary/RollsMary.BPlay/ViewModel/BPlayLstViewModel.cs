@@ -17,7 +17,7 @@ using System.Windows.Input;
 namespace RollsMary.BPlay.ViewModel {
     public class BPlayLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
-        //Test Commit B Branch Test 2
+        //Test Commit B Branch Test 2 Test 3
 
         //Cleanup Action
         public override void Cleanup() {
