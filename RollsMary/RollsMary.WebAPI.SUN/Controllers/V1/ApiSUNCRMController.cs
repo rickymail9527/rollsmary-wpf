@@ -1553,6 +1553,97 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
+        #region 1.18 GetAgentPreferenceAndInterestV2
+        [HttpPost]//1.18 GetAgentPreferenceAndInterestV2
+        public AgentPreferenceAndInterestV2Model GetAgentPreferenceAndInterestV2(string token, string user_id, string agent_codein) {
+            AgentPreferenceAndInterestV2Model _rtn = new AgentPreferenceAndInterestV2Model();
+            List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> _list = new List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>();
+            List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> _dtlList = new List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    var task_SUNCRM_GetAgentPreferenceAndInterestV2_Master = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>>(() => _webApiInfo.SUNCRM_GetAgentPreferenceAndInterestV2_Master(ref __errMsg));
+                    var task_SUNCRM_GetAgentPreferenceAndInterestV2_Details = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>>(() => _webApiInfo.SUNCRM_GetAgentPreferenceAndInterestV2_Details(agent_codein, ref __errMsg));
+
+                    task_SUNCRM_GetAgentPreferenceAndInterestV2_Master.Start();
+                    task_SUNCRM_GetAgentPreferenceAndInterestV2_Details.Start();
+
+                    Task.WhenAll(task_SUNCRM_GetAgentPreferenceAndInterestV2_Master, task_SUNCRM_GetAgentPreferenceAndInterestV2_Details);
+
+                    _list = task_SUNCRM_GetAgentPreferenceAndInterestV2_Master.Result;
+                    _dtlList = task_SUNCRM_GetAgentPreferenceAndInterestV2_Details.Result;
+
+                    if (_list == null || _list.Count == 0 || _dtlList == null || _dtlList.Count == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+                    _rtn.wAgentCodeIn = agent_codein;
+                    _rtn.wdataset = GetAgentPreferenceAndInterestV2(_list, _dtlList);
+                }
+            } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetAgentPreferenceAndInterestV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+               , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+
+        private List<List<AgentPreferenceAndInterestV2datasetModel>> GetAgentPreferenceAndInterestV2(List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> pMasterLst, List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> pDetailLst) {
+            List<List<AgentPreferenceAndInterestV2datasetModel>> _datasetList = new List<List<AgentPreferenceAndInterestV2datasetModel>>();
+
+            foreach (SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult _item in pDetailLst) {
+                int _layer = 1;
+                List<AgentPreferenceAndInterestV2datasetModel> _itemList = new List<AgentPreferenceAndInterestV2datasetModel>();
+
+                _itemList.AddRange(GetAgentPreferenceAndInterestV2ItemList(pMasterLst, _item.wPreferenceCd, ref _layer));
+                _itemList.Where(q => q.wCode == _item.wPreferenceCd).ToList().ForEach(q => q.wValue = _item.wValue);
+                _datasetList.Add(_itemList);
+            }
+
+            return _datasetList;
+        }
+
+        private List<AgentPreferenceAndInterestV2datasetModel> GetAgentPreferenceAndInterestV2ItemList(List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> pMasterLst, string pPreferenceCd, ref int pLayer) {
+            List<AgentPreferenceAndInterestV2datasetModel> _itemLst = new List<AgentPreferenceAndInterestV2datasetModel>();
+
+            SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult _item = pMasterLst.Where(q => q.wPreferenceCd == pPreferenceCd).FirstOrDefault();
+            if (!string.IsNullOrEmpty(_item?.wParentCd)) {
+                //if (_item != null && !string.IsNullOrEmpty(_item.wParentCd))
+                _itemLst.AddRange(GetAgentPreferenceAndInterestV2ItemList(pMasterLst, _item.wParentCd, ref pLayer));
+                pLayer += 1;
+            }
+            if (_item != null)
+                _itemLst.Add(GetAgentPreferenceAndInterestV2Item(_item, pLayer));
+
+            return _itemLst;
+        }
+
+        private AgentPreferenceAndInterestV2datasetModel GetAgentPreferenceAndInterestV2Item(SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult pItem, int pLayer) {
+            return new AgentPreferenceAndInterestV2datasetModel() {
+                wLayer = pLayer,
+                wCode = pItem.wPreferenceCd,
+                wCName = pItem.wCName,
+                wIsOthers = pItem.wIsOthers,
+                wValue = "",
+                wIsNegative = pItem.wIsNegative
+            };
+        }
+        #endregion
+
         #region Api Log
         public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {
             string pMsg = string.Empty;
