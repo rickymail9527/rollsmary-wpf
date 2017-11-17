@@ -44,7 +44,7 @@ namespace RollsMary.Queue {
                 CallApi_CRM(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.MD_Trip_SMS) {
                 CallApi_MD_Trip_SMS(pData, ref _isFind);
-			} else if (pData.wQueueType == QueueType.CRM_TRIP) {
+            } else if (pData.wQueueType == QueueType.CRM_TRIP) {
                 CallApi_CRM_Trip(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.UOApp) {
                 CallApi_UOApp(pData, ref _isFind);
@@ -532,6 +532,24 @@ namespace RollsMary.Queue {
                     }
 
                     break;
+                case "INACTIVEAGENTMDFOLLOW":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pAgentCodeIn")) {
+                                pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessInactiveAgentMDFollowSMS(pAgentCodeIn);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
             }
         }
 
@@ -626,7 +644,7 @@ namespace RollsMary.Queue {
             }
         }
 
-        private void  CallApi_CRM_Trip(GetApiLogQueueResult pData, ref bool pIsFind) {
+        private void CallApi_CRM_Trip(GetApiLogQueueResult pData, ref bool pIsFind) {
             if (pData.wQueueType == "CRM_TRIP") {
                 pIsFind = true;
                 ProcessCRMTrip(pData);

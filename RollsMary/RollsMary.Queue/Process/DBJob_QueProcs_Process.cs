@@ -3,6 +3,8 @@ using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models.SMS;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -259,7 +261,7 @@ namespace RollsMary.Queue {
                     // Get Lookup
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsAirTicketDataFinalSet.wApprovalAgentCodeIn);
                     string _lang = pLangCd;
-                   // List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+                    // List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
 
                     var _subGrpList = _smsAirTicketDataMainList.GroupBy(g => new { g.wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
                     foreach (var grpLst in _subGrpList) {
@@ -699,7 +701,7 @@ namespace RollsMary.Queue {
                 GetSMSTravelPackageBookingResult _smsTravelPackageDataSet = __info.GetSMSTravelPackageBooking(pBookingRid, pGuid, pLangCd);
                 if (_smsTravelPackageDataSet != null) {
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsTravelPackageDataSet.wApprovalAgentCodeIn);
-                    string _lang = pLangCd;  
+                    string _lang = pLangCd;
 
                     pRt.pAgentCodeIn = _agent.wAgentCodeIn;
                     pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
@@ -729,9 +731,9 @@ namespace RollsMary.Queue {
                 if (_smsTourGuideDataSet != null) {
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsTourGuideDataSet.wApprovalAgentCodeIn);
                     string _lang = pLangCd;
-                                        
+
                     List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
-                    
+
                     // Look Up
                     if (_lookup.Where(q => q.wType == "REGION" && q.wCode == _smsTourGuideDataSet.wRegion).Any())
                         _smsTourGuideDataSet.wRegionName = _lookup.Where(q => q.wType == "REGION" && q.wCode == _smsTourGuideDataSet.wRegion).FirstOrDefault().wTitle;
@@ -807,6 +809,43 @@ namespace RollsMary.Queue {
 
             return __errorCode == 0 ? true : false;
 
+        }
+
+        public void ProcessInactiveAgentMDFollowSMS(string pAgentCodeIn) {
+            string _agentFollow = "";
+            Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+            List<GetSMSAgentFollowResult> _lst = new List<GetSMSAgentFollowResult>();
+            SMSAgentFollowUpdModel _smsfollowUpd = new SMSAgentFollowUpdModel();
+
+            try {
+                _lst = __info.GetSMSAgentFollow("SMS_AGENT_FOLLOW_UPD", 0, pAgentCodeIn, "", "N");
+
+                foreach (var s in _lst) {
+                    _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                    _ADAccounts.Add(s.wUsrRid, s.wADAccount);
+                }
+
+                _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                    wAgentCodeIn = pAgentCodeIn,
+                    wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
+                    wContent = "戶口超180日不活躍",
+                    wAgentFollow = _agentFollow,
+                    wADAccounts = _ADAccounts
+                };
+
+                SMSInfo _smsInfo = new SMSInfo();
+
+                string pMsg = "";
+                SetTransferSMSRt pRt = new SetTransferSMSRt();
+                pRt.pAgentCodeIn = pAgentCodeIn;
+                pRt.pSMSAgentFollowUpdModel = _smsfollowUpd;
+                pRt.pSMSType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
+                pRt.bMainCompNo = 95;
+
+                __info.SetTransferSMS(pRt, ref pMsg);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
         }
     }
 }
