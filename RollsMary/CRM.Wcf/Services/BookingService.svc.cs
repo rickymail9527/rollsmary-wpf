@@ -3247,9 +3247,6 @@ namespace CRM.Wcf.Services {
             try {
                 BookingInfo _info = new BookingInfo();
                 long? pCashTransferRid = 0;
-                if (pRt != null && pRt.pCashTransferResult != null) {
-                    pCashTransferRid = pRt.pCashTransferResult.RowID;
-                }
                 _rp.wLst = _info.ActionCashTransfer(pRt, ref pCashTransferRid, ref _errCode, ref _msg);
                 _rp.wCashTransferRid = pCashTransferRid.HasValue ? pCashTransferRid.Value : 0;
                 _rp.ErrCode = _errCode;
@@ -3277,6 +3274,23 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public GetCashTransferByBookingRp GetCashTransferByBooking(GetCashTransferByBookingRt pRt) {
+            GetCashTransferByBookingRp _rp = new GetCashTransferByBookingRp();
+            string _msg = string.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransferByBooking(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion Cash Transfer
 
         #region TravelPackageTypeLst
@@ -3297,6 +3311,24 @@ namespace CRM.Wcf.Services {
 
             return reponse;
         }
+        #endregion
+
+        #region Spa
+
+        public GetSpaListRp GetSpaList(GetSpaListRt pRt) {
+            GetSpaListRp _rp = new GetSpaListRp();
+            string _msg = String.Empty;
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetSpaList(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
         #endregion
     }
 }

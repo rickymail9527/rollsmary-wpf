@@ -840,11 +840,15 @@ namespace CRM.Booking.ViewModel {
                 }
                 IsBusy = true;
                 try {
+                    UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
+                    UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
                     UcStrCounterAndAccountVM.SetServiceCounterAndAccount(_result.wDebitCounterRid.GetValueOrDefault(), _result.wReqCounterRid,
                         _result.wAgentCodeIn, _result.wDebitAgentCodeIn, _result.wAsstBooker, _result.wAssBookerTel,
                         _result.wReqCustomerRid.GetValueOrDefault(), _result.wReqDepartment, _result.wReqUserRid.GetValueOrDefault(),
                         _result.wDebitCustomerRid.GetValueOrDefault(), _result.wApprovalAgentCodeIn,
                         _result.wAsstBookerEmail, _result.wDeptFollwedCd, _result.wStaffFollwedRid, _result.wStaffTelephone, _result.wOwnerAuthTelephone);
+                    UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
+                    UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                     UcStrCounterAndAccountVM.wAssistantBookerPhn = (ParamIn.bData as GetHotelBookingRequestResult).wAssBookerTel;
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.txtHotelRemoved, ex.Message));

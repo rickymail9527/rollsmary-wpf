@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using RollsMary.Share.Resources;
 
 namespace RollsMary.Share.Global.OptionLst {
 
@@ -24,8 +23,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("mac01", "HKDA", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("mac01", "HKDB", "B", ""));
 
-            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYA", "A", "27,80"));
-            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYB", "B", "27,80"));
+            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYA", "A", "27,80,50,23,28"));
+            __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYB", "B", "27,80,50,23,28"));
 
             __lst_org.Add(new Tuple<string, string, string, string>("philip01", "CNYA", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("philip01", "CNYB", "B", ""));

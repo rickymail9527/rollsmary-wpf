@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Base.BaseService;
 using System.Collections.ObjectModel;
+using System;
 
 namespace RollsMary.Base.Model {
     public class CRMUploadFileModel : ModelBase {
@@ -16,10 +17,12 @@ namespace RollsMary.Base.Model {
         public string wCategory { get; set; }
         public string wType { get; set; }
         public string wRefTable { get; set; }
+        public long wDocumentRid { get; set; }
         public byte[] wByteFile { get; set; }
         public string wFileExt { get; set; }
         public string wFileName { get; set; }
-
+        public DateTime wCompleteDt { get; set; }
+        public long wAccompaniedBy { get; set; }
         public string wRefNo { get; set; }
 
         public ObservableCollection<Option> pShowType { get; set; }

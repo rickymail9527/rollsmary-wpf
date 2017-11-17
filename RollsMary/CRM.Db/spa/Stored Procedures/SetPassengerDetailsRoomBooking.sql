@@ -196,7 +196,7 @@ AS
                                 [wPersonTravelDocRid] = tmp.wPersonTravelDocRid ,
                                 [wRemark] = tmp.wRemark ,
                                 [wUpdDt] = dbo.fnUTC8Now() ,
-                                [wUpdBy] = tmp.wUpdBy ,
+                                [wUpdBy] = CASE WHEN tmp.wUpdBy IS NOT NULL AND tmp.wUpdBy > 0 THEN tmp.wUpdBy ELSE pd.wUpdBy END ,
                                 [wIsValidDateLessThanSixMnth] = tmp.wIsValidDateLessThanSixMnth ,
                                 [wRefRid] = tmp.wRefRid ,
                                 [wCasinoCardRid] = tmp.wCasinoCardRid ,

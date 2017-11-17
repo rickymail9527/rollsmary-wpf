@@ -67,7 +67,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wCurrCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.wCurrCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCashTransferStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CASH_TRANSFER_STATUS'}" Header="{x:Static lang:Lang.txtStatus}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wBookingRefNo}" Header="{x:Static lang:Lang.txtRelatedRefNo}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRelatedBookingRefNo}" Header="{x:Static lang:Lang.txtRelatedRefNo}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

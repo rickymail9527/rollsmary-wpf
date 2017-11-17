@@ -129,14 +129,16 @@ namespace RollsMary.Agent.ViewModel {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.AGENTFOLLOWDTL, bAgentCodeIn = ParamIn.bAgentCodeIn };
 
             //CreatePage(typeof(AgentContactDtlView).Module.Name, typeof(AgentContactDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
-            CreatePopup(typeof(AgentContactDtlView).Module.Name, typeof(AgentContactDtlView).FullName, "", _param, true, _param.bActionType, false);
+            CreatePopup(typeof(AgentContactDtlView).Module.Name, typeof(AgentContactDtlView).FullName, "AGENTCONTACTDTLVIEW", _param, true, _param.bActionType, false);
 
             base.Run_AddCommand();
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             //LoadData();
-            Run_Base_Command(CommandLst.SearchCommand);
+            if (pFunctionCd == "AGENTCONTACTDTLVIEW" && pRtnType == PopupResultType.Success) {
+                Run_Base_Command(CommandLst.SearchCommand);
+            }            
         }
 
         #endregion

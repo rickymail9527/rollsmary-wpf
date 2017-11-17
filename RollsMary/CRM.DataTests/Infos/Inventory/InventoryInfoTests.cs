@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Transactions;
 
 namespace CRM.Data.Infos.Inventory.Tests {
     [TestFixture()]
@@ -115,23 +116,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetItemTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
-        //[Test()]
-        //public void SetItemSerialTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
 
         [Test()]
         public void GetItemSerialLstByItemTest() {
@@ -221,14 +205,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetItemCategoryTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetItemCategoryResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetItemCategory", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
 
         [Test()]
         public void GetVendorLstTest() {
@@ -274,15 +250,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetVendorTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
         [Test()]
         public void GetWarehouseLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetWarehouseLst").ToList();
@@ -326,15 +293,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
-
-        //[Test()]
-        //public void SetWarehouseTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
 
         [Test()]
         public void GetPurchaseLstTest() {
@@ -423,24 +381,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
-
-        //[Test()]
-        //public void SetPurchaseTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
-        //[Test()]
-        //public void SetPurchaseDtlTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
 
         [Test()]
         public void GetStockAdjustmentLstTest() {
@@ -552,33 +492,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetStockAdjustmentTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
-        //[Test()]
-        //public void SetStockAdjustmentDtlTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
-        //[Test()]
-        //public void SetStockAdjustmentItemTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
         [Test()]
         public void GetStockAdjustmentItemLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockAdjustmentItemLst").ToList();
@@ -645,28 +558,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void GetStockSalesDtlTest() {
-        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockSalesDtl").ToList();
-
-        //    foreach (TestCaseModel _t in _tcl)
-        //    {
-        //        string _rtnMsg = "";
-        //        Stopwatch _sw = Stopwatch.StartNew();
-        //        List<GetStockSalesDtlResult> _rtnList = __info.GetStockSalesDtl(JsonConvert.DeserializeObject<GetStockSalesDtlRt>(_t.wInputJson), ref _rtnMsg);
-
-        //        if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-        //            Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
-        //    }
-
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockSalesDtlResult)),
-        //                    RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockSalesDtl", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-
-        //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        //}
 
         [Test()]
         public void GetStockSalesDtlLstTest() {
@@ -680,12 +571,14 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
             }
-
+            // Skip due to Extend field!
+            /*
             List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockSalesDtlLstResult)),
-                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockSalesDtlLst", "CRM"), new List<string>());
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockSalesDtlLst", "CRM"), new List<string> { "TempRowID" });
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+                */
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
@@ -739,15 +632,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void GetStockSalesItemLstByItemTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockSalesItemLstByItemResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockSalesItemLstByItem", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
         [Test()]
         public void GetStockSalesLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockSalesLst").ToList();
@@ -770,32 +654,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetStockSalesTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetStockSalesResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetStockSales", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
-        //[Test()]
-        //public void SetStockSalesDtlTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
-        //[Test()]
-        //public void SetStockSalesItemTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
 
         [Test()]
         public void GetStockMovementTest() {
@@ -929,33 +787,6 @@ namespace CRM.Data.Infos.Inventory.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetStockMovementTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
-        //[Test()]
-        //public void SetStockMovementDtlTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
-        //[Test()]
-        //public void SetStockMovementItemTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemLstResult)),
-        //        RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemLst", "CRM"), new List<string>());
-
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
-
         [Test()]
         public void GetStockInventoryLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockInventoryLst").ToList();
@@ -1065,5 +896,496 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
+
+
+        [Test()]
+        public void GetItemSerialLstTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetItemSerialLst").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetItemSerialLstResult> _rtnList = __info.GetItemSerialLst(JsonConvert.DeserializeObject<GetItemSerialLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetItemSerialLstResult)),
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetItemSerialLst", "CRM"), new List<string>());
+
+            if (_mismatchColList.Count() > 0)
+                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetUsers_ByDeptTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUsers_ByDept").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetUsers_ByDeptResult> _rtnList = __info.GetUsers_ByDept(JsonConvert.DeserializeObject<GetUsers_ByDeptRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetUsers_ByDeptResult)),
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetUsers_ByDept", "CRM"), new List<string>());
+
+            if (_mismatchColList.Count() > 0)
+                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetStockSalesDtlTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockSalesDtl").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetStockSalesDtlResult> _rtnList = __info.GetStockSalesDtl(JsonConvert.DeserializeObject<GetStockSalesDtlRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockSalesDtlResult)),
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockSalesDtl", "CRM"), new List<string>());
+
+            if (_mismatchColList.Count() > 0)
+                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetStockSalesItemLstByItemTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockSalesItemLstByItem").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetStockSalesItemLstByItemResult> _rtnList = __info.GetStockSalesItemLstByItem(JsonConvert.DeserializeObject<GetStockSalesItemLstByItemRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            // It used temp table to result!
+            /*
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockSalesItemLstByItemResult)),
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockSalesItemLstByItem", "CRM"), new List<string>());
+            
+            if (_mismatchColList.Count() > 0)
+                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+            */
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetStockSalesItemLstByAgentTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockSalesItemLstByAgent").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetStockSalesItemLstByAgentResult> _rtnList = __info.GetStockSalesItemLstByAgent(JsonConvert.DeserializeObject<GetStockSalesItemLstByAgentRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockSalesItemLstByAgentResult)),
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockSalesItemLstByAgent", "CRM"), new List<string>());
+
+            if (_mismatchColList.Count() > 0)
+                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetStockInventorySummaryLstTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockInventorySummaryLst").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetStockInventorySummaryLstResult> _rtnList = __info.GetStockInventorySummaryLst(JsonConvert.DeserializeObject<GetStockInventorySummaryLstRt>(_t.wInputJson), ref _rtnMsg);
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+
+            List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetStockInventorySummaryLstResult)),
+                            RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetStockInventorySummaryLst", "CRM"), new List<string>());
+
+            if (_mismatchColList.Count() > 0)
+                Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+        [Test()]
+        public void SetItemTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetItem").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetItemResult> _rtnList = __info.SetItem(JsonConvert.DeserializeObject<SetItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void SetItemSerialTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetItemSerial").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetItemSerialResult> _rtnList = __info.SetItemSerial(JsonConvert.DeserializeObject<SetItemSerialRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+
+        [Test()]
+        public void SetItemCategoryTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetItemCategory").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetItemCategoryResult> _rtnList = __info.SetItemCategory(JsonConvert.DeserializeObject<SetItemCategoryRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+
+        [Test()]
+        public void SetVendorTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetVendor").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetVendorResult> _rtnList = __info.SetVendor(JsonConvert.DeserializeObject<SetVendorRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void SetWarehouseTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetWarehouse").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetWarehouseResult> _rtnList = __info.SetWarehouse(JsonConvert.DeserializeObject<SetWarehouseRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void SetPurchaseTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPurchase").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                //using (TransactionScope scope = new TransactionScope()) {
+                List<SetPurchaseResult> _rtnList = __info.SetPurchase(JsonConvert.DeserializeObject<SetPurchaseRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                //}
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void SetPurchaseDtlTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetPurchaseDtl").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                //using (TransactionScope scope = new TransactionScope()) {
+                List<SetPurchaseDtlResult> _rtnList = __info.SetPurchaseDtl(JsonConvert.DeserializeObject<SetPurchaseDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                //}
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+
+        [Test()]
+        public void SetStockAdjustmentTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetStockAdjustment").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetStockAdjustmentResult> _rtnList = __info.SetStockAdjustment(JsonConvert.DeserializeObject<SetStockAdjustmentRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void SetStockAdjustmentDtlTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetStockAdjustmentDtl").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                //using (TransactionScope scope = new TransactionScope()) {
+                List<SetStockAdjustmentDtlResult> _rtnList = __info.SetStockAdjustmentDtl(JsonConvert.DeserializeObject<SetStockAdjustmentDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                //}
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void SetStockAdjustmentItemTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetStockAdjustmentItem").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                //using (TransactionScope scope = new TransactionScope()) {
+                List<SetStockAdjustmentItemResult> _rtnList = __info.SetStockAdjustmentItem(JsonConvert.DeserializeObject<SetStockAdjustmentItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                //}
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+        [Test()]
+        public void SetStockSalesTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetStockSales").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetStockSalesResult> _rtnList = __info.SetStockSales(JsonConvert.DeserializeObject<SetStockSalesRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void SetStockSalesDtlTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetStockSalesDtl").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                //using (TransactionScope scope = new TransactionScope()) {
+                List<SetStockSalesDtlResult> _rtnList = __info.SetStockSalesDtl(JsonConvert.DeserializeObject<SetStockSalesDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                //}
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void SetStockSalesItemTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetStockSalesItem").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                //using (TransactionScope scope = new TransactionScope()) {
+                List<SetStockSalesItemResult> _rtnList = __info.SetStockSalesItem(JsonConvert.DeserializeObject<SetStockSalesItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                //}
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void ActionInventoryStockSalesTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ActionInventoryStockSales").ToList();
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                //using (TransactionScope scope = new TransactionScope()) {
+                List<SetStockSalesResult> _rtnList = __info.ActionInventoryStockSales(JsonConvert.DeserializeObject<ActionInventoryStockSalesRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                //}
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+        [Test()]
+        public void SetStockMovementTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetStockMovement").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetStockMovementResult> _rtnList = __info.SetStockMovement(JsonConvert.DeserializeObject<SetStockMovementRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void SetStockMovementDtlTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetStockMovementDtl").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                //using (TransactionScope scope = new TransactionScope()) {
+                List<SetStockMovementDtlResult> _rtnList = __info.SetStockMovementDtl(JsonConvert.DeserializeObject<SetStockMovementDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                //}
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void SetStockMovementItemTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetStockMovementItem").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                //using (TransactionScope scope = new TransactionScope()) {
+                List<SetStockMovementItemResult> _rtnList = __info.SetStockMovementItem(JsonConvert.DeserializeObject<SetStockMovementItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                //}
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
     }
 }

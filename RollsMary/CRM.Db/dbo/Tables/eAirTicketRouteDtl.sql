@@ -20,8 +20,12 @@
     [wCrtBy]               BIGINT        NOT NULL,
     [wUpdDt]               DATETIME2 (7) NOT NULL,
     [wUpdBy]               BIGINT        NOT NULL,
+    [wIsWaiting]           CHAR (1)      DEFAULT ('N') NOT NULL,
+    [wExpiryDt]            DATETIME2 (7) NULL,
     CONSTRAINT [PK_eAirTicketRouteDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

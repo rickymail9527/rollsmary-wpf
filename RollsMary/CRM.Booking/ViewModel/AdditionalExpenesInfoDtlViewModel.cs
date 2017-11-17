@@ -6,12 +6,11 @@ using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
+using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Model;
-using CRM.Share.Service;
 using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
-using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -47,7 +46,6 @@ namespace CRM.Booking.ViewModel {
 
         #region private properties
         private IBookingRepository __repository;
-        private IShareRepository __shareRepository;
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __originalBookingStatus = string.Empty;
         private long? __originalBookingRid = null;
@@ -58,7 +56,6 @@ namespace CRM.Booking.ViewModel {
         #endregion private properties
 
         public AdditionalExpenesInfoDtlViewModel() {
-            __shareRepository = new ShareRepository();
             __repository = new BookingRepository();
             __oldAdditionalExpenseResult = new GetAdditionalExpenseResult();
             __oldVoucherLstData = new ObservableCollection<VoucherDetails>();
@@ -336,6 +333,9 @@ namespace CRM.Booking.ViewModel {
                             ucAdditionalExpensesDtlVM.UcBookingRelatedExpTranVM.Status = 'A';
                             ucAdditionalExpensesDtlVM.UcBookingRelatedExpTranVM.LoadData();
                             #endregion
+
+                            ucAdditionalExpensesDtlVM.UcCashTransferVM.BookingRid = BookingResultData.RowID;
+                            await ucAdditionalExpensesDtlVM.UcCashTransferVM.LoadData();
                         }
                     }
 
@@ -423,6 +423,7 @@ namespace CRM.Booking.ViewModel {
                     __ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesServiceCounter = new Share.Model.AdditionalExpenseServiceCounter();
                     __ucAdditionalExpensesDtlVM.OpenBookingCmd = new RelayCommand(() => OpenBookingPopup());
                     __ucAdditionalExpensesDtlVM.OpenPassengerBookingCmd = new RelayCommand<object>((param) => OpenPassengerPopup(param));
+                    __ucAdditionalExpensesDtlVM.OpenRelatedCashTransferCommand = new RelayCommand(() => OpenRelatedCashTransfer());
                     __ucAdditionalExpensesDtlVM.PageActionType = this.PageActionType;
 
                     __ucAdditionalExpensesDtlVM.LoadData();
@@ -625,6 +626,9 @@ namespace CRM.Booking.ViewModel {
                         ucAdditionalExpensesDtlVM.UcBookingRelatedExpTranVM.Status = 'A';
                         ucAdditionalExpensesDtlVM.UcBookingRelatedExpTranVM.LoadData();
                         #endregion
+
+                        ucAdditionalExpensesDtlVM.UcCashTransferVM.BookingRid = _rp.wBookingId;
+                        await ucAdditionalExpensesDtlVM.UcCashTransferVM.LoadData();
 
                         if (ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus.ToLower().Equals("rf")) {
                             ucAdditionalExpensesDtlVM.UcDebitDateVM.IsEnableCancelDebitDate = false;
@@ -1427,9 +1431,9 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 //过滤非本消费的客户
-                ucAdditionalExpensesDtlVM.RelatedPassengerBookingTicketNo = response.wLst?.Where(item => getAdditionalExpensesResult.wPersonRid.ToString().Contains(item.wPersonRid.ToString())).Select(item => new GetPassengerDetailsByBookingId_ShareResult {
+                ucAdditionalExpensesDtlVM.RelatedPassengerBookingTicketNo = response.wLst?.Where(item => getAdditionalExpensesResult.wPersonRid.ToString().Contains(item.wPersonRid.ToString())).Select(item => new GetPassengerDetailsByBookingId_BookingResult {
                     ExtensionData = item.ExtensionData,
-                    RowId = item.RowID,
+                    RowID = item.RowID,
                     wAccount = item.wAccount,
                     wAgentCode_Display = item.wAgentCode_Display,
                     wAirlineId = item.wAirlineId,
@@ -1809,6 +1813,25 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private async void OpenRelatedCashTransfer() {
+            if (ucAdditionalExpensesDtlVM != null &&
+                ucAdditionalExpensesDtlVM.AdditionalExpensesModel != null &&
+                ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails != null &&
+                ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM != null &&
+                ucAdditionalExpensesDtlVM.UcDebitDateVM != null &&
+                ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid > 0) {
+                GetCashTransferByBookingResult _item = new GetCashTransferByBookingResult() { wOutAgentCodeIn = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDebitAccount, wCrtDt = (DateTime)ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate };
+                ModelBase _param = new ModelBase() { bData = _item, bFunctionCd = FunctionCd, bRowID = ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid, bRefNo = "" };
+                CreatePopup(typeof(UcRelatedCashTransferView), "", _param, true);
+                if (ucAdditionalExpensesDtlVM != null && !string.IsNullOrEmpty(_param.bRefNo) && ucAdditionalExpensesDtlVM.ReceiptNo != _param.bRefNo)
+                    ucAdditionalExpensesDtlVM.ReceiptNo = _param.bRefNo;
+                ucAdditionalExpensesDtlVM.UcCashTransferVM.BookingRid = ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid;
+                await ucAdditionalExpensesDtlVM.UcCashTransferVM.LoadData();
+            } else {
+                ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
+            }
+        }
+
         private GetRoomBookingDetailsResult __getRoomBookingResult { get; set; }
 
         private void GetRoomBookingDetails() {
@@ -2090,6 +2113,7 @@ namespace CRM.Booking.ViewModel {
                 ucAdditionalExpensesDtlVM.IsVoucherInfoEnable = false;
                 ucAdditionalExpensesDtlVM.IsRelatedDocumentEnable = false;
                 ucAdditionalExpensesDtlVM.IsBookingRelatedExpTranEnable = false;
+                ucAdditionalExpensesDtlVM.IsCashTransferEnable = false;
             } else {
                 //Service Counter Fields
                 ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = false;

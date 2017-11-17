@@ -10,24 +10,6 @@ namespace CRM.Wcf.Interfaces {
     [ServiceContract]
     public interface IShareService {
 
-        #region ExpenseType
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetExpenseType")]
-        GetExpenseType_ShareRp GetExpenseType(GetExpenseType_ShareRt pRt);
-
-        #endregion
-
-        #region ExpenseSubType
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetExpenseSubtype")]
-        GetExpenseSubType_ShareRp GetExpenseSubtype(GetExpenseSubtype_ShareRt pRt);
-
-        #endregion
-
         #region Route
 
         [OperationInspectorBehavior]
@@ -148,11 +130,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthListDtl_ByAgentCodeIn")]
         GetAgentAuthListDtl_ByAgentCodeIn_ShareRp GetAgentAuthListDtl_ByAgentCodeIn(GetAgentAuthListDtl_ByAgentCodeIn_ShareRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/CRM_GetAgentAuthList_ByAgentCode")]
-        CRM_GetAgentAuthList_ByAgentCode_ShareRp CRM_GetAgentAuthList_ByAgentCode(CRM_GetAgentAuthList_ByAgentCode_ShareRt pRt);
         #endregion
 
         #region Service Counter Dept users
@@ -236,11 +213,6 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetRestaurantSettingByName")]
         GetRestaurantSettingByName_ShareRp GetRestaurantSettingByName(GetRestaurantSettingByName_ShareRt pRt);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRestaurantSettings")]
-        GetRestaurantSettings_ShareRp GetRestaurantSettings(GetRestaurantSettings_ShareRt pRt);
-
         #endregion
 
         #region Account Owner/Authorizer
@@ -285,28 +257,11 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetEventCodeList")]
         GetEventCodeList_ShareRp GetEventCodeList(GetEventCodeList_ShareRt pRt);
 
-        #region Spa
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetSpaList")]
-        GetSpaList_ShareRp GetSpaList(GetSpaList_ShareRt pRt);
-
-        #endregion
-
         #region UcDocument
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByRefTable")]
         GetDocumentByRefTable_ShareRp GetDocumentByRefTable(GetDocumentByRefTable_ShareRt pRt);
-        #endregion
-
-
-        #region Travel Agency
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelAgencyListForShare")]
-        GetTravelAgencyListForShare_ShareRp GetTravelAgencyListForShare(GetTravelAgencyList_ShareRt pRt);
         #endregion
 
         #region Complaint

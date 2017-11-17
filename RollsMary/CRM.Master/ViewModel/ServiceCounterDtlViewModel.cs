@@ -525,7 +525,9 @@ namespace CRM.Master.ViewModel {
                     ServiceCounterResultData.wSeqNo = _serviceCounterResult.wSeqNo;
                     SequenceNo = _serviceCounterResult.wSeqNo;
 
+                    UcAgentVM.IncludeTerminate = "Y";
                     UcAgentVM.wAgentCodeIn = ServiceCounterResultData.wStoreAgentCodeIn = _serviceCounterResult.wStoreAgentCodeIn;
+                    UcAgentVM.IncludeTerminate = string.Empty;
                     ServiceCounterResultData.wHandlingFee = _serviceCounterResult.wHandlingFee;
 
                     Set_CommandEnable(CommandLst.ResetCommand, false);
@@ -548,7 +550,7 @@ namespace CRM.Master.ViewModel {
                     ServiceCounterResultData.wCurrCode = "HKD";
                 }
                 __oldServiceCounterResult.wCurrCode = ServiceCounterResultData.wCurrCode;
-                __oldServiceCounterResult.wStatus = ServiceCounterResultData.wStatus;                
+                __oldServiceCounterResult.wStatus = ServiceCounterResultData.wStatus;
             }
 
             LoadData();

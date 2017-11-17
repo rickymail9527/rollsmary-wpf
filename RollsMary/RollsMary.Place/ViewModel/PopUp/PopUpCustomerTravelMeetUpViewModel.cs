@@ -716,15 +716,15 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 IsBusy = true;
                 List<MDTravelMeetUpModel> _tripLst = new List<MDTravelMeetUpModel>() {
                    new MDTravelMeetUpModel() {
-                       wAgentCodeIn = curGetCustWinLossTranByCompV2.wAgentCodeIn,
-                       wTripRid = curGetCustWinLossTranByCompV2.wTripRid,
-                       wLineGrp = curGetCustWinLossTranByCompV2.wLineGrp,
-                       wCompNo = curGetCustWinLossTranByCompV2.wCompNo,
-                       wStartDateTime = curGetCustWinLossTranByCompV2.wStartTime,
-                       wEndDateTime = curGetCustWinLossTranByCompV2.wEndTime,
-                       wUpdBy = LoginInfo.wUserRid??0,
-                       RowID = curGetCustWinLossTranByCompV2.RowID,
-                       wMDAgentType = MeetUpAgentTypeKey
+                       wAgentCodeIn=curGetCustWinLossTranByCompV2.wAgentCodeIn,
+                       wTripRid=curGetCustWinLossTranByCompV2.wTripRid,
+                       wLineGrp=curGetCustWinLossTranByCompV2.wLineGrp,
+                       wCompNo=curGetCustWinLossTranByCompV2.wCompNo,
+                       wStartDateTime=curGetCustWinLossTranByCompV2.wStartTime,
+                       wEndDateTime=curGetCustWinLossTranByCompV2.wEndTime,
+                       wUpdBy=LoginInfo.wUserRid??0,
+                       RowID =curGetCustWinLossTranByCompV2.RowID,
+                       wMDAgentType=MeetUpAgentTypeKey
                    }
 
                 };

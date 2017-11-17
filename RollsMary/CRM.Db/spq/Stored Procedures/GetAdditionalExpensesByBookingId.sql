@@ -12,18 +12,20 @@ AS
         SET NOCOUNT ON;
 	
     -- Insert statements for procedure here
+	-- 刪除Join mLookup
         WITH    tResult
-                  AS ( SELECT   luphCur.wTitle AS wCurrencyName ,
+                  AS ( SELECT
+								'' AS wCurrencyName ,
                                 b.wDebitDt AS wDebitDate ,
                                 b.wDebitCounterRid ,
                                 sc.wName AS wDebitServiceCounter ,
                                 daAgent.wAgentCode_Display AS wDebitAccount ,
                                 '' AS wDebitClient ,
-                                ISNULL(luphtc.wTitle, '') AS PaymentMethodName ,
+								'' AS PaymentMethodName ,
                                 ISNULL(bh.wOrderNo, ISNULL(bat.wOrderNo, '')) AS OrderNo ,
                                 et.wName AS wExpenseTypeName ,
                                 ISNULL(est.wName, '') AS wExpenseSubtypeName ,
-                                ISNULL(luphts.wTitle, '') AS wStatusName ,
+								'' AS wStatusName ,
                                 ae.RowID ,
                                 ae.wBookingRefRid ,
                                 ae.wBookingRid ,
@@ -69,15 +71,6 @@ AS
                                 LEFT JOIN dbo.eBookingAirTicket bat ON bat.wBookingRid = ae.wBookingRid
                                 LEFT JOIN dbo.mExpenseType et ON et.RowID = ae.wExpenseType
                                 LEFT JOIN dbo.mExpenseSubtype est ON est.RowID = ae.wExpenseSubtype
-                                LEFT JOIN dbo.mLookUp luphtc ON luphtc.wCode = ae.wPaymentMethod
-                                                              AND luphtc.wType = 'PAYMENT_TYPE'
-                                                              AND luphtc.wLangCd = @pLangCd
-                                LEFT JOIN dbo.mLookUp luphCur ON luphCur.wCode = ae.wCurrcode
-                                                              AND luphCur.wType = 'CURRENCY'
-                                                              AND luphCur.wLangCd = @pLangCd
-                                LEFT JOIN dbo.mLookUp luphts ON luphts.wCode = ae.wBookingStatus
-                                                              AND luphts.wType = 'ADDITIONAL_EXPENSES_STATUS'
-                                                              AND luphts.wLangCd = @pLangCd
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ae.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ae.wCrtBy
                        WHERE    ae.wBookingRid = @pBookingRid

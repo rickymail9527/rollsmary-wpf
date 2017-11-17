@@ -25,6 +25,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         #region constructor
         public UcCreditDescViewModel() {
             SearchCommand = new RelayCommand(() => OnSearchData());
+            ShowDtl_Command = new RelayCommand(() => OnShowDtl());
         }
         #endregion constructor
 
@@ -39,6 +40,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public Visibility VisFoodDrinkV2 {
             get { return _VisFoodDrinkV2; }
             set { Set(() => VisFoodDrinkV2, ref _VisFoodDrinkV2, value); }
+        }
+
+        private Visibility _VisFoodDrinkV2Dtl = Visibility.Collapsed;
+        public Visibility VisFoodDrinkV2Dtl {
+            get { return _VisFoodDrinkV2Dtl; }
+            set { Set(() => VisFoodDrinkV2Dtl, ref _VisFoodDrinkV2Dtl, value); }
         }
 
         private UcDateViewModel _UcDateVM;
@@ -135,6 +142,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _AgentPointAndCommByYearMthResult; }
             set {
                 Set(() => AgentPointAndCommByYearMthResult, ref _AgentPointAndCommByYearMthResult, value);
+            }
+        }
+
+        public bool IsNewLayOut {
+            get {
+                return SysInfo.mSysTable.Where(w => w.wItemCode == "IS_CREDITDESCVIEW_NEWLAYOUT").Select(g => g.wValue).FirstOrDefault() == "Y";
             }
         }
 
@@ -476,13 +489,61 @@ namespace RollsMary.Base.ViewModel.UserControls {
         #endregion
         #endregion
 
+        private decimal __OutstandingPoints;
+        public decimal OutstandingPoints {
+            get { return __OutstandingPoints; }
+            set { Set(() => OutstandingPoints, ref __OutstandingPoints, value); }
+        }
+
+        private string __pCurrCode;
+        public string pCurrCode {
+            get { return __pCurrCode; }
+            set { Set(() => pCurrCode, ref __pCurrCode, value); }
+        }
+
+        private decimal __ExpAmount;
+        public decimal ExpAmount {
+            get { return __ExpAmount; }
+            set { Set(() => ExpAmount, ref __ExpAmount, value); }
+        }
+
+        private Visibility _VisTick = Visibility.Collapsed;
+        public Visibility VisTick {
+            get { return _VisTick; }
+            set { Set(() => VisTick, ref _VisTick, value); }
+        }
+
+        private Visibility _VisCross = Visibility.Collapsed;
+        public Visibility VisCross {
+            get { return _VisCross; }
+            set { Set(() => VisCross, ref _VisCross, value); }
+        }
+
         private bool __IsCommBusy;
         public bool IsCommBusy { get { return __IsCommBusy; } set { Set(() => IsCommBusy, ref __IsCommBusy, value); } }
         #endregion getter and setter
 
+        public List<Share.Models.CurrencyModel> CurrList {
+            get {
+                return SysInfo.CurrencyList.OrderBy(p => p.wCurrCode).ToList();
+            }
+        }
+
         #region ICommand
 
         public RelayCommand SearchCommand { get; set; }
+
+        private RelayCommand _calculateCommand;
+        public RelayCommand CalculateCommand {
+            get {
+                if (_calculateCommand == null) {
+                    _calculateCommand = new RelayCommand(OnCalculate);
+                }
+                return _calculateCommand;
+            }
+        }
+
+        public RelayCommand ShowDtl_Command { get; set; }
 
         public RelayCommand<object> PopPageCommand { get; set; }
 
@@ -491,7 +552,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         #region functions
         public async void OnSearchData() {
             IsBusy = true;
-            VisFoodDrinkV2 = VisFoodDrinkV1 = Visibility.Collapsed;
+            VisFoodDrinkV2 = VisFoodDrinkV2Dtl = VisFoodDrinkV1 = Visibility.Collapsed;
             int _newFormatPeriod = 201512;
             //int _newFormatPeriod = 201510;
 
@@ -761,6 +822,49 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 PHP_To_AUD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "AUD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                 PHP_To_KRW_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "KRW").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
             }
+        }
+
+        public void OnCalculate() {
+            if (string.IsNullOrEmpty(pCurrCode)) {
+                ShowMessage(DialogType.Information, Lang.global_msgMissSearchData);
+            } else {
+                if (GetMthEndCurrListResult != null) {
+                    decimal pFxRate_HKD;
+                    decimal pFxRate_CNY;
+                    decimal pFxRate_PHP;
+                    decimal pFxRate_AUD;
+                    decimal pFxRate_KRW;
+
+                    pFxRate_HKD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_CNY = GetMthEndCurrListResult.Where(x => x.wCurrCode == "CNY" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_PHP = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_AUD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "AUD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_KRW = GetMthEndCurrListResult.Where(x => x.wCurrCode == "KRW" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+
+                    OutstandingPoints =
+                    BFPointSummary_ByAgentCodeInResult.Sum(s => s.wHKD_Point + s.wHKD_AustPoint).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                    BFPointSummary_ByAgentCodeInResult.Sum(s => s.wCNY_Point + s.wCNY_AustPoint + s.wCNY_KorPoint).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                    BFPointSummary_ByAgentCodeInResult.Sum(s => s.wPHP_Point).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                    BFPointSummary_ByAgentCodeInResult.Sum(s => s.wAUD_AustPoint).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                    BFPointSummary_ByAgentCodeInResult.Sum(s => s.wKRW_KorPoint).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW)
+                    -
+                    (ExpAmount)
+                    ;
+
+                    if (OutstandingPoints >= 0) {
+                        VisTick = Visibility.Visible;
+                        VisCross = Visibility.Collapsed;
+                    } else {
+                        VisTick = Visibility.Collapsed;
+                        VisCross = Visibility.Visible;
+                    }
+
+                }
+            }
+        }
+
+        public void OnShowDtl() {
+            VisFoodDrinkV2Dtl = VisFoodDrinkV2Dtl == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
         }
         #endregion functions
     }

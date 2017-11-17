@@ -5,38 +5,18 @@
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-    xmlns:ignore="http://www.ignore.com"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    mc:Ignorable="d ignore">
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>                    
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
-                </ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary.MergedDictionaries />
                 <convert:YesNoToStringConverter x:Key="YesNoToStringConverter" />
+                <convert:CRMStatusConverter x:Key="StatusConverterKey" />
+                <convert:OptionConverter x:Key="OptionConverter" />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <Style x:Key="flatButton" TargetType="Button">
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Border Background="{TemplateBinding Background}">
-                                    <ContentPresenter />
-                                </Border>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                    <Setter Property="Background" Value="Transparent" />
-                    <Setter Property="Foreground" Value="Blue" />
-                    <Setter Property="Cursor" Value="Hand" />
-                </Style>
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -44,68 +24,57 @@
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{x:Static lang:Lang.typeACCOUNTRELATIONSHIPSANALYSISLSTVIEW_core}" />
-        <local:SearchPanelView
-            d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
-                                             Type=design:SearchPanelViewModel}"
-            DataContext="{Binding SearchPanelVM}"
-            DockPanel.Dock="Top" />
-        <StackPanel DockPanel.Dock="Bottom">
-            <uc:UcPagerView
-                x:Name="pvAccountRelationshipAnalysis"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+
+        <uc:UcPagerView
+            x:Name="pvAccountRelationshipAnalysis"
+            HorizontalAlignment="Right"
+            DataContext="{Binding UcPagerVM}"
+            DockPanel.Dock="Bottom" />
         <AdornerDecorator>
-            <DockPanel>
-                <DockPanel.Resources>
-                    <convert:CRMStatusConverter x:Key="StatusConverterKey" />
-                    <convert:CRMZeroOneToYesNoConverter x:Key="ZeroOneToYesNoConverter" />
-                </DockPanel.Resources>
-                <StackPanel DockPanel.Dock="Top" />
-                <b:ListViewEx
-                    x:Name="lvAccountRelationshipInfo"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    b:GridViewSort.DataSort="True"
-                    b:GridViewSort.PagerObj="{Binding ElementName=lvAccountRelationshipInfo}"
-                    ItemsSource="{Binding AccountRelationshipAnalysisResult}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="lvAccountRelationshipResult">
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn Header="{x:Static lang:Lang.wAction}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Command="{Binding Path=DataContext.editRelationship, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                            <!--<Button Command="{Binding Path=DataContext.removeBookingPickUp, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+            <b:ListViewEx
+                x:Name="lvAccountRelationshipInfo"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                b:GridViewSort.DataSort="True"
+                b:GridViewSort.PagerObj="{Binding ElementName=lvAccountRelationshipInfo}"
+                DockPanel.Dock="Top"
+                ItemsSource="{Binding AccountRelationshipAnalysisResult}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                SelectionMode="Single"
+                Tag="lvAccountRelationshipResult">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="{x:Static lang:Lang.wAction}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button
+                                            Command="{Binding Path=DataContext.editRelationship, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <!--<Button Command="{Binding Path=DataContext.removeBookingPickUp, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                     CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" IsEnabled="{Binding wPickupStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}" />-->
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Display}" Header="{x:Static lang:Lang.wAccount}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeIn}" Header="{x:Static lang:Lang.wAccountId}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Old}" Header="{x:Static lang:Lang.wOldAccountNo}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCreateDate}" Header="{x:Static lang:Lang.CreateAccountDate}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wIsShareholder, Converter={StaticResource YesNoToStringConverter}}" Header="{x:Static lang:Lang.wShareholder}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" Header="{x:Static lang:Lang.wAgentLevel}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAccountType}" Header="{x:Static lang:Lang.wAccountType}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAgentType}" Header="{x:Static lang:Lang.txtAccountCategory}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCompNo}" Header="{x:Static lang:Lang.wCrtAccountLocation}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpLvlAgentCodeIn}" Header="{x:Static lang:Lang.wUpLineAgent}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}" Header="{x:Static lang:Lang.wStatus}" />
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </DockPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCreateDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.CreateAccountDate}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsShareholder, Converter={StaticResource YesNoToStringConverter}}" Header="{x:Static lang:Lang.wShareholder}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" Header="{x:Static lang:Lang.wAgentLevel}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" Header="{x:Static lang:Lang.wAccountType}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Header="{x:Static lang:Lang.txtAccountCategory}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" Header="{x:Static lang:Lang.wCrtAccountLocation}" />
+                        <GridViewColumn CellTemplate="{StaticResource Template_LvlAgentCode}" Header="{x:Static lang:Lang.wUpLineAgent}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}" Header="{x:Static lang:Lang.wStatus}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
         </AdornerDecorator>
     </DockPanel>
 </local:BaseCore>

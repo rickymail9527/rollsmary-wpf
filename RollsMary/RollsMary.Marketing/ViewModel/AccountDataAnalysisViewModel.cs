@@ -222,10 +222,22 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => VisTracking, ref _VisTracking, value); }
         }
 
+        private Visibility __VisNewAssignLst = Visibility.Collapsed;
+        public Visibility VisNewAssignLst {
+            get { return __VisNewAssignLst; }
+            set { Set(() => VisNewAssignLst, ref __VisNewAssignLst, value); }
+        }
+
         private Visibility __VisTeamDetailLst = Visibility.Collapsed;
         public Visibility VisTeamDetailLst {
             get { return __VisTeamDetailLst; }
             set { Set(() => VisTeamDetailLst, ref __VisTeamDetailLst, value); }
+        }
+
+        private Visibility __VisTransferLst = Visibility.Collapsed;
+        public Visibility VisTransferLst {
+            get { return __VisTransferLst; }
+            set { Set(() => VisTransferLst, ref __VisTransferLst, value); }
         }
 
         private SearchPanelViewModel _spvm;
@@ -791,22 +803,41 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        //WinLoss
+        //WinLoss - Win
 
-        private UcChartXYRankBarViewModel _UcChartXYWinLossBarVM;
-        public UcChartXYRankBarViewModel UcChartXYWinLossBarVM {
+        private UcChartXYRankBarViewModel _UcChartXYWinBarVM;
+        public UcChartXYRankBarViewModel UcChartXYWinBarVM {
             get {
-                if (_UcChartXYWinLossBarVM == null) {
-                    _UcChartXYWinLossBarVM = new UcChartXYRankBarViewModel() {
+                if (_UcChartXYWinBarVM == null) {
+                    _UcChartXYWinBarVM = new UcChartXYRankBarViewModel() {
                         ChartWidth = 930,
                         ColorOptList = MDChartRollingColorOptLst.OptionsColorFilter_WL,
                         IsUseBarColorizer = true,
                         RangeMultipleValue = 10,
                         BarDataList = null,
-                        ChartTitle = "輸贏排行"
+                        ChartTitle = Lang.wWinLossRank_Win
                     };
                 }
-                return _UcChartXYWinLossBarVM;
+                return _UcChartXYWinBarVM;
+            }
+        }
+
+        //WinLoss - Loss
+
+        private UcChartXYRankBarViewModel _UcChartXYLossBarVM;
+        public UcChartXYRankBarViewModel UcChartXYLossBarVM {
+            get {
+                if (_UcChartXYLossBarVM == null) {
+                    _UcChartXYLossBarVM = new UcChartXYRankBarViewModel() {
+                        ChartWidth = 930,
+                        ColorOptList = MDChartRollingColorOptLst.OptionsColorFilter_WL,
+                        IsUseBarColorizer = true,
+                        RangeMultipleValue = 10,
+                        BarDataList = null,
+                        ChartTitle = Lang.wWinLossRank_Loss
+                    };
+                }
+                return _UcChartXYLossBarVM;
             }
         }
         #endregion "排名"
@@ -947,7 +978,8 @@ namespace RollsMary.Marketing.ViewModel {
                 LoadChartDataFromDb(MDChartTabType.Marker);
                 LoadChartDataFromDb(MDChartTabType.PlaceIn);
                 LoadRollingWinLossFromDB(MDChartBarType.Rolling);
-                LoadRollingWinLossFromDB(MDChartBarType.WinLoss);
+                LoadRollingWinLossFromDB(MDChartBarType.WinLoss, 'Y');
+                LoadRollingWinLossFromDB(MDChartBarType.WinLoss, 'N');
             }
 
 
@@ -1057,7 +1089,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        private async void LoadRollingWinLossFromDB(MDChartBarType pType) {
+        private async void LoadRollingWinLossFromDB(MDChartBarType pType, char pIsWin = 'Y') {
             List<GetMD_AgentRollingAndWinLossRankResult> _dataList = null;
             try {
                 long _usrID = 0;
@@ -1076,7 +1108,8 @@ namespace RollsMary.Marketing.ViewModel {
 
                 GetMD_AgentRollingAndWinLossRankRp _u = await __repository.GetMD_AgentRollingAndWinLossRank(new GetMD_AgentRollingAndWinLossRankRt() {
                     pUsrRid = _usrID == 0 ? (LoginInfo.wUserRid ?? 0) : _usrID,
-                    pDataTye = pType.ToString(),//Rolling, WinLoss 
+                    pDataTye = pType.ToString(),//Rolling, WinLoss
+                    pIsWin = pIsWin,
                     pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
                     pLineGrp = LoginInfo.wLineGrp
                 });
@@ -1084,14 +1117,14 @@ namespace RollsMary.Marketing.ViewModel {
                     _dataList = _u.wLst.ToList();
                     if (pType == MDChartBarType.Rolling) {
 
-                        List<ChartXYRankBarModel> _cm_rolling = ChartDbUtil.GetChartXYRollingWinDataList(_dataList.Where(r => r.wRollingRank <= 10).ToList(), pType);
+                        List<ChartXYRankBarModel> _cm_rolling = ChartDbUtil.GetChartXYRollingWinDataList(_dataList.Where(r => r.wRollingRank <= 10).ToList(), pType, pIsWin);
                         foreach (var item in _cm_rolling) {
                             item.wBarColorKey = item.wRank.ToString();
                         }
                         UcChartXYRollingBarVM.BarDataList = _cm_rolling;
 
                     } else if (pType == MDChartBarType.WinLoss) {
-                        List<ChartXYRankBarModel> _cm_wl = ChartDbUtil.GetChartXYRollingWinDataList(_dataList.Where(r => r.wWinLossRank <= 10).ToList(), pType);
+                        List<ChartXYRankBarModel> _cm_wl = ChartDbUtil.GetChartXYRollingWinDataList(_dataList.Where(r => r.wWinLossRank <= 10).ToList(), pType, pIsWin);
                         foreach (var item in _cm_wl) {
                             if (item.wBarValue > 0) {
                                 item.wBarColorKey = "2";
@@ -1099,7 +1132,12 @@ namespace RollsMary.Marketing.ViewModel {
                                 item.wBarColorKey = "1";
                             }
                         }
-                        UcChartXYWinLossBarVM.BarDataList = _cm_wl;
+                        if (pIsWin == 'Y')
+                            UcChartXYWinBarVM.BarDataList = _cm_wl;
+                        else if (pIsWin == 'N') {
+                            _cm_wl.ForEach(s => s.wBarValue *= -1);
+                            UcChartXYLossBarVM.BarDataList = _cm_wl;
+                        }
                     }
 
                 } else {
@@ -1115,7 +1153,8 @@ namespace RollsMary.Marketing.ViewModel {
                     if (pType == MDChartBarType.Rolling) {
                         UcChartXYRollingBarVM.BarDataList = new List<ChartXYRankBarModel>();
                     } else if (pType == MDChartBarType.WinLoss) {
-                        UcChartXYWinLossBarVM.BarDataList = new List<ChartXYRankBarModel>();
+                        UcChartXYWinBarVM.BarDataList = new List<ChartXYRankBarModel>();
+                        UcChartXYLossBarVM.BarDataList = new List<ChartXYRankBarModel>();
                     }
                 }
                 IsRollingRankBusy = false;
@@ -1267,7 +1306,8 @@ namespace RollsMary.Marketing.ViewModel {
         private void LoadChartXYRollingWinLossData(List<GetMD_AgentRollingAndWinLossRankResult> pDataList) {
             //Rolling轉碼排行 
             UcChartXYRollingBarVM.BarDataList = ChartDbUtil.GetChartXYRollingWinDataList(pDataList, MDChartBarType.Rolling);
-            UcChartXYWinLossBarVM.BarDataList = ChartDbUtil.GetChartXYRollingWinDataList(pDataList, MDChartBarType.WinLoss);
+            UcChartXYWinBarVM.BarDataList = ChartDbUtil.GetChartXYRollingWinDataList(pDataList, MDChartBarType.WinLoss, 'Y');
+            UcChartXYLossBarVM.BarDataList = ChartDbUtil.GetChartXYRollingWinDataList(pDataList, MDChartBarType.WinLoss, 'N');
         }
 
         private void OnTypeChangedCommand(object param) {
@@ -1316,6 +1356,8 @@ namespace RollsMary.Marketing.ViewModel {
             if (_message != null && !string.IsNullOrEmpty(_message.wGroupTypeCode)) {
                 long _usrID = 0;
                 long.TryParse(_spvm.wText1, out _usrID);
+                bool _isSameNewAssignYearMth = UCMDNewAssignListVM.YearMth == _spvm.UcDateVM.wYearMth;
+                bool _isSameTransferYearMth = UCMDTransferListVM.YearMth == _spvm.UcDateVM.wYearMth;
                 _usrID = (_usrID == 0) ? (LoginInfo.wUserRid ?? 0) : _usrID;
                 ScrollToPosition = 0;
 
@@ -1327,7 +1369,7 @@ namespace RollsMary.Marketing.ViewModel {
                 UCMDNewAssignListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDTransferListVM.YearMth = _spvm.UcDateVM.wYearMth;
 
-                OpenTrackingView(_usrID);
+                OpenTrackingView(_usrID, _isSameNewAssignYearMth, _isSameTransferYearMth);
 
                 MDMainViewType = MDAccountDataAnalysicPageType.Tracking;
             } else {
@@ -1347,27 +1389,52 @@ namespace RollsMary.Marketing.ViewModel {
                 case MDAccountDataAnalysicPageType.MainChart:
                     VisMainChart = Visibility.Visible;
                     VisTracking = Visibility.Collapsed;
+                    VisNewAssignLst = Visibility.Collapsed;
+                    VisTransferLst = Visibility.Collapsed;
                     if (IsLeader) VisTeamDetailLst = Visibility.Visible;
                     break;
                 case MDAccountDataAnalysicPageType.Tracking:
                     VisMainChart = Visibility.Collapsed;
                     VisTracking = Visibility.Visible;
+                    VisNewAssignLst = Visibility.Collapsed;
+                    VisTransferLst = Visibility.Collapsed;
                     if (IsLeader) VisTeamDetailLst = Visibility.Collapsed;
+                    break;
+                case MDAccountDataAnalysicPageType.NewAssign:
+                    if (VisNewAssignLst == Visibility.Collapsed)
+                        VisNewAssignLst = Visibility.Visible;
+                    else
+                        VisNewAssignLst = Visibility.Collapsed;
+                    break;
+                case MDAccountDataAnalysicPageType.Transfer:
+                    if (VisTransferLst == Visibility.Collapsed)
+                        VisTransferLst = Visibility.Visible;
+                    else
+                        VisTransferLst = Visibility.Collapsed;
                     break;
                 default:
                     VisMainChart = Visibility.Visible;
                     VisTracking = Visibility.Collapsed;
+                    VisNewAssignLst = Visibility.Collapsed;
+                    VisTransferLst = Visibility.Collapsed;
                     if (IsLeader) VisTeamDetailLst = Visibility.Visible;
                     break;
             }
         }
 
         private void OnShowPageCommand(object pParam) {
-            MDMainViewType = MDAccountDataAnalysicPageType.MainChart;
+            if (pParam.ToString() == "MAINCHART")
+                MDMainViewType = MDAccountDataAnalysicPageType.MainChart;
+            else if (pParam.ToString() == "NEWASSIGN")
+                MDMainViewType = MDAccountDataAnalysicPageType.NewAssign;
+            else if (pParam.ToString() == "TRANSFER")
+                MDMainViewType = MDAccountDataAnalysicPageType.Transfer;
         }
 
         private void UcMDChartTopInfoVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             bool _openTracking = false;
+            bool _isSameNewAssignYearMth = UCMDNewAssignListVM.YearMth == _spvm.UcDateVM.wYearMth;
+            bool _isSameTransferYearMth = UCMDTransferListVM.YearMth == _spvm.UcDateVM.wYearMth;
             string _sort = "DEFAULT";
             ScrollToPosition = -1;
             switch (e.PropertyName) {
@@ -1393,27 +1460,28 @@ namespace RollsMary.Marketing.ViewModel {
                 long.TryParse(_spvm.wText1, out _usrID);
                 _usrID = (_usrID == 0) ? (LoginInfo.wUserRid ?? 0) : _usrID;
 
-
                 UCMDAgentListVM.SearchPanelVM.ClearControl();
                 //UCMDAgentListVM.SearchPanelVM.AddControl("wYearMth", _spvm.UcDateVM.wYearMth);
                 UCMDAgentListVM.Sort = _sort;
                 UCMDAgentListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDNewAssignListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDTransferListVM.YearMth = _spvm.UcDateVM.wYearMth;
-                OpenTrackingView(_usrID);
+                OpenTrackingView(_usrID, _isSameNewAssignYearMth, _isSameTransferYearMth);
                 MDMainViewType = MDAccountDataAnalysicPageType.Tracking;
             }
         }
 
 
-        private void OpenTrackingView(long _pUsrID) {
+        private void OpenTrackingView(long _pUsrID, bool _pIsSameNewAssignYearMth = false, bool _pIsSameTransferYearMth = false) {
             UCMDAgentListVM.UsrID = _pUsrID.ToString();
             UCMDNewAssignListVM.UsrID = _pUsrID.ToString();
             UCMDTransferListVM.UsrID = _pUsrID.ToString();
 
             UCMDAgentListVM.SearchLstCommand.Execute(null);
-            UCMDNewAssignListVM.SearchLstCommand.Execute(null);
-            UCMDTransferListVM.SearchLstCommand.Execute(null);
+            if (!_pIsSameNewAssignYearMth)
+                UCMDNewAssignListVM.SearchLstCommand.Execute(null);
+            if (!_pIsSameTransferYearMth)
+                UCMDTransferListVM.SearchLstCommand.Execute(null);
             UCMDAgentTripListVM.SearchLstCommand.Execute(null);
             ScrollToPosition = -1;
         }

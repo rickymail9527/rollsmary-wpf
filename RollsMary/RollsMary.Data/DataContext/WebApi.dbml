@@ -11491,4 +11491,25 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentMeetUpV2" Method="SUNCRM_GetAgentMeetUpV2">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentMeetUpV2Result">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSubCategory" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wContactRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wOnSiteRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsReceived" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wFollowByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMDContactCategory" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wMDContactOptionName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMDContactValue" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

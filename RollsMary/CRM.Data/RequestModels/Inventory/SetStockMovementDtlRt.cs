@@ -8,5 +8,8 @@ namespace CRM.Data.RequestModels.Inventory {
         [DataMember]
         public List<GetStockMovementDtlResult> pLst { get; set; }
 
+        [DataMember]
+        public string pIsUnitTest { get; set; }
+
     }
 }

@@ -295,137 +295,46 @@ namespace CRM.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountRelationshipAnalysisRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Agent")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountRelationshipAnalysisLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
-    public partial class GetAccountRelationshipAnalysisRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetAccountRelationshipAnalysisLstRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAccountField;
+        private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAccountCategoryField;
+        private int pAgentLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pAccountCreatedDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAccountIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAccountTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCode_OldField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> pCreatedAccountLocationField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> pLevelField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> pStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pUplineAgentField;
+        private string pLvlAgentCodeInField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAccount {
+        public string pAgentCodeIn {
             get {
-                return this.pAccountField;
+                return this.pAgentCodeInField;
             }
             set {
-                this.pAccountField = value;
+                this.pAgentCodeInField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAccountCategory {
+        public int pAgentLevel {
             get {
-                return this.pAccountCategoryField;
+                return this.pAgentLevelField;
             }
             set {
-                this.pAccountCategoryField = value;
+                this.pAgentLevelField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pAccountCreatedDate {
+        public string pLvlAgentCodeIn {
             get {
-                return this.pAccountCreatedDateField;
+                return this.pLvlAgentCodeInField;
             }
             set {
-                this.pAccountCreatedDateField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAccountId {
-            get {
-                return this.pAccountIdField;
-            }
-            set {
-                this.pAccountIdField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAccountType {
-            get {
-                return this.pAccountTypeField;
-            }
-            set {
-                this.pAccountTypeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCode_Old {
-            get {
-                return this.pAgentCode_OldField;
-            }
-            set {
-                this.pAgentCode_OldField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> pCreatedAccountLocation {
-            get {
-                return this.pCreatedAccountLocationField;
-            }
-            set {
-                this.pCreatedAccountLocationField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> pLevel {
-            get {
-                return this.pLevelField;
-            }
-            set {
-                this.pLevelField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                this.pStatusField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pUplineAgent {
-            get {
-                return this.pUplineAgentField;
-            }
-            set {
-                this.pUplineAgentField = value;
+                this.pLvlAgentCodeInField = value;
             }
         }
     }
@@ -3200,15 +3109,15 @@ namespace CRM.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountRelationshipAnalysisRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountRelationshipAnalysisLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
     [System.SerializableAttribute()]
-    public partial class GetAccountRelationshipAnalysisRp : CRM.Share.ShareService.BaseListRp {
+    public partial class GetAccountRelationshipAnalysisLstRp : CRM.Share.ShareService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.GetAccountRelationshipAnalysisResult[] wLstField;
+        private CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.GetAccountRelationshipAnalysisResult[] wLst {
+        public CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -3220,9 +3129,9 @@ namespace CRM.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountRelationshipAnalysisResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.AgentDataContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountRelationshipAnalysisLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.AgentDataContext")]
     [System.SerializableAttribute()]
-    public partial class GetAccountRelationshipAnalysisResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetAccountRelationshipAnalysisLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -3246,6 +3155,9 @@ namespace CRM.Agent.AgentService {
         private string wAgentTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3262,6 +3174,9 @@ namespace CRM.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpLvlAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpLvlAgentCode_DisplayField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -3352,6 +3267,19 @@ namespace CRM.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCName {
+            get {
+                return this.wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
+                    this.wCNameField = value;
+                    this.RaisePropertyChanged("wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int wCompNo {
             get {
                 return this.wCompNoField;
@@ -3425,6 +3353,19 @@ namespace CRM.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wUpLvlAgentCodeInField, value) != true)) {
                     this.wUpLvlAgentCodeInField = value;
                     this.RaisePropertyChanged("wUpLvlAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpLvlAgentCode_Display {
+            get {
+                return this.wUpLvlAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpLvlAgentCode_DisplayField, value) != true)) {
+                    this.wUpLvlAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wUpLvlAgentCode_Display");
                 }
             }
         }
@@ -4136,11 +4077,11 @@ namespace CRM.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAccountAnalysisAgentRolling", ReplyAction="http://tempuri.org/IAgentService/GetAccountAnalysisAgentRollingResponse")]
         System.Threading.Tasks.Task<CRM.Agent.AgentService.GetAccountAnalysisAgentRollingRp> GetAccountAnalysisAgentRollingAsync(CRM.Agent.AgentService.GetAccountAnalysisAgentRollingRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAccountRelationshipAnalysis", ReplyAction="http://tempuri.org/IAgentService/GetAccountRelationshipAnalysisResponse")]
-        CRM.Agent.AgentService.GetAccountRelationshipAnalysisRp GetAccountRelationshipAnalysis(CRM.Agent.AgentService.GetAccountRelationshipAnalysisRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAccountRelationshipAnalysisLst", ReplyAction="http://tempuri.org/IAgentService/GetAccountRelationshipAnalysisLstResponse")]
+        CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstRp GetAccountRelationshipAnalysisLst(CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAccountRelationshipAnalysis", ReplyAction="http://tempuri.org/IAgentService/GetAccountRelationshipAnalysisResponse")]
-        System.Threading.Tasks.Task<CRM.Agent.AgentService.GetAccountRelationshipAnalysisRp> GetAccountRelationshipAnalysisAsync(CRM.Agent.AgentService.GetAccountRelationshipAnalysisRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAccountRelationshipAnalysisLst", ReplyAction="http://tempuri.org/IAgentService/GetAccountRelationshipAnalysisLstResponse")]
+        System.Threading.Tasks.Task<CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstRp> GetAccountRelationshipAnalysisLstAsync(CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetUsers_ByDept_Agent", ReplyAction="http://tempuri.org/IAgentService/GetUsers_ByDept_AgentResponse")]
         CRM.Agent.AgentService.GetUsers_ByDeptRp GetUsers_ByDept_Agent(CRM.Agent.AgentService.GetUsers_ByDeptRt pRt);
@@ -4236,12 +4177,12 @@ namespace CRM.Agent.AgentService {
             return base.Channel.GetAccountAnalysisAgentRollingAsync(pRt);
         }
         
-        public CRM.Agent.AgentService.GetAccountRelationshipAnalysisRp GetAccountRelationshipAnalysis(CRM.Agent.AgentService.GetAccountRelationshipAnalysisRt pRt) {
-            return base.Channel.GetAccountRelationshipAnalysis(pRt);
+        public CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstRp GetAccountRelationshipAnalysisLst(CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstRt pRt) {
+            return base.Channel.GetAccountRelationshipAnalysisLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Agent.AgentService.GetAccountRelationshipAnalysisRp> GetAccountRelationshipAnalysisAsync(CRM.Agent.AgentService.GetAccountRelationshipAnalysisRt pRt) {
-            return base.Channel.GetAccountRelationshipAnalysisAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstRp> GetAccountRelationshipAnalysisLstAsync(CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstRt pRt) {
+            return base.Channel.GetAccountRelationshipAnalysisLstAsync(pRt);
         }
         
         public CRM.Agent.AgentService.GetUsers_ByDeptRp GetUsers_ByDept_Agent(CRM.Agent.AgentService.GetUsers_ByDeptRt pRt) {

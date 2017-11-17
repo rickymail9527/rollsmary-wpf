@@ -260,6 +260,26 @@ namespace RollsMary.Base.ViewModel {
                         _rtnnum = _rtnnum * 10000;
                     }
                     _resultItem.wValue = _rtnnum == null ? "" : _rtnnum.ToString();
+                } else if (item.wType == "NUM_RANGE") {
+
+                    int? _rtnnum = item.SPV2CtlVM.ValueInt;
+                    int? _rtnnum_TO = item.SPV2CtlVM.ValueInt_TO;
+                    _resultItem.wValue = _rtnnum == null ? "" : _rtnnum.ToString();
+                    _resultItem.wValue_TO = _rtnnum_TO == null ? "" : _rtnnum_TO.ToString();
+
+                } else if (item.wType == "NUM_RANGE10K") {
+                    int? _rtnnum = item.SPV2CtlVM.ValueInt;
+                    if (_rtnnum != null) {
+                        _rtnnum = _rtnnum * 10000;
+                    }
+                    _resultItem.wValue = _rtnnum == null ? "" : _rtnnum.ToString();
+
+                    int? _rtnnum_TO = item.SPV2CtlVM.ValueInt_TO;
+                    if (_rtnnum_TO != null) {
+                        _rtnnum_TO = _rtnnum_TO * 10000;
+                    }
+                    _resultItem.wValue_TO = _rtnnum_TO == null ? "" : _rtnnum_TO.ToString();
+
                 } else if (new string[] { "COMBOBOX", "LIST_S" }.Contains(item.wType)) {
                     _resultItem.wValue = item.SPV2CtlVM.UcListVM.SelectedValue;
                 } else if (new string[] { "LIST_M", "LIST_CB", "LIST_CL" }.Contains(item.wType)) {

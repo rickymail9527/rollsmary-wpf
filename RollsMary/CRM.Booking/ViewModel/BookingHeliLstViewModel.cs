@@ -62,6 +62,7 @@ namespace CRM.Booking.ViewModel {
         private string __refNoKey = string.Empty;
         private string __reqAgentCodeInKey = string.Empty;
         private string __reqDeptCodeKey = string.Empty;
+        private bool __isFirstLoad = true;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY        
@@ -465,6 +466,7 @@ namespace CRM.Booking.ViewModel {
             #endregion Custom Query
 
             LoadData();
+            __isFirstLoad = false;
             base.Preload();
         }
 
@@ -522,7 +524,8 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (!__isFirstLoad)
+                        LoadData();
                     break;
             }
         }

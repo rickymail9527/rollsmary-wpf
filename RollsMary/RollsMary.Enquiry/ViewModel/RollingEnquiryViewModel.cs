@@ -150,6 +150,14 @@ namespace RollsMary.Enquiry.ViewModel {
                         pCheckBox_Text = Lang.txtpRtnCur
                     });
 
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.CheckBox2,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pSeq = 8,
+                        pCheckBox_Text = Lang.wIncludeRollingAmount_Instant
+                    });
+
                     __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
                     __spvm.UcAgentCodeVM.VisCompRelate = Visibility.Visible;
                     SetInitSearchPanel();
@@ -237,7 +245,8 @@ namespace RollsMary.Enquiry.ViewModel {
                 pPlayType = __spvm.UcCompanyVM.wPlayType ?? "",
                 pShowLevel = _showLevel,//__spvm.UcList1VM.SelectedItem.Key,
                 pYearMth = __spvm.UcDateVM.wYearMth,
-                pLineGrp = LoginInfo.wLineGrp
+                pLineGrp = LoginInfo.wLineGrp,
+                pIncludeRollingInstant = __spvm.wCheckBox2
             };
             TotRollingTxt = Lang.global_txtTotalAmount + " : " + Lang.wRolling_10K;
             TotRollingCount = Lang.txtTtlCount + " : ";

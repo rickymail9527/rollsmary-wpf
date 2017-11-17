@@ -164,6 +164,7 @@ namespace RollsMary.BPlay.ViewModel.Popup {
             List<GetTransferAllTran_BPlayResult> transferAllTran_BPlayLst = new List<GetTransferAllTran_BPlayResult>();
             GetTransferAllTran_BPlayRt pRt = new GetTransferAllTran_BPlayRt() { pGuid = wGuid };
             GetTransferAllTran_BPlayRp _u = await __repository.GetTransferAllTran_BPlayAsync(pRt);
+            decimal chipBAmt = decimal.Zero;
             if (_u.wLst.Any()) {
                 transferAllTran_BPlayLst = _u.wLst.ToList();
                 List<long> _excludeTranIDLst = new List<long>();
@@ -189,9 +190,12 @@ namespace RollsMary.BPlay.ViewModel.Popup {
                                         && ((_result.wTranType == _tmpResult.wTranType && _tmpResult.wType == "I") || _tmpResult.wType == "B")
                                         && _result.wCurrCode == _tmpResult.wCurrCode
                                         && _result.wTransferType == _tmpResult.wTransferType) {
-                                        if (_tmpResult.wIsInternal == "N") {
-                                            _TranRowIDLst.Add((long)_tmpResult.RowID);
-                                            _excludeTranIDLst.Add((long)_tmpResult.RowID);
+                                        //if (_tmpResult.wIsInternal == "N") {
+                                        _TranRowIDLst.Add((long)_tmpResult.RowID);
+                                        _excludeTranIDLst.Add((long)_tmpResult.RowID);
+                                        //}
+                                        if (_tmpResult.wType == "B") {
+                                            chipBAmt = chipBAmt + ((_tmpResult.wAmount ?? 0) * ((_tmpResult.wTranType == "CS") ? 1 : -1));
                                         }
                                     }
                                 }
@@ -227,7 +231,7 @@ namespace RollsMary.BPlay.ViewModel.Popup {
                         //} 
                         else {
                             if (_result.wTransferType == TransferType.CHIP.ToString()) {
-                                if (_result.wIsInternal == "N")
+                                if (_result.wIsInternal == "N" && (_result.wType != "B" || (_result.wType == "B" && chipBAmt != 0)))
                                     smsModelList.Add(_smsModel);
                             } else {
                                 if (_result.wType != "H")

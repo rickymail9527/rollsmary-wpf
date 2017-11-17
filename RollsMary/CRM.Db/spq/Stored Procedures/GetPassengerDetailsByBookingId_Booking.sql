@@ -16,7 +16,15 @@ AS
 
         IF @pType = 'AIRTICKET'
             BEGIN
-                WITH    tResult
+			WITH    cteDocDetails
+                  AS ( SELECT   ptdd.wPassengerDetailsRid ,
+                                ptd.wIDNo ,
+                                ptd.wIDType ,
+                                ptd.wEnglishPinyin
+                       FROM     ePassengerTravelDocDetail ptdd
+                                LEFT JOIN dbo.mPersonTravelDoc ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                     ),
+                    tResult
                           AS ( SELECT   1 AS wSeqNo ,
                                         ecippi.wSeqNo AS wPassengerSeqNo ,
                                         ISNULL(ecippi.wCost, 0) AS wCost ,
@@ -43,7 +51,7 @@ AS
                                         ecippi.wClientBookingId ,
                                         ecippi.wRequesterAcc ,
                                         ecippi.wPersonRid ,
-                                        ecippi.wPersonTravelDocRid ,
+                                        ISNULL(ecippi.wPersonTravelDocRid, -1) AS wPersonTravelDocRid,
                                         ecippi.wRemark ,
                                         ecippi.wStatus ,
                                         ecippi.wCrtBy ,
@@ -62,6 +70,12 @@ AS
 			   --ISNULL(eb.wRefNo,'')As wRefNo,
                                         eb.wRefNo + '-' + RIGHT('000' + CAST(( ecippi.wSeqNo ) AS VARCHAR(3)), 3) AS wRefNo ,
                                         ISNULL(p.wNickname, '') AS wNickname ,
+										STUFF(( SELECT  ', ' + cdd.wEnglishPinyin
+                                        FROM    cteDocDetails cdd
+                                        WHERE   cdd.wPassengerDetailsRid =ecippi.RowID 
+                                      FOR
+                                        XML PATH('')
+                                      ), 1, 1, '') AS wEnglishPinyin,
                                         ISNULL(p.wEName, '') AS wEName ,
                                         [dbo].[fnGetDocDetailsByPassengerDetailRid](ecippi.RowID, 'ID_TYPE', @pLangCd) wPersonTravelDocTypeName ,
                                         ecippi.wCasinoCardRid ,
@@ -73,10 +87,16 @@ AS
                                         ecippi.wOtherReason ,
                                         ecippi.wPassengerBookingStatus ,
                                         ecippi.wChangeOrderCount ,
-                                        ecippi.wIsWaiting ,
+                                        --ecippi.wIsWaiting ,
+										( CASE WHEN PSDRT.wType = 'PASSENGER' THEN PSDRT.wIsWaiting
+                                               ELSE ARTRT.wIsWaiting
+                                          END ) AS wIsWaiting ,
                                         ecippi.wRouteRid ,
                                         ecippi.wOrderNo AS wCheckInServiceOrderNo ,
-                                        ecippi.wExpiryDt ,
+                                        --ecippi.wExpiryDt ,
+										 ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN PSDRT.wExpiryDt
+                                               ELSE ARTRT.wExpiryDt
+                                          END ) AS wExpiryDt , 
                                         ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN COALESCE(( PDPPRT.wCode + ', ' + CASE WHEN @pLangCd = 'en-gb' THEN PDPPRT.wEName
                                                                                                                          ELSE PDPPRT.wCName
                                                                                                                     END + ', ' + PLCTDR.wTitle ), ' ')
@@ -294,7 +314,15 @@ AS
         ELSE
             IF @pType IN ( 'CS', 'HELI', 'FERRY', 'TRAVEL_PACKAGE', 'PP', 'VISA', 'PICKUPSERVICE', 'TOURGUIDE' )
                 BEGIN
-                    WITH    tResult
+				WITH    cteDocDetails
+                  AS ( SELECT   ptdd.wPassengerDetailsRid ,
+                                ptd.wIDNo ,
+                                ptd.wIDType ,
+                                ptd.wEnglishPinyin
+                       FROM     ePassengerTravelDocDetail ptdd
+                                LEFT JOIN dbo.mPersonTravelDoc ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                     ),
+                        tResult
                               AS ( SELECT   1 AS wSeqNo ,
                                             ecippi.wSeqNo AS wPassengerSeqNo ,
                                             ISNULL(ecippi.wCost, 0) AS wCost ,
@@ -321,7 +349,7 @@ AS
                                             ecippi.wClientBookingId ,
                                             ecippi.wRequesterAcc ,
                                             ecippi.wPersonRid ,
-                                            eptdd.wPersonTravelDocRid AS wPersonTravelDocRid ,
+                                            ISNULL(eptdd.wPersonTravelDocRid, -1) AS wPersonTravelDocRid ,
                                             ecippi.wRemark ,
                                             ecippi.wStatus ,
                                             ecippi.wCrtBy ,
@@ -340,6 +368,12 @@ AS
 			   --ISNULL(eb.wRefNo,'')As wRefNo,
                                             eb.wRefNo + '-' + RIGHT('000' + CAST(( ecippi.wSeqNo ) AS VARCHAR(3)), 3) AS wRefNo ,
                                             ISNULL(p.wNickname, '') AS wNickname ,
+											STUFF(( SELECT  ', ' + cdd.wEnglishPinyin
+                                                 FROM    cteDocDetails cdd
+                                                 WHERE   cdd.wPassengerDetailsRid =ecippi.RowID 
+                                                 FOR
+                                                XML PATH('')
+                                             ), 1, 1, '') AS wEnglishPinyin,
                                             ISNULL(p.wEName, '') AS wEName ,
                                             [dbo].[fnGetDocDetailsByPassengerDetailRid](ecippi.RowID, 'ID_TYPE', @pLangCd) wPersonTravelDocTypeName ,
                                             ecippi.wCasinoCardRid ,
@@ -394,7 +428,15 @@ AS
                 IF @pType = 'HOTEL'
                     BEGIN
 	-- this section is only for RoomBooking client info
-                        WITH    tResult
+                  WITH    cteDocDetails
+                  AS ( SELECT   ptdd.wPassengerDetailsRid ,
+                                ptd.wIDNo ,
+                                ptd.wIDType ,
+                                ptd.wEnglishPinyin
+                       FROM     ePassengerTravelDocDetail ptdd
+                                LEFT JOIN dbo.mPersonTravelDoc ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                     ),
+						    tResult
                                   AS ( SELECT DISTINCT
                                                 CAST(ROW_NUMBER() OVER ( ORDER BY ecippi.wUpdDt DESC ) AS INT) AS wSeqNo ,
                                                 ecippi.wSeqNo AS wPassengerSeqNo ,
@@ -440,6 +482,12 @@ AS
 			   --ISNULL(eb.wRefNo,'') As wRefNo,
                                                 eb.wRefNo + '-' + RIGHT('000' + CAST(( ebr.wSeqNo ) AS VARCHAR(3)), 3) + '-' + RIGHT('000' + CAST(( ecippi.wSeqNo ) AS VARCHAR(3)), 3) AS wRefNo ,
                                                 ISNULL(p.wNickname, '') AS wNickname ,
+												STUFF(( SELECT  ', ' + cdd.wEnglishPinyin
+                                                 FROM    cteDocDetails cdd
+                                                 WHERE   cdd.wPassengerDetailsRid =ecippi.RowID 
+                                                 FOR
+                                                XML PATH('')
+                                             ), 1, 1, '') AS wEnglishPinyin,
                                                 ISNULL(p.wEName, '') AS wEName ,
 			   --lupit.wTitle wPersonTravelDocTypeName,
                                                 [dbo].[fnGetDocDetailsByPassengerDetailRid](ecippi.RowID, 'ID_TYPE', @pLangCd) wPersonTravelDocTypeName ,
@@ -490,7 +538,15 @@ AS
                     END;
                 ELSE
                     BEGIN
-                        WITH    tResult
+                        WITH    cteDocDetails
+                               AS ( SELECT   ptdd.wPassengerDetailsRid ,
+                                             ptd.wIDNo ,
+                                             ptd.wIDType ,
+                                             ptd.wEnglishPinyin
+                                    FROM     ePassengerTravelDocDetail ptdd
+                                             LEFT JOIN dbo.mPersonTravelDoc ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                                  ),
+						    tResult
                                   AS ( SELECT DISTINCT
                                                 1 AS wSeqNo ,
                                                 ecippi.wSeqNo AS wPassengerSeqNo ,
@@ -519,7 +575,7 @@ AS
                                                 ecippi.wClientBookingId ,
                                                 ecippi.wRequesterAcc ,
                                                 ecippi.wPersonRid ,
-                                                ecippi.wPersonTravelDocRid ,
+                                                ISNULL(ecippi.wPersonTravelDocRid, -1) AS wPersonTravelDocRid ,
                                                 ecippi.wRemark ,
                                                 ecippi.wStatus ,
                                                 ecippi.wCrtBy ,
@@ -538,6 +594,12 @@ AS
 			   --ISNULL(eb.wRefNo,'') As wRefNo,
                                                 eb.wRefNo + '-' + RIGHT('000' + CAST(( ecippi.wSeqNo ) AS VARCHAR(3)), 3) AS wRefNo ,
                                                 ISNULL(p.wNickname, '') AS wNickname ,
+												STUFF(( SELECT  ', ' + cdd.wEnglishPinyin
+                                                 FROM    cteDocDetails cdd
+                                                 WHERE   cdd.wPassengerDetailsRid =ecippi.RowID 
+                                                 FOR
+                                                XML PATH('')
+                                             ), 1, 1, '') AS wEnglishPinyin,
                                                 ISNULL(p.wEName, '') AS wEName ,
                                                 lupit.wTitle wPersonTravelDocTypeName ,
                                                 ecippi.wCasinoCardRid ,

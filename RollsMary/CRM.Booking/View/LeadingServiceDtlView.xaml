@@ -141,6 +141,12 @@
                                         IsEnabled="{Binding IsReceiptShow}"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding ReceiptNo, Mode=TwoWay}" />
+                                    <Button
+                                        Margin="5,0,0,0"
+                                        Command="{Binding OpenRelatedCashTransferCommand}"
+                                        Content="{x:Static lang:Lang.global_btnRelatedCashTransfer}"
+                                        Style="{StaticResource ButtonStyle_Default}"
+                                        Visibility="{Binding IsVisPaymentMethod_DC}" />
                                 </StackPanel>
                                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                                     <TextBlock
@@ -328,7 +334,8 @@
                     <DockPanel
                         Margin="0,10,0,0"
                         DockPanel.Dock="Top"
-                        IsEnabled="{Binding IsAdditionalEnable}">
+                        IsEnabled="{Binding IsAdditionalEnable}"
+                        Visibility="{Binding IsVisPaymentMethod_DC}">
                         <ucBooking:UcCashTransferView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"

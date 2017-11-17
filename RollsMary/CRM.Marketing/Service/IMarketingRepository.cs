@@ -69,6 +69,7 @@ namespace CRM.Marketing.Service {
 
         #region 推廣訊息
         GetPromotionSMSAgentLstRp GetPromotionSMSAgentLst(GetPromotionSMSAgentLstRt pRt);
+        GetPromotionSMSAgentByAgentCodeLstRp GetPromotionSMSAgentByAgentCodeLst(GetPromotionSMSAgentByAgentCodeLstRt pRt);
         #endregion
 
         #region Document

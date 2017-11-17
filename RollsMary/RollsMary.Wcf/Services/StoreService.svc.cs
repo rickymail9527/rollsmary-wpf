@@ -764,7 +764,8 @@ namespace RollsMary.Wcf.Services {
                         _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                     }
                 }
-                if (_rp.msg == "OK" && pRt.pFunctionCD == "FINANCIAL_CENTRE" && pRt.pIsEastBetNewFlow == "Y") {
+                if (_rp.msg == "OK" && ((pRt.pFunctionCD == "FINANCIAL_CENTRE" && pRt.pIsEastBetNewFlow == "Y" && string.IsNullOrEmpty(pRt.pData.wBPlayRefNo)) ||
+                    (pRt.pFunctionCD == "CAPITALTRAN_H_DTL" && pRt.pIsEastBetNewFlow == "Y"))) {
                     //203
                     GetTelebetTranLstRp _tranLstRp = new GetTelebetTranLstRp();
                     _tranLstRp.wLst = _info.GetTelebetTranLst(new GetTelebetTranLstRt { pRowID = pRt.pData.wTelebetTranRid, pCompNo = 0, pCustomerRID = 0, pCageCodeIn = "" }, ref _msg);

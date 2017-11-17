@@ -12,6 +12,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
+using RollsMary.Share.Models.SMS;
 using RollsMary.Share.OptionItem;
 using RollsMary.Share.Resources;
 using System;
@@ -20,6 +21,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -1217,6 +1219,15 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private DataList<GetUsrSMSTel_ByUserResult> __OrgUsrSMSTel_ByUser;
+
+        public DataList<GetUsrSMSTel_ByUserResult> OrgUsrSMSTel_ByUser {
+            get { return __OrgUsrSMSTel_ByUser; }
+            set {
+                Set(() => OrgUsrSMSTel_ByUser, ref __OrgUsrSMSTel_ByUser, value);
+            }
+        }
+
         public List<Share.Models.Option> CurrCodeSource { get { return Share.Global.OptionLst.CurrCodeLst.Options.Where(q => LoginInfo.wCurrCodeAvailable.Contains(q.Key)).ToList(); } }
 
         public List<Share.Models.Option> ChipCodeSource {
@@ -2094,6 +2105,24 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private void SendAgentFollowUpdSMS(SMSAgentFollowUpdModel _model) {
+            Task.Run(async () => {
+                await Task.Delay(1);
+                List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                SetSMSModel _smsModel = new SetSMSModel();
+                _smsModel.wAgentCodeIn = _model.wAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                _smsModel.pSMSAgentFollowUpdModel = _model;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            });
+
+        }
+
         private void SendSMSToUpLvAgent() {
             if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn)) && IsSendSMS == true) {
                 List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
@@ -2951,6 +2980,7 @@ namespace RollsMary.Agent.ViewModel {
 
             if (_rp.msg == "OK") {
                 UsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("SMS_")).ToList());
+                OrgUsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("SMS_")).ToList());
 
                 UsrSMSTel_ByUser_Display = new List<SMSTelModel>();
                 foreach (var item in UsrSMSTel_ByUser) {
@@ -3922,7 +3952,7 @@ namespace RollsMary.Agent.ViewModel {
                             _toValue = _newAgent.wProvinceDesc;
                             _contentChangeStr += "<wtxtAgentProvince> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                         }
-                        if (_oldAgent.wCity != _newAgent.wCity) {
+                        if ((AgentExtResult_ORG.wCityCode == null ? "" : AgentExtResult_ORG.wCityCode) != (_newAgent.wCity == null ? "" : _newAgent.wCity)) {
                             _fromValue = AgentExtResult_ORG.wCityDesc;
                             _toValue = _newAgent.wCityDesc;
 
@@ -4015,6 +4045,10 @@ namespace RollsMary.Agent.ViewModel {
                             _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
                             _smsModel.pAgnetUpdateModel = _smsTmp;
                             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
+                            _smsModel.pOrgSMSTel = new List<string>();
+                            _smsModel.pOrgSMSTel = OrgUsrSMSTel_ByUser.Where(m => m.wSMSGrp == "SMS_GRP_ACCOUNT").Select(s => "+" + s.wDialCode + "-" + s.wTel).ToList();
+
                             smsModelList.Add(_smsModel);
                             BaseSetSMS(smsModelList);
                         }
@@ -4044,6 +4078,49 @@ namespace RollsMary.Agent.ViewModel {
                             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                             smsModelList.Add(_smsModel);
                             BaseSetSMS(smsModelList);
+                        }
+
+
+                        // 戶口跟進人變動
+                        if (__orgStatus != AgentDtlResult.wStatus) {
+                            string _agentFollow = "";
+                            string _type = "";
+                            Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+                            //List<SMSAgentFollowUpdModel> _smsfollowUpdLst = new List<SMSAgentFollowUpdModel>();
+
+                            GetSMSAgentFollowRp rp = await _repository.GetSMSAgentFollowAsync(new GetSMSAgentFollowRt() {
+                                pSmsType = "SMS_AGENT_FOLLOW_UPD",
+                                pReferRid = 0,
+                                pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                pDepartment = "",
+                                pIsMainInCharge = "N"
+                            });
+
+                            if (rp.msg == "OK") {
+                                foreach (var s in rp.wLst) {
+                                    _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                                    _ADAccounts.Add(s.wUsrRid, s.wADAccount);
+                                }
+
+                                if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
+                                    _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
+                                } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
+                                    _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
+                                }
+
+                                var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                                    wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                    wType = _type,
+                                    wContent = string.Empty,
+                                    wAgentFollow = _agentFollow,
+                                    wADAccounts = _ADAccounts
+                                };
+
+                                //_smsfollowUpdLst.Add(_smsfollowUpd);
+
+                                SendAgentFollowUpdSMS(_smsfollowUpd);
+
+                            }
                         }
 
                         //Edit need send web password to agent

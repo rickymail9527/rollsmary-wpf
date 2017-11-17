@@ -495,7 +495,7 @@ namespace RollsMary.Share.Models.SMS {
                     foreach (var _auth in wSMSAgentAuthLst) {
                         if (_count > 0)
                             _rtnStr += ", ";
-                        _rtnStr += _auth.wCName;
+                        _rtnStr += _auth.wCName + (string.IsNullOrEmpty(_auth.wNickName) ? "" : " - " + _auth.wNickName);
                         _count++;
                     }
                 }

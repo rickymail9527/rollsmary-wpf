@@ -3,19 +3,19 @@
       @pXML XML ,
       @pActionType CHAR(1) , -- I/U/D
       @pMainCompNo INT ,
-	  @pNonceToken VARCHAR(64), 
-	  @pReturnResultSet CHAR(1) = 'N',
-      @pStrCounterId BIGINT OUTPUT,
-	  @pErrCode INT = 0 OUTPUT,
+      @pNonceToken VARCHAR(64) ,
+      @pReturnResultSet CHAR(1) = 'N' ,
+      @pStrCounterId BIGINT OUTPUT ,
+      @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) = '' OUTPUT   
 	)
 AS
     BEGIN
         SET NOCOUNT ON;
 
-		--SELECT * FROM [mServiceCounter]
+	   --SELECT * FROM [mServiceCounter]
 
-	    DECLARE @sThisTableName VARCHAR(50) = 'mServiceCounter' , -- For RowID
+        DECLARE @sThisTableName VARCHAR(50) = 'mServiceCounter' , -- For RowID
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
@@ -25,7 +25,7 @@ AS
 	        
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );
 
-		SET @sBeginTranCount = @@trancount;	        
+        SET @sBeginTranCount = @@trancount;	        
         
         SELECT  @pErrCode = 0 ,
                 @pErrMsg = '';
@@ -50,6 +50,8 @@ AS
 				wRemark NVARCHAR(1000) ,
 				wStatus VARCHAR(20) ,
 				wSeqNo INT,
+				wStoreAgentCodeIn VARCHAR(14) ,
+				wHandlingFee NUMERIC(18, 4) ,
 				wUpdBy BIGINT ,
 				wUpdDt DATETIME2(7)
 			);
@@ -58,7 +60,7 @@ AS
 	     --getting mSysTable value
 	     --getting currency, period, mCompany ...
 	            
- 	     BEGIN TRY
+        BEGIN TRY
 		    -- Try to make the transaction scope as small as possible to reduce locking
 	
             IF @sBeginTranCount = 0
@@ -75,8 +77,7 @@ AS
                     FROM    #sDataSet_SetServiceCounter;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @pStrCounterId OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @pStrCounterId OUTPUT;
 					
                             UPDATE  #sDataSet_SetServiceCounter
                             SET     RowID = @pStrCounterId
@@ -86,39 +87,41 @@ AS
 				
 				-- MAIN Logic here, example here is inserting dataset to eIOUPenalty
                     INSERT  INTO dbo.[mServiceCounter]
-                            (
-								[RowID] ,
-								[wCode] ,
-								[wName] ,
-								[wSmsRoomID] ,
-								[wRollexCompNo] ,
-								[wRegion] ,
-								[wDefaultHotelCode] ,
-								[wCurrCode] ,
-								[wRemark] ,
-								[wStatus] ,
-								[wSeqNo] ,
-								[wCrtBy] ,
-								[wCrtDt] ,
-								[wUpdBy] ,
-								[wUpdDt] 
+                            ( [RowID] ,
+                              [wCode] ,
+                              [wName] ,
+                              [wSmsRoomID] ,
+                              [wRollexCompNo] ,
+                              [wRegion] ,
+                              [wDefaultHotelCode] ,
+                              [wCurrCode] ,
+                              [wRemark] ,
+                              [wStatus] ,
+                              [wSeqNo] ,
+						[wStoreAgentCodeIn],
+						[wHandlingFee],
+                              [wCrtBy] ,
+                              [wCrtDt] ,
+                              [wUpdBy] ,
+                              [wUpdDt] 
 							)
-                            SELECT
-	            	                s.RowID ,
-									s.wCode ,
-									s.wName ,
-									s.wSmsRoomID ,
-									s.wRollexCompNo ,
-									s.wRegion ,
-									s.wDefaultHotelCode ,
-									s.wCurrCode ,
-									s.wRemark ,
-									s.wStatus ,
-									s.wSeqNo ,
-									s.wUpdBy ,
-									dbo.fnUTC8Now(),
-									s.wUpdBy ,
-									dbo.fnUTC8Now()
+                            SELECT  s.RowID ,
+                                    s.wCode ,
+                                    s.wName ,
+                                    s.wSmsRoomID ,
+                                    s.wRollexCompNo ,
+                                    s.wRegion ,
+                                    s.wDefaultHotelCode ,
+                                    s.wCurrCode ,
+                                    s.wRemark ,
+                                    s.wStatus ,
+                                    s.wSeqNo ,
+							 s.wStoreAgentCodeIn ,
+							 s.wHandlingFee ,
+                                    s.wUpdBy ,
+                                    dbo.fnUTC8Now() ,
+                                    s.wUpdBy ,
+                                    dbo.fnUTC8Now()
                             FROM    #sDataSet_SetServiceCounter s;
 
 
@@ -128,29 +131,37 @@ AS
                     BEGIN
                         UPDATE  msc
                         SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
-								msc.wCode = tmp.wCode ,
-								msc.wName = tmp.wName ,
-								msc.wSmsRoomID= tmp.wSmsRoomID ,
-								msc.wRollexCompNo= tmp.wRollexCompNo ,
-								msc.wRegion= tmp.wRegion ,
-								msc.wDefaultHotelCode= tmp.wDefaultHotelCode ,
-								msc.wCurrCode= tmp.wCurrCode ,
-								msc.wRemark= tmp.wRemark ,
-								msc.wStatus= tmp.wStatus ,
-								msc.wSeqNo= tmp.wSeqNo ,
+                                msc.wCode = tmp.wCode ,
+                                msc.wName = tmp.wName ,
+                                msc.wSmsRoomID = tmp.wSmsRoomID ,
+                                msc.wRollexCompNo = tmp.wRollexCompNo ,
+                                msc.wRegion = tmp.wRegion ,
+                                msc.wDefaultHotelCode = tmp.wDefaultHotelCode ,
+                                msc.wCurrCode = tmp.wCurrCode ,
+                                msc.wRemark = tmp.wRemark ,
+                                msc.wStatus = tmp.wStatus ,
+                                msc.wSeqNo = tmp.wSeqNo ,
+						  msc.wStoreAgentCodeIn = tmp.wStoreAgentCodeIn ,
+						  msc.wHandlingFee = tmp.wHandlingFee ,
                                 msc.wUpdBy = tmp.wUpdBy ,
                                 msc.wUpdDt = dbo.fnUTC8Now()
                         FROM    dbo.mServiceCounter AS msc
                                 INNER JOIN #sDataSet_SetServiceCounter tmp ON msc.RowID = tmp.RowID
                         WHERE   msc.RowID = tmp.RowID;
 
-						set @pStrCounterId = (Select Top 1 RowID From #sDataSet_SetServiceCounter);
+                        SET @pStrCounterId = ( SELECT TOP 1
+                                                        RowID
+                                               FROM     #sDataSet_SetServiceCounter
+                                             );
                     END;
                 ELSE
                     IF @pActionType = 'D'
                         BEGIN                          
 							
-							set @pStrCounterId = (Select Top 1 RowID From #sDataSet_SetServiceCounter);
+                            SET @pStrCounterId = ( SELECT TOP 1
+                                                            RowID
+                                                   FROM     #sDataSet_SetServiceCounter
+                                                 );
 
 							--EXEC [spa].[SetServiceCounterContact] @pXML,@pActionType,@pMainCompNo, @pStrCounterId, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
 
@@ -162,15 +173,15 @@ AS
        --                             FROM     );
 	   
                      					
-                           UPDATE dbo.mServiceCounter
-								SET 
-								wStatus='T',
-								wUpdDt = dbo.fnUTC8Now()
-								WHERE   RowID IN (SELECT RowID FROM #sDataSet_SetServiceCounter );
+                            UPDATE  dbo.mServiceCounter
+                            SET     wStatus = 'T' ,
+                                    wUpdDt = dbo.fnUTC8Now()
+                            WHERE   RowID IN ( SELECT   RowID
+                                               FROM     #sDataSet_SetServiceCounter );
 
                         END;
           
-          IF @sBeginTranCount = 0
+            IF @sBeginTranCount = 0
                 AND @@trancount > 0
                 BEGIN
                     COMMIT;		
@@ -181,7 +192,7 @@ AS
                 SELECT  RowID
                 FROM    #sDataSet_SetServiceCounter;
          			
-            RETURN ;
+            RETURN;
         END TRY
         BEGIN CATCH
             DECLARE @sErrorNum INT ,
@@ -200,8 +211,7 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -213,14 +223,13 @@ AS
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
   
 	
         EXEC sp_xml_removedocument @sDocHandle;
 
-		IF OBJECT_ID('tempdb..#sDataSet_SetServiceCounter') IS NOT NULL
-			DROP TABLE #sDataSet_SetServiceCounter
+        IF OBJECT_ID('tempdb..#sDataSet_SetServiceCounter') IS NOT NULL
+            DROP TABLE #sDataSet_SetServiceCounter
 		
     END;

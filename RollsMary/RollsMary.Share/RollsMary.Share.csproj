@@ -753,6 +753,7 @@
     <Compile Include="Models\SMS\SetSMSPreviewModel.cs" />
     <Compile Include="Models\SMS\SMSAgentAuthModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowModel.cs" />
+    <Compile Include="Models\SMS\SMSAgentFollowUpdModel.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeUpNoticeModel.cs" />
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />
@@ -1004,6 +1005,8 @@
     <Resource Include="Resources\Images\Marketing\fa_map_marker.png" />
     <Resource Include="Resources\Images\Marketing\icon_md_info.png" />
     <Resource Include="Resources\Images\Marketing\icon_md_phone.png" />
+    <Resource Include="Resources\Images\Marketing\icon_md_clock_dtl.png" />
+    <Resource Include="Resources\Images\Marketing\icon_md_waring_dtl.png" />
     <Resource Include="Resources\Fonts\fre3of9x.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -1316,6 +1319,9 @@
   <ItemGroup>
     <Resource Include="Resources\Images\icon_activephoto.png" />
     <Resource Include="Resources\Images\icon_disactivephoto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\iconContact.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

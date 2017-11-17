@@ -7,5 +7,7 @@ namespace CRM.Data.RequestModels.Inventory {
     public class SetStockAdjustmentDtlRt : BaseListRt {
         [DataMember]
         public List<GetStockAdjustmentDtlResult> pLst { get; set; }
+        [DataMember]
+        public string pIsUnitTest { get; set; }
     }
 }

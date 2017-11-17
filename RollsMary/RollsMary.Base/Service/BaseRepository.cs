@@ -1966,7 +1966,29 @@ namespace RollsMary.Base.Service {
             return _rp;
         }
 
+        public async Task<GetMDTeamContactRp> GetMDTeamContact(GetMDTeamContactRt pRt) {
+            GetMDTeamContactRp _rp = new GetMDTeamContactRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDTeamContactAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
 
+        public async Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt) {
+            GetMDBossPhoto_ByAgentCodeInRp _rtn = new GetMDBossPhoto_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDBossPhoto_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
     }
 }

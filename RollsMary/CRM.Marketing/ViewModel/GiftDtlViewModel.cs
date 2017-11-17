@@ -1,8 +1,8 @@
 ﻿using CRM.Marketing.MarketingService;
 using CRM.Marketing.Service;
+using CRM.Share.Global.Constants;
 using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
-using CRM.Share.Global.Constants;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -16,7 +16,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Threading.Tasks;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -211,7 +210,7 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-      
+
         private bool __IsEnableReasonCd = true;
         public bool IsEnableReasonCd {
             get { return this.__IsEnableReasonCd; }
@@ -815,8 +814,8 @@ namespace CRM.Marketing.ViewModel {
             LoadDepartment();
             LoadGiftType();
 
-           // List<Task> _taskList = new List<Task>();
-           // _taskList.Add(Task.Factory.StartNew(() => LoadDropDownData()));
+            // List<Task> _taskList = new List<Task>();
+            // _taskList.Add(Task.Factory.StartNew(() => LoadDropDownData()));
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 IsVisAddMode = Visibility.Visible;
@@ -846,7 +845,7 @@ namespace CRM.Marketing.ViewModel {
                     wSubType = string.Empty,
                     wReasonCd = string.Empty,
                     wIsReceived = 'N'
-                };               
+                };
                 IsEnableReasonCd = true;
                 UcDateVM.wDate = DateTime.Now;
 
@@ -950,7 +949,7 @@ namespace CRM.Marketing.ViewModel {
 
                 GiftResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
                 GiftResultData.wUpdBy = base.UpdateUserRid ?? 0;
-                GiftResultData.wUpdDt = Utils.Now;             
+                GiftResultData.wUpdDt = Utils.Now;
                 GiftResultData.wIsReceived = IsReceived ? 'Y' : 'N';
 
 
@@ -993,7 +992,9 @@ namespace CRM.Marketing.ViewModel {
             if (_u.msg == "OK") {
                 GiftResultData = _u.wLst;
                 //UcUserVM.SetUsrData(__giftResultData.wReqStaffRid);
+                UcAgentVM.IncludeTerminate = "Y";
                 UcAgentVM.wAgentCodeIn = GiftResultData.wReqAgentCodeIn;
+                UcAgentVM.IncludeTerminate = string.Empty;
                 // UcCompanyVM.wCompNo = GiftResultData.wCompNo;
                 // UcCompanyVM.wCageCodeIn = GiftResultData.wCageCodeIn;
                 UcDateVM.wDate = GiftResultData.wDate;
@@ -1090,7 +1091,7 @@ namespace CRM.Marketing.ViewModel {
         }
 
         private void LoadDropDownData() {
-            
+
         }
 
         #endregion

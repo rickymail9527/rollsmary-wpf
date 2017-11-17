@@ -32,7 +32,7 @@
             </StackPanel>
 
             <StackPanel Orientation="Horizontal"  Margin="0,0,0,5" IsEnabled="True"
-                        Visibility="{Binding IsEastBetNewFlow, ConverterParameter='N', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                        Visibility="{Binding ShowNewFlow, ConverterParameter='N', Converter={converter:ComparisonConverter CompareType=Contains}}">
                 <TextBlock x:Name="lblProportion" Text="{x:Static lang:Lang.txtProportion}" Style="{StaticResource LabelStyle}" />
                 <TextBlock Text="{Binding wTelbBplayRatioStr}" Style="{StaticResource LabelStyle}" />
                 <!--<ComboBox ItemsSource="{x:Static opt:TelbBPlayRatioOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="KeyID" SelectedValue="{Binding wTelbBplayRatio, Mode=TwoWay}"  Width="150" Margin="0,0,0,0" IsEnabled="False"/>-->
@@ -52,10 +52,11 @@
                 <TextBlock x:Name="lblChipCode" Text="{x:Static lang:Lang.wChipCode}" Style="{StaticResource LabelStyle}" />
                 <ComboBox ItemsSource="{Binding ChipTypeLst}" SelectedValue="{Binding wChipCode}" DisplayMemberPath="Title" 
                                                 SelectedValuePath="Key" Name="ChipCodeLst" MinWidth="100"
-                               Margin="5,0,5,0" IsEnabled="False"/>
+                               Margin="5,0,5,0" IsEnabled="False"
+                          />
             </StackPanel>
 
-            <StackPanel Orientation="Horizontal"  Margin="0,0,0,5" IsEnabled="True" Visibility="{Binding IsEastBetNewFlow, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}">
+            <StackPanel Orientation="Horizontal"  Margin="0,0,0,5" IsEnabled="True" Visibility="{Binding ShowNewFlow, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}">
                 <TextBlock Text="{x:Static lang:Lang.txtCapitalType}" Style="{StaticResource LabelStyle}" />
                 <ComboBox ItemsSource="{Binding CapitalTypeLst}" SelectedValue="{Binding wCapitalType}" DisplayMemberPath="Title" 
                                                 SelectedValuePath="Key" MinWidth="100"
@@ -79,12 +80,12 @@
                     </i:Interaction.Behaviors>
                 </TextBox>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsEastBetNewFlow, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding ShowNewFlow, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}">
                 <TextBlock Text="{x:Static lang:Lang.wBPlayRatio}" Style="{StaticResource LabelStyle}"/>
                 <b:TextBoxEx Text="{Binding wRatio, TargetNullValue='', Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
                                                                      IsEnabled="{Binding wIsEnabledBPlay}"/>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsEastBetNewFlow, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding ShowNewFlow, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}">
                 <TextBlock Text="{x:Static lang:Lang.wMaxIOUHoldAmt}" Style="{StaticResource LabelStyle}"/>
                 <TextBox Width="100" Text="{Binding wMaxIOUHoldAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                              sc:TextBoxMaskBehavior.MinimumValue="00001" PreviewTextInput="NumberValidationTextBox" IsEnabled="{Binding wEnbleRollAmount}" FontSize="16" 

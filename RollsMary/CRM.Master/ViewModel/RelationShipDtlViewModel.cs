@@ -177,8 +177,9 @@ namespace CRM.Master.ViewModel {
                     PersonRelationshipResultData.wRelatedPersonCName = _personRelationshipResult.wRelatedPersonCName;
                     PersonRelationshipResultData.wAgentCodeIn = _personRelationshipResult.wAgentCodeIn;
                     PersonRelationshipResultData.wRefRID = _personRelationshipResult.wRefRID;
+                    UcAgentVM.IncludeTerminate = "Y";
                     UcAgentVM.wAgentCodeIn = PersonRelationshipResultData.wAgentCodeIn;
-
+                    UcAgentVM.IncludeTerminate = string.Empty;
 
                     if (!string.IsNullOrEmpty(_personRelationshipResult.wRelatedPersonCName) || _personRelationshipResult.wRelatedPersonCName.Trim() == "") {
                         cmbRelatedClientNameText = _personRelationshipResult.wRelatedPersonCName;

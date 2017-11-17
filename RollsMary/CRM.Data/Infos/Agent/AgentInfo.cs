@@ -80,12 +80,12 @@ namespace CRM.Data.Infos.Agent {
         }
 
 
-        public List<GetAccountRelationshipAnalysisResult> GetAccountRelationshipAnalysis(GetAccountRelationshipAnalysisRt pRt, ref string pMsg) {
-            List<GetAccountRelationshipAnalysisResult> _rtnList = null;
+        public List<GetAccountRelationshipAnalysisLstResult> GetAccountRelationshipAnalysisLst(GetAccountRelationshipAnalysisLstRt pRt, ref string pMsg) {
+            List<GetAccountRelationshipAnalysisLstResult> _rtnList = null;
             try {
                 using (AgentDataContext _dc = new AgentDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAccountRelationshipAnalysis(pRt.pStatus, pRt.bPageSize, pRt.bPageNum, pRt.pAccount, pRt.pAccountId, pRt.pAccountCreatedDate, pRt.pAgentCode_Old, pRt.pLevel, pRt.pAccountType, pRt.pAccountCategory, pRt.pCreatedAccountLocation, pRt.pUplineAgent).ToList();
+                    _rtnList = _dc.GetAccountRelationshipAnalysisLst(pRt.pAgentCodeIn, pRt.pAgentLevel, pRt.pLvlAgentCodeIn, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

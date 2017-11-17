@@ -125,6 +125,22 @@ AS
                 RETURN;
             END;
 
+			-- 如果訂單的入住、退房日期被其它用戶修改，不能再保存此單，必須退出后重新操作，否則會導致其他用戶的修改數據被舊數據覆蓋
+			IF  @pActionType = 'I' AND EXISTS (SELECT 1 FROM dbo.eBookingRoom WHERE RowID = @oldRoomBookingRid AND wStatus = 'A' AND (wStartDate != @startDate OR wEndtDate != @endDate)) 
+			BEGIN	 
+                DECLARE @sUpdUsrName NVARCHAR(100),
+						@sBookingDt NVARCHAR(100);
+				SELECT
+					@sUpdUsrName = CONCAT(N'【',u.wCName, '(', u.wUsrId ,')', N'】'),
+					@sBookingDt = CONCAT(N'【', FORMAT(br.wStartDate, 'yyyy-MM-dd'), N'至', FORMAT(br.wEndtDate, 'yyyy-MM-dd'), N'】')
+				FROM  dbo.eBookingRoom AS br
+				INNER JOIN RollsMary.dbo.mUsr AS u ON u.RowID = br.wUpdBy
+				WHERE br.RowID = @oldRoomBookingRid AND br.wStatus = 'A';
+
+				SET @pErrMsg = CONCAT(N'保存失敗！訂單【入住日期】已被', @sUpdUsrName, N'修改為', @sBookingDt,N', 請退出後重新操作.');
+                RETURN;
+            END;
+
 			IF @sBeginTranCount = 0
             BEGIN
                 BEGIN TRAN;
@@ -134,8 +150,141 @@ AS
             IF @pXMLBooking IS NOT NULL
                 EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 			
+			IF @pActionType = 'I' OR ( @pActionType = 'U' AND EXISTS (SELECT 1 FROM (SELECT TOP 1 * FROM eHotelChange WHERE wRoomBookingRid = @oldRoomBookingRid ORDER BY wCrtDt DESC) hc INNER JOIN #DataSet_HotelChange tmp ON tmp.RowID = hc.RowID ))
+            BEGIN         			   
+			   DECLARE @sBookingRoomRid BIGINT;
+			   DECLARE @sSeqNo INT;
+               SELECT @sBookingRoomRid =wBookingRid FROM dbo.eBookingRoom WHERE RowID = @oldRoomBookingRid
+			   DECLARE @sXMLBookingRoom XML;			                   
+			   SET @sXMLBookingRoom=(
+			        SELECT  eRoom.RowID,
+							eRoom.wBookingType,
+							eRoom.GUID,
+					        eHotelChange.wReqCounterRid ,
+                            eHotelChange.wDebitCounterRid,
+                            eRoom.wReqAgentCodeIn ,
+                            eRoom.wDebitAgentCodeIn ,
+                            eHotelChange.wReqCustomerRid ,
+                            eHotelChange.wDebitCustomerRid ,
+                            eHotelChange.wReqDepartment,
+                            eHotelChange.wReqUserRid ,
+                            eHotelChange.wAsstBooker ,
+                            eHotelChange.wAssBookerTel,
+                            eHotelChange.wApprovalAgentCodeIn,
+							eRoom.wDebitDt,   
+                            eRoom.wExpDt,
+                            eRoom.wCancelDebitDt,
+                            eRoom.wCancelReasonCd,
+                            eRoom.wOtherReason,
+                            eRoom.wCancelBy ,
+                            eRoom.wCancelDt,
+                            eHotelChange.wUpdBy ,
+                            eHotelChange.wUpdDt ,
+							eRoom.wTravePkgRid ,
+						    eRoom.wUseTravelPkg,
+                            eRoom.wEventCodeRid ,
+						    eRoom.wGiftReasonCd ,                        
+                            eHotelChange.wAsstBookerEmail ,
+                            eHotelChange.wDeptFollwedCd ,
+                            eHotelChange.wStaffFollwedRid ,
+                            eHotelChange.wStaffTelephone ,
+                            eHotelChange.wOwnerAuthTelephone ,
+                            eHotelChange.wDepositAmt													
+					FROM dbo.eBooking eRoom,dbo.eBooking eHotelChange 
+					WHERE eRoom.RowID=@sBookingRoomRid AND eHotelChange.RowID=@pBookingRid AND eRoom.wBookingType='ROOM' AND eHotelChange.wBookingType='CHANGEHOTEL' 
+					FOR XML RAW('SetBookingResult'), ROOT('DataSet')
+			   );
+			   IF @sXMLBookingRoom IS NOT NULL			   
+			      EXEC [spa].[SetBooking] @sXMLBookingRoom, 'U', @pMainCompNo, @pNonceToken, 'N', @sBookingRoomRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+			   DECLARE @sXMLRoomDetails XML;
+			   SET @sXMLRoomDetails=(
+					SELECT eRoomDetails.RowID,
+						eRoomDetails.wBookingRid,
+						eRoomDetails.wHotelBookingRid,		
+						eRoomDetails.wRequestRid,		
+						eRoomDetails.wHotelRid,		
+						eRoomDetails.wHotelRoomRid,
+						eRoomDetails.wCounterRid,
+						eRoomDetails.wTravelAgencyRid,			
+						eHotelChange.wOrderNo,		
+						eRoomDetails.wBedType,		
+						eRoomDetails.wStartDate,		
+						eRoomDetails.wEndtDate,		
+						eRoomDetails.wDayOfStay,		
+						eRoomDetails.wPaymentMethod,		
+						eRoomDetails.wReceiptNo,		
+						eRoomDetails.wVoucherNo,		
+						eRoomDetails.wConfirmationNo,		
+						eHotelChange.wCashReceiptNo,		
+						eRoomDetails.wCashTransferReceiptNo,		
+						eRoomDetails.wGetKeyMethod,		
+						eRoomDetails.wCurrCode,		
+						eRoomDetails.wUseMemberCard,		
+						eRoomDetails.wIncludeBreakfast,		
+						eRoomDetails.wUseExtraAllotment,		
+						eRoomDetails.wUseUpAllotment,		
+						eRoomDetails.wTotalAmount,		
+						eRoomDetails.wAdditionalFee,
+						eRoomDetails.wActualTotalAmount,		
+						eRoomDetails.wTotalCost,		
+						eRoomDetails.wRoomNo,		
+						eRoomDetails.wGetKeyPasscode,		
+						eRoomDetails.wHasStaffGetKey,		
+						eRoomDetails.wHasClientGetKey,		
+						eRoomDetails.wReGetKeyDate,		
+						eRoomDetails.wSmsCount,		
+						eRoomDetails.wIsConsigned,		
+						eRoomDetails.wSameFloor,		
+						eRoomDetails.wRoomExpenseState,		
+						eRoomDetails.wCallCustomer,		
+						eRoomDetails.wQuickCollectKey,		
+						eRoomDetails.wIsCleaning,		
+						eRoomDetails.wWarmReminderSMS,		
+						eRoomDetails.wNoteRemark,		
+						eRoomDetails.wIsConnectedRoom,		
+						eRoomDetails.wRemark,
+						eRoomDetails.wCheckoutRemarks,		
+						eRoomDetails.wCrtDt,		
+						eRoomDetails.wCrtBy,		
+						eHotelChange.wUpdDt,		
+						eHotelChange.wUpdBy,		
+						eRoomDetails.wRoomSMSSent,		
+						eRoomDetails.wDisplayAgencyHotel,		
+						eRoomDetails.wUseAgencyAllotment,		
+						eRoomDetails.wAllotmentGroupRid ,		
+						eRoomDetails.wBookingStatus ,
+						eRoomDetails.wUnqualifiedRid ,
+						eRoomDetails.wCancelDebitDt ,
+						eRoomDetails.wCancelReasonCd ,
+						eRoomDetails.wCancelBy ,
+						eRoomDetails.wCancelDt ,
+						eRoomDetails.wReqCounterRid	,
+						eRoomDetails.wAsstBooker,	
+						eRoomDetails.wAssBookerTel,	
+						eRoomDetails.wReqDepartment	,	
+						eRoomDetails.wReqUserRid,
+						eRoomDetails.wApprovalAgentCodeIn,
+						eRoomDetails.wOtherReason ,
+						eRoomDetails.wUseTravelPkg ,
+						eRoomDetails.wTravelPkgRid ,
+						eRoomDetails.wEventCodeRid ,
+						eRoomDetails.wAsstBookerEmail ,
+						eRoomDetails.wDeptFollwedCd ,
+						eRoomDetails.wStaffFollwedRid ,
+						eRoomDetails.wStaffTelephone ,
+						eRoomDetails.wOwnerAuthTelephone,
+						eRoomDetails.wDebitCounterRid  
+					FROM dbo.eBookingRoom eRoomDetails, #DataSet_HotelChange eHotelChange  
+					WHERE eRoomDetails.RowID=@oldRoomBookingRid AND eHotelChange.wRoomBookingRid=eRoomDetails.RowID  
+					FOR XML RAW('Record'), ROOT('DataSet')
+			   );
+			   IF @sXMLRoomDetails IS NOT NULL
+			      EXEC [spa].[SetRoomBookingDetails] @sXMLRoomDetails, 'U', @pMainCompNo, @pNonceToken, 'N', @pBookingRid,@sBookingRoomRid OUTPUT, @sSeqNo OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+            END;
+
             EXEC [spa].[SetHotelChange] @pXML, @pMainCompNo, 0, @pNonceToken, 'Y', @pBookingRid, @pErrCode OUT, @pErrMsg OUT;
-            EXEC [spa].[SetBookingRoomByHotelChange] @pXML, @pActionType, @pMainCompNo, @pErrCode OUT, @pErrMsg OUT;
+			IF ISNULL(@pActionType, '') = 'I' -- update【更改入住日期】，不可修改房間資料
+				EXEC [spa].[SetBookingRoomByHotelChange] @pXML, @pActionType, @pMainCompNo, @pErrCode OUT, @pErrMsg OUT;
 
 			SET @pActionType = 'I';
             IF @pIsUpdateChangeCheckIn = 1
@@ -152,18 +301,18 @@ AS
                         SET @pActionType = 'U';
                     ELSE
                         SET @pActionType = 'I';
-			--set activity log
+					--set activity log
                     IF @pBookingRoomRowId > 0
                         BEGIN
                             SET @pActionType = 'I';
                             IF @action <> 'CL'
                                 EXEC [spa].[SetHotelCheckIn] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'Y', 'N', @pBookingRoomRowId, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 
-				--Add addional expenses
+							--Add addional expenses
                             EXEC [spa].[SetAdditionaExpensesFromChangeCheckInDate] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @oldRoomBookingRid, @pBookingRoomRowId, @updatedBy, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-				--Add Client details
+							--Add Client details
                             EXEC [spa].[SetClientDetailsFromChangeCheckInDate] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @oldRoomBookingRid, @pBookingRoomRowId, @updatedBy, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-				--- Add related document
+							--Add related document
                             EXEC [CRM_Doc].[spa].[SetRelatedDocumentFromChangeCheckIn] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @oldRoomBookingRid, @pBookingRoomRowId, @updatedBy, @pErrCode OUTPUT, @pErrMsg OUTPUT;
                         END;
                     ELSE
@@ -183,6 +332,20 @@ AS
 					END
 				END
 
+				-- 【Calendar】 --> 【Mary】
+				-- @pBookingRid 是 eHotelChange.wBookingRid，不是eBookingRoom.wBookingRid，需要另行獲取
+				IF @action <> 'CL' BEGIN
+					DECLARE @sBookingRid BIGINT; -- 房間預訂eBooking.RowId
+					
+					SELECT TOP(1) @sBookingRid = br.wBookingRid
+					FROM dbo.eHotelChange AS hc
+					INNER JOIN dbo.eBookingRoom AS br ON br.RowID = hc.wRoomBookingRid
+					WHERE @pBookingRid = hc.wBookingRid AND br.wBookingStatus IN ('C', 'CI', 'CO', 'RF') AND br.wStatus = 'A'
+
+					IF @sBookingRid IS NOT NULL AND @sBookingRid > 0
+						EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sBookingRid, @pBookingType = 'ROOM';
+				END
+
 	--EXEC [spa].[SetActivityLog] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pHotelChangeRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 	
 
 	--小單改變不影響大單改變，故注釋掉
@@ -198,35 +361,38 @@ AS
 	--END
 
 		-- Need to call below procedue to update amount in rolls mary
-
-		/*EXEC PROCEDURE [apiSet].[CRM_SetExpTran]
-         @pRowID			BIGINT,				-- ACS RowID
-         @pCRMRefSysId		VARCHAR(40),		-- CRM Record ID
-         @pCompNo			INT,
-         @pAgentCodeIn		VARCHAR(14),
-         @pCustName			NVARCHAR(30),
-         @pExpenseDateTime	DATETIME2(7),
-         @pInvoiceDatetime	DATETIME2(7),
-         @pExpType			VARCHAR(2),
-         @pRoomNo			VARCHAR(200),
-         @pUnit				INT,
-		 @pPrice			NUMERIC(18,4),
-         @pExpDesc			NVARCHAR(200),
-		 @pAmount			NUMERIC(18,4),
-         @pAmountActual_CRM	NUMERIC(18,4),		-- CRM Actual expense Amount
-         @pVoucherNo		NVARCHAR(400),
-         @pCardNo			VARCHAR(100),
-         @pExtUpdBy			NVARCHAR(50),
-         @pRemark			NVARCHAR(500),
-		 @pAuthorizerName	NVARCHAR(200)='',
-		 @pAcsId_In			bigint OUTPUT,		-- return ACS Rowid
-	     @pErrCode_In		INT = 0 OUTPUT,
-	     @pErrMsg_In		NVARCHAR(200) OUTPUT
-		 */	
+				
             SET @recordCount = 1;
-	--END
-            IF @sBeginTranCount = 0
-                AND @@trancount > 0
+
+			-- Update RollsMary.dbo.eExpTran 中的 remark.
+			DECLARE @vXMLUpdExp NVARCHAR(MAX) = '' ,
+						@vErrCode INT = 0 ,
+						@vErrMsg NVARCHAR(MAX);
+
+			SET @vXMLUpdExp = (SELECT e.* 
+					FROM RollsMary.dbo.eExpTran AS e 
+							INNER JOIN dbo.eHotelChange AS hc ON e.wBookingActionRid = hc.RowID AND e.wRefRid = hc.wRoomBookingRid
+							INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID
+							INNER JOIN dbo.eBookingHotel bh ON br.wHotelBookingRid = bh.RowID AND bh.wBookingRid = e.wBookingRid
+						WHERE e.wExpGroup = 'RCRM' AND e.wExpType = 'I' AND e.wDeductType = 'DC' AND e.wIsDeposit <> 'Y' AND hc.wRoomBookingRid = @pBookingRoomRowId
+				FOR XML RAW('Record') , ROOT('DataSet'));
+
+			IF @vXMLUpdExp != ''
+			BEGIN
+				EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+					@pActionType = 'U', -- char(1)
+					@pMainCompNo = @pMainCompNo, -- int
+					@pNonceToken = @pNonceToken, -- varchar(64)
+					@pErrCode = @vErrCode OUTPUT, -- int
+					@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+				IF @vErrCode != 0
+					BEGIN
+						SET @pErrMsg = @vErrMsg;
+						THROW 50001, @pErrMsg, 1;
+					END;
+			END;
+
+            IF @sBeginTranCount = 0 AND @@trancount > 0
                 BEGIN
                     COMMIT;		
                 END;

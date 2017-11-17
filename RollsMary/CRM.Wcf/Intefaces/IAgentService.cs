@@ -38,8 +38,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountRelationshipAnalysis")]
-        GetAccountRelationshipAnalysisRp GetAccountRelationshipAnalysis(GetAccountRelationshipAnalysisRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountRelationshipAnalysisLst")]
+        GetAccountRelationshipAnalysisLstRp GetAccountRelationshipAnalysisLst(GetAccountRelationshipAnalysisLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

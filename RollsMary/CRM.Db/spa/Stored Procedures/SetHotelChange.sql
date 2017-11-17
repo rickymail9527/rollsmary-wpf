@@ -272,7 +272,7 @@ AS
                             LEFT JOIN dbo.eBooking bChg ON tmp.wBookingRid = bChg.RowID
                                                            AND tmp.wBookingRid > 0
                             LEFT JOIN dbo.mServiceCounter sc ON sc.RowID = ISNULL(ISNULL(bChg.wDebitCounterRid, bRoom.wDebitCounterRid), b.wDebitCounterRid)
-                            LEFT JOIN RollsMary.dbo.mSettlePeriod sp ON wCompNo = sc.wRollexCompNo
+                            LEFT JOIN RollsMary.dbo.mSettlePeriod sp ON sp.wCompNo = sc.wRollexCompNo AND sp.wCageCodeIn = @sCageCodeIn
                                                                         AND CASE WHEN tmp.wAction = 'RF' THEN bChg.wCancelDebitDt
                                                                                  ELSE bChg.wDebitDt
                                                                             END BETWEEN sp.wStartDateTime
@@ -338,13 +338,13 @@ AS
                                                         wRoomDeptDt = NULL ,
                                                         wNight = tmp.wDayOfStay ,
                                                         wUnit = 1 ,
-                                                        wPrice = CASE WHEN br.wPaymentMethod IN ( 'DA', 'GC' ) THEN CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
+                                                        wPrice = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC' ) THEN CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
                                                                                                                          ELSE ISNULL(tmp.wAmountChange, 0)
                                                                                                                     END
                                                                       ELSE 0
                                                                  END ,
                                                         wRoomExpAmt = 0 ,
-                                                        wAmount = CASE WHEN br.wPaymentMethod IN ( 'DA', 'GC' ) THEN CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
+                                                        wAmount = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC' ) THEN CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
                                                                                                                           ELSE ISNULL(tmp.wAmountChange, 0)
                                                                                                                      END
                                                                        ELSE 0
@@ -374,7 +374,7 @@ AS
                                                         wForeignTranRefNo = '' ,
                                                         wFxRateHKD = 1 ,
                                                         wFxRateRMB = 1 ,
-                                                        wExpDesc = N'' ,
+                                                        wExpDesc = tmp.wPaymentMethod ,
                                                         wExtUpdBy = ISNULL(u.wCName, '') ,
                                                         wInvoiceDateTime_CRM = ISNULL(ISNULL(bChg.wExpDt, bRoom.wExpDt), b.wExpDt) ,
                                                         wAmountActual_CRM = CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
@@ -388,7 +388,10 @@ AS
                                                         wIsDeposit = 'N' ,
                                                         wIsDepositDone = 'N' ,
                                                         wProductCategory = '' ,
-                                                        wProductDetail = ''
+                                                        wProductDetail = '',
+														wBookingRid = b.RowID,
+														wBookingActionRid = tmp.RowID,
+														wBookingStatus = br.wBookingStatus
                                                FROM     #sDataSet_SetHotelChange tmp
                                                         LEFT JOIN dbo.eBookingRoom br ON tmp.wRoomBookingRid = br.RowID
                                                         LEFT JOIN dbo.eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
@@ -420,18 +423,12 @@ AS
 
                     IF @vXMLInsertExp != ''
                         BEGIN
-                            CREATE TABLE #vDummy ( RowID BIGINT );
-                            INSERT  INTO #vDummy
-                                    ( RowID
-                                    )
-                                    EXEC RollsMary.spa.SetExpTran @pXML = @vXMLInsertExp, -- xml
-                                        @pActionType = 'I', -- char(1)
-                                        @pMainCompNo = @pMainCompNo, -- int
-                                        @pNonceToken = @pNonceToken, -- varchar(64)
-                                        @pErrCode = @vErrCode OUTPUT, -- int
-                                        @pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)	
-
-                            DROP TABLE #vDummy;
+							EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+								@pActionType = 'I', -- char(1)
+								@pMainCompNo = @pMainCompNo, -- int
+								@pNonceToken = @pNonceToken, -- varchar(64)
+								@pErrCode = @vErrCode OUTPUT, -- int
+								@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
                             IF @vErrCode != 0
                                 BEGIN
                                     SET @pErrMsg = @vErrMsg;
@@ -460,7 +457,8 @@ AS
                                                              ELSE br.wBookingRid
                                                         END AS wRefTableRid ,
                                                         tmp.wAction AS wOriActionType ,
-                                                        b.wReqCounterRid AS wReqCounterRid ,
+                                                        --b.wReqCounterRid AS wReqCounterRid ,
+														b.wDebitCounterRid AS wReqCounterRid ,
                                                         sc.wRollexCompNo AS wCompNo ,
                                                         @sCageCodeIn AS wCageCodeIn ,
                                                         b.wReqDepartment AS wReqDeptCd ,
@@ -511,7 +509,6 @@ AS
                                                XML RAW('Record') ,
                                                    ROOT('DataSet')
                                              );
-                            SELECT  @sXMLeGift;					                     
                             EXEC spa.SetGift @sXMLeGift, -- xml
                                 @pMainCompNo, -- int
                                 @pTestMode = 0, -- int

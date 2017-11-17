@@ -3,6 +3,8 @@ using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Booking.View.UserControls;
+using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
@@ -557,6 +559,16 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private ICommand __openRelatedCashTransferCommand;
+        public ICommand OpenRelatedCashTransferCommand {
+            get {
+                if (__openRelatedCashTransferCommand == null) {
+                    __openRelatedCashTransferCommand = new RelayCommand(() => OpenRelatedCashTransfer());
+                }
+                return __openRelatedCashTransferCommand;
+            }
+        }
+
         private ICommand __removeVoucher;
         public ICommand removeVoucher {
             get {
@@ -791,8 +803,11 @@ namespace CRM.Booking.ViewModel {
 
                 if (PaymentMethod == "GC")
                     IsVisPaymentMethod_GC = Visibility.Visible;
+                else if (PaymentMethod == "DC")
+                    IsVisPaymentMethod_DC = Visibility.Visible;
                 else {
                     IsVisPaymentMethod_GC = Visibility.Collapsed;
+                    IsVisPaymentMethod_DC = Visibility.Collapsed;
                     ActionBookingShowTicketResultData.pBookingResult.wGiftReasonCd = "";
                 }
             }
@@ -983,6 +998,12 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => IsVisAddMode, ref __IsVisAddMode, value);
             }
+        }
+
+        private Visibility __isVisPaymentMethod_DC = Visibility.Collapsed;
+        public Visibility IsVisPaymentMethod_DC {
+            get { return __isVisPaymentMethod_DC; }
+            set { Set(() => IsVisPaymentMethod_DC, ref __isVisPaymentMethod_DC, value); }
         }
 
         private Visibility _isShowCopy;
@@ -1215,7 +1236,7 @@ namespace CRM.Booking.ViewModel {
                             #endregion Booking Related Expenses Transaction
 
                             UcCashTransferVM.BookingRid = BookingShowTicketResultData.wBookingRid;
-                            UcCashTransferVM.LoadData();
+                            await UcCashTransferVM.LoadData();
                         }
                     }
                     IsEnable = false;
@@ -1254,9 +1275,9 @@ namespace CRM.Booking.ViewModel {
                             foreach (GetShowTicketPriceByBookingShowIdResult item in tempActionBookingShowTicketResultDataCopy.pShowTicketPriceLstResult) {
                                 BookingShowTicketTemp _obj = new BookingShowTicketTemp(__repository);
                                 _obj.wRowID = 0;
-                                _obj.wQuantity = item.wQuantity == null ? 0 : Convert.ToInt32(item.wQuantity);
+                                _obj.wQuantity = item.wQuantity;
                                 _obj.wTicketType = item.wTicketType;
-                                _obj.wShowTicketPriceId = item.wShowTicketPriceRid == null ? 0 : Convert.ToInt64(item.wShowTicketPriceRid);
+                                _obj.wShowTicketPriceId = item.wShowTicketPriceRid;
                                 _obj.wCost = Convert.ToInt64(IsScalpedTicket ? item.wUpdatedCost : item.wCost);
                                 _obj.wAmount = Convert.ToInt64(IsScalpedTicket ? item.wUpdatedAmount : item.wAmount);
                                 _obj.IsInProgress = IsInProgress;
@@ -2087,7 +2108,7 @@ namespace CRM.Booking.ViewModel {
             UcBookingRelatedExpTranVM.LoadData();
             #endregion Booking Related Expenses Transaction
             UcCashTransferVM.BookingRid = _rp.wBookingRid;
-            UcCashTransferVM.LoadData();
+            await UcCashTransferVM.LoadData();
             LockUnLockFields(ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus);
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //Run_CloseCommand();
@@ -2190,13 +2211,14 @@ namespace CRM.Booking.ViewModel {
             SetAdditionalFee();
         }
 
-        private void AddCashTransfer() {
+        private async void AddCashTransfer() {
             if (BookingResultData != null && BookingResultData.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = BookingResultData.RowID;
-                UcCashTransferVM.LoadData();
+                await UcCashTransferVM.LoadData();
+                ActionBookingShowTicketResultData.pBookingShowTicketResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveFerryBookingFirst);
             }
@@ -2414,7 +2436,7 @@ namespace CRM.Booking.ViewModel {
             ModelBase _param = new ModelBase() { bRowID = _rec.RowID, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
             UcCashTransferVM.BookingRid = BookingShowTicketResultData.wBookingRid;
-            UcCashTransferVM.LoadData();
+            Task.Run(() => UcCashTransferVM.LoadData());
         }
 
         private void EnableShowTicketsFieldsForTravelPkg() {
@@ -2463,6 +2485,8 @@ namespace CRM.Booking.ViewModel {
         private void LoadBookingDetailData() {
             if (BookingResultData != null) {
                 UcStrCounterAndAccountVM.IsEditMode = true;
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
                 UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid, BookingResultData.wReqAgentCodeIn,
                     BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
@@ -2470,6 +2494,8 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
                     BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
 
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                 UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
                 UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;
                 if (ParamIn.bPageActionType != null && ParamIn.bPageActionType.Equals("ShowTicketTravelPackage")) {
@@ -3122,6 +3148,20 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private void OpenRelatedCashTransfer() {
+            if (BookingResultData != null && BookingResultData.RowID > 0) {
+                GetCashTransferByBookingResult _item = new GetCashTransferByBookingResult() { wOutAgentCodeIn = BookingResultData.wDebitAgentCodeIn, wCrtDt = BookingResultData.wDebitDt };
+                ModelBase _param = new ModelBase() { bData = _item, bFunctionCd = FunctionCd, bRowID = BookingResultData.RowID, bRefNo = "" };
+                CreatePopup(typeof(UcRelatedCashTransferView), "", _param, true);
+                if (ActionBookingShowTicketResultData.pBookingShowTicketResult != null && !string.IsNullOrEmpty(_param.bRefNo) && ActionBookingShowTicketResultData.pBookingShowTicketResult.wReceiptNo != _param.bRefNo)
+                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wReceiptNo = _param.bRefNo;
+                UcCashTransferVM.BookingRid = BookingResultData.RowID;
+                Task.Run(() => UcCashTransferVM.LoadData());
+            } else {
+                ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
+            }
+        }
+
         private void RemoveVoucher(object pRecord) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "VOUCHERLST");
@@ -3332,7 +3372,10 @@ namespace CRM.Booking.ViewModel {
             if (SelectedShow != null) {
                 GetShowTicketPriceByBookingShowIdRt pRt = new GetShowTicketPriceByBookingShowIdRt {
                     ShowId = Convert.ToInt64(SelectedShow.Key),
-                    BookingShowId = IsFirstLoad ? ActionBookingShowTicketResultData.pBookingShowTicketResult.RowID : 0
+                    //New --> 加載票務
+                    //Edit --> P狀態下加載最新票務
+                    //     --> 非P狀態下，加載已確認票務
+                    BookingShowId = (IsFirstLoad || (!string.IsNullOrWhiteSpace(__original_Status) && __original_Status != "P")) ? ActionBookingShowTicketResultData.pBookingShowTicketResult.RowID : 0
                 };
 
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowRid = Convert.ToInt64(SelectedShow.Key);
@@ -3355,13 +3398,13 @@ namespace CRM.Booking.ViewModel {
                     foreach (GetShowTicketPriceByBookingShowIdResult item in ActionBookingShowTicketResultData.pShowTicketPriceLstResult) {
                         BookingShowTicketTemp _obj = new BookingShowTicketTemp(__repository);
 
-                        _obj.wRowID = item.wBookingShowTicketRid.GetValueOrDefault(0);
-                        _obj.wQuantity = item.wQuantity.GetValueOrDefault(0);
+                        _obj.wRowID = item.wBookingShowTicketRid;
+                        _obj.wQuantity = item.wQuantity;
                         _obj.wTicketType = item.wTicketType;
-                        _obj.wShowTicketPriceId = item.wShowTicketPriceRid.GetValueOrDefault(0);
+                        _obj.wShowTicketPriceId = item.wShowTicketPriceRid;
                         _obj.wCost = IsScalpedTicket ? item.wUpdatedCost : item.wCost;
                         _obj.wAmount = IsScalpedTicket ? item.wUpdatedAmount : item.wAmount;
-                        _obj.wBookingShowId = item.wBookingShowRid.GetValueOrDefault(0);
+                        _obj.wBookingShowId = item.wBookingShowRid;
                         _obj.IsInProgress = IsInProgress;
                         _obj.IsScalpedTicket = IsScalpedTicket;
                         _obj.IsCostAndPriceEnable = IsScalpedTicket && IsInProgress;

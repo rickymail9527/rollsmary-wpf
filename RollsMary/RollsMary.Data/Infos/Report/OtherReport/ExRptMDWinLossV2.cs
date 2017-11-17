@@ -1,5 +1,6 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
@@ -16,6 +17,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         public ExRptMDWinLossV2(NameValueCollection valCollect) {
             __valCollect = valCollect;
             base.InitParam();
+        }
+
+        public class GetDtlTableColor {
+            public Color wColumnHeaderColor { get; set; }
+            public Color wRowColor { get; set; }
+            public Color wAnnualColor { get; set; }
+            public int wStarColumn { get; set; }
+            public int wEndColumn { get; set; }
         }
 
         public class GetMDWinDTLResult {
@@ -75,7 +84,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start Load File1");
                 __excel = ExcelFile.Load(_templatePath);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END Load File1");
-
+                ExcelFile __excel2 = ExcelFile.Load(_templatePath);
 
                 var _Task_WLInfo = Task.Run(() => _info.GetRptMDWinLossInfoV2(pAgentCodeIn, pShowSubLevel).ToList());
                 var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
@@ -83,7 +92,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
                 var _Task_MDLabel = Task.Run(() => _info.GetRptMDLabel(pAgentCodeIn).ToList());
                 var _Task_ContactCount = Task.Run(() => _info.GetAgentContactCount(pAgentCodeIn, "zh-tw").ToList());
-                var _Task_ContactDtl = Task.Run(() => _info.GetAgentContactDtl(pAgentCodeIn, 5).ToList());
+                var _Task_ContactDtl = Task.Run(() => _info.GetAgentContactDtl(pAgentCodeIn, 5, "zh-tw").ToList());
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start DB");
                 Task.WaitAll(_Task_WLInfo, _Task_Credit, _Task_MDDtl);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END DB");
@@ -106,8 +115,20 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END PHOTO");
                 StartYear = Convert.ToDateTime(LstMDInfo[0].wCreateDate.ToString()).Year;
 
+                if (__excel.Worksheets.Count >= 2) {
 
-                GenMDSheet(LstMDInfo, LstAgentCredit, LstMDDtl, LstAgentCreditPreset, LstAgentLabel, LstContactCount, LstContactDtl, wPhoto, wBossPhoto, StartYear, EndYear, __excel.Worksheets[0]);
+                    StartYear = Convert.ToDateTime(LstMDInfo[0].wCreateDate.ToString()).Year;
+
+
+                    var _Task_Sheet1 = Task.Run(() => GenMDSheet(LstMDInfo, LstAgentCredit, LstAgentCreditPreset, LstAgentLabel, LstContactCount, LstContactDtl, wPhoto, wBossPhoto, __excel.Worksheets[0]));
+                    var _Task_Sheet2 = Task.Run(() => GenMDSheet2(StartYear, EndYear, LstMDDtl, __excel2.Worksheets[1]));
+                    //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start Sheet");
+                    Task.WaitAll(_Task_Sheet1, _Task_Sheet2);
+                    //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END Sheet");
+                    __excel.Worksheets[1].Delete();
+                    __excel.Worksheets.AddCopy(__excel2.Worksheets[1].Name, __excel2.Worksheets[1]);
+
+                }
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END");
                 return ExportExcelStream(__excel);
             } catch (Exception ex) {
@@ -116,9 +137,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             return __streamArr;
         }
 
-        private void GenMDSheet(List<GetRptMDWinLossInfoV2Result> LstMDInfo, List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit, List<GetRptMDWinLossMthDtlResult> LstMDDtl,
+        private void GenMDSheet(List<GetRptMDWinLossInfoV2Result> LstMDInfo, List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit,
             List<GetAgentCreditPreset_AgentCodeInResult> LstAgentCreditPreset, List<GetRptMDLabelResult> LstAgentLabel, List<GetAgentContactCountResult> LstContactCount,
-            List<GetAgentContactDtlResult> LstContactDtl, MemoryStream wPhoto, MemoryStream wBossPhoto, int StartYear, int EndYear, ExcelWorksheet _ws) {
+            List<GetAgentContactDtlResult> LstContactDtl, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws) {
             //Default Width
             _ws.Columns[0].Width = 5500;
             _ws.Columns[1].Width = 5500;
@@ -127,15 +148,18 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[4].Width = 5500;
             _ws.Columns[5].Width = 5500;
             _ws.Columns[6].Width = 5500;
+            _ws.Columns[7].Width = 5500;
+            _ws.Columns[8].Width = 5500;
+            _ws.Columns[9].Width = 5500;
 
             //戶口
-            _ws.Cells["A1"].Value = Lang.typeAGENT_Core;
-            _ws.Cells["A2"].Value = Lang.txtNationBornFrom;
-            _ws.Cells["A3"].Value = Lang.global_txtBirthDay;
-            _ws.Cells["A4"].Value = Lang.txtAge;
-            _ws.Cells["A5"].Value = Lang.txtIDIssuedCountry2;
-            _ws.Cells["A6"].Value = Lang.wAgentCreateDate;
-            _ws.Cells["A7"].Value = Lang.global_txtChipTranTypeB;
+            _ws.Cells["A2"].Value = Lang.typeAGENT_Core;
+            _ws.Cells["A3"].Value = Lang.txtNationBornFrom;
+            _ws.Cells["A4"].Value = Lang.global_txtBirthDay;
+            _ws.Cells["A5"].Value = Lang.txtAge;
+            _ws.Cells["A6"].Value = Lang.txtIDIssuedCountry2;
+            _ws.Cells["A7"].Value = Lang.wAgentCreateDate;
+            _ws.Cells["A8"].Value = Lang.global_txtChipTranTypeB;
             _ws.Cells["A8"].Value = Lang.txtCRMTotalCredit;
             _ws.Cells["A9"].Value = Lang.global_txtIOUTran_SO;
             _ws.Cells["A10"].Value = Lang.wMthInterest;
@@ -143,28 +167,27 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["A12"].Value = Lang.txtTotalInterestM;
             _ws.Cells["A13"].Value = Lang.txtMDFollow;
             _ws.Cells["A14"].Value = Lang.wUpLineAgent;
-            _ws.Cells["E14"].Value = Lang.wUpLineAgentName;
-            _ws.Cells["A15"].Value = Lang.txtAgentCategories;
+            _ws.Cells["A15"].Value = Lang.wUpLineAgentName;
+            _ws.Cells["A16"].Value = Lang.txtAgentCategories;
 
-            _ws.Cells["C1"].Value = LstMDInfo[0].wAgentCode_Old.ToString();
-            _ws.Cells["C2"].Value = LstMDInfo[0].wProvince.ToString();
-            _ws.Cells["C3"].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
-            _ws.Cells["C4"].Value = LstMDInfo[0].wAge.ToString();
-            _ws.Cells["C5"].Value = LstMDInfo[0].wPlaceOfIssue.ToString();
-            _ws.Cells["C6"].Value = (LstMDInfo[0].wCreateDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
-            _ws.Cells["C7"].Value = FormatAgentInfoAmount(LstMDInfo[0].wBAmount ?? 0);
-            _ws.Cells["C8"].Value = FormatAgentInfoAmount(LstMDInfo[0].wCredit_SUM ?? 0);
-            _ws.Cells["C9"].Value = FormatAgentInfoAmount(LstMDInfo[0].wCapitalAmt ?? 0);
-            _ws.Cells["C10"].Value = FormatAgentInfoAmount(LstMDInfo[0].wMthInterestAmt ?? 0);
-            _ws.Cells["C11"].Value = FormatAgentInfoAmount(LstMDInfo[0].wFreezeAmt ?? 0);
-            _ws.Cells["C12"].Value = FormatAgentInfoAmount(LstMDInfo[0].wIOUPenalty ?? 0);
-            _ws.Cells["C13"].Value = LstMDInfo[0].wTeamFollow.ToString();
-            _ws.Cells["C14"].Value = LstMDInfo[0].wUplvlAgentCode_Display.ToString();
-            _ws.Cells["E1"].Value = LstMDInfo[0].wCName.ToString();
-            _ws.Cells["E2"].Value = LstMDInfo[0].wAgentType.ToString();
-            _ws.Cells["F14"].Value = LstMDInfo[0].wUplvlAgentCName.ToString();
+            _ws.Cells["B2"].Value = LstMDInfo[0].wAgentCode_Old.ToString();
+            _ws.Cells["B3"].Value = LstMDInfo[0].wProvince.ToString();
+            _ws.Cells["B4"].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["B5"].Value = LstMDInfo[0].wAge.ToString();
+            _ws.Cells["B6"].Value = LstMDInfo[0].wPlaceOfIssue.ToString();
+            _ws.Cells["B7"].Value = (LstMDInfo[0].wCreateDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["B8"].Value = FormatAgentInfoAmount(LstMDInfo[0].wBAmount ?? 0);
+            _ws.Cells["B9"].Value = FormatAgentInfoAmount(LstMDInfo[0].wCredit_SUM ?? 0);
+            _ws.Cells["B10"].Value = FormatAgentInfoAmount(LstMDInfo[0].wCapitalAmt ?? 0);
+            _ws.Cells["B11"].Value = FormatAgentInfoAmount(LstMDInfo[0].wMthInterestAmt ?? 0);
+            _ws.Cells["B12"].Value = FormatAgentInfoAmount(LstMDInfo[0].wFreezeAmt ?? 0);
+            _ws.Cells["B13"].Value = FormatAgentInfoAmount(LstMDInfo[0].wIOUPenalty ?? 0);
+            _ws.Cells["B14"].Value = LstMDInfo[0].wTeamFollow.ToString();
+            _ws.Cells["B15"].Value = LstMDInfo[0].wUplvlAgentCode_Display.ToString() + " " + LstMDInfo[0].wUplvlAgentCName.ToString();
+            _ws.Cells["D2"].Value = LstMDInfo[0].wCName.ToString();
+            _ws.Cells["D3"].Value = LstMDInfo[0].wAgentType.ToString();
 
-            CurrRow = 14;
+            CurrRow = 15;
             int _labelRow = 0;
 
             if (LstAgentLabel.Count > 0) {
@@ -182,14 +205,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _labelStyle.Font = new ExcelFont {
                         Name = "微軟正黑體",
                         Weight = ExcelFont.BoldWeight,
-                        Size = 360,
+                        Size = 240,
                         Color = System.Drawing.ColorTranslator.FromHtml(_label.wTextColor)
                     };
 
-                    _ws.Cells[CurrRow + _labelRow, _labelCount + 1].Value = _label.wTitle.ToString();
-                    _ws.Cells[CurrRow + _labelRow, _labelCount + 1].Style = _labelStyle;
+                    _ws.Cells[CurrRow + _labelRow, _labelCount].Value = _label.wTitle.ToString();
+                    _ws.Cells[CurrRow + _labelRow, _labelCount].Style = _labelStyle;
 
-                    if (_labelCount % 5 == 0) {
+                    if (_labelCount % 4 == 0) {
                         _labelRow++;
                         _labelCount = 0;
                     }
@@ -198,29 +221,28 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 //Fill Empty Cell
                 if (_labelCount != 1) {
-                    for (int i = _labelCount; i <= 5; i++) {
-                        //淺紫
+                    for (int i = _labelCount; i <= 4; i++) {
                         CellStyle _dtlStyle1 = new CellStyle {
                             VerticalAlignment = VerticalAlignmentStyle.Center,
                             HorizontalAlignment = HorizontalAlignmentStyle.Center
                         };
                         _dtlStyle1.Font = new ExcelFont {
                             Name = "微軟正黑體",
-                            Size = 360,
+                            Size = 240,
                             Weight = ExcelFont.BoldWeight,
                             Color = Color.FromArgb(153, 51, 0)
                         };
 
-                        _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(204, 192, 218), Color.Empty);
+                        _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(217, 217, 217), Color.Empty);
                         _dtlStyle1.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
-                        _ws.Cells[CurrRow + _labelRow, i + 1].Style = _dtlStyle1;
+                        _ws.Cells[CurrRow + _labelRow, i].Style = _dtlStyle1;
                     }
                 }
             }
 
             if (wPhoto != null)
                 _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
-                new AnchorCell(_ws.Columns["E"], _ws.Rows[1], 100000, 50000), 430, 240,
+                new AnchorCell(_ws.Columns["D"], _ws.Rows[3], 100000, 50000), 290, 249,
                 ExcelPictureFormat.Jpeg);
 
             FormatAgentInfoCell(_ws, _labelRow);
@@ -228,29 +250,22 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow += _labelRow;
 
             //幕後老闆資料
-            CurrRow += 2;
             int _MDBossFirstRow = CurrRow;
 
-            _ws.Cells["A" + RelativeCurrRow].Value = Lang.txt_RptMDBossInfo;
-            CurrRow++;
-            _ws.Cells["A" + RelativeCurrRow].Value = Lang.global_txtName;
-            _ws.Cells["C" + RelativeCurrRow].Value = LstMDInfo[0].wMDBossName;
+            _ws.Cells["F2"].Value = Lang.txt_RptMDBossInfo;
+            _ws.Cells["F3"].Value = Lang.global_txtName;
+            _ws.Cells["G3"].Value = LstMDInfo[0].wMDBossName;
 
             if (wBossPhoto != null)
                 _ws.Pictures.Add(wBossPhoto, PositioningMode.FreeFloating,
-                new AnchorCell(_ws.Columns["E"], _ws.Rows[RelativeCurrRow], 100000, 50000), 430, 180,
+                new AnchorCell(_ws.Columns["H"], _ws.Rows[3], 100000, 50000), 300, 249,
                 ExcelPictureFormat.Jpeg);
-            CurrRow++;
-            _ws.Cells["A" + RelativeCurrRow].Value = Lang.global_txtBirthDay;
-            _ws.Cells["C" + RelativeCurrRow].Value = (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
-            CurrRow++;
-            _ws.Cells["A" + RelativeCurrRow].Value = Lang.txtAge;
-            _ws.Cells["C" + RelativeCurrRow].Value = LstMDInfo[0].wMDBossAge;
+            _ws.Cells["F4"].Value = Lang.global_txtBirthDay;
+            _ws.Cells["G4"].Value = (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["F5"].Value = Lang.txtAge;
+            _ws.Cells["G5"].Value = LstMDInfo[0].wMDBossAge;
 
-            //Add Rows For Photo space
-            CurrRow += 6;
-
-            FormatAgentMDBOSSCell(_ws, _MDBossFirstRow);
+            FormatAgentMDBOSSCell(_ws);
 
             //還款方案
             CurrRow += 2;
@@ -261,6 +276,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow++;
             _ws.Cells["A" + RelativeCurrRow].Value = (LstMDInfo[0].wBackDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             _ws.Cells["C" + RelativeCurrRow].Value = LstMDInfo[0].wSolution;
+            CurrRow += 7;
 
             FormatAgentSolution(_ws, _solutionFirstRow);
 
@@ -287,18 +303,20 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow += 2;
             int _contactDtlFirstRow = CurrRow;
 
-            _ws.Cells["A" + RelativeCurrRow].Value = Lang.txtContactDate;
-            _ws.Cells["B" + RelativeCurrRow].Value = Lang.wContactTypeName;
-            _ws.Cells["C" + RelativeCurrRow].Value = Lang.wContent;
-            _ws.Cells["G" + RelativeCurrRow].Value = Lang.txtOwner;
+            _ws.Cells["A" + RelativeCurrRow].Value = Lang.txtLastFiveContactDate;
+            _ws.Cells["B" + RelativeCurrRow].Value = Lang.global_txtType;
+            _ws.Cells["C" + RelativeCurrRow].Value = Lang.wContactTypeName;
+            _ws.Cells["D" + RelativeCurrRow].Value = Lang.txtOwner;
+            _ws.Cells["E" + RelativeCurrRow].Value = Lang.wContent;
 
             if (LstContactDtl.Count > 0) {
                 foreach (GetAgentContactDtlResult c in LstContactDtl) {
                     CurrRow++;
-                    _ws.Cells["A" + RelativeCurrRow].Value = c.wContentDate.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY); ;
-                    _ws.Cells["B" + RelativeCurrRow].Value = c.wContactTypeName;
-                    _ws.Cells["C" + RelativeCurrRow].Value = c.wContent;
-                    _ws.Cells["G" + RelativeCurrRow].Value = c.wFollowCName;
+                    _ws.Cells["A" + RelativeCurrRow].Value = c.wContentDate.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                    _ws.Cells["B" + RelativeCurrRow].Value = c.wType;
+                    _ws.Cells["C" + RelativeCurrRow].Value = c.wContactTypeName;
+                    _ws.Cells["D" + RelativeCurrRow].Value = c.wFollowCName;
+                    _ws.Cells["E" + RelativeCurrRow].Value = c.wContent;
                 }
             }
 
@@ -309,7 +327,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.Cells["A" + RelativeCurrRow].Value = Lang.wCreditDate;
             _ws.Cells["B" + RelativeCurrRow].Value = Lang.wCurrCode;
-            _ws.Cells["C" + RelativeCurrRow].Value = Lang.wCurrCode;
+            _ws.Cells["C" + RelativeCurrRow].Value = Lang.wCreditAmt_10k;
+            _ws.Cells["E" + RelativeCurrRow].Value = Lang.txtShowUCredit_Share;
+            _ws.Cells["F" + RelativeCurrRow].Value = Lang.wCapitalAmt;
+            _ws.Cells["G" + RelativeCurrRow].Value = Lang.wForeignCapitalAmt;
+            _ws.Cells["H" + RelativeCurrRow].Value = Lang.wMthInterestAmt;
+            _ws.Cells["I" + RelativeCurrRow].Value = Lang.txtMasterCasinoCreditAmt;
+            _ws.Cells["J" + RelativeCurrRow].Value = Lang.txtCashLoanAmt;
 
             //Get First Credit Tran Date of each CurrCode
             List<GetAgentCredit_AgentCodeIn_V2Result> _firstCreditLst = LstAgentCredit.GroupBy(g => new { g.wCurrCode }).Select(g => g.LastOrDefault())
@@ -318,21 +342,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             foreach (GetAgentCredit_AgentCodeIn_V2Result c in LstAgentCredit) {
                 CurrRow++;
                 _ws.Cells["A" + RelativeCurrRow].Value = (c.wUpdDt ?? (DateTime)c.wSetAmtDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
-                _ws.Cells["B" + RelativeCurrRow].Value = c.wCurrCode;
-                string _dtl = string.Empty;
-                _dtl = c.wCreditAmt != 0 ? _dtl += string.Format("{0}:{1} | ", Lang.wCreditAmt_10k, FormatAgentCredit((decimal)c.wCreditAmt)) : _dtl;
-                _dtl = c.wCreditCapitalAmt != 0 ? _dtl += string.Format("{0}:{1} | ", Lang.txtShowUCredit_Share, FormatAgentCredit((decimal)c.wCreditCapitalAmt)) : _dtl;
-                _dtl = c.wCapitalAmt != 0 ? _dtl += string.Format("{0}:{1} | ", Lang.wCapitalAmt, FormatAgentCredit((decimal)c.wCapitalAmt)) : _dtl;
-                _dtl = c.wForeignCapitalAmt != 0 ? _dtl += string.Format("{0}:{1} | ", Lang.wForeignCapitalAmt, FormatAgentCredit((decimal)c.wForeignCapitalAmt)) : _dtl;
-                _dtl = c.wMthInterestAmt != 0 ? _dtl += string.Format("{0}:{1} | ", Lang.wMthInterestAmt, FormatAgentCredit((decimal)c.wMthInterestAmt)) : _dtl;
-                _dtl = c.wMasterCasinoCreditAmt != 0 ? _dtl += string.Format("{0}:{1} | ", Lang.txtMasterCasinoCreditAmt, FormatAgentCredit((decimal)c.wMasterCasinoCreditAmt)) : _dtl;
-                _dtl = c.wCashLoanAmt != 0 ? _dtl += string.Format("{0}:{1} | ", Lang.txtCashLoanAmt, FormatAgentCredit((decimal)c.wCashLoanAmt)) : _dtl;
-
-                if (_firstCreditLst.Any(f => f.RowID == c.RowID))
-                    _dtl += string.Format("{0} | ", Lang.txtFirst);
-
-                if (!string.IsNullOrEmpty(_dtl))
-                    _ws.Cells["C" + RelativeCurrRow].Value = _dtl.Remove(_dtl.LastIndexOf("|"));
+                _ws.Cells["B" + RelativeCurrRow].Value = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", c.wCurrCode.ToString()));
+                _ws.Cells["C" + RelativeCurrRow].Value = FormatAgentCredit(c.wCreditAmt ?? 0);
+                _ws.Cells["D" + RelativeCurrRow].Value = Utils.GetLangByKey(string.Concat("wURemarkOpt", c.wURemark.ToString()));
+                _ws.Cells["E" + RelativeCurrRow].Value = FormatAgentCredit(c.wCreditCapitalAmt ?? 0);
+                _ws.Cells["F" + RelativeCurrRow].Value = FormatAgentCredit(c.wCapitalAmt ?? 0);
+                _ws.Cells["G" + RelativeCurrRow].Value = FormatAgentCredit(c.wForeignCapitalAmt ?? 0);
+                _ws.Cells["H" + RelativeCurrRow].Value = FormatAgentCredit(c.wMthInterestAmt ?? 0);
+                _ws.Cells["I" + RelativeCurrRow].Value = FormatAgentCredit(c.wMasterCasinoCreditAmt ?? 0);
+                _ws.Cells["J" + RelativeCurrRow].Value = FormatAgentCredit(c.wCashLoanAmt ?? 0);
             }
 
             FormatAgentCreditCell(_ws, _creditFirstRow);
@@ -371,148 +389,68 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             int _creditSummaryRow = CurrRow;
 
             _ws.Cells["C" + RelativeCurrRow].Value = Lang.global_txtTotalAmount;
-            _ws.Cells["F" + RelativeCurrRow].Value = Lang.wOverdue;
+            _ws.Cells["D" + RelativeCurrRow].Value = Lang.wOverdue;
 
             CurrRow++;
             _ws.Cells["A" + RelativeCurrRow].Value = Lang.wRealOutstanding_M;
             _ws.Cells["C" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_M ?? 0);
-            _ws.Cells["F" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_M_OD ?? 0);
+            _ws.Cells["D" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_M_OD ?? 0);
 
             CurrRow++;
             _ws.Cells["A" + RelativeCurrRow].Value = Lang.wRealOutstanding_F;
             _ws.Cells["C" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_F ?? 0);
-            _ws.Cells["F" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_F_OD ?? 0);
+            _ws.Cells["D" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_F_OD ?? 0);
 
             CurrRow++;
             _ws.Cells["A" + RelativeCurrRow].Value = Lang.wRealOutstanding_Y;
             _ws.Cells["C" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_Y ?? 0);
-            _ws.Cells["F" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_Y_OD ?? 0);
+            _ws.Cells["D" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_Y_OD ?? 0);
 
             CurrRow++;
             _ws.Cells["A" + RelativeCurrRow].Value = Lang.wRealOutstanding_SUM + "(" + Lang.txtAcc + ")";
             _ws.Cells["C" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_SUM ?? 0);
-            _ws.Cells["F" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_SUM_OD ?? 0);
+            _ws.Cells["D" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wOutstanding_SUM_OD ?? 0);
 
             CurrRow++;
             _ws.Cells["A" + RelativeCurrRow].Value = Lang.wRealOutstanding_SUM + "(" + Lang.txtULAcc + ")";
             _ws.Cells["C" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wULOutstanding_SUM ?? 0);
-            _ws.Cells["F" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wULOutstanding_SUM_OD ?? 0);
+            _ws.Cells["D" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wULOutstanding_SUM_OD ?? 0);
 
             CurrRow++;
             _ws.Cells["A" + RelativeCurrRow].Value = Lang.wRealOutstanding_SUM + "(" + Lang.txtULAcc + ")";
             _ws.Cells["C" + RelativeCurrRow].Value = FormatAgentInfoAmount((LstMDInfo[0].wOutstanding_SUM + LstMDInfo[0].wULOutstanding_SUM) ?? 0);
-            _ws.Cells["F" + RelativeCurrRow].Value = FormatAgentInfoAmount((LstMDInfo[0].wOutstanding_SUM_OD + LstMDInfo[0].wULOutstanding_SUM_OD) ?? 0);
+            _ws.Cells["D" + RelativeCurrRow].Value = FormatAgentInfoAmount((LstMDInfo[0].wOutstanding_SUM_OD + LstMDInfo[0].wULOutstanding_SUM_OD) ?? 0);
 
             FormatCreditSummaryCell(_ws, _creditSummaryRow);
-
-            //WinLossDtl
-            while (EndYear >= StartYear) {
-                CurrRow += 2;
-
-                //Header
-                _ws.Cells["A" + RelativeCurrRow].Value = EndYear.ToString();
-                CurrRow++;
-                //Info
-                _ws.Cells["B" + RelativeCurrRow].Value = "Info";
-                CurrRow++;
-                _ws.Cells["B" + RelativeCurrRow].Value = Lang.txtPlaceCnt;
-                _ws.Cells["C" + RelativeCurrRow].Value = Lang.txtMaxCustCapital;
-                _ws.Cells["E" + RelativeCurrRow].Value = Lang.txtOverDue;
-                _ws.Cells["F" + RelativeCurrRow].Value = Lang.global_CashReturnM;
-                for (int i = 0; i < 12; i++) {
-                    CurrRow++;
-                    bool isWhiteBack = i == 0 || i % 2 == 0 ? false : true;
-                    string MthValue = String.Format("{0}{1}", i + 1, Lang.global_txtMonth);
-                    string YearMth_Text = String.Format("{0}{1}", EndYear, getMthText(i + 1));
-                    setDtlValueToCell(_ws, RelativeCurrRow, "I", MthValue, getDtlAmountValue(LstMDDtl, "I", YearMth_Text));
-                    setDtlValueCellStyle(_ws, "I", 0, 6);
-                }
-                CurrRow++;
-                setDtlValueToCell(_ws, RelativeCurrRow, "I", Lang.global_AnnualResults, GetTotalAmount(LstMDDtl, EndYear.ToString(), "I"));
-                setDtlValueCellHeaderStyle(_ws, "I");
-                //A & B
-                CurrRow++;
-                _ws.Cells["B" + RelativeCurrRow].Value = Lang.txtANumber;
-                _ws.Cells["E" + RelativeCurrRow].Value = Lang.txtBNumber;
-                CurrRow++;
-                _ws.Cells["B" + RelativeCurrRow].Value = Lang.typeROLLING_Core;
-                _ws.Cells["C" + RelativeCurrRow].Value = Lang.global_txtWinLoss;
-                _ws.Cells["D" + RelativeCurrRow].Value = Lang.global_WinLossPercertage;
-                _ws.Cells["E" + RelativeCurrRow].Value = Lang.typeROLLING_Core;
-                _ws.Cells["F" + RelativeCurrRow].Value = Lang.global_txtWinLoss;
-                _ws.Cells["G" + RelativeCurrRow].Value = Lang.global_WinLossPercertage;
-                for (int i = 0; i < 12; i++) {
-                    CurrRow++;
-                    string MthValue = String.Format("{0}{1}", i + 1, Lang.global_txtMonth);
-                    string YearMth_Text = String.Format("{0}{1}", EndYear, getMthText(i + 1));
-                    setDtlValueToCell(_ws, RelativeCurrRow, "A", MthValue, getDtlAmountValue(LstMDDtl, "A", YearMth_Text));
-                    setDtlValueToCell(_ws, RelativeCurrRow, "B", MthValue, getDtlAmountValue(LstMDDtl, "B", YearMth_Text));
-                    setDtlValueCellStyle(_ws, "A", 0, 3);
-                    setDtlValueCellStyle(_ws, "B", 4, 6);
-                }
-                CurrRow++;
-                setDtlValueToCell(_ws, RelativeCurrRow, "A", Lang.global_AnnualResults, GetTotalAmount(LstMDDtl, EndYear.ToString(), "A"));
-                setDtlValueToCell(_ws, RelativeCurrRow, "B", Lang.global_AnnualResults, GetTotalAmount(LstMDDtl, EndYear.ToString(), "B"));
-                setDtlValueCellHeaderStyle(_ws, "A");
-                setDtlValueCellHeaderStyle(_ws, "B");
-                //O & F
-                CurrRow++;
-                _ws.Cells["B" + RelativeCurrRow].Value = Lang.txtOperating;
-                _ws.Cells["E" + RelativeCurrRow].Value = Lang.typeFOREIGN_Core;
-                CurrRow++;
-                _ws.Cells["B" + RelativeCurrRow].Value = Lang.typeROLLING_Core;
-                _ws.Cells["C" + RelativeCurrRow].Value = Lang.global_txtWinLoss;
-                _ws.Cells["D" + RelativeCurrRow].Value = Lang.global_WinLossPercertage;
-                _ws.Cells["E" + RelativeCurrRow].Value = Lang.typeROLLING_Core;
-                _ws.Cells["F" + RelativeCurrRow].Value = Lang.global_txtWinLoss;
-                _ws.Cells["G" + RelativeCurrRow].Value = Lang.global_WinLossPercertage;
-                for (int i = 0; i < 12; i++) {
-                    CurrRow++;
-                    string MthValue = String.Format("{0}{1}", i + 1, Lang.global_txtMonth);
-                    string YearMth_Text = String.Format("{0}{1}", EndYear, getMthText(i + 1));
-                    setDtlValueToCell(_ws, RelativeCurrRow, "F", MthValue, getDtlAmountValue(LstMDDtl, "F", YearMth_Text));
-                    setDtlValueToCell(_ws, RelativeCurrRow, "Y", MthValue, getDtlAmountValue(LstMDDtl, "Y", YearMth_Text));
-                    setDtlValueCellStyle(_ws, "F", 0, 3);
-                    setDtlValueCellStyle(_ws, "Y", 4, 6);
-                }
-                CurrRow++;
-                setDtlValueToCell(_ws, RelativeCurrRow, "F", Lang.global_AnnualResults, GetTotalAmount(LstMDDtl, EndYear.ToString(), "F"));
-                setDtlValueToCell(_ws, RelativeCurrRow, "Y", Lang.global_AnnualResults, GetTotalAmount(LstMDDtl, EndYear.ToString(), "Y"));
-                setDtlValueCellHeaderStyle(_ws, "F");
-                setDtlValueCellHeaderStyle(_ws, "Y");
-                EndYear--;
-            }
         }
 
         private void FormatAgentInfoCell(ExcelWorksheet ws, int _labelRow) {
-            //淺紫
+            //Value
             CellStyle _dtlStyle1 = new CellStyle {
                 VerticalAlignment = VerticalAlignmentStyle.Center,
                 HorizontalAlignment = HorizontalAlignmentStyle.Center
             };
             _dtlStyle1.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
+                Size = 240,
                 Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
             };
 
-            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(204, 192, 218), Color.Empty);
+            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle1.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
-            //深紫
+            //Label
             CellStyle _dtlStyle2 = new CellStyle {
                 VerticalAlignment = VerticalAlignmentStyle.Center,
                 HorizontalAlignment = HorizontalAlignmentStyle.Center
             };
             _dtlStyle2.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
+                Size = 240,
+                Weight = ExcelFont.BoldWeight
             };
 
-            _dtlStyle2.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(177, 160, 199), Color.Empty);
+            _dtlStyle2.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(217, 217, 217), Color.Empty);
             _dtlStyle2.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //標題
@@ -522,78 +460,61 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             };
             _titleStyle.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 440,
+                Size = 280,
                 Weight = ExcelFont.BoldWeight,
                 Color = Color.White
             };
 
-            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(96, 73, 122), Color.Empty);
+            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(112, 48, 160), Color.Empty);
             _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
-            //Merge Cell (A,B)
-            for (int i = 0; i <= CurrRow + _labelRow; i++) {
-                ws.Cells.GetSubrangeAbsolute(i, 0, i, 1).Merged = true;
-            }
-            //Merge Cell (C,D)
-            for (int i = 0; i < CurrRow; i++) {
-                ws.Cells.GetSubrangeAbsolute(i, 2, i, 3).Merged = true;
-            }
-            //Merge Cell (E,F,G)
-            //Speical case for 上線名稱
-            ws.Cells.GetSubrangeAbsolute(CurrRow - 1, 5, CurrRow - 1, 6).Merged = true;
-
-            for (int i = 0; i < CurrRow - 1; i++) {
-                ws.Cells.GetSubrangeAbsolute(i, 4, i, 6).Merged = true;
+            //Merge Cell (B,C) (D,E)
+            for (int i = 1; i < CurrRow; i++) {
+                ws.Cells.GetSubrangeAbsolute(i, 1, i, 2).Merged = true;
+                ws.Cells.GetSubrangeAbsolute(i, 3, i, 4).Merged = true;
             }
 
             //Cell Style
-            ws.Cells["A1"].Style = _titleStyle;
-            ws.Cells["C1"].Style = _titleStyle;
-            ws.Cells["E1"].Style = _titleStyle;
-            for (int i = 2; i <= CurrRow; i++) {
-                ws.Cells["A" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["C" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["E" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
+            ws.Cells["A2"].Style = _titleStyle;
+            ws.Cells["B2"].Style = _titleStyle;
+            ws.Cells["D2"].Style = _titleStyle;
+            for (int i = 3; i <= CurrRow; i++) {
+                ws.Cells["A" + i].Style = _dtlStyle2;
+                ws.Cells["C" + i].Style = _dtlStyle1;
+                ws.Cells["E" + i].Style = _dtlStyle1;
             }
             for (int i = CurrRow; i <= CurrRow + _labelRow; i++) {
-                ws.Cells["A" + (i + 1)].Style = _dtlStyle1;
+                ws.Cells["A" + (i + 1)].Style = _dtlStyle2;
             }
-
-            //Speical case for 上線名稱
-            ws.Cells["F" + CurrRow].Style = _dtlStyle1;
         }
 
-        private void FormatAgentMDBOSSCell(ExcelWorksheet ws, int _MDBossFirstRow) {
-            int _MDBossFirstRelateiveRow = _MDBossFirstRow + 1;
-
-            //淺藍
+        private void FormatAgentMDBOSSCell(ExcelWorksheet ws) {
+            //Label
             CellStyle _dtlStyle1 = new CellStyle {
                 VerticalAlignment = VerticalAlignmentStyle.Center,
                 HorizontalAlignment = HorizontalAlignmentStyle.Center
             };
             _dtlStyle1.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
+                Size = 240,
                 Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
             };
 
-            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(220, 230, 241), Color.Empty);
+            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(217, 217, 217), Color.Empty);
             _dtlStyle1.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
-            //深藍
+            //Value
             CellStyle _dtlStyle2 = new CellStyle {
                 VerticalAlignment = VerticalAlignmentStyle.Center,
                 HorizontalAlignment = HorizontalAlignmentStyle.Center
             };
             _dtlStyle2.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
+                Size = 240,
+                Weight = ExcelFont.BoldWeight
             };
 
-            _dtlStyle2.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(184, 204, 228), Color.Empty);
+            _dtlStyle2.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle2.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //標題
@@ -603,30 +524,28 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             };
             _titleStyle.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 440,
+                Size = 280,
                 Weight = ExcelFont.BoldWeight,
                 Color = Color.White
             };
 
-            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(49, 134, 155), Color.Empty);
+            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(149, 55, 52), Color.Empty);
             _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //Header Merge
-            ws.Cells.GetSubrangeAbsolute(_MDBossFirstRow, 0, _MDBossFirstRow, 6).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(1, 5, 1, 8).Merged = true;
 
             //Merge Detail Cell
-            for (int i = _MDBossFirstRow + 1; i <= CurrRow; i++) {
-                ws.Cells.GetSubrangeAbsolute(i, 0, i, 1).Merged = true;
-                ws.Cells.GetSubrangeAbsolute(i, 2, i, 3).Merged = true;
-                ws.Cells.GetSubrangeAbsolute(i, 4, i, 6).Merged = true;
+            for (int i = 2; i <= 12; i++) {
+                ws.Cells.GetSubrangeAbsolute(i, 7, i, 8).Merged = true;
             }
 
             //Cell Style
-            ws.Cells["A" + _MDBossFirstRelateiveRow].Style = _titleStyle;
-            for (int i = _MDBossFirstRelateiveRow + 1; i <= RelativeCurrRow; i++) {
-                ws.Cells["A" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["C" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["E" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
+            ws.Cells["F2"].Style = _titleStyle;
+            for (int i = 3; i <= 13; i++) {
+                ws.Cells["F" + i].Style = _dtlStyle1;
+                ws.Cells["G" + i].Style = _dtlStyle2;
+                ws.Cells["H" + i].Style = _dtlStyle2;
             }
         }
 
@@ -640,12 +559,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             };
             _dtlStyle.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
+                Size = 240,
+                Weight = ExcelFont.BoldWeight
             };
 
-            _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(242, 220, 219), Color.Empty);
+            _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //標題
@@ -655,7 +573,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             };
             _titleStyle.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 440,
+                Size = 280,
                 Weight = ExcelFont.BoldWeight,
                 Color = Color.White
             };
@@ -664,16 +582,16 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //Merge Cell
-            for (int i = _solutionFirstRow; i <= CurrRow; i++) {
-                ws.Cells.GetSubrangeAbsolute(i, 0, i, 1).Merged = true;
-                ws.Cells.GetSubrangeAbsolute(i, 2, i, 6).Merged = true;
-            }
+            ws.Cells.GetSubrangeAbsolute(_solutionFirstRow, 0, _solutionFirstRow, 1).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(_solutionFirstRow, 2, _solutionFirstRow, 9).Merged = true;
+            ws.Cells.GetSubrangeAbsolute((_solutionFirstRow + 1), 0, CurrRow, 1).Merged = true;
+            ws.Cells.GetSubrangeAbsolute((_solutionFirstRow + 1), 2, CurrRow, 9).Merged = true;
 
             //Cell Style
             ws.Cells["A" + _solutionRelateiveFirstRow].Style = _titleStyle;
-            ws.Cells["A" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["A" + (_solutionRelateiveFirstRow + 1)].Style = _dtlStyle;
             ws.Cells["C" + _solutionRelateiveFirstRow].Style = _titleStyle;
-            ws.Cells["C" + RelativeCurrRow].Style = _dtlStyle;
+            ws.Cells["C" + (_solutionRelateiveFirstRow + 1)].Style = _dtlStyle;
         }
 
         private void FormatContactCount(ExcelWorksheet ws, int _contactSummaryFirstRow) {
@@ -686,12 +604,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             };
             _dtlStyle.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
+                Size = 240,
+                Weight = ExcelFont.BoldWeight
             };
 
-            _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(228, 223, 236), Color.Empty);
+            _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //標題
@@ -701,7 +618,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             };
             _titleStyle.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 440,
+                Size = 280,
                 Weight = ExcelFont.BoldWeight,
                 Color = Color.White
             };
@@ -715,8 +632,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Cells["C" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
             ws.Cells["D" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
             ws.Cells["E" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
-            ws.Cells["F" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
-            ws.Cells["G" + _contactSummaryRelateiveFirstRow].Style = _titleStyle;
 
             //Detail Cell Style
             ws.Cells["A" + RelativeCurrRow].Style = _dtlStyle;
@@ -724,42 +639,24 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Cells["C" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["D" + RelativeCurrRow].Style = _dtlStyle;
             ws.Cells["E" + RelativeCurrRow].Style = _dtlStyle;
-            ws.Cells["F" + RelativeCurrRow].Style = _dtlStyle;
-            ws.Cells["G" + RelativeCurrRow].Style = _dtlStyle;
         }
 
         private void FormatContactDtl(ExcelWorksheet ws, int _contactDtlFirstRow) {
             int _contactDtlFirstRelateiveRow = _contactDtlFirstRow + 1;
 
-            //淺藍
+            //Detail
             CellStyle _dtlStyle1 = new CellStyle {
                 VerticalAlignment = VerticalAlignmentStyle.Center,
                 HorizontalAlignment = HorizontalAlignmentStyle.Center
             };
             _dtlStyle1.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
+                Size = 240,
+                Weight = ExcelFont.BoldWeight
             };
 
-            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(197, 217, 241), Color.Empty);
+            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle1.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
-
-            //深藍
-            CellStyle _dtlStyle2 = new CellStyle {
-                VerticalAlignment = VerticalAlignmentStyle.Center,
-                HorizontalAlignment = HorizontalAlignmentStyle.Center
-            };
-            _dtlStyle2.Font = new ExcelFont {
-                Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
-            };
-
-            _dtlStyle2.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(141, 180, 226), Color.Empty);
-            _dtlStyle2.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //標題
             CellStyle _titleStyle = new CellStyle {
@@ -768,7 +665,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             };
             _titleStyle.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 440,
+                Size = 280,
                 Weight = ExcelFont.BoldWeight,
                 Color = Color.White
             };
@@ -778,54 +675,40 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //Merge Cell
             for (int i = _contactDtlFirstRow; i <= CurrRow; i++) {
-                ws.Cells.GetSubrangeAbsolute(i, 2, i, 5).Merged = true;
+                ws.Cells.GetSubrangeAbsolute(i, 4, i, 9).Merged = true;
             }
 
             //Cell Style
             ws.Cells["A" + _contactDtlFirstRelateiveRow].Style = _titleStyle;
             ws.Cells["B" + _contactDtlFirstRelateiveRow].Style = _titleStyle;
             ws.Cells["C" + _contactDtlFirstRelateiveRow].Style = _titleStyle;
-            ws.Cells["G" + _contactDtlFirstRelateiveRow].Style = _titleStyle;
+            ws.Cells["D" + _contactDtlFirstRelateiveRow].Style = _titleStyle;
+            ws.Cells["E" + _contactDtlFirstRelateiveRow].Style = _titleStyle;
             for (int i = _contactDtlFirstRelateiveRow + 1; i <= RelativeCurrRow; i++) {
-                ws.Cells["A" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["B" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["C" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["G" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
+                ws.Cells["A" + i].Style = _dtlStyle1;
+                ws.Cells["B" + i].Style = _dtlStyle1;
+                ws.Cells["C" + i].Style = _dtlStyle1;
+                ws.Cells["D" + i].Style = _dtlStyle1;
+                ws.Cells["E" + i].Style = _dtlStyle1;
             }
         }
 
         private void FormatAgentCreditCell(ExcelWorksheet ws, int _creditFirstRow) {
             int _creditFirstRelateiveRow = _creditFirstRow + 1;
 
-            //淺藍
+            //Dtl
             CellStyle _dtlStyle1 = new CellStyle {
                 VerticalAlignment = VerticalAlignmentStyle.Center,
                 HorizontalAlignment = HorizontalAlignmentStyle.Center
             };
             _dtlStyle1.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
+                Size = 240,
                 Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
             };
 
-            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(220, 230, 241), Color.Empty);
+            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle1.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
-
-            //深藍
-            CellStyle _dtlStyle2 = new CellStyle {
-                VerticalAlignment = VerticalAlignmentStyle.Center,
-                HorizontalAlignment = HorizontalAlignmentStyle.Center
-            };
-            _dtlStyle2.Font = new ExcelFont {
-                Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
-            };
-
-            _dtlStyle2.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(184, 204, 228), Color.Empty);
-            _dtlStyle2.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //標題
             CellStyle _titleStyle = new CellStyle {
@@ -834,63 +717,55 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             };
             _titleStyle.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 440,
+                Size = 280,
                 Weight = ExcelFont.BoldWeight,
                 Color = Color.White
             };
 
-            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(31, 73, 125), Color.Empty);
+            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(75, 172, 198), Color.Empty);
             _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
-
-            //Merge Cell
-            for (int i = _creditFirstRow; i <= CurrRow; i++) {
-                ws.Cells.GetSubrangeAbsolute(i, 2, i, 6).Merged = true;
-            }
 
             //Cell Style
             ws.Cells["A" + _creditFirstRelateiveRow].Style = _titleStyle;
             ws.Cells["B" + _creditFirstRelateiveRow].Style = _titleStyle;
             ws.Cells["C" + _creditFirstRelateiveRow].Style = _titleStyle;
+            ws.Cells["D" + _creditFirstRelateiveRow].Style = _titleStyle;
+            ws.Cells["E" + _creditFirstRelateiveRow].Style = _titleStyle;
+            ws.Cells["F" + _creditFirstRelateiveRow].Style = _titleStyle;
+            ws.Cells["G" + _creditFirstRelateiveRow].Style = _titleStyle;
+            ws.Cells["H" + _creditFirstRelateiveRow].Style = _titleStyle;
+            ws.Cells["I" + _creditFirstRelateiveRow].Style = _titleStyle;
+            ws.Cells["J" + _creditFirstRelateiveRow].Style = _titleStyle;
             for (int i = _creditFirstRelateiveRow + 1; i <= RelativeCurrRow; i++) {
-                ws.Cells["A" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["B" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["C" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["C" + i].Style.HorizontalAlignment = HorizontalAlignmentStyle.Left;
+                ws.Cells["A" + i].Style = _dtlStyle1;
+                ws.Cells["B" + i].Style = _dtlStyle1;
+                ws.Cells["C" + i].Style = _dtlStyle1;
+                ws.Cells["D" + i].Style = _dtlStyle1;
+                ws.Cells["E" + i].Style = _dtlStyle1;
+                ws.Cells["F" + i].Style = _dtlStyle1;
+                ws.Cells["G" + i].Style = _dtlStyle1;
+                ws.Cells["H" + i].Style = _dtlStyle1;
+                ws.Cells["I" + i].Style = _dtlStyle1;
+                ws.Cells["J" + i].Style = _dtlStyle1;
             }
         }
 
         private void FormatAgentCreditPresetCell(ExcelWorksheet ws, int _creditPresetFirstRow) {
             int _creditPresetFirstRelateiveRow = _creditPresetFirstRow + 1;
 
-            //淺橙
+            //Detail
             CellStyle _dtlStyle1 = new CellStyle {
                 VerticalAlignment = VerticalAlignmentStyle.Center,
                 HorizontalAlignment = HorizontalAlignmentStyle.Center
             };
             _dtlStyle1.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
+                Size = 240,
+                Weight = ExcelFont.BoldWeight
             };
 
-            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(253, 233, 217), Color.Empty);
+            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle1.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
-
-            //深橙
-            CellStyle _dtlStyle2 = new CellStyle {
-                VerticalAlignment = VerticalAlignmentStyle.Center,
-                HorizontalAlignment = HorizontalAlignmentStyle.Center
-            };
-            _dtlStyle2.Font = new ExcelFont {
-                Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
-            };
-
-            _dtlStyle2.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(252, 213, 180), Color.Empty);
-            _dtlStyle2.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //標題
             CellStyle _titleStyle = new CellStyle {
@@ -899,18 +774,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             };
             _titleStyle.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 440,
+                Size = 280,
                 Weight = ExcelFont.BoldWeight,
                 Color = Color.White
             };
 
-            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(226, 107, 10), Color.Empty);
+            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(247, 150, 70), Color.Empty);
             _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
-
-            //Merge Cell
-            for (int i = _creditPresetFirstRow; i <= CurrRow; i++) {
-                ws.Cells.GetSubrangeAbsolute(i, 5, i, 6).Merged = true;
-            }
 
             //Cell Style
             ws.Cells["A" + _creditPresetFirstRelateiveRow].Style = _titleStyle;
@@ -920,46 +790,44 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ws.Cells["E" + _creditPresetFirstRelateiveRow].Style = _titleStyle;
             ws.Cells["F" + _creditPresetFirstRelateiveRow].Style = _titleStyle;
             for (int i = _creditPresetFirstRelateiveRow + 1; i <= RelativeCurrRow; i++) {
-                ws.Cells["A" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["B" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["C" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["D" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["E" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["F" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
+                ws.Cells["A" + i].Style = _dtlStyle1;
+                ws.Cells["B" + i].Style = _dtlStyle1;
+                ws.Cells["C" + i].Style = _dtlStyle1;
+                ws.Cells["D" + i].Style = _dtlStyle1;
+                ws.Cells["E" + i].Style = _dtlStyle1;
+                ws.Cells["F" + i].Style = _dtlStyle1;
             }
         }
 
         private void FormatCreditSummaryCell(ExcelWorksheet ws, int _creditSummaryFirstRow) {
             int _creditSummaryFirstRelateiveRow = _creditSummaryFirstRow + 1;
 
-            //淺橙
+            //Label
             CellStyle _dtlStyle1 = new CellStyle {
                 VerticalAlignment = VerticalAlignmentStyle.Center,
                 HorizontalAlignment = HorizontalAlignmentStyle.Center
             };
             _dtlStyle1.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
+                Size = 240,
+                Weight = ExcelFont.BoldWeight
             };
 
-            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(235, 241, 222), Color.Empty);
+            _dtlStyle1.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(217, 217, 217), Color.Empty);
             _dtlStyle1.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
-            //深橙
+            //Dtl
             CellStyle _dtlStyle2 = new CellStyle {
                 VerticalAlignment = VerticalAlignmentStyle.Center,
                 HorizontalAlignment = HorizontalAlignmentStyle.Center
             };
             _dtlStyle2.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.FromArgb(153, 51, 0)
+                Size = 240,
+                Weight = ExcelFont.BoldWeight
             };
 
-            _dtlStyle2.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(216, 228, 188), Color.Empty);
+            _dtlStyle2.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
             _dtlStyle2.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //標題
@@ -969,32 +837,27 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             };
             _titleStyle.Font = new ExcelFont {
                 Name = "微軟正黑體",
-                Size = 440,
+                Size = 280,
                 Weight = ExcelFont.BoldWeight,
                 Color = Color.White
             };
 
-            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(118, 147, 60), Color.Empty);
+            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(155, 187, 89), Color.Empty);
             _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
 
             //Merge Cell
             for (int i = _creditSummaryFirstRow; i <= CurrRow; i++) {
                 ws.Cells.GetSubrangeAbsolute(i, 0, i, 1).Merged = true;
-                ws.Cells.GetSubrangeAbsolute(i, 2, i, 4).Merged = true;
-                ws.Cells.GetSubrangeAbsolute(i, 5, i, 6).Merged = true;
             }
 
             //Cell Style
             ws.Cells["A" + _creditSummaryFirstRelateiveRow].Style = _titleStyle;
-            ws.Cells["B" + _creditSummaryFirstRelateiveRow].Style = _titleStyle;
             ws.Cells["C" + _creditSummaryFirstRelateiveRow].Style = _titleStyle;
             ws.Cells["D" + _creditSummaryFirstRelateiveRow].Style = _titleStyle;
-            ws.Cells["E" + _creditSummaryFirstRelateiveRow].Style = _titleStyle;
-            ws.Cells["F" + _creditSummaryFirstRelateiveRow].Style = _titleStyle;
             for (int i = _creditSummaryFirstRelateiveRow + 1; i <= RelativeCurrRow; i++) {
-                ws.Cells["A" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["C" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
-                ws.Cells["F" + i].Style = i % 2 == 0 ? _dtlStyle1 : _dtlStyle2;
+                ws.Cells["A" + i].Style = _dtlStyle1;
+                ws.Cells["C" + i].Style = _dtlStyle2;
+                ws.Cells["D" + i].Style = _dtlStyle2;
             }
         }
 
@@ -1012,11 +875,336 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
             return "0";
         }
-        private string FormatRealOutstanding(decimal pValue) {
-            if (pValue != 0) {
-                return pValue == 0 ? "-" : (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_SHORT);
+
+        #region Sheet 2
+
+        private void GenMDSheet2(int StartYear, int EndYear, List<GetRptMDWinLossMthDtlResult> LstMDDtl, ExcelWorksheet _ws) {
+            _ws.Name = Lang.txtMDWinlossData;
+
+
+            _ws.Cells["B2"].Value = "Info";
+            _ws.Cells["H2"].Value = "A";
+            _ws.Cells["I3"].Value = "<" + Lang.txtMDWinlossData + ">";
+            _ws.Cells["M2"].Value = "B";
+            _ws.Cells["N3"].Value = "<" + Lang.txtMDWinlossData + ">";
+            _ws.Cells["R2"].Value = Lang.global_txtShortenOperation;
+            _ws.Cells["S3"].Value = "<" + Lang.txtMDWinlossData + ">";
+            _ws.Cells["W2"].Value = Lang.global_txtShortenForeign;
+            _ws.Cells["X3"].Value = "<" + Lang.txtMDWinlossData + ">";
+            SetSheet2TitleStyle(_ws);
+
+            //Column Name
+            string col_ROLLING = Lang.typeROLLING_Core;
+            string col_WinLoss = Lang.global_txtWinLoss;
+            string col_WinLossPercertage = Lang.global_WinLossPercertage;
+            string col_RetuenM = Lang.global_CashReturnM;
+            string col_OverDue = Lang.txtOverDue;
+            string col_PlaceCnt = Lang.txtPlaceCnt;
+            string col_MaxCustCapital = Lang.txtMaxCustCapital;
+
+            int CurDtlRow = 4;
+            while (EndYear >= StartYear) {
+                //I Column
+                setDtlColumn(_ws, CurDtlRow, "I", EndYear.ToString(), col_PlaceCnt, col_MaxCustCapital,
+                  col_OverDue, col_RetuenM, "");
+                //A Column
+                setDtlColumn(_ws, CurDtlRow, "A", EndYear.ToString(), col_ROLLING, col_WinLoss,
+                    col_WinLossPercertage, "", "");
+                //B Column
+                setDtlColumn(_ws, CurDtlRow, "B", EndYear.ToString(), col_ROLLING, col_WinLoss,
+                    col_WinLossPercertage, "", "");
+                //Y Column
+                setDtlColumn(_ws, CurDtlRow, "Y", EndYear.ToString(), col_ROLLING, col_WinLoss,
+                    col_WinLossPercertage, "", "");
+                //F Column
+                setDtlColumn(_ws, CurDtlRow, "F", EndYear.ToString(), col_ROLLING, col_WinLoss,
+                    col_WinLossPercertage, "", "");
+
+                SetDtlTableColumnHeaderStyle(_ws, CurDtlRow);
+
+                CurDtlRow++;
+
+                for (int i = 0; i < 12; i++) {
+                    bool isWhiteBack = i == 0 || i % 2 == 0 ? false : true;
+                    string MthValue = String.Format("{0}{1}", i + 1, Lang.global_txtMonth);
+                    string YearMth_Text = String.Format("{0}{1}", EndYear, getMthText(i + 1));
+                    setDtlValueToCell(_ws, CurDtlRow, "I", MthValue, getDtlAmountValue(LstMDDtl, "I", YearMth_Text));
+                    setDtlValueToCell(_ws, CurDtlRow, "A", MthValue, getDtlAmountValue(LstMDDtl, "A", YearMth_Text));
+                    setDtlValueToCell(_ws, CurDtlRow, "B", MthValue, getDtlAmountValue(LstMDDtl, "B", YearMth_Text));
+                    setDtlValueToCell(_ws, CurDtlRow, "F", MthValue, getDtlAmountValue(LstMDDtl, "F", YearMth_Text));
+                    setDtlValueToCell(_ws, CurDtlRow, "Y", MthValue, getDtlAmountValue(LstMDDtl, "Y", YearMth_Text));
+                    SetDtlTableRowCellStyle(_ws, CurDtlRow, "I", isWhiteBack, false);
+                    SetDtlTableRowCellStyle(_ws, CurDtlRow, "A", isWhiteBack, false);
+                    SetDtlTableRowCellStyle(_ws, CurDtlRow, "B", isWhiteBack, false);
+                    SetDtlTableRowCellStyle(_ws, CurDtlRow, "F", isWhiteBack, false);
+                    SetDtlTableRowCellStyle(_ws, CurDtlRow, "Y", isWhiteBack, false);
+                    _ws.Rows[CurDtlRow - 1].OutlineLevel = 1;
+                    CurDtlRow++;
+                }
+
+                setDtlValueToCell(_ws, CurDtlRow, "I", Lang.global_AnnualResults, GetTotalAmount(LstMDDtl, EndYear.ToString(), "I"));
+                setDtlValueToCell(_ws, CurDtlRow, "A", Lang.global_AnnualResults, GetTotalAmount(LstMDDtl, EndYear.ToString(), "A"));
+                setDtlValueToCell(_ws, CurDtlRow, "B", Lang.global_AnnualResults, GetTotalAmount(LstMDDtl, EndYear.ToString(), "B"));
+                setDtlValueToCell(_ws, CurDtlRow, "F", Lang.global_AnnualResults, GetTotalAmount(LstMDDtl, EndYear.ToString(), "F"));
+                setDtlValueToCell(_ws, CurDtlRow, "Y", Lang.global_AnnualResults, GetTotalAmount(LstMDDtl, EndYear.ToString(), "Y"));
+                SetDtlTableRowCellStyle(_ws, CurDtlRow, "I", false, true);
+                SetDtlTableRowCellStyle(_ws, CurDtlRow, "A", false, true);
+                SetDtlTableRowCellStyle(_ws, CurDtlRow, "B", false, true);
+                SetDtlTableRowCellStyle(_ws, CurDtlRow, "F", false, true);
+                SetDtlTableRowCellStyle(_ws, CurDtlRow, "Y", false, true);
+
+                CurDtlRow = CurDtlRow + 2;
+                EndYear--;
             }
-            return "0";
+
+        }
+
+        private void SetSheet2TitleStyle(ExcelWorksheet ws) {
+
+            CellStyle _style1 = new CellStyle {
+                VerticalAlignment = VerticalAlignmentStyle.Bottom,
+                HorizontalAlignment = HorizontalAlignmentStyle.Center
+            };
+            _style1.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 400,
+                Weight = ExcelFont.BoldWeight,
+                Color = Color.Black
+
+            };
+
+            CellStyle _style2 = new CellStyle {
+                VerticalAlignment = VerticalAlignmentStyle.Top,
+                HorizontalAlignment = HorizontalAlignmentStyle.Center
+            };
+            _style2.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 640,
+                Weight = ExcelFont.BoldWeight
+
+            };
+
+            CellStyle _style3 = new CellStyle {
+                VerticalAlignment = VerticalAlignmentStyle.Top,
+                HorizontalAlignment = HorizontalAlignmentStyle.Left
+            };
+
+            _style3.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 320,
+                Weight = ExcelFont.BoldWeight,
+                Color = Color.FromArgb(112, 48, 160)
+            };
+
+            ws.Columns["G"].Width = 500;
+            ws.Columns["L"].Width = 500;
+            ws.Columns["Q"].Width = 500;
+            ws.Columns["V"].Width = 500;
+
+            ws.Cells.GetSubrangeAbsolute(1, 1, 2, 1).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(1, 7, 2, 7).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(2, 8, 2, 10).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(1, 12, 2, 12).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(2, 13, 2, 15).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(1, 17, 2, 17).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(2, 18, 2, 20).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(1, 22, 2, 22).Merged = true;
+            ws.Cells.GetSubrangeAbsolute(2, 23, 2, 25).Merged = true;
+
+
+
+
+            ws.Cells["B2"].Style = _style1;
+            _style2.Font.Color = Color.FromArgb(204, 0, 204);
+            ws.Cells["H2"].Style = _style2;
+            ws.Cells["I3"].Style = _style3;
+            _style2.Font.Color = Color.FromArgb(0, 112, 192);
+            ws.Cells["M2"].Style = _style2;
+            ws.Cells["N3"].Style = _style3;
+            _style2.Font.Color = Color.FromArgb(0, 176, 80);
+            ws.Cells["R2"].Style = _style2;
+            ws.Cells["S3"].Style = _style3;
+            _style2.Font.Color = Color.FromArgb(151, 71, 6);
+            ws.Cells["W2"].Style = _style2;
+            ws.Cells["X3"].Style = _style3;
+
+        }
+        private GetDtlTableColor GetDtlTableColorByType(string pType) {
+            GetDtlTableColor GetDtlTableColor = new GetDtlTableColor();
+            switch (pType) {
+                case "I":
+                    GetDtlTableColor.wColumnHeaderColor = Color.Black;
+                    GetDtlTableColor.wRowColor = Color.FromArgb(238, 236, 225);
+                    GetDtlTableColor.wAnnualColor = Color.Black;
+                    GetDtlTableColor.wStarColumn = 1;
+                    GetDtlTableColor.wEndColumn = 5;
+                    break;
+                case "A":
+                    GetDtlTableColor.wColumnHeaderColor = Color.FromArgb(128, 100, 162);
+                    GetDtlTableColor.wRowColor = Color.FromArgb(228, 223, 236);
+                    GetDtlTableColor.wAnnualColor = Color.FromArgb(204, 0, 204);
+                    GetDtlTableColor.wStarColumn = 7;
+                    GetDtlTableColor.wEndColumn = 10;
+                    break;
+                case "B":
+                    GetDtlTableColor.wColumnHeaderColor = Color.FromArgb(79, 129, 189);
+                    GetDtlTableColor.wRowColor = Color.FromArgb(220, 230, 241);
+                    GetDtlTableColor.wAnnualColor = Color.FromArgb(0, 112, 192);
+                    GetDtlTableColor.wStarColumn = 12;
+                    GetDtlTableColor.wEndColumn = 15;
+                    break;
+                case "Y":
+                    GetDtlTableColor.wColumnHeaderColor = Color.FromArgb(155, 187, 89);
+                    GetDtlTableColor.wRowColor = Color.FromArgb(235, 241, 222);
+                    GetDtlTableColor.wAnnualColor = Color.FromArgb(0, 176, 80);
+                    GetDtlTableColor.wStarColumn = 17;
+                    GetDtlTableColor.wEndColumn = 20;
+                    break;
+                case "F":
+                    GetDtlTableColor.wColumnHeaderColor = Color.FromArgb(247, 150, 70);
+                    GetDtlTableColor.wRowColor = Color.FromArgb(253, 233, 217);
+                    GetDtlTableColor.wAnnualColor = Color.FromArgb(151, 71, 6);
+                    GetDtlTableColor.wStarColumn = 22;
+                    GetDtlTableColor.wEndColumn = 25;
+                    break;
+            }
+            return GetDtlTableColor;
+
+
+        }
+
+        private void SetDtlTableColumnHeaderStyle(ExcelWorksheet ws, int currRow) {
+            //GetDtlTableColor GetDtlTableColor = GetDtlTableColorByType(pType);
+            CellStyle _style1 = new CellStyle {
+                VerticalAlignment = VerticalAlignmentStyle.Center,
+                HorizontalAlignment = HorizontalAlignmentStyle.Left
+            };
+            _style1.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Weight = ExcelFont.BoldWeight,
+                Size = 240,
+                Color = Color.White,
+            };
+            ApplyDtlTableColumnStyle(ws, currRow, GetDtlTableColorByType("I"), _style1);
+            ApplyDtlTableColumnStyle(ws, currRow, GetDtlTableColorByType("A"), _style1);
+            ApplyDtlTableColumnStyle(ws, currRow, GetDtlTableColorByType("B"), _style1);
+            ApplyDtlTableColumnStyle(ws, currRow, GetDtlTableColorByType("Y"), _style1);
+            ApplyDtlTableColumnStyle(ws, currRow, GetDtlTableColorByType("F"), _style1);
+
+        }
+
+        private void ApplyDtlTableColumnStyle(ExcelWorksheet ws, int currRow, GetDtlTableColor pGetDtlTableColor, CellStyle pCellStyle) {
+
+            pCellStyle.FillPattern.SetSolid(pGetDtlTableColor.wColumnHeaderColor);
+            ws.Cells.GetSubrangeAbsolute(currRow - 1, pGetDtlTableColor.wStarColumn, currRow - 1,
+                        pGetDtlTableColor.wEndColumn).Style = pCellStyle;
+        }
+
+        private void SetDtlTableRowCellStyle(ExcelWorksheet ws, int currRow, string wType,
+                    bool pIsWhiteBack, bool pIsBoldWeight) {
+            GetDtlTableColor GetDtlTableColor = GetDtlTableColorByType(wType);
+            Color BackColor = pIsWhiteBack ? Color.White : GetDtlTableColor.wRowColor;
+            Color TextColor = Color.Black;
+            HorizontalAlignmentStyle _HorizontalAlignmentStyle = HorizontalAlignmentStyle.Right;
+
+            decimal number;
+
+            for (int i = GetDtlTableColor.wStarColumn; i <= GetDtlTableColor.wEndColumn; i++) {
+
+                if (i == GetDtlTableColor.wStarColumn) {
+                    _HorizontalAlignmentStyle = HorizontalAlignmentStyle.Left;
+
+                    if (ws.Columns[i].Cells[currRow - 1].Value.ToString() == Lang.global_AnnualResults)
+                        TextColor = GetDtlTableColor.wAnnualColor;
+                } else if (decimal.TryParse(ws.Columns[i].Cells[currRow - 1].Value.ToString().Replace("%", ""), out number)) {
+                    _HorizontalAlignmentStyle = HorizontalAlignmentStyle.Right;
+
+                    if (Convert.ToDecimal(ws.Columns[i].Cells[currRow - 1].Value.ToString().Replace("%", "")) < 0) {
+                        TextColor = Color.Red;
+                    } else TextColor = Color.Black;
+
+                } else {
+                    TextColor = Color.Black;
+                }
+
+                CellStyle _style1 = new CellStyle {
+                    VerticalAlignment = VerticalAlignmentStyle.Center,
+                    HorizontalAlignment = _HorizontalAlignmentStyle
+                };
+                _style1.Font = new ExcelFont {
+                    Name = "微軟正黑體",
+                    Size = 240,
+                    Color = TextColor,
+                    Weight = pIsBoldWeight ? ExcelFont.BoldWeight : ExcelFont.NormalWeight
+
+                };
+
+                _style1.FillPattern.SetSolid(BackColor);
+
+                ws.Columns[i].Cells[currRow - 1].Style = _style1;
+                if (i == GetDtlTableColor.wEndColumn) {
+                    ws.Columns[i].Width = 3500;
+                } else {
+                    ws.Columns[i].AutoFit();
+                }
+            }
+
+        }
+
+        private void ApplyDtlTableRowCeStyle(ExcelWorksheet ws, int currRow, GetDtlTableColor pGetDtlTableColor,
+                CellStyle pCellStyle, bool pIsWhiteBack) {
+
+            pCellStyle.FillPattern.SetSolid(pGetDtlTableColor.wColumnHeaderColor);
+            ws.Cells.GetSubrangeAbsolute(currRow - 1, pGetDtlTableColor.wStarColumn, currRow - 1,
+                        pGetDtlTableColor.wEndColumn).Style = pCellStyle;
+        }
+
+        private void setDtlColumn(ExcelWorksheet pWS, int pCurRow, string pType, string pValue1,
+            string pValue2, string pValue3, string pValue4, string pValue5, string pValue6) {
+            switch (pType) {
+                case "I":
+                    //I Column
+                    pWS.Cells["B" + pCurRow].Value = pValue1;
+                    pWS.Cells["C" + pCurRow].Value = pValue2;
+                    pWS.Cells["D" + pCurRow].Value = pValue3;
+                    pWS.Cells["E" + pCurRow].Value = pValue4;
+                    pWS.Cells["F" + pCurRow].Value = pValue5;
+                    break;
+                case "A":
+                    //A Column
+                    pWS.Cells["H" + pCurRow].Value = pValue1;
+                    pWS.Cells["I" + pCurRow].Value = pValue2;
+                    pWS.Cells["J" + pCurRow].Value = pValue3;
+                    pWS.Cells["K" + pCurRow].Value = pValue4;
+
+                    break;
+                case "B":
+                    //B Column
+                    pWS.Cells["M" + pCurRow].Value = pValue1;
+                    pWS.Cells["N" + pCurRow].Value = pValue2;
+                    pWS.Cells["O" + pCurRow].Value = pValue3;
+                    pWS.Cells["P" + pCurRow].Value = pValue4;
+                    break;
+
+                case "Y":
+                    //Y Column
+                    pWS.Cells["R" + pCurRow].Value = pValue1;
+                    pWS.Cells["S" + pCurRow].Value = pValue2;
+                    pWS.Cells["T" + pCurRow].Value = pValue3;
+                    pWS.Cells["U" + pCurRow].Value = pValue4;
+                    break;
+
+                case "F":
+                    //F Column
+                    pWS.Cells["W" + pCurRow].Value = pValue1;
+                    pWS.Cells["X" + pCurRow].Value = pValue2;
+                    pWS.Cells["Y" + pCurRow].Value = pValue3;
+                    pWS.Cells["Z" + pCurRow].Value = pValue4;
+                    break;
+
+                default:
+                    break;
+            }
         }
 
         private string getMthText(int pMth) {
@@ -1025,6 +1213,87 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             if (result.Length == 1) return String.Format("{0}{1}", 0, result);
 
             return result;
+        }
+
+        private void setDtlValueToCell(ExcelWorksheet pWS, int pCurRow, string pType, string pMthColVal,
+                GetMDWinDTLResult pGetMDWinDTLResult) {
+            string Rolling = FormatDtlAmountDisplay("Rolling", pGetMDWinDTLResult.wRolling);
+            string WinLoss = FormatDtlAmountDisplay("WinLoss", pGetMDWinDTLResult.wWinLoss);
+            string WinLossPercert = pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0 ?
+                    FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * -100) : "-";
+            string ReturnM = FormatDtlAmountDisplay("ReturnM", pGetMDWinDTLResult.wReturnM);
+            string ExpireDue = FormatDtlAmountDisplay("ExpireDue", pGetMDWinDTLResult.wExpireDue);
+            string PlaceCnt = FormatDtlAmountDisplay("PlaceCnt", pGetMDWinDTLResult.wPlaceCnt); ;
+            string MaxCustCapital = FormatDtlAmountDisplay("MaxCustCapital", pGetMDWinDTLResult.wMaxCustCapital); ;
+
+            switch (pType) {
+                case "I":
+                    pWS.Cells["B" + pCurRow].Value = pMthColVal;
+                    pWS.Cells["C" + pCurRow].Value = PlaceCnt;
+                    pWS.Cells["D" + pCurRow].Value = MaxCustCapital;
+                    pWS.Cells["E" + pCurRow].Value = ExpireDue;
+                    pWS.Cells["F" + pCurRow].Value = ReturnM;
+                    break;
+                case "A":
+                    pWS.Cells["H" + pCurRow].Value = pMthColVal;
+                    pWS.Cells["I" + pCurRow].Value = Rolling;
+                    pWS.Cells["J" + pCurRow].Value = WinLoss;
+                    pWS.Cells["K" + pCurRow].Value = WinLossPercert;
+                    //pWS.Cells["L" + pCurRow].Value = ReturnM;
+                    //pWS.Cells["M" + pCurRow].Value = ExpireDue;
+                    break;
+                case "B":
+                    //B Column
+                    pWS.Cells["M" + pCurRow].Value = pMthColVal;
+                    pWS.Cells["N" + pCurRow].Value = Rolling;
+                    pWS.Cells["O" + pCurRow].Value = WinLoss;
+                    pWS.Cells["P" + pCurRow].Value = WinLossPercert;
+                    break;
+
+                case "Y":
+                    //Y Column
+                    pWS.Cells["R" + pCurRow].Value = pMthColVal;
+                    pWS.Cells["S" + pCurRow].Value = Rolling;
+                    pWS.Cells["T" + pCurRow].Value = WinLoss;
+                    pWS.Cells["U" + pCurRow].Value = WinLossPercert;
+                    break;
+
+                case "F":
+                    //F Column
+                    pWS.Cells["W" + pCurRow].Value = pMthColVal;
+                    pWS.Cells["X" + pCurRow].Value = Rolling;
+                    pWS.Cells["Y" + pCurRow].Value = WinLoss;
+                    pWS.Cells["Z" + pCurRow].Value = WinLossPercert;
+                    break;
+
+                default:
+                    break;
+            }
+        }
+
+        private string FormatDtlAmountDisplay(string pAmountType, decimal pValue) {
+            if (pValue != 0) {
+                switch (pAmountType) {
+                    case "Rolling":
+                    case "WinLoss":
+                    case "ReturnM":
+                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                        break;
+                    case "PlaceCnt":
+                    case "ExpireDue":
+                        return pValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                        break;
+                    case "MaxCustCapital":
+                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_ONE);
+                        break;
+                    case "WinLossPercert":
+                        return pValue.ToString(ConstantString.STR_AMT_FORMAT_ONE) + "%";
+                        break;
+
+                }
+            }
+
+            return "0";
         }
 
         private GetMDWinDTLResult getDtlAmountValue(List<GetRptMDWinLossMthDtlResult> pLst,
@@ -1057,83 +1326,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             return result;
-        }
-
-        private void setDtlValueToCell(ExcelWorksheet pWS, int pCurRow, string pType, string pMthColVal,
-                GetMDWinDTLResult pGetMDWinDTLResult) {
-            string Rolling = FormatDtlAmountDisplay("Rolling", pGetMDWinDTLResult.wRolling);
-            string WinLoss = FormatDtlAmountDisplay("WinLoss", pGetMDWinDTLResult.wWinLoss);
-            string WinLossPercert = pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0 ?
-                    FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * -100) : "-";
-            string ReturnM = FormatDtlAmountDisplay("ReturnM", pGetMDWinDTLResult.wReturnM);
-            string ExpireDue = FormatDtlAmountDisplay("ExpireDue", pGetMDWinDTLResult.wExpireDue);
-            string PlaceCnt = FormatDtlAmountDisplay("PlaceCnt", pGetMDWinDTLResult.wPlaceCnt); ;
-            string MaxCustCapital = FormatDtlAmountDisplay("MaxCustCapital", pGetMDWinDTLResult.wMaxCustCapital); ;
-
-            switch (pType) {
-                case "I":
-                    pWS.Cells["A" + pCurRow].Value = pMthColVal;
-                    pWS.Cells["B" + pCurRow].Value = PlaceCnt;
-                    pWS.Cells["C" + pCurRow].Value = MaxCustCapital;
-                    pWS.Cells["E" + pCurRow].Value = ExpireDue;
-                    pWS.Cells["F" + pCurRow].Value = ReturnM;
-                    break;
-                case "A":
-                    pWS.Cells["A" + pCurRow].Value = pMthColVal;
-                    pWS.Cells["B" + pCurRow].Value = Rolling;
-                    pWS.Cells["C" + pCurRow].Value = WinLoss;
-                    pWS.Cells["D" + pCurRow].Value = WinLossPercert;
-                    break;
-                case "B":
-                    //B Column
-                    pWS.Cells["E" + pCurRow].Value = Rolling;
-                    pWS.Cells["F" + pCurRow].Value = WinLoss;
-                    pWS.Cells["G" + pCurRow].Value = WinLossPercert;
-                    break;
-
-                case "Y":
-                    //Y Column
-                    pWS.Cells["A" + pCurRow].Value = pMthColVal;
-                    pWS.Cells["B" + pCurRow].Value = Rolling;
-                    pWS.Cells["C" + pCurRow].Value = WinLoss;
-                    pWS.Cells["D" + pCurRow].Value = WinLossPercert;
-                    break;
-
-                case "F":
-                    //F Column
-                    pWS.Cells["E" + pCurRow].Value = Rolling;
-                    pWS.Cells["F" + pCurRow].Value = WinLoss;
-                    pWS.Cells["G" + pCurRow].Value = WinLossPercert;
-                    break;
-
-                default:
-                    break;
-            }
-        }
-
-        private string FormatDtlAmountDisplay(string pAmountType, decimal pValue) {
-            if (pValue != 0) {
-                switch (pAmountType) {
-                    case "Rolling":
-                    case "WinLoss":
-                    case "ReturnM":
-                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-                        break;
-                    case "PlaceCnt":
-                    case "ExpireDue":
-                        return pValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-                        break;
-                    case "MaxCustCapital":
-                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_ONE);
-                        break;
-                    case "WinLossPercert":
-                        return pValue.ToString(ConstantString.STR_AMT_FORMAT_ONE) + "%";
-                        break;
-
-                }
-            }
-
-            return "-";
         }
 
         private GetMDWinDTLResult GetTotalAmount(List<GetRptMDWinLossMthDtlResult> pLst, string pYear, string pType) {
@@ -1176,204 +1368,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             return result;
         }
-
-        private void setDtlValueCellStyle(ExcelWorksheet ws, string wType, int StartCol, int EndCol) {
-            if (StartCol == 0) {
-                //標題
-                CellStyle _titleStyle = new CellStyle {
-                    VerticalAlignment = VerticalAlignmentStyle.Center,
-                    HorizontalAlignment = HorizontalAlignmentStyle.Center
-                };
-                _titleStyle.Font = new ExcelFont {
-                    Name = "微軟正黑體",
-                    Size = 360,
-                    Weight = ExcelFont.BoldWeight,
-                    Color = Color.White
-                };
-                _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Black, Color.Empty);
-                _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
-
-                ws.Cells["A" + RelativeCurrRow].Style = _titleStyle;
-
-                StartCol++;
-            }
-
-            CellStyle _dtlStyle = new CellStyle {
-                VerticalAlignment = VerticalAlignmentStyle.Center,
-                HorizontalAlignment = HorizontalAlignmentStyle.Center
-            };
-            _dtlStyle.Font = new ExcelFont {
-                Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-            };
-
-            _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
-
-            switch (wType) {
-                case "I":
-                    _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid,
-                        CurrRow % 2 == 0 ? Color.FromArgb(218, 238, 243) : Color.FromArgb(183, 222, 232), Color.Empty);
-                    ws.Cells.GetSubrangeAbsolute(CurrRow, 2, CurrRow, 3).Merged = true;
-                    ws.Cells.GetSubrangeAbsolute(CurrRow, 5, CurrRow, 6).Merged = true;
-                    break;
-                case "A":
-                    _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid,
-                   CurrRow % 2 == 0 ? Color.FromArgb(228, 223, 236) : Color.FromArgb(204, 192, 218), Color.Empty);
-                    break;
-                case "B":
-                    _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid,
-                        CurrRow % 2 == 0 ? Color.FromArgb(220, 230, 241) : Color.FromArgb(184, 204, 228), Color.Empty);
-                    break;
-                case "Y":
-                    _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid,
-                        CurrRow % 2 == 0 ? Color.FromArgb(235, 241, 222) : Color.FromArgb(216, 228, 188), Color.Empty);
-                    break;
-                case "F":
-                    _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid,
-                        CurrRow % 2 == 0 ? Color.FromArgb(253, 233, 217) : Color.FromArgb(252, 213, 180), Color.Empty);
-                    break;
-            }
-
-            switch (wType) {
-                case "A":
-                case "Y":
-                    ws.Cells["B" + RelativeCurrRow].Style = _dtlStyle;
-                    ws.Cells["C" + RelativeCurrRow].Style = _dtlStyle;
-                    ws.Cells["D" + RelativeCurrRow].Style = _dtlStyle;
-                    break;
-                case "B":
-                case "F":
-                    ws.Cells["E" + RelativeCurrRow].Style = _dtlStyle;
-                    ws.Cells["F" + RelativeCurrRow].Style = _dtlStyle;
-                    ws.Cells["G" + RelativeCurrRow].Style = _dtlStyle;
-                    break;
-                case "I":
-                    ws.Cells["B" + RelativeCurrRow].Style = _dtlStyle;
-                    ws.Cells["C" + RelativeCurrRow].Style = _dtlStyle;
-                    ws.Cells["E" + RelativeCurrRow].Style = _dtlStyle;
-                    ws.Cells["F" + RelativeCurrRow].Style = _dtlStyle;
-                    break;
-            }
-
-            //Value Color
-            for (int i = StartCol; i <= EndCol; i++) {
-                if (ws.Cells[CurrRow, i].Value != null && ws.Cells[CurrRow, i].Value.ToString() != "-") {
-                    if (Convert.ToDecimal(ws.Cells[CurrRow, i].Value.ToString().Replace("%", "")) < 0) {
-                        ws.Cells[CurrRow, i].Style.Font.Color = Color.Red;
-                    }
-                } else ws.Cells[CurrRow, i].Style.Font.Color = Color.Black;
-            }
-        }
-
-        private void setDtlValueCellHeaderStyle(ExcelWorksheet ws, string wType) {
-            int _colRelativeHeader = RelativeCurrRow - 13;
-            int _colHeader = _colRelativeHeader - 1;
-
-            //Year & Month
-            CellStyle _titleStyle = new CellStyle {
-                VerticalAlignment = VerticalAlignmentStyle.Center,
-                HorizontalAlignment = HorizontalAlignmentStyle.Center
-            };
-            _titleStyle.Font = new ExcelFont {
-                Name = "微軟正黑體",
-                Size = 440,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.White
-            };
-            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Black, Color.Empty);
-            _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
-
-            CellStyle _headerStyle = new CellStyle {
-                VerticalAlignment = VerticalAlignmentStyle.Center,
-                HorizontalAlignment = HorizontalAlignmentStyle.Center
-            };
-            _headerStyle.Font = new ExcelFont {
-                Name = "微軟正黑體",
-                Size = 360,
-                Weight = ExcelFont.BoldWeight,
-                Color = Color.White
-            };
-            _headerStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
-
-            switch (wType) {
-                case "I":
-                    _headerStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(75, 172, 198), Color.Empty);
-                    ws.Cells.GetSubrangeAbsolute(_colHeader - 1, 1, _colHeader - 1, 6).Merged = true;
-                    ws.Cells.GetSubrangeAbsolute(_colHeader, 2, _colHeader, 3).Merged = true;
-                    ws.Cells.GetSubrangeAbsolute(_colHeader, 5, _colHeader, 6).Merged = true;
-                    ws.Cells.GetSubrangeAbsolute(CurrRow, 2, CurrRow, 3).Merged = true;
-                    ws.Cells.GetSubrangeAbsolute(CurrRow, 5, CurrRow, 6).Merged = true;
-                    break;
-                case "A":
-                    _headerStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(128, 100, 162), Color.Empty);
-                    ws.Cells.GetSubrangeAbsolute(_colHeader - 1, 1, _colHeader - 1, 3).Merged = true;
-                    break;
-                case "B":
-                    _headerStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(79, 129, 189), Color.Empty);
-                    ws.Cells.GetSubrangeAbsolute(_colHeader - 1, 4, _colHeader - 1, 6).Merged = true;
-                    break;
-                case "Y":
-                    _headerStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(155, 187, 89), Color.Empty);
-                    ws.Cells.GetSubrangeAbsolute(_colHeader - 1, 1, _colHeader - 1, 3).Merged = true;
-                    break;
-                case "F":
-                    _headerStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(247, 150, 70), Color.Empty);
-                    ws.Cells.GetSubrangeAbsolute(_colHeader - 1, 4, _colHeader - 1, 6).Merged = true;
-                    break;
-            }
-
-            switch (wType) {
-                case "A":
-                case "Y":
-                    ws.Cells["B" + RelativeCurrRow].Style = _headerStyle;
-                    ws.Cells["C" + RelativeCurrRow].Style = _headerStyle;
-                    ws.Cells["D" + RelativeCurrRow].Style = _headerStyle;
-                    ws.Cells["B" + _colRelativeHeader].Style = _headerStyle;
-                    ws.Cells["C" + _colRelativeHeader].Style = _headerStyle;
-                    ws.Cells["D" + _colRelativeHeader].Style = _headerStyle;
-                    ws.Cells["B" + (_colRelativeHeader - 1)].Style = _headerStyle;
-                    break;
-                case "B":
-                case "F":
-                    ws.Cells["E" + RelativeCurrRow].Style = _headerStyle;
-                    ws.Cells["F" + RelativeCurrRow].Style = _headerStyle;
-                    ws.Cells["G" + RelativeCurrRow].Style = _headerStyle;
-                    ws.Cells["E" + _colRelativeHeader].Style = _headerStyle;
-                    ws.Cells["F" + _colRelativeHeader].Style = _headerStyle;
-                    ws.Cells["G" + _colRelativeHeader].Style = _headerStyle;
-                    ws.Cells["E" + (_colRelativeHeader - 1)].Style = _headerStyle;
-                    break;
-                case "I":
-                    ws.Cells["B" + RelativeCurrRow].Style = _headerStyle;
-                    ws.Cells["C" + RelativeCurrRow].Style = _headerStyle;
-                    ws.Cells["E" + RelativeCurrRow].Style = _headerStyle;
-                    ws.Cells["F" + RelativeCurrRow].Style = _headerStyle;
-                    ws.Cells["B" + _colRelativeHeader].Style = _headerStyle;
-                    ws.Cells["C" + _colRelativeHeader].Style = _headerStyle;
-                    ws.Cells["E" + _colRelativeHeader].Style = _headerStyle;
-                    ws.Cells["F" + _colRelativeHeader].Style = _headerStyle;
-                    ws.Cells["B" + (_colRelativeHeader - 1)].Style = _headerStyle;
-                    break;
-            }
-
-            ws.Cells["A" + RelativeCurrRow].Style = _titleStyle;
-            ws.Cells["A" + _colRelativeHeader].Style = _titleStyle;
-            ws.Cells["A" + (_colRelativeHeader - 1)].Style = _titleStyle;
-
-            if (wType == "I") {
-                ws.Cells.GetSubrangeAbsolute(_colHeader - 2, 0, _colHeader - 2, 6).Merged = true;
-                ws.Cells["A" + (_colRelativeHeader - 2)].Style = _titleStyle;
-            }
-
-            for (int i = 1; i <= 6; i++) {
-                if (ws.Cells[CurrRow, i].Value != null && ws.Cells[CurrRow, i].Value.ToString() != "-") {
-                    if (Convert.ToDecimal(ws.Cells[CurrRow, i].Value.ToString().Replace("%", "")) < 0) {
-                        ws.Cells[CurrRow, i].Style.Font.Color = Color.Red;
-                    }
-                } else ws.Cells[CurrRow, i].Style.Font.Color = Color.Black;
-            }
-        }
+        #endregion
     }
 
 }

@@ -2208,6 +2208,7 @@ namespace RollsMary.Place.ViewModel {
             //OnNowCommand();
 
             __custWinLossData.wStatus = 'C';
+            __custWinLossData.wIpadStatus = 'C';
             //__endUcDateVM.wDate = __endUcDateVM.wTime = __custWinLossData.wEndTime = DateTime.UtcNow.AddHours(8);
             if (Before_SaveCommand())
                 OnSaveCommand();

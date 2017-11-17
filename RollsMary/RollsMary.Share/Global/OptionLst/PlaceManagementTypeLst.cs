@@ -9,7 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __listAll = new List<Option>();
 
         static PlaceManagementTypeLst() {
-            __list.Add(new Option() { Key = "A", Title = Lang.global_txtGambleTable });
+            //__list.Add(new Option() { Key = "A", Title = Lang.global_txtGambleTable });
             __list.Add(new Option() { Key = "B", Title = Lang.wCurrCode });
             __list.Add(new Option() { Key = "C", Title = Lang.wItemName });
             __list.Add(new Option() { Key = "D", Title = Lang.txtBet });

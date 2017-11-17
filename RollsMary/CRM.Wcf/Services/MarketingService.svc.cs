@@ -187,7 +187,7 @@ namespace CRM.Wcf.Services {
         }
 
         #endregion
-        
+
         #region 工作日誌管理        
 
         public SetWorkDiaryRp SetWorkDiary(SetWorkDiaryRt pRt, ActionType type) {
@@ -832,6 +832,23 @@ namespace CRM.Wcf.Services {
 
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetPromotionSMSAgentByAgentCodeLstRp GetPromotionSMSAgentByAgentCodeLst(GetPromotionSMSAgentByAgentCodeLstRt pRt) {
+            var _rp = new GetPromotionSMSAgentByAgentCodeLstRp();
+            string _msg = string.Empty;
+
+            try {
+                var _info = new MarketingInfo();
+                _rp.wLst = _info.GetPromotionSMSAgentByAgentCodeLst(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception ex) {
+                _rp.msg = (ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 

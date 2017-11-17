@@ -301,7 +301,7 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(UcAgentCdVM.wAgentCodeIn) || string.IsNullOrEmpty(TripResult.wTripType) || TripResult.wStatus == '\0' || string.IsNullOrEmpty(TripResult.wTripTitle)) {
+            if (string.IsNullOrEmpty(UcAgentCdVM.wAgentCodeIn) || string.IsNullOrEmpty(TripResult.wTripType) || TripResult.wStatus == '\0' || string.IsNullOrEmpty(TripResult.wTripTitle) || string.IsNullOrEmpty(TripResult.wLocationGrp)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
@@ -382,6 +382,7 @@ namespace RollsMary.Marketing.ViewModel {
             try {
                 IsBusy = true;
                 List<GetTrip_ByRowIDResult> _list = new List<GetTrip_ByRowIDResult>();
+                TripResult.wUpdBy = this.UpdateUserRid ?? 0;
                 _list.Add(TripResult);
                 SetProcessTripRt _rt = new SetProcessTripRt() {
                     pTripData = _list.ToArray(),

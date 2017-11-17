@@ -14,9 +14,7 @@ AS
             BEGIN
                 WITH    tResult
                           AS ( SELECT   ROW_NUMBER() OVER ( ORDER BY pd.RowID ) AS wSeqNo ,
-                                        eb.wRefNo + '-' + RIGHT('000'
-                                                              + CAST(( pd.wSeqNo ) AS VARCHAR(3)),
-                                                              3) AS wBookingRefNo ,
+                                        eb.wRefNo + '-' + RIGHT('000' + CAST(( pd.wSeqNo ) AS VARCHAR(3)), 3) AS wBookingRefNo ,
                                         pd.wSeqNo AS wPassengerSeqNo ,
                                         ISNULL(pd.wCost, 0) AS wCost ,
                                         eb.wRefNo wRefNo ,
@@ -26,9 +24,7 @@ AS
                                         p.wAgentCodeIn wAccount ,
                                         p.wCName ,
                                         p.wGender ,
-                                        [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID,
-                                                              'ID_NO',
-                                                              @pwLangCd) wPersonTravelDocNo ,
+                                        [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID, 'ID_NO', @pwLangCd) wPersonTravelDocNo ,
                                         ISNULL(pd.wOrderNo, '') AS WOrderNo ,
                                         pd.RowID ,
                                         pd.wBookingRid ,
@@ -51,7 +47,8 @@ AS
                                         pd.wPersonRid ,
                                         pd.wPersonTravelDocRid ,
                                         pd.wRemark ,
-                                        pd.wPassengerBookingStatus AS wStatus ,
+                                        pd.wPassengerBookingStatus,
+										pd.wStatus ,
                                         pd.wCrtBy ,
                                         pd.wCrtDt ,
                                         pd.wUpdDt ,
@@ -62,9 +59,7 @@ AS
                                         eb.wCancelReasonCd wChangeOrderStatus ,
                                         eb.wReqAgentCodeIn ,
                                         p.wNationality ,
-                                        [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID,
-                                                              'ID_TYPE',
-                                                              @pwLangCd) wIDType ,
+                                        [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID, 'ID_TYPE', @pwLangCd) wIDType ,
                                         etc.wTicCollPoint ,
                                         etc.wIsCollected ,
                                         eb.wReqDepartment AS wReqDepartment ,
@@ -81,16 +76,13 @@ AS
                                         eb.wDebitCounterRid AS wDebitServiceCounter ,
                                         SC.wName AS wDebitServiceCounterName ,
                                         daAgent.wAgentCode_Display ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN daAgent.wEName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN daAgent.wEName
                                              ELSE daAgent.wCName
                                         END AS wDebitAccountName ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN dcAgent.wEName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN dcAgent.wEName
                                              ELSE dcAgent.wCName
                                         END AS wDebitClientName ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
-                                             THEN mUpdUsr.wName
+                                        CASE WHEN @pwLangCd = 'en-gb' THEN mUpdUsr.wName
                                              ELSE mUpdUsr.wCName
                                         END AS wUpdByUser
                                FROM     dbo.ePassengerDetails pd
@@ -134,9 +126,7 @@ AS
                 BEGIN
                     WITH    tResult
                               AS ( SELECT   ROW_NUMBER() OVER ( ORDER BY pd.RowID ) AS wSeqNo ,
-                                            eb.wRefNo + '-' + RIGHT('000'
-                                                              + CAST(( pd.wSeqNo ) AS VARCHAR(3)),
-                                                              3) AS wBookingRefNo ,
+                                            eb.wRefNo + '-' + RIGHT('000' + CAST(( pd.wSeqNo ) AS VARCHAR(3)), 3) AS wBookingRefNo ,
                                             pd.wSeqNo AS wPassengerSeqNo ,
                                             ISNULL(pd.wCost, 0) AS wCost ,
                                             eb.wRefNo wRefNo ,
@@ -146,9 +136,7 @@ AS
                                             p.wAgentCodeIn wAccount ,
                                             p.wCName ,
                                             p.wGender ,
-                                            [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID,
-                                                              'ID_NO',
-                                                              @pwLangCd) wPersonTravelDocNo ,
+                                            [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID, 'ID_NO', @pwLangCd) wPersonTravelDocNo ,
                                             ISNULL(pd.wOrderNo, '') AS WOrderNo ,
                                             pd.RowID ,
                                             pd.wBookingRid ,
@@ -166,7 +154,8 @@ AS
                                             pd.wPersonRid ,
                                             pd.wPersonTravelDocRid ,
                                             pd.wRemark ,
-                                            pd.wPassengerBookingStatus AS wStatus ,
+                                            pd.wPassengerBookingStatus ,
+											pd.wStatus ,
                                             pd.wCrtBy ,
                                             pd.wCrtDt ,
                                             pd.wUpdDt ,
@@ -177,9 +166,7 @@ AS
                                             eb.wCancelReasonCd wChangeOrderStatus ,
                                             eb.wReqAgentCodeIn ,
                                             p.wNationality ,
-                                            [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID,
-                                                              'ID_TYPE',
-                                                              @pwLangCd) wIDType ,
+                                            [dbo].[fnGetDocDetailsByPassengerDetailRid](pd.RowID, 'ID_TYPE', @pwLangCd) wIDType ,
                                             '' wTicCollPoint ,
                                             '' wIsCollected ,
                                             eb.wReqDepartment AS wReqDepartment ,
@@ -196,16 +183,13 @@ AS
                                             eb.wDebitCounterRid AS wDebitServiceCounter ,
                                             SC.wName AS wDebitServiceCounterName ,
                                             daAgent.wAgentCode_Display ,
-                                            CASE WHEN @pwLangCd = 'en-gb'
-                                                 THEN daAgent.wEName
+                                            CASE WHEN @pwLangCd = 'en-gb' THEN daAgent.wEName
                                                  ELSE daAgent.wCName
                                             END AS wDebitAccountName ,
-                                            CASE WHEN @pwLangCd = 'en-gb'
-                                                 THEN dcAgent.wEName
+                                            CASE WHEN @pwLangCd = 'en-gb' THEN dcAgent.wEName
                                                  ELSE dcAgent.wCName
                                             END AS wDebitClientName ,
-                                            CASE WHEN @pwLangCd = 'en-gb'
-                                                 THEN mUpdUsr.wName
+                                            CASE WHEN @pwLangCd = 'en-gb' THEN mUpdUsr.wName
                                                  ELSE mUpdUsr.wCName
                                             END AS wUpdByUser
                                    FROM     dbo.ePassengerDetails pd

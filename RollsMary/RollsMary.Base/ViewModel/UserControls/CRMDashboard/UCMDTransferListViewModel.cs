@@ -25,7 +25,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private Service.BaseRepository __repository = new Service.BaseRepository();
         private bool isShowDetails = false;
-        private static string DetailCol = "9,10,11,14,15,16,17,18,19,20,21,22,23,26,27,28,30,31,32,33,36,37,38,39,40,41,43,44,45,46";
+        private static string DetailCol = "11,12,13,14,15,19,20,21,24,25,26,27,28,29,30,31,32,33,34,35,37,38,39,41,42,43";
 
         public UCMDTransferListViewModel() {
 
@@ -39,6 +39,17 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             TitleName = "";
 
             base.Set_ViewModel();
+        }
+
+        private RelayCommand<object> __ShowMDBossCommand;
+
+        public RelayCommand<object> ShowMDBossCommand {
+            get {
+                if (__ShowMDBossCommand == null) {
+                    __ShowMDBossCommand = new RelayCommand<object>((param) => OnShowMDBossCommand(param));
+                }
+                return __ShowMDBossCommand;
+            }
         }
 
         public override void Preload() {
@@ -153,6 +164,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 if (_UcPagerVM == null) {
                     _UcPagerVM = new UcPagerViewModel();
                     _UcPagerVM.UseNewStyle = true;
+                    _UcPagerVM.PageSize = 40;
                     _UcPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
                 return _UcPagerVM;
@@ -274,6 +286,26 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             GetMDAgentTransferList_MDDResult AgentResult = (GetMDAgentTransferList_MDDResult)pRecord;
             // CreatePopup(typeof(PopupAgentContactListView), "", new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn }, true);
             CreatePopup_AgentContact(AgentResult.wAgentCodeIn);
+        }
+
+        private async void OnShowMDBossCommand(object pData) {
+
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                    new Uri(
+                        "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+
+            if (((GetMDAgentTransferList_MDDResult)pData).wMDBossPhotoImage == null) {
+
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetMDAgentTransferList_MDDResult)pData).wAgentCodeIn });
+                if (_u.wRecordCount > 0) {
+                    ((GetMDAgentTransferList_MDDResult)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
+                } else {
+
+                    ((GetMDAgentTransferList_MDDResult)pData).wMDBossPhotoImage = defaultImage.Source as BitmapImage;
+                }
+            }
         }
     }
 }

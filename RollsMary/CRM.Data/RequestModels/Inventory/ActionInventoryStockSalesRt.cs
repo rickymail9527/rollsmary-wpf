@@ -16,5 +16,8 @@ namespace CRM.Data.RequestModels.Inventory {
         [DataMember]
         public List<GetStockSalesItemLstResult> pItemLst { get; set; }
 
+        [DataMember]
+        public string pIsUnitTest { get; set; }
+
     }
 }

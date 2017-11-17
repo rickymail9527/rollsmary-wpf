@@ -51,7 +51,9 @@ AS
                 END AS wDebitAccountName ,
                 eb.wDebitCustomerRid wDebitClient ,
                 '' AS wDebitClientName ,
-                ebtp.wStatus
+                ebtp.wStatus,
+                ebtp.wOrderNo,
+				ebtp.wTravelPkgTypeRid
         FROM    dbo.eBookingTravelPackage ebtp
                 LEFT JOIN dbo.eBooking eb ON eb.RowID = ebtp.wBookingRid
                 INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn

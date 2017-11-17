@@ -47,7 +47,7 @@
     <Reference Include="FaceProcess.Share, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\FaceProcess.Share.dll</HintPath>
-    </Reference>   
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Data.Edm, Version=5.6.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -447,6 +447,7 @@
     <Compile Include="ResponseModels\Agent\GetRoveIdentity_ByRefRIDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetRoveIdentity_ByTranNoRp.cs" />
     <Compile Include="ResponseModels\Agent\GetRoveDtlListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetSMSAgentFollowRp.cs" />
     <Compile Include="ResponseModels\Agent\GetRoveListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetStaffFollowDtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetStaffFollowLstRp.cs" />
@@ -483,7 +484,9 @@
     <Compile Include="ResponseModels\Base\GetMDAgentNewAssignList_MDDRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentTripListByRollInTimeRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentTransferList_MDDRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMDBossPhoto_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDTeamAnalysisRp.cs" />
+    <Compile Include="ResponseModels\Base\GetMDTeamContactRp.cs" />
     <Compile Include="ResponseModels\Base\GetMD_AgentDataAnalysis_BaseRp.cs" />
     <Compile Include="ResponseModels\Base\GetMthEndCurrListRp.cs" />
     <Compile Include="ResponseModels\Base\GetBFPointSummary_ByAgentCodeInRp.cs" />
@@ -975,6 +978,7 @@
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
+    <Compile Include="ResponseModels\Place\GetMDBossPhoto_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDContactNotesByRowIDRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripListByRollInTimeRp.cs" />
     <Compile Include="ResponseModels\Place\GetAllShiftUser_PlaceRp.cs" />

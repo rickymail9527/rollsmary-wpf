@@ -146,6 +146,12 @@
                                                 Margin="5,0,0,0"
                                                 Style="{StaticResource TextBoxStyle}"
                                                 Text="{Binding RoomBookingDetailsResultData.wCashReceiptNo}" />
+                                            <Button
+                                                Margin="5,0,0,0"
+                                                Command="{Binding OpenRelatedCashTransferCommand}"
+                                                Content="{x:Static lang:Lang.global_btnRelatedCashTransfer}"
+                                                Style="{StaticResource ButtonStyle_Default}"
+                                                Visibility="{Binding IsVisPaymentMethod_DC}" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock
@@ -647,7 +653,10 @@
                     </DockPanel>
 
                     <!--  Cash Transfer  -->
-                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top">
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        Visibility="{Binding IsVisPaymentMethod_DC}">
                         <ucBooking:UcCashTransferView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
@@ -872,7 +881,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wIsAgentHotel}" Header="{x:Static lang:Lang.wAgent}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wBedType}" Header="{x:Static lang:Lang.wBedType}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wUseExtraAllotment}" Header="{x:Static lang:Lang.wUseExtraRoom}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wReqStaff}" Header="{x:Static lang:Lang.wRequestedStaff}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wReqStaff}" Header="{x:Static lang:Lang.wStaffReqForBooking}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wAllotmentName}" Header="{x:Static lang:Lang.wAllotmentName}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wAmountChange, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmountChange}" />
                                     <!--<GridViewColumn DisplayMemberBinding="{Binding wDayOfStay}" Header="{x:Static lang:Lang.wDayOfStay}" />-->

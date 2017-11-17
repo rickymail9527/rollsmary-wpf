@@ -428,5 +428,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMDContactNotesByRowID")]
         GetMDContactNotesByRowIDRp GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDBossPhoto_ByAgentCodeIn")]
+        GetMDBossPhoto_ByAgentCodeInRp GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt);
+
     }
 }

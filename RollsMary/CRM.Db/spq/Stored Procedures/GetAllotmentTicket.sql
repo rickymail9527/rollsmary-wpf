@@ -19,7 +19,7 @@ AS
                 at.wTicketNo ,
                 at.wCounterRid ,
                 at.wExpiryDate ,
-                at.wTicketType ,
+                at.wTicketType as TicketTypeCode,
                 at.wRouteRid ,
                 at.wClassCd wBookingClassCd ,
                 at.wAmount ,

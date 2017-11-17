@@ -23,7 +23,6 @@ namespace CRM.Share.ViewModel {
             if (ViewModelBase.IsInDesignModeStatic) {
                 SimpleIoc.Default.Register<IShareRepository, ShareRepository>();
                 SimpleIoc.Default.Register<eVoucherLstViewModel>();
-                SimpleIoc.Default.Register<ucAdditionalExpensesDtlViewModel>();
                 SimpleIoc.Default.Register<UcTaskSheetLstViewModel>();
                 SimpleIoc.Default.Register<TaskSheetDtlViewModel>();
                 SimpleIoc.Default.Register<PopupUploadFileViewModel>();
@@ -34,7 +33,6 @@ namespace CRM.Share.ViewModel {
             } else {
                 SimpleIoc.Default.Register<IShareRepository, ShareRepository>();
                 SimpleIoc.Default.Register<eVoucherLstViewModel>();
-                SimpleIoc.Default.Register<ucAdditionalExpensesDtlViewModel>();
                 SimpleIoc.Default.Register<UcTaskSheetLstViewModel>();
                 SimpleIoc.Default.Register<TaskSheetDtlViewModel>();
                 SimpleIoc.Default.Register<PopupUploadFileViewModel>();
@@ -55,17 +53,6 @@ namespace CRM.Share.ViewModel {
         }
 
         #endregion Voucher List
-
-        #region ucAdditionalExpensesDtlView
-
-        internal static ucAdditionalExpensesDtlViewModel ucAdditionalExpensesDtlViewMain(string pKey) {
-            string _key = Func.Get_RealKey<ucAdditionalExpensesDtlViewModel>(pKey);
-            ucAdditionalExpensesDtlViewModel _vm = ServiceLocator.Current.GetInstance<ucAdditionalExpensesDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
-        #endregion ucAdditionalExpensesDtlView
 
         #region UC Task Sheet
 
@@ -133,7 +120,6 @@ namespace CRM.Share.ViewModel {
         /// </summary>
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<IShareRepository>();
-            SimpleIoc.Default.Unregister<ucAdditionalExpensesDtlViewModel>();
             SimpleIoc.Default.Unregister<eVoucherLstViewModel>();
             SimpleIoc.Default.Unregister<UcTaskSheetLstViewModel>();
             SimpleIoc.Default.Unregister<TaskSheetDtlViewModel>();

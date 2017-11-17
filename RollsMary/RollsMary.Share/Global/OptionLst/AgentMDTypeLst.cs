@@ -9,7 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
         static AgentMDTypeLst() {
             __lst.Add(new Option() { Key = "EXCLUDE_AGENT", Title = Lang.txtEXCLUDE_AGENT });
             __lst.Add(new Option() { Key = "INCLUDE_AGENT", Title = Lang.txtINCLUDE_AGENT });
-            __lst.Add(new Option() { Key = "EXCLUDE_LINE", Title = Lang.txtEXCLUDE_LINE });
+            __lst.Add(new Option() { Key = "EXCLUSE_LINE", Title = Lang.txtEXCLUSE_LINE });
             __lst.Add(new Option() { Key = "INCLUDE_LINE", Title = Lang.txtINCLUDE_LINE });
 
         }

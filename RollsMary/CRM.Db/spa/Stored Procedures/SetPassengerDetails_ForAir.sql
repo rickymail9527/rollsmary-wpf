@@ -310,7 +310,7 @@ AS
                             [wCancelDt] = ( CASE WHEN ( TMP.wPassengerBookingStatus = 'CL'
                                                         OR TMP.wPassengerBookingStatus = 'RF'
                                                       )
-                                                      AND PSD.[wCancelDt] IS NULL THEN dbo.fnUTC8Now()
+                                                      AND PSD.[wCancelDt] IS NULL THEN ISNULL(TMP.wCancelDt, dbo.fnUTC8Now())
                                                  ELSE PSD.wCancelDt
                                             END ) ,
                             [wPassengerBookingStatus] = TMP.wPassengerBookingStatus ,
@@ -683,7 +683,7 @@ AS
                     UPDATE  tmp
                     SET     wPeriodCodeIn = ISNULL(sp.wPeriodCodeIn, CONCAT(sc.wRollexCompNo, '_', FORMAT(CASE WHEN tmp.wPassengerBookingStatus = 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
                                                                                                                ELSE b.wDebitDt
-                                                                                                          END, 'yyyyMM'), '_01')) ,
+                                                                                                          END, 'yyyyMM'), '_001')) ,
                             wYearMth = ISNULL(sp.wYear + sp.wMonth, FORMAT(CASE WHEN tmp.wPassengerBookingStatus = 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
                                                                                 ELSE b.wDebitDt
                                                                            END, 'yyyyMM')) ,
@@ -694,7 +694,7 @@ AS
                     FROM    #sDataSet_SetPassengerDetails tmp
                             INNER JOIN eBooking b ON tmp.wBookingRid = b.RowID
                             LEFT JOIN dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
-                            LEFT JOIN RollsMary.dbo.mSettlePeriod sp ON wCompNo = sc.wRollexCompNo
+                            LEFT JOIN RollsMary.dbo.mSettlePeriod sp ON sp.wCompNo = sc.wRollexCompNo AND sp.wCageCodeIn = @sCageCodeIn
                                                                         AND CASE WHEN tmp.wPassengerBookingStatus = 'RF' THEN ISNULL(tmp.wCancelDebitDt, b.wDebitDt)
                                                                                  ELSE b.wDebitDt
                                                                             END BETWEEN sp.wStartDateTime
@@ -822,7 +822,7 @@ AS
                                                         wForeignTranRefNo = '' ,
                                                         wFxRateHKD = 1 ,
                                                         wFxRateRMB = 1 ,
-                                                        wExpDesc = N'' ,
+                                                        wExpDesc = bat.wPaymentMethod ,
                                                         wExtUpdBy = ISNULL(u.wCName, '') ,
                                                         wInvoiceDateTime_CRM = b.wExpDt ,
                                                         wAmountActual_CRM = CASE tmp.wPassengerBookingStatus
@@ -837,7 +837,9 @@ AS
                                                         wIsDeposit = 'N' ,
                                                         wIsDepositDone = 'N' ,
                                                         wProductCategory = '' ,
-                                                        wProductDetail = ''
+                                                        wProductDetail = '',
+														wBookingRid = tmp.wBookingRid,
+														wBookingStatus = tmp.wPassengerBookingStatus
                                                FROM     #sDataSet_SetPassengerDetails tmp --LEFT JOIN
 					--	dbo.ePassengerDetails pd ON tmp.RowID = pd.RowID OR (tmp.wBookingRid = pd.wBookingRid AND tmp.wPersonRid = pd.wPersonRid AND tmp.wPersonTravelDocRid = pd.wPersonTravelDocRid)
                                                         INNER JOIN dbo.mPerson p ON tmp.wPersonRid = p.RowID
@@ -865,6 +867,7 @@ AS
                                              );
 
 
+					/*
 				-- Log for checking
                     DECLARE @vTmpTableStr AS NVARCHAR(MAX) ,
                         @vTmp AS NVARCHAR(MAX);
@@ -883,17 +886,15 @@ AS
                         @pLogInfo = @vTmp, -- nvarchar(max)
                         @pRtnCode = 0, -- int
                         @pErrMsg = ''; -- nvarchar(2000)
-			
-
+					*/
                     IF @vXMLInsertExp != ''
                         BEGIN
-                            EXEC RollsMary.spa.SetExpTran @pXML = @vXMLInsertExp, -- xml
-                                @pActionType = 'I', -- char(1)
-                                @pMainCompNo = @pMainCompNo, -- int
-                                @pNonceToken = @pNonceToken, -- varchar(64)
-                                @pErrCode = @vErrCode OUTPUT, -- int
-                                @pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)	
-
+							EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+								@pActionType = 'I', -- char(1)
+								@pMainCompNo = @pMainCompNo, -- int
+								@pNonceToken = @pNonceToken, -- varchar(64)
+								@pErrCode = @vErrCode OUTPUT, -- int
+								@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)	
                             IF @vErrCode != 0
                                 BEGIN
                                     SET @pErrMsg = @vErrMsg;
@@ -928,7 +929,8 @@ AS
                                                 'eBooking' AS wRefTableName ,
                                                 tmp.wBookingRid AS wRefTableRid ,
                                                 tmp.wPassengerBookingStatus AS wOriActionType ,
-                                                b.wReqCounterRid AS wReqCounterRid ,
+                                                --b.wReqCounterRid AS wReqCounterRid ,
+												b.wDebitCounterRid AS wReqCounterRid ,
                                                 sc.wRollexCompNo AS wCompNo ,
                                                 @sCageCodeIn AS wCageCodeIn ,
                                                 b.wReqDepartment AS wReqDeptCd ,
@@ -981,7 +983,6 @@ AS
                                        XML RAW('Record') ,
                                            ROOT('DataSet')
                                      );
-                    SELECT  @sXMLeGift;					                     
                     EXEC spa.SetGift @sXMLeGift, -- xml
                         @pMainCompNo, -- int
                         @pTestMode = 0, -- int

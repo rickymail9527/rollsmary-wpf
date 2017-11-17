@@ -44,6 +44,8 @@ namespace RollsMary.Wcf.Services {
                 FileServerHelper fileServerHelper = new FileServerHelper();
                 Dictionary<string, FileInfoModel> fileDateTimeDict = new Dictionary<string, FileInfoModel>();
                 Dictionary<string, FileInfo> fileInfoDict = new Dictionary<string, FileInfo>();
+
+
                 GetSysTable_ByItemCode_UpdateClientResult _sysTableData = new GetSysTable_ByItemCode_UpdateClientResult();
                 UpdateClientInfo _info = new UpdateClientInfo();
                 if (pRt.wFolderName == "RollsMary") {
@@ -69,5 +71,6 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
     }
 }

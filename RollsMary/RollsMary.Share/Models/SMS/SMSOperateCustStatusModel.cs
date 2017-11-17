@@ -196,6 +196,9 @@ namespace RollsMary.Share.Models.SMS {
         public string wIsNewOpen { get; set; }
 
         [DataMember]
+        public string wIsOpsMan { get; set; }//2017-11-15 R#39820,營運管理層訊息發送到OpsMAN（營運幫SunPeople）
+
+        [DataMember]
         public string wExchangeRateStr {
             get {
                 //Copy from Rollex\Views\Popup\PopupSMSPreview.xaml.cs  line 1001

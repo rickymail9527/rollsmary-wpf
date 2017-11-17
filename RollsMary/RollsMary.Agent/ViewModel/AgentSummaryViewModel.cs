@@ -247,6 +247,7 @@ namespace RollsMary.Agent.ViewModel {
             ChipTranCurrExchangeCommand = new RelayCommand(OnChipTranCurrExchangeCommand);
             AddNewAgentDocCommand = new RelayCommand(OnAddNewAgentDocCommand);
             AddNewAgentRelatedDocCommand = new RelayCommand(OnAddNewAgentRelatedDocCommand);
+            EditAgentRelatedDocCommand = new RelayCommand<GetAgentContractLstResult>(OnEditAgentRelatedDocCommand);
             DeleteAgentDocCommand = new RelayCommand<GetDocumentByRefRidResult>(OnDeleteAgentDocCommand);
             DeleteAgentRelatedDocCommand = new RelayCommand<GetAgentContractLstResult>(OnDeleteAgentRelatedDocCommand);
             NextAgentPhotoCommand = new RelayCommand(OnNextAgentPhotoCommand);
@@ -289,6 +290,7 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ChipTranCurrExchangeCommand { get; private set; }
         public RelayCommand AddNewAgentDocCommand { get; private set; }
         public RelayCommand AddNewAgentRelatedDocCommand { get; private set; }
+        public RelayCommand<GetAgentContractLstResult> EditAgentRelatedDocCommand { get; private set; }
         public RelayCommand<GetDocumentByRefRidResult> DeleteAgentDocCommand { get; private set; }
         public RelayCommand<GetAgentContractLstResult> DeleteAgentRelatedDocCommand { get; private set; }
         public RelayCommand NextAgentPhotoCommand { get; private set; }
@@ -2723,8 +2725,8 @@ namespace RollsMary.Agent.ViewModel {
 
                     OrgRelatedFileTypeList = new ObservableCollection<Option>();
                     ObservableCollection<Option> _optLst = new ObservableCollection<Option>();
-                    if (SysInfo.mCRMLookUp.Where(x => x.wType == "SIX_CONTRACTS").Count() > 0) {
-                        foreach (var item in SysInfo.mCRMLookUp.Where(x => x.wType == "SIX_CONTRACTS").ToList()) {
+                    if (SysInfo.mCRMDBLookup.Where(x => x.wType == "SIX_CONTRACTS").Count() > 0) {
+                        foreach (var item in SysInfo.mCRMDBLookup.Where(x => x.wType == "SIX_CONTRACTS").ToList()) {
                             OrgRelatedFileTypeList.Add(new Option() { Title = item.wTitle, Key = item.wType + "_" + item.wCode });
                             _optLst.Add(new Option() { Title = item.wTitle, Key = item.wType + "_" + item.wCode });
                         }
@@ -2741,8 +2743,8 @@ namespace RollsMary.Agent.ViewModel {
                         RelatedFileTypeList = _optLst;
                     }
                     AgentRelatedDocList = new ObservableCollection<GetAgentContractLstResult>(_lst);
-                    FilterRelatedDocFileType = (SysInfo.mCRMLookUp.Where(x => x.wType == "SIX_CONTRACTS").Select(s => s.wType).FirstOrDefault() ?? "") + "_" +
-                                                 SysInfo.mCRMLookUp.Where(x => x.wType == "SIX_CONTRACTS").Select(s => s.wCode).FirstOrDefault() ?? "";
+                    FilterRelatedDocFileType = (SysInfo.mCRMDBLookup.Where(x => x.wType == "SIX_CONTRACTS").Select(s => s.wType).FirstOrDefault() ?? "") + "_" +
+                                                 SysInfo.mCRMDBLookup.Where(x => x.wType == "SIX_CONTRACTS").Select(s => s.wCode).FirstOrDefault() ?? "";
 
                 } else {
                     AgentRelatedDocList = new ObservableCollection<GetAgentContractLstResult>();
@@ -3558,6 +3560,25 @@ namespace RollsMary.Agent.ViewModel {
             Check_ActionCodeProcess("DELETE", new ModelBase() { bData = doc }, ViewModelCode.POPUPCRMUPLOADFILE);
         }
 
+        private void OnEditAgentRelatedDocCommand(GetAgentContractLstResult doc) {
+            Check_ActionCodeProcess("EDIT", new CRMUploadFileModel() {
+                wAccompaniedBy = doc.wAccompaniedBy,
+                wRefRID = doc.wAgentCodeIn,
+                wDesc = doc.wDesc,
+                wCategory = doc.wCategory,
+                RowID = doc.RowID,
+                wStatus = doc.wStatus,
+                wType = doc.wType,
+                wCompleteDt = doc.wCompleteDt,
+                wRefTable = doc.wRefTable,
+                wDocumentRid = doc.wDocumentRid,
+                wFileName = doc.wDocName,
+                wByteFile = doc.wFileData.Bytes,
+                pShowType = OrgRelatedFileTypeList,
+                bActionType = ActionType.EDIT
+            }, ViewModelCode.POPUPCRMUPLOADFILE);
+        }
+
         private async void DeleteAgentDoc(object bData) {
             var obj = bData as GetDocumentByRefRidResult;
             var rp = await __repository.SetDocumentAsync(new SetDocument_AgentRt() {
@@ -3713,17 +3734,17 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private void OnShowIVRStatusCommand() {
-            IsActivated = !IsActivated;
-            IsActivated = CheckAgentIVRResult.has_mapped == "Y";
-            if (IsActivated) {
-                CreatePopup(typeof(PopupIVRStatusView), "", new ModelBase() {
-                    bData = CheckAgentIVRResult,
-                    bFunctionCd = ViewModelCode.IVRSTATUS,
-                    bAgentCodeIn = AgentSummaryData.wAgentCodeIn
-                });
-            } else {
-                ShowMessage(DialogType.Warning, "戶口apps未激活");
-            }
+
+            SearchStr = "Check IVR Status";
+            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
+
+                bActionType = ActionType.UPDATE,
+                bData = "IVRStatus"
+
+            }, ViewModelCode.AGENT_SUMMARY);
+            SearchStr = "";
+
+
         }
 
         private void OnEditAgentCommand() {
@@ -4082,7 +4103,20 @@ namespace RollsMary.Agent.ViewModel {
                             });
                         } else if ((string)pParam.bData == "MDEDIT_Auth") {
                             CreatePage(typeof(AgentDtlMDBossView).Module.Name, typeof(AgentDtlMDBossView).FullName, "AGENT_SUMMARY", pParam, pParam.bActionType);
+                        } else if ((string)pParam.bData == "IVRStatus") {
+                            IsActivated = !IsActivated;
+                            IsActivated = CheckAgentIVRResult.has_mapped == "Y";
+                            if (IsActivated) {
+                                CreatePopup(typeof(PopupIVRStatusView), "", new ModelBase() {
+                                    bData = CheckAgentIVRResult,
+                                    bFunctionCd = ViewModelCode.IVRSTATUS,
+                                    bAgentCodeIn = AgentSummaryData.wAgentCodeIn
+                                });
+                            } else {
+                                ShowMessage(DialogType.Warning, "戶口apps未激活");
+                            }
                         }
+
 
 
                     break;

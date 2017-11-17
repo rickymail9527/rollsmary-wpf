@@ -1,11 +1,10 @@
 ﻿using CRM.Agent.AgentService;
-using CRM.Agent.View;
 using CRM.Agent.Service;
+using CRM.Agent.View;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -13,12 +12,11 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
 using System.Windows.Input;
 
 namespace CRM.Agent.ViewModel {
     public class AccountRelationshipsAnalysisLstViewModel : ViewModelBase {
-        
+
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
@@ -44,11 +42,6 @@ namespace CRM.Agent.ViewModel {
             __repository = pRepository;
         }
         public override void Preload() {
-            //Set_CommandEnable(CommandLst.SearchCommand, true);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
-            Set_CommandEnable(CommandLst.AddCommand, false);
-            Set_CommandEnable(CommandLst.DelCommand, false);
-            Set_CommandEnable(CommandLst.SaveCommand, false);
             LoadData();
             base.Preload();
         }
@@ -56,7 +49,7 @@ namespace CRM.Agent.ViewModel {
         #region Private Properties
         private ObservableCollection<Option> __statusLst;
         private IAgentRepository __repository;
-        private ObservableCollection<GetAccountRelationshipAnalysisResult> __accountRelationshipAnalysisResult;
+        private ObservableCollection<GetAccountRelationshipAnalysisLstResult> __accountRelationshipAnalysisResult;
         #endregion
 
         #region Public properties
@@ -64,7 +57,6 @@ namespace CRM.Agent.ViewModel {
             get { return this.__statusLst; }
             set {
                 Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
 
@@ -93,7 +85,7 @@ namespace CRM.Agent.ViewModel {
                 Set(() => Level, ref __level, value);
             }
         }
-        public ObservableCollection<GetAccountRelationshipAnalysisResult> AccountRelationshipAnalysisResult {
+        public ObservableCollection<GetAccountRelationshipAnalysisLstResult> AccountRelationshipAnalysisResult {
             get { return __accountRelationshipAnalysisResult; }
             set { Set(() => AccountRelationshipAnalysisResult, ref __accountRelationshipAnalysisResult, value); }
         }
@@ -109,7 +101,7 @@ namespace CRM.Agent.ViewModel {
             }
         }
         private void EditRelationship(object pRecord) {
-            GetAccountRelationshipAnalysisResult result = pRecord as GetAccountRelationshipAnalysisResult;
+            GetAccountRelationshipAnalysisLstResult result = pRecord as GetAccountRelationshipAnalysisLstResult;
             ModelBase _param = new ModelBase() { bAgentCodeIn = result.wAgentCodeIn, bData = new object(), bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGSHOWTICKETLST };
             CreatePopup(typeof(AccountRelationshipsAnalysisDtlView), "", _param, true, ActionType.UPDATE);
             LoadData();
@@ -136,8 +128,6 @@ namespace CRM.Agent.ViewModel {
             get {
                 if (__UcPagerVM == null) {
                     __UcPagerVM = new UcPagerViewModel();
-                    __UcPagerVM.PageSize = 999;
-                    __UcPagerVM.PageNum = 1;
                     __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
                 }
                 return __UcPagerVM;
@@ -166,124 +156,38 @@ namespace CRM.Agent.ViewModel {
                     __spvm = new SearchPanelViewModel(this.FunctionCd);
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
 
-                    LoadStatus();
-
+                    LoadOption();
+                    //戶口
                     __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
                            pControl = SearchControl.AgentCode,
-                           _pAgentCode_Text = Lang.wAccount,
                            pSeq = 1,
                            pVisibility = true,
-                           pParentPanel = ParentPanel.NormalPanel
+                           pParentPanel = ParentPanel.NormalPanel,
                        });
+                    __spvm.UcAgentCodeVM.wAgentCodeMinWidth = 100;
 
-                    __spvm.UcAgentCodeVM.wAgentCodeMinWidth = 180;
-
+                    //戶口層級
                     __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
                            pControl = SearchControl.Text1,
-                           pText_Text = Lang.wAccountId,
-                           pVisibility = true,
                            pSeq = 2,
-                           pParentPanel = ParentPanel.NormalPanel
+                           pVisibility = true,
+                           pParentPanel = ParentPanel.NormalPanel,
+                           pUcList_ItemList = Level.ToList(),
+                           pText_Text = Lang.wAgentLevel
                        });
 
-                    __spvm.wTextMinWidth = 180;
-
+                    //上線
                     __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
-                           pControl = SearchControl.Text2,
+                           pControl = SearchControl.AgentCode2,
                            pSeq = 3,
                            pVisibility = true,
                            pParentPanel = ParentPanel.NormalPanel,
-                           pText_Text = Lang.wOldAccountNo
+                           pAgentCode_Text = Lang.wUpLineAgent
                        });
-
-                    __spvm.SearchPanelModel.Add(
-                  new SearchPanelModel {
-                      pControl = SearchControl.Date,
-                      pDate_DateText = Lang.wCreateDate,
-                      pVisibility = true,
-                      pSeq = 4,
-                      pParentPanel = ParentPanel.NormalPanel,
-                      pDateIsShowDate = true
-                  });
-
-                    __spvm.UcDateVM.wDateTextMinWidth = 180;
-
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList1,
-                           pUcList_ItemListName = Lang.wAgentLevel,
-                           pVisibility = true,
-                           pSeq = 5,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = Level.ToList(),
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
-
-                    __spvm.UcList1VM.wTextMinWidth = 180;
-
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pControl = SearchControl.UcList2,
-                           pUcList_ItemListName = Lang.wAccountType,
-                           pVisibility = true,
-                           pSeq = 6,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = AccountType.ToList(),
-                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
-
-                    __spvm.UcList2VM.wTextMinWidth = 180;
-
-                    __spvm.SearchPanelModel.Add(
-                    new SearchPanelModel {
-                        pControl = SearchControl.UcList3,
-                        pUcList_ItemListName = Lang.wAccountCategory,
-                        pVisibility = true,
-                        pSeq = 7,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = AccountCategory.ToList(),
-                        pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                        pUcList_ShowType = UcListShowType.ComboBox
-                    });
-
-                    __spvm.UcList3VM.wTextMinWidth = 180;
-
-                    __spvm.SearchPanelModel.Add(
-                     new SearchPanelModel {
-                         pControl = SearchControl.Text3,
-                         pSeq = 8,
-                         pVisibility = true,
-                         pParentPanel = ParentPanel.NormalPanel,
-                         pText_Text = Lang.wAccountCreateLocation
-                     });
-
-                    __spvm.SearchPanelModel.Add(
-                    new SearchPanelModel {
-                        pControl = SearchControl.Text4,
-                        pSeq = 9,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pText_Text = Lang.wUpLineAgent
-                    });
-
-                    __spvm.SearchPanelModel.Add(
-                    new SearchPanelModel {
-                        pControl = SearchControl.UcList4,
-                        pUcList_ItemListName = Lang.wStatus,
-                        pVisibility = true,
-                        pSeq = 10,
-                        pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = StatusLst.ToList(),
-                        pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                        pUcList_ShowType = UcListShowType.ComboBox
-                    });
-                    __spvm.UcList4VM.wTextMinWidth = 180;
-
+                    __spvm.UcAgentCodeVM2.wAgentCodeMinWidth = 100;
                 }
                 return __spvm;
             }
@@ -301,19 +205,19 @@ namespace CRM.Agent.ViewModel {
         #endregion
 
         #region Function 
-        private void LoadStatus() {
+        private void LoadOption() {
             IsBusy = true;
             try {
-                ObservableCollection<Option> _statusList = new ObservableCollection<Option>();
-                _statusList.Add(new Option { Title = string.Empty, Key = " " });
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
-                        _statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                StatusLst = _statusList;
+                //ObservableCollection<Option> _statusList = new ObservableCollection<Option>();
+                //_statusList.Add(new Option { Title = string.Empty, Key = " " });
+                //if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                //    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
+                //        _statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                //}
+                //StatusLst = _statusList;
 
-                AccountCategory = Helper.Utils.GetRollsMaryLookupList("ACCT_AGENTTYPE");
-                AccountType = Helper.Utils.GetRollsMaryLookupList("AGENT_ACCT_TYPE");
+                //AccountCategory = Helper.Utils.GetRollsMaryLookupList("ACCT_AGENTTYPE");
+                //AccountType = Helper.Utils.GetRollsMaryLookupList("AGENT_ACCT_TYPE");
                 Level = Helper.Utils.GetRollsMaryLookupWithSeqNo("AGENTLEVEL");
 
             } catch (Exception ex) {
@@ -326,48 +230,31 @@ namespace CRM.Agent.ViewModel {
         private async void LoadData() {
             IsBusy = true;
             try {
-                GetAccountRelationshipAnalysisRt _rt = new GetAccountRelationshipAnalysisRt() {
+                GetAccountRelationshipAnalysisLstRt _rt = new GetAccountRelationshipAnalysisLstRt() {
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
                 };
 
-                if (!string.IsNullOrWhiteSpace(__spvm.UcList4VM.Key))
-                    _rt.pStatus = Convert.ToChar(__spvm.UcList4VM.Key);
-
-                _rt.pAccount = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
-                if (!string.IsNullOrEmpty(__spvm.wText1)) {
-                    _rt.pAccountId = __spvm.wText1;
-                }
-                if (!string.IsNullOrEmpty(__spvm.wText2)) {
-                    _rt.pAgentCode_Old = __spvm.wText2;
+                if (__spvm.UcAgentCodeVM.AgentData != null) {
+                    _rt.pAgentCodeIn = __spvm.UcAgentCodeVM.AgentData.wAgentCodeIn;
                 }
 
-                if (__spvm.UcDateVM.wDate.HasValue)
-                    _rt.pAccountCreatedDate = __spvm.UcDateVM.wDate;
+                if (__spvm.UcAgentCodeVM2.AgentData != null) {
+                    _rt.pLvlAgentCodeIn = __spvm.UcAgentCodeVM2.AgentData.wAgentCodeIn;
+                }
 
                 int _level = 0;
-                int.TryParse(__spvm.UcList1VM.Key, out _level);
-                _rt.pLevel = _level;
+                if (int.TryParse(__spvm.wText1Text, out _level))
+                    _rt.pAgentLevel = _level;
 
-                _rt.pAccountType = string.IsNullOrEmpty(__spvm.UcList2VM.Key) ? "" : __spvm.UcList2VM.Key;
-                _rt.pAccountCategory = string.IsNullOrEmpty(__spvm.UcList3VM.Key) ? "" : __spvm.UcList3VM.Key;
-
-                int _accountLocation = 0;
-                int.TryParse(__spvm.wText3, out _accountLocation);
-                _rt.pCreatedAccountLocation = _accountLocation;
-
-                if (!string.IsNullOrEmpty(__spvm.wText4)) {
-                    _rt.pUplineAgent = __spvm.wText4;
-                }
-
-                GetAccountRelationshipAnalysisRp _u = await __repository.GetAccountRelationshipAnalysisAsync(_rt);
+                GetAccountRelationshipAnalysisLstRp _u = await __repository.GetAccountRelationshipAnalysisLstAsync(_rt);
 
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
-                        GetAccountRelationshipAnalysisResult[] _lst = _u.wLst;
+                        GetAccountRelationshipAnalysisLstResult[] _lst = _u.wLst;
                         string _sort = __UcPagerVM.SortParam ?? "";
 
-                        AccountRelationshipAnalysisResult = new ObservableCollection<GetAccountRelationshipAnalysisResult>(_lst);
+                        AccountRelationshipAnalysisResult = new ObservableCollection<GetAccountRelationshipAnalysisLstResult>(_lst);
                         __UcPagerVM.RecordCount = AccountRelationshipAnalysisResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                         if (__spvm != null) {
                             __spvm.ShowShortSearchPanel();

@@ -10,5 +10,8 @@ namespace CRM.Data.RequestModels.Inventory {
         [DataMember]
         public int pCompNo { get; set; }
 
+        [DataMember]
+        public string pIsUnitTest { get; set; }
+
     }
 }

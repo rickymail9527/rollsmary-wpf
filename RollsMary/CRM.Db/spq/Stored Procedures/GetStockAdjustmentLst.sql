@@ -16,7 +16,7 @@ AS
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 
-		SET @pLang = LOWER(@pLang);
+        SET @pLang = LOWER(@pLang);
 		
         SET @pAdjustmentStatus = ISNULL(@pAdjustmentStatus, '');
         SET @pAdjustFromDt = ISNULL(@pAdjustFromDt, '1900-01-01');
@@ -24,14 +24,21 @@ AS
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
         SET @pLang = UPPER(ISNULL(@pLang, ''));
 	
-        WITH    cteAdjustmentAgent
+        WITH    ctePurchase
+                  AS ( SELECT   RowID ,
+                                wAgentCodeIn ,
+                                wStatus
+                       FROM     dbo.ePurchase p
+                       WHERE    p.wStatus = 'A'
+                     ),
+				 cteAdjustmentAgent
                   AS ( SELECT   DISTINCT
                                 sa.RowID AS wStockAdjustmentRid
-                       FROM     dbo.ePurchase p
+                       FROM     ctePurchase p
                                 RIGHT JOIN dbo.eStockAdjustmentItem sai ON p.RowID = sai.wPurchaseRid
-                                                              AND sai.wStatus = 'A'
+                                                                           AND sai.wStatus = 'A'
                                 RIGHT JOIN dbo.eStockAdjustmentDtl sad ON sad.RowID = sai.wStockAdjustmentDtlRid
-                                                              AND sad.wStatus = 'A'
+                                                                          AND sad.wStatus = 'A'
                                 RIGHT JOIN dbo.eStockAdjustment sa ON sa.RowID = sad.wStockAdjustmentRid
                        WHERE    ( @pWarehouseRid = 0
                                   OR sa.wWarehouseRid = @pWarehouseRid
@@ -47,8 +54,7 @@ AS
                                     )
                                 AND ( @pAgentCodeIn = ''
                                       OR p.wAgentCodeIn = @pAgentCodeIn
-                                    )
-                                AND p.wStatus = 'A'
+                                    )                                
                      ),
                 cteData
                   AS ( SELECT   sa_t.RowID ,

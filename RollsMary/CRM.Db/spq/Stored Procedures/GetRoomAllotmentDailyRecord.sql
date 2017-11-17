@@ -31,6 +31,8 @@ AS
                                         wRoomCost ,
                                         wIsCustomized ,
                                         AHD.wStatus ,
+										(CASE WHEN AHD.wStatus = 'A'THEN 'P'
+                                             ELSE 'C' END) AS wAllotmentStatus,
                                         AHD.wCrtDt ,
                                         AHD.wCrtBy ,
                                         AHD.wUpdDt ,

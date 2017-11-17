@@ -20,6 +20,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -198,12 +199,10 @@ namespace RollsMary.Place.ViewModel {
             }
             set {
                 Set(() => SelectedPlayType, ref _SelectedPlayType, value);
+
+                OnSearch();
             }
         }
-
-
-
-
 
         private UcCompanyViewModel _UcCompanyVM;
         public UcCompanyViewModel UcCompanyVM {
@@ -413,6 +412,17 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private RelayCommand<object> __ShowMDBossCommand;
+
+        public RelayCommand<object> ShowMDBossCommand {
+            get {
+                if (__ShowMDBossCommand == null) {
+                    __ShowMDBossCommand = new RelayCommand<object>((param) => OnShowMDBossCommand(param));
+                }
+                return __ShowMDBossCommand;
+            }
+        }
+
         public override void Run_ExportCommand() {
             OnExportCommand();
             base.Run_ExportCommand();
@@ -489,17 +499,22 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => ShowTelbDet, ref __showTelbDet, value); }
         }
 
+        private string __FilterCustomerName;
+        public string FilterCustomerName {
+            get {
+                return __FilterCustomerName;
+            }
+            set { Set(() => FilterCustomerName, ref __FilterCustomerName, value); }
+        }
+
+
+
 
         private BitmapImage _wDefaultPhoto;
         public BitmapImage wDefaultPhoto {
             get { return _wDefaultPhoto; }
             set { Set(() => wDefaultPhoto, ref _wDefaultPhoto, value); }
         }
-
-        private bool __IsBusy = false;
-        public bool IsBusy { get { return __IsBusy; } set { Set(() => IsBusy, ref __IsBusy, value); } }
-
-
 
         #endregion
         public override void Set_ViewModel() {
@@ -783,8 +798,8 @@ namespace RollsMary.Place.ViewModel {
                     pCurrCode = UcCurrCodeVM.wCurrCode,
                     pLocation = "",
                     pLocationGrp = "",
-                    pStatus = UcStatusVM.SelectedValue
-
+                    pStatus = UcStatusVM.SelectedValue,
+                    pCustomerName = FilterCustomerName
 
                 };
 
@@ -792,7 +807,7 @@ namespace RollsMary.Place.ViewModel {
                 if (_u.msg == "OK") {
                     if (_u.wLst == null || _u.wRecordCount == 0) {
                         GetCustWinLossTranByCompV2Lst = new List<GetCustWinLossTranByCompV2Result>();
-                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                        //ShowMessage(DialogType.Information, Lang.txtNoData);
                     } else {
 
                         //pData.GetCustWinLossTranByCompV2Lst = _u.wLst.ToList();
@@ -809,7 +824,8 @@ namespace RollsMary.Place.ViewModel {
                     pDate = FilterDateTime ?? DateTime.Now,
                     pLineGrp = LoginInfo.wLineGrp,
                     pShowOffline = UcStatusVM.SelectedValue,
-                    pRowID = 0
+                    pRowID = 0,
+                    pCustomerName = this.FilterCustomerName
 
                 };
                 GetRollTranInForPlaceByCageV2Rp _u_Cage = await __repository.GetRollTranInForPlaceByCageV2(_rt_Cage);
@@ -818,7 +834,14 @@ namespace RollsMary.Place.ViewModel {
                         ShowMessage(DialogType.Information, Lang.txtNoData);
                     } else {
 
-                        LoadCustomerPhoto(_rt_Cage);
+                        GetDefaultPhoto();
+
+                        var _Task_LoadCustomerPhoto = Task.Run(() => __repository.GetRollTranPlaceAgentPhoto(_rt_Cage));
+
+                        Task.WaitAll(_Task_LoadCustomerPhoto);
+
+                        GetRollTranPlaceAgentPhotoLst = _Task_LoadCustomerPhoto.Result.wLst.ToList();
+
 
                         if (GetRollTranPlaceAgentPhotoLst != null && GetRollTranPlaceAgentPhotoLst.Count > 0) {
                             foreach (var item in _u_Cage.wLst) {
@@ -871,32 +894,10 @@ namespace RollsMary.Place.ViewModel {
 
             }
 
-            //RollTranInForPlaceByCageDataList = new ObservableCollection<GetRollTranInForPlaceByCageResult>(RollTranInForPlaceByCageDataList.OrderBy(ob => ob.wIsCustomerExist ? 1 : 0));
+
         }
 
-        private async void LoadCustomerPhoto(GetRollTranInForPlaceByCageV2Rt _rt) {
-            try {
 
-                GetDefaultPhoto();
-
-                GetRollTranPlaceAgentPhotoRp _u = await __repository.GetRollTranPlaceAgentPhoto(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        //ShowMessage(DialogType.Information, Lang.txtNoData);
-
-                        GetRollTranPlaceAgentPhotoLst = _u.wLst.ToList();
-
-                        //SetCustomerList(_u);
-
-
-                    }
-                }
-
-
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, _ex.Message);
-            }
-        }
 
         private void SetCustomerList(GetRollTranInForPlaceByCageV2Rp _u) {
             List<CustomerListItem> _lst = new List<CustomerListItem>();
@@ -914,7 +915,8 @@ namespace RollsMary.Place.ViewModel {
 
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.txtAll,
-                        wMaxHeight = 500,
+                        //wMaxHeight = "500",
+                        wMaxHeight = "auto",
                         CustomerDataLst = GetCustomerDataLst(_u.wLst.ToList()),
                         wType = "ALL",
                         SortingList = new SortingList()
@@ -922,12 +924,49 @@ namespace RollsMary.Place.ViewModel {
                     });
                     break;
 
+                case "A":
+                    break;
+
+                case "B":
+                    var CurrCodeList = _u.wLst.OrderBy(x => x.wCurrCode).Select(x => x.wCurrCode).Distinct();
+
+                    foreach (var currCode in CurrCodeList) {
+                        _lst.Add(new CustomerListItem {
+                            wTitle = Share.Global.OptionLst.CurrCodeLst.Options.Where(x => x.Key == currCode).FirstOrDefault().Title,
+                            //wMaxHeight = "250",
+                            wMaxHeight = "auto",
+                            CustomerDataLst = GetCustomerDataLst(_u.wLst.Where(x => x.wCurrCode == currCode).ToList()),
+                            wType = "CurrCode",
+                            SortingList = new SortingList()
+
+                        });
+
+                    }
+
+                    break;
+
+                case "C":
+                    var ProductTypeList = _u.wLst.OrderBy(x => x.wProductType).Select(x => x.wProductType).Distinct();
+
+                    foreach (var ProductType in ProductTypeList) {
+                        _lst.Add(new CustomerListItem {
+                            wTitle = Share.Global.OptionLst.ProductTypeLst.Options.Where(x => x.Key == ProductType).FirstOrDefault().Title,
+                            wMaxHeight = "auto",
+                            CustomerDataLst = GetCustomerDataLst(_u.wLst.Where(x => x.wProductType == ProductType).ToList()),
+                            wType = "ProductType",
+                            SortingList = new SortingList()
+
+                        });
+
+                    }
+                    break;
+
                 case "D":
 
 
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.global_txtCustTelB,
-                        wMaxHeight = 250,
+                        wMaxHeight = "auto",
                         CustomerDataLst = _u.wLst.Where(x => x.wPlayType == "TEL").Any() ? GetCustomerDataLst(_u.wLst.Where(x => x.wPlayType == "TEL").ToList()) : new List<CustomerDataItem>(),
                         wType = "D_TEL",
                         SortingList = new SortingList()
@@ -936,7 +975,7 @@ namespace RollsMary.Place.ViewModel {
 
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.global_txtLive,
-                        wMaxHeight = 250,
+                        wMaxHeight = "auto",
                         CustomerDataLst = _u.wLst.Where(x => x.wPlayType != "TEL").Any() ? GetCustomerDataLst(_u.wLst.Where(x => x.wPlayType != "TEL").ToList()) : new List<CustomerDataItem>(),
                         wType = "D_NOT_TEL",
                         SortingList = new SortingList()
@@ -1054,7 +1093,7 @@ namespace RollsMary.Place.ViewModel {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
-            if (pActionType == "SEARCH" && FunctionCd == "PLACEV2") {
+            if (pActionType == "SEARCH" && pFunctionCd == "PLACEV2") {
 
                 Run_SearchCommand();
 
@@ -1433,9 +1472,8 @@ namespace RollsMary.Place.ViewModel {
                 GetCustomerCountTelebetTranRt _rt = new GetCustomerCountTelebetTranRt() { pCompNo = LoginInfo.wCompNo, pOperateType = "PLACE" };
                 GetCustomerCountTelebetTranRp _u = await __repository.GetCustomerCountTelebetTran(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wLst == null) {
-                        ShowMessage(DialogType.Information, Lang.txtNoData);
-                    } else {
+                    if (_u.wLst != null) {
+
                         GetCustomerCountTelebetTranResult _data = _u.wLst.FirstOrDefault();
                         TelBCount = _data.cnt ?? 0;
                     }
@@ -1460,13 +1498,13 @@ namespace RollsMary.Place.ViewModel {
 
         private void OnSortingCommand(object pSortObj) {
 
-
-
             string _OrderByStr = (pSortObj as object[])[0].ToString();
 
             CustomerListItem _CustomerListItem = ((CustomerListItem)(pSortObj as object[])[1]);
 
             IsBusy = true;
+
+            ClearSorting(_OrderByStr, _CustomerListItem.SortingList);
 
             switch (_CustomerListItem.wType) {
                 case "ALL":
@@ -1478,6 +1516,15 @@ namespace RollsMary.Place.ViewModel {
                 case "D_NOT_TEL":
                     _CustomerListItem.CustomerDataLst = GetCustomerDataLst(Sorted_GetRollTranInForPlaceByCageV2List(_OrderByStr, _CustomerListItem.SortingList).Where(x => x.wPlayType != "TEL").ToList());
                     break;
+                case "CurrCode":
+                    string _currCode = _CustomerListItem.CustomerDataLst.FirstOrDefault().GetRollTranInForPlaceByCageV2Data.wCurrCode;
+                    _CustomerListItem.CustomerDataLst = GetCustomerDataLst(Sorted_GetRollTranInForPlaceByCageV2List(_OrderByStr, _CustomerListItem.SortingList).Where(x => x.wCurrCode == _currCode).ToList());
+                    break;
+                case "ProductType":
+                    string _ProductType = _CustomerListItem.CustomerDataLst.FirstOrDefault().GetRollTranInForPlaceByCageV2Data.wProductType;
+                    _CustomerListItem.CustomerDataLst = GetCustomerDataLst(Sorted_GetRollTranInForPlaceByCageV2List(_OrderByStr, _CustomerListItem.SortingList).Where(x => x.wProductType == _ProductType).ToList());
+                    break;
+
 
 
             }
@@ -1487,8 +1534,26 @@ namespace RollsMary.Place.ViewModel {
 
         }
 
+        private void ClearSorting(string pOrderStr, SortingList pSortList) {
+            if (pOrderStr != "wAgentCode") pSortList.wAgentCodeDesc = true;
+            if (pOrderStr != "wCName") pSortList.wCNameDesc = true;
+            if (pOrderStr != "wNickName") pSortList.wNickNameDesc = true;
+            if (pOrderStr != "wInDateTime") pSortList.wInDateTimeDesc = true;
+            if (pOrderStr != "wCurrCode") pSortList.wCurrCodeDesc = true;
+            if (pOrderStr != "wProductType") pSortList.wProductTypeDesc = true;
+            if (pOrderStr != "wPlayType") pSortList.wPlayTypeDesc = true;
+            if (pOrderStr != "wStatus") pSortList.wStatusDesc = true;
+            if (pOrderStr != "wProductRefNo") pSortList.wProductRefNoDesc = true;
+            if (pOrderStr != "wMDBossNickName") pSortList.wMDBossNickNameDesc = true;
+            if (pOrderStr != "wMDBossCName") pSortList.wMDBossCNameDesc = true;
+
+
+        }
+
         private List<GetRollTranInForPlaceByCageV2Result> Sorted_GetRollTranInForPlaceByCageV2List(string pOrderStr, SortingList pSortList) {
             List<GetRollTranInForPlaceByCageV2Result> _list = new List<GetRollTranInForPlaceByCageV2Result>();
+
+
             switch (pOrderStr) {
                 case "wAgentCode":
 
@@ -1506,6 +1571,15 @@ namespace RollsMary.Place.ViewModel {
                         _list = GetRollTranInForPlaceByCageV2List.OrderByDescending(x => x.wCName).ToList();
                     } else {
                         _list = GetRollTranInForPlaceByCageV2List.OrderBy(x => x.wCName).ToList();
+                    }
+                    break;
+                case "wNickName":
+
+                    pSortList.wNickNameDesc = !pSortList.wNickNameDesc;
+                    if (pSortList.wNickNameDesc) {
+                        _list = GetRollTranInForPlaceByCageV2List.OrderByDescending(x => x.wNickName).ToList();
+                    } else {
+                        _list = GetRollTranInForPlaceByCageV2List.OrderBy(x => x.wNickName).ToList();
                     }
                     break;
                 case "wInDateTime":
@@ -1567,10 +1641,52 @@ namespace RollsMary.Place.ViewModel {
                     }
                     break;
 
+                case "wMDBossCName":
+
+                    pSortList.wMDBossCNameDesc = !pSortList.wMDBossCNameDesc;
+                    if (pSortList.wMDBossCNameDesc) {
+                        _list = GetRollTranInForPlaceByCageV2List.OrderByDescending(x => x.wMDBossCName).ToList();
+                    } else {
+                        _list = GetRollTranInForPlaceByCageV2List.OrderBy(x => x.wMDBossCName).ToList();
+                    }
+                    break;
+
+                case "wMDBossNickName":
+
+                    pSortList.wMDBossNickNameDesc = !pSortList.wMDBossNickNameDesc;
+                    if (pSortList.wMDBossNickNameDesc) {
+                        _list = GetRollTranInForPlaceByCageV2List.OrderByDescending(x => x.wMDBossNickName).ToList();
+                    } else {
+                        _list = GetRollTranInForPlaceByCageV2List.OrderBy(x => x.wMDBossNickName).ToList();
+                    }
+                    break;
+
+
+
 
             }
 
             return _list;
+        }
+
+        private async void OnShowMDBossCommand(object pData) {
+
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                   new Uri(
+                       "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+
+            if (((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage == null) {
+
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn });
+                if (_u.wRecordCount > 0) {
+                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
+                } else {
+
+                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = defaultImage.Source as BitmapImage;
+                }
+            }
         }
 
         private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
@@ -1626,7 +1742,7 @@ namespace RollsMary.Place.ViewModel {
         public string wTitle { get; set; }
         public string wType { get; set; }
 
-        public int wMaxHeight { get; set; }
+        public string wMaxHeight { get; set; }
 
         private List<CustomerDataItem> _CustomerDataLst;
         public List<CustomerDataItem> CustomerDataLst {
@@ -1637,7 +1753,15 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        public SortingList SortingList { get; set; }
+        private SortingList _SortingList;
+
+        public SortingList SortingList {
+            get { return _SortingList; }
+            set {
+                _SortingList = value;
+                OnPropertyChanged("SortingList");
+            }
+        }
 
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -1781,6 +1905,24 @@ namespace RollsMary.Place.ViewModel {
             set {
                 _wProductRefNoDesc = value;
                 OnPropertyChanged("wProductRefNoDesc");
+            }
+        }
+
+        private bool _wMDBossCNameDesc = true;
+        public bool wMDBossCNameDesc {
+            get { return _wMDBossCNameDesc; }
+            set {
+                _wMDBossCNameDesc = value;
+                OnPropertyChanged("wMDBossCNameDesc");
+            }
+        }
+
+        private bool _wMDBossNickNameDesc = true;
+        public bool wMDBossNickNameDesc {
+            get { return _wMDBossNickNameDesc; }
+            set {
+                _wMDBossNickNameDesc = value;
+                OnPropertyChanged("wMDBossNickNameDesc");
             }
         }
 

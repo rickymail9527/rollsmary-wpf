@@ -94,6 +94,12 @@
                     x:Name="cell"
                     Background="White"
                     SnapsToDevicePixels="True">
+                    <!--<Grid.InputBindings>
+                        <MouseBinding
+                            Command="{Binding DataContext.TextFocusCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                            CommandParameter="{Binding}"
+                            MouseAction="LeftClick" />
+                    </Grid.InputBindings>-->
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
@@ -162,23 +168,19 @@
                         <dxschint:HorizontalAppointmentEndClockControl ViewInfo="{Binding}" />
                     </StackPanel>
                     <Border x:Name="border">
-                        <i:Interaction.Triggers>
+                        <!--<i:Interaction.Triggers>
                             <i:EventTrigger EventName="MouseLeftButtonDown">
                                 <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" CommandParameter="{Binding}" />
                             </i:EventTrigger>
-                        </i:Interaction.Triggers>
+                        </i:Interaction.Triggers>-->
                         <StackPanel
                             Grid.Column="1"
                             HorizontalAlignment="Left"
                             Orientation="Horizontal">
-                            <Image
-                                Margin="5,0,0,0"
-                                Cursor="Hand"
-                                Source="{Binding AppointmentStatusId, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINTMENT_STATUS_TO_IMAGE'}" />
+                            <Image Margin="5,0,0,0" Source="{Binding AppointmentStatusId, Converter={StaticResource ScheduleConverter}, ConverterParameter='MD_APPOINTMENT_STATUS_TO_IMAGE'}" />
                             <TextBlock
                                 Width="70"
                                 Margin="5,0,0,0"
-                                Cursor="Hand"
                                 Text="{Binding Subject}" />
                             <!--  <Button  -->
                             <!--  Background="Transparent"  -->
@@ -265,7 +267,7 @@
                         BorderBrush="White"
                         BorderThickness="1"
                         CornerRadius="15"
-                        Opacity="0.7">
+                        Opacity="1">
                         <!--<i:Interaction.Triggers>
                             <i:EventTrigger EventName="MouseLeftButtonDown">
                                 <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" CommandParameter="{Binding}" />
@@ -380,8 +382,8 @@
                     <Path
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch"
-                        Fill="Transparent"
-                        Opacity="0.7">
+                        Fill="{Binding DataContext.SelectionColor, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Opacity="{Binding DataContext.SelectionOpacity, RelativeSource={RelativeSource AncestorType=UserControl}}">
                         <Path.Data>
                             <PathGeometry x:Name="Geometry" FillRule="Nonzero" />
                         </Path.Data>
@@ -398,6 +400,8 @@
             ActiveViewType="Month"
             FormCustomizationUsingMVVMLocal="True"
             IsEnabled="True"
+            MouseLeftButtonDown="schedulerControl1_MouseLeftButtonDown"
+            PopupMenuShowing="scheduler_PopupMenuShowing"
             ShowBorder="False"
             Start="{Binding StartTime}">
 

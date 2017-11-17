@@ -1461,7 +1461,7 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetGroupMarkerSettle(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pYearMth, pRt.pStatus, pRt.pLocationGrp).ToList();
+                    _rtn = _dc.GetGroupMarkerSettle(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pYearMth, pRt.pStatus, pRt.pLocationGrp, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
 
                 }

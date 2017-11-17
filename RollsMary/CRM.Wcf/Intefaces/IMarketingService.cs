@@ -37,7 +37,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetDiary")]
-        SetDiaryRp SetDiary(SetDiaryRt pRt, ActionType type);       
+        SetDiaryRp SetDiary(SetDiaryRt pRt, ActionType type);
 
         #endregion
 
@@ -47,7 +47,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCounterShift")]
         SetCounterShiftRp SetCounterShift(SetCounterShiftRt pRt, ActionType type);
-       
+
         #endregion
 
         #region 部門更期管理
@@ -272,6 +272,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPromotionSMSAgentLstResult")]
         GetPromotionSMSAgentLstRp GetPromotionSMSAgentLst(GetPromotionSMSAgentLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPromotionSMSAgentByAgentCodeLst")]
+        GetPromotionSMSAgentByAgentCodeLstRp GetPromotionSMSAgentByAgentCodeLst(GetPromotionSMSAgentByAgentCodeLstRt pRt);
         #endregion
 
         #region Document

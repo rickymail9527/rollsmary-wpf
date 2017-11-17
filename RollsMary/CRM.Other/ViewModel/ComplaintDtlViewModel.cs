@@ -6,7 +6,6 @@ using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
-using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -760,7 +759,9 @@ namespace CRM.Other.ViewModel {
                         UcAgentVM.IsShowAgentRemark = false;
                         //UcAgentVM.wIsEnabled = false;
                         UcAgentVM.isVisbrdShareInt = Visibility.Collapsed;
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = ComplaintResultData.wAgentCodeIn;
+                        UcAgentVM.IncludeTerminate = string.Empty;
 
                         IsVisCancelRemark = ComplaintResultData.wComplaintStatus == "CANCEL" ? Visibility.Visible : Visibility.Collapsed;
                         IsVisDtlLst = Visibility.Visible;

@@ -1677,70 +1677,70 @@ namespace RollsMary.Marketing.Data {
             List<GetMD_AgentRollingAndWinLossRankResult> _lst = new List<GetMD_AgentRollingAndWinLossRankResult>();
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
                 wRollingRank = 1,
-                wAgentRank_Display = "(AA) 001組 11111  李一一 (玩家)",
+                wAgentCode_Old = "(AA) 001組 11111  李一一 (玩家)",
                 wTotalRollingHKD = 8700 * TenK,
                 wTotalWinLossHKD = -6000 * TenK,
                 wWinLossRank = 3
             });
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
                 wRollingRank = 2,
-                wAgentRank_Display = "(AA) 001組 222222  陳二二 (玩家)",
+                wAgentCode_Old = "(AA) 001組 222222  陳二二 (玩家)",
                 wTotalRollingHKD = 8200 * TenK,
                 wTotalWinLossHKD = -6300 * TenK,
                 wWinLossRank = 2
             });
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
                 wRollingRank = 3,
-                wAgentRank_Display = "(AA) 001組 333333  黃小小 (玩家)",
+                wAgentCode_Old = "(AA) 001組 333333  黃小小 (玩家)",
                 wTotalRollingHKD = 7900 * TenK,
                 wTotalWinLossHKD = -7000 * TenK,
                 wWinLossRank = 1
             });
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
                 wRollingRank = 4,
-                wAgentRank_Display = "(AA) 001組 11111  李一一 (玩家)",
+                wCName = "(AA) 001組 11111  李一一 (玩家)",
                 wTotalRollingHKD = 7000 * TenK,
                 wTotalWinLossHKD = -3000 * TenK,
                 wWinLossRank = 4
             });
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
                 wRollingRank = 5,
-                wAgentRank_Display = "(AA) 001組 11111  李一一 (玩家)",
+                wCName = "(AA) 001組 11111  李一一 (玩家)",
                 wTotalRollingHKD = 6700 * TenK,
                 wTotalWinLossHKD = -2000 * TenK,
                 wWinLossRank = 5
             });
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
                 wRollingRank = 6,
-                wAgentRank_Display = "(AA) 001組 11111  李一一 (玩家)",
+                wCName = "(AA) 001組 11111  李一一 (玩家)",
                 wTotalRollingHKD = 5700 * TenK,
                 wTotalWinLossHKD = -2000 * TenK,
                 wWinLossRank = 6
             });
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
                 wRollingRank = 7,
-                wAgentRank_Display = "(AA) 001組 11111  李一一 (玩家)",
+                wCName = "(AA) 001組 11111  李一一 (玩家)",
                 wTotalRollingHKD = 4700 * TenK,
                 wTotalWinLossHKD = -2000 * TenK,
                 wWinLossRank = 10
             });
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
                 wRollingRank = 8,
-                wAgentRank_Display = "(AA) 001組 11111  李一一 (玩家)",
+                wCName = "(AA) 001組 11111  李一一 (玩家)",
                 wTotalRollingHKD = 3700 * TenK,
                 wTotalWinLossHKD = -2000 * TenK,
                 wWinLossRank = 7
             });
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
                 wRollingRank = 9,
-                wAgentRank_Display = "(AA) 001組 11111  李一一 (玩家)",
+                wCName = "(AA) 001組 11111  李一一 (玩家)",
                 wTotalRollingHKD = 2700 * TenK,
                 wTotalWinLossHKD = 1000 * TenK,
                 wWinLossRank = 9
             });
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
                 wRollingRank = 10,
-                wAgentRank_Display = "(AA) 001組 11111  李一一 (玩家)",
+                wCName = "(AA) 001組 11111  李一一 (玩家)",
                 wTotalRollingHKD = 2700 * TenK,
                 wTotalWinLossHKD = 1900 * TenK,
                 wWinLossRank = 8

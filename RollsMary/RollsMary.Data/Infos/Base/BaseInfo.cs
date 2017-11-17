@@ -1945,12 +1945,22 @@ namespace RollsMary.Data.Infos.Base {
                                 List<GetAgentContractResult> _contractLst = new List<GetAgentContractResult>();
                                 GetAgentContractResult _rs = new GetAgentContractResult();
                                 if (pRt.bActionType == 'D') {
+                                    /*
                                     List<GetAgentContractLstResult> _agRtnList = _dc.GetAgentContractLst(pRt.pDocumentModel.FirstOrDefault().wRefRID.ToString(), 'A', "zh-TW", 1, 1000).ToList();
                                     GetAgentContractLstResult _rec = _agRtnList.Where(x => x.wDocumentRid == _rtnLst.FirstOrDefault().RowID).FirstOrDefault();
                                     _rs.RowID = _rec.RowID;
                                     _rs.wDocumentRid = (long)_rtnLst.FirstOrDefault().RowID;
                                     _rs.wStatus = pRt.pDocumentModel.FirstOrDefault().wStatus;
+                                    */
+
+                                    _rs.RowID = pRt.pAgentContractModel.FirstOrDefault().RowID;
+                                    _rs.wDocumentRid = pRt.pAgentContractModel.FirstOrDefault().wDocumentRid;
+                                    _rs.wStatus = pRt.pAgentContractModel.FirstOrDefault().wStatus;
+
+                                } else if (pRt.bActionType == 'U') {
+                                    _rs.RowID = pRt.pAgentContractModel.FirstOrDefault().RowID;
                                 }
+
                                 _rs.RecordState = pRt.bActionType.ToString();
                                 _rs.wAgentCodeIn = pRt.pAgentContractModel.FirstOrDefault().wAgentCodeIn;
                                 _rs.wContractType = pRt.pAgentContractModel.FirstOrDefault().wContractType;
@@ -2282,7 +2292,7 @@ namespace RollsMary.Data.Infos.Base {
                     XElement XML = null;
                     string _pStrXML = Transform.ToXML<GetMDAgentTripList_Month_MDDResult>(pRt.pLst).InnerXml;
                     XML = XElement.Parse(_pStrXML);
-                    _rtnLst = _dc.GetMDAgentTripDtlList_Month_MDD(XML, pRt.pYearMth, pRt.pCurrDate).ToList();
+                    _rtnLst = _dc.GetMDAgentTripDtlList_Month_MDD(XML, pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrDate, pRt.pCompNo, pRt.pLineGrp).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
@@ -2326,6 +2336,38 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<GetMDTeamContactResult> GetMDTeamContact(GetMDTeamContactRt pRt, ref string pMsg) {
+            List<GetMDTeamContactResult> _rtnLst = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetMDTeamContact(pRt.pUsrRid, pRt.pYearMth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMDTeamContact", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMDBossPhoto_ByAgentCodeInResult> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetMDBossPhoto_ByAgentCodeInResult> _rtnList = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetMDBossPhoto_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMDBossPhoto_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }

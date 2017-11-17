@@ -1847,6 +1847,9 @@ namespace CRM.Inventory.InventoryService {
         private CRM.Inventory.InventoryService.GetPurchaseDtlResult[] pDtlLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUnitTestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Inventory.InventoryService.GetPurchaseResult[] pLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -1856,6 +1859,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pDtlLstField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUnitTest {
+            get {
+                return this.pIsUnitTestField;
+            }
+            set {
+                this.pIsUnitTestField = value;
             }
         }
         
@@ -2589,7 +2602,20 @@ namespace CRM.Inventory.InventoryService {
     public partial class SetPurchaseDtlRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUnitTestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Inventory.InventoryService.GetPurchaseDtlResult[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUnitTest {
+            get {
+                return this.pIsUnitTestField;
+            }
+            set {
+                this.pIsUnitTestField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Inventory.InventoryService.GetPurchaseDtlResult[] pLst {
@@ -3212,7 +3238,20 @@ namespace CRM.Inventory.InventoryService {
     public partial class SetStockAdjustmentDtlRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUnitTestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Inventory.InventoryService.GetStockAdjustmentDtlResult[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUnitTest {
+            get {
+                return this.pIsUnitTestField;
+            }
+            set {
+                this.pIsUnitTestField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Inventory.InventoryService.GetStockAdjustmentDtlResult[] pLst {
@@ -3438,7 +3477,20 @@ namespace CRM.Inventory.InventoryService {
     public partial class SetStockAdjustmentItemRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUnitTestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Inventory.InventoryService.GetStockAdjustmentItemResult[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUnitTest {
+            get {
+                return this.pIsUnitTestField;
+            }
+            set {
+                this.pIsUnitTestField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Inventory.InventoryService.GetStockAdjustmentItemResult[] pLst {
@@ -4646,6 +4698,9 @@ namespace CRM.Inventory.InventoryService {
         private CRM.Inventory.InventoryService.GetStockSalesDtlLstResult[] pDtlLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUnitTestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Inventory.InventoryService.GetStockSalesItemLstResult[] pItemLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4668,6 +4723,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pDtlLstField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUnitTest {
+            get {
+                return this.pIsUnitTestField;
+            }
+            set {
+                this.pIsUnitTestField = value;
             }
         }
         
@@ -4740,6 +4805,9 @@ namespace CRM.Inventory.InventoryService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTotalPriceHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wUnitPriceHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
@@ -4925,6 +4993,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wTotalPriceHKDField.Equals(value) != true)) {
                     this.wTotalPriceHKDField = value;
                     this.RaisePropertyChanged("wTotalPriceHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wUnitPriceHKD {
+            get {
+                return this.wUnitPriceHKDField;
+            }
+            set {
+                if ((this.wUnitPriceHKDField.Equals(value) != true)) {
+                    this.wUnitPriceHKDField = value;
+                    this.RaisePropertyChanged("wUnitPriceHKD");
                 }
             }
         }
@@ -5274,6 +5355,9 @@ namespace CRM.Inventory.InventoryService {
         private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUnitTestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Inventory.InventoryService.GetStockSalesDtlResult[] pLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -5283,6 +5367,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pCompNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUnitTest {
+            get {
+                return this.pIsUnitTestField;
+            }
+            set {
+                this.pIsUnitTestField = value;
             }
         }
         
@@ -5336,6 +5430,9 @@ namespace CRM.Inventory.InventoryService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTotalPriceHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wUnitPriceHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
@@ -5484,6 +5581,19 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wUnitPriceHKD {
+            get {
+                return this.wUnitPriceHKDField;
+            }
+            set {
+                if ((this.wUnitPriceHKDField.Equals(value) != true)) {
+                    this.wUnitPriceHKDField = value;
+                    this.RaisePropertyChanged("wUnitPriceHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wUpdBy {
             get {
                 return this.wUpdByField;
@@ -5532,6 +5642,9 @@ namespace CRM.Inventory.InventoryService {
         private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUnitTestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Inventory.InventoryService.GetStockSalesItemResult[] pLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -5551,6 +5664,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pCompNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUnitTest {
+            get {
+                return this.pIsUnitTestField;
+            }
+            set {
+                this.pIsUnitTestField = value;
             }
         }
         
@@ -6435,7 +6558,20 @@ namespace CRM.Inventory.InventoryService {
     public partial class SetStockMovementDtlRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUnitTestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Inventory.InventoryService.GetStockMovementDtlResult[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUnitTest {
+            get {
+                return this.pIsUnitTestField;
+            }
+            set {
+                this.pIsUnitTestField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Inventory.InventoryService.GetStockMovementDtlResult[] pLst {
@@ -6661,7 +6797,20 @@ namespace CRM.Inventory.InventoryService {
     public partial class SetStockMovementItemRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUnitTestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Inventory.InventoryService.GetStockMovementItemResult[] pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUnitTest {
+            get {
+                return this.pIsUnitTestField;
+            }
+            set {
+                this.pIsUnitTestField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Inventory.InventoryService.GetStockMovementItemResult[] pLst {

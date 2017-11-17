@@ -73,6 +73,7 @@ namespace CRM.Booking.Model {
         public char wIsWaiting { get; set; }
         public DateTime wExpiryDt { get; set; }
         public bool IsWtAndExpiryDtVisible { get; set; }
+        public bool IsExpiryDtVisible { get; set; }
         public bool IsWtAndExpiryDtEnable { get; set; }
 
         // useless items

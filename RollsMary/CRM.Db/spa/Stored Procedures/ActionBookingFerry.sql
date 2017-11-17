@@ -63,8 +63,40 @@ AS
 				
             IF @pXMLAdditionalExpenses IS NOT NULL
                 EXEC [spa].[SetAdditionalExpenses] @pXMLAdditionalExpenses, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
-				
-	
+			
+			-- 【Calendar】-->【Mary】
+			IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
+				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'FERRY';
+			END;
+			
+			-- Update RollsMary.dbo.eExpTran 中的 remark.
+			IF @pActionType = 'U'
+			BEGIN
+				DECLARE @vXMLUpdExp NVARCHAR(MAX) = '' ,
+							@vErrCode INT = 0 ,
+							@vErrMsg NVARCHAR(MAX);
+
+				SET @vXMLUpdExp = (SELECT e.* 
+						FROM RollsMary.dbo.eExpTran AS e 
+						 WHERE e.wExpGroup = 'RCRM' AND e.wExpType = 'I' AND e.wDeductType = 'DC' AND e.wIsDeposit <> 'Y' AND e.wBookingRid = @pBookingRid
+					FOR XML RAW('Record') , ROOT('DataSet'));
+
+				IF @vXMLUpdExp != ''
+				BEGIN
+					EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+						@pActionType = 'U', -- char(1)
+						@pMainCompNo = @pMainCompNo, -- int
+						@pNonceToken = @pNonceToken, -- varchar(64)
+						@pErrCode = @vErrCode OUTPUT, -- int
+						@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+					IF @vErrCode != 0
+						BEGIN
+							SET @pErrMsg = @vErrMsg;
+							THROW 50001, @pErrMsg, 1;
+						END;
+				END;
+			END
+
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
                 BEGIN

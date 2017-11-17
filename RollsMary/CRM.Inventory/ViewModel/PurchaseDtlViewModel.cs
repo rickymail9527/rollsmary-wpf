@@ -581,7 +581,9 @@ namespace CRM.Inventory.ViewModel {
                         if (WarehouseLst != null && WarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedWarehouse)) {
                             Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
                         }
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = PurchaseResultData.wAgentCodeIn;
+                        UcAgentVM.IncludeTerminate = string.Empty;
                         UcAmountVM.wCurrCode = PurchaseResultData.wCurrCode;
                         UcAmountVM.wAmount = PurchaseResultData.wCost;
                         SelectedPurchaseType = PurchaseResultData.wType;
@@ -606,10 +608,12 @@ namespace CRM.Inventory.ViewModel {
                             Set_CommandVisibilty(CommandLst.Ext1Command);
                             Set_CommandEnable(CommandLst.Ext1Command, true);
                             Set_CommandEnable(CommandLst.AddCommand, true);
-
+                            IsEnable = true;
+                            IsEnableCustomerOrder = true;
                         } else {
                             IsVisItem = Visibility.Collapsed;
                             IsEnable = false;
+                            IsEnableCustomerOrder = false;
                             Set_CommandEnable(CommandLst.SaveCommand, false);
                             Set_CommandEnable(CommandLst.AddCommand, false);
                         }
@@ -618,7 +622,7 @@ namespace CRM.Inventory.ViewModel {
 
                         if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                             IsCustomerOrder = true;
-                            UcAgentVM.wIsEnabled = false;
+                            //UcAgentVM.wIsEnabled = false;
                         } else {
                             IsCustomerOrder = false;
                         }
@@ -820,8 +824,13 @@ namespace CRM.Inventory.ViewModel {
                         LoadPurchaseStatus();
                         LoadData(CurrentRid);
                         LoadDtlLstData(CurrentRid);
-                        IsEnableCustomerOrder = false;
-                        UcAgentVM.wIsEnabled = false;
+                        //IsEnableCustomerOrder = false;
+
+                        if (SelectedPurchaseStatus == "OPEN")
+                            UcAgentVM.wIsEnabled = true;
+                        else
+                            UcAgentVM.wIsEnabled = false;
+
                         IsEnableLotNo = false;
                     } else {
                         Run_CloseCommand();

@@ -353,9 +353,11 @@ namespace CRM.Master.ViewModel {
                     UcUpdatedbyVM.IsShow = true;
                 }
                 if (!string.IsNullOrEmpty(PersonResultData.wAgentCodeIn)) {
-                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = 'A' });
+                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = ' ' });
                     if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = objDetails.wLst[0].wAgentCodeIn;
+                        UcAgentVM.IncludeTerminate = string.Empty;
                     }
                 }
                 LoadPersonTravelDocData(PersonResultData.RowID);

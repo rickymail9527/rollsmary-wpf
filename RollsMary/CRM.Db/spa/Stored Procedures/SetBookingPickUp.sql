@@ -168,7 +168,7 @@ AS
                     UPDATE  tmp
                     SET     wPeriodCodeIn = ISNULL(sp.wPeriodCodeIn, CONCAT(sc.wRollexCompNo, '_', FORMAT(CASE WHEN tmp.wBookingStatus = 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
                                                                                                                ELSE b.wDebitDt
-                                                                                                          END, 'yyyyMM'), '_01')) ,
+                                                                                                          END, 'yyyyMM'), '_001')) ,
                             wYearMth = ISNULL(sp.wYear + sp.wMonth, FORMAT(CASE WHEN tmp.wBookingStatus = 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
                                                                                 ELSE b.wDebitDt
                                                                            END, 'yyyyMM')) ,
@@ -181,7 +181,7 @@ AS
                                                                         AND bpus.wStatus = 'A'
                             INNER JOIN dbo.eBooking b ON tmp.wBookingRid = b.RowID
                             LEFT JOIN dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
-                            LEFT JOIN RollsMary.dbo.mSettlePeriod sp ON wCompNo = sc.wRollexCompNo
+                            LEFT JOIN RollsMary.dbo.mSettlePeriod sp ON sp.wCompNo = sc.wRollexCompNo AND sp.wCageCodeIn = @sCageCodeIn
                                                                         AND CASE WHEN tmp.wBookingStatus = 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
                                                                                  ELSE b.wDebitDt
                                                                             END BETWEEN sp.wStartDateTime
@@ -234,14 +234,14 @@ AS
                                                         wPrice = CASE tmp.wBookingStatus
                                                                    WHEN 'RF' THEN -1
                                                                    ELSE 1
-                                                                 END * CASE WHEN ISNULL(bh.wPaymentMethod, '') IN ( 'DA', 'GC' ) THEN tmp.wExpenseAmt
+                                                                 END * CASE WHEN ISNULL(tmp.wPaymentMethod, '') IN ( 'DA', 'GC' ) THEN tmp.wExpenseAmt
                                                                             ELSE 0
                                                                        END ,
                                                         wRoomExpAmt = 0 ,
                                                         wAmount = CASE tmp.wBookingStatus
                                                                     WHEN 'RF' THEN -1
                                                                     ELSE 1
-                                                                  END * CASE WHEN ISNULL(bh.wPaymentMethod, '') IN ( 'DA', 'GC' ) THEN tmp.wExpenseAmt
+                                                                  END * CASE WHEN ISNULL(tmp.wPaymentMethod, '') IN ( 'DA', 'GC' ) THEN tmp.wExpenseAmt
                                                                              ELSE 0
                                                                         END ,
                                                         wExpLocation = sc.wDefaultHotelCode ,
@@ -270,7 +270,7 @@ AS
                                                         wForeignTranRefNo = '' ,
                                                         wFxRateHKD = 1 ,
                                                         wFxRateRMB = 1 ,
-                                                        wExpDesc = N'' ,
+                                                        wExpDesc = tmp.wPaymentMethod ,
                                                         wExtUpdBy = ISNULL(u.wCName, '') ,
                                                         wInvoiceDateTime_CRM = b.wExpDt ,
                                                         wAmountActual_CRM = CASE tmp.wBookingStatus
@@ -285,7 +285,9 @@ AS
                                                         wIsDeposit = 'N' ,
                                                         wIsDepositDone = 'N' ,
                                                         wProductCategory = '' ,
-                                                        wProductDetail = ''
+                                                        wProductDetail = '',
+														wBookingRid = tmp.wBookingRid,
+														wBookingStatus = tmp.wBookingStatus
                                                FROM     #sDataSet_SetBookingPickUp tmp
                                                         LEFT JOIN dbo.eBookingPickUpService bh ON tmp.wBookingRid = bh.wBookingRid
                                                                                                   AND bh.wStatus = 'A'
@@ -310,12 +312,12 @@ AS
 				
                     IF @vXMLInsertExp != ''
                         BEGIN
-                            EXEC RollsMary.spa.SetExpTran @pXML = @vXMLInsertExp, -- xml
-                                @pActionType = 'I', -- char(1)
-                                @pMainCompNo = @pMainCompNo, -- int
-                                @pNonceToken = @pNonceToken, -- varchar(64)
-                                @pErrCode = @vErrCode OUTPUT, -- int
-                                @pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)	
+							EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+								@pActionType = 'I', -- char(1)
+								@pMainCompNo = @pMainCompNo, -- int
+								@pNonceToken = @pNonceToken, -- varchar(64)
+								@pErrCode = @vErrCode OUTPUT, -- int
+								@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
 
                             IF @vErrCode != 0
                                 BEGIN
@@ -348,7 +350,8 @@ AS
                                                 'eBooking' AS wRefTableName ,
                                                 tmp.wBookingRid AS wRefTableRid ,
                                                 tmp.wBookingStatus AS wOriActionType ,
-                                                b.wReqCounterRid AS wReqCounterRid ,
+                                                --b.wReqCounterRid AS wReqCounterRid ,
+												b.wDebitCounterRid AS wReqCounterRid ,
                                                 sc.wRollexCompNo AS wCompNo ,
                                                 @sCageCodeIn AS wCageCodeIn ,
                                                 b.wReqDepartment AS wReqDeptCd ,
@@ -399,7 +402,6 @@ AS
                                        XML RAW('Record') ,
                                            ROOT('DataSet')
                                      );
-                    SELECT  @sXMLeGift;					                     
                     EXEC spa.SetGift @sXMLeGift, -- xml
                         @pMainCompNo, -- int
                         @pTestMode = 0, -- int
@@ -564,12 +566,12 @@ AS
                                                     wBookingRid
                                            FROM     #sDataSet_SetBookingPickUp
                                          );
-
-            UPDATE  ePassengerDetails
-            SET     wPassengerBookingStatus = 'DL' ,
-                    wStatus = 'T'
-            WHERE   wBookingRid = @BookingRid
-                    AND wPassengerBookingStatus = 'P';
+--注釋掉這段代碼，否則導致機場貴賓服務在處理中添加的客戶狀態為T
+            --UPDATE  ePassengerDetails
+            --SET     wPassengerBookingStatus = 'DL' ,
+            --        wStatus = 'T'
+            --WHERE   wBookingRid = @BookingRid
+            --        AND wPassengerBookingStatus = 'P';
 			---------------------------------------------------------------------------------------------
 			-- SetActionAffectedTableLog
 			---------------------------------------------------------------------------------------------

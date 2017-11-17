@@ -1181,12 +1181,16 @@ namespace CRM.Booking.ViewModel {
                     GetBookingRp _rp = __repository.GetBooking(new GetBookingRt() { pBookingId = pBookingRid });
                     if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
                         BookingResultData = _rp.wLst.FirstOrDefault();
+                        UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
+                        UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
                         UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid, BookingResultData.wReqAgentCodeIn,
                     BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                     BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
                     BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                        UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
+                        UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
 
                         UCDebitDateVM.wDebitDate = BookingResultData.wDebitDt;
                         UCDebitDateVM.wExpenseDateTime = BookingResultData.wExpDt;

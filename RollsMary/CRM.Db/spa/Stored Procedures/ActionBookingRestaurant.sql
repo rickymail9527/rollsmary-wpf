@@ -1,54 +1,60 @@
-﻿
-CREATE PROCEDURE [spa].[ActionBookingRestaurant]
-	@pXMLBooking XML ,
-	@pXMLBookingRestaurant XML ,
-	@pActionType CHAR(1) ,
-	@pMainCompNo INT ,
-	@pNonceToken VARCHAR(64) ,
-	@pBookingRid BIGINT = 0,
-	@pBookingRidOut BIGINT = 0 OUTPUT,
-	@pBookingRestaurantId BIGINT = 0 OUTPUT,
-	@pRefNo VARCHAR(30) = '' OUTPUT,
-	@pErrCode INT = 0 OUTPUT,
-	@pErrMsg NVARCHAR(200) = '' OUTPUT 
+﻿CREATE PROCEDURE [spa].[ActionBookingRestaurant]
+    @pXMLBooking XML ,
+    @pXMLBookingRestaurant XML ,
+    @pActionType CHAR(1) ,
+    @pMainCompNo INT ,
+    @pNonceToken VARCHAR(64) ,
+    @pBookingRid BIGINT = 0 ,
+    @pBookingRidOut BIGINT = 0 OUTPUT ,
+    @pBookingRestaurantId BIGINT = 0 OUTPUT ,
+    @pRefNo VARCHAR(30) = '' OUTPUT ,
+    @pErrCode INT = 0 OUTPUT ,
+    @pErrMsg NVARCHAR(200) = '' OUTPUT
 AS
-BEGIN
+    BEGIN
  
- SET NOCOUNT ON;
+        SET NOCOUNT ON;
 
 --SELECT RowID,wBookingRid FROM dbo.eBookingRestaurant where wBookingRid = @pBookingRid
 
- DECLARE @sBeginTranCount INT = 0
+        DECLARE @sBeginTranCount INT = 0;
 
- SET @sBeginTranCount = @@trancount;
+        SET @sBeginTranCount = @@trancount;
         SELECT  @pErrCode = 0 ,
                 @pErrMsg = '';
 
-  BEGIN TRY
+        BEGIN TRY
 
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;
 
-	IF @pXMLBooking IS NOT NULL
-		EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
+            IF @pXMLBooking IS NOT NULL
+                EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
 	
-	IF @pXMLBookingRestaurant IS NOT NULL
-		EXEC [spa].[SetBookingRestaurant] @pXMLBookingRestaurant, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingRestaurantId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+            IF @pXMLBookingRestaurant IS NOT NULL
+                EXEC [spa].[SetBookingRestaurant] @pXMLBookingRestaurant, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingRestaurantId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 	
+			--【Calendar】-->【Mary】
+			IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
+				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'RESTAURANT';
+			END;	
 
-	SET @pBookingRidOut = @pBookingRid
+            SET @pBookingRidOut = @pBookingRid;
 	
-	SELECT TOP 1 @pRefNo = wRefNo FROM dbo.eBooking WHERE RowId = @pBookingRid
+            SELECT TOP 1
+                    @pRefNo = wRefNo
+            FROM    dbo.eBooking
+            WHERE   RowID = @pBookingRid;
 
-		IF @sBeginTranCount = 0
-			AND @@trancount > 0
-			BEGIN
-				COMMIT;
-			END;
+            IF @sBeginTranCount = 0
+                AND @@trancount > 0
+                BEGIN
+                    COMMIT;
+                END;
 
-		RETURN ;
+            RETURN;
         END TRY
         BEGIN CATCH
             DECLARE @sErrorNum INT ,
@@ -67,8 +73,7 @@ BEGIN
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -80,7 +85,6 @@ BEGIN
                 END;
 
          -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;		
-END
+    END;

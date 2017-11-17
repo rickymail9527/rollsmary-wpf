@@ -78,11 +78,11 @@ namespace CRM.Agent.Service {
             return _rtn;
         }
 
-        public GetAccountRelationshipAnalysisRp GetAccountRelationshipAnalysis(GetAccountRelationshipAnalysisRt pRt) {
-            GetAccountRelationshipAnalysisRp _rtn = new GetAccountRelationshipAnalysisRp();
+        public GetAccountRelationshipAnalysisLstRp GetAccountRelationshipAnalysisLst(GetAccountRelationshipAnalysisLstRt pRt) {
+            GetAccountRelationshipAnalysisLstRp _rtn = new GetAccountRelationshipAnalysisLstRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetAccountRelationshipAnalysis(pRt);
+                    _rtn = _client.GetAccountRelationshipAnalysisLst(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -90,11 +90,11 @@ namespace CRM.Agent.Service {
             return _rtn;
         }
 
-        public async Task<GetAccountRelationshipAnalysisRp> GetAccountRelationshipAnalysisAsync(GetAccountRelationshipAnalysisRt pRt) {
-            GetAccountRelationshipAnalysisRp _rtn = new GetAccountRelationshipAnalysisRp();
+        public async Task<GetAccountRelationshipAnalysisLstRp> GetAccountRelationshipAnalysisLstAsync(GetAccountRelationshipAnalysisLstRt pRt) {
+            GetAccountRelationshipAnalysisLstRp _rtn = new GetAccountRelationshipAnalysisLstRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetAccountRelationshipAnalysisAsync(pRt);
+                    _rtn = await _client.GetAccountRelationshipAnalysisLstAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

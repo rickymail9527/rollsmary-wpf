@@ -83,7 +83,18 @@ AS
         SET @pPageSize = ISNULL(@pPageSize, 999);
         SET @pPageNum = ISNULL(@pPageNum, 1);
 
-        WITH    tResult
+		-- 篩選房間預訂【每日入住記錄】重複記錄，只取最後一次修改記錄（wStatus = 'T'，每一天都有重複記錄）
+		WITH tHotelDailyCheckIn AS (
+		SELECT hci.*
+		FROM dbo.eHotelCheckIn AS hci
+		INNER JOIN (
+			SELECT RowId = MAX(RowID)
+			FROM dbo.eHotelCheckIn
+			GROUP BY wRoomBookingRid, wBookingDate
+		) AS gci ON gci.RowId = hci.RowID 
+	),
+
+            tResult
                   AS ( SELECT   CAST(( CASE WHEN ebr.wHotelRoomRid < 1 THEN 1
                                             ELSE 0
                                        END ) AS BIT) AS IsAgencyRoom ,
@@ -128,7 +139,7 @@ AS
                                 ebr.wTotalAmount AS wTotalRoomPrice ,
                                 ebr.wTotalCost AS wTotalRoomCost,
 								ebr.wUseMemberCard 
-                       FROM     dbo.eHotelCheckIn ehci
+                       FROM     tHotelDailyCheckIn ehci
                                 LEFT JOIN dbo.mHotel mh ON mh.RowID = ehci.wHotelRid
                                 LEFT JOIN dbo.mAllotmentGroup alt ON alt.RowID = ehci.wAllotmentGroupRid
                                 LEFT JOIN dbo.mHotelRoom hm ON hm.RowID = ehci.wRoomRid
@@ -175,6 +186,7 @@ AS
                                 AND ( @pStatus = ' '
                                       OR @pStatus = ehci.wStatus
                                     )
+							    AND (ehci.wBookingDate BETWEEN ebr.wStartDate AND DATEADD(SECOND, -1, CAST(ebr.wEndtDate AS DATETIME2(7))))
                      ),
                 tCount
                   AS ( SELECT   COUNT(1) AS wRecordCount

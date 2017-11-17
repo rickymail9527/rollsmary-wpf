@@ -3,7 +3,9 @@
       @pFromDt DATETIME2 ,
       @pToDt DATETIME2 ,    
       @pHotelRid BIGINT ,  
-      @pRoomNo NVARCHAR(20) 
+      @pRoomNo NVARCHAR(20),
+	  @pBookingRoomId BIGINT
+	   
     )
 AS
     BEGIN
@@ -14,24 +16,26 @@ AS
 				
 			SELECT  count(*) as wCount
             FROM dbo.eBookingRoom ebr
-			WHERE   (
-					  ( ebr.wStartDate <= @pToDt
-						AND ebr.wEndtDate > @pFromDt
-                      ) OR
-					  (
-					    ebr.wStartDate <= @pFromDt
-						AND ebr.wEndtDate > @pFromDt
-					  )
-					  OR
-					  (
-					    ebr.wStartDate <= @pToDt
-						AND ebr.wEndtDate > @pToDt
-					  )
-					  OR
-					  (
-					    ebr.wStartDate >= @pFromDt
+			WHERE   (					
+					 (
+						 @pFromDt < ebr.wStartDate
+						AND ebr.wStartDate < @pToDt
+					 )					 
+					 OR
+					 (
+						 @pFromDt < ebr.wEndtDate
+						AND ebr.wEndtDate < @pToDt
+					 )
+					 OR
+					 (
+						ebr.wStartDate <= @pFromDt
+						AND ebr.wEndtDate >= @pToDt
+					 )
+					OR
+					 (
+						ebr.wStartDate >= @pFromDt
 						AND ebr.wEndtDate <= @pToDt
-					  )
+					 )
 					)
 					AND ( @pHotelRid <= 0
                          OR @pHotelRid = ebr.wHotelRid
@@ -41,5 +45,9 @@ AS
                     ) 
 					AND ( wbookingstatus='P' OR wbookingstatus='C' OR 
 						  wbookingstatus='CI'  
+					)
+					AND(
+						@pBookingRoomId<=0
+						 OR @pBookingRoomId != ebr.RowID
 					)                            
     END;

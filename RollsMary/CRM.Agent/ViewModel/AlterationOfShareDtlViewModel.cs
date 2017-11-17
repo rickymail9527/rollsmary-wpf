@@ -16,7 +16,7 @@ using System.Collections.ObjectModel;
 
 namespace CRM.Agent.ViewModel {
     public class AlterationOfShareDtlViewModel : ViewModelBase {
-        
+
         #region CleanUp
         //Cleanup Action
         public override void Cleanup() {
@@ -185,11 +185,13 @@ namespace CRM.Agent.ViewModel {
 
                 UcUpdatedbyVM.IsShow = true;
                 if (!string.IsNullOrEmpty(AlterationOfShareResult.wAgentCodeIn)) {
-                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = AlterationOfShareResult.wAgentCodeIn, pwType = "", pwStatus = 'A' });
+                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = AlterationOfShareResult.wAgentCodeIn, pwType = "", pwStatus = ' ' });
                     if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = objDetails.wLst[0].wAgentCodeIn;
                         UcAgentVM.wAgentCName = objDetails.wLst[0].wCName;
                         UcAgentVM.wAgentCode = objDetails.wLst[0].wAgentCode;
+                        UcAgentVM.IncludeTerminate = string.Empty;
                     }
                 }
             }

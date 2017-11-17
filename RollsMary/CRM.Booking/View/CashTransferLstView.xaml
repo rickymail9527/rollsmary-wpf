@@ -15,6 +15,7 @@
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -56,9 +57,9 @@
                                                 CommandParameter="{Binding}"
                                                 Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                             <Button
-                                                Command="{Binding Path=DataContext.RemoveCashTransfer, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                Command="{Binding Path=DataContext.RemoveCashTransferCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                 CommandParameter="{Binding}"
-                                                IsEnabled="False"
+                                                IsEnabled="{Binding wCashTransferStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
                                                 Style="{StaticResource ButtonStyle_ListView_Del}" />
                                         </StackPanel>
                                     </DataTemplate>
@@ -79,7 +80,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCashTransferStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CASH_TRANSFER_STATUS'}" Header="{x:Static lang:Lang.txtStatus}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wBookingRefNo}" Header="{x:Static lang:Lang.txtRelatedRefNo}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRelatedBookingRefNo}" Header="{x:Static lang:Lang.txtRelatedRefNo}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

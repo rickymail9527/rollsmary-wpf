@@ -339,7 +339,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SetViewModelForPrivatePlane() {
-            FunctionCd = ViewModelCode.BOOKINGPRIVATEPLANEPASSENGERINFOLST;
+            FunctionCd = ViewModelCode.PRIVATEPLANEPASSENGERLIST;
             ModuleTitle = "BOOKINGPRIVATEPLANEPASSENGERINFOLST";
             TitleName = Lang.typePRIVATEPLANEPASSENGERINFODTL_Core;
             IsPrivatePlanePassenger = true;
@@ -353,7 +353,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SetViewModelForVisa() {
-            FunctionCd = ViewModelCode.BOOKINGVISAAPPLICATIONPASSENGERLIST;
+            FunctionCd = ViewModelCode.VISAAPPLICATIONPASSENGERLIST;
             ModuleTitle = "BOOKINGVISAAPPLICATIONPASSENGERLIST";
             TitleName = Lang.typeVISAAPPLICATIONPASSENGERLIST_Core;
             IsVisaPassenger = true;

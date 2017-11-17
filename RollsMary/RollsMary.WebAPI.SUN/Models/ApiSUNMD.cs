@@ -70,13 +70,15 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "reminder")]
         public string wReminder { get; set; }
         [JsonProperty(PropertyName = "reminderDatetime")]
-        public DateTime wReminderDt { get; set; }
+        public DateTime? wReminderDt { get; set; }
         [JsonProperty(PropertyName = "tripRowid")]
         public long wTripRid { get; set; }
         [JsonProperty(PropertyName = "requestUserId")]
         public string wUsrId { get; set; }
         [JsonProperty(PropertyName = "category")]
         public string wExpCategory { get; set; }
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
     }
 
     public class EditActivityRt {
@@ -90,6 +92,13 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wTripRid { get; set; }
         [JsonProperty(PropertyName = "requestUserId")]
         public string wUsrId { get; set; }
+    }
+
+    public class GetRptRollingSumRt {
+        [JsonProperty(PropertyName = "startDate")]
+        public DateTime? pStartDate { get; set; }
+        [JsonProperty(PropertyName = "endDate")]
+        public DateTime? pEndDate { get; set; }
     }
     #endregion
 
@@ -124,6 +133,12 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class EditActivityRp : SUNMDApiResponseBase {
 
+    }
+
+    public class GetRptRollingSumRp : SUNMDApiResponseBase {
+
+        [JsonProperty(PropertyName = "result")]
+        public List<RptRollingSumModel> wLst { get; set; }
     }
     #endregion
 
@@ -209,6 +224,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "category")]
         public string wExpCategory { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public char wStatus { get; set; }
     }
 
     public class TripDataModel {
@@ -273,6 +291,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "category")]
         public string wExpCategory { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public char wStatus { get; set; }
     }
 
     public class SetTripResultModel {
@@ -283,6 +304,38 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class SetTripEventResultModel {
         [JsonProperty(PropertyName = "eventRowid")]
         public long RowID { get; set; }
+    }
+
+    public class RptRollingSumModel {
+        [JsonProperty(PropertyName = "wAgentType")]
+        public string wAgentType { get; set; }
+
+        [JsonProperty(PropertyName = "wCompNo")]
+        public int wCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "wDate")]
+        public DateTime wDate { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentCode_Display")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "wBetType")]
+        public string wPlayType { get; set; }
+
+        [JsonProperty(PropertyName = "wType")]
+        public string wShowType { get; set; }
+
+        [JsonProperty(PropertyName = "wCashRollingHKD")]
+        public decimal wCashRollingHKD { get; set; }
+
+        [JsonProperty(PropertyName = "wTotalRollingHKD")]
+        public decimal wTotalRollingHKD { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditRollingHKD")]
+        public decimal wCreditRollingHKD { get; set; }
+
+        [JsonProperty(PropertyName = "wWinLossHKD")]
+        public decimal wWinLossHKD { get; set; }
     }
     #endregion
 

@@ -12,23 +12,26 @@ AS
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
 			
 		----------result set-----------
-        --DECLARE @sResultSet TABLE
-        --    (
-        --      RowID BIGINT NOT NULL ,
-        --      wRowNum BIGINT NULL ,
-        --      wPurchaseRid BIGINT NOT NULL ,
-        --      wLotNo VARCHAR(50) NOT NULL ,
-        --      wQty INT NOT NULL ,
-        --      wRunningTotalQty INT NULL ,
-        --      wCost NUMERIC NOT NULL ,
-        --      wCurrCode CHAR(3) NOT NULL ,
-        --      wCurrRate NUMERIC NOT NULL ,
-        --      wStatus CHAR(1) NOT NULL ,
-        --      RecordState CHAR(1) NULL
-        --    );     
-        --SELECT  *
-        --FROM    @sResultSet;
-        --RETURN;
+		/*
+        DECLARE @sResultSet TABLE
+            (
+              RowID BIGINT NOT NULL ,
+              wRowNum BIGINT NULL ,
+              wPurchaseRid BIGINT NOT NULL ,
+              wLotNo VARCHAR(50) NOT NULL ,
+              wBatchNo VARCHAR(50) NOT NULL ,
+              wQty INT NOT NULL ,
+              wRunningTotalQty INT NULL ,
+              wCost NUMERIC NOT NULL ,
+              wCurrCode CHAR(3) NOT NULL ,
+              wCurrRate NUMERIC NOT NULL ,
+              wStatus CHAR(1) NOT NULL ,
+              RecordState CHAR(1) NULL
+            );     
+        SELECT  *
+        FROM    @sResultSet;
+        RETURN;
+		*/
 		---------end result set--------			        
 
         DECLARE @sLastRowNum AS INT;
@@ -40,6 +43,7 @@ AS
                 wRowNum = ROW_NUMBER() OVER ( ORDER BY p.wAgentCodeIn DESC, p.wUpdDt ASC ) ,
                 si.wPurchaseRid ,
                 p.wLotNo ,
+                p.wBatchNo ,
                 si.wQty ,
                 SUM(si.wQty - si.wOnHoldQty) OVER ( ORDER BY p.wAgentCodeIn DESC, p.wUpdDt ASC ROWS UNBOUNDED PRECEDING ) AS wRunningTotalQty ,
                 p.wCost ,
@@ -52,9 +56,9 @@ AS
                 LEFT JOIN dbo.ePurchase p ON p.RowID = si.wPurchaseRid
         WHERE   si.wWarehouseRid = @pWarehouseRid
                 AND si.wItemRid = @pItemRid
-                AND ( p.wAgentCodeIn = @pAgentCodeIn
-                      OR @pAgentCodeIn = ''
-                    );
+                AND ( p.wAgentCodeIn = @pAgentCodeIn		-- 只有客人預訂 / 一般銷售, 但採購Stock數是分開, 即街客不可拿取客人預訂D貨
+                --      OR @pAgentCodeIn = ''
+                      );
 
         --SELECT  *
         --FROM    #sDataSet_GetStockSalesItemLstByItem;
@@ -63,6 +67,7 @@ AS
                 ssi.wRowNum ,
                 ssi.wPurchaseRid ,
                 ssi.wLotNo ,
+				ssi.wBatchNo ,
                 ssi.wQty ,
                 ssi.wRunningTotalQty ,
                 ssi.wCost ,
@@ -90,6 +95,7 @@ AS
                           wRowNum ,
                           wPurchaseRid ,
                           wLotNo ,
+						  wBatchNo ,
                           wQty ,
                           wRunningTotalQty ,
                           wCost ,
@@ -102,6 +108,7 @@ AS
                                 ssi.wRowNum ,
                                 ssi.wPurchaseRid ,
                                 ssi.wLotNo ,
+								ssi.wBatchNo ,
                                 ssi.wQty - ( ssi.wRunningTotalQty - @pQty ) AS wQty ,
                                 ssi.wRunningTotalQty ,
                                 ssi.wCost ,
@@ -121,6 +128,7 @@ AS
                 ssi.wRowNum ,
                 ssi.wPurchaseRid ,
                 ssi.wLotNo ,
+				ssi.wBatchNo ,
                 ssi.wQty ,
                 ssi.wRunningTotalQty ,
                 ssi.wCost ,

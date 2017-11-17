@@ -497,6 +497,22 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wItemName)));
                 return false;
             }
+            GetStockInventoryLstRp _rp = _repository.GetStockInventoryLst(new GetStockInventoryLstRt() {
+                pWarehouseRid = StockAdjustmentResultData.wWarehouseRid,
+                pItemRid = Func.ConvertStringToInt64(SelectedItem),
+                pCategoryRid = 0,
+                pAgentCodeIn = "",
+                pLang = "zh-TW",
+                pStatus = 'A',
+                pLotNo = string.Empty,
+                pPageNum = 1,
+                pPageSize = 1
+            });
+
+            if (_rp == null || _rp.wLst.Count() == 0) {
+                ShowMessage(DialogType.Caution, Lang.msg_ItemNotFoundInWarehouse);
+                return false;
+            }
             return base.Before_SaveCommand();
         }
 

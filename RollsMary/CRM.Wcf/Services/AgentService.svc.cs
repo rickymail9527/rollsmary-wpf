@@ -87,12 +87,12 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetAccountRelationshipAnalysisRp GetAccountRelationshipAnalysis(GetAccountRelationshipAnalysisRt pRt) {
-            GetAccountRelationshipAnalysisRp _rp = new GetAccountRelationshipAnalysisRp();
+        public GetAccountRelationshipAnalysisLstRp GetAccountRelationshipAnalysisLst(GetAccountRelationshipAnalysisLstRt pRt) {
+            GetAccountRelationshipAnalysisLstRp _rp = new GetAccountRelationshipAnalysisLstRp();
             string _msg = String.Empty;
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetAccountRelationshipAnalysis(pRt, ref _msg).ToList();
+                _rp.wLst = _info.GetAccountRelationshipAnalysisLst(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

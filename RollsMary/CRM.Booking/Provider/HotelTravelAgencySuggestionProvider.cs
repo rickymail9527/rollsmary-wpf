@@ -1,11 +1,7 @@
-﻿using CRM.Booking.BookingService;
-using CRM.Booking.Service;
-using RollsMary.Share.Global;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using WpfControls.Editors;
 
@@ -23,9 +19,14 @@ namespace CRM.Booking.Provider {
             if (string.IsNullOrWhiteSpace(filter))
                 return HotelLst;
 
-            return HotelLst
+            if (HotelLst != null) {
+                return HotelLst
                 .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || dp.Key.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                 .ToList();
+            } else {
+                return HotelLst = new List<Option>();
+            }
+
         }
     }
 }

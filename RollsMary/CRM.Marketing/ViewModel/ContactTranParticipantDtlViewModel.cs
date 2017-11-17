@@ -114,7 +114,7 @@ namespace CRM.Marketing.ViewModel {
             //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtDateOption)));
             //    return false;
             //}
-            
+
             return base.Before_SaveCommand();
         }
 
@@ -135,7 +135,7 @@ namespace CRM.Marketing.ViewModel {
             }
             base.Run_SaveCommand();
         }
-        
+
         #endregion
 
         #region load data
@@ -150,7 +150,9 @@ namespace CRM.Marketing.ViewModel {
                 if (_u.msg == "OK") {
                     if (_u != null) {
                         ContactTranParticipantResultData = _u.wLst;
+                        UcAgentVM1.IncludeTerminate = "Y";
                         UcAgentVM1.wAgentCodeIn = ContactTranParticipantResultData.wAgentCodeIn;
+                        UcAgentVM1.IncludeTerminate = string.Empty;
 
                     } else {
                         if (ContactTranParticipantResultData != null)
@@ -223,7 +225,12 @@ namespace CRM.Marketing.ViewModel {
         }
 
         private void _UcAgentVM1_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            ContactTranParticipantResultData.wAgentCodeIn = _UcAgentVM1.wAgentCodeIn;
+            switch (e.PropertyName) {
+                case "wAgentCodeIn":
+                    ContactTranParticipantResultData.wAgentCodeIn = _UcAgentVM1.wAgentCodeIn;
+                    break;
+            }
+
         }
         #endregion
     }

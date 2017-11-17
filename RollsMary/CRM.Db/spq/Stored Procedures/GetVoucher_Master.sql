@@ -16,6 +16,8 @@ CREATE PROCEDURE [spq].[GetVoucher_Master]
 AS
     BEGIN	
         SET NOCOUNT ON;
+        IF @@trancount = 0
+            SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
 
         SET @pCounterRID = ISNULL(@pCounterRID, 0);
         SET @pCorporateRID = ISNULL(@pCorporateRID, 0);
@@ -59,9 +61,9 @@ AS
                                      ELSE mu.wCName
                                 END AS wUpdByCName ,
                                 mcv.wUpdDt
-                       FROM     [CRM].[dbo].mVoucher mcv
-                                LEFT JOIN eVoucher ecv ON mcv.RowID = ecv.wVoucherRid
-                                LEFT JOIN eBooking eb ON eb.RowID = ecv.wBookingRid
+                       FROM     [dbo].mVoucher mcv
+                                LEFT JOIN dbo.eVoucher ecv ON mcv.RowID = ecv.wVoucherRid
+                                LEFT JOIN dbo.eBooking eb ON eb.RowID = ecv.wBookingRid
                                 LEFT JOIN [RollsMary].[dbo].mUsr AS mu ON mu.RowID = mcv.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].mCompanyLineGrp mclg ON mclg.RowID = mcv.wCorporateRID
                                                                                     AND mclg.wExpireYearMth = ''
@@ -101,5 +103,6 @@ AS
             ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wUpdDt
                      END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-		  FETCH NEXT @pPageSize ROWS ONLY;	
+		  FETCH NEXT @pPageSize ROWS ONLY
+		  OPTION (RECOMPILE);
     END;

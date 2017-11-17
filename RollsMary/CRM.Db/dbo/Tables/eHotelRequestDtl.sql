@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[eHotelRequestDtl] (
+CREATE TABLE [dbo].[eHotelRequestDtl] (
     [RowID]                BIGINT          NOT NULL,
     [wHotelRequestRid]     BIGINT          NOT NULL,
     [wHotelCode]           VARCHAR (20)    NOT NULL,
@@ -28,14 +28,16 @@
 
 
 
+
+
+GO
+
+
+
 GO
 
 
 
 GO
-
-
-
-GO
-
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'不派房時, 需要輸入原因', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eHotelRequestDtl', @level2type = N'COLUMN', @level2name = N'wRemark';
 

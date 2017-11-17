@@ -17,7 +17,8 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-	DECLARE @sBeginTranCount INT = 0, @pPassengerId BIGINT = 0	
+	DECLARE @sBeginTranCount INT = 0, 
+		@pPassengerId BIGINT = 0;	
 
 	--Select Count(*) as wRecordCount,Count(*) as wRecordCount1  from eBookingVisa
 	 
@@ -31,7 +32,6 @@ BEGIN
                 BEGIN
                     BEGIN TRAN;
                 END;
-																
 
 				IF @pXMLBooking IS NOT NULL
 					EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;  
@@ -46,7 +46,35 @@ BEGIN
 				IF @pXMLVoucher IS NOT NULL
 					EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;				
 				
-				SET @pBookingRidOut = @pBookingRid 
+				-- Update RollsMary.dbo.eExpTran 中的 remark.
+				IF @pActionType = 'U'
+				BEGIN
+					DECLARE @vXMLUpdExp NVARCHAR(MAX) = '' ,
+								@vErrCode INT = 0 ,
+								@vErrMsg NVARCHAR(MAX);
+
+					SET @vXMLUpdExp = (SELECT e.* 
+							FROM RollsMary.dbo.eExpTran AS e 
+							 WHERE e.wExpGroup = 'RCRM' AND e.wExpType = 'I' AND e.wDeductType = 'DC' AND e.wIsDeposit <> 'Y' AND e.wBookingRid = @pBookingRid
+						FOR XML RAW('Record') , ROOT('DataSet'));
+
+					IF @vXMLUpdExp != ''
+					BEGIN
+						EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+							@pActionType = 'U', -- char(1)
+							@pMainCompNo = @pMainCompNo, -- int
+							@pNonceToken = @pNonceToken, -- varchar(64)
+							@pErrCode = @vErrCode OUTPUT, -- int
+							@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+						IF @vErrCode != 0
+							BEGIN
+								SET @pErrMsg = @vErrMsg;
+								THROW 50001, @pErrMsg, 1;
+							END;
+					END;
+				END
+
+				SET @pBookingRidOut = @pBookingRid;
 	
 				IF @sBeginTranCount = 0
 					AND @@trancount > 0

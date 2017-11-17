@@ -32,6 +32,7 @@ AS
                 b.wCrtBy ,
                 b.wUpdDt ,
                 b.wUpdBy ,
+				b.wUseTravelPkg,
                 b.wTravePkgRid ,
                 b.wEventCodeRid ,
                 b.wAsstBookerEmail ,

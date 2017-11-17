@@ -93,8 +93,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             // PreAgentPhotoCommand = new RelayCommand(OnPreAgentPhotoCommand);
             //PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
-            ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
+            ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             this.PropertyChanged += CRMDashboardAgentIdentityViewModel_PropertyChanged;
         }
 
@@ -147,7 +147,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             set { Set(() => VisTelNo, ref __VisTelNo, value); }
         }
 
-        private bool __VisTelNoColumn = true;
+        private bool __VisTelNoColumn = false;
 
         public bool VisTelNoColumn {
             get { return __VisTelNoColumn; }

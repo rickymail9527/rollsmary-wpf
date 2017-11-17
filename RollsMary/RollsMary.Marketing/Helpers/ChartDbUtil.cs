@@ -213,7 +213,7 @@ namespace RollsMary.Marketing.Helpers {
                 case MDChartGroupType.NewCreditAgentCnt:
                     if (!pIsBar2) {
                         _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
-                            wBarValue = s.wGroupOtherCnt ?? 0- s.wGroupAgentCnt ?? 0, //e.g.5戶
+                            wBarValue = s.wGroupOtherCnt ?? 0 - s.wGroupAgentCnt ?? 0, //e.g.5戶
                             wBarDesc = s.wGroupAgentCnt <= 0 ? string.Format("{0}{1}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt) : string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_New, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5新 ，2戶
                             wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
                             wGroupTypeCode = (s.wGroupCode ?? "").ToUpper()
@@ -233,7 +233,7 @@ namespace RollsMary.Marketing.Helpers {
                     if (!pIsBar2) {
                         _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                             wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5團
-                            wBarDesc = string.Format("{0}{1} ，{2}{3}",  s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5團 ，2戶
+                            wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5團 ，2戶
                             wArgumentDesc = string.Format("{0}{1}", s.wGroupName, Lang.wMonth) //1月
                         }));
                     } else {
@@ -241,7 +241,7 @@ namespace RollsMary.Marketing.Helpers {
                         _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                             wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5團
                             wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5團 ，2戶
-                            wArgumentDesc = string.Format("{0}{1}", s.wGroupName,Lang.wMonth) //1月
+                            wArgumentDesc = string.Format("{0}{1}", s.wGroupName, Lang.wMonth) //1月
                         }));
                     }
                     break;
@@ -251,23 +251,37 @@ namespace RollsMary.Marketing.Helpers {
 
         }
 
-        public static List<ChartXYRankBarModel> GetChartXYRollingWinDataList(List<GetMD_AgentRollingAndWinLossRankResult> pDataList, MDChartBarType pBarType) {
+        public static List<ChartXYRankBarModel> GetChartXYRollingWinDataList(List<GetMD_AgentRollingAndWinLossRankResult> pDataList, MDChartBarType pBarType, char pIsWin = 'Y') {
 
             try {
+                string _tooltipline2 = string.Empty;
                 List<ChartXYRankBarModel> _barList = new List<ChartXYRankBarModel>();
                 if (pBarType == MDChartBarType.Rolling) {
                     pDataList = pDataList.OrderByDescending(s => s.wRollingRank).ToList();
-                } else {
+                    _tooltipline2 = Lang.wRollingRank;
+                } else if (pBarType == MDChartBarType.WinLoss && pIsWin == 'Y') {
                     pDataList = pDataList.OrderByDescending(s => s.wWinLossRank).ToList();
+                    _tooltipline2 = Lang.wWinLossRank_Win;
+                } else if (pBarType == MDChartBarType.WinLoss && pIsWin == 'N') {
+                    pDataList = pDataList.OrderByDescending(s => s.wWinLossRank).ToList();
+                    _tooltipline2 = Lang.wWinLossRank_Loss;
                 }
-                pDataList.ForEach(s => _barList.Add(new ChartXYRankBarModel() {
-                    wBarValue = Convert.ToDecimal(Func.GetValueByBase((pBarType == MDChartBarType.Rolling) ? (s.wTotalRollingHKD ?? 0) : (s.wTotalWinLossHKD ?? 0)).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)),
-                    wRank = (pBarType == MDChartBarType.Rolling) ? s.wRollingRank ?? 0 : s.wWinLossRank ?? 0,
-                    wRankDisplay = s.wAgentRank_Display,
-                    wToolTipLine1 = (string.Format("{0}({1})", Func.GetValueByBase((pBarType == MDChartBarType.Rolling) ? (s.wTotalRollingHKD ?? 0) : (s.wTotalWinLossHKD ?? 0)).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.tenk)),
-                    wToolTipLine2 = (string.Format("{0} : {1}{2}{3}", (pBarType == MDChartBarType.Rolling) ? "轉碼排名" : "輸贏排名", Lang.global_txtNumber, ((pBarType == MDChartBarType.Rolling) ? s.wWinLossRank : s.wRollingRank), Lang.global_txtPoint))
-                }
-                ));
+
+                pDataList.ForEach(s => {
+                    string _label1 = SysInfo.mLookup.Where(q => q.wCode == s.wAgentType && q.wType == "AGENTTYPE").Select(q => q.wTitle).FirstOrDefault();
+                    _label1 = !string.IsNullOrEmpty(_label1) ? " (" + _label1 + ")" : "";
+                    string _label2 = s.wIsStar == 'Y' ? " (" + Lang.wMarketLevelType + ")" : "";
+                    string _label3 = s.wIsShareHolder == 'Y' ? " (" + Lang.wShareholder + ")" : "";
+                    string _rankDisplay = string.Concat(s.wAgentCode_Old, ' ', s.wCName, _label1, _label2, _label3).TrimEnd();
+
+                    _barList.Add(new ChartXYRankBarModel() {
+                        wBarValue = Convert.ToDecimal(Func.GetValueByBase((pBarType == MDChartBarType.Rolling) ? (s.wTotalRollingHKD ?? 0) : (s.wTotalWinLossHKD ?? 0)).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)),
+                        wRank = (pBarType == MDChartBarType.Rolling) ? s.wRollingRank ?? 0 : s.wWinLossRank ?? 0,
+                        wRankDisplay = _rankDisplay,
+                        wToolTipLine1 = (string.Format("{0}({1})", Func.GetValueByBase((pBarType == MDChartBarType.Rolling) ? (s.wTotalRollingHKD ?? 0) : (s.wTotalWinLossHKD ?? 0)).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.tenk)),
+                        wToolTipLine2 = (string.Format("{0} : {1}{2}{3}", _tooltipline2, Lang.global_txtNumber, ((pBarType == MDChartBarType.Rolling) ? s.wRollingRank : s.wWinLossRank), Lang.global_txtPoint))
+                    });
+                });
                 return _barList;
             } catch (System.Exception _ex) {
 

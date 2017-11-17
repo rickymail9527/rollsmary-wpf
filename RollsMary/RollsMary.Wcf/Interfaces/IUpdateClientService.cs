@@ -14,7 +14,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CheckUpdateAppFile")]
         CheckUpdateAppFileRp CheckUpdateAppFile(CheckUpdateAppFileRt pRt);
-
+        
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEndPointByCageCodeIn")]

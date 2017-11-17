@@ -17,59 +17,6 @@ namespace CRM.Share.Service {
             return _client;
         }
 
-        #region ExpenseType
-        public async Task<GetExpenseType_ShareRp> GetExpenseTypeAsync(GetExpenseType_ShareRt GetExpenseTypeRt) {
-            GetExpenseType_ShareRp _rtn = new GetExpenseType_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetExpenseTypeAsync(GetExpenseTypeRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetExpenseType_ShareRp GetExpenseType(GetExpenseType_ShareRt GetExpenseTypeRt) {
-            GetExpenseType_ShareRp _rtn = new GetExpenseType_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetExpenseType(GetExpenseTypeRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        #endregion
-
-        #region ExpenseSubtype
-        public async Task<GetExpenseSubType_ShareRp> GetExpenseSubtypeAsync(GetExpenseSubtype_ShareRt GetExpenseSubtypeRt) {
-            GetExpenseSubType_ShareRp _rtn = new GetExpenseSubType_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetExpenseSubtypeAsync(GetExpenseSubtypeRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetExpenseSubType_ShareRp GetExpenseSubtype(GetExpenseSubtype_ShareRt GetExpenseSubtypeRt) {
-            GetExpenseSubType_ShareRp _rtn = new GetExpenseSubType_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetExpenseSubtype(GetExpenseSubtypeRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        #endregion
-
         #region Route
         public async Task<GetRoute_ShareRp> GetRouteAsync(GetRoute_ShareRt GetRouteRt) {
             GetRoute_ShareRp _rtn = new GetRoute_ShareRp();
@@ -444,18 +391,6 @@ namespace CRM.Share.Service {
             }
             return _rtn;
         }
-
-        public CRM_GetAgentAuthList_ByAgentCode_ShareRp CRM_GetAgentAuthList_ByAgentCode(CRM_GetAgentAuthList_ByAgentCode_ShareRt pRt) {
-            CRM_GetAgentAuthList_ByAgentCode_ShareRp _rtn = new CRM_GetAgentAuthList_ByAgentCode_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.CRM_GetAgentAuthList_ByAgentCode(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
         #endregion
 
         #region Service Counter Dept users
@@ -733,30 +668,6 @@ namespace CRM.Share.Service {
             }
             return _rtn;
         }
-
-        public GetRestaurantSettings_ShareRp GetRestaurantSetting(GetRestaurantSettings_ShareRt pGetRestaurantSettingsRt) {
-            GetRestaurantSettings_ShareRp _rtn = new GetRestaurantSettings_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetRestaurantSettings(pGetRestaurantSettingsRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetRestaurantSettings_ShareRp> GetRestaurantSettingAsync(GetRestaurantSettings_ShareRt pGetRestaurantSettingsRt) {
-            GetRestaurantSettings_ShareRp _rtn = new GetRestaurantSettings_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetRestaurantSettingsAsync(pGetRestaurantSettingsRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
         #endregion
 
         #region Travel Package
@@ -816,22 +727,6 @@ namespace CRM.Share.Service {
         }
         #endregion
 
-        #region Spa
-
-        public GetSpaList_ShareRp GetSpaList(GetSpaList_ShareRt pGetSpaListRt) {
-            GetSpaList_ShareRp _rtn = new GetSpaList_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetSpaList(pGetSpaListRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        #endregion
-
         #region Event Code
         public async Task<GetEventCodeList_ShareRp> GetEventCodeListAsync(GetEventCodeList_ShareRt pRt) {
             GetEventCodeList_ShareRp _rtn = new GetEventCodeList_ShareRp();
@@ -876,32 +771,6 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetDocumentByRefTableAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        #endregion
-
-
-        #region Travel Agency
-        public async Task<GetTravelAgencyListForShare_ShareRp> GetTravelAgencyListForShareAsync(GetTravelAgencyList_ShareRt pRt) {
-            GetTravelAgencyListForShare_ShareRp _rtn = new GetTravelAgencyListForShare_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetTravelAgencyListForShareAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        public GetTravelAgencyListForShare_ShareRp GetTravelAgencyListForShare(GetTravelAgencyList_ShareRt pRt) {
-            GetTravelAgencyListForShare_ShareRp _rtn = new GetTravelAgencyListForShare_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetTravelAgencyListForShare(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

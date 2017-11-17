@@ -262,6 +262,7 @@ AS
                                 ebr.wCancelDt ,
                                 ebr.wOtherReason ,
                                 ebr.wTravelPkgRid ,
+								ebr.wUseTravelPkg ,
                                 ebr.wEventCodeRid ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
                                      ELSE usr.wCName
@@ -378,6 +379,7 @@ AS
                                             ISNULL(e.wOwnerAuthTelephone, r.wOwnerAuthTelephone) AS wOwnerAuthTelephone ,
                                             ISNULL(e.wDebitCounterRid, r.wDebitCounterRid) AS wDebitCounterRid ,
                                             r.wTravelPkgRid ,
+											r.wUseTravelPkg,
                                             r.wEventCodeRid ,
                                             r.wBookingStatus ,
                                             r.wUnqualifiedRid

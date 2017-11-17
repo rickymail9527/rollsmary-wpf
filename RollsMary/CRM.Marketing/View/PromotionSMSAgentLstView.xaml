@@ -96,9 +96,20 @@
                                     FontSize="18"
                                     Text="{x:Static lang:Lang.global_addManually}" />
                             </StackPanel>
-                            <StackPanel Margin="0,5">
+                            <Grid Margin="0,5">
                                 <uc:UcAgentListView DataContext="{Binding UcAgentListVM}" />
-                            </StackPanel>
+                                <Button
+                                    Width="70"
+                                    Height="25"
+                                    Margin="0,1,75,0"
+                                    Padding="0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top"
+                                    Command="{Binding ImportAgentCommand}"
+                                    Content="{x:Static lang:Lang.txtImportFromExcel}"
+                                    IsEnabled="{Binding wIsEnabled}"
+                                    Style="{StaticResource ButtonStyle_Global}" />
+                            </Grid>
                         </StackPanel>
                     </Border>
                 </StackPanel>

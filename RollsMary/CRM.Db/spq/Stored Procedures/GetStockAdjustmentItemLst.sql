@@ -20,16 +20,17 @@ AS
                        FROM     dbo.ePurchaseDtl pd
                                 INNER JOIN dbo.eStockAdjustmentDtl sad ON sad.wItemRid = pd.wItemRid
                                 INNER JOIN dbo.eStockAdjustmentItem sai ON sai.wStockAdjustmentDtlRid = sad.RowID
-                                                              AND sai.wPurchaseRid = pd.wPurchaseRid
+                                                                           AND sai.wPurchaseRid = pd.wPurchaseRid
                        WHERE    sad.RowID = @pStockAdjustmentDtlRid
                      ),
                 cteData
                   AS ( SELECT   sai_t.RowID ,
                                 sai_t.wStockAdjustmentDtlRid ,
                                 sai_t.wPurchaseRid ,
-                                p.wLotNo ,
+                                RIGHT(p.wLotNo, LEN(p.wLotNo) - 7) AS wLotNo ,
+                                p.wBatchNo ,
                                 sai_t.wQty ,
-                                pd.wUnitCostHKD ,
+                                ISNULL(pd.wUnitCostHKD, 0) AS wUnitCostHKD ,
                                 sai_t.wStatus ,
                                 sai_t.wCrtDt ,
                                 sai_t.wCrtBy ,

@@ -314,7 +314,9 @@
                                             <basebehav:ClickSelectAllBehavior />
                                         </i:Interaction.Behaviors>
                                     </TextBox>
-                                    --><!--<DatePicker SelectedDate="{Binding PassengerInfoModel.GetPassengerDetailsResult.wExpiryDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}, StringFormat=yyyy-MM-dd}" Style="{StaticResource DatePickerStyle}" />--><!--
+                                -->
+                                <!--<DatePicker SelectedDate="{Binding PassengerInfoModel.GetPassengerDetailsResult.wExpiryDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}, StringFormat=yyyy-MM-dd}" Style="{StaticResource DatePickerStyle}" />-->
+                                <!--
                                 </StackPanel>-->
                             </StackPanel>
                         </StackPanel>
@@ -466,8 +468,6 @@
                                         Text="{Binding ClientData.wBirthdate, ConverterParameter={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource DateConverterKey}, Mode=TwoWay}" />
                                 </StackPanel>-->
                                 <TextBlock
-                                    Width="220"
-                                    Margin="5,0,0,0"
                                     Style="{StaticResource LabelStyle}"
                                     TextAlignment="Right"
                                     Visibility="{Binding IsCasinoCardVisible, Converter={StaticResource VisiblityConverter}}"><Run Text="{x:Static lang:Lang.wCasinoCard}" /></TextBlock>

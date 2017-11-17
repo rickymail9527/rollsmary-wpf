@@ -983,11 +983,15 @@ namespace CRM.Booking.ViewModel {
 
                 UcUpdatedbyVM.IsShow = true;
 
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
                 UcStrCounterAndAccountVM.SetServiceCounterAndAccount(result.wDebitCounterRid.GetValueOrDefault(), result.wReqCounterRid,
                          result.wAgentCodeIn, result.wDebitAgentCodeIn, result.wAsstBooker, result.wAssBookerTel,
                          result.wReqCustomerRid.GetValueOrDefault(), result.wReqDepartment, result.wReqUserRid.GetValueOrDefault(),
                          result.wDebitCustomerRid.GetValueOrDefault(), result.wApprovalAgentCodeIn,
                          result.wAsstBookerEmail, result.wDeptFollwedCd, result.wStaffFollwedRid, result.wStaffTelephone, result.wOwnerAuthTelephone);
+                UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
+                UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                 //强制刷新界面，否则后面的代订人电话显示不出来
                 System.Windows.Forms.Application.DoEvents();
                 UcStrCounterAndAccountVM.wStaffTelephone = result.wStaffTelephone;

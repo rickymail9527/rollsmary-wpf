@@ -47,8 +47,8 @@ namespace CRM.Marketing.ViewModel {
             set {
                 Set(() => Status, ref _status, value);
             }
-        }     
-        
+        }
+
         private ObservableCollection<Option> __ResponseLst;
         public ObservableCollection<Option> ResponseLst {
             get { return this.__ResponseLst; }
@@ -122,7 +122,7 @@ namespace CRM.Marketing.ViewModel {
                 RaisePropertyChanged("CorpEventName");
             }
         }
-        
+
         private GetCorpEventAgentResult __CorpEventAgentResultData;
         public GetCorpEventAgentResult CorpEventAgentResultData {
             get { return __CorpEventAgentResultData; }
@@ -144,7 +144,7 @@ namespace CRM.Marketing.ViewModel {
                 return _AgentResult;
             }
             set {
-                Set(() => AgentResult, ref _AgentResult, value);                
+                Set(() => AgentResult, ref _AgentResult, value);
             }
         }
 
@@ -154,7 +154,7 @@ namespace CRM.Marketing.ViewModel {
                 return _GuestResult;
             }
             set {
-                Set(() => GuestResult, ref _GuestResult, value);                
+                Set(() => GuestResult, ref _GuestResult, value);
             }
         }
 
@@ -169,7 +169,7 @@ namespace CRM.Marketing.ViewModel {
             get {
                 //Load when using control
                 if (_UcAgentVM == null) {
-                    _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);                
+                    _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
                 }
                 return _UcAgentVM;
             }
@@ -194,8 +194,8 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-        
-      
+
+
         private void NewGuestDtl() {
             ModelBase _param = new ModelBase() { bData = new CorpEventGuestDtlView(), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             _param.bPageActionType = "CorpEventAgentDetail";
@@ -242,17 +242,16 @@ namespace CRM.Marketing.ViewModel {
             CorpEventAgentResultData = new GetCorpEventAgentResult();
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                if (ParamIn.bRowID > 0 ) {                    
-                    LoadCorpEventAgent(ParamIn.bRowID);                   
-                }else {
+                if (ParamIn.bRowID > 0) {
+                    LoadCorpEventAgent(ParamIn.bRowID);
+                } else {
                     Status = 'A';
                 }
-               
+
             } else {
                 if ((ParamIn.bData as GetCorpEventResult) != null) {
                     CorpEventRid = (ParamIn.bData as GetCorpEventResult).RowID;
-                }
-                else if ((ParamIn.bData as GetCorpEventAgentLstResult) != null) {
+                } else if ((ParamIn.bData as GetCorpEventAgentLstResult) != null) {
                     CorpEventRid = (ParamIn.bData as GetCorpEventAgentLstResult).wCorpEventRid;
                 }
                 IsEnable_Agent = true;
@@ -266,7 +265,7 @@ namespace CRM.Marketing.ViewModel {
             UcAgentVM.IsPopup = false;
             UcAgentVM.IsShowAgentRemark = false;
             LoadResponse();
-            LoadStatus();          
+            LoadStatus();
             base.Preload();
         }
 
@@ -284,14 +283,15 @@ namespace CRM.Marketing.ViewModel {
 
                         CorpEventRid = _lst.FirstOrDefault().wCorpEventRid;
                         ResponseType = CorpEventAgentResultData.wResponseType;
-                        UcAgentVM.IsShowAgentRemark= false;
+                        UcAgentVM.IsShowAgentRemark = false;
                         UcAgentVM.wIsEnabled = false;
-                        UcAgentVM.isVisbrdShareInt = Visibility.Collapsed; 
+                        UcAgentVM.isVisbrdShareInt = Visibility.Collapsed;
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = CorpEventAgentResultData.wAgentCodeIn;
-                        
-                                              
+                        UcAgentVM.IncludeTerminate = string.Empty;
+
                         Status = CorpEventAgentResultData.wStatus;
-                        IsVisGuestLst = Visibility.Visible;                        
+                        IsVisGuestLst = Visibility.Visible;
                         LoadGuestData(CorpEventAgentResultData.wCorpEventRid, CorpEventAgentResultData.wAgentCodeIn);
                     } else {
                         if (CorpEventAgentLstData != null)
@@ -313,7 +313,7 @@ namespace CRM.Marketing.ViewModel {
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.mAgent)));
                 return false;
-            } 
+            }
             return base.Before_SaveCommand();
         }
 
@@ -328,15 +328,15 @@ namespace CRM.Marketing.ViewModel {
             } finally {
                 IsBusy = false;
             }
-            base.Run_SaveCommand(); 
-        }     
+            base.Run_SaveCommand();
+        }
         private bool SaveResults() {
             try {
                 CorpEventAgentResultData.wCorpEventRid = CorpEventRid;
                 CorpEventAgentResultData.wResponseType = ResponseType;
                 CorpEventAgentResultData.wGuestInvited = tbGuestInvited;
                 CorpEventAgentResultData.wGuestAttend = tbGuestAttend;
-                CorpEventAgentResultData.wAgentCodeIn = UcAgentVM.wAgentCodeIn;                
+                CorpEventAgentResultData.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
                 CorpEventAgentResultData.wStatus = Status;
                 CorpEventAgentResultData.wUpdBy = (long)LoginInfo.wUserRid;
                 CorpEventAgentResultData.wRemark = CorpEventAgentResultData.wRemark ?? "";
@@ -365,8 +365,8 @@ namespace CRM.Marketing.ViewModel {
 
         private async void LoadGuestData(long pCorpEventRid, string pAgentCodeIn) {
             try {
-                if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {                    
-                    if ((pCorpEventRid>0)  && !string.IsNullOrEmpty(pAgentCodeIn)) {
+                if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                    if ((pCorpEventRid > 0) && !string.IsNullOrEmpty(pAgentCodeIn)) {
                         GetCorpEventGuestLstRt _rt = new GetCorpEventGuestLstRt() {
                             pCorpEventRid = pCorpEventRid,
                             pAgentCodeIn = pAgentCodeIn,

@@ -374,7 +374,9 @@ namespace CRM.Other.ViewModel {
                         IsVisEditMode = Visibility.Visible;
                         UcAgentVM.IsShowAgentRemark = false;
                         UcAgentVM.isVisbrdShareInt = Visibility.Collapsed;
+                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = PointsTradingResultData.wAgentCodeIn;
+                        UcAgentVM.IncludeTerminate = string.Empty;
                         UcUserVM.SetUsrData(PointsTradingResultData.wCrtBy);
                         SelectedPointsType = PointsTradingResultData.wPointsType;
                         SelectedTradingType = PointsTradingResultData.wTradingType;

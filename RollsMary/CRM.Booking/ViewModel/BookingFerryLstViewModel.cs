@@ -3,8 +3,6 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
 using CRM.Share.Helper;
-using CRM.Share.Service;
-using CRM.Share.ShareService;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -52,7 +50,6 @@ namespace CRM.Booking.ViewModel {
         private DateTime? __toDebitDtKey = DateTime.MaxValue;
         private DateTime? __toDepartureDtKey = DateTime.MaxValue;
         private IBookingRepository __repository;
-        private IShareRepository __shareRepository;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<long>> __ticketCollectionCdXMLKeys;
         private List<MultipleSelection<string>> __bookingStatusXMLKeys;
@@ -555,7 +552,6 @@ namespace CRM.Booking.ViewModel {
         #region CONSTRUCTOR
         public BookingFerryLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
-            __shareRepository = new ShareRepository();
         }
         #endregion CONSTRUCTOR
 
@@ -995,10 +991,10 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _travelAgencyLst = new DataList<Option>();
                 _travelAgencyLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetTravelAgencyListForShare_ShareRp _u = __shareRepository.GetTravelAgencyListForShare(new GetTravelAgencyList_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                    foreach (GetTravelAgencyListForShareResult _result in _u.wLst)
+                    foreach (GetTravelAgencyList_BookingResult _result in _u.wLst)
                         _travelAgencyLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() });
                 }
 

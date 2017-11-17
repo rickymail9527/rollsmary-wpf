@@ -1,5 +1,4 @@
-﻿
--- 各Booking 用的 User Conntrol, 用來顯示番該預訂的相關消費
+﻿-- 各Booking 用的 User Conntrol, 用來顯示番該預訂的相關消費
 CREATE PROCEDURE [spq].[GetBookingRelatedExpTranLst]
     @pBookingRid BIGINT,
 	@pBookingRoomRid	BIGINT, -- 房間好特別, 唔可以用 wBookingRid 來睇, 客戶要求逐間房睇

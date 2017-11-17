@@ -7,5 +7,8 @@ namespace CRM.Data.RequestModels.Booking {
     public class SetCashTransferDtlRt : BaseListRt {
         [DataMember]
         public List<SetCashTransferDtlResult> pLst { get; set; }
+
+        [DataMember]
+        public long? pCashTransferRid { get; set; }
     }
 }

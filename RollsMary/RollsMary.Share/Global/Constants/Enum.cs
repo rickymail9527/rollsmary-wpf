@@ -1788,8 +1788,9 @@ namespace RollsMary.Share.Global.Constants {
     /// </summary>
     public enum MDAccountDataAnalysicPageType {
         MainChart,
-        Tracking
-
+        Tracking,
+        NewAssign,
+        Transfer
     }
     #endregion "Marketing"
 }

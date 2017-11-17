@@ -26,6 +26,9 @@ AS
                 CHK.wPrice ,
                 CHK.wExtent ,
                 CHK.wStatus ,
+				( CASE WHEN EBR.wBookingStatus = 'P' THEN 'P'
+                       ELSE 'C'
+                 END ) AS wBookingStatus ,--每日入住記錄狀態 需要分為 「處理中」 及「完成」,房间预订状态为完成,
                 --CAST(usr.wName AS VARCHAR(200)) AS wCName ,
 				CASE WHEN @pLangCd = 'en-GB' THEN usr.wName
                      ELSE usr.wCName END AS wCName,

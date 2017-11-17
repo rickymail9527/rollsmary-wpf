@@ -869,6 +869,23 @@ namespace CRM.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetPromotionSMSAgentByAgentCodeLstResult> GetPromotionSMSAgentByAgentCodeLst(GetPromotionSMSAgentByAgentCodeLstRt pRt, ref string pMsg) {
+            List<GetPromotionSMSAgentByAgentCodeLstResult> list = null;
+
+            try {
+                using (var sc = new MarketingDataContext(connectionString)) {
+                    sc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    list = sc.GetPromotionSMSAgentByAgentCodeLst(pRt.pAgentCode, pRt.pRollingMthCnt, pRt.pRollingAmountOver, pRt.pAgentType, pRt.pAccountType, pRt.pLangCd).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetPromotionSMSAgentByAgentCodeLst", e);
+            }
+
+            return list;
+        }
         #endregion
 
         #region Document

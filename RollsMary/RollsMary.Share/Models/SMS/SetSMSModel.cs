@@ -81,5 +81,9 @@ namespace RollsMary.Share.Models.SMS {
         public string pCustWinLossDiffStr { get; set; }
 
         public SMSFirstRollFollowModel pSMSFirstRollFollowModel { get; set; }
+
+        public List<string> pOrgSMSTel { get; set; }
+
+        public SMSAgentFollowUpdModel pSMSAgentFollowUpdModel { get; set; }
     }
 }

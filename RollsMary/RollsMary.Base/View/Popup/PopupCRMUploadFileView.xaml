@@ -31,16 +31,14 @@
                     <TextBlock Text="{x:Static lang:Lang.txtBPlayRefNo2}" Style="{StaticResource LabelStyle}" />
                     <TextBox Text="{Binding wBPlayRefNo}" Style="{StaticResource TextBoxStyle}" />
                 </StackPanel>
-                
-                
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                     <TextBlock Text="{x:Static lang:Lang.wType}" Style="{StaticResource LabelStyle}"></TextBlock>
                     <ComboBox Width="300" ItemsSource="{Binding DocumentTypeLst}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding wType}"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal">              
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                     <uc:UcDateView DataContext="{Binding UcDateVM}"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsVisFilePath}">
                     <TextBlock Text="{x:Static lang:Lang.global_txtFilePath}" Style="{StaticResource LabelStyle}"></TextBlock>
                     <TextBox Width="300" Text="{Binding wFilePath}" IsEnabled="False">
                     </TextBox>

@@ -11,17 +11,18 @@ AS
  -- interfering with SELECT statements.  
         SET NOCOUNT ON;  
    
-    -- Insert statements for procedure here  
+    -- Insert statements for procedure here
+	-- 刪除Join mLookup 
         WITH    tResult
                   AS ( SELECT   eb.wDebitDt AS wDebitDate ,--获取房间预订-其他消费list的扣数日期
                                 SC.wName AS wDebitServiceCounter ,
                                 daAgent.wAgentCode_Display AS wDebitAccount ,
                                 '' AS wDebitClient ,
-                                luphtc.wTitle AS PaymentMethodName ,
+                                '' AS PaymentMethodName ,
                                 ebr.wOrderNo AS OrderNo ,
                                 et.wName AS wExpenseTypeName ,
                                 est.wName AS wExpenseSubtypeName ,
-                                luphts.wTitle AS wStatusName ,
+                                '' AS wStatusName ,
                                 ae.[RowID] ,
                                 ae.[wOrderNo] ,
                                 ae.[wBookingRid] ,
@@ -57,12 +58,6 @@ AS
                                 INNER JOIN dbo.mServiceCounter SC ON SC.RowID = eb.wDebitCounterRid                                
                                 INNER JOIN dbo.mExpenseType et ON et.RowID = ae.wExpenseType
                                 LEFT JOIN dbo.mExpenseSubtype est ON est.RowID = ae.wExpenseSubtype
-                                LEFT JOIN dbo.mLookUp luphtc ON luphtc.wCode = ae.wPaymentMethod
-                                                              AND luphtc.wType = 'PAYMENT_TYPE'
-                                                              AND luphtc.wLangCd = @pLangCd
-                                LEFT JOIN dbo.mLookUp luphts ON luphts.wCode = ae.wBookingStatus
-                                                              AND luphts.wType = 'ADDITIONAL_EXPENSES_STATUS'
-                                                              AND luphts.wLangCd = @pLangCd
                        WHERE    ae.wRoomBookingRid = @pBookingRid
                      ),
                 tCount

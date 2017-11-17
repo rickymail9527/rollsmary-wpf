@@ -11,7 +11,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
             base.Cleanup();
 
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
+
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcMDMonthScheduleViewModel>(TypeKey);
+        }
+
+        public UcMDMonthScheduleViewModel() {
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
         }
 
 
@@ -46,7 +53,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public Dictionary<DateTime, int> DateDic {
             get { return _DateDic; }
-            set { Set(() => DateDic, ref _DateDic, value); }
+            set {
+                Set(() => DateDic, ref _DateDic, value);
+            }
         }
 
         private RelayCommand<object> __TextFocusCommand;
@@ -59,6 +68,29 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private string _SelectionColor = "#FFFFFF";
+        public string SelectionColor {
+            get { return _SelectionColor; }
+            set {
+                Set(() => SelectionColor, ref _SelectionColor, value);
+                if (_SelectionColor == "#FFFFFF") {
+                    SelectionOpacity = 0;
+                    if (_DateDic != null) {
+                        _DateDic.Clear();
+                    }
+                } else {
+                    SelectionOpacity = 0.7;
+                }
+            }
+        }
+
+        private double _SelectionOpacity = 0;
+        public double SelectionOpacity {
+            get { return _SelectionOpacity; }
+            set { Set(() => SelectionOpacity, ref _SelectionOpacity, value); }
+        }
+
+
         #endregion
 
         private void StartChangedMessage() {
@@ -69,29 +101,40 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         private void OnTextFocusCommand(object param) {
-            if (param is DevExpress.Xpf.Scheduler.Drawing.VisualAppointmentViewInfo && param != null) {
+            if (param != null) {
+                DateTime _dateSelected = new DateTime();
+                if (param is DevExpress.Xpf.Scheduler.Drawing.VisualAppointmentViewInfo) {
+                    _dateSelected = ((DevExpress.Xpf.Scheduler.Drawing.VisualAppointmentViewInfo)param).AppointmentStart;
 
-                DateTime _dateSelected = ((DevExpress.Xpf.Scheduler.Drawing.VisualAppointmentViewInfo)param).AppointmentStart;
-                if (DateDic == null) {
-                    DateDic = new Dictionary<DateTime, int>();
-                }
-                if (DateDic.ContainsKey(_dateSelected)) {
-                    //已經點擊過一次,需要查詢當月的數據
-                    DateDic.Clear();
-                    StartTimeChangedSendMessage(false);
-                } else {
-                    if (DateDic != null) {
-                        DateDic.Clear();
-                    }
-                    DateDic.Add(_dateSelected, 1);
-                    //查詢當天的數據
-                    SingleDateSendMessage(_dateSelected);
+                } else if (param is DevExpress.Xpf.Scheduler.Drawing.VisualTimeCellBaseContent) {
+                    _dateSelected = ((DevExpress.Xpf.Scheduler.Drawing.VisualTimeCellBaseContent)param).IntervalStart;
+
                 }
 
-
-
+                OnSelectionChanged(_dateSelected);
             }
 
+
+        }
+
+        private void OnSelectionChanged(DateTime _dt) {
+            if (DateDic == null) {
+                DateDic = new Dictionary<DateTime, int>();
+            }
+            if (DateDic.ContainsKey(_dt)) {
+                //已經點擊過一次,需要查詢當月的數據
+                DateDic.Clear();
+                StartTimeChangedSendMessage(false);
+                SelectionColor = "#FFFFFF";
+            } else {
+                if (DateDic != null) {
+                    DateDic.Clear();
+                }
+                DateDic.Add(_dt, 1);
+                //查詢當天的數據
+                SingleDateSendMessage(_dt);
+                SelectionColor = "#C4D3F1";
+            }
         }
 
         private void StartTimeChangedSendMessage(bool isSelectedDateChaged) {
@@ -104,6 +147,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
 
         }
+
+        private void OnSelectionChangedMessage(MDMthSchedulerSelectionChangedMessage _message) {
+            if (_message != null) {
+                OnSelectionChanged(_message.wStartDate);
+            }
+
+
+        }
+
 
 
 

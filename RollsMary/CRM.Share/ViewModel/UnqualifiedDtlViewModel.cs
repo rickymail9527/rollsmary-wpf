@@ -152,7 +152,7 @@ namespace CRM.Share.ViewModel {
                 if (_UcAgentVM1 == null) {
                     _UcAgentVM1 = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
                     _UcAgentVM1.VisAgentCodeText = Visibility.Collapsed;
-                    _UcAgentVM1.PropertyChanged += _UcAgentVM1_PropertyChanged;
+                    //_UcAgentVM1.PropertyChanged += _UcAgentVM1_PropertyChanged;
                     _UcAgentVM1.IsPopup = false;
                     _UcAgentVM1.IsShowAgentRemark = false;
                 }
@@ -256,7 +256,7 @@ namespace CRM.Share.ViewModel {
             } else if (UnqualifiedResultData.wCompNo <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtCRMPlace)));
                 return false;
-            } else if (string.IsNullOrWhiteSpace(UnqualifiedResultData.wAgentCodeIn)) {
+            } else if (string.IsNullOrWhiteSpace(_UcAgentVM1.wAgentCodeIn)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeAGENT_Core)));
                 return false;
             } else if (string.IsNullOrWhiteSpace(UnqualifiedResultData.wUnqualifiedType)) {
@@ -301,7 +301,9 @@ namespace CRM.Share.ViewModel {
                 if (_u.msg == "OK") {
                     if (_u != null) {
                         UnqualifiedResultData = _u.result;
+                        UcAgentVM1.IncludeTerminate = "Y";
                         UcAgentVM1.wAgentCodeIn = UnqualifiedResultData.wAgentCodeIn;
+                        UcAgentVM1.IncludeTerminate = string.Empty;
                         UcCompanyVM.wCompNo = UnqualifiedResultData.wCompNo;
                         if (DepartmentLst != null && DepartmentLst.Count > 0 && UnqualifiedResultData.wDeptCd != null) {
                             SelectedDeptCd = DepartmentLst.Where(obj => obj.Key == UnqualifiedResultData.wDeptCd).FirstOrDefault();
@@ -396,6 +398,7 @@ namespace CRM.Share.ViewModel {
             try {
                 UnqualifiedResultData.wUpdBy = base.UpdateUserRid ?? 0;
                 UnqualifiedResultData.wUpdDt = DateTime.UtcNow.AddHours(8);
+                UnqualifiedResultData.wAgentCodeIn = _UcAgentVM1.wAgentCodeIn;
 
                 if (ParamIn.bActionType == ActionType.INSERT) {
                     UnqualifiedResultData.wCrtBy = base.UpdateUserRid ?? 0;

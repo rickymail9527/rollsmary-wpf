@@ -15,10 +15,12 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 namespace RollsMary.Place.ViewModel {
@@ -66,6 +68,17 @@ namespace RollsMary.Place.ViewModel {
                     __refreshCommand = new RelayCommand(() => Run_Base_Command(CommandLst.SearchCommand));
                 }
                 return __refreshCommand;
+            }
+        }
+
+        private RelayCommand<object> __ShowMDBossCommand;
+
+        public RelayCommand<object> ShowMDBossCommand {
+            get {
+                if (__ShowMDBossCommand == null) {
+                    __ShowMDBossCommand = new RelayCommand<object>((param) => OnShowMDBossCommand(param));
+                }
+                return __ShowMDBossCommand;
             }
         }
 
@@ -1374,6 +1387,55 @@ namespace RollsMary.Place.ViewModel {
 
             } catch (Exception) {
             }
+        }
+
+        private async void OnShowMDBossCommand(object pData) {
+
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                   new Uri(
+                       "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+
+            if (((GetCustWinLossTranByCompResult)pData).wMDBossPhotoImage == null) {
+
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetCustWinLossTranByCompResult)pData).wAgentCodeIn });
+                if (_u.wRecordCount > 0) {
+                    ((GetCustWinLossTranByCompResult)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
+                } else {
+
+                    ((GetCustWinLossTranByCompResult)pData).wMDBossPhotoImage = defaultImage.Source as BitmapImage;
+                }
+            }
+        }
+
+        private BitmapImage LoadImage(Binary imageBin) {
+            BitmapImage wPhoto;
+
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                    new Uri(
+                        "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+            wPhoto = defaultImage.Source as BitmapImage;
+
+            if (imageBin != null) {
+                byte[] imageData = imageBin.Bytes;
+                if (imageData == null || imageData.Length == 0) return null;
+                var image = new BitmapImage();
+                using (var mem = new MemoryStream(imageData)) {
+                    mem.Position = 0;
+                    image.BeginInit();
+                    image.CreateOptions = BitmapCreateOptions.PreservePixelFormat;
+                    image.CacheOption = BitmapCacheOption.OnLoad;
+                    image.UriSource = null;
+                    image.StreamSource = mem;
+                    image.EndInit();
+                }
+                wPhoto = image;
+            }
+
+            return wPhoto;
         }
         #endregion private functions
     }

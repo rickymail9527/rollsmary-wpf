@@ -119,6 +119,7 @@ AS
                                 ebtp.wBookingStatus ,
                                 ebtp.wUnqualifiedRid ,
                                 ebtp.wReceiptNo ,
+								ebtp.wOrderNo ,
                                 ebtp.wSeqNo ,
                                 ebtp.wCrtDt ,
                                 ebtp.wCrtBy ,

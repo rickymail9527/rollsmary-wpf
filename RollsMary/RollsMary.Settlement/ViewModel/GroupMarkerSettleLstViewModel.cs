@@ -2,6 +2,7 @@
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Settlement.Service;
 using RollsMary.Settlement.SettlementService;
 using RollsMary.Share;
@@ -97,6 +98,18 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
+        private UcPagerViewModel __ucPagerVM;
+
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (__ucPagerVM == null) {
+                    __ucPagerVM = new UcPagerViewModel();
+                    __ucPagerVM.PropertyChanged += __ucPagerVM_PropertyChanged;
+                }
+                return __ucPagerVM;
+            }
+        }
+
         #region Command
 
 
@@ -108,7 +121,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         public override void Run_SearchCommand() {
 
-            Load_Data();
+            __ucPagerVM.PageNum = 1;
 
             base.Run_SearchCommand();
         }
@@ -203,7 +216,9 @@ namespace RollsMary.Settlement.ViewModel {
                     pCurrCode = SearchPanelVM.UcList2VM.SelectedValue,
                     pYearMth = SearchPanelVM.UcDateVM.wYearMth,
                     pStatus = Convert.ToChar(SearchPanelVM.UcList1VM.SelectedValue),
-                    pLocationGrp = SearchPanelVM.UcList3VM.SelectedValue
+                    pLocationGrp = SearchPanelVM.UcList3VM.SelectedValue,
+                    bPageNum = UcPagerVM.PageNum,
+                    bPageSize = UcPagerVM.PageSize
                 };
 
                 GetGroupMarkerSettleRp _u = await __repository.GetGroupMarkerSettle(_rt);
@@ -215,6 +230,7 @@ namespace RollsMary.Settlement.ViewModel {
                         .ThenBy(o => o.wAgentCode)
                         );
 
+                    UcPagerVM.RecordCount = _u.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     //Get Detail
                     GetGroupMarkerSettleDtlRp _Dtlu = await __repository.GetGroupMarkerSettleDtl(_rt);
 
@@ -230,6 +246,8 @@ namespace RollsMary.Settlement.ViewModel {
                         SearchPanelVM.ShowShortSearchPanel();
                 } else {
                     GetGroupMarkerSettleData = new DataList<GetGroupMarkerSettleResult>();
+
+                    UcPagerVM.RecordCount = 0;
                 }
 
 
@@ -415,6 +433,14 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
+        private void __ucPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                    Load_Data();
+                    break;
+            }
+        }
         #endregion
 
 

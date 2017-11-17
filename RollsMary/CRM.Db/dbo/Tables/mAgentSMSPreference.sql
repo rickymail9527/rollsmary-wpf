@@ -7,3 +7,9 @@
     CONSTRAINT [PK_mAgentSMSPreference] PRIMARY KEY CLUSTERED ([wAgentCodeIn] ASC, [wSmsType] ASC)
 );
 
+
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'戶口不想接收此訊息, 當 Y 時, 訊息預覽需顯示提示字句', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'mAgentSMSPreference', @level2type = N'COLUMN', @level2name = N'wIsIgnore';
+

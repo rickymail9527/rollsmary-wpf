@@ -480,17 +480,15 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                         _telebetTranLstResult = _telebetTranLstResultLst.FirstOrDefault();
 
                     //_rp.wData.wLst = _lst;
-                    if (_errCode == 0) {
+                    if (_errCode == 0 || _errCode == 1012) {
                         _rp.code = "0001";
                         _rp.msg = "Success";
-                        _rp.wData.wFxRate = _telebetTranLstResult.wFxRate;
-                        _rp.wData.wFxRateDiv = _telebetTranLstResult.wFxRateDivide;
                     } else {
                         _rp.code = "999";
                         _rp.msg = _errMsg;
-                        _rp.wData.wFxRate = _telebetTranLstResult.wFxRate;
-                        _rp.wData.wFxRateDiv = _telebetTranLstResult.wFxRateDivide;
                     }
+                    _rp.wData.wFxRate = _telebetTranLstResult.wFxRate;
+                    _rp.wData.wFxRateDiv = _telebetTranLstResult.wFxRateDivide;
                 }
 
                 return Json(_rp);
@@ -516,6 +514,13 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     _dc.CommandTimeout = 90;
                     SCM_GetTelebetTranLstResult _telebetTranLstResult = new SCM_GetTelebetTranLstResult();
 
+                    if (pRt.pDataList.Any()) {
+                        foreach (var item in pRt.pDataList) {
+                            item.wAgentTotCustCurTableBal = pRt.wAgentTotCustCurTableBal;
+                            item.wCustCurTableBal = pRt.wCustCurTableBal;
+                        }
+                    }
+
                     //TelebetTranTranInfo
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetCustFundOutDataModel>(pRt.pDataList).InnerXml;
@@ -531,6 +536,9 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     if (_errCode == 0) {
                         _rp.code = "0001";
                         _rp.msg = "Success";
+                    } else if (_errCode == 1019) {
+                        _rp.code = "7078";
+                        _rp.msg = _errMsg;
                     } else {
                         _rp.code = "999";
                         _rp.msg = _errMsg;

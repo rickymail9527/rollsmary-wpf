@@ -11,8 +11,7 @@
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                </ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
@@ -83,7 +82,7 @@
                             <GridViewColumn
                                 Width="200"
                                 DisplayMemberBinding="{Binding wTicketTypeCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}"
-                                Header="{x:Static lang:Lang.wTicketType}" />
+                                Header="{x:Static lang:Lang.txtFerryTicketType}" />
                             <GridViewColumn
                                 Width="200"
                                 DisplayMemberBinding="{Binding wRoute}"

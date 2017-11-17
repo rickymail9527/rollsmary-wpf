@@ -10,7 +10,7 @@ namespace CRM.Data.RequestModels.Booking {
         public string pInAgentCodeIn { get; set; }
 
         [DataMember]
-        public char? pStatus { get; set; }
+        public string pCashTransferStatus { get; set; }
 
         [DataMember]
         public string pLangCd { get; set; }
