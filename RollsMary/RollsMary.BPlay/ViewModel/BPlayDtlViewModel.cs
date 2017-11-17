@@ -20,7 +20,7 @@ using System.Windows.Input;
 namespace RollsMary.BPlay.ViewModel {
     public class BPlayDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
-        //Test Commit A Branch
+        //Test Commit A Branch test 2
 
 
         //Cleanup Action
