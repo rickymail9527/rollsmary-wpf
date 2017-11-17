@@ -1,0 +1,401 @@
+﻿using GalaSoft.MvvmLight.CommandWpf;
+using GalaSoft.MvvmLight.Messaging;
+using RollsMary.Agent.AgentService;
+using RollsMary.Agent.ViewModel.CRMDashboard;
+using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel.UserControls.CRMBar;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System.Linq;
+
+namespace RollsMary.Agent.ViewModel {
+    public class AgentSummaryMainViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+
+        public override void Cleanup() {
+            if (_AgentSummaryViewModel != null) {
+                _AgentSummaryViewModel.Cleanup();
+                _AgentSummaryViewModel = null;
+            }
+            if (_CRMDashboardViewModel != null) {
+                _CRMDashboardViewModel.Cleanup();
+                _CRMDashboardViewModel = null;
+            }
+            base.Cleanup();
+
+            /*****一定要加***********************************/
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentSummaryMainViewModel>(TypeKey);
+            /************************************************/
+
+
+            //Special for Agent Summary------------------------------------------------------
+            Messenger.Default.Send(new RemoveDynamicTypeMessage() { pTypeKey = TypeKey });
+            //---------------------------------------------------------------------------------
+        }
+
+        #region private properties
+
+        private AuthorizedModel __Authorized = null;
+
+        private Service.IAgentRepository __repository;
+
+        private bool __crmBarV2_OnOff = true;
+
+        #endregion
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.AGENT_SUMMARY;
+            base.TitleName = Lang.global_txtAgentSummary;
+
+            __crmBarV2_OnOff = (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y";
+
+            base.Set_ViewModel();
+        }
+
+        public AgentSummaryMainViewModel(Service.IAgentRepository pRepository) {
+            __repository = pRepository;
+
+            RightBarClickCommand = new RelayCommand(OnRightBarClickCommand);
+            TopBarClickCommand = new RelayCommand(OnTopBarClickCommand);
+            SwitchPageCommand = new RelayCommand(OnSwitchPageCommand);
+        }
+
+        #region commands
+        public RelayCommand RightBarClickCommand { get; private set; }
+        public RelayCommand TopBarClickCommand { get; private set; }
+        public RelayCommand SwitchPageCommand { get; private set; }
+
+        #endregion
+
+        #region getters and setters
+        private string __AgentCode;
+        public string AgentCode { get { return __AgentCode; } set { Set(() => AgentCode, ref __AgentCode, value); } }
+
+        private string __AgentCodeIn;
+        public string AgentCodeIn { get { return __AgentCodeIn; } set { Set(() => AgentCodeIn, ref __AgentCodeIn, value); } }
+
+        private bool __showCRMBar = (LoginInfo.wLineGrp == "" ? true : false);
+        public bool ShowCRMBar { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "") && __showCRMBar == true; } }
+
+        private bool __showCRMRightBar = (LoginInfo.wLineGrp == "" ? true : false);
+        public bool ShowCRMRightBar { get { return ShowCRMBar && __showCRMRightBar; } set { Set(() => ShowCRMRightBar, ref __showCRMRightBar, value); } }
+
+        private bool __showCRMTopBar = (LoginInfo.wLineGrp == "" ? true : false);
+        public bool ShowCRMTopBar { get { return ShowCRMBar && __showCRMTopBar; } set { Set(() => ShowCRMTopBar, ref __showCRMTopBar, value); } }
+
+        //CRM URL
+        private bool __showCRMURLRightBar = (LoginInfo.wLineGrp == "" ? true : false);
+        public bool ShowCRMURLRightBar { get { return ShowCRMURLBar && __showCRMURLRightBar; } set { Set(() => ShowCRMURLRightBar, ref __showCRMURLRightBar, value); } }
+
+        private bool __showCRMURLTopBar = (LoginInfo.wLineGrp == "" ? true : false);
+        public bool ShowCRMURLTopBar { get { return ShowCRMURLBar && __showCRMURLTopBar; } set { Set(() => ShowCRMURLTopBar, ref __showCRMURLTopBar, value); } }
+
+        private bool __showCRMURLBar = (LoginInfo.wLineGrp == "" ? true : false);
+        public bool ShowCRMURLBar { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "CRM_BAR_SHOW_URL" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "") && __showCRMURLBar == true; } }
+
+
+        private string __CRM_RightBarURL;
+
+        public string CRM_RightBarURL {
+            get { return __CRM_RightBarURL; }
+            set { Set(() => CRM_RightBarURL, ref __CRM_RightBarURL, value); }
+        }
+
+        private string __CRM_TopBarURL;
+
+        public string CRM_TopBarURL {
+            get { return __CRM_TopBarURL; }
+            set { Set(() => CRM_TopBarURL, ref __CRM_TopBarURL, value); }
+        }
+
+        private UcCRMTopBarViewModel _UcCRMTopBarVM;
+
+        public UcCRMTopBarViewModel UcCRMTopBarVM {
+            get {
+                if (_UcCRMTopBarVM == null && __crmBarV2_OnOff) {
+                    _UcCRMTopBarVM = new UcCRMTopBarViewModel();
+                }
+                return _UcCRMTopBarVM;
+            }
+        }
+
+        private UcCRMRightBarViewModel _UcCRMRightBarVM;
+
+        public UcCRMRightBarViewModel UcCRMRightBarVM {
+            get {
+                if (_UcCRMRightBarVM == null && __crmBarV2_OnOff) {
+                    _UcCRMRightBarVM = new UcCRMRightBarViewModel();
+                }
+                return _UcCRMRightBarVM;
+            }
+        }
+
+        private AgentSummaryViewModel _AgentSummaryViewModel;
+
+        public AgentSummaryViewModel AgentSummaryViewModel {
+            get {
+                if (_AgentSummaryViewModel == null) {
+                    _AgentSummaryViewModel = new AgentSummaryViewModel(__repository) { TypeKey = TypeKey };
+                }
+                return _AgentSummaryViewModel;
+            }
+        }
+
+        private CRMDashboardViewModel _CRMDashboardViewModel;
+        public CRMDashboardViewModel CRMDashboardViewModel {
+            get {
+                if (_CRMDashboardViewModel == null && VisSwitchPageBtn) {
+                    _CRMDashboardViewModel = new CRMDashboardViewModel(__repository) { TypeKey = TypeKey };
+                }
+                return _CRMDashboardViewModel;
+            }
+        }
+
+        private GetAgentSummaryRt __getAgentSummaryRt = new GetAgentSummaryRt();
+        public GetAgentSummaryRt GetAgentSummaryRt {
+            get { return __getAgentSummaryRt; }
+            private set {
+                Set(() => GetAgentSummaryRt, ref __getAgentSummaryRt, value);
+            }
+        }
+
+        private bool __ShowCRMDashboard = false;
+        public bool ShowCRMDashboard {
+            get { return __ShowCRMDashboard; }
+            set { Set(() => ShowCRMDashboard, ref __ShowCRMDashboard, value); }
+        }
+
+
+        private bool __ShowAgentSummary = true;
+        public bool ShowAgentSummary {
+            get { return __ShowAgentSummary; }
+            set { Set(() => ShowAgentSummary, ref __ShowAgentSummary, value); }
+        }
+
+        private string __txtSwitchPageBtn;
+
+        public string txtSwitchPageBtn {
+            get { return __txtSwitchPageBtn; }
+            set { Set(() => txtSwitchPageBtn, ref __txtSwitchPageBtn, value); }
+        }
+        private bool __IsLoadedCRM = false;
+
+        public bool IsLoadedCRM {
+            get { return __IsLoadedCRM; }
+            set { Set(() => IsLoadedCRM, ref __IsLoadedCRM, value); }
+        }
+
+        private bool __IsLoadedSummary = false;
+        public bool IsLoadedSummary {
+            get { return __IsLoadedSummary; }
+            set { Set(() => IsLoadedSummary, ref __IsLoadedSummary, value); }
+        }
+
+
+        private bool __VisSwitchPageBtn = false;
+        public bool VisSwitchPageBtn { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "IS_SHOW_CRM_DASHBOARD" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? ""); } }
+        #endregion
+
+        #region public functions
+        public override void Preload() {
+            bool _isCorrectParam = false;
+
+            if (ParamIn != null) {
+                if (ParamIn.bRt is GetAgentSummaryRt) {
+                    GetAgentSummaryRt = ParamIn.bRt as GetAgentSummaryRt;
+                    _isCorrectParam = true;
+                } else if (!string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
+                    string _agentCodeIn = ParamIn.bAgentCodeIn;
+                    if (GetAgentSummaryRt == null) {
+                        GetAgentSummaryRt = new GetAgentSummaryRt();
+                    }
+                    GetAgentSummaryRt.pAgentCodeIn = _agentCodeIn;
+
+
+                    _isCorrectParam = true;
+                }
+            }
+
+            if (_isCorrectParam) {
+                __PageAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                Run_Base_Command(CommandLst.SearchCommand);
+            }
+            base.Preload();
+        }
+
+        public override void Run_SearchCommand() {
+
+            LoadAgentSummaryMain();
+
+        }
+        public override void Run_SaveCommand() {
+            if (ShowAgentSummary) {
+
+                this.AgentSummaryViewModel.Run_SaveCommand();
+            }
+        }
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+
+            if (ShowAgentSummary) {
+                this.AgentSummaryViewModel.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+            } else if (ShowCRMDashboard) {
+                this.CRMDashboardViewModel.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+            }
+
+        }
+        #endregion
+
+        #region private functions
+        private void OnRightBarClickCommand() {
+            ShowCRMRightBar = !ShowCRMRightBar;
+        }
+
+        private void OnTopBarClickCommand() {
+            ShowCRMTopBar = !ShowCRMTopBar;
+        }
+
+        private void OnRightURLBarClickCommand() {
+            ShowCRMURLRightBar = !ShowCRMURLRightBar;
+        }
+
+        private void OnTopBarURLClickCommand() {
+            ShowCRMURLTopBar = !ShowCRMURLTopBar;
+        }
+
+        private void ReloadAgentSummaryHtml() {
+
+            string _rightBarURL = SysInfo.mSysTable.Where(x => x.wItemCode == "CRM_BAR_RIGHT_URL" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "";
+            if (!string.IsNullOrEmpty(_rightBarURL)) {
+                _rightBarURL += "?agentCodeIn=" + AgentCodeIn + SysInfo.mSysTable.Where(x => x.wItemCode == "CRM_BAR_URL_EXTRA" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "";
+                CRM_RightBarURL = _rightBarURL;
+            }
+
+            string _topBarURL = SysInfo.mSysTable.Where(x => x.wItemCode == "CRM_BAR_TOP_URL" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "";
+            if (!string.IsNullOrEmpty(_topBarURL)) {
+                _topBarURL += "?agentCodeIn=" + AgentCodeIn + SysInfo.mSysTable.Where(x => x.wItemCode == "CRM_BAR_URL_EXTRA" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "";
+                CRM_TopBarURL = _topBarURL;
+            }
+        }
+
+        private void LoadAgentSummaryMain() {
+            //Load Agent Identity
+            AgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+
+            ReloadAgentSummaryHtml();
+            IsLoadedCRM = false;
+            IsLoadedSummary = false;
+
+
+            if (ShowAgentSummary) { LoadAgentSummary(); } else { LoadCRMDashboard(); }
+
+
+            //Load Bar
+            if (__crmBarV2_OnOff) {
+                UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
+                UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
+            }
+
+
+        }
+
+        private void LoadAgentSummary() {
+            ShowCRMDashboard = false;
+            ShowAgentSummary = true;
+            txtSwitchPageBtn = Lang.global_txtAgentCRMDashboard;
+            Set_CommandEnable(CommandLst.SaveCommand, true);
+            if (base.IsPopup) {
+                this.AgentSummaryViewModel.IsDashboardPopUp = true;
+            }
+            if (!IsLoadedSummary) {
+                this.AgentSummaryViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
+                this.AgentSummaryViewModel.Load_AgentSummary();
+                __PageAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
+                IsLoadedSummary = true;
+            }
+
+
+        }
+        private void LoadCRMDashboard() {
+
+            ShowCRMDashboard = true;
+            ShowAgentSummary = false;
+            txtSwitchPageBtn = Lang.txtAgentSummaryView;
+            Set_CommandEnable(CommandLst.SaveCommand, false);
+            if (base.IsPopup) {
+                this.CRMDashboardViewModel.IsDashboardPopUp = true;
+            }
+            if (!IsLoadedCRM) {
+                this.CRMDashboardViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
+                this.CRMDashboardViewModel.LoadCRMashboard();
+                __PageAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
+                IsLoadedCRM = true;
+            }
+
+
+        }
+        private void OnSwitchPageCommand() {
+
+
+            if (!ShowCRMDashboard) {
+                LoadCRMDashboard();
+            } else {
+                LoadAgentSummary();
+            }
+
+        }
+
+
+
+
+
+        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+        //    if (!ShowCRMDashboard)
+        //        this.AgentSummaryViewModel.Load_AgentSummary();
+        //    else
+        //        this.CRMDashboardViewModel.LoadCRMashboard();
+
+
+
+
+        //}
+
+
+        //private void OnSwitchPageCommand() {
+        //    AuthorizedModel _Authorized = __Authorized;
+        //    __Authorized = null;
+
+        //    if (!ShowCRMDashboard) {
+        //        ShowCRMDashboard = true;
+        //        ShowAgentSummary = false;
+        //        txtSwitchPageBtn = Lang.txtAgentSummaryView;
+        //        this.CRMDashboardViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
+        //        Set_CommandEnable(CommandLst.SaveCommand, false);
+        //    } else {
+        //        ShowCRMDashboard = false;
+        //        ShowAgentSummary = true;
+        //        txtSwitchPageBtn = Lang.global_txtAgentCRMDashboard;
+        //        this.AgentSummaryViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
+        //        Set_CommandEnable(CommandLst.SaveCommand, true);
+
+        //    }
+        //    Check_ActionCodeProcess("SEARCH", null, "AGENTSUMMARYMAIN", _Authorized);
+        //}
+
+        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+        //    if (!ShowCRMDashboard)
+        //        this.AgentSummaryViewModel.Load_AgentSummary();
+        //    else
+        //        this.CRMDashboardViewModel.LoadCRMashboard();
+
+
+
+
+        //}        
+
+        #endregion
+    }
+
+
+}

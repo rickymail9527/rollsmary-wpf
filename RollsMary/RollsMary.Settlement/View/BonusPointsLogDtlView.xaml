@@ -1,0 +1,40 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.BonusPointsLogDtlView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base" 
+             >
+    <StackPanel>
+        <uc:UcAgentView DataContext="{Binding AgentVM}"></uc:UcAgentView>
+        <uc:UcYearMthView DataContext="{Binding YearMthVM}"></uc:UcYearMthView>
+        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+            <TextBlock Text="{x:Static lang:Lang.txtBonusPoints}" Style="{StaticResource LabelStyle}" />
+            <TextBox x:Name="wRealReceive" Width="100">
+                <TextBox.Text>
+                    <Binding Mode="TwoWay" Path="BPLog.wRealReceive" Converter="{StaticResource Amount10kConvertor}"  NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                </TextBox.Text>
+            </TextBox>
+            <TextBlock x:Name="tbwPoints" Text="" Margin="10,0,0,0" VerticalAlignment="Center"></TextBlock>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+            <TextBlock Text="{x:Static lang:Lang.wExpireMth}" Style="{StaticResource LabelStyle}" />
+            <TextBox x:Name="wExpired" Width="100">
+                <TextBox.Text>
+                    <Binding Mode="TwoWay" Path="BPLog.wExpired" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                </TextBox.Text>
+            </TextBox>
+            <TextBlock x:Name="tbwExpired" Text="" Margin="10,0,0,0" VerticalAlignment="Center"></TextBlock>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Margin="0,5,0,30">
+            <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}" />
+            <TextBox x:Name="tbRemark" MinWidth="450" AcceptsReturn="True" MinHeight="60" VerticalScrollBarVisibility="Auto" MaxWidth="450" MaxLength="200" Text="{Binding BPLog.wRemark, Mode=TwoWay}" Style="{StaticResource TextContentStyle}"/>
+        </StackPanel>
+    </StackPanel>
+</local:BaseCore>

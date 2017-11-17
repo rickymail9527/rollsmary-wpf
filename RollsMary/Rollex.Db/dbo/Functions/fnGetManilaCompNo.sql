@@ -1,0 +1,25 @@
+﻿
+CREATE FUNCTION [dbo].[fnGetManilaCompNo]
+(
+	/*
+		Select * FROM  dbo.fnGetManilaCompNo()		
+	*/
+	
+	
+)
+RETURNS
+@sRateList Table
+	(
+		wCompNo INT
+	)
+AS
+BEGIN
+	----
+	-- 33,34,36,37,38 (manila comp but 晨麗撲克王 no Rolling)
+	INSERT @sRateList
+	(
+	    wCompNo
+	)
+	SELECT item FROM fnSplit((Select wValue from mSysTable Where wItemCode='MANILA_COMP'), ',')
+	RETURN ;
+END
