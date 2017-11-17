@@ -471,6 +471,31 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        /// <summary>
+        /// Please replace SUNCRM_GetAgentMeetUp later
+        /// </summary>
+        /// <param name="pAgentCodeIn"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public List<SUNCRM_GetAgentMeetUpV2Result> SUNCRM_GetAgentMeetUpV2(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetAgentMeetUpV2Result> _rtnList = new List<SUNCRM_GetAgentMeetUpV2Result>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentMeetUpV2(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentMeetUpV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         public List<SUNCRM_GetAgentShoppingRecordResult> SUNCRM_GetAgentShoppingRecord(string pAgentCodeIn, ref string pMsg) {
             List<SUNCRM_GetAgentShoppingRecordResult> _rtnList = new List<SUNCRM_GetAgentShoppingRecordResult>();
             try {

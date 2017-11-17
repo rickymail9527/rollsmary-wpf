@@ -2698,6 +2698,9 @@ namespace RollsMary.Place.PlaceService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pShowOfflineField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pStatusField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -2808,6 +2811,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.pShowOfflineField, value) != true)) {
                     this.pShowOfflineField = value;
                     this.RaisePropertyChanged("pShowOffline");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
                 }
             }
         }

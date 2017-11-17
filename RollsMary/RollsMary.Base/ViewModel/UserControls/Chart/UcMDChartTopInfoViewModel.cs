@@ -70,6 +70,12 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             set { Set(() => TargetRollingCNYTips, ref _TargetRollingCNYTips, value); }
         }
 
+        private string _TargetRollingReturnMTips;
+        public string TargetRollingReturnMTips {
+            get { return _TargetRollingReturnMTips; }
+            set { Set(() => TargetRollingReturnMTips, ref _TargetRollingReturnMTips, value); }
+        }
+
         private bool _IsNotMeetTarget_Marker = false;
         public bool IsNotMeetTarget_Marker {
             get { return _IsNotMeetTarget_Marker; }
@@ -92,6 +98,12 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
         public bool IsNotMeetTarget_Operate {
             get { return _IsNotMeetTarget_Operate; }
             set { Set(() => IsNotMeetTarget_Operate, ref _IsNotMeetTarget_Operate, value); }
+        }
+
+        private bool _IsNotMeetTarget_ReturnM = false;
+        public bool IsNotMeetTarget_ReturnM {
+            get { return _IsNotMeetTarget_ReturnM; }
+            set { Set(() => IsNotMeetTarget_ReturnM, ref _IsNotMeetTarget_ReturnM, value); }
         }
 
         private decimal _wRecWidth = 0;
@@ -210,11 +222,14 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
                 + (TopAccountData.TargetRollingOperate / 100000000).ToString() + Lang.hundredm;
             TargetRollingCNYTips = Lang.txtTargetRollingCNY + "\n"
                 + (TopAccountData.TargetRollingCNY / 100000000).ToString() + Lang.hundredm;
+            TargetRollingReturnMTips = Lang.txtTargetRollingReturnM + "\n"
+                + (TopAccountData.TotalRollingReturnM / 100000000).ToString() + Lang.hundredm;
 
             IsNotMeetTarget_Marker = (TopAccountData.TargetRollingMarker > TopAccountData.TotalRollingMarker);
             IsNotMeetTarget_Cash = (TopAccountData.TargetRollingCash > TopAccountData.TotalRollingCash);
             IsNotMeetTarget_CNY = (TopAccountData.TargetRollingOperate > TopAccountData.TotalRollingOperate);
             IsNotMeetTarget_Operate = (TopAccountData.TargetRollingCNY > TopAccountData.TotalRollingCNY);
+            //IsNotMeetTarget_ReturnM = (TopAccountData.TargetRollingReturnM > TopAccountData.TotalRollingReturnM);
         }
 
         private void SetTargetBar() {

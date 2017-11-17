@@ -20,6 +20,7 @@ namespace RollsMary.Base.Helpers {
             _accountData.TotalRollingCash = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingCash);
             _accountData.TotalRollingCNY = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingCNY);
             _accountData.TotalRollingOperate = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingOperate);
+            _accountData.TotalRollingReturnM = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingOperate);
             _accountData.TotalOverSeaAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalOverSeaAgentCnt);
             _accountData.TotalForeignAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalForeignAgentCnt);
             _accountData.FlowAwayAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.FlowAwayAgentCnt);

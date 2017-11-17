@@ -296,6 +296,17 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private RelayCommand<object> __ShowTabCustomerCommand;
+        public RelayCommand<object> ShowTabCustomerCommand {
+            get {
+                if (__ShowTabCustomerCommand == null) {
+                    __ShowTabCustomerCommand = new RelayCommand<object>((param) => OnShowTabCustomer(param));
+                }
+                return __ShowTabCustomerCommand;
+            }
+        }
+
+
         private RelayCommand<object> __addWinLossCommand;
 
         public RelayCommand<object> AddWinLossCommand {
@@ -591,6 +602,13 @@ namespace RollsMary.Place.ViewModel {
             IsShowFilter = !IsShowFilter;
         }
 
+        private void OnShowTabCustomer(object pData) {
+
+            ((CustomerListItem)pData).IsShowTabCustomer = ((CustomerListItem)pData).IsShowTabCustomer != true ? true : false;
+
+
+        }
+
         private void OnShowSubCustomer(object pData) {
 
 
@@ -600,11 +618,6 @@ namespace RollsMary.Place.ViewModel {
             if (((CustomerDataItem)pData).IsShowSubCustomer && ((CustomerDataItem)pData).GetCustWinLossTranByCompV2Lst == null)
                 SetCustWinLossTran(((CustomerDataItem)pData));
         }
-
-
-
-
-
 
 
         private void SetCustWinLossTran(CustomerDataItem pData) {
@@ -825,7 +838,8 @@ namespace RollsMary.Place.ViewModel {
                     pLineGrp = LoginInfo.wLineGrp,
                     pShowOffline = UcStatusVM.SelectedValue,
                     pRowID = 0,
-                    pCustomerName = this.FilterCustomerName
+                    pCustomerName = this.FilterCustomerName,
+                    pStatus = UcStatusVM.SelectedValue
 
                 };
                 GetRollTranInForPlaceByCageV2Rp _u_Cage = await __repository.GetRollTranInForPlaceByCageV2(_rt_Cage);
@@ -1753,6 +1767,15 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private bool _IsShowTabCustomer = true;
+        public bool IsShowTabCustomer {
+            get { return _IsShowTabCustomer; }
+            set {
+                _IsShowTabCustomer = value;
+                OnPropertyChanged("IsShowTabCustomer");
+            }
+        }
+
         private SortingList _SortingList;
 
         public SortingList SortingList {
@@ -1777,6 +1800,8 @@ namespace RollsMary.Place.ViewModel {
 
     public class CustomerDataItem : INotifyPropertyChanged {
 
+
+
         private bool _IsShowSubCustomer;
         public bool IsShowSubCustomer {
             get { return _IsShowSubCustomer; }
@@ -1785,6 +1810,8 @@ namespace RollsMary.Place.ViewModel {
                 OnPropertyChanged("IsShowSubCustomer");
             }
         }
+
+
 
         public long RowID { get; set; }
 

@@ -24003,7 +24003,6 @@
   <data name="txtTableAmt_IPad" xml:space="preserve">
     <value>iPad枱面數</value>
   </data>
-  
   <data name="txtSMSAGENTFOLLOWUPD_NEW" xml:space="preserve">
     <value>新指派</value>
   </data>
@@ -24021,5 +24020,8 @@
   </data>
   <data name="txtTotalRollingReturnM" xml:space="preserve">
     <value>已回M轉碼 (億)</value>
+  </data>
+  <data name="txtTargetRollingReturnM" xml:space="preserve">
+    <value>目標已回M轉碼</value>
   </data>
 </root>

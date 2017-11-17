@@ -41569,6 +41569,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 目標已回M轉碼.
+        /// </summary>
+        public static string txtTargetRollingReturnM {
+            get {
+                return ResourceManager.GetString("txtTargetRollingReturnM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 目標類型.
         /// </summary>
         public static string txtTargetType {
