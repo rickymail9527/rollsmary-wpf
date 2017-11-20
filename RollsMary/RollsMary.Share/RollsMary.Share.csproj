@@ -141,6 +141,7 @@
     <Compile Include="Global\OptionLst\CreidtControlContactsV2ShowInterestLst.cs" />
     <Compile Include="Global\OptionLst\CRMAgentAccountTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMAdviceStatusOptLst.cs" />
+    <Compile Include="Helper\Converters\LookupConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMBookingStatusConverter.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMCommentTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMCommonStatusOptLst.cs" />
@@ -627,15 +628,15 @@
     <Compile Include="Helper\Converters\ValueSubtractParamConverter.cs" />
     <Compile Include="Helper\Converters\ValueToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\VisDataSummaryPeriodConverter.cs" />
-    <Compile Include="Helper\Converters\VisRoleFunctionToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\MatchedInBlueElseRedConverter.cs" />
     <Compile Include="Helper\Converters\ValueToLabelConverter.cs" />
     <Compile Include="Helper\Converters\StatusToStrConverter.cs" />
     <Compile Include="Helper\Converters\InverseBoolToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\MenuItemStateConverter.cs" />
+    <Compile Include="Helper\Converters\StringToZeroEmptyConverter.cs" />
+    <Compile Include="Helper\Converters\VisRoleFunctionToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\YesNoToStringConverter.cs" />
     <Compile Include="Helper\Converters\YesNoToVisibilityConverter.cs" />
-    <Compile Include="Helper\Converters\StringToZeroEmptyConverter.cs" />
     <Compile Include="Helper\Converters\YNtoVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\ZeroOneToBoolConverter.cs" />
     <Compile Include="Helper\Converters\ZeroToNullConverter.cs" />
