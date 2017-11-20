@@ -23074,6 +23074,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 下載模板.
+        /// </summary>
+        public static string txtDownloadTemplate {
+            get {
+                return ResourceManager.GetString("txtDownloadTemplate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 拖數.
         /// </summary>
         public static string txtDrag {
