@@ -1865,6 +1865,9 @@ namespace CRM.Booking.ViewModel {
                 //    _rt.pBookingResult.wCancelDt = UCDebitDateVM.wCancelDate;
                 //    _rt.pBookingResult.wCancelDebitDt = UCDebitDateVM.wCancelDebitDate;
                 //}
+
+                //根据大单改变小单的状态，否则会出现大、小单状态不一致的情况
+                //e.g. 新建一张单，保存完成后（此时没有客户）， 完成 --> 不保存 --> 添加客户 --> 保存（大单完成，小单处理中）
                 if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus != "P" && ActionBookingHelicopterResultData.pPassengerDetailsResult?.Length > 0) {
                     foreach (var item in ActionBookingHelicopterResultData.pPassengerDetailsResult.Where(item => item.wStatus == "A")) {
                         switch (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus) {
@@ -2789,7 +2792,7 @@ namespace CRM.Booking.ViewModel {
                 LocationLst = Helper.Utils.GetLookupList("HELICOPTER_BOOKING_LOCATION");
                 //旅行社
                 List<Task> _taskList = new List<Task>();
-                _taskList.Add(Task.Factory.StartNew(() => LoadTravelAgency()));
+                //_taskList.Add(Task.Factory.StartNew(() => LoadTravelAgency()));
                 _taskList.Add(Task.Factory.StartNew(() => LoadRoute()));
                 Task.WaitAll(_taskList.ToArray());
 
@@ -2980,15 +2983,15 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void LoadTravelAgency() {
-            List<Option> travelAgencyList = new List<Option>();
-            GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { bPageSize = int.MaxValue, pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
-            travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                foreach (GetTravelAgencyList_BookingResult result in _u.wLst.Where(obj => obj.wIsHelicopter == 'Y'))
-                    travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-        }
+        //private void LoadTravelAgency() { ---没看到别的地方调用到travelAgencyList
+        //    List<Option> travelAgencyList = new List<Option>();
+        //    GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { bPageSize = int.MaxValue, pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+        //    travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
+        //    if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+        //        foreach (GetTravelAgencyList_BookingResult result in _u.wLst.Where(obj => obj.wIsHelicopter == 'Y'))
+        //            travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
+        //    }
+        //}
 
         private void LoadUcStrCounterAndAccountCopy(ActionBookingHeliRt tempActionBookingHelicopterResultDataCopy) {
             UcStrCounterAndAccountVM.IsEditMode = true;

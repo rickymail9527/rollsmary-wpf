@@ -844,8 +844,18 @@ namespace CRM.Booking.ViewModel.UserControls {
                 PassengerInfoModel = (UcPassengerInfoModel)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
             }
 
-            if (PassengerInfoModel.ReqAgentCodeIn > 0)
-                UcAgentVM.wAgentCodeIn = PassengerInfoModel.ReqAgentCodeIn.ToString();
+            //if (PassengerInfoModel.ReqAgentCodeIn > 0)
+            //    UcAgentVM.wAgentCodeIn = PassengerInfoModel.ReqAgentCodeIn.ToString();
+
+            if (PassengerInfoModel.ReqAgentCodeIn > 0) {
+                if (ParamIn.bActionType == ActionType.UPDATE) {
+                    UcAgentVM.IncludeTerminate = "Y";
+                    UcAgentVM.wAgentCodeIn = PassengerInfoModel.ReqAgentCodeIn.ToString();
+                    UcAgentVM.IncludeTerminate = string.Empty;
+                } else {
+                    UcAgentVM.wAgentCodeIn = PassengerInfoModel.ReqAgentCodeIn.ToString();
+                }
+            }
 
             UCDebitDateVM.wDebitDate = PassengerInfoModel.wDebitDt;
             UCDebitDateVM.wExpenseDateTime = PassengerInfoModel.wExpDt;

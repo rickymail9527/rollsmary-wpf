@@ -7,6 +7,7 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
+using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
@@ -1810,11 +1811,12 @@ namespace CRM.Booking.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>();
-                var _u = await __repository.GetTicketCollectionPointAsync(new BookingService.GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "AIRTICKET", bPageSize = int.MaxValue });
+                var _u = Common.TicketCollectionPointList; //await __repository.GetTicketCollectionPointAsync(new BookingService.GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "AIRTICKET", bPageSize = int.MaxValue });
                 ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (var result in _u.wLst)
-                        ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString(), wDescr = result.wAddress });
+                        if (result.wHasAirTic == 'Y')
+                            ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString(), wDescr = result.wAddress });
                 }
                 TicketCollectionPointLst = ticketCollectionPointList;
             } catch (Exception ex) {
@@ -1988,6 +1990,8 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingAirTicketResultData.pBookingResult.wCancelDt = null;
                 }
 
+                //根据大单改变小单的状态，否则会出现大、小单状态不一致的情况
+                //e.g. 新建一张单，保存完成后（此时没有客户）， 完成 --> 不保存 --> 添加客户 --> 保存（大单完成，小单处理中）
                 if (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus != "P" && ActionBookingAirTicketResultData.pPassengerDetailsResult?.Length > 0) {
                     foreach (var item in ActionBookingAirTicketResultData.pPassengerDetailsResult.Where(item => item.wStatus == "A")) {
                         switch (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus) {
