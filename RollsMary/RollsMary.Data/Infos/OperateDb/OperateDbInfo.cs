@@ -1982,7 +1982,7 @@ namespace RollsMary.Data.Infos.OperateDb {
             var _rtnList = new List<WS_OP.OP_GetRollTranDtlByOperateTranDtlRIDResult>();
             try {
                 using (WS_OP.OperateSoapClient _dc = new WS_OP.OperateSoapClient()) {
-                    WS_OP.GetRollTranDtlByOperateTranDtlRIDRt _prt = new WS_OP.GetRollTranDtlByOperateTranDtlRIDRt() { pOperateTranDtlRID = pRt.pOperateTranDtlRID };
+                    WS_OP.GetRollTranDtlByOperateTranDtlRIDRt _prt = new WS_OP.GetRollTranDtlByOperateTranDtlRIDRt() { pOperateTranRefNo = pRt.pOperateTranRefNo };
                     _rtnList = _dc.OP_GetRollTranDtlByOperateTranDtlRID(_prt, ref pMsg).ToList();
                 }
                 pMsg = "OK";

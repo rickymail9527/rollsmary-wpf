@@ -6264,7 +6264,7 @@ namespace RollsMary.Data.Infos.WebApi {
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnList = _dc.OP_GetRollTranDtlByOperateTranDtlRID(pRt.pOperateTranDtlRID).ToList();
+                    _rtnList = _dc.OP_GetRollTranDtlByOperateTranDtlRID(pRt.pOperateTranRefNo).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

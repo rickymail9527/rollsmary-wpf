@@ -6,6 +6,6 @@ namespace RollsMary.Data.RequestModels.OperateDb {
     [DataContract]
     public class GetRollTranDtlByOperateTranDtlRIDRt : BaseRt {
         [DataMember]
-        public long pOperateTranDtlRID { get; set; }
+        public string pOperateTranRefNo { get; set; }
     }
 }

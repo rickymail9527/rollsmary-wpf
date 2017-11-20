@@ -437,12 +437,6 @@
     <None Include="Service References\OperateDbService\OperateDbService15.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\OperateDbService\OperateDbService16.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService17.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\OperateDbService\OperateDbService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -465,27 +459,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\OperateDbService\OperateDbService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService915.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService916.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService93.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService94.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService96.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.ActionOperateRp.datasource">
@@ -534,6 +507,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateCompLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateCustPhotoByDocumentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateGameSiteLstRp.datasource">

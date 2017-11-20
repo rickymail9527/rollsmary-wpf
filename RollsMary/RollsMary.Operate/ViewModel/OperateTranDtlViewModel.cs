@@ -1671,7 +1671,7 @@ namespace RollsMary.Operate.ViewModel {
                 }
             } else {
                 VisRefreshStatus = Visibility.Visible;
-                LoadRollTranDtlByOperateTranDtlRID(OperateTranDtl.RowID);
+                LoadRollTranDtlByOperateTranDtlRID(OperateTranDtl.wRefNo);
             }
 
             //Set ActionType to Continue if wSeqNo > 1, 為了判斷發送SMS的時候是否為CONTINUE
@@ -2183,8 +2183,8 @@ namespace RollsMary.Operate.ViewModel {
             //LoadOpTranComp();
         }
 
-        private async void LoadRollTranDtlByOperateTranDtlRID(long pOperateTranDtlRID) {
-            var rt = new GetRollTranDtlByOperateTranDtlRIDRt() { pOperateTranDtlRID = pOperateTranDtlRID };
+        private async void LoadRollTranDtlByOperateTranDtlRID(string pOperateTranRefNo) {
+            var rt = new GetRollTranDtlByOperateTranDtlRIDRt() { pOperateTranRefNo = pOperateTranRefNo };
             var rp = await __repositoryDb.OP_GetRollTranDtlByOperateTranDtlRID(rt);
             if (rp.msg != "OK") {
                 ShowMessage(DialogType.Error, rp.msg);
