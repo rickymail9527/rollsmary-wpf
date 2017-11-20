@@ -53,8 +53,9 @@ namespace RollsMary.Data.Infos.Report {
 
                     int _StartRow = 5;
 
-                    var SaveCageList = _lst.Select(x => new { x.wSessionID, x.wSavingCageCodeIn, x.wSavingCageCName, x.wCapital }).Distinct();
-                    var BetCageList = _lst.Select(x => new { x.wSessionID, x.wBetCageCodeIn, x.wBetCageCName, x.wRolling, x.wWinLoss }).Distinct();
+                    var SaveCageList = _lst.Select(x => new { x.wSessionID, x.wSavingCageCodeIn, x.wSavingCageCName, x.wCapital, x.wPartialWithdraw, x.wOutWithdraw }).Distinct();
+                    var BetCageList = _lst.Select(x => new { x.wSessionID, x.wBetCageCodeIn, x.wBetCageCName, x.wRolling, x.wWinLoss, x.wPartialWithdraw, x.wOutWithdraw }).Distinct();
+                    var WithdrawList = _lst.Select(x => new { x.wSessionID, x.wWithdrawCageCodeIn, x.wWithdrawCageCName, x.wPartialWithdraw, x.wOutWithdraw }).Distinct();
                     List<SessionStartRow> RowList = new List<SessionStartRow>();
 
                     foreach (GetRptEasyBetResult item in _lst.OrderBy(x => x.wSessionID)) {
@@ -77,15 +78,18 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["H" + _StartRow].Value = item.wCustCName;
                             _ws.Cells["I" + _StartRow].Value = item.wOpenCageCName;
 
-                            _ws.Cells["O" + _StartRow].Value = item.wStatus;
-                            _ws.Cells["P" + _StartRow].Value = item.wExchangeStatus;
+                            _ws.Cells["P" + _StartRow].Value = 0;
+                            _ws.Cells["Q" + _StartRow].Value = 0;
+                            _ws.Cells["R" + _StartRow].Value = item.wStatus;
+                            _ws.Cells["S" + _StartRow].Value = item.wExchangeStatus;
 
                             _curSesstionID = item.wSessionID;
 
                             SetRowStyle(_ws, _StartRow, false);
 
                             _StartRow = SaveCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() > BetCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count()
-                                ? _StartRow + SaveCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() : _StartRow + BetCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count();
+                                    ? SaveCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() > WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() ? _StartRow + SaveCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() : _StartRow + WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count()
+                                    : BetCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() > WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() ? _StartRow + BetCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() : _StartRow + WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count();
 
                             //_StartRow = _StartRow - 1;
                         }
@@ -103,7 +107,6 @@ namespace RollsMary.Data.Infos.Report {
                         _StartRow = _lastSaveCageSessionID == item.wSessionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.wSessionID)).Select(x => x.wStartRow).FirstOrDefault();
                         _ws.Cells["J" + _StartRow].Value = item.wSavingCageCName;
                         _ws.Cells["K" + _StartRow].Value = FormatAmount(item.wCapital);
-
                         SetRowStyle(_ws, _StartRow, false);
 
                         _lastSaveCageSessionID = item.wSessionID;
@@ -123,9 +126,23 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["M" + _StartRow].Value = FormatAmount(item.wRolling);
                         _ws.Cells["N" + _StartRow].Value = FormatAmount(item.wWinLoss);
 
-
                         SetRowStyle(_ws, _StartRow, false);
                         _curSaveBetSessionID = item.wSessionID;
+                    }
+
+                    _StartRow = 4;
+                    long? _curWithdrawSessionID = 0;
+
+                    foreach (var item in WithdrawList.OrderBy(x => x.wSessionID)) {
+                        if (_StartRow == 4) _curWithdrawSessionID = item.wSessionID;
+
+                        _StartRow = _curWithdrawSessionID == item.wSessionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.wSessionID)).Select(x => x.wStartRow).FirstOrDefault();
+                        _ws.Cells["O" + _StartRow].Value = item.wWithdrawCageCName;
+                        _ws.Cells["P" + _StartRow].Value = FormatAmount(item.wPartialWithdraw);
+                        _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.wOutWithdraw);
+
+                        SetRowStyle(_ws, _StartRow, false);
+                        _curWithdrawSessionID = item.wSessionID;
                     }
 
                     return ExportExcelStream(__excel);
@@ -154,11 +171,11 @@ namespace RollsMary.Data.Infos.Report {
             pWS.Cells[pCurRow - 1, 12].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
             pWS.Cells[pCurRow - 1, 13].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
 
-            for (int i = 0; i <= 15; i++) {
+            for (int i = 0; i <= 18; i++) {
                 pWS.Cells[pCurRow - 1, i].Style.Borders.SetBorders(MultipleBorders.Outside, System.Drawing.Color.Black, LineStyle.Thin);
 
                 if (i == 0) pWS.Cells[pCurRow - 1, i].Style.Borders.SetBorders(MultipleBorders.Left, System.Drawing.Color.Black, LineStyle.Medium);
-                if (i == 15) pWS.Cells[pCurRow - 1, i].Style.Borders.SetBorders(MultipleBorders.Right, System.Drawing.Color.Black, LineStyle.Medium);
+                if (i == 18) pWS.Cells[pCurRow - 1, i].Style.Borders.SetBorders(MultipleBorders.Right, System.Drawing.Color.Black, LineStyle.Medium);
                 if (pIsBottom) pWS.Cells[pCurRow - 1, i].Style.Borders.SetBorders(MultipleBorders.Bottom, System.Drawing.Color.Black, LineStyle.Medium);
             }
         }

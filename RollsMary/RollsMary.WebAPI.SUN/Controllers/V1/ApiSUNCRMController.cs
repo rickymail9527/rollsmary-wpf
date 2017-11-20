@@ -1207,12 +1207,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion GetAgentComment
 
         #region 1.15 GetAgentMeetUp
-        [HttpPost]//1.15 GetAgentMeetUp
+        [HttpPost]//1.15 GetAgentMeetUp       
         public AgentMeetUpModel GetAgentMeetUp(string token, string user_id, string agent_codein) {
-
             AgentMeetUpModel _rtn = new AgentMeetUpModel();
-            List<SUNCRM_GetAgentMeetUpResult> _list = new List<SUNCRM_GetAgentMeetUpResult>();
-            List<SUNCRM_GetAgentMeetUpDtlResult> _DtlList = new List<SUNCRM_GetAgentMeetUpDtlResult>();
+            //Please replace SUNCRM_GetAgentMeetUp later
+            List<SUNCRM_GetAgentMeetUpV2Result> _list = new List<SUNCRM_GetAgentMeetUpV2Result>();
+            List<MeetUpComment_ColdCall> _coldCallList = new List<MeetUpComment_ColdCall>();
+            List<MeetUpComment_Comp> _compList = new List<MeetUpComment_Comp>();
+            List<MeetUpComment_MD_Contact> _mdContactList = new List<MeetUpComment_MD_Contact>();
+
 
             _rtn.Code = SuccessCode;
             _rtn.Message = Success;
@@ -1228,28 +1231,25 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                 if (_isValid) {
+                    //Please replace SUNCRM_GetAgentMeetUp later
+                    var task_SUNCRM_GetAgentMeetUpV2 = new Task<List<SUNCRM_GetAgentMeetUpV2Result>>(() => _webApiInfo.SUNCRM_GetAgentMeetUpV2(agent_codein, ref __errMsg));
 
-                    var task_SUNCRM_GetAgentMeetUp = new Task<List<SUNCRM_GetAgentMeetUpResult>>(() => _webApiInfo.SUNCRM_GetAgentMeetUp(agent_codein, ref __errMsg));
-                    var task_SUNCRM_GetAgentMeetUpDtl = new Task<List<SUNCRM_GetAgentMeetUpDtlResult>>(() => _webApiInfo.SUNCRM_GetAgentMeetUpDtl(agent_codein, ref __errMsg));
+                    //Please replace SUNCRM_GetAgentMeetUp later
+                    task_SUNCRM_GetAgentMeetUpV2.Start();
 
-
-                    task_SUNCRM_GetAgentMeetUp.Start();
-                    task_SUNCRM_GetAgentMeetUpDtl.Start();
-
-                    Task.WhenAll(task_SUNCRM_GetAgentMeetUp, task_SUNCRM_GetAgentMeetUpDtl);
-
-                    _list = task_SUNCRM_GetAgentMeetUp.Result;
-                    _DtlList = task_SUNCRM_GetAgentMeetUpDtl.Result;
+                    //Please replace SUNCRM_GetAgentMeetUp later
+                    _list = task_SUNCRM_GetAgentMeetUpV2.Result;
 
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
-
                     _rtn.wAgentCodeIn = agent_codein;
-                    _rtn.wdataset = GetMeetUpCommentlist(_list, _DtlList);
-
+                    GetMeetUpCommentlist(_list, out _coldCallList, out _compList, out _mdContactList);
+                    _rtn.wColdCallDataset = _coldCallList;
+                    _rtn.wCompDataset = _compList;
+                    _rtn.wMDContactDataset = _mdContactList;
                 }
 
             } catch (Exception ex) {
@@ -1257,52 +1257,96 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
-            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTMEETUP", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+            //Please replace SUNCRM_GetAgentMeetUp later
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetAgentMeetUpV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
                 , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
+
         //string pAgentCodeIn, string pCategory, string pSubject
+        //Please replace SUNCRM_GetAgentMeetUp later
+        private void GetMeetUpCommentlist(List<SUNCRM_GetAgentMeetUpV2Result> rst, out List<MeetUpComment_ColdCall> pColdCallLst, out List<MeetUpComment_Comp> pCompLst, out List<MeetUpComment_MD_Contact> pMDContactLst) {
+            pColdCallLst = new List<MeetUpComment_ColdCall>();
+            pCompLst = new List<MeetUpComment_Comp>();
+            pMDContactLst = new List<MeetUpComment_MD_Contact>();
 
-        private List<MeetUpComment> GetMeetUpCommentlist(List<SUNCRM_GetAgentMeetUpResult> rst, List<SUNCRM_GetAgentMeetUpDtlResult> dtlrst) {
+            var _mainMeetupLst = rst.Select(x => new {
+                x.RowID,
+                x.wType,
+                x.wCategory,
+                x.wSubCategory,
+                x.wAgentType,
+                x.wContactRemark,
+                x.wOnSiteRemark,
+                x.wUpdDt,
+                x.wUpdByName,
+                x.wIsReceived,
+                x.wFollowByName,
+                x.wRemark,
+                x.wStatus
+            }).Distinct().ToList();
 
-            string msg = "";
-            List<MeetUpComment> lst = new List<MeetUpComment>();
+            foreach (var _item in _mainMeetupLst) {
+                switch (_item.wType) {
+                    case "COLD_CALL":
+                        pColdCallLst.Add(new MeetUpComment_ColdCall() {
+                            RowID = _item.RowID,
+                            wCategory = _item.wCategory,
+                            wUpdDt = _item.wUpdDt,
+                            wUpdByName = _item.wUpdByName,
+                            wRemark = _item.wRemark
+                        });
+                        break;
 
-            foreach (SUNCRM_GetAgentMeetUpResult _m in rst) {
+                    case "COMP":
+                        pCompLst.Add(new MeetUpComment_Comp() {
+                            RowID = _item.RowID,
+                            wCategory = _item.wCategory,
+                            wSubCategory = _item.wSubCategory,
+                            wUpdDt = _item.wUpdDt,
+                            wUpdByName = _item.wUpdByName,
+                            wIsReceived = _item.wIsReceived,
+                            wRemark = _item.wRemark,
+                            wStatus = _item.wStatus
+                        });
+                        break;
 
-                lst.Add(new MeetUpComment() {
-                    wCategory = _m.wCategory,
-                    wCrtByName = _m.wCrtByName,
-                    wCrtDt = _m.wCrtDt,
-                    wStatus = "",
-                    wSubject = _m.wSubject,
-                    wUpdByName = _m.wUpdByName,
-                    wUpdDt = _m.wUpdDt,
-                    wfollow_list = GetMeetUpCommentFollowlist(dtlrst.Where(x => x.wSubject.Equals(_m.wSubject) && x.wCategory.Equals(_m.wCategory)).ToList())
-
-                });
+                    case "MD_CONTACT":
+                        pMDContactLst.Add(new MeetUpComment_MD_Contact() {
+                            RowID = _item.RowID,
+                            wAgentType = _item.wAgentType,
+                            wContactRemark = _item.wContactRemark,
+                            wOnSiteRemark = _item.wOnSiteRemark,
+                            wUpdDt = _item.wUpdDt,
+                            wUpdByName = _item.wUpdByName,
+                            wFollowByName = _item.wFollowByName,
+                            //Please replace SUNCRM_GetAgentMeetUp later
+                            wOptionList = GetMeetUpComment_MD_Contact_Option(rst.Where(x => x.RowID == _item.RowID && x.wType == "MD_CONTACT").ToList())
+                        });
+                        break;
+                }
             }
-
-
-            return lst;
         }
 
-        private List<MeetUpCommentFollow> GetMeetUpCommentFollowlist(List<SUNCRM_GetAgentMeetUpDtlResult> rst) {
+        //Please replace SUNCRM_GetAgentMeetUp later
+        private List<MeetUpComment_MD_Contact_Option> GetMeetUpComment_MD_Contact_Option(List<SUNCRM_GetAgentMeetUpV2Result> rst) {
+            List<MeetUpComment_MD_Contact_Option> _lst = new List<MeetUpComment_MD_Contact_Option>();
 
-            List<MeetUpCommentFollow> lst = new List<MeetUpCommentFollow>();
+            var _subList = rst.Select(x => new {
+                x.wMDContactCategory,
+                x.wMDContactOptionName,
+                x.wMDContactValue
+            });
 
-            foreach (SUNCRM_GetAgentMeetUpDtlResult _m in rst) {
-
-                lst.Add(new MeetUpCommentFollow() {
-                    wComment = _m.wComment,
-                    wCrtByName = _m.wCrtByName,
-                    wCrtDt = _m.wCrtDt
-
+            foreach (var _item in _subList) {
+                _lst.Add(new MeetUpComment_MD_Contact_Option() {
+                    wMDContactCategory = _item.wMDContactCategory,
+                    wMDContactOptionName = _item.wMDContactOptionName,
+                    wMDContactValue = _item.wMDContactValue
                 });
             }
 
-
-            return lst;
+            return _lst;
         }
 
         #endregion GetAgentMeetUp
@@ -1507,6 +1551,97 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
+        #endregion
+
+        #region 1.18 GetAgentPreferenceAndInterestV2
+        [HttpPost]//1.18 GetAgentPreferenceAndInterestV2
+        public AgentPreferenceAndInterestV2Model GetAgentPreferenceAndInterestV2(string token, string user_id, string agent_codein) {
+            AgentPreferenceAndInterestV2Model _rtn = new AgentPreferenceAndInterestV2Model();
+            List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> _list = new List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>();
+            List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> _dtlList = new List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    var task_SUNCRM_GetAgentPreferenceAndInterestV2_Master = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>>(() => _webApiInfo.SUNCRM_GetAgentPreferenceAndInterestV2_Master(ref __errMsg));
+                    var task_SUNCRM_GetAgentPreferenceAndInterestV2_Details = new Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>>(() => _webApiInfo.SUNCRM_GetAgentPreferenceAndInterestV2_Details(agent_codein, ref __errMsg));
+
+                    task_SUNCRM_GetAgentPreferenceAndInterestV2_Master.Start();
+                    task_SUNCRM_GetAgentPreferenceAndInterestV2_Details.Start();
+
+                    Task.WhenAll(task_SUNCRM_GetAgentPreferenceAndInterestV2_Master, task_SUNCRM_GetAgentPreferenceAndInterestV2_Details);
+
+                    _list = task_SUNCRM_GetAgentPreferenceAndInterestV2_Master.Result;
+                    _dtlList = task_SUNCRM_GetAgentPreferenceAndInterestV2_Details.Result;
+
+                    if (_list == null || _list.Count == 0 || _dtlList == null || _dtlList.Count == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+                    _rtn.wAgentCodeIn = agent_codein;
+                    _rtn.wdataset = GetAgentPreferenceAndInterestV2(_list, _dtlList);
+                }
+            } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetAgentPreferenceAndInterestV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+               , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+
+        private List<List<AgentPreferenceAndInterestV2datasetModel>> GetAgentPreferenceAndInterestV2(List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> pMasterLst, List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> pDetailLst) {
+            List<List<AgentPreferenceAndInterestV2datasetModel>> _datasetList = new List<List<AgentPreferenceAndInterestV2datasetModel>>();
+
+            foreach (SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult _item in pDetailLst) {
+                int _layer = 1;
+                List<AgentPreferenceAndInterestV2datasetModel> _itemList = new List<AgentPreferenceAndInterestV2datasetModel>();
+
+                _itemList.AddRange(GetAgentPreferenceAndInterestV2ItemList(pMasterLst, _item.wPreferenceCd, ref _layer));
+                _itemList.Where(q => q.wCode == _item.wPreferenceCd).ToList().ForEach(q => q.wValue = _item.wValue);
+                _datasetList.Add(_itemList);
+            }
+
+            return _datasetList;
+        }
+
+        private List<AgentPreferenceAndInterestV2datasetModel> GetAgentPreferenceAndInterestV2ItemList(List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> pMasterLst, string pPreferenceCd, ref int pLayer) {
+            List<AgentPreferenceAndInterestV2datasetModel> _itemLst = new List<AgentPreferenceAndInterestV2datasetModel>();
+
+            SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult _item = pMasterLst.Where(q => q.wPreferenceCd == pPreferenceCd).FirstOrDefault();
+            if (!string.IsNullOrEmpty(_item?.wParentCd)) {
+                //if (_item != null && !string.IsNullOrEmpty(_item.wParentCd))
+                _itemLst.AddRange(GetAgentPreferenceAndInterestV2ItemList(pMasterLst, _item.wParentCd, ref pLayer));
+                pLayer += 1;
+            }
+            if (_item != null)
+                _itemLst.Add(GetAgentPreferenceAndInterestV2Item(_item, pLayer));
+
+            return _itemLst;
+        }
+
+        private AgentPreferenceAndInterestV2datasetModel GetAgentPreferenceAndInterestV2Item(SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult pItem, int pLayer) {
+            return new AgentPreferenceAndInterestV2datasetModel() {
+                wLayer = pLayer,
+                wCode = pItem.wPreferenceCd,
+                wCName = pItem.wCName,
+                wIsOthers = pItem.wIsOthers,
+                wValue = "",
+                wIsNegative = pItem.wIsNegative
+            };
+        }
         #endregion
 
         #region Api Log

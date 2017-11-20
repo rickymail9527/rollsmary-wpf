@@ -44,7 +44,7 @@ namespace RollsMary.Queue {
                 CallApi_CRM(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.MD_Trip_SMS) {
                 CallApi_MD_Trip_SMS(pData, ref _isFind);
-			} else if (pData.wQueueType == QueueType.CRM_TRIP) {
+            } else if (pData.wQueueType == QueueType.CRM_TRIP) {
                 CallApi_CRM_Trip(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.UOApp) {
                 CallApi_UOApp(pData, ref _isFind);
@@ -321,47 +321,51 @@ namespace RollsMary.Queue {
                     break;
                 case "AIRTICKETBOOKINGSMSCRM":
                     string pApprovalAgentCodeIn = "";
-                    string pBookingRidXML = "";
+                    string pPDRidXML = "";
                     pData.wSpParam = pData.wSpParam.Replace(" ", "");
                     spParamLst = pData.wSpParam.Split(',');
 
                     foreach (string spParam in spParamLst) {
                         if (spParam.StartsWith("@pAgentCodeIn")) {
                             pApprovalAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                        } else if (spParam.StartsWith("@pBookingRidXML")) {
+                        } else if (spParam.StartsWith("@pPassengerRidXML")) {
                             string _spParam = spParam.Replace("Record", "Record ");
-                            _spParam = _spParam.Replace("@pBookingRidXML=N'<DataSet>", "<DataSet>");
+                            _spParam = _spParam.Replace("wPassengerName", " wPassengerName ");
+                            _spParam = _spParam.Replace("wIsWait", " wIsWait ");
+                            _spParam = _spParam.Replace("@pPassengerRidXML=N'<DataSet>", "<DataSet>");
                             _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
-                            pBookingRidXML = _spParam;
+                            pPDRidXML = _spParam;
                         } else if (spParam.StartsWith("@pGuid")) {
                             pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                         } else if (spParam.StartsWith("@pLangCd")) {
                             pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                         }
                     }
-                    ProcessAirTicketBooking_ReminderSMSCRM(pApprovalAgentCodeIn, pBookingRidXML, pGuid, pLangCd);
+                    ProcessAirTicketBooking_ReminderSMSCRM(pApprovalAgentCodeIn, pPDRidXML, pGuid, pLangCd);
                     break;
                 case "AIRTICKETBOOKINGWAITSMSCRM":
                     string pApprovAgentCodeIn = "";
-                    string pBkRidXML = "";
+                    string pRidXML = "";
                     pData.wSpParam = pData.wSpParam.Replace(" ", "");
                     spParamLst = pData.wSpParam.Split(',');
 
                     foreach (string spParam in spParamLst) {
                         if (spParam.StartsWith("@pAgentCodeIn")) {
                             pApprovAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                        } else if (spParam.StartsWith("@pBookingRidXML")) {
+                        } else if (spParam.StartsWith("@pPassengerRidXML")) {
                             string _spParam = spParam.Replace("Record", "Record ");
-                            _spParam = _spParam.Replace("@pBookingRidXML=N'<DataSet>", "<DataSet>");
+                            _spParam = _spParam.Replace("wPassengerName", " wPassengerName ");
+                            _spParam = _spParam.Replace("wIsWait", " wIsWait ");
+                            _spParam = _spParam.Replace("@pPassengerRidXML=N'<DataSet>", "<DataSet>");
                             _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
-                            pBkRidXML = _spParam;
+                            pRidXML = _spParam;
                         } else if (spParam.StartsWith("@pGuid")) {
                             pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                         } else if (spParam.StartsWith("@pLangCd")) {
                             pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                         }
                     }
-                    ProcessAirTicketBookingWait_ReminderSMSCRM(pApprovAgentCodeIn, pBkRidXML, pGuid, pLangCd);
+                    ProcessAirTicketBookingWait_ReminderSMSCRM(pApprovAgentCodeIn, pRidXML, pGuid, pLangCd);
                     break;
                 case "HELIBOOKINGSMSCRM":
                     pData.wSpParam = pData.wSpParam.Replace(" ", "");
@@ -532,6 +536,24 @@ namespace RollsMary.Queue {
                     }
 
                     break;
+                case "INACTIVEAGENTMDFOLLOW":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pAgentCodeIn")) {
+                                pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessInactiveAgentMDFollowSMS(pAgentCodeIn);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
             }
         }
 
@@ -626,7 +648,7 @@ namespace RollsMary.Queue {
             }
         }
 
-        private void  CallApi_CRM_Trip(GetApiLogQueueResult pData, ref bool pIsFind) {
+        private void CallApi_CRM_Trip(GetApiLogQueueResult pData, ref bool pIsFind) {
             if (pData.wQueueType == "CRM_TRIP") {
                 pIsFind = true;
                 ProcessCRMTrip(pData);

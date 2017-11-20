@@ -838,8 +838,14 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "agent_codein")]
         public string wAgentCodeIn { get; set; }
 
-        [JsonProperty(PropertyName = "dataset")]
-        public List<MeetUpComment> wdataset { get; set; }
+        [JsonProperty(PropertyName = "cold_call_dataset")]
+        public List<MeetUpComment_ColdCall> wColdCallDataset { get; set; }
+
+        [JsonProperty(PropertyName = "comp_dataset")]
+        public List<MeetUpComment_Comp> wCompDataset { get; set; }
+
+        [JsonProperty(PropertyName = "md_contact_dataset")]
+        public List<MeetUpComment_MD_Contact> wMDContactDataset { get; set; }
 
         public AgentMeetUpModel() {
             Code = "";
@@ -847,15 +853,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         }
     }
 
-    public class MeetUpComment {
-        [JsonProperty(PropertyName = "type")]
+    public class MeetUpComment_ColdCall {
+        [JsonProperty(PropertyName = "rowid")]
+        public long? RowID { get; set; }
+
+        [JsonProperty(PropertyName = "category")]
         public string wCategory { get; set; }
-
-        [JsonProperty(PropertyName = "create_datetime")]
-        public DateTime? wCrtDt { get; set; }
-
-        [JsonProperty(PropertyName = "create_by")]
-        public string wCrtByName { get; set; }
 
         [JsonProperty(PropertyName = "last_modify_datetime")]
         public DateTime? wUpdDt { get; set; }
@@ -863,26 +866,71 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "last_modify_by")]
         public string wUpdByName { get; set; }
 
-        [JsonProperty(PropertyName = "subject")]
-        public string wSubject { get; set; }
-
-        [JsonProperty(PropertyName = "follow_list")]
-        public List<MeetUpCommentFollow> wfollow_list { get; set; }
-
-        [JsonProperty(PropertyName = "status")]
-        public string wStatus { get; set; }
-
+        [JsonProperty(PropertyName = "content")]
+        public string wRemark { get; set; }
     }
 
-    public class MeetUpCommentFollow {
-        [JsonProperty(PropertyName = "comment")]
-        public string wComment { get; set; }
+    public class MeetUpComment_Comp {
+        [JsonProperty(PropertyName = "rowid")]
+        public long? RowID { get; set; }
 
-        [JsonProperty(PropertyName = "create_datetime")]
-        public DateTime? wCrtDt { get; set; }
+        [JsonProperty(PropertyName = "category")]
+        public string wCategory { get; set; }
 
-        [JsonProperty(PropertyName = "create_by")]
-        public string wCrtByName { get; set; }
+        [JsonProperty(PropertyName = "sub_category")]
+        public string wSubCategory { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_datetime")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_by")]
+        public string wUpdByName { get; set; }
+
+        [JsonProperty(PropertyName = "received")]
+        public char? wIsReceived { get; set; }
+
+        [JsonProperty(PropertyName = "content")]
+        public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public char? wStatus { get; set; }
+    }
+
+    public class MeetUpComment_MD_Contact {
+        [JsonProperty(PropertyName = "rowid")]
+        public long? RowID { get; set; }
+
+        [JsonProperty(PropertyName = "agentType")]
+        public string wAgentType { get; set; }
+
+        [JsonProperty(PropertyName = "followerRemark")]
+        public string wContactRemark { get; set; }
+
+        [JsonProperty(PropertyName = "onsiteRemark")]
+        public string wOnSiteRemark { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_datetime")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "followerUpdated_by")]
+        public string wFollowByName { get; set; }
+
+        [JsonProperty(PropertyName = "onsideUpdated_by")]
+        public string wUpdByName { get; set; }
+
+        [JsonProperty(PropertyName = "option_dataset")]
+        public List<MeetUpComment_MD_Contact_Option> wOptionList { get; set; }
+    }
+
+    public class MeetUpComment_MD_Contact_Option {
+        [JsonProperty(PropertyName = "category")]
+        public string wMDContactCategory { get; set; }
+
+        [JsonProperty(PropertyName = "optionName")]
+        public string wMDContactOptionName { get; set; }
+
+        [JsonProperty(PropertyName = "value")]
+        public string wMDContactValue { get; set; }
     }
 
     public class AgentPreferenceAndInterestModel : SUNApiResponseBase {
@@ -971,6 +1019,39 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "qty")]
         public int? wQty { get; set; }
+    }
+
+    public class AgentPreferenceAndInterestV2Model : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "dataset")]
+        public List<List<AgentPreferenceAndInterestV2datasetModel>> wdataset { get; set; }
+
+        public AgentPreferenceAndInterestV2Model() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentPreferenceAndInterestV2datasetModel {
+        [JsonProperty(PropertyName = "wLayer")]
+        public int? wLayer { get; set; }
+
+        [JsonProperty(PropertyName = "wCode")]
+        public string wCode { get; set; }
+
+        [JsonProperty(PropertyName = "wName")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "wIsOther")]
+        public char? wIsOthers { get; set; }
+
+        [JsonProperty(PropertyName = "wValue")]
+        public string wValue { get; set; }
+
+        [JsonProperty(PropertyName = "wNegative")]
+        public char? wIsNegative { get; set; }
     }
 }
 

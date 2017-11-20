@@ -365,6 +365,21 @@
                                             Text="{Binding ActionBookingShowTicketResultData.pTicketCollectionResult.wCollRemark}"
                                             TextWrapping="Wrap"
                                             VerticalScrollBarVisibility="Visible" />
+                                        <TextBlock
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.wTicketCollectionPointAddress}"
+                                            TextAlignment="Right" />
+                                        <TextBox
+                                            Width="220"
+                                            Margin="6,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            AcceptsReturn="True"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxMultiple}"
+                                            Text="{Binding SelectedCollPointAddress, Mode=TwoWay}"
+                                            TextWrapping="Wrap"
+                                            VerticalScrollBarVisibility="Visible" />
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHandleBy}" />
                                         <TextBlock
                                             Width="220"

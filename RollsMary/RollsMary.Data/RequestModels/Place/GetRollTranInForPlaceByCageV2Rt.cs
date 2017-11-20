@@ -29,6 +29,11 @@ namespace RollsMary.Data.RequestModels.Place {
         [DataMember]
         public string pCustomerName { get; set; }
 
+        [DataMember]
+        public string pStatus { get; set; }
+
+
+
 
     }
 }

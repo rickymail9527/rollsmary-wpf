@@ -561,7 +561,16 @@ namespace CRM.Booking.ViewModel {
                 Set(() => SelectedCollPoint, ref __selectedCollPoint, value);
                 if (TicketCollectionResultData != null) {
                     TicketCollectionResultData.wTicCollPoint = value != null ? value.Key : string.Empty;
+                    SelectedCollPointAddress = value != null ? value.wDescr : string.Empty;
                 }
+            }
+        }
+
+        private string __selectedCollPointAddress;
+        public string SelectedCollPointAddress {
+            get { return __selectedCollPointAddress; }
+            set {
+                Set(() => SelectedCollPointAddress, ref __selectedCollPointAddress, value);
             }
         }
 
@@ -1802,10 +1811,10 @@ namespace CRM.Booking.ViewModel {
             try {
                 ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>();
                 var _u = await __repository.GetTicketCollectionPointAsync(new BookingService.GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "AIRTICKET", bPageSize = int.MaxValue });
-                ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = string.Empty });
+                ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = string.Empty, wDescr = string.Empty });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (var result in _u.wLst)
-                        ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString() });
+                        ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString(), wDescr = result.wAddress });
                 }
                 TicketCollectionPointLst = ticketCollectionPointList;
             } catch (Exception ex) {
@@ -1977,6 +1986,28 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingAirTicketResultData.pBookingResult.wCancelReasonCd = null;
                     ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt = null;
                     ActionBookingAirTicketResultData.pBookingResult.wCancelDt = null;
+                }
+
+                if (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus != "P" && ActionBookingAirTicketResultData.pPassengerDetailsResult?.Length > 0) {
+                    foreach (var item in ActionBookingAirTicketResultData.pPassengerDetailsResult.Where(item => item.wStatus == "A")) {
+                        switch (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus) {
+                            case "CL":
+                            case "UQ":
+                                item.wPassengerBookingStatus = "CL";
+                                break;
+                            case "C": // C狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "C";
+                                break;
+                            case "RF":// RF狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "RF";
+                                break;
+                            default:
+                                break;
+                        }
+
+                    }
                 }
 
                 //获取扣數櫃台的貨幣

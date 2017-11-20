@@ -962,6 +962,7 @@ namespace RollsMary.Queue.Infos {
                         SMSTelbAgentDailySumModel _dataHeader = new SMSTelbAgentDailySumModel();
                         SMSEasyBetAgentDailyModel _EasyBetAgentDaily = new SMSEasyBetAgentDailyModel();
                         List<SMSEasyBetAgentDaily_CustModel> _EasyBetCust = new List<SMSEasyBetAgentDaily_CustModel>();
+                        SMSAgentFollowUpdModel _agentfollowupd = new SMSAgentFollowUpdModel();
                         SMSGlobalModel _globalModel = new SMSGlobalModel();
                         bool _displayUserIdOnly = _dc.GetSysTable_ByItemCode("SMS_DISPLAYUSERIDONLY").Select(s => s.wValue).FirstOrDefault() == "Y";
 
@@ -1302,6 +1303,23 @@ namespace RollsMary.Queue.Infos {
                                     _smsDataObj = _EasyBetAgentDaily;
                                 }
                                 break;
+                            case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
+                                #region SMS_AGENT_FOLLOW_UPD
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                _agentfollowupd = pRt.pSMSAgentFollowUpdModel;
+
+                                _agentfollowupd.wAgentCode_Display = _agent.wAgentCode_Display;
+                                _agentfollowupd.wAgentCName = _agent.wCName;
+                                _agentfollowupd.wAgentType = _agent.wAgentType; // "<wtxtAgentType_" + (string.IsNullOrEmpty(_agent.wAgentType) ? "GAMBLERS" : _agent.wAgentType) + ">";
+                                _agentfollowupd.wNickName = _agent.wNickName;
+
+                                _smsEbolaKey = "FollowUpd";
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENT_FOLLOW_UPD;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+                                _smsDataObj = _agentfollowupd;
+                                break;
+                                #endregion
                         }
 
                         #region set sms ebola
@@ -1330,6 +1348,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_MONTHLYINT:
                             case SMSTemplateType.SMS_CHIPI:
                             case SMSTemplateType.SMS_EASYBET_AGENTDAILY:
+                            case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1504,7 +1523,7 @@ namespace RollsMary.Queue.Infos {
                             #endregion 管理層 SMS
 
                             #region MD Follow SMS OP#11497
-                            if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString())) {
+                            if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString()) || _smsTypeToFollowTeam.Contains(pRt.pSMSType.ToString()) || pRt.pSMSType.ToString() == SMSTemplateType.SMS_AGENT_FOLLOW_UPD) {
                                 #region 管理層 Template
                                 GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, "zh-TW", ref _l1List, ref _l2List, ref _l3List);
                                 _se.SetRules(_l1List, _l2List, _l3List);
@@ -1572,6 +1591,24 @@ namespace RollsMary.Queue.Infos {
                                         if (!string.IsNullOrEmpty(_telStr))
                                             _telStr += ", \r\n";
                                         _telStr += _teamID;
+                                    }
+                                }
+                                if (_smsType == SMSTemplateType.SMS_AGENT_FOLLOW_UPD) {
+
+                                    foreach (var _ad in pRt.pSMSAgentFollowUpdModel.wADAccounts) {
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = __Lang.HKG,
+                                            wTelNo = _ad.Value.ToString(),
+                                            wSMSGrp = "",
+                                            wIsIntApp = 'N',
+                                            wIsSunPeople = 'N',
+                                            wIsUOApp = 'N',
+                                            wIsUOSMS = 'N',
+                                            wIsSunPeopleID = 'A'
+                                        });
+                                        if (!string.IsNullOrEmpty(_telStr))
+                                            _telStr += ", \r\n";
+                                        _telStr += _ad.Value.ToString();
                                     }
                                 }
                                 _smsMessage = new List<SMSMessage>();
@@ -1930,13 +1967,13 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetSMSAirTicketBooking_ReminderResult> GetSMSAirTicketBooking_Reminder(string pAgentCodeIn, string pBookingRidXML, string pGuid, string pLangCd) {
+        public List<GetSMSAirTicketBooking_ReminderResult> GetSMSAirTicketBooking_Reminder(string pAgentCodeIn, string pPassengerRidXML, string pGuid, string pLangCd) {
             try {
                 List<GetSMSAirTicketBooking_ReminderResult> _result = new List<GetSMSAirTicketBooking_ReminderResult>();
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
-                    XElement _BookingRidXML;
-                    _BookingRidXML = XElement.Parse(pBookingRidXML);
-                    _result = _dc.GetSMSAirTicketBooking_Reminder(pAgentCodeIn, _BookingRidXML, pGuid, pLangCd).ToList();
+                    XElement _PassengerRidXML;
+                    _PassengerRidXML = XElement.Parse(pPassengerRidXML);
+                    _result = _dc.GetSMSAirTicketBooking_Reminder(pAgentCodeIn, _PassengerRidXML, pGuid, pLangCd).ToList();
                 }
                 return _result;
             } catch (Exception _ex) {
@@ -1975,13 +2012,13 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
-        public List<GetSMSAirTicketBookingWait_ReminderResult> GetSMSAirTicketBookingWait_Reminder(string pAgentCodeIn, string pBookingRidXML, string pGuid, string pLangCd) {
+        public List<GetSMSAirTicketBookingWait_ReminderResult> GetSMSAirTicketBookingWait_Reminder(string pAgentCodeIn, string pPassengerRidXML, string pGuid, string pLangCd) {
             try {
                 List<GetSMSAirTicketBookingWait_ReminderResult> _result = new List<GetSMSAirTicketBookingWait_ReminderResult>();
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
-                    XElement _BookingRidXML;
-                    _BookingRidXML = XElement.Parse(pBookingRidXML);
-                    _result = _dc.GetSMSAirTicketBookingWait_Reminder(pAgentCodeIn, _BookingRidXML, pGuid, pLangCd).ToList();
+                    XElement _PassengerRidXML;
+                    _PassengerRidXML = XElement.Parse(pPassengerRidXML);
+                    _result = _dc.GetSMSAirTicketBookingWait_Reminder(pAgentCodeIn, _PassengerRidXML, pGuid, pLangCd).ToList();
                 }
                 return _result;
             } catch (Exception _ex) {
@@ -2277,6 +2314,19 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtn;
+        }
+        public List<GetSMSAgentFollowResult> GetSMSAgentFollow(string pSmsType, long? pReferRid, string pAgentCodeIn, string pDepartment, string pIsMainInCharge) {
+            List<GetSMSAgentFollowResult> _rtnList = new List<GetSMSAgentFollowResult>();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtnList = _dc.GetSMSAgentFollow(pSmsType, pReferRid, pAgentCodeIn, pDepartment, pIsMainInCharge).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
         }
     }
 }

@@ -1249,6 +1249,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to APP連三寶認証.
+        /// </summary>
+        public static string btnAPPIPAD3BOAuth {
+            get {
+                return ResourceManager.GetString("btnAPPIPAD3BOAuth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認.
         /// </summary>
         public static string btnApprove {
@@ -23290,6 +23299,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 修改明細.
+        /// </summary>
+        public static string txtEditLog {
+            get {
+                return ResourceManager.GetString("txtEditLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 修改行程.
         /// </summary>
         public static string txtEditTrip {
@@ -41565,6 +41583,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTargetRollingOperate {
             get {
                 return ResourceManager.GetString("txtTargetRollingOperate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 目標已回M轉碼.
+        /// </summary>
+        public static string txtTargetRollingReturnM {
+            get {
+                return ResourceManager.GetString("txtTargetRollingReturnM", resourceCulture);
             }
         }
         
@@ -69935,6 +69962,15 @@ namespace RollsMary.Share.Resources {
         public static string wTicketCollectionPoint {
             get {
                 return ResourceManager.GetString("wTicketCollectionPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取票地址.
+        /// </summary>
+        public static string wTicketCollectionPointAddress {
+            get {
+                return ResourceManager.GetString("wTicketCollectionPointAddress", resourceCulture);
             }
         }
         

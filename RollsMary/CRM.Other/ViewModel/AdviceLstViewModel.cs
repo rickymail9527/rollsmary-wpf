@@ -268,6 +268,7 @@ namespace CRM.Other.ViewModel {
             IsBusy = true;
             try {
                 DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
+                DepartmentLst.Add(new Option { Title = Lang.txtAll, Key = "" });
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -307,7 +308,7 @@ namespace CRM.Other.ViewModel {
                         pVisibility = true,
                         pSeq = 2,
                         pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = __DepartmentLst.ToList(),
+                        pUcList_ItemList = __DepartmentLst.OrderBy(s => s.Key).ToList(),
                         pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                         pUcList_ShowType = UcListShowType.ComboBox
                     });
@@ -337,7 +338,7 @@ namespace CRM.Other.ViewModel {
                     break;
             }
         }
-       
+
         #endregion
 
     }

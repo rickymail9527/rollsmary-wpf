@@ -158,6 +158,8 @@
                     Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wContent}" />
                     <TextBox
+                        Width="700"
+                        Height="180"
                         HorizontalAlignment="Left"
                         AcceptsReturn="True"
                         Style="{StaticResource TextBoxMultiple}"

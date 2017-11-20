@@ -20,6 +20,9 @@ using System.Windows.Input;
 namespace RollsMary.BPlay.ViewModel {
     public class BPlayDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
+        //Test Commit A Branch test 2
+
+
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm

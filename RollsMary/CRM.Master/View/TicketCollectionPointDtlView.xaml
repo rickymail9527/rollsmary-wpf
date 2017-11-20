@@ -91,6 +91,18 @@
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHasVisa}" />
                                 <CheckBox Margin="5,8,0,0" IsChecked="{Binding HasVisa}" />
                             </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTicketCollectionPointAddress}" />
+                                <TextBox
+                                        Width="220"
+                                        Height="90"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        AcceptsReturn="True"                                      
+                                        Style="{StaticResource TextBoxMultiple}"
+                                        Text="{Binding TicketCollectionPointResultData.wAddress, Mode=TwoWay}"
+                                        TextWrapping="Wrap" />
+                            </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wStatus}" />

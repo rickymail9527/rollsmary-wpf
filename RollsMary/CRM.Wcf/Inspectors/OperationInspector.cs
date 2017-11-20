@@ -67,7 +67,7 @@ namespace CRM.Wcf.Inspectors {
         }
 
         public object BeforeCall(string operationName, object[] inputs) {
-            __threadID = int.Parse(DateTime.Now.ToString("ffffff"));
+            __threadID = Thread.CurrentThread.ManagedThreadId;//int.Parse(DateTime.Now.ToString("ffffff"));
 
             Logger _log = LogManager.GetLogger("requestLogger");
 

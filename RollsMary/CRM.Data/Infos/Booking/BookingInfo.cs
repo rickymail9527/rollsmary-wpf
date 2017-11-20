@@ -597,9 +597,7 @@ namespace CRM.Data.Infos.Booking {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetPassengerDetails(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', pRt.pLst[0].wBookingRid, false, ref pPersonId, ref pErrCode, ref pMsg).ToList();
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+                pMsg = "OK";
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
