@@ -444,7 +444,7 @@ namespace CRM.Marketing.ViewModel {
                             pControl = SearchControl.UcList1,
                             pSeq = 4,
                             pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
+                            pParentPanel = ParentPanel.AdvPanel,
                             pUcList_ItemList = AgentTypeOptLst.Options,
                             pUcList_ItemListName = Lang.txtAgentType
                         });
@@ -454,7 +454,7 @@ namespace CRM.Marketing.ViewModel {
                             pControl = SearchControl.UcList2,
                             pSeq = 5,
                             pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
+                            pParentPanel = ParentPanel.AdvPanel,
                             pUcList_ItemList = AgentAccountTypeLst.Options,
                             pUcList_ItemListName = Lang.txtAccount_Type
                         });
