@@ -23299,6 +23299,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 修改明細.
+        /// </summary>
+        public static string txtEditLog {
+            get {
+                return ResourceManager.GetString("txtEditLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 修改行程.
         /// </summary>
         public static string txtEditTrip {
