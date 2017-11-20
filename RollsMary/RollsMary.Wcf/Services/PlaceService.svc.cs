@@ -1454,10 +1454,23 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        public GetCustWinLossTranLogRp GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt) {
+            GetCustWinLossTranLogRp _rp = new GetCustWinLossTranLogRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetCustWinLossTranLog(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
 
 
-
-
+        
     }
 
 

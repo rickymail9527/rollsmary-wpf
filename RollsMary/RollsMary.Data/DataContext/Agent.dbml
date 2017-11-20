@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.AgentContext" ContextNamespace="RollsMary.Data.DataContext.AgentContext" Class="AgentDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetCustomerMerger" Method="SetCustomerMerger">
     <Parameter Name="pSourceID" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pTargetID" Type="System.String" DbType="NVarChar(18)" />
@@ -6173,6 +6173,32 @@
       <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
       <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wTeamSunPeopleID" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCustWinLossTranLog" Method="GetCustWinLossTranLog">
+    <Parameter Name="pCustWinLossTranRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetCustWinLossTranLogResult">
+      <Column Name="wStep" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wDealCName" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wPlayRatio" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCustName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCapitalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wLeaveRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wCustRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wLikeRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wRealStartTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRealEndTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wWinLossAmt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wRollingAmt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRefNoBPlay" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wTopAmt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

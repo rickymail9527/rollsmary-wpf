@@ -24033,4 +24033,48 @@
   <data name="txtEditLog" xml:space="preserve">
     <value>修改明細</value>
   </data>
+<<<<<<< HEAD
+  <data name="global_txtPaymentMethodDate" xml:space="preserve">
+    <value>方案日期</value>
+  </data>
+  <data name="txtMDBossCName" xml:space="preserve">
+    <value>幕後老闆名稱</value>
+  </data>
+  <data name="txtRelateAgentAccount" xml:space="preserve">
+    <value>關聯戶口</value>
+  </data>
+  <data name="txtBROTHER" xml:space="preserve">
+    <value>兄弟</value>
+  </data>
+  <data name="txtFriend" xml:space="preserve">
+    <value>朋友</value>
+  </data>
+  <data name="txtSameNameAccount" xml:space="preserve">
+    <value>同名戶口</value>
+  </data>
+  <data name="txtAUTHORIZER" xml:space="preserve">
+    <value>掛名(本人操作)</value>
+  </data>
+  <data name="txtChild" xml:space="preserve">
+    <value>子女</value>
+  </data>
+  <data name="txtCOUSIN" xml:space="preserve">
+    <value>表/堂兄弟姊妹</value>
+  </data>
+  <data name="txtPARENT" xml:space="preserve">
+    <value>父母</value>
+  </data>
+  <data name="txtSISTER" xml:space="preserve">
+    <value>姊妹</value>
+  </data>
+  <data name="txtSPOUSE" xml:space="preserve">
+    <value>夫妻</value>
+  </data>
+  <data name="txtSTAFF2" xml:space="preserve">
+    <value>伙計</value>
+=======
+  <data name="txtDownloadTemplate" xml:space="preserve">
+    <value>下載模板</value>
+>>>>>>> ecff0e5e35c90923690f75dc60c8cb4ea40a36f6
+  </data>
 </root>

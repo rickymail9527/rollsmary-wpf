@@ -53,8 +53,8 @@ namespace RollsMary.Data.Infos.Report {
 
                     int _StartRow = 5;
 
-                    var SaveCageList = _lst.Select(x => new { x.wSessionID, x.wSavingCageCodeIn, x.wSavingCageCName, x.wCapital, x.wPartialWithdraw, x.wOutWithdraw }).Distinct();
-                    var BetCageList = _lst.Select(x => new { x.wSessionID, x.wBetCageCodeIn, x.wBetCageCName, x.wRolling, x.wWinLoss, x.wPartialWithdraw, x.wOutWithdraw }).Distinct();
+                    var SaveCageList = _lst.Select(x => new { x.wSessionID, x.wSavingCageCodeIn, x.wSavingCageCName, x.wCapital }).Distinct();
+                    var BetCageList = _lst.Select(x => new { x.wSessionID, x.wBetCageCodeIn, x.wBetCageCName, x.wRolling, x.wWinLoss }).Distinct();
                     var WithdrawList = _lst.Select(x => new { x.wSessionID, x.wWithdrawCageCodeIn, x.wWithdrawCageCName, x.wPartialWithdraw, x.wOutWithdraw }).Distinct();
                     List<SessionStartRow> RowList = new List<SessionStartRow>();
 

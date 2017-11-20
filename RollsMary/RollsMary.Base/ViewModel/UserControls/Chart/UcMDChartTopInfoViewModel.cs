@@ -100,12 +100,6 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             set { Set(() => IsNotMeetTarget_Operate, ref _IsNotMeetTarget_Operate, value); }
         }
 
-        private bool _IsNotMeetTarget_ReturnM = false;
-        public bool IsNotMeetTarget_ReturnM {
-            get { return _IsNotMeetTarget_ReturnM; }
-            set { Set(() => IsNotMeetTarget_ReturnM, ref _IsNotMeetTarget_ReturnM, value); }
-        }
-
         private decimal _wRecWidth = 0;
         public decimal wRecWidth {
             get { return _wRecWidth; }
@@ -229,7 +223,6 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             IsNotMeetTarget_Cash = (TopAccountData.TargetRollingCash > TopAccountData.TotalRollingCash);
             IsNotMeetTarget_CNY = (TopAccountData.TargetRollingOperate > TopAccountData.TotalRollingOperate);
             IsNotMeetTarget_Operate = (TopAccountData.TargetRollingCNY > TopAccountData.TotalRollingCNY);
-            //IsNotMeetTarget_ReturnM = (TopAccountData.TargetRollingReturnM > TopAccountData.TotalRollingReturnM);
         }
 
         private void SetTargetBar() {

@@ -311,5 +311,9 @@ namespace RollsMary.Agent.Service {
         Task<GetSMSAgentFollowRp> GetSMSAgentFollowAsync(GetSMSAgentFollowRt pRt);
 
         GetSMSAgentFollowRp GetSMSAgentFollow(GetSMSAgentFollowRt pRt);
+
+        GetCustWinLossTranLogRp GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt);
+
+
     }
 }

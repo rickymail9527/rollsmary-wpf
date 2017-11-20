@@ -149,6 +149,11 @@ namespace RollsMary.Operate.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrNeedMotifyRatio);
                 return false;
             }
+            //Task #37422 黑名單客人不能開新營運數(營運單)(待確認)
+            //if (OperateTranDtl.wStatusOperate == "1" && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
+            //             ShowMessage(DialogType.Caution, Lang.txtCustInBlackListGetOrderErrorInfo);
+            //             return false;
+            //         }
 
             #region 檢查跟單員工
             string __compExclude = SysInfo.GetLoginInfoSysParam("COMP_EXCLUDE_FOLLOWER", "");
@@ -546,7 +551,8 @@ namespace RollsMary.Operate.ViewModel {
                     _UcCustomerVM = new UcOpCustomerViewModel() { ShowUpload = false, IsPopImage = false };
                     _UcCustomerVM.wGroup = "OP";
                     _UcCustomerVM.IsShowCustomerNickName = true;
-                    //_UcCustomerVM.PropertyChanged += _UcCustomerVM_PropertyChanged;
+                    _UcCustomerVM.PropertyChanged -= _UcCustomerVM_PropertyChanged;
+                    _UcCustomerVM.PropertyChanged += _UcCustomerVM_PropertyChanged;
                 }
                 return _UcCustomerVM;
             }
@@ -1665,7 +1671,7 @@ namespace RollsMary.Operate.ViewModel {
                 }
             } else {
                 VisRefreshStatus = Visibility.Visible;
-                LoadRollTranDtlByOperateTranDtlRID(OperateTranDtl.RowID);
+                LoadRollTranDtlByOperateTranDtlRID(OperateTranDtl.wRefNo);
             }
 
             //Set ActionType to Continue if wSeqNo > 1, 為了判斷發送SMS的時候是否為CONTINUE
@@ -2177,8 +2183,8 @@ namespace RollsMary.Operate.ViewModel {
             //LoadOpTranComp();
         }
 
-        private async void LoadRollTranDtlByOperateTranDtlRID(long pOperateTranDtlRID) {
-            var rt = new GetRollTranDtlByOperateTranDtlRIDRt() { pOperateTranDtlRID = pOperateTranDtlRID };
+        private async void LoadRollTranDtlByOperateTranDtlRID(string pOperateTranRefNo) {
+            var rt = new GetRollTranDtlByOperateTranDtlRIDRt() { pOperateTranRefNo = pOperateTranRefNo };
             var rp = await __repositoryDb.OP_GetRollTranDtlByOperateTranDtlRID(rt);
             if (rp.msg != "OK") {
                 ShowMessage(DialogType.Error, rp.msg);
@@ -2373,6 +2379,7 @@ namespace RollsMary.Operate.ViewModel {
             if (SysInfo.IsOK(_rp.msg)) {
                 SavePhotoFile(_rp.wDtlRID);
                 SaveFaceProcessData(_rp.wDtlRID);
+                SaveCustPhoto(_rp.wDtlRID, _rp.wOpeateTranDtlResult.wRefNo);
                 //這里改為自動發送SMS的原因是怕造假,場面狀態要為確認的才發，不是確認要到場面-->場面管理那邊確認，並且dbo.mSysTable 的 wItemCode='IS_OPERATESMS_SEND_BY_PLACE' 為 'Y'才發
                 //admin mode做的任何修改都不發SMS
                 if (_rp.wOpeateTranDtlResult != null && _rp.wOpeateTranDtlResult.wStatusPlace == "2" && OperateTranDtl.wIsAdminMode != "Y") {
@@ -2470,6 +2477,44 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        //20170914 Task #37423 營運客人相片處理 
+        private async void SaveCustPhoto(long? pDtlRID, string pRefNo) {
+            if (pDtlRID <= 0 || OperateCustPhotoDtlLst == null || OperateCustPhotoDtlLst.Where(r => r.wCategory == "CUSTOMER" && r.wType == "PHOTO").Count() <= 0) {
+                return;
+            }
+
+            try {
+                List<DetectFaceModel> _modelLst = new List<DetectFaceModel>();
+                foreach (byte[] _fileDataByte in OperateCustPhotoDtlLst.Where(r => r.wCategory == "CUSTOMER" && r.wType == "PHOTO").Select(r => r.wFileDataByte).ToList()) {
+                    System.Drawing.Image _image = Utils.GetImageFrmByte(_fileDataByte);
+                    System.Drawing.Image _newImage = Utils.ScaleImage(_image, (int)ConstantString.IMAGERESOLUTION_FOR_DETECTFACE, (int)ConstantString.IMAGERESOLUTION_FOR_DETECTFACE);
+                    byte[] _result = Utils.ImageToByteArray(_newImage);
+                    System.Drawing.Size _imageSize = Utils.GetImageSize(_result);
+                    DetectFaceModel _model = new DetectFaceModel() {
+                        image_byte_array = _result,
+                        image_width = _imageSize.Width,
+                        image_height = _imageSize.Height,
+                        max_image_size = 300
+                    };
+                    _modelLst.Add(_model);
+                }
+
+                List<OpFaceModel> _faceLst = new List<OpFaceModel>();
+                SetOperateTranCustFaceRt _rt = new SetOperateTranCustFaceRt();
+                _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.pDetectFaceModelLst = _modelLst.ToArray();
+                _rt.pRefNo = pRefNo;
+                _rt.pOperateTranDtlRID = pDtlRID;
+
+                OnlyMsgRp _detectRp = await __repositoryDb.SetOperateTranCustFace(_rt);
+                if (_detectRp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _detectRp.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + ex.Message);
+            }
+
+        }
         //新增時保存Face圖
         private async void SaveFaceProcessData(long? pDtlRID) {
             if (__opFaceLst != null && __opFaceLst.Count > 0) {
@@ -3228,7 +3273,7 @@ namespace RollsMary.Operate.ViewModel {
         private void OnFaceProcessCommand(object param) {
             Messenger.Default.Register<PopupReturnMessage>(this, "FACEPROCESS", m => {
                 Messenger.Default.Unregister<PopupReturnMessage>(this, "FACEPROCESS");
-                if (m.pResult == PopupResultType.Success || m.pResult == PopupResultType.Cancel) {
+                if (m.pResult == PopupResultType.Success) {
                     if (m.pResultModel != null) {
                         if (m.pResultModel is PopuOpIdentifyFaceCustModel && m.pResultModel != null) {
                             if ((PopuOpIdentifyFaceCustModel)m.pResultModel != null) {
@@ -3381,15 +3426,23 @@ namespace RollsMary.Operate.ViewModel {
             if (OperateCustPhotoDtlLst != null) {
                 OperateCustPhotoDtlLst.Clear();
             }
-            OperateDbService.GetDocumentByCategoryTypeRp _docRp = await __repositoryDb.GetDocumentByCategoryType(
-                        new OperateDbService.GetDocumentByCategoryTypeRt() {
-                            pRefRID = ParamInOperateTranDtl.wOperateTranRID,
-                            pCategory = "OPERATETRAND_FACE",
-                            pType = FileType.PHOTO.ToString(),
+            //Task #37423 營運客人相片處理 營運單客人照片位置想顯示埋所選擇客人名稱對應照片
+            //OperateDbService.GetDocumentByCategoryTypeRp _docRp = await __repositoryDb.GetDocumentByCategoryType(
+            //            new OperateDbService.GetDocumentByCategoryTypeRt() {
+            //                pRefRID = ParamInOperateTranDtl.wOperateTranRID,
+            //                pCategory = "OPERATETRAND_FACE",
+            //                pType = FileType.PHOTO.ToString(),
+            //                bPageNum = 1,
+            //                bPageSize = 9999
+            //            });
+            long? _customerRID = UcCustomerVM.wCustomerRID;
+            OperateDbService.GetOperateCustPhotoByDocumentRp _docRp = await __repositoryDb.GetOperateCustPhotoByDocument(
+                        new OperateDbService.GetOperateCustPhotoByDocumentRt() {
+                            pOpTranRID = ParamInOperateTranDtl.wOperateTranRID,
+                            pCustomerRID = _customerRID,
                             bPageNum = 1,
                             bPageSize = 9999
                         });
-
             if (_docRp != null && _docRp.wLst.Count() > 0) {
                 OperateCustPhotoDtlLst = new ObservableCollection<Model.OpDocumentModel>();
                 _docRp.wLst.ToList().ForEach(s => OperateCustPhotoDtlLst.Add(new Model.OpDocumentModel() {
@@ -3480,7 +3533,15 @@ namespace RollsMary.Operate.ViewModel {
             return _uVModel;
         }
 
-
+        private void _UcCustomerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wCustCName":
+                    LoadOpCustPhotoDtl();
+                    break;
+                default:
+                    break;
+            }
+        }
         #endregion
     }
 

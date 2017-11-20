@@ -87,6 +87,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 ExcelFile __excel2 = ExcelFile.Load(_templatePath);
 
                 var _Task_WLInfo = Task.Run(() => _info.GetRptMDWinLossInfoV2(pAgentCodeIn, pShowSubLevel).ToList());
+                var _Task_AgentRelation = Task.Run(() => _info.GetAgentRelation(pAgentCodeIn, 'N').ToList());
                 var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
                 var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl(pAgentCodeIn, pShowSubLevel).ToList());
                 var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
@@ -94,10 +95,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 var _Task_ContactCount = Task.Run(() => _info.GetAgentContactCount(pAgentCodeIn, "zh-tw").ToList());
                 var _Task_ContactDtl = Task.Run(() => _info.GetAgentContactDtl(pAgentCodeIn, 5, "zh-tw").ToList());
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start DB");
-                Task.WaitAll(_Task_WLInfo, _Task_Credit, _Task_MDDtl);
+                Task.WaitAll(_Task_WLInfo, _Task_Credit, _Task_AgentRelation, _Task_MDDtl, _Task_CreditPreset, _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END DB");
 
                 List<GetRptMDWinLossInfoV2Result> LstMDInfo = _Task_WLInfo.Result;
+                List<GetAgentRelationResult> LstAgentRelation = _Task_AgentRelation.Result;
                 List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit = _Task_Credit.Result;
                 List<GetRptMDWinLossMthDtlResult> LstMDDtl = _Task_MDDtl.Result;
                 List<GetAgentCreditPreset_AgentCodeInResult> LstAgentCreditPreset = _Task_CreditPreset.Result;
@@ -120,7 +122,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     StartYear = Convert.ToDateTime(LstMDInfo[0].wCreateDate.ToString()).Year;
 
 
-                    var _Task_Sheet1 = Task.Run(() => GenMDSheet(LstMDInfo, LstAgentCredit, LstAgentCreditPreset, LstAgentLabel, LstContactCount, LstContactDtl, wPhoto, wBossPhoto, __excel.Worksheets[0]));
+                    var _Task_Sheet1 = Task.Run(() => GenMDSheet(LstMDInfo, LstAgentRelation, LstAgentCredit, LstAgentCreditPreset, LstAgentLabel, LstContactCount, LstContactDtl, wPhoto, wBossPhoto, __excel.Worksheets[0]));
                     var _Task_Sheet2 = Task.Run(() => GenMDSheet2(StartYear, EndYear, LstMDDtl, __excel2.Worksheets[1]));
                     //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start Sheet");
                     Task.WaitAll(_Task_Sheet1, _Task_Sheet2);
@@ -137,7 +139,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             return __streamArr;
         }
 
-        private void GenMDSheet(List<GetRptMDWinLossInfoV2Result> LstMDInfo, List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit,
+        private void GenMDSheet(List<GetRptMDWinLossInfoV2Result> LstMDInfo, List<GetAgentRelationResult> LstAgentRelation, List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit,
             List<GetAgentCreditPreset_AgentCodeInResult> LstAgentCreditPreset, List<GetRptMDLabelResult> LstAgentLabel, List<GetAgentContactCountResult> LstContactCount,
             List<GetAgentContactDtlResult> LstContactDtl, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws) {
             //Default Width
@@ -160,15 +162,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["A6"].Value = Lang.txtIDIssuedCountry2;
             _ws.Cells["A7"].Value = Lang.wAgentCreateDate;
             _ws.Cells["A8"].Value = Lang.global_txtChipTranTypeB;
-            _ws.Cells["A8"].Value = Lang.txtCRMTotalCredit;
-            _ws.Cells["A9"].Value = Lang.global_txtIOUTran_SO;
-            _ws.Cells["A10"].Value = Lang.wMthInterest;
-            _ws.Cells["A11"].Value = Lang.txtIOUFreeze;
-            _ws.Cells["A12"].Value = Lang.txtTotalInterestM;
-            _ws.Cells["A13"].Value = Lang.txtMDFollow;
-            _ws.Cells["A14"].Value = Lang.wUpLineAgent;
-            _ws.Cells["A15"].Value = Lang.wUpLineAgentName;
-            _ws.Cells["A16"].Value = Lang.txtAgentCategories;
+            _ws.Cells["A9"].Value = Lang.txtCRMTotalCredit;
+            _ws.Cells["A10"].Value = Lang.global_txtIOUTran_SO;
+            _ws.Cells["A11"].Value = Lang.wMthInterest;
+            _ws.Cells["A12"].Value = Lang.txtIOUFreeze;
+            _ws.Cells["A13"].Value = Lang.txtTotalInterestM;
+            _ws.Cells["A14"].Value = Lang.txtMDFollow;
+            //_ws.Cells["A14"].Value = Lang.wUpLineAgent;
+            //_ws.Cells["A15"].Value = Lang.wUpLineAgentName;
+            _ws.Cells["A15"].Value = Lang.txtAgentCategories;
 
             _ws.Cells["B2"].Value = LstMDInfo[0].wAgentCode_Old.ToString();
             _ws.Cells["B3"].Value = LstMDInfo[0].wProvince.ToString();
@@ -183,11 +185,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["B12"].Value = FormatAgentInfoAmount(LstMDInfo[0].wFreezeAmt ?? 0);
             _ws.Cells["B13"].Value = FormatAgentInfoAmount(LstMDInfo[0].wIOUPenalty ?? 0);
             _ws.Cells["B14"].Value = LstMDInfo[0].wTeamFollow.ToString();
-            _ws.Cells["B15"].Value = LstMDInfo[0].wUplvlAgentCode_Display.ToString() + " " + LstMDInfo[0].wUplvlAgentCName.ToString();
-            _ws.Cells["D2"].Value = LstMDInfo[0].wCName.ToString();
+            _ws.Cells["B15"].Value = LstMDInfo[0].wUplvlAgentCode_Display.ToString() + " " + LstMDInfo[0].wNickName.ToString();
+            _ws.Cells["D2"].Value = LstMDInfo[0].wCName.ToString() + " (" + LstMDInfo[0].wNickName.ToString() + ")";
             _ws.Cells["D3"].Value = LstMDInfo[0].wAgentType.ToString();
 
-            CurrRow = 15;
+            CurrRow = 14;
             int _labelRow = 0;
 
             if (LstAgentLabel.Count > 0) {
@@ -242,7 +244,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             if (wPhoto != null)
                 _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
-                new AnchorCell(_ws.Columns["D"], _ws.Rows[3], 100000, 50000), 290, 249,
+                new AnchorCell(_ws.Columns["D"], _ws.Rows[3], 100000, 50000), 270, 229,
                 ExcelPictureFormat.Jpeg);
 
             FormatAgentInfoCell(_ws, _labelRow);
@@ -254,24 +256,62 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.Cells["F2"].Value = Lang.txt_RptMDBossInfo;
             _ws.Cells["F3"].Value = Lang.global_txtName;
-            _ws.Cells["G3"].Value = LstMDInfo[0].wMDBossName;
+            _ws.Cells["G3"].Value = !string.IsNullOrEmpty(LstMDInfo[0].wMDBossName) ? LstMDInfo[0].wMDBossName + " (" + LstMDInfo[0].wMDBossNickName + ")" : "";
 
             if (wBossPhoto != null)
                 _ws.Pictures.Add(wBossPhoto, PositioningMode.FreeFloating,
-                new AnchorCell(_ws.Columns["H"], _ws.Rows[3], 100000, 50000), 300, 249,
+                new AnchorCell(_ws.Columns["H"], _ws.Rows[3], 100000, 50000), 270, 229,
                 ExcelPictureFormat.Jpeg);
-            _ws.Cells["F4"].Value = Lang.global_txtBirthDay;
-            _ws.Cells["G4"].Value = (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
-            _ws.Cells["F5"].Value = Lang.txtAge;
-            _ws.Cells["G5"].Value = LstMDInfo[0].wMDBossAge;
+            _ws.Cells["F4"].Value = Lang.wNationality;
+            _ws.Cells["G4"].Value = LstMDInfo[0].wMDBossProvince;
+            _ws.Cells["F5"].Value = Lang.global_txtBirthDay;
+            _ws.Cells["G5"].Value = !string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn) ? (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY) : "";
+            _ws.Cells["F6"].Value = Lang.txtAge;
+            _ws.Cells["G6"].Value = LstMDInfo[0].wMDBossAge;
 
             FormatAgentMDBOSSCell(_ws);
 
-            //還款方案
+            //上線戶口
             CurrRow += 2;
+            int _UplvlAgentFirstRow = CurrRow;
+            _ws.Cells["A" + RelativeCurrRow].Value = Lang.wUpLineAgent;
+            _ws.Cells["B" + RelativeCurrRow].Value = Lang.global_txtAgentIdentity;
+            _ws.Cells["C" + RelativeCurrRow].Value = Lang.txtAgentCName;
+            _ws.Cells["D" + RelativeCurrRow].Value = Lang.txtMDBossCName;
+            CurrRow++;
+
+            _ws.Cells["A" + RelativeCurrRow].Value = LstMDInfo[0].wUplvlAgentCode_Display;
+            _ws.Cells["B" + RelativeCurrRow].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == LstMDInfo[0].wUplvlAgentIdentity).Select(x => x.Title).FirstOrDefault() ?? "";
+            _ws.Cells["C" + RelativeCurrRow].Value = !string.IsNullOrEmpty(LstMDInfo[0].wUplvlAgentCName) ? LstMDInfo[0].wUplvlAgentCName + " - (" + LstMDInfo[0].wUplvlAgentNickName + ")" : "";
+            _ws.Cells["D" + RelativeCurrRow].Value = !string.IsNullOrEmpty(LstMDInfo[0].wUplvlMDBossCName) ? LstMDInfo[0].wUplvlMDBossCName + " (-" + LstMDInfo[0].wUplvlMDBossNickName + ")" : "";
+
+            FormatUpLvlAgent(_ws, _UplvlAgentFirstRow);
+
+            //關聯戶口
+            //LstAgentRelation
+            CurrRow += 2;
+            int _AgentRelationFirstRow = CurrRow;
+            _ws.Cells["A" + RelativeCurrRow].Value = Lang.txtRelateAgentAccount;
+            _ws.Cells["B" + RelativeCurrRow].Value = Lang.txtType;
+            _ws.Cells["C" + RelativeCurrRow].Value = Lang.txtAgentCName;
+            _ws.Cells["D" + RelativeCurrRow].Value = Lang.txtMDBossCName;
+            FormatRelatedAgentHead(_ws, _AgentRelationFirstRow);
+            CurrRow++;
+
+            foreach (var item in LstAgentRelation) {
+                _ws.Cells["A" + RelativeCurrRow].Value = item.wAgentCode_Display;
+                _ws.Cells["B" + RelativeCurrRow].Value = Share.Global.OptionLst.AgentRelationTypeLst.Options.Where(x => x.Key == item.wRelation).FirstOrDefault().Title;
+                _ws.Cells["C" + RelativeCurrRow].Value = item.wCName;
+                _ws.Cells["D" + RelativeCurrRow].Value = !string.IsNullOrEmpty(item.wMDBossCName) ? item.wMDBossCName + " - (" + item.wMDBossNickName + ")" : "";
+                FormatRelatedAgentDtl(_ws, CurrRow);
+                CurrRow++;
+            }
+
+            //還款方案
+            CurrRow += 1;
             int _solutionFirstRow = CurrRow;
 
-            _ws.Cells["A" + RelativeCurrRow].Value = Lang.wDate;
+            _ws.Cells["A" + RelativeCurrRow].Value = Lang.global_txtPaymentMethodDate;
             _ws.Cells["C" + RelativeCurrRow].Value = Lang.global_txtPaymentMethod;
             CurrRow++;
             _ws.Cells["A" + RelativeCurrRow].Value = (LstMDInfo[0].wBackDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
@@ -547,6 +587,110 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 ws.Cells["G" + i].Style = _dtlStyle2;
                 ws.Cells["H" + i].Style = _dtlStyle2;
             }
+        }
+
+        private void FormatUpLvlAgent(ExcelWorksheet ws, int _UplvlAgentFirstRow) {
+            int _UplvlAgentRelateiveFirstRow = _UplvlAgentFirstRow + 1;
+
+            //內容
+            CellStyle _dtlStyle = new CellStyle {
+                VerticalAlignment = VerticalAlignmentStyle.Center,
+                HorizontalAlignment = HorizontalAlignmentStyle.Center
+            };
+            _dtlStyle.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 240,
+                Weight = ExcelFont.BoldWeight
+            };
+
+            _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
+            _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
+
+            //標題
+            CellStyle _titleStyle = new CellStyle {
+                VerticalAlignment = VerticalAlignmentStyle.Center,
+                HorizontalAlignment = HorizontalAlignmentStyle.Center
+            };
+            _titleStyle.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 280,
+                Weight = ExcelFont.BoldWeight,
+                Color = Color.White
+            };
+
+            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(36, 64, 98), Color.Empty);
+            _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
+
+
+            //Cell Style
+            ws.Cells["A" + _UplvlAgentRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["A" + (_UplvlAgentRelateiveFirstRow + 1)].Style = _dtlStyle;
+            ws.Cells["B" + _UplvlAgentRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["B" + (_UplvlAgentRelateiveFirstRow + 1)].Style = _dtlStyle;
+            ws.Cells["C" + _UplvlAgentRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["C" + (_UplvlAgentRelateiveFirstRow + 1)].Style = _dtlStyle;
+            ws.Cells["D" + _UplvlAgentRelateiveFirstRow].Style = _titleStyle;
+            ws.Cells["D" + (_UplvlAgentRelateiveFirstRow + 1)].Style = _dtlStyle;
+        }
+
+        private void FormatRelatedAgentHead(ExcelWorksheet ws, int _RelateAgentFirstRow) {
+            int _RelateAgentRelateiveFirstRow = _RelateAgentFirstRow + 1;
+
+
+
+            //標題
+            CellStyle _titleStyle = new CellStyle {
+                VerticalAlignment = VerticalAlignmentStyle.Center,
+                HorizontalAlignment = HorizontalAlignmentStyle.Center
+            };
+            _titleStyle.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 280,
+                Weight = ExcelFont.BoldWeight,
+                Color = Color.White
+            };
+
+            _titleStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(146, 208, 80), Color.Empty);
+            _titleStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
+
+
+            //Cell Style
+            ws.Cells["A" + _RelateAgentRelateiveFirstRow].Style = _titleStyle;
+
+            ws.Cells["B" + _RelateAgentRelateiveFirstRow].Style = _titleStyle;
+
+            ws.Cells["C" + _RelateAgentRelateiveFirstRow].Style = _titleStyle;
+
+            ws.Cells["D" + _RelateAgentRelateiveFirstRow].Style = _titleStyle;
+
+        }
+
+        private void FormatRelatedAgentDtl(ExcelWorksheet ws, int _row) {
+
+
+            //內容
+            CellStyle _dtlStyle = new CellStyle {
+                VerticalAlignment = VerticalAlignmentStyle.Center,
+                HorizontalAlignment = HorizontalAlignmentStyle.Center
+            };
+            _dtlStyle.Font = new ExcelFont {
+                Name = "微軟正黑體",
+                Size = 240,
+                Weight = ExcelFont.BoldWeight
+            };
+
+            _dtlStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(234, 234, 234), Color.Empty);
+            _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.White, LineStyle.Thin);
+
+            //Cell Style
+
+            ws.Cells["A" + (_row + 1)].Style = _dtlStyle;
+
+            ws.Cells["B" + (_row + 1)].Style = _dtlStyle;
+
+            ws.Cells["C" + (_row + 1)].Style = _dtlStyle;
+
+            ws.Cells["D" + (_row + 1)].Style = _dtlStyle;
         }
 
         private void FormatAgentSolution(ExcelWorksheet ws, int _solutionFirstRow) {

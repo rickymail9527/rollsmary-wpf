@@ -3,6 +3,7 @@ using CRM.Share.Service;
 using CRM.Share.ShareService;
 using RollsMary.Share;
 using RollsMary.Share.Global;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -45,6 +46,25 @@ namespace CRM.Share.Global {
                 return _airportList;
             }
             set { _airportList = value; }
+        }
+
+        private static GetTicketCollectionPoint_ShareRp _ticketCollectionPointList;
+        public static GetTicketCollectionPoint_ShareRp TicketCollectionPointList {
+            get {
+                if (_ticketCollectionPointList == null) {
+                    _ticketCollectionPointList = new GetTicketCollectionPoint_ShareRp();
+                    IShareRepository _shareRepository = new ShareRepository();
+                    var _u = _shareRepository.GetTicketCollectionPoint(new GetTicketCollectionPoint_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pwCode = String.Empty, pName = String.Empty, bPageNum = 1, bPageSize = int.MaxValue });
+                    if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
+                        _ticketCollectionPointList = _u;
+                    } else {
+                        _ticketCollectionPointList = null;
+                    }
+                }
+                return _ticketCollectionPointList;
+            }
+            set { _ticketCollectionPointList = value; }
+
         }
 
     }

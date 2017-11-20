@@ -1,4 +1,5 @@
 ﻿using RollsMary.Share.Helper;
+using RollsMary.Share.Resources;
 using RollsMary.WebAPI.RoliPad.DataContext;
 using RollsMary.WebAPI.RoliPad.Models;
 using RollsMary.WebAPI.RoliPad.Models.RequestModels;
@@ -7,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Web.Http;
 using System.Web.Http.Results;
 
@@ -349,41 +351,114 @@ namespace RollsMary.WebAPI.RoliPad.Controllers.V1 {
         //[ActionName("EditAcctForm_V2")]
         //[HttpPost]
 
-        [ActionName("GetAgentByCode")]
+
+        /*
+            Old ver. : CheckAgentNoExist & CheckVLineAgentNoExist
+            New ver. : 轉用Mary Api後, 改Rolipad, 唔用CheckVLineAgentNoExist, 用返CheckAgentNoExist
+        */
+        [ActionName("CheckAgentNoExist")]
         [HttpPost]
-        public JsonResult<AgentRp> GetAgentByCode([FromBody] GetAgentByCodeRt pRt) {
+        public WsMsg CheckAgentNoExist([FromBody] CheckAgentExistCodeRt pRt) {
+            WsMsg _ret = new WsMsg();
+            try {
+                using (IPadDataContext _dc = new IPadDataContext(connectionString)) {
+                    _ret.wSuccess = _dc.RoliPad_CheckIsAgentCodeSrcDuplicate(pRt.wUpperAgentCodeIn, pRt.wGroupNo, pRt.wAgentNum).Any();
+                }
+                return _ret;
+            } catch (Exception _ex) {
+                _ret.ThrowException(_ex);
+            }
+
+            return _ret;
+        }
+
+
+        [ActionName("CheckAgentCodeOldExist")]
+        [HttpPost]
+        public WsMsg CheckAgentCodeOldExist([FromBody] CheckAgentExistCodeRt pRt) {
+            WsMsg _ret = new WsMsg();
+            try {
+                using (IPadDataContext _dc = new IPadDataContext(connectionString)) {
+                    _ret.wSuccess = _dc.RoliPad_CheckAgentCodeOldExist(pRt.wAgentCode).Any();
+                }
+                return _ret;
+            } catch (Exception _ex) {
+                _ret.ThrowException(_ex);
+            }
+
+            return _ret;
+        }
+
+
+        [ActionName("CheckGroupNoFormat")]
+        [HttpPost]
+        public WsMsg CheckGroupNoFormat([FromBody] CheckGroupNoFormatRt pRt) {
+            WsMsg _ret = new WsMsg();
+            try {
+                Regex rg_numeric = new Regex("[0-9]");
+                Regex rg_alpha = new Regex("[A-Z]");
+                string _code = "";
+                bool _isValidAgentCodeFormat = true;
+
+                _code = pRt.wGroupNo.ToUpper().Trim();
+                // Check Group No
+                if (string.IsNullOrEmpty(_code))
+                    _isValidAgentCodeFormat = false;
+                else if (!Regex.IsMatch(_code, @"V[0-9][0-9][0-9]$"))                                               // Check 最左手面第一個位必須是 V
+                    _isValidAgentCodeFormat = false;
+
+                _ret.wSuccess = _isValidAgentCodeFormat;
+
+                return _ret;
+            } catch (Exception _ex) {
+                _ret.ThrowException(_ex);
+            }
+
+            return _ret;
+        }
+
+
+        [ActionName("SearchAgentByCode")]
+        [HttpPost]
+        public JsonResult<AgentRp> SearchAgentByCode([FromBody] GetAgentByCodeRt pRt) {
             AgentRp _ret = new AgentRp();
 
             try {
                 using (IPadDataContext _dc = new IPadDataContext(connectionString)) {
                     RoliPad_GetAgentByCodeResult _lst = new RoliPad_GetAgentByCodeResult();
-                    _lst = _dc.RoliPad_GetAgentByCode(pRt.wAgentCodeStr).FirstOrDefault();
+                    _lst = _dc.RoliPad_GetAgentByCode(pRt.wAgentCodeStr, pRt.wIsOnlyAgent ? 'Y' : 'N', pRt.wLoginName).FirstOrDefault();
 
                     if (_lst != null) {
-                        //_ret.Agent.wUsrRid = _lst.wUsrRid;
-                        //_ret.Agent.wAgentCode = _lst.wAgentCode;
-                        //_ret.Agent.wAgentCode_Old = _lst.wAgentCode_Old;
-                        //_ret.Agent.wAgentCode_Src = _lst.wAgentCode_Src;
-                        //_ret.Agent.wAgentNo = _lst.wAgentNo;
-                        //_ret.Agent.wCName = _lst.wCName;
-                        //_ret.Agent.wEName = _lst.wEName;
-                        //_ret.Agent.wGroupNo = _lst.wGroupNo;
-                        //_ret.Agent.wShareGrp = _lst.wShareGrp;
-                        //_ret.Agent.wCompNo = _lst.wCompNo;
-                        //_ret.Agent.wUpLvlAgentCodeIn = _lst.wUpLvlAgentCodeIn;
-                        //_ret.Agent.wAgentCodeDisplay = _lst.wAgentCode_Display;
-                        //_ret.Agent.wAgentPhone = _lst.wTel;
-                        //_ret.Agent.wAgentCodeIn = _lst.wAgentCodeIn;
-                        //_ret.Agent.wAuthIdentity = _lst.wAuthIdentity;
-                        //_ret.Agent.wType = _lst.wType;
-                        //_ret.Agent.wNickName = _lst.wNickName;
-                        //_ret.Agent.wNationality = _lst.wNationality;
-                        //_ret.Agent.wAddress = _lst.wAddress;
-                        //_ret.Agent.wTel = _lst.wTel;
-                        //_ret.Agent.wLineGrp = _lst.wLineGrp;
-                        //_ret.Agent.wAgentLevel = _upperAgentLevel + 1;
-                        //_ret.Agent.wIsNewFormatLineGrp_V = _isNewFormatLineGrp_V;
-                        _ret.wSuccess = true;
+                        if (_lst.wErrExceedMaxAgentLevel == "N") {
+                            _ret.Agent.wUsrRid = _lst.wUsrRid;
+                            _ret.Agent.wAgentCode = _lst.wAgentCode;
+                            _ret.Agent.wAgentCode_Old = _lst.wAgentCode_Old;
+                            _ret.Agent.wAgentCode_Src = _lst.wAgentCode_Src;
+                            _ret.Agent.wAgentNo = _lst.wAgentNo;
+                            _ret.Agent.wCName = _lst.wCName;
+                            _ret.Agent.wEName = _lst.wEName;
+                            _ret.Agent.wGroupNo = _lst.wGroupNo;
+                            _ret.Agent.wShareGrp = _lst.wShareGrp;
+                            _ret.Agent.wCompNo = _lst.wCompNo;
+                            _ret.Agent.wUpLvlAgentCodeIn = _lst.wUpLvlAgentCodeIn;
+                            _ret.Agent.wAgentCodeDisplay = _lst.wAgentCode_Display;
+                            _ret.Agent.wAgentPhone = _lst.wTel;
+                            _ret.Agent.wAgentCodeIn = _lst.wAgentCodeIn;
+                            _ret.Agent.wAuthIdentity = _lst.wAuthIdentity;
+                            _ret.Agent.wType = _lst.wType;
+                            _ret.Agent.wNickName = _lst.wNickName;
+                            _ret.Agent.wNationality = _lst.wNationality;
+                            _ret.Agent.wAddress = _lst.wAddress;
+                            _ret.Agent.wTel = _lst.wTel;
+                            _ret.Agent.wLineGrp = _lst.wLineGrp;
+                            _ret.Agent.wAgentLevel = _lst.wAgentLevel ?? 1;
+                            _ret.Agent.wIsNewFormatLineGrp_V = _lst.wIsNewFormatLineGrp_V == "Y" ? true : false;
+                            _ret.wSuccess = true;
+                        } else {
+                            _ret.wSuccess = false;
+                            _ret.wMsg = Lang.txtErrExceedMaxAgentLevel;
+                        }
+
                     } else {
                         _ret.ThrowException(new Exception(ReturnMsg.STAFF_ACTIONCODE_INCORRECT.ToString()));
                     }
@@ -397,6 +472,72 @@ namespace RollsMary.WebAPI.RoliPad.Controllers.V1 {
             return Json(_ret);
         }
 
+
+
+        [ActionName("SearchAgentDtlByCode")]
+        [HttpPost]
+        public JsonResult<AgentDtlRp> SearchAgentDtlByCode([FromBody] GetAgentByCodeRt pRt) {
+            AgentDtlRp _ret = new AgentDtlRp();
+
+            try {
+                using (IPadDataContext _dc = new IPadDataContext(connectionString)) {
+                    RoliPad_GetAgentDtlByCodeResult _lst = new RoliPad_GetAgentDtlByCodeResult();
+                    _lst = _dc.RoliPad_GetAgentDtlByCode(pRt.wAgentCodeStr).FirstOrDefault();
+
+                    if (_lst != null) {
+                        _ret.Agent.wUsrRid = _lst.RowID;
+                        _ret.Agent.wAgentCode = _lst.wAgentCode;
+                        _ret.Agent.wAgentCode_Old = _lst.wAgentCode_Old;
+                        _ret.Agent.wAgentCode_Src = _lst.wAgentCode_Src;
+                        _ret.Agent.wAgentNo = _lst.wAgentNo;
+                        _ret.Agent.wCName = _lst.wCName;
+                        _ret.Agent.wEName = _lst.wEName;
+                        _ret.Agent.wGroupNo = _lst.wGroupNo;
+                        _ret.Agent.wCompNo = _lst.wCompNo;
+                        _ret.Agent.wUpLvlAgentCodeIn = _lst.wUpLvlAgentCodeIn;
+                        _ret.Agent.wAgentCodeDisplay = _lst.wAgentCode_Display;
+
+                        _ret.Agent.wAddress = _lst.wAddress;
+                        _ret.Agent.wProvince = _lst.wProvince;
+                        _ret.Agent.wCity = _lst.wCity;
+                        _ret.Agent.wNationality = _lst.wNationality;
+                        _ret.Agent.wPostalCode = _lst.wPostalCode;
+                        _ret.Agent.wCounty = _lst.wCounty;
+
+                        _ret.Agent.wOccupation = _lst.wOccupation;
+                        _ret.Agent.wPost = _lst.wPost;
+                        _ret.Agent.wAssetsReport = _lst.wAssetsReport;
+                        _ret.Agent.wAgentCreateAmt = _lst.wAgentCreateAmt;
+
+                        _ret.Agent.wIsNameCardProvided = (_lst.wIsNameCardProvided ?? 'N').ToString();
+                        _ret.Agent.wIsBindingMobileSunApps = (_lst.wIsBindingMobileSunApps ?? 'N').ToString();
+
+
+                        _ret.Agent.wRelation = _lst.wRelation;
+                        _ret.Agent.wRelativeName = _lst.wRelativeName;
+                        _ret.Agent.wRelativeDepartment = _lst.wRelativeDepartment;
+
+                        _ret.Agent.wEmail = _lst.wEmail;
+
+                        _ret.Agent.wExpAutoTransfer = _lst.wExpAutoPay.ToString();
+                        _ret.Agent.wPlaceOfIssue = _lst.wPlaceOfIssue;
+                        _ret.Agent.wIsQueProvided = _lst.wIsQueProvided;
+
+                        _ret.wSuccess = true;
+                        _ret.wMsg = "";
+
+                    } else {
+                        _ret.ThrowException(new Exception(ReturnMsg.CANNOT_FIND_AGENT.ToString()));
+                    }
+
+                }
+                return Json(_ret);
+            } catch (Exception _ex) {
+                _ret.ThrowException(_ex);
+            }
+
+            return Json(_ret);
+        }
         //[ActionName("SavePreferForm")]
         //[HttpPost]
 

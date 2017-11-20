@@ -379,6 +379,7 @@
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
     <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
+    <Compile Include="Extend\OperateDb\GetOperateCustPhotoByDocumentResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranLstResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranSectionTempResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranDtl_ByCustomerListResult.cs" />
@@ -547,6 +548,7 @@
     <Compile Include="Extend\Telebet\GetCustomer_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSGroupSet_TelbResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSTel_ByUser_TelbResult.cs" />
+    <Compile Include="Extend\WebApiOperateDb\GetCustPhotoByDocumentResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateCapitalByMonthlyResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateWinLossCompResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateWinLossCustResult.cs" />
@@ -1468,6 +1470,7 @@
     <Compile Include="RequestModels\Agent\GetAgentRoveCntByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTranRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingAmtByComp_InstantRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTripDtlByTranRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTypeRatioV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentWinLossByYearsRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgent_ByFollowRt.cs" />
@@ -1498,6 +1501,7 @@
     <Compile Include="RequestModels\Agent\GetCustomerBalChipTranDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetCustomerChipTranInfoRt.cs" />
     <Compile Include="RequestModels\Agent\GetCustWinLossTranList_MDDRt.cs" />
+    <Compile Include="RequestModels\Agent\GetCustWinLossTranLogRt.cs" />
     <Compile Include="RequestModels\Agent\GetDLAgentExpCreditRt.cs" />
     <Compile Include="RequestModels\Agent\GetDocumentByRefRid_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpenseDtl_EXPRt.cs" />
@@ -1914,10 +1918,17 @@
     <Compile Include="RequestModels\OpCentralDb\WriteErrorLogRt.cs" />
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetCustPhotoByDocumentRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetCustBlackListRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetCustomerFilterRt.cs" />
+    <Compile Include="RequestModels\OperateDb\SetOperateTranCustFaceRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetDocumentByCategoryTypeRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetDocumentByRowIDRt.cs" />
     <Compile Include="RequestModels\OperateDb\DeleteFacePhotoRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetIdentifyFaceListRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetOperateCustPhotoByDocumentRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranComp_ResendRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranDtlCapitalRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranLstRt.cs" />
@@ -2024,8 +2035,14 @@
     <Compile Include="RequestModels\Place\CheckPlaceShiftRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentRelation_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTripDtlByTranRt.cs" />
+<<<<<<< HEAD
+    <Compile Include="RequestModels\Place\GetCustWinLossTranLogRt.cs" />
+=======
+    <Compile Include="RequestModels\Place\GetCustWinLossDtl_DraftRt.cs" />
+>>>>>>> ecff0e5e35c90923690f75dc60c8cb4ea40a36f6
     <Compile Include="RequestModels\Place\GetMDBossPhoto_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
+    <Compile Include="RequestModels\Place\SetCustWinLossDtl_DraftRt.cs" />
     <Compile Include="RequestModels\Place\SetProcessWinLoss_MDTravelMeetUpRt.cs" />
     <Compile Include="RequestModels\Place\SetProcessTripRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTripListByRollInTimeRt.cs" />
@@ -2417,6 +2434,8 @@
     <Compile Include="RequestModels\Telebet\UpdateTelebetExtNoRt.cs" />
     <Compile Include="RequestModels\Telebet\WriteCustTelebetLogRt.cs" />
     <Compile Include="RequestModels\UpdateClient\CheckUpdateAppFileRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetDetectFaceRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetIdentifyFaceListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetCRMOperateOrForeignCountPeriod_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateRollingForCounterRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateTranDtlRowID_GetCardCodeRt.cs" />
@@ -2448,7 +2467,9 @@
     <Compile Include="RequestModels\WebApi\CRM_GetExpDrinkRt.cs" />
     <Compile Include="RequestModels\WebApi\EMI_SetUsrChipTranRollBackRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentQRCodeRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetAgentRelationRt.cs" />
     <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_GetOpsCustBlackListInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerWalletInfo_WebApiRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerByTelbCustId_WebApiRt.cs" />
@@ -3323,25 +3344,26 @@
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_UpdateRollTranDtlOperateResult1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OP\Operate.wsdl" />
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_CheckBeforeSetCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_CheckBeforeSetCustomerResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_CheckBindingOperateRefNoResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_CheckBindingOperateRefNoResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_CheckCompanyCompNoResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_CheckForUpdateCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_CheckOperateSettleCutOffResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAgentLevelLst_ByAgentCodeInResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAgentLevelLst_ByAgentCodeInResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAgentLevelLst_ByAgentCodeInResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAgentLevelLst_ByAgentCodeInResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAgent_ByKeyLstResponse.datasource">
@@ -3350,10 +3372,10 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAgent_ByKeyLstResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAgent_ByKeyResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAgent_ByKeyResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAgent_ByKeyResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAgent_ByKeyResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAllShiftUserResponse.datasource">
@@ -3362,10 +3384,10 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetAllShiftUserResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetCompEnquiryTelResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetCompEnquiryTelResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetCompEnquiryTelResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetCompEnquiryTelResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetOperateGameSiteLstResponse.datasource">
@@ -3386,46 +3408,52 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetShiftUser_OperateFollowResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl1TemplateResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl1TemplateResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl1TemplateResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl1TemplateResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl2TemplateResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl2TemplateResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl2TemplateResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl2TemplateResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl3TemplateResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl3TemplateResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl3TemplateResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSMSLvl3TemplateResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSysTable_ByItemCodeResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSysTableByTypeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSysTable_ByItemCodeResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSysTableByTypeResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSGroupBySMSTypeResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSysTable_ByItemCodeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSGroupBySMSTypeResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSysTable_ByItemCodeResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSTelResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSGroupBySMSTypeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSTelResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSGroupBySMSTypeResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSTel_ForManageResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSTelResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSTel_ForManageResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSTelResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSTel_ForManageResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSTel_ForManageResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_CurrRateResponse.datasource">
@@ -3434,22 +3462,22 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_CurrRateResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_EOperateSettleProcessResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_EOperateSettleProcessResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GenOperateDailySMSResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GenOperateDailySMSResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GenOperateDailySMSResult1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetEnquiryTranLogResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetEnquiryTranLogResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetMUser_ByDeptResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetOperateGameSiteLstResponse.datasource">
@@ -3491,43 +3519,13 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetOpUsr_ByKeyListResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetOpUsr_ByKeyListResponse11.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetOpUsr_ByKeyListResponse2.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetOpUsr_ByKeyListResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetOpUsr_ByKeyListResult11.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetOpUsr_ByKeyListResult2.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetRptFollowerResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetRptFollowerResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetShiftUser_RowIDResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSResponse1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSResult2.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_OperateCompDtlResponse.datasource">
@@ -3536,16 +3534,19 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_OperateCompDtlResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_RptOpeWinLossCompResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_OperateTranDtlResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_RptOpeWinLossCompResponse2.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_OperateTranDtlResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_RptOpeWinLossCompResult2.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_OperateTranInOrUpResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.Op_GetValue_RptOpeWinLossCompResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_OperateTranInOrUpResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SetCustomerResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SetCustomerResult.datasource">
@@ -3554,13 +3555,7 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SetProcessSMSResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SetProcessSMSResponse1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SetProcessSMSResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SetProcessSMSResult1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SetSMSDtlResponse.datasource">
@@ -3569,19 +3564,22 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SetSMSDtlResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SMSOperateCustStatusResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SMSOperateCustStatusResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SMSOperateCustStatusResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SMSOperateCustStatusResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SMSOperateShareTelResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SMSOperateShareTelResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SMSOperateShareTelResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_SMSOperateShareTelResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_SetChangeAppsPasswordResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_SetCustomerResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_SetDocumentResponse.datasource">
@@ -3590,13 +3588,16 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_SetDocumentResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_SetExt_EOperateSettleProcessResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_SetExt_EOperateTranInsertUpdateResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_SetOperateLocationGrpResponse.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_SetExt_EOPTranDtlSectionResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.SetChangeAppsPasswordResponse.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_SetOperateLocationGrpResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP_CENTRAL\OperateOutsideWS.wsdl" />
@@ -3722,37 +3723,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OpApp\RollsMary.Data.WS_OpApp.ValidateLoginTokenResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\Operate.wsdl" />
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_CheckForUpdateCustomerResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSysTableByTypeResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSysTableByTypeResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_EOperateSettleProcessResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_EOperateSettleProcessResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_OperateTranDtlResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_OperateTranDtlResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_OperateTranInOrUpResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_OperateTranInOrUpResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_SetExt_EOperateSettleProcessResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP_CENTRAL\RollsMary.Data.WS_OP_CENTRAL.AddCapitalResponse.datasource">
@@ -4232,9 +4202,9 @@
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\WS_CRM\" />
     <WCFMetadataStorage Include="Service References\WS_OPDB\" />
+    <WCFMetadataStorage Include="Service References\WS_OP\" />
     <WCFMetadataStorage Include="Service References\WS_OP_CENTRAL\" />
     <WCFMetadataStorage Include="Service References\WS_OpApp\" />
-    <WCFMetadataStorage Include="Service References\WS_OP\" />
     <WCFMetadataStorage Include="Service References\WS_OP_CENTRAL\" />
   </ItemGroup>
   <ItemGroup>
@@ -4283,19 +4253,28 @@
       <Isolated>False</Isolated>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
-    <COMReference Include="Microsoft.Office.Core">
-      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
-      <VersionMajor>2</VersionMajor>
-      <VersionMinor>5</VersionMinor>
+    <COMReference Include="Microsoft.Office.Interop.Excel">
+      <Guid>{00020813-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>7</VersionMinor>
       <Lcid>0</Lcid>
       <WrapperTool>primary</WrapperTool>
       <Isolated>False</Isolated>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
-    <COMReference Include="Microsoft.Office.Interop.Excel">
-      <Guid>{00020813-0000-0000-C000-000000000046}</Guid>
-      <VersionMajor>1</VersionMajor>
-      <VersionMinor>7</VersionMinor>
+    <COMReference Include="Office">
+      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
+      <VersionMajor>99</VersionMajor>
+      <VersionMinor>1</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
       <Lcid>0</Lcid>
       <WrapperTool>primary</WrapperTool>
       <Isolated>False</Isolated>
@@ -4327,21 +4306,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\WS_OP\Operate.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\WS_OP\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\WS_OP\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\WS_OP\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\WS_OPDB\OperateDb.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -4352,6 +4316,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\WS_OPDB\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OP\Operate.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OP\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OP\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OP\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

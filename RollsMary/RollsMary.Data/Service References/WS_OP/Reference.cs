@@ -8666,17 +8666,17 @@ namespace RollsMary.Data.WS_OP {
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public partial class GetRollTranDtlByOperateTranDtlRIDRt : BaseRt {
         
-        private long pOperateTranDtlRIDField;
+        private string pOperateTranRefNoField;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public long pOperateTranDtlRID {
+        public string pOperateTranRefNo {
             get {
-                return this.pOperateTranDtlRIDField;
+                return this.pOperateTranRefNoField;
             }
             set {
-                this.pOperateTranDtlRIDField = value;
-                this.RaisePropertyChanged("pOperateTranDtlRID");
+                this.pOperateTranRefNoField = value;
+                this.RaisePropertyChanged("pOperateTranRefNo");
             }
         }
     }

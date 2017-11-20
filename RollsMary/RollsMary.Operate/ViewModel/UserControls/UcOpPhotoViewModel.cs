@@ -415,6 +415,7 @@ namespace RollsMary.Operate.ViewModel.UserControls {
                 wDesc = "",
                 wDocExt = wFileExt,
                 wDocName = wFileName,
+                wFileDataStreamID = Guid.NewGuid(),
                 wUpdBy = pUpdateUserRid ?? 0,
                 wSysRemark = ""
             });

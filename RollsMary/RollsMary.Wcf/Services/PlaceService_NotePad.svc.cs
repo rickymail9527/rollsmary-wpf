@@ -804,6 +804,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        /// <summary>
+        /// 版面: ipad場面平面圖->交接
+        /// Remark:增加檯面數 wTableAmt_IPad 20171117
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         public GetCustWinLossTableStaff_ShifCutRp GetCustWinLossTableStaff_ShifCut(GetCustWinLossTableStaff_ShifCutRt pRt) {
             GetCustWinLossTableStaff_ShifCutRp _rp = new GetCustWinLossTableStaff_ShifCutRp();
             string _msg = string.Empty;
@@ -986,6 +992,48 @@ namespace RollsMary.Wcf.Services {
             try {
                 PlaceInfo _info = new PlaceInfo();
                 _rp.ReturnRowID = _info.SetQuickTranRequestWithLoginUsr(pRt, ref _errCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.ReturnRowID = -1;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        /// <summary>
+        /// 版面:Ipad平面圖-> 圍數
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetCustWinLossDtl_DraftRp GetCustWinLossDtl_Draft(GetCustWinLossDtl_DraftRt pRt) {
+            GetCustWinLossDtl_DraftRp _rp = new GetCustWinLossDtl_DraftRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetCustWinLossDtl_Draft(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        /// <summary>
+        /// 版面:Ipad平面圖-> 圍數
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetCustWinLossDtl_DraftRp SetCustWinLossDtl_Draft(SetCustWinLossDtl_DraftRt pRt) {
+            SetCustWinLossDtl_DraftRp _rp = new SetCustWinLossDtl_DraftRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.ReturnRowID = _info.SetCustWinLossDtl_Draft(pRt, ref _errCode, ref _msg);
                 _rp.msg = _msg;
             } catch (Exception _ex) {
                 _rp.ReturnRowID = -1;

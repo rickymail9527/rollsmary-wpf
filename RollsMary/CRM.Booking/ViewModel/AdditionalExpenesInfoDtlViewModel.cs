@@ -176,7 +176,7 @@ namespace CRM.Booking.ViewModel {
                 if (!string.IsNullOrEmpty(ParamIn.bMsg) && (ParamIn.bMsg.Equals("Room") || ParamIn.bMsg.Equals("Heli") || ParamIn.bMsg.Equals("Passanger") || ParamIn.bMsg.Equals("Private Plane") || ParamIn.bMsg.Equals("Air Ticket"))) {
                     var _additionalExpensesDetails = ParamIn.bData as AdditionalExpensesDetails;
                     if (_additionalExpensesDetails != null) {
-                        ucAdditionalExpensesDtlVM.PaymentMethod = _additionalExpensesDetails.wPaymentMethod;
+                        ucAdditionalExpensesDtlVM.OldPaymentMethod = ucAdditionalExpensesDtlVM.PaymentMethod = _additionalExpensesDetails.wPaymentMethod;
                         ucAdditionalExpensesDtlVM.OrderNo = _additionalExpensesDetails.wOrderNo;
                         ucAdditionalExpensesDtlVM.TotalAmoumt = _additionalExpensesDetails.wTotalAmt;
                         ucAdditionalExpensesDtlVM.ExpenseSubTypeId = _additionalExpensesDetails.wExpenseSubtype;
@@ -637,7 +637,7 @@ namespace CRM.Booking.ViewModel {
                         Set_ViewModel();
                         LoadBookingDetailData();
 
-                        ucAdditionalExpensesDtlVM.PaymentMethod = ActionAdditionalExpensesResultData.pAdditionalExpenses.wPaymentMethod;
+                        ucAdditionalExpensesDtlVM.OldPaymentMethod = ucAdditionalExpensesDtlVM.PaymentMethod = ActionAdditionalExpensesResultData.pAdditionalExpenses.wPaymentMethod;
                         ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SetOldObject();
                         SetOldValues();
                     }
@@ -933,7 +933,7 @@ namespace CRM.Booking.ViewModel {
             ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
             ucAdditionalExpensesDtlVM.ExpenseStatusId = "P";
             if (string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.PaymentMethod))
-                ucAdditionalExpensesDtlVM.PaymentMethod = "DA";
+                ucAdditionalExpensesDtlVM.OldPaymentMethod = ucAdditionalExpensesDtlVM.PaymentMethod = "DA";
             ucAdditionalExpensesDtlVM.BookingRefNo = Lang.wBookingRefNo;
 
             //ucAdditionalExpensesDtlVM.Currency = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
@@ -2204,7 +2204,7 @@ namespace CRM.Booking.ViewModel {
             ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsDebitClientEnable = true;
 
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wCurrcode = "HKD";
-            ucAdditionalExpensesDtlVM.PaymentMethod = "DA";
+            ucAdditionalExpensesDtlVM.OldPaymentMethod = ucAdditionalExpensesDtlVM.PaymentMethod = "DA";
             ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
@@ -2251,7 +2251,7 @@ namespace CRM.Booking.ViewModel {
 
                 ucAdditionalExpensesDtlVM.ExpenseStatusId = objTravelPackage.wBookingStatus;
 
-                ucAdditionalExpensesDtlVM.PaymentMethod = objTravelPackage.wPaymentMethod;
+                ucAdditionalExpensesDtlVM.OldPaymentMethod = ucAdditionalExpensesDtlVM.PaymentMethod = objTravelPackage.wPaymentMethod;
                 ucAdditionalExpensesDtlVM.PaymentMethodName = objTravelPackage.PaymentMethodName;
 
                 ucAdditionalExpensesDtlVM.ExpenseTypeId = objTravelPackage.wExpenseType;

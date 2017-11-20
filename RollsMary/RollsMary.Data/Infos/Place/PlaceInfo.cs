@@ -2467,6 +2467,61 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+<<<<<<< HEAD
+        public List<GetCustWinLossTranLogResult> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt, ref string pMsg) {
+            List<GetCustWinLossTranLogResult> _rtnList = null;
+=======
+        public List<GetCustWinLossDtl_DraftResult> GetCustWinLossDtl_Draft(GetCustWinLossDtl_DraftRt pRt, ref string pMsg) {
+            List<GetCustWinLossDtl_DraftResult> _rtnList = null;
+>>>>>>> ecff0e5e35c90923690f75dc60c8cb4ea40a36f6
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+<<<<<<< HEAD
+                    _rtnList = _dc.GetCustWinLossTranLog(pRt.pCustWinLossTranRID).ToList();
+=======
+                    _rtnList = _dc.GetCustWinLossDtl_Draft(pRt.pCustWinLossTranRID).ToList();
+>>>>>>> ecff0e5e35c90923690f75dc60c8cb4ea40a36f6
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+<<<<<<< HEAD
+                AcsUtils.WriteEvtLog("GetCustWinLossTranLog", _ex);
+=======
+                AcsUtils.WriteEvtLog("GetCustWinLossDtl_Draft", _ex);
+>>>>>>> ecff0e5e35c90923690f75dc60c8cb4ea40a36f6
+                throw new Exception(_ex.Message);
+            }
+        }
+
+<<<<<<< HEAD
+=======
+        public long SetCustWinLossDtl_Draft(SetCustWinLossDtl_DraftRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                long? _rtnRowID = 0;
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCustWinLossDtl_DraftResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnRowID = _dc.SetCustWinLossDtl_Draft(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref _rtnRowID, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowID ?? 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+>>>>>>> ecff0e5e35c90923690f75dc60c8cb4ea40a36f6
+
 
         #region CallApi
         private string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values) {
