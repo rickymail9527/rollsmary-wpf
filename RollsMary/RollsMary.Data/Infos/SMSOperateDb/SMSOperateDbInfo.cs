@@ -560,25 +560,27 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                             string _OpsManGroupID = string.Empty;
                             WS_OP.OP_GetSysTable_ByItemCodeRt _GetSysTable_ByItemCodeRt = new WS_OP.OP_GetSysTable_ByItemCodeRt() { pItemCode = "SMS_SUNPEOPLE_OPSMAN_GROUPID" };
                             _OpsManGroupID = _os.OP_GetSysTable_ByItemCode(_GetSysTable_ByItemCodeRt, ref pMsg).ToList().Select(s => s.wValue).FirstOrDefault();
-                            string[] _operateTelLst = _OpsManGroupID.Split(',');
-                            foreach (string _operateTel in _operateTelLst) {
-                                _SMSTelDtl.Add(new eSMSTelDtl { wLang = _OpsManWrittenLang, wTelNo = _operateTel, wIsSunPeople = 'A' });
-                                if (!string.IsNullOrEmpty(_telStr))
-                                    _telStr += ", \r\n";
-                                _telStr += _operateTel;
-                            }
-                            if (!pIsSMSPreview) {       //Task #35272 營運重發 增加預覽功能 20170816
-                                SetBeforeProcessSMS_Operate(new WS_OP.OP_GetAgent_ByKeyResult(), _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
-                            } else {
-                                //2017-08-17 預覽需要顯示到
-                                _SMSResultModel = new Share.Models.SMS.SMSResultModel();
-                                _SMSResultModel.wAgentCName = string.Empty;//_agent.wCName;
-                                _SMSResultModel.wAgentCodeIn = string.Empty;//_agent.wAgentCodeIn;
-                                _SMSResultModel.wAgentCode = string.Empty;//_agent.wAgentCode;
-                                _SMSResultModel.wAgentEName = string.Empty;//_agent.wEName;
-                                _SMSResultModel.wTelNo = _telStr;
-                                _SMSResultModel.wMessage = _rtnStrList[0];
-                                _rtnSMSList.Add(_SMSResultModel);
+                            if (!string.IsNullOrEmpty(_OpsManGroupID)) {
+                                string[] _operateTelLst = _OpsManGroupID.Split(',');
+                                foreach (string _operateTel in _operateTelLst) {
+                                    _SMSTelDtl.Add(new eSMSTelDtl { wLang = _OpsManWrittenLang, wTelNo = _operateTel, wIsSunPeople = 'A' });
+                                    if (!string.IsNullOrEmpty(_telStr))
+                                        _telStr += ", \r\n";
+                                    _telStr += _operateTel;
+                                }
+                                if (!pIsSMSPreview) {       //Task #35272 營運重發 增加預覽功能 20170816
+                                    SetBeforeProcessSMS_Operate(new WS_OP.OP_GetAgent_ByKeyResult(), _rtnStrList[0], _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Management, pRt.pPreviewMode, ref pMsg);
+                                } else {
+                                    //2017-08-17 預覽需要顯示到
+                                    _SMSResultModel = new Share.Models.SMS.SMSResultModel();
+                                    _SMSResultModel.wAgentCName = string.Empty;//_agent.wCName;
+                                    _SMSResultModel.wAgentCodeIn = string.Empty;//_agent.wAgentCodeIn;
+                                    _SMSResultModel.wAgentCode = string.Empty;//_agent.wAgentCode;
+                                    _SMSResultModel.wAgentEName = string.Empty;//_agent.wEName;
+                                    _SMSResultModel.wTelNo = _telStr;
+                                    _SMSResultModel.wMessage = _rtnStrList[0];
+                                    _rtnSMSList.Add(_SMSResultModel);
+                                }
                             }
                         }
                         //End send manage sms for sunpeople opsman
