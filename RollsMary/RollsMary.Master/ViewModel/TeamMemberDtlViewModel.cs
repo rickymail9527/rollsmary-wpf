@@ -201,7 +201,12 @@ namespace RollsMary.Master.ViewModel {
                 SetTeamRt rt = new SetTeamRt();
                 SetTeamRp _u = new SetTeamRp();
 
-                foreach (GetTeamMemberListResult Member in MemberListData) {
+                var tmp = TeamMemberTransaction.ToList();
+                tmp.RemoveAll(m => m.RecordState == 'I' || m.RecordState == 'U');
+
+                TeamMemberTransaction = new ObservableCollection<SetTeamMemberDTL>(tmp);
+
+                foreach (GetTeamMemberListResult Member in MemberListData) {                  
                     if (Member.RowID != 0) {
                         TeamMemberTransaction.Add(new SetTeamMemberDTL { wUsrRID = (long)Member.wUsrRID, wTeamRID = ParamIn.bRowID, RecordState = 'U', wStatus = 'A', RowID = Member.RowID ?? 0, wRole = Member.wRole });
                     } else
