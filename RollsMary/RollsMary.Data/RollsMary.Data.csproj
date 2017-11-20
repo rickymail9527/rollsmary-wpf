@@ -2035,11 +2035,8 @@
     <Compile Include="RequestModels\Place\CheckPlaceShiftRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentRelation_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTripDtlByTranRt.cs" />
-<<<<<<< HEAD
     <Compile Include="RequestModels\Place\GetCustWinLossTranLogRt.cs" />
-=======
     <Compile Include="RequestModels\Place\GetCustWinLossDtl_DraftRt.cs" />
->>>>>>> ecff0e5e35c90923690f75dc60c8cb4ea40a36f6
     <Compile Include="RequestModels\Place\GetMDBossPhoto_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
     <Compile Include="RequestModels\Place\SetCustWinLossDtl_DraftRt.cs" />
