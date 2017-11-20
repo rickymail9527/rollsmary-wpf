@@ -11508,6 +11508,7 @@
       <Column Name="wUplvlAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUplvlAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUplvlAgentNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUplvlAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wUplvlAgentIdentity" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wMDBossCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wMDBossName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />

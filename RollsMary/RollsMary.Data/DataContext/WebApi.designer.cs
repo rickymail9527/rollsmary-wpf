@@ -145760,6 +145760,8 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		
 		private string _wUplvlAgentNickName;
 		
+		private System.Nullable<int> _wUplvlAgentLevel;
+		
 		private string _wUplvlAgentIdentity;
 		
 		private string _wMDBossCodeIn;
@@ -146514,6 +146516,22 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wUplvlAgentNickName != value))
 				{
 					this._wUplvlAgentNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUplvlAgentLevel", DbType="Int")]
+		public System.Nullable<int> wUplvlAgentLevel
+		{
+			get
+			{
+				return this._wUplvlAgentLevel;
+			}
+			set
+			{
+				if ((this._wUplvlAgentLevel != value))
+				{
+					this._wUplvlAgentLevel = value;
 				}
 			}
 		}
