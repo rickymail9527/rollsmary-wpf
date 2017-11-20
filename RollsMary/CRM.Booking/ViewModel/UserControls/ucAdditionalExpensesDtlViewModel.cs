@@ -765,6 +765,14 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
+        private string __oldPaymentMethod;
+        public string OldPaymentMethod {
+            get { return __oldPaymentMethod; }
+            set {
+                Set(() => OldPaymentMethod, ref __oldPaymentMethod, value);
+            }
+        }
+
         private string __paymentMethodName;
         public string PaymentMethodName {
             get { return __paymentMethodName; }
@@ -1065,7 +1073,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 UcDebitDateVM.UcUpdatedbyVM.IsShow = true;
                 LoadAdditionalExpenseDetails(AdditionalExpensesModel);
                 BindServiceCounterAndDebiDate(AdditionalExpensesModel);
-                PaymentMethod = AdditionalExpensesModel.pAdditionalExpensesDetails.wPaymentMethod;
+                OldPaymentMethod = PaymentMethod = AdditionalExpensesModel.pAdditionalExpensesDetails.wPaymentMethod;
 
                 // Get eBooking
                 GetBookingRp _rp = __bookingRepository.GetBooking(new GetBookingRt() { pBookingId = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingId });
@@ -1261,13 +1269,18 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         #region PRIVATE FUNCTIONS
         private async void AddCashTransfer() {
-            if (AdditionalExpensesModel != null && AdditionalExpensesModel.pAdditionalExpensesDetails != null && UcStrCounterAndAccountVM != null && AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid > 0) {
+            if (OldPaymentMethod == PaymentMethod &&
+                AdditionalExpensesModel != null &&
+                AdditionalExpensesModel.pAdditionalExpensesDetails != null &&
+                UcStrCounterAndAccountVM != null &&
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid, wDebitAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid;
                 await UcCashTransferVM.LoadData();
-                ReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
+                if (UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count() > 0)
+                    ReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }
@@ -1329,7 +1342,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         private void BindDefaultData() {
             // ExpenseStatusId = "P";
-            PaymentMethod = "DA";
+            OldPaymentMethod = PaymentMethod = "DA";
             Currency = "HKD";
         }
 

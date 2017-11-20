@@ -2295,13 +2295,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void AddCashTransfer() {
-            if (ActionBookingAirTicketResultData.pBookingResult.RowID > 0) {
+            if (__setAirTicketResultOldData.wPaymentMethod == PaymentMethod &&
+                ActionBookingAirTicketResultData.pBookingResult.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = ActionBookingAirTicketResultData.pBookingResult.RowID, wDebitAgentCodeIn = ActionBookingAirTicketResultData.pBookingResult.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = ActionBookingAirTicketResultData.pBookingResult.RowID;
                 await UcCashTransferVM.LoadData();
-                ActionBookingAirTicketResultData.pBookingAirTicketResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
+                if (UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count() > 0)
+                    ActionBookingAirTicketResultData.pBookingAirTicketResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.Msg_SaveBookingValidationMessage);
             }

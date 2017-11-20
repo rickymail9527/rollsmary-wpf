@@ -9,8 +9,6 @@
              DispatcherUnhandledException="Application_DispatcherUnhandledException"
 
              mc:Ignorable="d">
-    <!--StartupUri="Login.xaml"  MainWindow
-             mc:Ignorable="d">-->
 
     <Application.Resources>
         <ResourceDictionary>

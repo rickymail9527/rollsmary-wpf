@@ -92,21 +92,32 @@
                     Command="{Binding AccQueFormCommand}"
                     Content="{x:Static lang:Lang.txtQuestionnaireForm}"
                     Visibility="{Binding ChangePrintAccQueFormVisibility}" />
-                <Button
-                    x:Name="btnAgentExtMembership"
-                    Height="32"
-                    MinWidth="80"
-                    Margin="5,0,0,0"
-                    Command="{Binding AddEditAgentExtMembershipCommand}"
-                    Content="{x:Static lang:Lang.btnAgentExtMembership}"
-                    Visibility="{Binding VisAddEditAgentExtMembership}" />
-                <TextBox Text="{Binding AdminAction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="10" Height="15" Margin="10,0,0,0" Background="Transparent">
+                <TextBox
+                    Width="10"
+                    Height="15"
+                    Margin="10,0,0,0"
+                    Background="Transparent"
+                    Text="{Binding AdminAction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                     <TextBox.InputBindings>
                         <KeyBinding Key="Enter" Command="{Binding AdminActionCommand}" />
                     </TextBox.InputBindings>
                 </TextBox>
-                <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="Skip SMS" Foreground="Red" Visibility="{Binding IsSendSMS, Converter={converter:ValueToVisibilityConverter IsInverse=True}}"/>
+                <TextBlock
+                    Foreground="Red"
+                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Text="Skip SMS"
+                    Visibility="{Binding IsSendSMS, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
             </StackPanel>
+            <Button
+                x:Name="btnAgentExtMembership"
+                Height="32"
+                MinWidth="80"
+                Margin="5,0,0,0"
+                Command="{Binding AddEditAgentExtMembershipCommand}"
+                Content="{x:Static lang:Lang.btnAgentExtMembership}"
+                Visibility="{Binding VisAddEditAgentExtMembership}" />
+            <!--  Name Card  -->
+            <uc:UcNameCardView DataContext="{Binding UcNameCardVM}" />
         </StackPanel>
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <AdornerDecorator>
@@ -555,8 +566,6 @@
                                 </TextBox>
                             </StackPanel>
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                <!--  Name Card  -->
-                                <uc:UcNameCardView DataContext="{Binding UcNameCardVM}" />
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSex}" />
                                 <b:ListBoxEx
                                     Width="120"
@@ -581,7 +590,7 @@
                                     x:Name="spAgentTypeAndLevelType"
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentType}" />
                                     <ComboBox
                                         x:Name="cbAgentType_Agent"
@@ -644,7 +653,7 @@
                             <StackPanel
                                 Margin="0,0,0,5"
                                 Orientation="Horizontal"
-                                Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
+                                Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAcctType}" />
                                 <ComboBox
                                     MinWidth="120"
@@ -923,9 +932,9 @@
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel>
-                                <uc:UcNationView DataContext="{Binding UcNationVM}" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH'}"/>
+                                <uc:UcNationView DataContext="{Binding UcNationVM}" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH'}" />
                             </StackPanel>
-                            <StackPanel x:Name="spForSMS" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH'}">
+                            <StackPanel x:Name="spForSMS" Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH'}">
                                 <!--<StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNationality}" />
                                     <TextBox
@@ -946,7 +955,8 @@
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>
-                                    --><!--<ComboBox x:Name="cbCountry" ItemsSource="{Binding CountryList}" DisplayMemberPath="wCName" SelectedValuePath="wCountryCode" MinWidth="120">
+                                -->
+                                <!--<ComboBox x:Name="cbCountry" ItemsSource="{Binding CountryList}" DisplayMemberPath="wCName" SelectedValuePath="wCountryCode" MinWidth="120">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="SelectionChanged">
                                                 <i:InvokeCommandAction Command="{Binding Country_SelectionChangedCommand}"
@@ -956,7 +966,8 @@
                                         <ComboBox.SelectedValue>
                                             <Binding Mode="TwoWay" Path="AgentDtlResult.wNationality" NotifyOnValidationError="True" ValidatesOnExceptions="True" UpdateSourceTrigger="PropertyChanged" />
                                         </ComboBox.SelectedValue>
-                                    </ComboBox>--><!--
+                                    </ComboBox>-->
+                                <!--
                                 </StackPanel>-->
                                 <!--<StackPanel
                                     Margin="0,0,0,5"
@@ -1218,7 +1229,7 @@
                             <StackPanel
                                 x:Name="spForAgent"
                                 IsEnabled="{Binding IsEnabledForAgent}"
-                                Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
+                                Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                 <StackPanel Margin="10,0,0,5" Orientation="Horizontal">
                                     <uc:UcAgentView
                                         x:Name="ucRelatedAgent"
@@ -1485,12 +1496,12 @@
                                     Name="tbkAgentCreateAmt"
                                     Style="{StaticResource LabelStyle}"
                                     Text="{x:Static lang:Lang.wAgentCreateAmt}"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}" />
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH,STORE'}" />
                                 <TextBox
                                     x:Name="tbAgentCreateAmt"
                                     MaxLength="50"
                                     Style="{StaticResource TextBoxStyle}"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                     <TextBox.Text>
                                         <Binding
                                             Mode="TwoWay"
@@ -1810,7 +1821,7 @@
                                     Name="spWebPassword"
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTelbWebPassword}" />
                                     <Button
                                         Margin="0,0,3,0"
@@ -1821,7 +1832,7 @@
                                     Name="spTelebetCurrCode"
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAgentTelbCurrency}" />
                                     <ComboBox
                                         x:Name="cbCurrCode"
@@ -1842,7 +1853,7 @@
                                     Name="spTelebetCashType"
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
-                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter='AUTH,STORE'}">
+                                    Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH,STORE'}">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCashType}" />
                                     <ComboBox
                                         x:Name="cbCashType"
@@ -2158,10 +2169,22 @@
                                     CornerRadius="5"
                                     IsEnabled="{Binding IsEnabledContact}"
                                     Visibility="{Binding IsShowAgentContract}">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="{x:Static lang:Lang.txtRelatedContract}" MinWidth="70" Margin="0,3,0,0" Style="{StaticResource LabelStyle}"/>
-                                        <Button ToolTip="{x:Static lang:Lang.txtRelatedContract}" MinWidth="24" MinHeight="24" Command="{Binding UploadRelatedContractCommand}">
-                                            <Image Source="/RollsMary.Share;Component/Resources/images/icoUpload.png" Width="20" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                        <TextBlock
+                                            MinWidth="70"
+                                            Margin="0,3,0,0"
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.txtRelatedContract}" />
+                                        <Button
+                                            MinWidth="24"
+                                            MinHeight="24"
+                                            Command="{Binding UploadRelatedContractCommand}"
+                                            ToolTip="{x:Static lang:Lang.txtRelatedContract}">
+                                            <Image
+                                                Width="20"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Source="/RollsMary.Share;Component/Resources/images/icoUpload.png" />
                                         </Button>
                                     </StackPanel>
                                 </Border>
@@ -2393,8 +2416,8 @@
                                         Margin="20,0,0,0"
                                         VerticalAlignment="Center"
                                         VerticalContentAlignment="Center"
-                                        Visibility="Collapsed"
-                                        Content="{x:Static lang:Lang.txtCompRelate}">
+                                        Content="{x:Static lang:Lang.txtCompRelate}"
+                                        Visibility="Collapsed">
                                         <CheckBox.IsChecked>
                                             <Binding
                                                 Converter="{StaticResource CheckBoxValConverter}"
@@ -2406,13 +2429,19 @@
                                     </CheckBox>
 
                                     <!--<TextBlock Text="{Binding AgentRelateDisplay}" Style="{StaticResource TextStyle_Path}" FontSize="12" Margin="20,0,0,0" Visibility="{Binding VisAgentRelate}">-->
-                                    <TextBlock Text="{Binding AgentRelateDisplay}" Style="{StaticResource TextStyle_Path}" FontSize="12" Margin="20,0,0,0" Visibility="Collapsed">
-                                    <TextBlock.InputBindings>
-                                            <MouseBinding MouseAction="LeftClick" Command="{Binding PopAgentSummaryCommand}" CommandParameter="{Binding AgentExtResult.wAgentCodeIn_CompRelate}" >
-                                           
-                                        </MouseBinding>
-                                    </TextBlock.InputBindings>
-                                </TextBlock>
+                                    <TextBlock
+                                        Margin="20,0,0,0"
+                                        FontSize="12"
+                                        Style="{StaticResource TextStyle_Path}"
+                                        Text="{Binding AgentRelateDisplay}"
+                                        Visibility="Collapsed">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding
+                                                Command="{Binding PopAgentSummaryCommand}"
+                                                CommandParameter="{Binding AgentExtResult.wAgentCodeIn_CompRelate}"
+                                                MouseAction="LeftClick" />
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
 
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
@@ -2641,7 +2670,7 @@
                         <!--</toolkit:BusyIndicator>-->
                     </StackPanel>
                     <!--  相似戶口begin  -->
-                    <StackPanel x:Name="spAgentExists" Visibility="{Binding AgentExistsList.Count, Converter={converter:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0, FallbackValue=Collapsed}">
+                    <StackPanel x:Name="spAgentExists" Visibility="{Binding AgentExistsList.Count, Converter={converter:ComparisonConverter CompareType=LT, IsInverse=True}, ConverterParameter=0, FallbackValue=Collapsed}">
                         <TextBlock
                             FontSize="16"
                             Style="{StaticResource LabelStyle}"

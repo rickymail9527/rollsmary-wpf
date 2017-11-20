@@ -2126,7 +2126,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PRIVATE FUNCTIONS
         private async void AddCashTransfer() {
-            if (ActionBookingHelicopterResultData != null &&
+            if (OldActionBookingHelicopterResultData.pBookingHeliResult.wPaymentMethod == PaymentMethod &&
+                ActionBookingHelicopterResultData != null &&
                 ActionBookingHelicopterResultData.pBookingResult != null &&
                 UcStrCounterAndAccountVM != null &&
                 ActionBookingHelicopterResultData.pBookingResult.RowID > 0) {
@@ -2135,7 +2136,8 @@ namespace CRM.Booking.ViewModel {
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = ActionBookingHelicopterResultData.pBookingResult.RowID;
                 await UcCashTransferVM.LoadData();
-                ActionBookingHelicopterResultData.pBookingHeliResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
+                if (UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count() > 0)
+                    ActionBookingHelicopterResultData.pBookingHeliResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }
