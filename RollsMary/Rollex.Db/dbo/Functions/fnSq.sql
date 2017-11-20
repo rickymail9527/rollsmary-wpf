@@ -1,0 +1,11 @@
+﻿
+
+create FUNCTION [dbo].[fnSq]
+	(
+	@pName NVARCHAR(MAX)
+	)
+RETURNS NVARCHAR(MAX)
+AS
+BEGIN
+	RETURN CHAR(39) + LTRIM(RTRIM(@pName)) + CHAR(39)
+END

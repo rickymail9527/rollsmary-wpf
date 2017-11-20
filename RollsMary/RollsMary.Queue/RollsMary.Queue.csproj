@@ -1,0 +1,414 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C039CBC0-D65B-492A-97FD-78013A2158C1}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Queue</RootNamespace>
+    <AssemblyName>RollsMary.Queue</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>C:\Publish\RollsMary.Queue\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>2</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>3E23130A9B64E56E2CB385984BF2D6729EE7516C</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>RollsMary.Queue_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>false</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Acs.Utils.WinServiceManager">
+      <HintPath>..\Libs\Acs.Utils.WinServiceManager.dll</HintPath>
+    </Reference>
+    <Reference Include="ChineseConverter, Version=1.0.0.0, Culture=neutral, PublicKeyToken=9ecab500adebae88, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\ChineseConverter.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>..\Libs\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="PushSharp.Android">
+      <HintPath>..\Libs\PushSharp.Android.dll</HintPath>
+    </Reference>
+    <Reference Include="PushSharp.Core">
+      <HintPath>..\Libs\PushSharp.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiAgent.cs">
+      <Link>Model\CaliApi\ApiAgent.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiAgentMapping.cs">
+      <Link>Model\CaliApi\ApiAgentMapping.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiBase.cs">
+      <Link>Model\CaliApi\ApiBase.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiBaseAgent.cs">
+      <Link>Model\CaliApi\ApiBaseAgent.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiCapitalTran.cs">
+      <Link>Model\CaliApi\ApiCapitalTran.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiChipTran.cs">
+      <Link>Model\CaliApi\ApiChipTran.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiCompShift.cs">
+      <Link>Model\CaliApi\ApiCompShift.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiCustomer.cs">
+      <Link>Model\CaliApi\ApiCustomer.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiCustomerPhoto.cs">
+      <Link>Model\CaliApi\ApiCustomerPhoto.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiCustWinLossTran.cs">
+      <Link>Model\CaliApi\ApiCustWinLossTran.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiExpense.cs">
+      <Link>Model\CaliApi\ApiExpense.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiExpTran.cs">
+      <Link>Model\CaliApi\ApiExpTran.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiIOUTran.cs">
+      <Link>Model\CaliApi\ApiIOUTran.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiPlaceShift.cs">
+      <Link>Model\CaliApi\ApiPlaceShift.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiResult.cs">
+      <Link>Model\CaliApi\ApiResult.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiRollTran.cs">
+      <Link>Model\CaliApi\ApiRollTran.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiRollTranDtl.cs">
+      <Link>Model\CaliApi\ApiRollTranDtl.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiRollTranDtlRatio.cs">
+      <Link>Model\CaliApi\ApiRollTranDtlRatio.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiSettlePeriod.cs">
+      <Link>Model\CaliApi\ApiSettlePeriod.cs</Link>
+    </Compile>
+    <Compile Include="..\RollsMary.Web\RollsMary.Web\Models\ApiSpecialIOUTran.cs">
+      <Link>Model\CaliApi\ApiSpecialIOUTran.cs</Link>
+    </Compile>
+    <Compile Include="ApiProcess.cs" />
+    <Compile Include="Api_Cali_Utils.cs" />
+    <Compile Include="API_Utils.cs" />
+    <Compile Include="DataContext\CRM.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CRM.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\Queue.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Queue.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\RollsMary.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RollsMary.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="Extend\GetApiLogQueueResult.cs" />
+    <Compile Include="Extend\GetQueProcsResult.cs" />
+    <Compile Include="Extend\GetSMSAirTicketBookingWait_ReminderResult.cs" />
+    <Compile Include="Extend\GetSMSTourGuideBookingResult.cs" />
+    <Compile Include="Extend\GetSMSRoomBookingAgency_ReminderResult.cs" />
+    <Compile Include="Extend\GetSMSRoomBooking_ReminderResult.cs" />
+    <Compile Include="Extend\GetSMSAirTicketBooking_ReminderResult.cs" />
+    <Compile Include="Extend\GetSMSFerryBookingResult.cs" />
+    <Compile Include="Extend\GetSMSPickupDropOffBookingResult.cs" />
+    <Compile Include="Extend\GetSMSPrivatePlaneBooking_ReminderResult.cs" />
+    <Compile Include="Extend\GetSMSPrivatePlaneBookingResult.cs" />
+    <Compile Include="Extend\GetSMSHeliBookingResult.cs" />
+    <Compile Include="Extend\GetSMSAirTicketBookingResult.cs" />
+    <Compile Include="Extend\GetSMSChipResult.cs" />
+    <Compile Include="Helper\ApiUtil.cs" />
+    <Compile Include="Helper\Enum.cs" />
+    <Compile Include="Helper\LogUtil.cs" />
+    <Compile Include="Helper\QueueInfo.cs" />
+    <Compile Include="Helper\QueueType.cs" />
+    <Compile Include="Helper\QueueUtil.cs" />
+    <Compile Include="Infos\QueueInfo.cs" />
+    <Compile Include="Model\ApiCaliParamModel.cs" />
+    <Compile Include="Model\ApiSofitelFxRateResult.cs" />
+    <Compile Include="Model\ApiSunSMSResult.cs" />
+    <Compile Include="Model\ApiSunPeopleResult.cs" />
+    <Compile Include="Model\ApiInternalResult.cs" />
+    <Compile Include="Model\DailyFollowTipModel.cs" />
+    <Compile Include="Model\DailyExpModel.cs" />
+    <Compile Include="Process\API_Lucky_Draw_Process.cs" />
+    <Compile Include="Process\API_Send_CRM_TripSMS_Process.cs" />
+    <Compile Include="Process\API_Set_CRM_TripSMS_Process.cs" />
+    <Compile Include="Process\API_Sofitel_FxRate_Process.cs" />
+    <Compile Include="Process\API_BNU_Process.cs" />
+    <Compile Include="Process\API_BTM_Process.cs" />
+    <Compile Include="Process\Api_CRM_Trip_Process.cs" />
+    <Compile Include="Process\ProcessSyncOpSettle.cs" />
+    <Compile Include="Process\API_TG_Process.cs" />
+    <Compile Include="Process\API_CRM_Process.cs" />
+    <Compile Include="Process\API_SMS_SunSMS_Process.cs" />
+    <Compile Include="Process\API_SMS_SunPeople_Process.cs" />
+    <Compile Include="Process\API_InternalSms_Process.cs" />
+    <Compile Include="Process\API_RestApi_Process.cs" />
+    <Compile Include="Process\API_RollTranInOut_Process.cs" />
+    <Compile Include="Process\API_Centroid_Process.cs" />
+    <Compile Include="Process\API_SmartApi_Process.cs" />
+    <Compile Include="Process\API_SMS_Process.cs" />
+    <Compile Include="Process\API_SUNAPP_Process.cs" />
+    <Compile Include="Process\API_Suncity_Process.cs" />
+    <Compile Include="Process\API_UOAPP_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_Agent_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_CapitalTran_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_ChipTran_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_CompShift_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_CustomerPhoto_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_Customer_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_CustWinLossTran_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_Expense_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_ExpTran_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_IOUTran_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_PlaceShift_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_RollTranDtl_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_RollTran_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_SettlePeriod_Process.cs" />
+    <Compile Include="Process\CaliApi\API_Cali_SpecialIOUTran_Process.cs" />
+    <Compile Include="Process\DBJob_QueProcs_Process.cs" />
+    <Compile Include="Process\Other\API_Other_AgentPhoto_Process.cs" />
+    <Compile Include="Process\Other\API_Other_InsertMAgent_Process.cs" />
+    <Compile Include="Process\Other\API_Other_MemberCashDeposit_Process.cs" />
+    <Compile Include="Process\Other\API_Other_OPPUSHNOTIFICATION_Process.cs" />
+    <Compile Include="Process\Other\API_Other_RollPotentialAgent_Process.cs" />
+    <Compile Include="Process\Other\API_Other_UpdateAccountType_Process.cs" />
+    <Compile Include="Process\Other\API_Other_UpdateCreditTranShare_Process.cs" />
+    <Compile Include="Process\Other\API_Other_UpdateExpense_Process.cs" />
+    <Compile Include="Process\Other\API_Other_UpdateForeignExpType_FromCRM_Process.cs" />
+    <Compile Include="Process\Other\API_Other_UpdateMAgent_Process.cs" />
+    <Compile Include="Process\Other\API_Other_UpdateMemberCard_Process.cs" />
+    <Compile Include="ProjectInstaller.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ProjectInstaller.Designer.cs">
+      <DependentUpon>ProjectInstaller.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Queue.cs" />
+    <Compile Include="QueueService.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="QueueService.Designer.cs">
+      <DependentUpon>QueueService.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service References\CRM\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\CRM.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>CRM.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\Queue.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>Queue.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\RollsMary.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>RollsMary.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\CRM.dbml.layout">
+      <DependentUpon>CRM.dbml</DependentUpon>
+    </None>
+    <EmbeddedResource Include="NLog.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <None Include="Properties\app.manifest" />
+    <None Include="Properties\DataSources\System.Xml.XmlNode.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\CRM\RollsMary.Queue.CRM.Result.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRM\sccrm.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\RollsMary.dbml.layout">
+      <DependentUpon>RollsMary.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\Queue.dbml.layout">
+      <DependentUpon>Queue.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
+      <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
+      <Name>AcsFabric.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
+      <Name>RollsMary.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ToolsBox.SMS\SMSEngine\SMSEngine.csproj">
+      <Project>{9996bd51-e255-4abb-890f-dd089252f63b}</Project>
+      <Name>SMSEngine</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ProjectInstaller.resx">
+      <DependentUpon>ProjectInstaller.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CRM\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRM\sccrm.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRM\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRM\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRM\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.6">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.6 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

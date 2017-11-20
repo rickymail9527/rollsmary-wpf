@@ -1,0 +1,82 @@
+﻿CREATE PROCEDURE [spq].[GetRemittanceTranList]
+/*
+	版面: 匯款交易 
+	EXEC [spq].[GetRemittanceTranList] 10,'1000000001',NULL,NULL,NULL,'','','','',1,20
+*/
+	@pCompNo		AS int,
+	@pCageCodeIn	AS VARCHAR(14),
+	@pAgentCodeIn	AS varchar(14),
+	@pFromDate		AS datetime,
+	@pToDate		AS datetime,
+	@pTranType		AS char(2),
+	@pRefNo			AS VARCHAR(20),
+	@pExchangeStatus AS varchar(1),
+	@pLineGrp		 AS nvarchar(10),  ---- 2017-5-15 R#30577 加上LineGrp處理
+	@pSort			AS varchar(20),
+	@pPageNum		AS int,
+    @pPageSize		AS int
+AS
+BEGIN
+	SET NOCOUNT ON;	
+	/*
+		版面：其他-> 匯款管理
+			
+	*/
+	SET @pCompNo = ISNULL(@pCompNo,0);
+	SET @pCageCodeIn = ISNULL(@pCageCodeIn,'');
+	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn,'');
+	SET @pTranType = ISNULL(@pTranType,'');
+	SET @pRefNo = ISNULL(@pRefNo,'');
+	SET @pPageSize = ISNULL(@pPageSize, 0);
+	SET @pPageNum = ISNULL(@pPageNum, 1);
+	IF @pPageSize <= 0
+		SET @pPageSize = 10;
+
+
+	
+	WITH cteData AS(
+		SELECT r.RowID,r.wRefNo, r.wCompNo, c.wCName as wCompCName, r.wCageCodeIn, r.wCurDateTime, r.wDate, 
+    r.wShift, r.wAgentCodeIn, a.wAgentCode as wAgentCode, a.wCName as wAgentCName, a.wEName as wAgentEName, a.wAgentCode_Display as wAgentCode_Display,
+	r.wTranType, r.wFromCurrCode, fmCurr.wCName as wFromCurrCName, fmCurr.wEName as wFromCurrEName, r.wAmount, 
+    r.wFromFxRate, r.wFromFxRateDiv, r.wToCurrCode, toCurr.wCName as wToCurrCName, toCurr.wEName as wToCurrEName, r.wHandlingRate, 
+    r.wHandlingAmt, r.wTrasferredAmt, r.wSysRemark, r.wPeriodCodeIn, 
+    r.wUpdBy, r.wUpdDt, r.wInputDate,
+    u.wCName as wUpdByCName, r.wStore, r.wLocation, r.wRemark , auth.wCName AS wAuthByCName, r.wExchangeStatus, r.wGuid, r.wIsVoid
+	FROM
+		eRemittanceTran AS r
+	INNER JOIN
+		mAgent AS a ON r.wAgentCodeIn = a.wAgentCodeIn
+	INNER JOIN
+		mCompany AS c ON r.wCompNo = c.wCompNo
+	LEFT JOIN
+		mUsr AS u ON r.wUpdBy = u.RowID
+	LEFT JOIN
+		mUsr AS auth ON r.wAuthBy = auth.RowID
+	INNER JOIN
+		mCurrency fmCurr on r.wFromCurrCode = fmCurr.wCurrCode
+	INNER JOIN
+		mCurrency toCurr on r.wToCurrCode = toCurr.wCurrCode	
+
+	WHERE (r.wCompNo = @pCompNo OR @pCompNo = 0) AND (r.wCageCodeIn = @pCageCodeIn OR @pCageCodeIn = '') AND
+		(r.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '') AND
+		(r.wInputDate >= @pFromDate OR @pFromDate IS NULL) AND (r.wInputDate < = @pToDate OR @pToDate IS NULL) AND
+		(r.wTranType = @pTranType OR @pTranType = '') AND
+		(r.wRefNo = @pRefNo OR @pRefNo = '') AND
+		(r.wExchangeStatus = @pExchangeStatus OR @pExchangeStatus = '') AND
+		(ISNULL(@pLineGrp,'') = '' OR  @pLineGrp IN(a.wLineGrp, a.wViewGrp)) AND -- 2017-5-15 R#30577 加上LineGrp處理
+		r.wIsVoid = 'N' 
+
+	),cteCnt AS
+	(
+		SELECT COUNT(*)  AS wCnt
+			FROM cteData cd
+	)
+	SELECT *
+		FROM cteData cd
+			,cteCnt cc
+		ORDER BY wInputDate DESC 
+		,cd.wUpdDt desc		
+		OFFSET @pPageSize * (@pPageNum - 1) ROWS
+
+		FETCH NEXT @pPageSize ROWS ONLY;
+END

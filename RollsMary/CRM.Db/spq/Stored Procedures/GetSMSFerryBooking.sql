@@ -1,0 +1,105 @@
+﻿CREATE PROCEDURE [spq].[GetSMSFerryBooking]
+    @pBookingRid BIGINT ,
+    @pGuid VARCHAR(50) ,
+    @pLangCd VARCHAR(30)
+AS
+    BEGIN
+        SET NOCOUNT ON;
+
+        IF @@trancount = 0
+            SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+		
+		SET @pLangCd = LOWER(@pLangCd);    
+
+        WITH    ctePassengerData
+                  AS ( SELECT   CASE WHEN @pLangCd = 'en-gb' THEN p.wEName
+                                     ELSE p.wCName
+                                END AS wName
+                       FROM     dbo.ePassengerDetails pd
+                                LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
+                       WHERE    pd.wBookingRid = @pBookingRid
+                     )
+            SELECT  bf.RowID ,
+                    bf.wBookingRid ,
+                    bf.wClassCd ,
+                    bf.wTicketType ,
+                    bf.wPaymentMethod ,
+                    bf.wRouteRid ,
+                    bf.wDepartDt ,
+                    bf.wCurrCode ,
+                    bf.wExpAmt ,
+                    bf.wQuantity ,
+                    bf.wTotalAmt ,
+                    bf.wCost ,
+                    bf.wRemark ,
+                    bf.wOrderNo ,
+                    bf.wReceiptNo ,
+                    bf.wUnitAmt ,
+                    bf.wSeqNo ,
+                    bf.wTicketId ,
+                    bf.wStatus ,
+                    r.wRouteFrom ,
+                    r.wRouteTo ,
+                    b.wBookingType ,
+                    b.wRefNo ,
+                    b.GUID ,
+                    b.wReqCounterRid ,
+                    b.wDebitCounterRid ,
+                    b.wReqCustomerRid ,
+                    b.wDebitCustomerRid ,
+                    b.wReqDepartment ,
+                    b.wReqUserRid ,
+                    b.wAsstBooker ,
+                    b.wAssBookerTel ,
+                    b.wDebitDt ,
+                    b.wExpDt ,
+                    b.wCancelDebitDt ,
+                    b.wCancelReasonCd ,
+                    b.wCancelBy ,
+                    b.wCancelDt ,
+                    b.wTravePkgRid ,
+                    b.wReqAgentCodeIn ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName
+                         ELSE a_r.wCName
+                    END AS wReqAgentName ,
+                    a_r.wAgentCode_Display AS wReqAgentCode_Display ,
+                    b.wDebitAgentCodeIn ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN a_d.wEName
+                         ELSE a_d.wCName
+                    END AS wDebitAgentName ,
+                    a_d.wAgentCode_Display AS wDebitAgentCode_Display ,
+                    b.wApprovalAgentCodeIn ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN a_a.wEName
+                         ELSE a_a.wCName
+                    END AS wApprovalName ,
+                    a_a.wAgentCode_Display AS wApprovalAgentCode_Display ,
+                    b.wCrtDt ,
+                    b.wCrtBy ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                         ELSE u_crt.wCName
+                    END AS wCrtByName ,
+                    b.wUpdDt ,
+                    b.wUpdBy ,
+                    CASE WHEN @pLangCd = 'en-gb' THEN u.wName
+                         ELSE u.wCName
+                    END AS wUpdByName ,
+                    STUFF(( SELECT  ',' + ctePD.wName
+                            FROM    ctePassengerData ctePD
+                          FOR
+                            XML PATH('')
+                          ), 1, 1, '') AS wPassengerName ,
+                    sc_debit.wSMSName AS wServiceCounterName,
+					scc.wTel AS wServiceCounterTel					
+            FROM    dbo.eBookingFerry bf
+                    LEFT JOIN CRM.dbo.eBooking b ON bf.wBookingRid = b.RowID
+                    LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
+                    LEFT JOIN RollsMary.dbo.mUsr u_crt ON u_crt.RowID = b.wCrtBy
+                    LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
+                    LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
+                    LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
+                    LEFT JOIN CRM.dbo.mRoute r ON r.RowID = bf.wRouteRid
+                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
+					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
+					LEFT JOIN CRM.dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
+            WHERE   b.RowID = @pBookingRid;
+    END;

@@ -1,0 +1,75 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcMonthScheduleView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+    xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
+    xmlns:dxdb="http://schemas.devexpress.com/winfx/2008/xaml/demobase"
+    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+    xmlns:dxsch="http://schemas.devexpress.com/winfx/2008/xaml/scheduler"
+    xmlns:dxschcore="clr-namespace:DevExpress.XtraScheduler;assembly=DevExpress.XtraScheduler.v15.2.Core"
+    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel>
+        <dxsch:SchedulerControl
+            x:Name="scheduler"
+            Height="480"
+            MinWidth="780"
+            VerticalAlignment="Stretch"
+            ActiveViewType="Month"
+            FormCustomizationUsingMVVMLocal="True"
+            MouseDoubleClick="scheduler_MouseDoubleClick"
+            PopupMenuShowing="scheduler_PopupMenuShowing"
+            ScrollViewer.VerticalScrollBarVisibility="Hidden"
+            SelectionChanged="scheduler_SelectionChanged"
+            ShowBorder="{Binding ShowBorder}"
+            Start="{Binding StartTime}">
+            <dxsch:SchedulerControl.WorkWeekView>
+                <dxsch:WorkWeekView Enabled="False" />
+            </dxsch:SchedulerControl.WorkWeekView>
+            <dxsch:SchedulerControl.WeekView>
+                <dxsch:WeekView Enabled="False" />
+            </dxsch:SchedulerControl.WeekView>
+            <dxsch:SchedulerControl.DayView>
+                <dxsch:DayView Enabled="False" />
+            </dxsch:SchedulerControl.DayView>
+            <dxsch:SchedulerControl.TimelineView>
+                <dxsch:TimelineView Enabled="False" />
+            </dxsch:SchedulerControl.TimelineView>
+            <dxsch:SchedulerControl.MonthView>
+                <dxsch:MonthView NavigationButtonVisibility="Never" ShowMoreButtons="False">
+                    <dxsch:MonthView.AppointmentDisplayOptions>
+                        <dxsch:SchedulerMonthViewAppointmentDisplayOptions
+                            EndTimeVisibility="Never"
+                            ShowRecurrence="False"
+                            ShowReminder="False"
+                            StartTimeVisibility="Never"
+                            TimeDisplayType="Text" />
+                    </dxsch:MonthView.AppointmentDisplayOptions>
+                </dxsch:MonthView>
+            </dxsch:SchedulerControl.MonthView>
+            <dxsch:SchedulerControl.Storage>
+                <dxsch:SchedulerStorage>
+                    <dxsch:SchedulerStorage.AppointmentStorage>
+                        <dxsch:AppointmentStorage DataSource="{Binding ScheduleLst}">
+                            <dxsch:AppointmentStorage.Mappings>
+                                <dxsch:AppointmentMapping
+                                    AppointmentId="RowID"
+                                    End="wEndTime"
+                                    Start="wStartTime"
+                                    Subject="wTitle" />
+                            </dxsch:AppointmentStorage.Mappings>
+                        </dxsch:AppointmentStorage>
+                    </dxsch:SchedulerStorage.AppointmentStorage>
+                </dxsch:SchedulerStorage>
+            </dxsch:SchedulerControl.Storage>
+        </dxsch:SchedulerControl>
+    </StackPanel>
+
+</local:BaseCore>
