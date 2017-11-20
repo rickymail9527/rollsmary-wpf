@@ -1433,6 +1433,31 @@
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetOperateCustPhotoByDocument" Method="GetOperateCustPhotoByDocument">
+    <Parameter Name="pOpTranRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCustomerRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetOperateCustPhotoByDocumentResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefTable" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFileDataStreamID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="wDocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetOperateTranDtl_ByCustomerList" Method="GetOperateTranDtl_ByCustomerList">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pNickName" Type="System.String" DbType="NVarChar(80)" />

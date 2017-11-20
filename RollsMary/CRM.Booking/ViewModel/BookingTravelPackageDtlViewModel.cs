@@ -2540,6 +2540,31 @@ namespace CRM.Booking.ViewModel {
                 //获取扣數櫃台的貨幣
                 ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wCurrCode = this.GetDebitCounterCurrrCode(ActionBookingTravelPackageResultData.pBookingResult.wDebitCounterRid);
                 ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wUpdBy = base.UpdateUserRid ?? 0;//获取经手人
+
+                //根据大单改变小单的状态，否则会出现大、小单状态不一致的情况
+                //e.g. 新建一张单，保存完成后（此时没有客户）， 完成 --> 不保存 --> 添加客户 --> 保存（大单完成，小单处理中）
+                if (ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus != "P" && ActionBookingTravelPackageResultData.pPassengerDetailsResult?.Length > 0) {
+                    foreach (var item in ActionBookingTravelPackageResultData.pPassengerDetailsResult.Where(item => item.wStatus == "A")) {
+                        switch (ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus) {
+                            case "CL":
+                            case "UQ":
+                                item.wPassengerBookingStatus = "CL";
+                                break;
+                            case "C": // C狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "C";
+                                break;
+                            case "RF":// RF狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "RF";
+                                break;
+                            default:
+                                break;
+                        }
+
+                    }
+                }
+
                 ActionBookingTravelPackageRt _rt = new ActionBookingTravelPackageRt();
                 _rt = ActionBookingTravelPackageResultData;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];

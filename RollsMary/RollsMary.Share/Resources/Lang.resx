@@ -24030,4 +24030,10 @@
   <data name="btnAPPIPAD3BOAuth" xml:space="preserve">
     <value>APP連三寶認証</value>
   </data>
+  <data name="txtEditLog" xml:space="preserve">
+    <value>修改明細</value>
+  </data>
+  <data name="txtDownloadTemplate" xml:space="preserve">
+    <value>下載模板</value>
+  </data>
 </root>

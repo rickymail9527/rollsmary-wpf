@@ -379,6 +379,7 @@
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
     <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
+    <Compile Include="Extend\OperateDb\GetOperateCustPhotoByDocumentResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranLstResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranSectionTempResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranDtl_ByCustomerListResult.cs" />
@@ -547,6 +548,7 @@
     <Compile Include="Extend\Telebet\GetCustomer_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSGroupSet_TelbResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSTel_ByUser_TelbResult.cs" />
+    <Compile Include="Extend\WebApiOperateDb\GetCustPhotoByDocumentResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateCapitalByMonthlyResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateWinLossCompResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateWinLossCustResult.cs" />
@@ -1914,10 +1916,17 @@
     <Compile Include="RequestModels\OpCentralDb\WriteErrorLogRt.cs" />
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetCustPhotoByDocumentRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetCustBlackListRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetCustomerFilterRt.cs" />
+    <Compile Include="RequestModels\OperateDb\SetOperateTranCustFaceRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetDocumentByCategoryTypeRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetDocumentByRowIDRt.cs" />
     <Compile Include="RequestModels\OperateDb\DeleteFacePhotoRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetIdentifyFaceListRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetOperateCustPhotoByDocumentRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranComp_ResendRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranDtlCapitalRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranLstRt.cs" />
@@ -2024,8 +2033,10 @@
     <Compile Include="RequestModels\Place\CheckPlaceShiftRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentRelation_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTripDtlByTranRt.cs" />
+    <Compile Include="RequestModels\Place\GetCustWinLossDtl_DraftRt.cs" />
     <Compile Include="RequestModels\Place\GetMDBossPhoto_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
+    <Compile Include="RequestModels\Place\SetCustWinLossDtl_DraftRt.cs" />
     <Compile Include="RequestModels\Place\SetProcessWinLoss_MDTravelMeetUpRt.cs" />
     <Compile Include="RequestModels\Place\SetProcessTripRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTripListByRollInTimeRt.cs" />
@@ -2417,6 +2428,8 @@
     <Compile Include="RequestModels\Telebet\UpdateTelebetExtNoRt.cs" />
     <Compile Include="RequestModels\Telebet\WriteCustTelebetLogRt.cs" />
     <Compile Include="RequestModels\UpdateClient\CheckUpdateAppFileRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetDetectFaceRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetIdentifyFaceListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetCRMOperateOrForeignCountPeriod_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateRollingForCounterRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateTranDtlRowID_GetCardCodeRt.cs" />
@@ -2449,6 +2462,7 @@
     <Compile Include="RequestModels\WebApi\EMI_SetUsrChipTranRollBackRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentQRCodeRt.cs" />
     <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_GetOpsCustBlackListInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerWalletInfo_WebApiRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerByTelbCustId_WebApiRt.cs" />
@@ -4283,19 +4297,28 @@
       <Isolated>False</Isolated>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
-    <COMReference Include="Microsoft.Office.Core">
-      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
-      <VersionMajor>2</VersionMajor>
-      <VersionMinor>5</VersionMinor>
+    <COMReference Include="Microsoft.Office.Interop.Excel">
+      <Guid>{00020813-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>7</VersionMinor>
       <Lcid>0</Lcid>
       <WrapperTool>primary</WrapperTool>
       <Isolated>False</Isolated>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
-    <COMReference Include="Microsoft.Office.Interop.Excel">
-      <Guid>{00020813-0000-0000-C000-000000000046}</Guid>
-      <VersionMajor>1</VersionMajor>
-      <VersionMinor>7</VersionMinor>
+    <COMReference Include="Office">
+      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
+      <VersionMajor>99</VersionMajor>
+      <VersionMinor>1</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
       <Lcid>0</Lcid>
       <WrapperTool>primary</WrapperTool>
       <Isolated>False</Isolated>

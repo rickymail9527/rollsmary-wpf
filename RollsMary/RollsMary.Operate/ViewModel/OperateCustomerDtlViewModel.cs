@@ -154,7 +154,7 @@ namespace RollsMary.Operate.ViewModel {
 
             switch (PageActionType) {
                 case ActionType.INSERT:
-                    CustomerResult = new GetCustomerFilterResult() { RowID = -1, wGroup = "ROVE", wStatus = 'A' };
+                    CustomerResult = new GetCustomerFilterResult() { RowID = -1, wGroup = "ROVE", wStatus = 'A', wIsBlackList = 'N' };
                     break;
                 case ActionType.EDIT:
 

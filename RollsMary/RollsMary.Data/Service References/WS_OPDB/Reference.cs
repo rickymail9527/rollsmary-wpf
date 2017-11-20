@@ -208,10 +208,28 @@ namespace RollsMary.Data.WS_OPDB {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPDB_GetRptOperateCust_TopAnalysis", ReplyAction="*")]
         System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.GetRptOperateCust_TopAnalysisResult[]> OPDB_GetRptOperateCust_TopAnalysisAsync(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetRefNoRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetCustBlackList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OPDB.GetCustBlackListResponse GetCustBlackList(RollsMary.Data.WS_OPDB.GetCustBlackListRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetCustBlackList", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.GetCustBlackListResponse> GetCustBlackListAsync(RollsMary.Data.WS_OPDB.GetCustBlackListRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_GetOpsCustBlackList_BetTran", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse OPAPI_GetOpsCustBlackList_BetTran(RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_GetOpsCustBlackList_BetTran", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse> OPAPI_GetOpsCustBlackList_BetTranAsync(RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRequest request);
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -258,12 +276,14 @@ namespace RollsMary.Data.WS_OPDB {
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetOperateTranDtlRowID_GetCardCodeRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetShiftRollingAmt_GetOperationCounterBalAuditRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(BaseListRt))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetOpsCustBlackList_BetTranRt))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(GetCustBlackListRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_GetOperateRollingForCounterRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetOperateRollingForCounterRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_GetAgentAnyTranRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_ByCodeKeyListRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_CheckBindingOperateRefNoRt))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -491,7 +511,373 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_GetOpsCustBlackList_BetTranResult : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private int wRowIdField;
+        
+        private string wRefNoField;
+        
+        private string wAgentCodeInField;
+        
+        private string wAgentCNameField;
+        
+        private string wRemarkField;
+        
+        private string wBetRemarkField;
+        
+        private System.Nullable<System.DateTime> wCurDateTimeField;
+        
+        private string wSettleCurrCodeField;
+        
+        private System.Nullable<decimal> wCapitalField;
+        
+        private System.Nullable<decimal> wWinLossField;
+        
+        private System.Nullable<decimal> wRollingField;
+        
+        private System.Nullable<decimal> wMutiplyPercentageField;
+        
+        private string wOperateCompPortionRemarkField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public int wRowId {
+            get {
+                return this.wRowIdField;
+            }
+            set {
+                this.wRowIdField = value;
+                this.RaisePropertyChanged("wRowId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                this.wRefNoField = value;
+                this.RaisePropertyChanged("wRefNo");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                this.wAgentCodeInField = value;
+                this.RaisePropertyChanged("wAgentCodeIn");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string wAgentCName {
+            get {
+                return this.wAgentCNameField;
+            }
+            set {
+                this.wAgentCNameField = value;
+                this.RaisePropertyChanged("wAgentCName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                this.wRemarkField = value;
+                this.RaisePropertyChanged("wRemark");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string wBetRemark {
+            get {
+                return this.wBetRemarkField;
+            }
+            set {
+                this.wBetRemarkField = value;
+                this.RaisePropertyChanged("wBetRemark");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=6)]
+        public System.Nullable<System.DateTime> wCurDateTime {
+            get {
+                return this.wCurDateTimeField;
+            }
+            set {
+                this.wCurDateTimeField = value;
+                this.RaisePropertyChanged("wCurDateTime");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                this.wSettleCurrCodeField = value;
+                this.RaisePropertyChanged("wSettleCurrCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=8)]
+        public System.Nullable<decimal> wCapital {
+            get {
+                return this.wCapitalField;
+            }
+            set {
+                this.wCapitalField = value;
+                this.RaisePropertyChanged("wCapital");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=9)]
+        public System.Nullable<decimal> wWinLoss {
+            get {
+                return this.wWinLossField;
+            }
+            set {
+                this.wWinLossField = value;
+                this.RaisePropertyChanged("wWinLoss");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=10)]
+        public System.Nullable<decimal> wRolling {
+            get {
+                return this.wRollingField;
+            }
+            set {
+                this.wRollingField = value;
+                this.RaisePropertyChanged("wRolling");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=11)]
+        public System.Nullable<decimal> wMutiplyPercentage {
+            get {
+                return this.wMutiplyPercentageField;
+            }
+            set {
+                this.wMutiplyPercentageField = value;
+                this.RaisePropertyChanged("wMutiplyPercentage");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=12)]
+        public string wOperateCompPortionRemark {
+            get {
+                return this.wOperateCompPortionRemarkField;
+            }
+            set {
+                this.wOperateCompPortionRemarkField = value;
+                this.RaisePropertyChanged("wOperateCompPortionRemark");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OpCustPhotoModel : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private long customerIDField;
+        
+        private byte[] photoField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public long CustomerID {
+            get {
+                return this.customerIDField;
+            }
+            set {
+                this.customerIDField = value;
+                this.RaisePropertyChanged("CustomerID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary", Order=1)]
+        public byte[] Photo {
+            get {
+                return this.photoField;
+            }
+            set {
+                this.photoField = value;
+                this.RaisePropertyChanged("Photo");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OpCustBlackModel : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string agentCodeInField;
+        
+        private string agentDisplayField;
+        
+        private long customerIDField;
+        
+        private string custCNameField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string AgentCodeIn {
+            get {
+                return this.agentCodeInField;
+            }
+            set {
+                this.agentCodeInField = value;
+                this.RaisePropertyChanged("AgentCodeIn");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string AgentDisplay {
+            get {
+                return this.agentDisplayField;
+            }
+            set {
+                this.agentDisplayField = value;
+                this.RaisePropertyChanged("AgentDisplay");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public long CustomerID {
+            get {
+                return this.customerIDField;
+            }
+            set {
+                this.customerIDField = value;
+                this.RaisePropertyChanged("CustomerID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string CustCName {
+            get {
+                return this.custCNameField;
+            }
+            set {
+                this.custCNameField = value;
+                this.RaisePropertyChanged("CustCName");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OpCustBlackListModel : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private OpCustBlackModel[] wCustLstField;
+        
+        private OpCustPhotoModel[] wPhotoLstField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(Order=0)]
+        public OpCustBlackModel[] wCustLst {
+            get {
+                return this.wCustLstField;
+            }
+            set {
+                this.wCustLstField = value;
+                this.RaisePropertyChanged("wCustLst");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(Order=1)]
+        public OpCustPhotoModel[] wPhotoLst {
+            get {
+                return this.wPhotoLstField;
+            }
+            set {
+                this.wPhotoLstField = value;
+                this.RaisePropertyChanged("wPhotoLst");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -677,7 +1063,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -723,7 +1109,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -923,7 +1309,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1459,7 +1845,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2037,7 +2423,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2643,7 +3029,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2731,7 +3117,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2847,7 +3233,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2893,7 +3279,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2981,7 +3367,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3027,7 +3413,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3073,7 +3459,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3147,7 +3533,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3529,7 +3915,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3589,7 +3975,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3649,7 +4035,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3863,7 +4249,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3895,8 +4281,54 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_GetOpsCustBlackList_BetTranModel : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string wAgentCodeInField;
+        
+        private long wCustomerRIDField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                this.wAgentCodeInField = value;
+                this.RaisePropertyChanged("wAgentCodeIn");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public long wCustomerRID {
+            get {
+                return this.wCustomerRIDField;
+            }
+            set {
+                this.wCustomerRIDField = value;
+                this.RaisePropertyChanged("wCustomerRID");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OpTableCodeKeyModel))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3928,7 +4360,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3951,7 +4383,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3974,7 +4406,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3997,7 +4429,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4020,7 +4452,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4057,7 +4489,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4122,7 +4554,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4145,7 +4577,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4168,7 +4600,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4191,7 +4623,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4256,9 +4688,11 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetOpsCustBlackList_BetTranRt))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(GetCustBlackListRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_GetOperateRollingForCounterRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetOperateRollingForCounterRt))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4323,7 +4757,67 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_GetOpsCustBlackList_BetTranRt : BaseListRt {
+        
+        private OPAPI_GetOpsCustBlackList_BetTranModel[] pLstField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(Order=0)]
+        public OPAPI_GetOpsCustBlackList_BetTranModel[] pLst {
+            get {
+                return this.pLstField;
+            }
+            set {
+                this.pLstField = value;
+                this.RaisePropertyChanged("pLst");
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class GetCustBlackListRt : BaseListRt {
+        
+        private string pAgentCodeInField;
+        
+        private string pCustField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+                this.RaisePropertyChanged("pAgentCodeIn");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string pCust {
+            get {
+                return this.pCustField;
+            }
+            set {
+                this.pCustField = value;
+                this.RaisePropertyChanged("pCust");
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4374,7 +4868,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4453,7 +4947,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4476,7 +4970,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2053.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5321,6 +5815,86 @@ namespace RollsMary.Data.WS_OPDB {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetCustBlackList", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetCustBlackListRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.GetCustBlackListRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public GetCustBlackListRequest() {
+        }
+        
+        public GetCustBlackListRequest(RollsMary.Data.WS_OPDB.GetCustBlackListRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetCustBlackListResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetCustBlackListResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OpCustBlackListModel[] GetCustBlackListResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public GetCustBlackListResponse() {
+        }
+        
+        public GetCustBlackListResponse(RollsMary.Data.WS_OPDB.OpCustBlackListModel[] GetCustBlackListResult, string pMsg) {
+            this.GetCustBlackListResult = GetCustBlackListResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_GetOpsCustBlackList_BetTran", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_GetOpsCustBlackList_BetTranRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_GetOpsCustBlackList_BetTranRequest() {
+        }
+        
+        public OPAPI_GetOpsCustBlackList_BetTranRequest(RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_GetOpsCustBlackList_BetTranResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_GetOpsCustBlackList_BetTranResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult[] OPAPI_GetOpsCustBlackList_BetTranResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_GetOpsCustBlackList_BetTranResponse() {
+        }
+        
+        public OPAPI_GetOpsCustBlackList_BetTranResponse(RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult[] OPAPI_GetOpsCustBlackList_BetTranResult, string pMsg) {
+            this.OPAPI_GetOpsCustBlackList_BetTranResult = OPAPI_GetOpsCustBlackList_BetTranResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface OperateDbSoapChannel : RollsMary.Data.WS_OPDB.OperateDbSoap, System.ServiceModel.IClientChannel {
     }
@@ -5771,6 +6345,42 @@ namespace RollsMary.Data.WS_OPDB {
         
         public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.GetRptOperateCust_TopAnalysisResult[]> OPDB_GetRptOperateCust_TopAnalysisAsync(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetRefNoRt pRt) {
             return base.Channel.OPDB_GetRptOperateCust_TopAnalysisAsync(pRt);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OPDB.GetCustBlackListResponse RollsMary.Data.WS_OPDB.OperateDbSoap.GetCustBlackList(RollsMary.Data.WS_OPDB.GetCustBlackListRequest request) {
+            return base.Channel.GetCustBlackList(request);
+        }
+        
+        public RollsMary.Data.WS_OPDB.OpCustBlackListModel[] GetCustBlackList(RollsMary.Data.WS_OPDB.GetCustBlackListRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OPDB.GetCustBlackListRequest inValue = new RollsMary.Data.WS_OPDB.GetCustBlackListRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OPDB.GetCustBlackListResponse retVal = ((RollsMary.Data.WS_OPDB.OperateDbSoap)(this)).GetCustBlackList(inValue);
+            pMsg = retVal.pMsg;
+            return retVal.GetCustBlackListResult;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.GetCustBlackListResponse> GetCustBlackListAsync(RollsMary.Data.WS_OPDB.GetCustBlackListRequest request) {
+            return base.Channel.GetCustBlackListAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse RollsMary.Data.WS_OPDB.OperateDbSoap.OPAPI_GetOpsCustBlackList_BetTran(RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRequest request) {
+            return base.Channel.OPAPI_GetOpsCustBlackList_BetTran(request);
+        }
+        
+        public RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult[] OPAPI_GetOpsCustBlackList_BetTran(RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRequest inValue = new RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse retVal = ((RollsMary.Data.WS_OPDB.OperateDbSoap)(this)).OPAPI_GetOpsCustBlackList_BetTran(inValue);
+            pMsg = retVal.pMsg;
+            return retVal.OPAPI_GetOpsCustBlackList_BetTranResult;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse> OPAPI_GetOpsCustBlackList_BetTranAsync(RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRequest request) {
+            return base.Channel.OPAPI_GetOpsCustBlackList_BetTranAsync(request);
         }
     }
 }

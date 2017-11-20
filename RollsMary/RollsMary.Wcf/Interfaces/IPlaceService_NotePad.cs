@@ -255,5 +255,15 @@ namespace RollsMary.Wcf.Services {
         [WebInvoke(Method = "POST", UriTemplate = "/SetUserEnquiryLog")]
         SetUserEnquiryLogRp SetUserEnquiryLog(SetUserEnquiryLogRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossDtl_Draft")]
+        GetCustWinLossDtl_DraftRp GetCustWinLossDtl_Draft(GetCustWinLossDtl_DraftRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustWinLossDtl_Draft")]
+        SetCustWinLossDtl_DraftRp SetCustWinLossDtl_Draft(SetCustWinLossDtl_DraftRt pRt);
+
     }
 }

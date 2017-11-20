@@ -211,17 +211,17 @@ namespace RollsMary.Wcf.ResponseModels.Place {
                     this.LastCheckinDt = agent.LastActivity[0].wLastCheckinDt;
                     this.LastCheckinAmtHKD = agent.LastActivity[0].wLastCheckinAmtHKD;
                 }
-                if(agent.Profile.Count > 0) {
-                    this.Nationality = agent.Profile[0].wNationality;
-                    this.Language = agent.Profile[0].wLang1;
-                    this.AgentCode_Display = agent.Profile[0].wAgentCode_Display;
-                    this.Name = agent.Profile[0].wCName;
-                    this.Agent_identity = agent.Profile[0].wAgent_identity;
-                    this.AccountType = agent.Profile[0].wAccountType;
-                    this.Birthday = agent.Profile[0].wBirthDate;
-                    this.CreateDate = agent.Profile[0].wCreateDate;
-                    this.Agent_identity_dtl = agent.Profile[0].wAgent_identity_dtl;
-                }
+                //if(agent.Profile.Count > 0) {
+                //    this.Nationality = agent.Profile[0].wNationality;
+                //    this.Language = agent.Profile[0].wLang1;
+                //    this.AgentCode_Display = agent.Profile[0].wAgentCode_Display;
+                //    this.Name = agent.Profile[0].wCName;
+                //    this.Agent_identity = agent.Profile[0].wAgent_identity;
+                //    this.AccountType = agent.Profile[0].wAccountType;
+                //    this.Birthday = agent.Profile[0].wBirthDate;
+                //    this.CreateDate = agent.Profile[0].wCreateDate;
+                //    this.Agent_identity_dtl = agent.Profile[0].wAgent_identity_dtl;
+                //}
                 if(agent.Performance.Count > 0) {
                     this.IsHighDepositCredit = agent.Performance[0].wIsHighDepositCredit.ToString();
                     this.IsSeniorAc = agent.Performance[0].wIsSeniorAc.ToString();

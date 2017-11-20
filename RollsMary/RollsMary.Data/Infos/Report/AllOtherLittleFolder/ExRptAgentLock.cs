@@ -56,7 +56,7 @@ namespace RollsMary.Data.Infos.Report {    /// <summary>
 
                 if (Lst.Count > 0) {
                     foreach (var item in Lst.OrderBy(q => q.wUpdDt)) {
-                        _ws.Cells["A" + _startRow].Value = (item.wUpdDt == null) ? "" : ((DateTime)item.wUpdDt).ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["A" + _startRow].Value = (item.wUpdDt == null) ? "" : ((DateTime)item.wUpdDt).ToString(ConstantString.STR_DATETIME);
                         _ws.Cells["B" + _startRow].Value = item.wCompCName;
                         _ws.Cells["C" + _startRow].Value = item.wTitle;
                         _ws.Cells["D" + _startRow].Value = item.wAgentCode;

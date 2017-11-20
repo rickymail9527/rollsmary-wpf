@@ -4001,9 +4001,116 @@ namespace RollsMary.Data.Infos.OperateDb {
             }
         }
 
+        public List<GetOperateCustPhotoByDocumentResult> GetOperateCustPhotoByDocument(GetOperateCustPhotoByDocumentRt pRt, ref string pMsg) {
+            var _rtnList = new List<GetOperateCustPhotoByDocumentResult>();
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetOperateCustPhotoByDocument(pRt.pOpTranRID, pRt.pCustomerRID, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<OpPersonIdentityModel> GetIdentifyFaceList(GetIdentifyFaceListRt pRt, ref string pMsg) {
+            List<OpPersonIdentityModel> _personIdentityList = new List<OpPersonIdentityModel>();
+            string _identifyApiAddress = __FaceProcessWebApiAdress + "/V1/identify_face";
+            try {
+
+                foreach (string pFaceId in pRt.pFaceIdList) {
+                    //從WebApi返回相似的圖
+                    string _response = (string)null;
+                    _response = FaceProcess.Share.Func.PostRequest(
+                        _identifyApiAddress,
+                          JsonConvert.SerializeObject(new IdentifyFaceModel() {
+                              photo_guid = pFaceId
+                          })
+                          );
+
+                    if (_response != null) {
+                        IdentifyFaceResultModel _ifResult = JsonConvert.DeserializeObject<IdentifyFaceResultModel>(_response);
+                        if (_ifResult != null && _ifResult.person_list != null && _ifResult.person_list.Count > 0) {
+                            //返回的List
+                            List<OpPersonIdentityModel> _perLst = (from o in _ifResult.person_list
+                                                                   select new OpPersonIdentityModel {
+                                                                       FaceId = pFaceId,
+                                                                       person_guid = o.person_guid,
+                                                                       name = o.name,
+                                                                       photo_cnt = o.photo_cnt
+                                                                   }).ToList();
+                            _personIdentityList.AddRange(_perLst);
+
+                        } else {
+                            OpPersonIdentityModel _m = new OpPersonIdentityModel() {
+                                FaceId = pFaceId,
+                                name = string.Empty
+                            };
+                            _personIdentityList.Add(_m);
+                        }
+                    }
+                }
+                return _personIdentityList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
 
+        public void SetOperateTranCustFace(SetOperateTranCustFaceRt pRt, ref int? pErrCode, ref string pMsg) {
 
+            try {
+
+                foreach (DetectFaceModel _detectFaceModel in pRt.pDetectFaceModelLst) {
+                    string _errCode = string.Empty;
+                    List<OpFaceModel> _faceLst = new List<OpFaceModel>();
+                    GetDetectFaceRt _rt = new GetDetectFaceRt() {
+                        pRefNo = pRt.pRefNo,
+                        pDetectFaceModel = _detectFaceModel
+
+                    };
+                    List<OpFaceModel> _detectList = GetDetectFace(_rt, ref _errCode, ref pMsg);
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        if (_detectList != null && _detectList.Count > 0) {
+                            List<string> _faceIdList = _detectList.Select(s => s.FaceId).ToList();
+                            GetIdentifyFaceListRt _perRt = new GetIdentifyFaceListRt() { pFaceIdList = _faceIdList };
+                            List<OpPersonIdentityModel> _perLst = GetIdentifyFaceList(_perRt, ref pMsg);
+
+                            if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _perLst.Count > 0) {
+                                if (_perLst.Where(r => r.name == pRt.pRefNo).Count() == 0) {
+                                    foreach (string _faceId in _perLst.GroupBy(g => g.FaceId).Select(s => s.Key).ToList()) {
+                                        _faceLst.Add(_detectList.Where(r => r.FaceId == _faceId).FirstOrDefault());
+                                    }
+                                }
+                                if (_faceLst.Count > 0) {
+                                    SetOperateTranFaceRt _faceRt = new SetOperateTranFaceRt() { pOperateTranDtlRID = pRt.pOperateTranDtlRID ?? 0, pFaceData = _faceLst };
+                                    SetOperateTranFace(_faceRt, ref pMsg);
+                                }
+
+                            }
+                        }
+                    }
+
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
     }
 }

@@ -2467,6 +2467,45 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public List<GetCustWinLossDtl_DraftResult> GetCustWinLossDtl_Draft(GetCustWinLossDtl_DraftRt pRt, ref string pMsg) {
+            List<GetCustWinLossDtl_DraftResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCustWinLossDtl_Draft(pRt.pCustWinLossTranRID).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCustWinLossDtl_Draft", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetCustWinLossDtl_Draft(SetCustWinLossDtl_DraftRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                long? _rtnRowID = 0;
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCustWinLossDtl_DraftResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnRowID = _dc.SetCustWinLossDtl_Draft(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref _rtnRowID, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowID ?? 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         #region CallApi
         private string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values) {

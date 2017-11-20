@@ -6418,6 +6418,7 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtn;
         }
 
+      
         public List<OP_GetAllShiftUserResult> OP_GetAllShiftUser(OP_GetAllShiftUserRt pRt, ref string pMsg) {
             List<OP_GetAllShiftUserResult> _rtn = new List<OP_GetAllShiftUserResult>();
             try {
@@ -8340,7 +8341,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
-        public int LIMO_SetProcessLimoOrder(LIMO_SetProcessLimoOrderRt pRt, ref string pMsg) {
+      public int LIMO_SetProcessLimoOrder(LIMO_SetProcessLimoOrderRt pRt, ref string pMsg) {
             int? _errCode = -1;
             int _rtn = 0;
             try {
@@ -8481,7 +8482,21 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        public List<WS_OPDB.OpCustBlackListModel> OPAPI_GetCustBlackList(WS_OPDB.GetCustBlackListRt pRt, ref string pMsg) {
+            List<WS_OPDB.OpCustBlackListModel> _rtnLst = new List<WS_OPDB.OpCustBlackListModel>();
 
+            WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+            List<WS_OPDB.OpCustBlackListModel> _opList = _client.GetCustBlackList(pRt, ref pMsg).ToList();
+            return _rtnLst;
+        }
+
+        public List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult> OPAPI_GetOpsCustBlackList_BetTran(WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt pRt, ref string pMsg) {
+            List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult> _rtnLst = new List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult>();
+
+            WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+            List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult> _opList = _client.OPAPI_GetOpsCustBlackList_BetTran(pRt, ref pMsg).ToList();
+            return _rtnLst;
+        }
 
 
 

@@ -1177,5 +1177,35 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetOperateCustPhotoByDocumentRp GetOperateCustPhotoByDocument(GetOperateCustPhotoByDocumentRt pRt) {
+            GetOperateCustPhotoByDocumentRp _rp = new GetOperateCustPhotoByDocumentRp();
+            string _msg = string.Empty;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _rp.wLst = _info.GetOperateCustPhotoByDocument(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                _rp.wRecordCount = 0;
+            }
+            return _rp;
+        }
+
+        public ResponseModels.OnlyMsgRp SetOperateTranCustFace(SetOperateTranCustFaceRt pRt) {
+            var _rp = new ResponseModels.OnlyMsgRp();
+            string _msg = string.Empty;
+            int? _code = 0;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _info.SetOperateTranCustFace(pRt, ref _code, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_msg ?? "") + (_ex.Message ?? "");
+            }
+            return _rp;
+        }
+
     }
 }

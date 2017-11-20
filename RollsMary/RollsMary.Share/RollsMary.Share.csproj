@@ -696,6 +696,11 @@
     <Compile Include="Models\mCompanyModel.cs" />
     <Compile Include="Models\MDTravelMeetUpModel.cs" />
     <Compile Include="Models\MDContactNotesModel.cs" />
+    <Compile Include="Models\Operate\OPAPI_GetOpsCustBlackList_BetTranModel.cs" />
+    <Compile Include="Models\Operate\OpPersonIdentityModel.cs" />
+    <Compile Include="Models\Operate\OpCustBlackListModel.cs" />
+    <Compile Include="Models\Operate\OpCustPhotoModel.cs" />
+    <Compile Include="Models\Operate\OpCustBlackModel.cs" />
     <Compile Include="Models\Operate\OpRefNoModel.cs" />
     <Compile Include="Models\PhoneMappingDataModel.cs" />
     <Compile Include="Models\EMIToBTMApiResponseModel.cs" />

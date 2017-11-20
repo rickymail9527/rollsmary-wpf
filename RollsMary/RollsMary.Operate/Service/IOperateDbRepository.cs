@@ -104,5 +104,8 @@ namespace RollsMary.Operate.Service {
         Task<GetOperateTranDtlCapitalRp> GetOperateTranDtlCapitalAsync(GetOperateTranDtlCapitalRt pRt);
         Task<GetSMSOperateCustStatusRp> GetSMSOperateCustStatusAsync(GetSMSOperateCustStatusRt pRt);
         GetOperateTranComp_ResendRp GetOperateTranComp_Resend(GetOperateTranComp_ResendRt pRt);
+        Task<GetOperateCustPhotoByDocumentRp> GetOperateCustPhotoByDocument(GetOperateCustPhotoByDocumentRt pRt);
+
+        Task<OnlyMsgRp> SetOperateTranCustFace(SetOperateTranCustFaceRt pRt);
     }
 }
