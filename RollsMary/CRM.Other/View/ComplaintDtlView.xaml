@@ -314,6 +314,8 @@
                     Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wContent}" />
                     <TextBox
+                        Width="700"
+                        Height="180"
                         AcceptsReturn="True"
                         Style="{StaticResource TextBoxMultiple}"
                         Text="{Binding ComplaintResultData.wContent, Mode=TwoWay}"

@@ -2027,7 +2027,7 @@ namespace RollsMary.Data.Infos.Settlement {
 
                     pXML_IOUTran = XElement.Parse("<DataSet />");
 
-                    _rtnList = _dc.SetSettleTranPaid(pXML_Settle, pXML_IOUTran, pRt.pTryRun, pRt.pIsTransfer, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.pSettleTranGuid, pRt.pStoreCard, pRt.pSettleMth, pRt.pDepositor, pRt.pCustomerRid, pRt.pRemark, pRt.pUpdBy, pRt.pAuthBy, pRt.pCentralUpdBy, pRt.pIVRAuthBy, pRt.pIVRAuthDt, pRt.pIsSettleCurExp, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                    _rtnList = _dc.SetSettleTranPaid(pXML_Settle, pXML_IOUTran, pRt.pTryRun, pRt.pIsTransfer, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.pSettleTranGuid, pRt.pStoreCard, pRt.pSettleMth, pRt.pDepositor, pRt.pCustomerRid, pRt.pRemark, pRt.pUpdBy, pRt.pAuthBy, pRt.pCentralUpdBy, pRt.pIVRAuthBy, pRt.pIVRAuthDt, pRt.pIsSettleCurExp, pRt.pGUID, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                     //pMsg = "OK";
                 }
             } catch (Exception _ex) {

@@ -168,6 +168,7 @@ namespace CRM.Master.ViewModel {
                     HasShowTic = _ticketCollectionPointResult.wHasShowTic.Equals('Y');
                     HasVisa = _ticketCollectionPointResult.wHasVisa.Equals('Y');
                     TicketCollectionPointResultData.wStatus = _ticketCollectionPointResult.wStatus;
+                    TicketCollectionPointResultData.wAddress = _ticketCollectionPointResult.wAddress;
                     //TicketCollectionPointResultData.wSeqNo = _ticketCollectionPointResult.wSeqNo;
                     SequenceNo = _ticketCollectionPointResult.wSeqNo;
                     UcUpdatedbyVM.wUpdByCName = _ticketCollectionPointResult.wUpdByCName;
@@ -249,6 +250,7 @@ namespace CRM.Master.ViewModel {
                          wStatus = TicketCollectionPointResultData.wStatus,
                          wUpdBy = base.UpdateUserRid ?? 0,
                          wUpdDt = DateTime.Now,
+                         wAddress = TicketCollectionPointResultData.wAddress
                      });
 
                 SetTicketCollectionPointRt rt = new SetTicketCollectionPointRt();

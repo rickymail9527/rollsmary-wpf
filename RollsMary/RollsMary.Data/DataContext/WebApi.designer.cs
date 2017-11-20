@@ -3809,6 +3809,20 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUNCRM_GetAgentMeetUpV2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentPreferenceAndInterestV2_Details")]
+		public ISingleResult<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> SUNCRM_GetAgentPreferenceAndInterestV2_Details([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentPreferenceAndInterestV2_Master")]
+		public ISingleResult<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> SUNCRM_GetAgentPreferenceAndInterestV2_Master()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetForeignTourDtlResult
@@ -146532,6 +146546,148 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wMDContactValue != value))
 				{
 					this._wMDContactValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult
+	{
+		
+		private string _wPreferenceCd;
+		
+		private string _wValue;
+		
+		public SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPreferenceCd", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wPreferenceCd
+		{
+			get
+			{
+				return this._wPreferenceCd;
+			}
+			set
+			{
+				if ((this._wPreferenceCd != value))
+				{
+					this._wPreferenceCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="NVarChar(1000) NOT NULL", CanBeNull=false)]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult
+	{
+		
+		private string _wPreferenceCd;
+		
+		private string _wParentCd;
+		
+		private string _wCName;
+		
+		private char _wIsOthers;
+		
+		private char _wIsNegative;
+		
+		public SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPreferenceCd", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wPreferenceCd
+		{
+			get
+			{
+				return this._wPreferenceCd;
+			}
+			set
+			{
+				if ((this._wPreferenceCd != value))
+				{
+					this._wPreferenceCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParentCd", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wParentCd
+		{
+			get
+			{
+				return this._wParentCd;
+			}
+			set
+			{
+				if ((this._wParentCd != value))
+				{
+					this._wParentCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsOthers", DbType="Char(1) NOT NULL")]
+		public char wIsOthers
+		{
+			get
+			{
+				return this._wIsOthers;
+			}
+			set
+			{
+				if ((this._wIsOthers != value))
+				{
+					this._wIsOthers = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsNegative", DbType="Char(1) NOT NULL")]
+		public char wIsNegative
+		{
+			get
+			{
+				return this._wIsNegative;
+			}
+			set
+			{
+				if ((this._wIsNegative != value))
+				{
+					this._wIsNegative = value;
 				}
 			}
 		}

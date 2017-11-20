@@ -1020,5 +1020,38 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "qty")]
         public int? wQty { get; set; }
     }
+
+    public class AgentPreferenceAndInterestV2Model : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "dataset")]
+        public List<List<AgentPreferenceAndInterestV2datasetModel>> wdataset { get; set; }
+
+        public AgentPreferenceAndInterestV2Model() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentPreferenceAndInterestV2datasetModel {
+        [JsonProperty(PropertyName = "wLayer")]
+        public int? wLayer { get; set; }
+
+        [JsonProperty(PropertyName = "wCode")]
+        public string wCode { get; set; }
+
+        [JsonProperty(PropertyName = "wName")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "wIsOther")]
+        public char? wIsOthers { get; set; }
+
+        [JsonProperty(PropertyName = "wValue")]
+        public string wValue { get; set; }
+
+        [JsonProperty(PropertyName = "wNegative")]
+        public char? wIsNegative { get; set; }
+    }
 }
 

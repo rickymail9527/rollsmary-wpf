@@ -239,7 +239,7 @@ namespace RollsMary.Queue {
                 WriteEventLog(_ex.Message);
             }
         }
-        public void ProcessAirTicketBooking_ReminderSMSCRM(string pAgentCodeIn, string pBookingRidXML, string pGuid, string pLangCd) {
+        public void ProcessAirTicketBooking_ReminderSMSCRM(string pAgentCodeIn, string pPassengerRidXML, string pGuid, string pLangCd) {
             string pMsg = "";
             SetTransferSMSRt pRt = new SetTransferSMSRt();
             pRt.pRowID = 0;     // pBookingRid;
@@ -250,60 +250,49 @@ namespace RollsMary.Queue {
             pRt.pGuid = pGuid;
 
             try {
-                List<GetSMSAirTicketBooking_ReminderResult> _smsAirTicketDataMainList = __info.GetSMSAirTicketBooking_Reminder(pAgentCodeIn, pBookingRidXML, pGuid, pLangCd);
+                List<GetSMSAirTicketBooking_ReminderResult> _smsAirTicketDataMainList = __info.GetSMSAirTicketBooking_Reminder(pAgentCodeIn, pPassengerRidXML, pGuid, pLangCd);
                 if (_smsAirTicketDataMainList != null) {
                     string _smsTripInfo = "";
                     int _count = 1;
-                    int _grpcount = 1;
+                    //int _grpcount = 1;
 
                     GetSMSAirTicketBooking_ReminderResult _smsAirTicketDataFinalSet = _smsAirTicketDataMainList.FirstOrDefault();
 
                     // Get Lookup
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsAirTicketDataFinalSet.wApprovalAgentCodeIn);
                     string _lang = pLangCd;
-                    // List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
+                    //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
 
-                    var _subGrpList = _smsAirTicketDataMainList.GroupBy(g => new { g.wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
-                    foreach (var grpLst in _subGrpList) {
-                        List<GetSMSAirTicketBooking_ReminderResult> _smsAirTicketDataList = _smsAirTicketDataMainList.Where(q => q.wBookingRid == grpLst.wBookingRid).ToList();
+                    //var _subGrpList = _smsAirTicketDataMainList.GroupBy(g => new { g..wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
+                    //foreach (var grpLst in _subGrpList) {
+                    List<GetSMSAirTicketBooking_ReminderResult> _smsAirTicketDataList = _smsAirTicketDataMainList.OrderBy(o => o.wLine).ToList();
 
-                        GetSMSAirTicketBooking_ReminderResult _smsAirTicketDataSet = _smsAirTicketDataList.FirstOrDefault();
+                    GetSMSAirTicketBooking_ReminderResult _smsAirTicketDataSet = _smsAirTicketDataList.FirstOrDefault();
 
-                        if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ONEWAY") {
-                            _smsTripInfo += "<wtxtWouldBe>" + _smsAirTicketDataSet.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm") + "<wtxtDepartureTicket>";
-                            _smsTripInfo += _smsAirTicketDataSet.wDepartureCityName + "<wtxtTo>" + _smsAirTicketDataSet.wArrivalCityName;
-                            _smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _smsAirTicketDataSet.wPassengerName;
+                    if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ONEWAY") {
+                        _smsTripInfo += "<wtxtTrip>" + _smsAirTicketDataSet.wDepartureCityName + "<wtxtTo>" + _smsAirTicketDataSet.wArrivalCityName + "\r\n";
+                        _smsTripInfo += "<wtxtDepartureDateTime>" + (_smsAirTicketDataSet.wIsWaiting == 'Y' ? "<wtxtNotConfirmDate>" : _smsAirTicketDataSet.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm"));
 
-                        } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ROUNDTRIP") {
-                            // Outbound Flight
+                    } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ROUND") {
+                        GetSMSAirTicketBooking_ReminderResult _OutboundFlight = _smsAirTicketDataList.OrderBy(q => q.wTakeOffDateTime).FirstOrDefault();
+                        GetSMSAirTicketBooking_ReminderResult _ReturnFlight = _smsAirTicketDataList.OrderByDescending(q => q.wTakeOffDateTime).FirstOrDefault();
+                        _smsTripInfo += "<wtxtTrip>" + _OutboundFlight.wDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wArrivalCityName + "\r\n";
+                        _smsTripInfo += "<wtxtOutboundDepartureDateTime>" + (_OutboundFlight.wIsWaiting == 'Y' ? "<wtxtNotConfirmDate>" : _OutboundFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm")) + "\r\n";
+                        _smsTripInfo += "<wtxtReturnDepartureDateTime>" + (_ReturnFlight.wIsWaiting == 'Y' ? "<wtxtNotConfirmDate>" : _ReturnFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm"));
 
-                            GetSMSAirTicketBooking_ReminderResult _OutboundFlight = _smsAirTicketDataList.OrderBy(q => q.wTakeOffDateTime).FirstOrDefault();
-                            _smsTripInfo += "<wtxtWouldBe>" + _OutboundFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm") + "<wtxtDepartureTicket>";
-                            _smsTripInfo += _OutboundFlight.wDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wArrivalCityName;
-                            _smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _OutboundFlight.wPassengerName;
-
-                        } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "MULTICITY") {
-                            _count = 1;
-                            foreach (GetSMSAirTicketBooking_ReminderResult resultDtl in _smsAirTicketDataList.OrderBy(q => q.wLine)) {
-                                if (_count == 1) {
-                                    _smsTripInfo += "<wtxtWouldBe>" + resultDtl.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm") + "<wtxtDepartureTicket>";
-                                }
-                                // First Trip , Second Trip, 3th, 4th...... n Trip
-                                _smsTripInfo += "<wtxtPrefixTrip>" + resultDtl.wLine.ToString() + "<wtxtSubfixTrip>";
-                                _smsTripInfo += resultDtl.wDepartureCityName + "<wtxtTo>" + resultDtl.wArrivalCityName;
-
-                                _count++;
-                                if (_count <= _smsAirTicketDataList.Count())
-                                    _smsTripInfo += "<wtxtComma>";
-                            }
-                            _smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _smsAirTicketDataList.FirstOrDefault().wPassengerName;
+                    } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "MULTI") {
+                        _count = 1;
+                        foreach (GetSMSAirTicketBooking_ReminderResult resultDtl in _smsAirTicketDataList.OrderBy(q => q.wLine)) {
+                            // First Trip , Second Trip, 3th, 4th...... n Trip
+                            _smsTripInfo += "<wtxtPrefixTrip>" + resultDtl.wLine.ToString() + "<wtxtSubfixTrip>";
+                            _smsTripInfo += resultDtl.wDepartureCityName + "<wtxtTo>" + resultDtl.wArrivalCityName + "\r\n";
+                            _smsTripInfo += "<wtxtDepartureDateTime>" + (resultDtl.wIsWaiting == 'Y' ? "<wtxtNotConfirmDate>" : resultDtl.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm"));
+                            _count++;
+                            if (_count <= _smsAirTicketDataList.Count())
+                                _smsTripInfo += "\r\n";
                         }
-
-                        _grpcount++;
-                        if (_grpcount <= _subGrpList.Count())
-                            _smsTripInfo += "\r\n";
-
                     }
+                    _smsTripInfo += "\r\n";
 
                     _smsAirTicketDataFinalSet.wTripInfoDtl = _smsTripInfo;
                     pRt.pAgentCodeIn = _agent.wAgentCodeIn;
@@ -315,13 +304,12 @@ namespace RollsMary.Queue {
                 }
 
 
-
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
             }
         }
 
-        public void ProcessAirTicketBookingWait_ReminderSMSCRM(string pAgentCodeIn, string pBookingRidXML, string pGuid, string pLangCd) {
+        public void ProcessAirTicketBookingWait_ReminderSMSCRM(string pAgentCodeIn, string pPassengerRidXML, string pGuid, string pLangCd) {
             string pMsg = "";
             SetTransferSMSRt pRt = new SetTransferSMSRt();
             pRt.pRowID = 0;     // pBookingRid;
@@ -332,11 +320,11 @@ namespace RollsMary.Queue {
             pRt.pGuid = pGuid;
 
             try {
-                List<GetSMSAirTicketBookingWait_ReminderResult> _smsAirTicketDataMainList = __info.GetSMSAirTicketBookingWait_Reminder(pAgentCodeIn, pBookingRidXML, pGuid, pLangCd);
+                List<GetSMSAirTicketBookingWait_ReminderResult> _smsAirTicketDataMainList = __info.GetSMSAirTicketBookingWait_Reminder(pAgentCodeIn, pPassengerRidXML, pGuid, pLangCd);
                 if (_smsAirTicketDataMainList != null) {
                     string _smsTripInfo = "";
                     int _count = 1;
-                    int _grpcount = 1;
+                    //int _grpcount = 1;
 
                     GetSMSAirTicketBookingWait_ReminderResult _smsAirTicketDataFinalSet = _smsAirTicketDataMainList.FirstOrDefault();
 
@@ -345,42 +333,43 @@ namespace RollsMary.Queue {
                     string _lang = pLangCd;
                     //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
 
-                    var _subGrpList = _smsAirTicketDataMainList.GroupBy(g => new { g.wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
-                    foreach (var grpLst in _subGrpList) {
-                        List<GetSMSAirTicketBookingWait_ReminderResult> _smsAirTicketDataList = _smsAirTicketDataMainList.Where(q => q.wBookingRid == grpLst.wBookingRid).ToList();
+                    //var _subGrpList = _smsAirTicketDataMainList.GroupBy(g => new { g..wBookingRid }).Select(cl => new { cl.First().wBookingRid }).ToList();
+                    //foreach (var grpLst in _subGrpList) {
+                    List<GetSMSAirTicketBookingWait_ReminderResult> _smsAirTicketDataList = _smsAirTicketDataMainList.Where(q => q.wIsWaiting == 'Y').OrderBy(o => o.wLine).ToList();
 
-                        GetSMSAirTicketBookingWait_ReminderResult _smsAirTicketDataSet = _smsAirTicketDataList.FirstOrDefault();
+                    GetSMSAirTicketBookingWait_ReminderResult _smsAirTicketDataSet = _smsAirTicketDataList.FirstOrDefault();
 
-                        if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ONEWAY") {
-                            _smsTripInfo += _smsAirTicketDataSet.wDepartureCityName + "<wtxtTo>" + _smsAirTicketDataSet.wArrivalCityName;
-                            _smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _smsAirTicketDataSet.wPassengerName;
+                    if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ONEWAY") {
+                        _smsTripInfo += "<wtxtTrip>" + _smsAirTicketDataSet.wDepartureCityName + "<wtxtTo>" + _smsAirTicketDataSet.wArrivalCityName;
+                        //_smsTripInfo += "<wtxtPassengerName>" + _smsAirTicketDataSet.wPassengerName;
 
-                        } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ROUNDTRIP") {
-                            // Outbound Flight
+                    } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "ROUND") {
+                        // Outbound Flight
 
-                            GetSMSAirTicketBookingWait_ReminderResult _OutboundFlight = _smsAirTicketDataList.OrderBy(q => q.wTakeOffDateTime).FirstOrDefault();
-                            _smsTripInfo += _OutboundFlight.wDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wArrivalCityName;
-                            _smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _OutboundFlight.wPassengerName;
+                        GetSMSAirTicketBookingWait_ReminderResult _OutboundFlight = _smsAirTicketDataList.OrderBy(q => q.wTakeOffDateTime).FirstOrDefault();
+                        _smsTripInfo += "<wtxtTrip>" + _OutboundFlight.wDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wArrivalCityName;
+                        // _smsTripInfo += "<wtxtPassengerName>" + _OutboundFlight.wPassengerName;
 
-                        } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "MULTICITY") {
-                            _count = 1;
-                            foreach (GetSMSAirTicketBookingWait_ReminderResult resultDtl in _smsAirTicketDataList.OrderBy(q => q.wLine)) {
-                                // First Trip , Second Trip, 3th, 4th...... n Trip
-                                _smsTripInfo += "<wtxtPrefixTrip>" + resultDtl.wLine.ToString() + "<wtxtSubfixTrip>";
-                                _smsTripInfo += resultDtl.wDepartureCityName + "<wtxtTo>" + resultDtl.wArrivalCityName;
+                    } else if (_smsAirTicketDataSet.wBookingFlightType.ToUpper() == "MULTI") {
+                        _count = 1;
+                        foreach (GetSMSAirTicketBookingWait_ReminderResult resultDtl in _smsAirTicketDataList.OrderBy(q => q.wLine)) {
+                            // First Trip , Second Trip, 3th, 4th...... n Trip
+                            //_smsTripInfo += "<wtxtPrefixTrip>" + resultDtl.wLine.ToString() + "<wtxtSubfixTrip>";
+                            _smsTripInfo += "<wtxtPrefixTrip>" + _count.ToString() + "<wtxtSubfixTrip>";
+                            _smsTripInfo += resultDtl.wDepartureCityName + "<wtxtTo>" + resultDtl.wArrivalCityName;
 
-                                _count++;
-                                if (_count <= _smsAirTicketDataList.Count())
-                                    _smsTripInfo += "<wtxtComma>";
-                            }
-                            _smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _smsAirTicketDataList.FirstOrDefault().wPassengerName;
+                            _count++;
+                            if (_count <= _smsAirTicketDataList.Count())
+                                _smsTripInfo += "\r\n";
                         }
-
-                        _grpcount++;
-                        if (_grpcount <= _subGrpList.Count())
-                            _smsTripInfo += "\r\n";
-
+                        //_smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _smsAirTicketDataList.FirstOrDefault().wPassengerName;
                     }
+
+                    //  _grpcount++;
+                    // if (_grpcount <= _subGrpList.Count())
+                    _smsTripInfo += "\r\n";
+
+                    //}
 
                     _smsAirTicketDataFinalSet.wTripInfoDtl = _smsTripInfo;
                     pRt.pAgentCodeIn = _agent.wAgentCodeIn;

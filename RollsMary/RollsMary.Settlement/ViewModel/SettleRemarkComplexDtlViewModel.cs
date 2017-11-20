@@ -34,6 +34,7 @@ namespace RollsMary.Settlement.ViewModel {
         private string __agentCodeIn;
         private string __guid;
         private string __yearMth;
+        private string __transferGuid;
 
         public SettleRemarkComplexDtlViewModel(ISettlementRepository repository) {
             _repository = repository;
@@ -298,6 +299,7 @@ namespace RollsMary.Settlement.ViewModel {
             __agentCodeIn = m.AgentCodeIn;
             __yearMth = m.YearMth;
             __guid = m.Guid;
+            __transferGuid = GenGuid("STP");
             this.GetSettleTranMgmDtl();
             this.DefaultInstantCard();
 
@@ -498,6 +500,8 @@ namespace RollsMary.Settlement.ViewModel {
                 _spcm.Depositor = string.IsNullOrEmpty(UcCustomerVM.wCustCName) ? UcAgentCodeVM.wAgentCName : UcCustomerVM.wCustCName;
                 _spcm.CustomerRid = UcCustomerVM.wCustomerRID ?? 0;
                 _spcm.IsSettleCurExp = IsCurExpSettle ? "Y" : "N";
+                _spcm.TransferGuid = __transferGuid;
+
 
                 if (ParamIn.bFunctionCd == ViewModelCode.SETTLETRANCOMPLEXLST) {
                     _spcm.CentralUpdBy = SettleTranResult.wCentralUpdBy;

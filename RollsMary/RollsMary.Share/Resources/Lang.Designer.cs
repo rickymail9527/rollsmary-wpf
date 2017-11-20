@@ -1249,6 +1249,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to APP連三寶認証.
+        /// </summary>
+        public static string btnAPPIPAD3BOAuth {
+            get {
+                return ResourceManager.GetString("btnAPPIPAD3BOAuth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認.
         /// </summary>
         public static string btnApprove {
@@ -69944,6 +69953,15 @@ namespace RollsMary.Share.Resources {
         public static string wTicketCollectionPoint {
             get {
                 return ResourceManager.GetString("wTicketCollectionPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取票地址.
+        /// </summary>
+        public static string wTicketCollectionPointAddress {
+            get {
+                return ResourceManager.GetString("wTicketCollectionPointAddress", resourceCulture);
             }
         }
         

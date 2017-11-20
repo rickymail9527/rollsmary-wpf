@@ -20,7 +20,7 @@ namespace CRM.Booking.Provider {
             ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = string.Empty });
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 foreach (var result in response.wLst)
-                    ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString() });
+                    ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString(), wDescr = result.wAddress });
             }
             TicketCollectionPointLst = ticketCollectionPointList;
         }

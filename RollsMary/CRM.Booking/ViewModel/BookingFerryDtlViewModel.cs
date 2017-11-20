@@ -622,7 +622,16 @@ namespace CRM.Booking.ViewModel {
                 Set(() => SelectedTicCollPoint, ref __selectedTicCollPoint, value);
                 if (TicketCollectionResultData != null) {
                     TicketCollectionResultData.wTicCollPoint = value != null ? value.Key : string.Empty;
+                    SelectedCollPointAddress = value != null ? value.wDescr : string.Empty;
                 }
+            }
+        }
+
+        private string __selectedCollPointAddress;
+        public string SelectedCollPointAddress {
+            get { return __selectedCollPointAddress; }
+            set {
+                Set(() => SelectedCollPointAddress, ref __selectedCollPointAddress, value);
             }
         }
 
@@ -1850,10 +1859,10 @@ namespace CRM.Booking.ViewModel {
         private async void LoadTicketCollectionPoint() {
             ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>();
             var _u = await __repository.GetTicketCollectionPointAsync(new BookingService.GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "FERRY", bPageSize = 9999 });
-            ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " " });
+            ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " ", wDescr = string.Empty });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (var result in _u.wLst)
-                    ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString() });
+                    ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString(), wDescr = result.wAddress });
 
                 TicketCollectionPointLst = ticketCollectionPointList;
                 if (TicketCollectionResultData != null && !string.IsNullOrEmpty(TicketCollectionResultData.wTicCollPoint)) {

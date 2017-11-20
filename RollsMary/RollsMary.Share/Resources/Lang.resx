@@ -23997,6 +23997,9 @@
   <data name="wWinLossRank_Win" xml:space="preserve">
     <value>輸贏排名(贏)</value>
   </data>
+  <data name="wTicketCollectionPointAddress" xml:space="preserve">
+    <value>取票地址</value>
+  </data>
   <data name="txtMDBossTips" xml:space="preserve">
     <value>幕佬</value>
   </data>
@@ -24023,5 +24026,8 @@
   </data>
   <data name="txtTargetRollingReturnM" xml:space="preserve">
     <value>目標已回M轉碼</value>
+  </data>
+  <data name="btnAPPIPAD3BOAuth" xml:space="preserve">
+    <value>APP連三寶認証</value>
   </data>
 </root>

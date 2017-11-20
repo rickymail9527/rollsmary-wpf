@@ -15,7 +15,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Master.ViewModel {
@@ -383,7 +385,7 @@ namespace CRM.Master.ViewModel {
                                 _lst = _lst.OrderBy(s => s.wUpdByCName).ToArray();
                             }
                         }
-                        VoucherData = new ObservableCollection<GetVoucher_MasterResult>(_lst);
+                        VoucherData = new ObservableCollection<GetVoucher_MasterResult>(_lst.OrderByDescending(s => s.wVoucherRefNo).ToArray());
                         __UcPagerVM.RecordCount = VoucherData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                         if (__spvm != null) {
                             __spvm.ShowShortSearchPanel();
@@ -408,6 +410,40 @@ namespace CRM.Master.ViewModel {
                 IsBusy = false;
             }
 
+        }
+
+        private async Task<GetVoucher_MasterResult[]> LoadVoucherData(int pageNum, int pageSize) {
+            try {
+                GetVoucherRp _u = await _repository.GetVoucherAsync(new GetVoucherRt {
+                    pCounterRID = __counterRIDKey,
+                    pCorpordateRID = __corporateRIDKey,
+                    pVoucherRefNo = __voucherRefNoKey,
+                    pVoucherType = __voucherTypeKey,
+                    pStatus = __statusKey,
+                    bPageSize = pageSize,
+                    bPageNum = pageNum,
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    pFromVoucherRefNo = null,
+                    pToVoucherRefNo = null,
+                    pSort = SortedCustomQueryColumn
+                });
+
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        var list = _u.wLst.OrderByDescending(s => s.wVoucherRefNo).ToArray();
+                        return list;
+                    } else {
+                        ShowMessage(DialogType.Information, string.Format("{1} - {0}", Lang.wVoucher, Lang.global_msgNoRecord));
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+
+            } catch (Exception ex) {
+
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+            return null;
         }
 
         private void LoadCounterData() {
@@ -677,6 +713,21 @@ namespace CRM.Master.ViewModel {
             }
         }
 
+        #endregion
+
+        #region 匯出全部
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+
+            var list = await this.LoadVoucherData(1, int.MaxValue);
+            if (list?.Any() == true) {
+                RollsMary.Share.Helper.Report.ExportToExcel.ExportFromListView<GetVoucher_MasterResult>(pListView as ListView, list);
+            }
+
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
         #endregion
     }
 }

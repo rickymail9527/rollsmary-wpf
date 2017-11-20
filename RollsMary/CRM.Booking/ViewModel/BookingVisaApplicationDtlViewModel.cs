@@ -502,7 +502,16 @@ namespace CRM.Booking.ViewModel {
                 Set(() => SelectedCollPoint, ref __selectedCollPoint, value);
                 if (ActionBookingVisaDtlResultData != null && ActionBookingVisaDtlResultData.pVisaCollectionResult != null) {
                     ActionBookingVisaDtlResultData.pVisaCollectionResult.wTicCollPoint = value != null ? value.Key : string.Empty;
+                    SelectedCollPointAddress = value != null ? value.wDescr : string.Empty;
                 }
+            }
+        }
+
+        private string __selectedCollPointAddress;
+        public string SelectedCollPointAddress {
+            get { return __selectedCollPointAddress; }
+            set {
+                Set(() => SelectedCollPointAddress, ref __selectedCollPointAddress, value);
             }
         }
 
@@ -1575,11 +1584,11 @@ namespace CRM.Booking.ViewModel {
             try {
                 ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>();
                 var _u = await __repository.GetTicketCollectionPointAsync(new BookingService.GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pwCode = String.Empty, pName = String.Empty });
-                ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " " });
+                ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " ", wDescr = string.Empty });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (var result in _u.wLst) {
                         if (result.wHasVisa == 'Y') {
-                            ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode });
+                            ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode, wDescr = result.wAddress });
                         }
                     }
                     CollectionPointList = ticketCollectionPointList;

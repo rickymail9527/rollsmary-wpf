@@ -3734,6 +3734,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private void OnShowIVRStatusCommand() {
+            IsActivated = !IsActivated;
 
             SearchStr = "Check IVR Status";
             Check_ActionCodeProcess(ActionType.UPDATE.ToString(), new ModelBase() {
@@ -3743,8 +3744,6 @@ namespace RollsMary.Agent.ViewModel {
 
             }, ViewModelCode.AGENT_SUMMARY);
             SearchStr = "";
-
-
         }
 
         private void OnEditAgentCommand() {
@@ -4104,9 +4103,7 @@ namespace RollsMary.Agent.ViewModel {
                         } else if ((string)pParam.bData == "MDEDIT_Auth") {
                             CreatePage(typeof(AgentDtlMDBossView).Module.Name, typeof(AgentDtlMDBossView).FullName, "AGENT_SUMMARY", pParam, pParam.bActionType);
                         } else if ((string)pParam.bData == "IVRStatus") {
-                            IsActivated = !IsActivated;
-                            IsActivated = CheckAgentIVRResult.has_mapped == "Y";
-                            if (IsActivated) {
+                            if (CheckAgentIVRResult.has_mapped == "Y") {
                                 CreatePopup(typeof(PopupIVRStatusView), "", new ModelBase() {
                                     bData = CheckAgentIVRResult,
                                     bFunctionCd = ViewModelCode.IVRSTATUS,

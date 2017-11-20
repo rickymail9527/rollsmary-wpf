@@ -536,6 +536,40 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> SUNCRM_GetAgentPreferenceAndInterestV2_Master(ref string pMsg) {
+            List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> _rtnList = new List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
 
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Master().ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentPreferenceAndInterestV2_Master", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> SUNCRM_GetAgentPreferenceAndInterestV2_Details(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> _rtnList = new List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentPreferenceAndInterestV2_Details", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

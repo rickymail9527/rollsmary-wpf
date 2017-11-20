@@ -124,6 +124,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                 IsIpad3BOAuthEnable = Visibility.Visible;
             }
 
+            if (IsAppAuthEnable == Visibility.Visible || IsIpad3BOAuthEnable == Visibility.Visible) {
+                IsAppiPadAuthEnable = Visibility.Visible;
+            }
+
             if (_ipad3BOAuth == "Y" && !string.IsNullOrEmpty(LoginInfo.wDevice) && SysInfo.DeviceLst.Count > 0) {
                 IsVIP3BOAuthEnable = Visibility.Visible;
             }
@@ -207,7 +211,6 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private Visibility __isAppAuthEnable = Visibility.Collapsed;
-
         public Visibility IsAppAuthEnable {
             get {
                 return __isAppAuthEnable;
@@ -218,7 +221,6 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private Visibility __isIpad3BOAuthEnable = Visibility.Collapsed;
-
         public Visibility IsIpad3BOAuthEnable {
             get {
                 return __isIpad3BOAuthEnable;
@@ -228,8 +230,18 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        private Visibility __isVIP3BOAuthEnable = Visibility.Collapsed;
+        private Visibility __isAppiPadAuthEnable = Visibility.Collapsed;
+        public Visibility IsAppiPadAuthEnable {
+            get {
+                return __isAppiPadAuthEnable;
+            }
+            set {
+                Set(() => IsAppiPadAuthEnable, ref __isAppiPadAuthEnable, value);
+            }
 
+        }
+
+        private Visibility __isVIP3BOAuthEnable = Visibility.Collapsed;
         public Visibility IsVIP3BOAuthEnable {
             get {
                 return __isVIP3BOAuthEnable;
@@ -762,7 +774,6 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private ICommand __appAuthCommand;
-
         public ICommand AppAuthCommand {
             get {
                 if (__appAuthCommand == null) {
@@ -774,13 +785,22 @@ namespace RollsMary.Base.ViewModel.Popup {
 
 
         private ICommand __ipad3BOAuthCommand;
-
         public ICommand Ipad3BOAuthCommand {
             get {
                 if (__ipad3BOAuthCommand == null) {
                     __ipad3BOAuthCommand = new RelayCommand<string>((param) => OnIpad3BOAuthCommand());
                 }
                 return __ipad3BOAuthCommand;
+            }
+        }
+
+        private ICommand __appIpad3BOAuthCommand;
+        public ICommand AppIpad3BOAuthCommand {
+            get {
+                if (__appIpad3BOAuthCommand == null) {
+                    __appIpad3BOAuthCommand = new RelayCommand<string>((param) => OnAppIpad3BOAuthCommand());
+                }
+                return __appIpad3BOAuthCommand;
             }
         }
 
@@ -1582,7 +1602,6 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-
         private void OnAppAuthCommand() {
             if (IVRAuthPerson == null) {
                 MessageBox.Show(Lang.txtNo + Lang.txtSelect + Lang.global_txtAgent);
@@ -1677,7 +1696,6 @@ namespace RollsMary.Base.ViewModel.Popup {
                 MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
             }
         }
-
 
         private void OnIpad3BOAuthCommand(string pDevice = "") {
             if (IVRAuthPerson == null) {
@@ -1774,6 +1792,184 @@ namespace RollsMary.Base.ViewModel.Popup {
             } catch (Exception ex) {
                 MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
             }
+        }
+
+        private void OnAppIpad3BOAuthCommand() {
+
+            if (IVRAuthPerson == null) {
+                MessageBox.Show(Lang.txtNo + Lang.txtSelect + Lang.global_txtAgent);
+                return;
+            }
+
+            string generatedGUID = "";
+
+            string _action = "";
+            // Set action
+            switch (IVRType) {
+                case IVRType.CHECKING_PWD:
+                    _action = "P";
+                    break;
+                case IVRType.FIRST_SET_PWD:
+                    _action = "R";
+                    break;
+                case IVRType.RESET_PWD:
+                    _action = "C";
+                    break;
+            }
+
+            #region App Auth
+
+            try {
+                string _tel = IVRAuthPerson.wTel;
+
+                if (string.IsNullOrEmpty(_tel)) {
+                    ShowMessage(DialogType.Warning, Lang.global_txtAgent + Lang.txtNo + Lang.global_txtTelNo);
+                    return;
+                }
+
+                string[] _telArr = _tel.Replace("+", "").Split('-');
+
+                string _telNo = "";
+                string _countryCode = "";
+                if (_telArr.Length == 2) {
+                    _countryCode = _telArr[0];
+                    _telNo = _telArr[1];
+                } else {
+                    ShowMessage(DialogType.Warning, Lang.txtPhone + Lang.txtNo + Lang.txtCountryCode);
+                    return;
+                }
+
+                GetAppsLatestStatusRt _rt = new GetAppsLatestStatusRt();
+                _rt.pAgentCodeIn = __PageAgentType == "AGENT" || string.IsNullOrEmpty(__PageAgentType) ? __PageAgentCodeIn : IVRAuthPerson.wUpLvlAgentCodeIn;
+                _rt.pAgentCodeIn_Auth = _rt.pAgentCodeIn == IVRAuthPerson.wAgentCodeIn ? "" : IVRAuthPerson.wAgentCodeIn;
+                _rt.pRequestAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
+                _rt.pGuid = IVRMethod == "TEL" ?
+                        SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid :
+                        SysInfo.CiscoIn != null ? SysInfo.CiscoIn.Guid :
+                        "" : //  CiscoOut, CiscoIn 都無 GUID
+                        ""; // New GUID
+
+                _rt.pExtIn = LoginInfo.TelExt;
+                _rt.pExtOut = wExt;
+                _rt.pTelNo = _telNo;
+                _rt.pCountryCode = _countryCode;
+                _rt.pAction = _action;
+                _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+
+                GetAppsLatestStatusRp _rp = new GetAppsLatestStatusRp();
+                SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
+
+                _rp = __IVRrepository.GetAppsLatestStatus(_rt);
+
+                if (_rp != null) {
+                    if (_rp.msg == "OK") {
+                        _requestLst = _rp._RequestIDLst.FirstOrDefault();
+                        generatedGUID = _rp.Guid;
+                        if (_rp.wStatus == "A") {
+                            this.SendSMS(_requestLst.wOneTimePassword, _requestLst.wRequestID);
+
+                            if (_rt.pGuid == "") {
+                                SysInfo.CiscoAppIVR = null;
+                                SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID };
+                            }
+
+                            Messenger.Default.Send(new CiscoStatusMessage {
+                                IsStatusMonitor = true,
+                                IsHandled = true
+                            });
+
+                            RaisePropertyChanged("AllowAppIVRAction");
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, _rp.msg);
+                    }
+                }
+
+            } catch (Exception ex) {
+                MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
+                return;
+            }
+
+            #endregion
+
+            #region iPad Auth
+
+            try {
+
+                GetAgent_ByKeyRp_Base _u = __repository.GetAgent_ByKey(new GetByAgentCodeIn_Base() { pAgentCodeIn = IVRAuthPerson.wAgentCodeIn });
+
+                string _wCName = "";
+                string _wAccountType = "";
+                string _wLang = "";
+
+                if (_u.wRecordCount > 0) {
+                    _wCName = _u.wLst.FirstOrDefault().wCName;
+                    _wAccountType = _u.wLst.FirstOrDefault().wAccountType;
+                    _wLang = _u.wLst.FirstOrDefault().wLang1;
+                }
+
+                PostAgentPasswordActionRt _rt = new PostAgentPasswordActionRt();
+                _rt.pSC_ON_OFF = false;
+                _rt.pAgentCodeIn = __PageAgentType == "AGENT" || string.IsNullOrEmpty(__PageAgentType) ? __PageAgentCodeIn : IVRAuthPerson.wUpLvlAgentCodeIn;
+                _rt.pAgentCodeIn_Auth = _rt.pAgentCodeIn == IVRAuthPerson.wAgentCodeIn ? "" : IVRAuthPerson.wAgentCodeIn;
+                _rt.pRequestAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
+                _rt.pAgentCode = IVRAuthPerson.wAgentCode;
+                _rt.pCName = _wCName;
+                _rt.pGuid = IVRMethod == "TEL" ?
+                        SysInfo.CiscoOut != null ? SysInfo.CiscoOut.Guid :
+                        SysInfo.CiscoIn != null ? SysInfo.CiscoIn.Guid :
+                        generatedGUID : //  CiscoOut, CiscoIn 都無 GUID
+                        generatedGUID; // New GUID
+
+                _rt.pExtIn = LoginInfo.TelExt;
+                _rt.pExtOut = wExt;
+                _rt.pTelNo = "";
+                _rt.pCountryCode = "";
+                _rt.pAction = _action;
+                _rt.pAccountType = _wAccountType;
+                _rt.pLanguage = _wLang;
+                _rt.pVerifyDigits = "";//Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
+                _rt.pDevice = LoginInfo.wDevice;
+
+                PostAgentPasswordActionRp _rp = new PostAgentPasswordActionRp();
+                SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
+
+                if (((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") ||
+                    ((SysInfo.mSysTable.Where(x => x.wItemCode == "IPAD3BO_URL_SC_ON_OFF" && x.wCompNo == LoginInfo.wCompNo && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y")) {
+                    _rt.pSC_ON_OFF = true;
+                }
+
+                _rp = __IVRrepository.PostAgentPasswordAction(_rt);
+
+
+                if (_rp != null) {
+                    if (_rp.msg == "OK") {
+                        _requestLst = _rp._RequestIDLst.FirstOrDefault();
+
+
+                        if (_rt.pGuid == "") {
+                            SysInfo.CiscoAppIVR = null;
+                            SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID };
+                        }
+
+                        Messenger.Default.Send(new CiscoStatusMessage {
+                            IsStatusMonitor = true,
+                            IsHandled = true
+                        });
+
+                        RaisePropertyChanged("AllowAppIVRAction");
+
+                    } else {
+                        ShowMessage(DialogType.Error, _rp.msg);
+                    }
+                }
+
+            } catch (Exception ex) {
+                MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
+                return;
+            }
+
+            #endregion
         }
 
         //private void OnRedialCommand(object pRecord) {

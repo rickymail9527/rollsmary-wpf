@@ -321,47 +321,51 @@ namespace RollsMary.Queue {
                     break;
                 case "AIRTICKETBOOKINGSMSCRM":
                     string pApprovalAgentCodeIn = "";
-                    string pBookingRidXML = "";
+                    string pPDRidXML = "";
                     pData.wSpParam = pData.wSpParam.Replace(" ", "");
                     spParamLst = pData.wSpParam.Split(',');
 
                     foreach (string spParam in spParamLst) {
                         if (spParam.StartsWith("@pAgentCodeIn")) {
                             pApprovalAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                        } else if (spParam.StartsWith("@pBookingRidXML")) {
+                        } else if (spParam.StartsWith("@pPassengerRidXML")) {
                             string _spParam = spParam.Replace("Record", "Record ");
-                            _spParam = _spParam.Replace("@pBookingRidXML=N'<DataSet>", "<DataSet>");
+                            _spParam = _spParam.Replace("wPassengerName", " wPassengerName ");
+                            _spParam = _spParam.Replace("wIsWait", " wIsWait ");
+                            _spParam = _spParam.Replace("@pPassengerRidXML=N'<DataSet>", "<DataSet>");
                             _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
-                            pBookingRidXML = _spParam;
+                            pPDRidXML = _spParam;
                         } else if (spParam.StartsWith("@pGuid")) {
                             pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                         } else if (spParam.StartsWith("@pLangCd")) {
                             pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                         }
                     }
-                    ProcessAirTicketBooking_ReminderSMSCRM(pApprovalAgentCodeIn, pBookingRidXML, pGuid, pLangCd);
+                    ProcessAirTicketBooking_ReminderSMSCRM(pApprovalAgentCodeIn, pPDRidXML, pGuid, pLangCd);
                     break;
                 case "AIRTICKETBOOKINGWAITSMSCRM":
                     string pApprovAgentCodeIn = "";
-                    string pBkRidXML = "";
+                    string pRidXML = "";
                     pData.wSpParam = pData.wSpParam.Replace(" ", "");
                     spParamLst = pData.wSpParam.Split(',');
 
                     foreach (string spParam in spParamLst) {
                         if (spParam.StartsWith("@pAgentCodeIn")) {
                             pApprovAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
-                        } else if (spParam.StartsWith("@pBookingRidXML")) {
+                        } else if (spParam.StartsWith("@pPassengerRidXML")) {
                             string _spParam = spParam.Replace("Record", "Record ");
-                            _spParam = _spParam.Replace("@pBookingRidXML=N'<DataSet>", "<DataSet>");
+                            _spParam = _spParam.Replace("wPassengerName", " wPassengerName ");
+                            _spParam = _spParam.Replace("wIsWait", " wIsWait ");
+                            _spParam = _spParam.Replace("@pPassengerRidXML=N'<DataSet>", "<DataSet>");
                             _spParam = _spParam.Replace("</DataSet>'", "</DataSet>");
-                            pBkRidXML = _spParam;
+                            pRidXML = _spParam;
                         } else if (spParam.StartsWith("@pGuid")) {
                             pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                         } else if (spParam.StartsWith("@pLangCd")) {
                             pLangCd = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                         }
                     }
-                    ProcessAirTicketBookingWait_ReminderSMSCRM(pApprovAgentCodeIn, pBkRidXML, pGuid, pLangCd);
+                    ProcessAirTicketBookingWait_ReminderSMSCRM(pApprovAgentCodeIn, pRidXML, pGuid, pLangCd);
                     break;
                 case "HELIBOOKINGSMSCRM":
                     pData.wSpParam = pData.wSpParam.Replace(" ", "");

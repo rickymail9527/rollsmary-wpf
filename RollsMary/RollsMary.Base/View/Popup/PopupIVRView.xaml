@@ -71,6 +71,7 @@
                         Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
                         <Button Content="{Binding AppAuthBtnStr}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding AppAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsAppAuthEnable}" />
                         <Button Content="{Binding Ipad3BOAuthBtnStr}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding Ipad3BOAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsIpad3BOAuthEnable}" />
+                        <Button Content="{x:Static lang:Lang.btnAPPIPAD3BOAuth}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding AppIpad3BOAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsAppiPadAuthEnable}" />
                         <Button Content="{x:Static lang:Lang.btnVIP3BOAuth}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding VIP3BOAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsVIP3BOAuthEnable}" />
                         <Button Content="{x:Static lang:Lang.txtAppIVRHistory}" IsEnabled="{Binding IsEnableEdit}" Command="{Binding ShowAppIVRProcessHistoryCommand}" Margin="5,0,0,0"  Visibility="{Binding IsAppAuthEnable}" />
                     </StackPanel>
@@ -121,6 +122,7 @@
                         <Button Content="{x:Static lang:Lang.btnCancelTelPassword}" Command="{Binding ChangeMethodCommand}" CommandParameter="LIVE" Margin="5,0,0,0" />
                         <Button Content="{Binding AppAuthBtnStr}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding AppAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsAppAuthEnable}" />
                         <Button Content="{Binding Ipad3BOAuthBtnStr}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding Ipad3BOAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsIpad3BOAuthEnable}" />
+                        <Button Content="{x:Static lang:Lang.btnAPPIPAD3BOAuth}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding AppIpad3BOAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsAppiPadAuthEnable}" />
                     </StackPanel>
                     <TextBlock Text="{Binding CurrentProcessingCiscoInfo}" Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}" />
                 </StackPanel>

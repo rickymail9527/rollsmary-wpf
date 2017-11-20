@@ -1967,13 +1967,13 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetSMSAirTicketBooking_ReminderResult> GetSMSAirTicketBooking_Reminder(string pAgentCodeIn, string pBookingRidXML, string pGuid, string pLangCd) {
+        public List<GetSMSAirTicketBooking_ReminderResult> GetSMSAirTicketBooking_Reminder(string pAgentCodeIn, string pPassengerRidXML, string pGuid, string pLangCd) {
             try {
                 List<GetSMSAirTicketBooking_ReminderResult> _result = new List<GetSMSAirTicketBooking_ReminderResult>();
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
-                    XElement _BookingRidXML;
-                    _BookingRidXML = XElement.Parse(pBookingRidXML);
-                    _result = _dc.GetSMSAirTicketBooking_Reminder(pAgentCodeIn, _BookingRidXML, pGuid, pLangCd).ToList();
+                    XElement _PassengerRidXML;
+                    _PassengerRidXML = XElement.Parse(pPassengerRidXML);
+                    _result = _dc.GetSMSAirTicketBooking_Reminder(pAgentCodeIn, _PassengerRidXML, pGuid, pLangCd).ToList();
                 }
                 return _result;
             } catch (Exception _ex) {
@@ -2012,13 +2012,13 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
-        public List<GetSMSAirTicketBookingWait_ReminderResult> GetSMSAirTicketBookingWait_Reminder(string pAgentCodeIn, string pBookingRidXML, string pGuid, string pLangCd) {
+        public List<GetSMSAirTicketBookingWait_ReminderResult> GetSMSAirTicketBookingWait_Reminder(string pAgentCodeIn, string pPassengerRidXML, string pGuid, string pLangCd) {
             try {
                 List<GetSMSAirTicketBookingWait_ReminderResult> _result = new List<GetSMSAirTicketBookingWait_ReminderResult>();
                 using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
-                    XElement _BookingRidXML;
-                    _BookingRidXML = XElement.Parse(pBookingRidXML);
-                    _result = _dc.GetSMSAirTicketBookingWait_Reminder(pAgentCodeIn, _BookingRidXML, pGuid, pLangCd).ToList();
+                    XElement _PassengerRidXML;
+                    _PassengerRidXML = XElement.Parse(pPassengerRidXML);
+                    _result = _dc.GetSMSAirTicketBookingWait_Reminder(pAgentCodeIn, _PassengerRidXML, pGuid, pLangCd).ToList();
                 }
                 return _result;
             } catch (Exception _ex) {
