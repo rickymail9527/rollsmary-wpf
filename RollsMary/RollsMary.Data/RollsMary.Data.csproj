@@ -1470,6 +1470,7 @@
     <Compile Include="RequestModels\Agent\GetAgentRoveCntByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTranRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingAmtByComp_InstantRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTripDtlByTranRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTypeRatioV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentWinLossByYearsRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgent_ByFollowRt.cs" />
@@ -1500,6 +1501,7 @@
     <Compile Include="RequestModels\Agent\GetCustomerBalChipTranDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetCustomerChipTranInfoRt.cs" />
     <Compile Include="RequestModels\Agent\GetCustWinLossTranList_MDDRt.cs" />
+    <Compile Include="RequestModels\Agent\GetCustWinLossTranLogRt.cs" />
     <Compile Include="RequestModels\Agent\GetDLAgentExpCreditRt.cs" />
     <Compile Include="RequestModels\Agent\GetDocumentByRefRid_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpenseDtl_EXPRt.cs" />
@@ -2033,7 +2035,11 @@
     <Compile Include="RequestModels\Place\CheckPlaceShiftRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentRelation_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTripDtlByTranRt.cs" />
+<<<<<<< HEAD
+    <Compile Include="RequestModels\Place\GetCustWinLossTranLogRt.cs" />
+=======
     <Compile Include="RequestModels\Place\GetCustWinLossDtl_DraftRt.cs" />
+>>>>>>> ecff0e5e35c90923690f75dc60c8cb4ea40a36f6
     <Compile Include="RequestModels\Place\GetMDBossPhoto_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
     <Compile Include="RequestModels\Place\SetCustWinLossDtl_DraftRt.cs" />
@@ -2461,6 +2467,7 @@
     <Compile Include="RequestModels\WebApi\CRM_GetExpDrinkRt.cs" />
     <Compile Include="RequestModels\WebApi\EMI_SetUsrChipTranRollBackRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentQRCodeRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetAgentRelationRt.cs" />
     <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetOpsCustBlackListInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />

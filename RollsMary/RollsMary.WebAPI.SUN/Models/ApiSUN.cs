@@ -1589,6 +1589,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<DataSet_WinLossDtl> DataSet_WinLossDtl { get; set; }
         public List<DataSet_CreditPreset> DataSet_CreditPreset { get; set; }
         public List<DataSet_MDLabel> DataSet_MDLabel { get; set; }
+        public List<DataSet_RelationAccount> DataSet_RelatedAccount { get; set; }
+
+
 
         public AgentWinLossLstV2() {
             this.Reset();
@@ -1608,6 +1611,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wAgentCode { get; set; }
         public string wAgentCode_Old { get; set; }
         public string wCName { get; set; }
+        public string wNickName { get; set; }
         public string wProvince { get; set; }
         public string wAgentType { get; set; }
         public string wTeamFollow { get; set; }
@@ -1645,16 +1649,27 @@ namespace RollsMary.WebAPI.SUN.Models {
         //public decimal wULOutstanding_Y_N { get; set; }
         public string wUplvlAgentCode_Display { get; set; }
         public string wUplvlAgentCName { get; set; }
+<<<<<<< HEAD
+        public string wUplvlAgentNickName { get; set; }
+        public string wUplvlAgentIdentity { get; set; }
+=======
         public int wUplvlAgentLevel { get; set; }
+>>>>>>> ecff0e5e35c90923690f75dc60c8cb4ea40a36f6
         public byte[] wAgentPhoto { get; set; }
         public decimal wULOutstanding_SUM_OD { get; set; }
         public decimal wULOutstanding_M_OD { get; set; }
         public decimal wULOutstanding_F_OD { get; set; }
         public decimal wULOutstanding_Y_OD { get; set; }
         public string wHiddenBoss { get; set; }
+        public string wHiddenNickName { get; set; }
         public byte[] wHiddenBossPhoto { get; set; }
         public DateTime? wMDBossBirthDate { get; set; }
         public int? wMDBossAge { get; set; }
+        public string wUplvlMDBossCName { get; set; }
+        public string wUplvlMDBossNickName { get; set; }
+
+
+
     }
     public class DataSet_CreditV2 {
         public string wCurrCode { get; set; }
@@ -1686,6 +1701,18 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wColorB { get; set; }
         public string wTitle { get; set; }
         public string wTextColor { get; set; }
+
+
+    }
+
+    public class DataSet_RelationAccount {
+        public string wAgentCode_Display { get; set; }
+        public string wRealtion { get; set; }
+        public string wCName { get; set; }
+        public string wNickName { get; set; }
+        public string wMDBossCName { get; set; }
+        public string wMDBossNickName { get; set; }
+
 
 
     }

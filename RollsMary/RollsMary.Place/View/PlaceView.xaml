@@ -484,6 +484,29 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button
+                                                Command="{Binding Path=DataContext.PopEditLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_PopEditDetail}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                <!--<GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button
+                                                Command="{Binding Path=DataContext.PopCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_PopEditDetail}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>-->
+                                
                                 <GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -496,6 +519,22 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+
+                             
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button
+                                                Command="{Binding Path=DataContext.FollowStaffCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                IsEnabled="{Binding wFollowStatus, ConverterParameter=O, Converter={converter:ComparisonConverter CompareType=Contains}}"
+                                                Style="{StaticResource GridSwitchShiftButton}"
+                                                Visibility="{Binding wShowFollow, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                
                                 <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" Header="{x:Static lang:Lang.global_txtCage}" />
                                 <GridViewColumn CellTemplate="{StaticResource Template_AgentCardCode}" Header="{x:Static lang:Lang.wAgentCode}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.global_txtCName}" />

@@ -104,6 +104,7 @@
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
     <Compile Include="Global\OptionLst\AgentMeetUpTypeLst.cs" />
+    <Compile Include="Global\OptionLst\AgentRelationTypeLst.cs" />
     <Compile Include="Global\OptionLst\ChartColorOptLst.cs" />
     <Compile Include="Global\OptionLst\CreditTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\EasyBetCapitalTypeOptLst.cs" />

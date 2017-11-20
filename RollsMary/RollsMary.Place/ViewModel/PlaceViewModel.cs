@@ -10,6 +10,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -17,8 +18,10 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -113,6 +116,17 @@ namespace RollsMary.Place.ViewModel {
                     __editWinLossCommand = new RelayCommand<object>((pRecord) => OnEditWinLossCommand(pRecord));
                 }
                 return __editWinLossCommand;
+            }
+        }
+
+        private RelayCommand<object> __PopEditLogCommand;
+
+        public RelayCommand<object> PopEditLogCommand {
+            get {
+                if (__PopEditLogCommand == null) {
+                    __PopEditLogCommand = new RelayCommand<object>((pRecord) => OnPopEditLogCommand(pRecord));
+                }
+                return __PopEditLogCommand;
             }
         }
 
@@ -1053,6 +1067,83 @@ namespace RollsMary.Place.ViewModel {
             PlaceActionType _pat = PlaceActionType.EDIT;
             Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at, bPageActionType = _pat });
         }
+
+        private void OnPopEditLogCommand(object pRecord) {
+            //ActionType _at = ActionType.EDIT;
+            //PlaceActionType _pat = PlaceActionType.EDIT;
+            //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at, bPageActionType = _pat });
+
+            var _Task_GetCustWinLossTranLog = Task.Run(() => __repository.GetCustWinLossTranLog(
+                    new GetCustWinLossTranLogRt {
+                        pCustWinLossTranRID = ((GetCustWinLossTranByCompResult)pRecord).RowID
+                    }
+                ));
+
+            Task.WaitAll(_Task_GetCustWinLossTranLog);
+
+
+            List<GetCustWinLossTranLogResult> GetCustWinLossTranLogLst = _Task_GetCustWinLossTranLog.Result.wLst.ToList();
+
+            if (GetCustWinLossTranLogLst != null) {
+
+                var _GridView = new GridView();
+
+                Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
+
+
+                GridViewColumn _Col_AgentCode_Display = new GridViewColumn { Header = Lang.mAgentCode, DisplayMemberBinding = new Binding("wAgentCode_Display") };
+                GridViewColumn _Col_wCName = new GridViewColumn { Header = Lang.txtAgentName, DisplayMemberBinding = new Binding("wCName") };
+                GridViewColumn _Col_wAccountType = new GridViewColumn { Header = Lang.global_txtAgentLevelAndType, DisplayMemberBinding = new Binding("wAccountType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentAccountTypeLst.Options } };
+                GridViewColumn _Col_wDealCName = new GridViewColumn { Header = Lang.global_txtAgentStaffName, DisplayMemberBinding = new Binding("wDealCName") };
+                GridViewColumn _Col_wPlayRatio = new GridViewColumn { Header = Lang.global_txtPercentageSign, DisplayMemberBinding = new Binding("wPlayRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
+                GridViewColumn _Col_wCustName = new GridViewColumn { Header = Lang.wCustName, DisplayMemberBinding = new Binding("wCustName") };
+                GridViewColumn _Col_wCapitalRemark = new GridViewColumn { Header = Lang.global_txtCapitalRemark, DisplayMemberBinding = new Binding("wCapitalRemark") };
+                GridViewColumn _Col_wLeaveRemark = new GridViewColumn { Header = Lang.global_txtLeaveRemark, DisplayMemberBinding = new Binding("wLeaveRemark") };
+                GridViewColumn _Col_wCustRemark = new GridViewColumn { Header = Lang.global_txtRemark, DisplayMemberBinding = new Binding("wCustRemark") };
+                GridViewColumn _Col_wLikeRemark = new GridViewColumn { Header = Lang.wCustRemark, DisplayMemberBinding = new Binding("wLikeRemark") };
+                GridViewColumn _Col_wRealStartTime = new GridViewColumn { Header = Lang.global_txtStartTime, DisplayMemberBinding = new Binding("wRealStartTime") { StringFormat = ConstantString.STR_DATETIME } };
+                GridViewColumn _Col_wRealEndTime = new GridViewColumn { Header = Lang.global_txtEndTime, DisplayMemberBinding = new Binding("wRealEndTime") { StringFormat = ConstantString.STR_DATETIME } };
+                GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.txtQueryCurrCode, DisplayMemberBinding = new Binding("wCurrCode") };
+                GridViewColumn _Col_wWinLossAmt = new GridViewColumn { Header = Lang.global_txtWinLoss10k, DisplayMemberBinding = new Binding("wWinLossAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+                GridViewColumn _Col_wRollingAmt = new GridViewColumn { Header = Lang.wRolling_10K, DisplayMemberBinding = new Binding("wRollingAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+                GridViewColumn _Col_wPlayType = new GridViewColumn { Header = Lang.global_txtBettingMethod, DisplayMemberBinding = new Binding("wPlayType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.WinLossPlayTypeList.Options } };
+                GridViewColumn _Col_wRefNoBPlay = new GridViewColumn { Header = Lang.global_txtBPlayRefNo2, DisplayMemberBinding = new Binding("wRefNoBPlay") };
+                GridViewColumn _Col_wTopAmt = new GridViewColumn { Header = Lang.global_txtCapLimitAmt, DisplayMemberBinding = new Binding("wTopAmt") };
+                GridViewColumn _Col_wUpdByCName = new GridViewColumn { Header = Lang.global_txtUpdBy, DisplayMemberBinding = new Binding("wUpdByCName") };
+                GridViewColumn _Col_wUpdDt = new GridViewColumn { Header = Lang.wModifiedDate, DisplayMemberBinding = new Binding("wUpdDt") { StringFormat = ConstantString.STR_DATETIME } };
+
+                _GridView.Columns.Add(_Col_AgentCode_Display);
+                _GridView.Columns.Add(_Col_wCName);
+                _GridView.Columns.Add(_Col_wAccountType);
+                _GridView.Columns.Add(_Col_wDealCName);
+                _GridView.Columns.Add(_Col_wPlayRatio);
+                _GridView.Columns.Add(_Col_wCustName);
+                _GridView.Columns.Add(_Col_wCapitalRemark);
+                _GridView.Columns.Add(_Col_wLeaveRemark);
+                _GridView.Columns.Add(_Col_wCustRemark);
+                _GridView.Columns.Add(_Col_wLikeRemark);
+                _GridView.Columns.Add(_Col_wRealStartTime);
+                _GridView.Columns.Add(_Col_wRealEndTime);
+                _GridView.Columns.Add(_Col_wCurrCode);
+                _GridView.Columns.Add(_Col_wWinLossAmt);
+                _GridView.Columns.Add(_Col_wRollingAmt);
+                _GridView.Columns.Add(_Col_wPlayType);
+                _GridView.Columns.Add(_Col_wRefNoBPlay);
+                _GridView.Columns.Add(_Col_wTopAmt);
+                _GridView.Columns.Add(_Col_wUpdByCName);
+                _GridView.Columns.Add(_Col_wUpdDt);
+
+                CreatePopup_List(new PopupListModel() {
+                    pView = _GridView,
+                    pDataSet = new List<object>(GetCustWinLossTranLogLst),
+                    pTitle = Lang.txtEditLog
+                });
+
+            } else {
+                ShowMessage(DialogType.Information, Lang.txtNoData);
+            }
+        }
+
 
         private void OnFollowStaffCommand(object pRecord) {
             CreatePopup(typeof(FollowStaffView), "FOLLOWSTAFF", new ModelBase() { bData = pRecord }, true);

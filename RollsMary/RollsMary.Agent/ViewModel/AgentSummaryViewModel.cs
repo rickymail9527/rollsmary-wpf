@@ -4719,6 +4719,23 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wTelBChip = new GridViewColumn { Header = Lang.txtTotCustCashChip, DisplayMemberBinding = new Binding("wTelBChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCustWallet = new GridViewColumn { Header = Lang.txtTotCustWallet, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
+            //修改明細
+            GridViewColumn _Col_AgentCode_Display = new GridViewColumn { Header = Lang.mAgentCode, DisplayMemberBinding = new Binding("wAgentCode_Display") };
+            GridViewColumn _Col_wCName = new GridViewColumn { Header = Lang.txtAgentName, DisplayMemberBinding = new Binding("wCName") };
+            GridViewColumn _Col_wAccountType = new GridViewColumn { Header = Lang.global_txtAgentLevelAndType, DisplayMemberBinding = new Binding("wAccountType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentAccountTypeLst.Options } };
+            GridViewColumn _Col_wDealCName = new GridViewColumn { Header = Lang.global_txtAgentStaffName, DisplayMemberBinding = new Binding("wDealCName") };
+            GridViewColumn _Col_wPlayRatio = new GridViewColumn { Header = Lang.global_txtPercentageSign, DisplayMemberBinding = new Binding("wPlayRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
+            GridViewColumn _Col_wCapitalRemark = new GridViewColumn { Header = Lang.global_txtCapitalRemark, DisplayMemberBinding = new Binding("wCapitalRemark") };
+            GridViewColumn _Col_wLeaveRemark = new GridViewColumn { Header = Lang.global_txtLeaveRemark, DisplayMemberBinding = new Binding("wLeaveRemark") };
+            GridViewColumn _Col_wCustRemark = new GridViewColumn { Header = Lang.global_txtRemark, DisplayMemberBinding = new Binding("wCustRemark") };
+            GridViewColumn _Col_wLikeRemark = new GridViewColumn { Header = Lang.wCustRemark, DisplayMemberBinding = new Binding("wLikeRemark") };
+            GridViewColumn _Col_wRealStartTime = new GridViewColumn { Header = Lang.global_txtStartTime, DisplayMemberBinding = new Binding("wRealStartTime") { StringFormat = ConstantString.STR_DATETIME } };
+            GridViewColumn _Col_wRealEndTime = new GridViewColumn { Header = Lang.global_txtEndTime, DisplayMemberBinding = new Binding("wRealEndTime") { StringFormat = ConstantString.STR_DATETIME } };
+            GridViewColumn _Col_wWinLossAmt = new GridViewColumn { Header = Lang.global_txtWinLoss10k, DisplayMemberBinding = new Binding("wWinLossAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wPlayType = new GridViewColumn { Header = Lang.global_txtBettingMethod, DisplayMemberBinding = new Binding("wPlayType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.WinLossPlayTypeList.Options } };
+            GridViewColumn _Col_wRefNoBPlay = new GridViewColumn { Header = Lang.global_txtBPlayRefNo2, DisplayMemberBinding = new Binding("wRefNoBPlay") };
+            GridViewColumn _Col_wTopAmt = new GridViewColumn { Header = Lang.global_txtCapLimitAmt, DisplayMemberBinding = new Binding("wTopAmt") };
+
             #endregion Define GridViewColumn
 
             #region Grid Template
@@ -5210,6 +5227,28 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wIOUPenalty);
                     _GridView.Columns.Add(_Col_wRemark);
                     _GridView.Columns.Add(_Col_wUpdCName);
+                    break;
+                case "PopWinLossEditLog":
+                    _GridView.Columns.Add(_Col_AgentCode_Display);
+                    _GridView.Columns.Add(_Col_wCName);
+                    _GridView.Columns.Add(_Col_wAccountType);
+                    _GridView.Columns.Add(_Col_wDealCName);
+                    _GridView.Columns.Add(_Col_wPlayRatio);
+                    _GridView.Columns.Add(_Col_wCustName);
+                    _GridView.Columns.Add(_Col_wCapitalRemark);
+                    _GridView.Columns.Add(_Col_wLeaveRemark);
+                    _GridView.Columns.Add(_Col_wCustRemark);
+                    _GridView.Columns.Add(_Col_wLikeRemark);
+                    _GridView.Columns.Add(_Col_wRealStartTime);
+                    _GridView.Columns.Add(_Col_wRealEndTime);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wWinLossAmt);
+                    _GridView.Columns.Add(_Col_wRollingAmt);
+                    _GridView.Columns.Add(_Col_wPlayType);
+                    _GridView.Columns.Add(_Col_wRefNoBPlay);
+                    _GridView.Columns.Add(_Col_wTopAmt);
+                    _GridView.Columns.Add(_Col_wUpdByCName);
+                    _GridView.Columns.Add(_Col_wUpdDt);
                     break;
             }
 
@@ -7214,6 +7253,21 @@ namespace RollsMary.Agent.ViewModel {
                         });
                     }
                     break;
+                case "PopWinLossEditLog":
+                    GetCustWinLossTranLogRp _GetCustWinLossTranLogRp = __repository.GetCustWinLossTranLog(new GetCustWinLossTranLogRt() {
+
+                        pCustWinLossTranRID = ((GetCustWinLossTranListResult)_pRecord).RowID
+                    });
+
+                    if (_GetCustWinLossTranLogRp.msg == "OK") {
+                        CreatePopup_List(new PopupListModel() {
+                            pView = _GridView,
+                            pDataSet = new List<object>(_GetCustWinLossTranLogRp.wLst.ToList()),
+                            pTitle = Lang.txtEditLog
+                        });
+                    }
+                    break;
+
             }
             #endregion Call Popup
 

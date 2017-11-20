@@ -4207,5 +4207,19 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _result;
         }
+
+        public List<GetCustWinLossTranLogResult> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt) {
+            List<GetCustWinLossTranLogResult> _result = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetCustWinLossTranLog(pRt.pCustWinLossTranRID).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetCustWinLossTranLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
     }
 }

@@ -2764,5 +2764,19 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+
+        public GetCustWinLossTranLogRp GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt) {
+            GetCustWinLossTranLogRp _rp = new GetCustWinLossTranLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = _client.GetCustWinLossTranLog(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+
     }
 }

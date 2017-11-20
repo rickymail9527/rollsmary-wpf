@@ -1446,6 +1446,21 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
+        public async Task<GetCustWinLossTranLogRp> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt) {
+            GetCustWinLossTranLogRp _rtn = new GetCustWinLossTranLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCustWinLossTranLogAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
+
 
     }
 }

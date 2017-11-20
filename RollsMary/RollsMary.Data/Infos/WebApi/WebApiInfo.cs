@@ -8482,8 +8482,27 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+<<<<<<< HEAD
+        //10.2  MD Win Loss V2     MD  殺數報表 V2  (Data Set MD Agent Relation)
+        public List<GetAgentRelationResult> GetAgentRelation(GetAgentRelationRt pRt, ref string pMsg) {
+            List<GetAgentRelationResult> _rtnList = new List<GetAgentRelationResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnList = _dc.GetAgentRelation(pRt.pAgentCodeIn, pRt.pOtherAgent).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentRelation", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+=======
         public List<WS_OPDB.OpCustBlackListModel> OPAPI_GetCustBlackList(WS_OPDB.GetCustBlackListRt pRt, ref string pMsg) {
             List<WS_OPDB.OpCustBlackListModel> _rtnLst = new List<WS_OPDB.OpCustBlackListModel>();
+>>>>>>> ecff0e5e35c90923690f75dc60c8cb4ea40a36f6
 
             WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
             List<WS_OPDB.OpCustBlackListModel> _opList = _client.GetCustBlackList(pRt, ref pMsg).ToList();
