@@ -8,7 +8,7 @@
         public string wToolTipLine1 { get; set; }
         public string wToolTipLine2 { get; set; }
         public string wGroupTypeCode { get; set; }
-
-
+        public bool wShowShare { get; set; }
+        public bool wShowMarketLevelType { get; set; }
     }
 }
