@@ -11,7 +11,9 @@ namespace RollsMary.Share.Models.Chart {
                     wRank = this.wRank,
                     wToolTipLine1 = this.wToolTipLine1,
                     wToolTipLine2 = this.wToolTipLine2,
-                    wGroupTypeCode = this.wGroupTypeCode
+                    wGroupTypeCode = this.wGroupTypeCode,
+                    wShowShare = this.wShowShare,
+                    wShowMarketLevelType = this.wShowMarketLevelType
                 };
                 return JsonConvert.SerializeObject(_display);
             }
