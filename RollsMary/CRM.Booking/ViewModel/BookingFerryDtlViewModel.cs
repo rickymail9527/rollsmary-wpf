@@ -2259,13 +2259,15 @@ namespace CRM.Booking.ViewModel {
 
         #region PRIVATE FUNCTIONS
         private async void AddCashTransfer() {
-            if (BookingResultData.RowID > 0) {
+            if (_oldBookingFerryResultData.wPaymentMethod == PaymentMethod &&
+                BookingResultData.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = BookingResultData.RowID;
                 await UcCashTransferVM.LoadData();
-                BookingFerryResultData.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
+                if (UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count() > 0)
+                    BookingFerryResultData.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }

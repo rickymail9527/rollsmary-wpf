@@ -2352,13 +2352,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void AddCashTransfer() {
-            if (RoomBookingDetailsResultData.wBookingRid > 0) {
+            if (__roomBookingDetailsOldData.wPaymentMethod == SelectedPaymentMethod &&
+                RoomBookingDetailsResultData.wBookingRid > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = RoomBookingDetailsResultData.wBookingRid, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = RoomBookingDetailsResultData.wBookingRid;
                 await UcCashTransferVM.LoadData();
-                RoomBookingDetailsResultData.wCashReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
+                if (UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count() > 0)
+                    RoomBookingDetailsResultData.wCashReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveBookingDetailBeforeAddingPassangerInfo);
             }
