@@ -584,11 +584,13 @@
                                                                     Source="/RollsMary.Share;Component/Resources/images/Marketing/icon_md_clock_dtl.png"
                                                                     ToolTip="{x:Static lang:Lang.txtNeedContactBeforehand}"
                                                                     Visibility="{Binding VisReason_L, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
+                                                                <!--
+                                                                藍色Person去掉
                                                                 <Image
                                                                     Width="20"
                                                                     Height="20"
                                                                     Source="/RollsMary.Share;Component/Resources/images/Marketing/icon_md_person.png"
-                                                                    Visibility="{Binding VisReason_N, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
+                                                                    Visibility="{Binding VisReason_N, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />-->
                                                             </StackPanel>
 
 

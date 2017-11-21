@@ -585,13 +585,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
                         foreach (MDAgentTripDataList_Month_MDDModel dataItem in _tripDataLst) {
                             List<string> _reason = _tempTripDataLst.Where(r => r.wAgentCodeIn == dataItem.wAgentCodeIn).Select(s => s.wReason).ToList();
-                            if (_reason.Contains("H")) {
+                            if (_reason.Where(r => r.Contains("H")).Count() > 0) {
                                 dataItem.VisReason_H = true;
                             }
-                            if (_reason.Contains("L")) {
+                            if (_reason.Where(r => r.Contains("L")).Count() > 0) {
                                 dataItem.VisReason_L = true;
                             }
-                            if (_reason.Contains("N")) {
+                            if (_reason.Where(r => r.Contains("N")).Count() > 0) {
                                 dataItem.VisReason_N = true;
                             }
 
