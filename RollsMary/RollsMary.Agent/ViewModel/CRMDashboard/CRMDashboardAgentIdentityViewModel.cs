@@ -1295,6 +1295,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
 
         public async void AgentAuth_SelectionChanged(GetAgentSummary_AgentAuthResult obj) {
+
+            IsAgentInfoBusy = true;
             //keep part of Agent Loaded Data
             string wAgentCode_Display = this.AgentSummaryData.wAgentCode_Display;
             string wUpLvAgentCode = this.AgentSummaryData.wUpLvAgentCode;
@@ -1321,10 +1323,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 this.ShowUpLvlHighDeposit = _ShowUpLvlHighDeposit;
                 this.ShowUpLvlNew = _ShowUpLvlNew;
                 this.ShowUpLvlShare = _ShowUpLvlShare;
+                UcCRMPhotoVM.wRefRID = AgentSummaryData.RowID;
 
 
             }
-
+            IsAgentInfoBusy = false;
         }
 
         public async void Load_AgentSummary(GetAgentSummaryRt pGetAgentSummaryRt) {
