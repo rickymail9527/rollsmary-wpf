@@ -2624,7 +2624,7 @@ namespace CRM.Booking.ViewModel {
 
                     // Send SMS
                     //----------------------------------------------------------
-                    if (ParamIn.bActionType != ActionType.INSERT) {
+                    if (ParamIn.bActionType != ActionType.INSERT && ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wPkgTypeCd == "PACKAGE") {
                         if (__originalBookingStatus != ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus &&
                         (ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus == "C" || ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus == "RF")) {
                             string _smsTemplateType = "";
