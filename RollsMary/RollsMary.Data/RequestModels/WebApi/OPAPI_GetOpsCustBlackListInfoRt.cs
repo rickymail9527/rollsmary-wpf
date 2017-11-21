@@ -3,10 +3,10 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.WebApi {
     [DataContract]
-    public  class OPAPI_GetOpsCustBlackListInfoRt : BaseRt {
+    public class OPAPI_GetOpsCustBlackListInfoRt : BaseRt {
         [DataMember]
-        public string pAgentCodeIn { get; set; }
+        public string AgentCodeIn { get; set; }
         [DataMember]
-        public string pCustName { get; set; }
+        public string CustName { get; set; }
     }
 }

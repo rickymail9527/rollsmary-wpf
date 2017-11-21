@@ -24078,4 +24078,13 @@
   <data name="txtAgentCodeTemplateExample" xml:space="preserve">
     <value>AA1/ 001組1/ (AA)001組1</value>
   </data>
+  <data name="typePLACEV2MEETUP_Core" xml:space="preserve">
+    <value>接觸</value>
+  </data>
+  <data name="typePLACEV2TRAVEL_Core" xml:space="preserve">
+    <value>旅程</value>
+  </data>
+  <data name="txtLeaveTimeWarning" xml:space="preserve">
+    <value>離場只可選現在的時間或之前</value>
+  </data>
 </root>

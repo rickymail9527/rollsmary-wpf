@@ -27934,6 +27934,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 離場只可選現在的時間或之前.
+        /// </summary>
+        public static string txtLeaveTimeWarning {
+            get {
+                return ResourceManager.GetString("txtLeaveTimeWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 離場類型.
         /// </summary>
         public static string txtLeaveType {
@@ -52059,6 +52068,24 @@ namespace RollsMary.Share.Resources {
         public static string typePLACEV2_Core {
             get {
                 return ResourceManager.GetString("typePLACEV2_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 接觸.
+        /// </summary>
+        public static string typePLACEV2MEETUP_Core {
+            get {
+                return ResourceManager.GetString("typePLACEV2MEETUP_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 旅程.
+        /// </summary>
+        public static string typePLACEV2TRAVEL_Core {
+            get {
+                return ResourceManager.GetString("typePLACEV2TRAVEL_Core", resourceCulture);
             }
         }
         

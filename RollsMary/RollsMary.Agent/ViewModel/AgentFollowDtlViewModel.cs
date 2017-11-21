@@ -608,7 +608,7 @@ namespace RollsMary.Agent.ViewModel {
                     if (team != null) {
                         Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
 
-                        _ADAccounts.Add(item.wUsrRid, item.wADAccount);
+                        _ADAccounts.Add(item.wUsrRid, item.wADAccount ?? "");
 
                         if (item.RecordState == 'I') {
                             var _smsfollowUpd = new SMSAgentFollowUpdModel() {

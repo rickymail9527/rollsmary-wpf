@@ -169,6 +169,7 @@ namespace RollsMary.BPlay.ViewModel.Popup {
                 transferAllTran_BPlayLst = _u.wLst.ToList();
                 List<long> _excludeTranIDLst = new List<long>();
                 foreach (GetTransferAllTran_BPlayResult _result in transferAllTran_BPlayLst) {
+                    chipBAmt = decimal.Zero;
                     long _RowIDForSetSMS = (long)_result.RowID;
                     Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
                     if (!_excludeTranIDLst.Contains(_RowIDForSetSMS)) {

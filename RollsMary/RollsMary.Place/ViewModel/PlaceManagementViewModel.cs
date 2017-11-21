@@ -328,6 +328,16 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private RelayCommand<object> __PopCustomerMeetUpViewCommand;
+        public RelayCommand<object> PopCustomerMeetUpViewCommand {
+            get {
+                if (__PopCustomerMeetUpViewCommand == null) {
+                    __PopCustomerMeetUpViewCommand = new RelayCommand<object>((param) => OnPopCustomerMeetUp(param));
+                }
+                return __PopCustomerMeetUpViewCommand;
+            }
+        }
+
 
         private RelayCommand<object> _checkoutWinLossCommand;
 
@@ -1122,6 +1132,8 @@ namespace RollsMary.Place.ViewModel {
             } else if (pFunctionCd == ViewModelCode.CUSTOMERLST) {
                 CreatePage("RollsMary.Agent.dll", "RollsMary.Agent.View.CustomerDtlView", ViewModelCode.CUSTOMERDTL, pParam, pParam.bActionType);
 
+            } else if (pFunctionCd == ViewModelCode.PLACEV2MEETUP || pFunctionCd == ViewModelCode.PLACEV2TRAVEL) {
+                PopCustomerTravel(pParam.bData);
             } else if (pParam != null) {
                 PlaceActionType _pat = (PlaceActionType)pParam.bPageActionType;
 
@@ -1219,7 +1231,18 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void OnPopCustomerTravel(object pRecord) {
+            ActionType _at = ActionType.EDIT;
+            PlaceActionType _pat = PlaceActionType.ENTER;
+            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at, bPageActionType = _pat, bFunctionCd = ViewModelCode.PLACEV2TRAVEL }, ViewModelCode.PLACEV2TRAVEL);
+        }
 
+        private void OnPopCustomerMeetUp(object pRecord) {
+            ActionType _at = ActionType.EDIT;
+            PlaceActionType _pat = PlaceActionType.ENTER;
+            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at, bPageActionType = _pat, bFunctionCd = ViewModelCode.PLACEV2MEETUP }, ViewModelCode.PLACEV2MEETUP);
+        }
+
+        private void PopCustomerTravel(object pRecord) {
             if (pRecord is CustomerDataItem) {
                 GetRollTranInForPlaceByCageV2Result _result = ((CustomerDataItem)pRecord).GetRollTranInForPlaceByCageV2Data;
                 bool rtnResult = false;

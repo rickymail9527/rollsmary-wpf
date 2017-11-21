@@ -123,7 +123,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wAccountType = _m.wAccountType;
                         _rtn.wagent_level_name_tag = Getagent_level_name_tag(_m.wAccountType);
                         _rtn.wagent_identity_tag = Getagent_identity_tag(_m.wAgent_identity);
-                        _rtn.wagent_identity_detail_tag = _m.wAgent_identity == "S" ? Getagent_identity_detail_tag(_m.wAgent_identity) : Getagent_identity_detail_tag(_m.wAgent_identity_dtl);
+                        _rtn.wagent_identity_detail_tag = Getagent_identity_detail_tag(_m.wAgent_identity_dtl);
                         _rtn.wAgentTypeAp = _m.wAgentTypeAP == "AGENT" ? "A" : "P";
                         _rtn.wagent_type_tag = Getagent_type_tag(agent_codein);
                         _rtn.wIsDirectCreditAcc = _m.wIsDirectCreditAcc;
@@ -221,8 +221,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             rtn.wAccountTypeName = AgentIdentifyLst.Options.Where(w => w.Key == pAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "";
             //rtn.wbg_color = getbgcolor(pAgentIdentity);
             //rtn.wtxt_color = gettxtcolor(pAgentIdentity);
-            rtn.wbg_color = CRMAgentAccountTypeLst.OptionsColor.Where(x => x.Key == pAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "#fefefe";
-            rtn.wtxt_color = CRMAgentAccountTypeLst.OptionsColor.Where(x => x.Key == pAgentIdentity).Select(s => s.wDescr).FirstOrDefault() ?? "#000000";
+            rtn.wbg_color = AgentIdentifyLst.ColorOptions.Where(x => x.Key == pAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "";
+            rtn.wtxt_color = AgentIdentifyLst.ColorOptions.Where(x => x.Key == pAgentIdentity).Select(s => s.wDescr).FirstOrDefault() ?? "";
             return rtn;
 
         }

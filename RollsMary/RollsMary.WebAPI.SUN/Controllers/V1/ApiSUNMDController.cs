@@ -294,5 +294,150 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return Json(_rp);
         }
+
+        //2.1
+        [HttpPost]
+        public JsonResult<GetCurActiveRollTranRp> GetCurActiveRollTran() {
+            GetCurActiveRollTranRp _rp = new GetCurActiveRollTranRp();
+
+            try {
+                _rp.wLst = new List<GetCurActiveRollTranDataModel>();
+                List<SUNMD_GetCurActiveRollTranResult> _lst = new List<SUNMD_GetCurActiveRollTranResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _lst = _dc.SUNMD_GetCurActiveRollTran().ToList();
+                }
+                if (_lst.Any()) {
+                    _lst.ForEach(e => _rp.wLst.Add(e.CastWithPropertyNames<GetCurActiveRollTranDataModel>()));
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        //2.2
+        [HttpPost]
+        public JsonResult<GetMDContactNoteOptionListRp> GetMDContactNoteOptionList() {
+            GetMDContactNoteOptionListRp _rp = new GetMDContactNoteOptionListRp();
+
+            try {
+                _rp.wFlst = new List<MDContactNoteOptionModel>();
+                _rp.wOlst = new List<MDContactNoteOptionModel>();
+
+                List<SUNMD_GetMDContactNoteOptionListResult> _lst = new List<SUNMD_GetMDContactNoteOptionListResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _lst = _dc.SUNMD_GetMDContactNoteOptionList().ToList();
+                }
+                if (_lst.Any()) {
+                    _lst.ForEach(e => _rp.wFlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
+                    _lst.ForEach(e => _rp.wOlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
+
+                    _rp.wFlst.RemoveAll(i => i.wType == "MD_VISFATOR" || i.wType == "MD_TRANFOLLOW");
+                    _rp.wOlst.RemoveAll(i => i.wType == "MD_SWITCHEDCOMM");
+                }
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        //2.3
+        [HttpPost]
+        public JsonResult<GetMDContactNotesByRowIDRp> GetMDContactNotesByRowID([FromBody] GetMDContactNotesByRowIDRt pRt) {
+            GetMDContactNotesByRowIDRp _rp = new GetMDContactNotesByRowIDRp();
+
+            if (pRt.pRowID == 0) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    _rp.result = new MDContactNoteDataModel();
+                    SUNMD_GetMDContactNotesByRowIDResult _rtn = new SUNMD_GetMDContactNotesByRowIDResult();
+                    List<SUNMD_GetMDContactNotesDtlByRowIDResult> _rtndtl = new List<SUNMD_GetMDContactNotesDtlByRowIDResult>();
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRowID).FirstOrDefault();
+                        _rtndtl = _dc.SUNMD_GetMDContactNotesDtlByRowID(pRt.pRowID).ToList();
+                    }
+                    if (_rtn != null) {
+                        _rp.result = _rtn.CastWithPropertyNames<MDContactNoteDataModel>();
+                        _rp.result.wMDContactNoteDtl = new List<MDContactNoteDtlDataModel>();
+                    }
+                    if (_rtndtl.Any()) {
+                        _rtndtl.ForEach(e => _rp.result.wMDContactNoteDtl.Add(e.CastWithPropertyNames<MDContactNoteDtlDataModel>()));
+                    }
+                    _rp.wCode = 0;
+                    _rp.wSuccess = true;
+                    _rp.wMessage = "";
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
+        //2.4
+        [HttpPost]
+        public JsonResult<SetProcessMDContactNotesRp> SetProcessMDContactNotes([FromBody] SetProcessMDContactNotesRt pRt) {
+            SetProcessMDContactNotesRp _rp = new SetProcessMDContactNotesRp();
+            _rp.result = new SetTripEventResultModel();
+
+            string _msg = "";
+            int? _errCode = 0;
+
+            SUNMD_SetProcessMDContactNotesResult _rtn = new SUNMD_SetProcessMDContactNotesResult();
+
+            List<SetMDContactNotesDataModel> _wHeader = new List<SetMDContactNotesDataModel>();
+            _wHeader.Add(pRt.wHeader);
+
+            List<MDContactNoteDtlDataModel> _wDtl = new List<MDContactNoteDtlDataModel>();
+            _wDtl.AddRange(pRt.wDtl);
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pXML = null;
+                    XElement pDtlXML = null;
+                    string _pXMLStr = Transform.ToXML<SetMDContactNotesDataModel>(_wHeader).InnerXml;
+                    string _pDtlXMLStr = Transform.ToXML<MDContactNoteDtlDataModel>(_wDtl).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    pDtlXML = XElement.Parse(_pDtlXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetProcessMDContactNotes(pXML, pDtlXML, ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.result.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
     }
 }

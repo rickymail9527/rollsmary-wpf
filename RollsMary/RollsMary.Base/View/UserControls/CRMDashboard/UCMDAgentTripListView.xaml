@@ -165,6 +165,21 @@
                     Style="{StaticResource CRMDashboardBorderStyle_Filter}"
                     Visibility="{Binding VisSearchPanel}">
                     <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <local:SearchPanelV2View HorizontalAlignment="Center" DataContext="{Binding SearchPanelVM}" />
+
+                        <Button
+                            MinWidth="24"
+                            Margin="50,0,0,0"
+                            Padding="2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Command="{Binding SearchLstCommand}"
+                            Cursor="Hand"
+                            IsEnabled="{Binding wIsEnabled}">
+                            <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
+                        </Button>
+                    </StackPanel>
+                    <!--<StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                         <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" />
                         <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtTypeCode}" />
                         <ComboBox
@@ -176,7 +191,7 @@
                             SelectedValue="{Binding TripTypeKey}"
                             SelectedValuePath="Key"
                             Style="{StaticResource CRM_Combobox}" />
-                    </StackPanel>
+                    </StackPanel>-->
                 </Border>
 
                 <StackPanel
@@ -569,11 +584,13 @@
                                                                     Source="/RollsMary.Share;Component/Resources/images/Marketing/icon_md_clock_dtl.png"
                                                                     ToolTip="{x:Static lang:Lang.txtNeedContactBeforehand}"
                                                                     Visibility="{Binding VisReason_L, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
+                                                                <!--
+                                                                藍色Person去掉
                                                                 <Image
                                                                     Width="20"
                                                                     Height="20"
                                                                     Source="/RollsMary.Share;Component/Resources/images/Marketing/icon_md_person.png"
-                                                                    Visibility="{Binding VisReason_N, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />
+                                                                    Visibility="{Binding VisReason_N, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}" />-->
                                                             </StackPanel>
 
 

@@ -1215,5 +1215,18 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<GetAgentPointExpResult> GetAgentPointExp(string pAgentCodeIn, string pYearMth, string pLineGrp) {
+            List<GetAgentPointExpResult> _rtnList = new List<GetAgentPointExpResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentPointExp(pAgentCodeIn, pYearMth, pLineGrp).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentPointExp", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }
