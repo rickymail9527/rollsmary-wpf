@@ -2154,7 +2154,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         e.wType = e.wGrpSeq == 1 ? e.wType : "";
                     });
 
-                    if (AllowCiscoIVR == "Y" && IVRType != IVRType.CHECKING_PWD)
+                    if ((AllowCiscoIVR == "Y" || IsIVRQueue == "Y") && IVRType != IVRType.CHECKING_PWD)
                         IVRAuthPersonData = new ObservableCollection<GetIVRAuthPersonResult>(_rp.wLst.Where(q => q.wAgentCodeIn == __PageAgentCodeIn));
                     else
                         IVRAuthPersonData = new ObservableCollection<GetIVRAuthPersonResult>(_rp.wLst);
