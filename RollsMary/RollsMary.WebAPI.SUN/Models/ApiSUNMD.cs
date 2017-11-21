@@ -100,6 +100,20 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "endDate")]
         public DateTime? pEndDate { get; set; }
     }
+
+    public class GetMDContactNotesByRowIDRt {
+        [JsonProperty(PropertyName = "rowId")]
+        public long? pRowID { get; set; }
+    }
+
+    public class SetProcessMDContactNotesRt {
+
+        [JsonProperty(PropertyName = "wMDContactNote")]
+        public SetMDContactNotesDataModel wHeader { get; set; }
+
+        [JsonProperty(PropertyName = "wMDContactNoteDtl")]
+        public List<MDContactNoteDtlDataModel> wDtl { get; set; }
+    }
     #endregion
 
     #region Response Models
@@ -139,6 +153,29 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "result")]
         public List<RptRollingSumModel> wLst { get; set; }
+    }
+
+    public class GetCurActiveRollTranRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public List<GetCurActiveRollTranDataModel> wLst { get; set; }
+    }
+
+    public class GetMDContactNoteOptionListRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "Followby")]
+        public List<MDContactNoteOptionModel> wFlst { get; set; }
+
+        [JsonProperty(PropertyName = "OnSiteby")]
+        public List<MDContactNoteOptionModel> wOlst { get; set; }
+    }
+
+    public class GetMDContactNotesByRowIDRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public MDContactNoteDataModel result { get; set; }
+    }
+
+    public class SetProcessMDContactNotesRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public SetTripEventResultModel result { get; set; }
     }
     #endregion
 
@@ -336,6 +373,136 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "wWinLossHKD")]
         public decimal wWinLossHKD { get; set; }
+    }
+
+    public class GetCurActiveRollTranDataModel {
+
+        [JsonProperty(PropertyName = "wRollTranNo")]
+        public string wTranNo { get; set; }
+
+        [JsonProperty(PropertyName = "wInDateTime")]
+        public DateTime wInDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "wOutDateTime")]
+        public DateTime? wOutDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "wCompNo")]
+        public int wCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "wCompCName")]
+        public string wCompCName { get; set; }
+
+        [JsonProperty(PropertyName = "wRollingKey")]
+        public decimal wRollingKey { get; set; }
+
+        [JsonProperty(PropertyName = "wTotalRolling")]
+        public decimal wRolling { get; set; }
+
+        [JsonProperty(PropertyName = "wWinLoss")]
+        public decimal wWinLoss { get; set; }
+    }
+
+    public class MDContactNoteOptionModel {
+
+        [JsonProperty(PropertyName = "RowID")]
+        public long RowID { get; set; }
+
+        [JsonProperty(PropertyName = "wType")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "wCode")]
+        public string wCode { get; set; }
+
+        [JsonProperty(PropertyName = "wTitle")]
+        public string wTitle { get; set; }
+    }
+
+    public class MDContactNoteDataModel {
+
+        [JsonProperty(PropertyName = "RowID")]
+        public long RowID { get; set; }
+
+        [JsonProperty(PropertyName = "wRollTranNo")]
+        public string wRollTranNo { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentType")]
+        public string wAgentType { get; set; }
+
+        [JsonProperty(PropertyName = "wContactRemark")]
+        public string wContactRemark { get; set; }
+
+        [JsonProperty(PropertyName = "wOnSiteContactBy")]
+        public long wOnSiteContactBy { get; set; }
+
+        [JsonProperty(PropertyName = "wOnSiteContactByCName")]
+        public string wOnSiteContactByCName { get; set; }
+
+        [JsonProperty(PropertyName = "wFollowBy")]
+        public long wFollowBy { get; set; }
+
+        [JsonProperty(PropertyName = "wFollowByCName")]
+        public string wFollowByCName { get; set; }
+
+        [JsonProperty(PropertyName = "wUpdBy")]
+        public long wUpdBy { get; set; }
+
+        [JsonProperty(PropertyName = "wUpdByCName")]
+        public string wUpdByCName { get; set; }
+
+        [JsonProperty(PropertyName = "wUpdDt")]
+        public DateTime wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "wOnSiteRemark")]
+        public string wOnSiteRemark { get; set; }
+
+        [JsonProperty(PropertyName = "wMDContactNoteDtl")]
+        public List<MDContactNoteDtlDataModel> wMDContactNoteDtl { get; set; }
+    }
+
+    public class MDContactNoteDtlDataModel {
+        [JsonProperty(PropertyName = "RowID")]
+        public long RowID { get; set; }
+
+        [JsonProperty(PropertyName = "wMDContactNotesRid")]
+        public long wMDContactNotesRid { get; set; }
+
+        [JsonProperty(PropertyName = "wCategory")]
+        public string wCategory { get; set; }
+
+        [JsonProperty(PropertyName = "wOption")]
+        public string wOption { get; set; }
+
+        [JsonProperty(PropertyName = "wTitle")]
+        public string wTitle { get; set; }
+
+        [JsonProperty(PropertyName = "wValue")]
+        public string wValue { get; set; }
+    }
+
+    public class SetProcessMDContactNotesResultModel {
+        [JsonProperty(PropertyName = "MDContactNotesRowid")]
+        public long RowID { get; set; }
+    }
+
+    public class SetMDContactNotesDataModel {
+        [JsonProperty(PropertyName = "RowID")]
+        public long RowID { get; set; }
+        [JsonProperty(PropertyName = "wAgentType")]
+        public string wAgentType { get; set; }
+        [JsonProperty(PropertyName = "wRollTranNo")]
+        public string wTranNo { get; set; }
+        [JsonProperty(PropertyName = "wContactRemark")]
+        public string wContactRemark { get; set; }
+        [JsonProperty(PropertyName = "wOnSiteRemark")]
+        public string wOnSiteRemark { get; set; }
+        [JsonProperty(PropertyName = "wFieldIdentity")]
+        public string wFieldIdentity { get; set; }
+        [JsonProperty(PropertyName = "wOnSiteContactBy")]
+        public long wOnSiteContactBy { get; set; }
+        [JsonProperty(PropertyName = "wFollowBy")]
+        public long wMDFollowBy { get; set; }
+        [JsonProperty(PropertyName = "wUpdBy")]
+        public long wMDUpdBy { get; set; }
     }
     #endregion
 
