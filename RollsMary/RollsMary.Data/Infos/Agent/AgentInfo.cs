@@ -3,9 +3,7 @@ using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter
 using RollsMary.Data.DataContext.AgentContext;
 using RollsMary.Data.RequestModels.Agent;
 using RollsMary.Share;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -525,6 +523,7 @@ namespace RollsMary.Data.Infos.Agent {
                 }
                 */
 
+                /* Move to sp [spa].[SynRecToOtherParties] 
                 //Sync To UOApp
                 if (row.wType == "AGENT" || row.wType == "AUTH") {
                     Dictionary<string, string> _dict = new Dictionary<string, string>() {
@@ -645,6 +644,7 @@ namespace RollsMary.Data.Infos.Agent {
                         _dc.SetQueProcs("SYOTHGRP", pXML, ref __errorCode, ref __errMsg);
                     }
                 }
+                */
 
                 if (AcsUtils.IsOutputMessageOK(__errMsg, __errorCode)) {
                     __errMsg = "OK";
@@ -722,6 +722,7 @@ namespace RollsMary.Data.Infos.Agent {
                 _dc.WriteApiLog(pRt.bMainCompNo, "updateMAgent", "", "", "O", "RollsMary", "", 0, currentmAgent.RowID, "O", null, "", ref __errorCode, ref __errMsg);
                 */
 
+                /* Move to sp [spa].[SynRecToOtherParties] 
                 //Sync To UOApp
                 if (currentmAgent.wType == "AGENT" || currentmAgent.wType == "AUTH") {
                     var _uoAgent =
@@ -808,6 +809,7 @@ namespace RollsMary.Data.Infos.Agent {
                         _dc.SetQueProcs("SYOTHGRP", pXML, ref __errorCode, ref __errMsg);
                     }
                 }
+                */
 
                 //Process_TranLog("mAgent", RecOperate.Upd, currentmAgent);
 
