@@ -1,6 +1,5 @@
-﻿using CRM.Booking.BookingService;
-using CRM.Booking.Service;
-using RollsMary.Share.Global;
+﻿using CRM.Booking.Service;
+using CRM.Share.Global;
 using RollsMary.Share.Models;
 using System;
 using System.Collections;
@@ -16,11 +15,12 @@ namespace CRM.Booking.Provider {
         public FerryTicketCollPointSuggestionProvider() {
             var repository = new BookingRepository();
             ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>();
-            var response = repository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "FERRY", bPageSize = int.MaxValue });
-            ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " " });
+            var response = Common.TicketCollectionPointList; //repository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "FERRY", bPageSize = int.MaxValue });
+            ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " ", wDescr = string.Empty });
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 foreach (var item in response.wLst)
-                    ticketCollectionPointList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode.ToString() });
+                    if (item.wHasFerryTic == 'Y')
+                        ticketCollectionPointList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode.ToString(), wDescr = item.wAddress });
             }
             TicketCollectionPointLst = ticketCollectionPointList;
         }

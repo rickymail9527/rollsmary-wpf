@@ -11720,9 +11720,6 @@ namespace CRM.Booking.BookingService {
         private long wReqUserRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wReqUserRid1Field;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wRequestStaffRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12420,19 +12417,6 @@ namespace CRM.Booking.BookingService {
                 if ((this.wReqUserRidField.Equals(value) != true)) {
                     this.wReqUserRidField = value;
                     this.RaisePropertyChanged("wReqUserRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wReqUserRid1 {
-            get {
-                return this.wReqUserRid1Field;
-            }
-            set {
-                if ((this.wReqUserRid1Field.Equals(value) != true)) {
-                    this.wReqUserRid1Field = value;
-                    this.RaisePropertyChanged("wReqUserRid1");
                 }
             }
         }
@@ -52687,6 +52671,9 @@ namespace CRM.Booking.BookingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAddressField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -52753,6 +52740,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAddress {
+            get {
+                return this.wAddressField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAddressField, value) != true)) {
+                    this.wAddressField = value;
+                    this.RaisePropertyChanged("wAddress");
                 }
             }
         }

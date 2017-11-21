@@ -1,6 +1,5 @@
-﻿using CRM.Booking.BookingService;
-using CRM.Booking.Service;
-using RollsMary.Share.Global;
+﻿using CRM.Booking.Service;
+using CRM.Share.Global;
 using RollsMary.Share.Models;
 using System;
 using System.Collections;
@@ -16,12 +15,12 @@ namespace CRM.Booking.Provider {
         public ShowTicketCollPointSuggestionProvider() {
             var respository = new BookingRepository();
             ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>();
-            var response = respository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pwCode = String.Empty, pName = String.Empty, bPageNum = 1, bPageSize = int.MaxValue });
-            ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " " });
+            var response = Common.TicketCollectionPointList;//respository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pwCode = String.Empty, pName = String.Empty, bPageNum = 1, bPageSize = int.MaxValue });
+            ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " ", wDescr = string.Empty });
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 foreach (var item in response.wLst) {
                     if (item.wHasShowTic == 'Y') {
-                        ticketCollectionPointList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode });
+                        ticketCollectionPointList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress });
                     }
                 }
             }

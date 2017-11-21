@@ -796,30 +796,6 @@
     <None Include="Service References\BookingService\BookingService2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BookingService\BookingService210.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BookingService\BookingService211.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BookingService\BookingService212.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BookingService\BookingService213.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BookingService\BookingService216.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BookingService\BookingService27.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BookingService\BookingService28.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BookingService\BookingService29.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BookingService\BookingService3.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -847,6 +823,9 @@
     <WCFMetadataStorage Include="Service References\BookingService\" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Service References\BookingService\BookingService98.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.ActionBookingAdditionalExpensesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

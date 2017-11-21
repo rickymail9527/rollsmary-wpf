@@ -92,9 +92,9 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
                 var ws = excel.Worksheets[0];
 
-                for (int i = 0; i < list.Length; i++) {
-                    var item = list[i];
-                    var row = i + 3;
+                var row = 2;
+                foreach (var item in list) {
+                    row++;
 
                     //預訂類型
                     ws.Cells[row, 0].Value = item.wBookingType;
@@ -178,6 +178,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[row, 39].Value = item.wSameDebitDtCnt;
                     //按金
                     ws.Cells[row, 40].Value = item.wIsDeposit;
+                    //創建日期
+                    ws.Cells[row, 41].Value = item.wCrtDt?.ToString("yyyy-MM-dd HH:mm:ss");
 
                     ws.Rows[row].AutoFit();
                 }

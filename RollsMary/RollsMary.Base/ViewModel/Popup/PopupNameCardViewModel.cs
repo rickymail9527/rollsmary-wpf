@@ -1,4 +1,5 @@
-﻿using RollsMary.Base.BaseService;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.BaseService;
 using RollsMary.Base.Service;
 using RollsMary.Share;
 using RollsMary.Share.Global;
@@ -6,7 +7,9 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel.Popup {
     public class PopupNameCardViewModel : ViewModelBase {
@@ -20,6 +23,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         #region Private Property
         private IBaseRepository __repository;
         private GetNameCardResult __nameCardData;
+        private List<GetNameCardLstResult> __nameCardLst;
         private string __wCountry;
         private string __paramRefTable;
         private long __paramRefRid;
@@ -47,7 +51,13 @@ namespace RollsMary.Base.ViewModel.Popup {
             get { return __nameCardData; }
             set {
                 Set(() => NameCardData, ref __nameCardData, value);
-                RaisePropertyChanged("NameCardData");
+            }
+        }
+
+        public List<GetNameCardLstResult> NameCardLst {
+            get { return __nameCardLst; }
+            set {
+                Set(() => NameCardLst, ref __nameCardLst, value);
             }
         }
 
@@ -77,6 +87,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             ParamRefRid = (ParamIn.bData as PopupNameCardViewModel).ParamRefRid;
             Set_CommandEnable(CommandLst.SaveCommand, Convert.ToBoolean(ParamIn.bPageActionType));
 
+            ParamIn.bActionType = ActionType.INSERT;
             NameCardData = new GetNameCardResult() {
                 wRefTable = "",
                 wRefRid = 0,
@@ -88,6 +99,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 wEmail = "",
                 wStatus = 'A'
             };
+
             LoadData();
             LoadCountry();
             base.Preload();
@@ -97,14 +109,13 @@ namespace RollsMary.Base.ViewModel.Popup {
             try {
                 // bPageActionType : Direct Save
                 if (Convert.ToBoolean(ParamIn.bPageActionType)) {
-                    GetNameCardLstResult _nameCardLstData;
                     GetNameCardLstRt _rt = new GetNameCardLstRt() {
                         pRefTable = ParamRefTable,
                         pRefRid = ParamRefRid,
                         pStatus = 'A',
                         pLangCd = LoginInfo.wUsrSysLang,
                         pPageNum = 1,
-                        pPageSize = 1
+                        pPageSize = int.MaxValue
                         //pPageNum = __UcPagerVM.PageNum,
                         //pPageSize = __UcPagerVM.PageSize
                     };
@@ -112,34 +123,8 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     if (_u.msg == "OK") {
                         if (_u.wRecordCount > 0) {
-                            GetNameCardLstResult[] _lst = _u.wLst;
-                            _nameCardLstData = _lst.FirstOrDefault();
-
-                            #region List Data to single Data
-                            NameCardData.RowID = _nameCardLstData.RowID;
-                            NameCardData.wRefTable = _nameCardLstData.wRefTable;
-                            NameCardData.wRefRid = _nameCardLstData.wRefRid;
-                            NameCardData.wCountry = _nameCardLstData.wCountry;
-                            NameCardData.wCompanyName = _nameCardLstData.wCompanyName;
-                            NameCardData.wTitle = _nameCardLstData.wTitle;
-                            NameCardData.wAddress = _nameCardLstData.wAddress;
-                            NameCardData.wPhone = _nameCardLstData.wPhone;
-                            NameCardData.wEmail = _nameCardLstData.wEmail;
-                            NameCardData.wStatus = _nameCardLstData.wStatus;
-                            NameCardData.wUpdBy = _nameCardLstData.wUpdBy;
-                            NameCardData.wUpdDt = _nameCardLstData.wUpdDt;
-                            NameCardData.RecordState = _nameCardLstData.RecordState;
-                            #endregion
-
-                            wCountry = NameCardData.wCountry;
-
-                        } else {
-                            ParamIn.bActionType = ActionType.INSERT;
-
-                            if (NameCardData != null)
-                                NameCardData = new GetNameCardResult();
+                            NameCardLst = _u.wLst.ToList();
                         }
-
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                     }
@@ -171,6 +156,53 @@ namespace RollsMary.Base.ViewModel.Popup {
         #endregion
 
         #region Command
+        //Grid Command
+        private ICommand _editGrid;
+        public ICommand editGrid {
+            get {
+                if (_editGrid == null) {
+                    _editGrid = new RelayCommand<object>((param) => EditData(param));
+                }
+                return _editGrid;
+            }
+        }
+
+        private void EditData(object pRecord) {
+            GetNameCardLstResult _data = (pRecord as GetNameCardLstResult);
+            NameCardData = new GetNameCardResult() {
+                RowID = _data.RowID,
+                wRefTable = _data.wRefTable,
+                wRefRid = _data.wRefRid,
+                wCountry = _data.wCountry,
+                wCompanyName = _data.wCompanyName,
+                wTitle = _data.wTitle,
+                wAddress = _data.wAddress,
+                wPhone = _data.wPhone,
+                wEmail = _data.wEmail,
+                wStatus = _data.wStatus,
+                wUpdBy = _data.wUpdBy,
+                wUpdDt = _data.wUpdDt,
+                RecordState = _data.RecordState
+            };
+
+            ParamIn.bActionType = ActionType.UPDATE;
+        }
+
+        public override void Run_AddCommand() {
+            ParamIn.bActionType = ActionType.INSERT;
+            NameCardData = new GetNameCardResult() {
+                wRefTable = "",
+                wRefRid = 0,
+                wCountry = "",
+                wCompanyName = "",
+                wTitle = "",
+                wAddress = "",
+                wPhone = "",
+                wEmail = "",
+                wStatus = 'A'
+            };
+        }
+
         public override bool Before_SaveCommand() {
             if (string.IsNullOrEmpty(wCountry)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtCountry)));
@@ -241,31 +273,5 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
         #endregion
-
-        //#region UC
-        //private UcPagerViewModel __UcPagerVM;
-
-        //public UcPagerViewModel UcPagerVM {
-        //    get {
-        //        if (__UcPagerVM == null) {
-        //            __UcPagerVM = new UcPagerViewModel();
-        //            __UcPagerVM.PageSize = 1;
-        //            __UcPagerVM.PageNum = 1;
-        //            __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
-        //        }
-        //        return __UcPagerVM;
-        //    }
-        //}
-
-        //private void _UcPagerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-        //    switch (e.PropertyName) {
-        //        case "PageNum":
-        //        case "PageSize":
-        //        case "SortParam":
-        //            LoadData();
-        //            break;
-        //    }
-        //}
-        //#endregion
     }
 }
