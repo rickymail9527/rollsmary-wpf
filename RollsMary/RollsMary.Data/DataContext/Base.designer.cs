@@ -883,13 +883,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetAgentTripListByRollInTimeResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentTripList_MonthSchedule_MDD")]
-		public ISingleResult<GetMDAgentTripList_MonthSchedule_MDDResult> GetMDAgentTripList_MonthSchedule_MDD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pTripType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLineGrp)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pTripType, pFromDate, pToDate, pCompNo, pLineGrp);
-			return ((ISingleResult<GetMDAgentTripList_MonthSchedule_MDDResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.WriteRequestLog")]
 		public int WriteRequestLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pDBName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pIISName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pThreadID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pModuleName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pOperateName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pParams, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDuration, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDataLength, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Time")] System.Nullable<System.TimeSpan> pTimeSpent)
 		{
@@ -939,13 +932,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetTeamMemberList_MDDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentTripDtlList_Month_MDD")]
-		public ISingleResult<GetMDAgentTripDtlList_Month_MDDResult> GetMDAgentTripDtlList_Month_MDD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pCurrDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLineGrp)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pAgentCodeIn, pYearMth, pCurrDate, pCompNo, pLineGrp);
-			return ((ISingleResult<GetMDAgentTripDtlList_Month_MDDResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDBossPhoto_ByAgentCodeIn")]
 		public ISingleResult<GetMDBossPhoto_ByAgentCodeInResult> GetMDBossPhoto_ByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -974,13 +960,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetMDAgentTransferList_MDDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentTripList_Month_MDD")]
-		public ISingleResult<GetMDAgentTripList_Month_MDDResult> GetMDAgentTripList_Month_MDD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pTripType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pCurrDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLineGrp)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pTripType, pYearMth, pCurrDate, pCompNo, pLineGrp);
-			return ((ISingleResult<GetMDAgentTripList_Month_MDDResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTeamMemberList_Base")]
 		public ISingleResult<GetTeamMemberList_BaseResult> GetTeamMemberList_Base([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTeamRid)
 		{
@@ -993,6 +972,27 @@ namespace RollsMary.Data.DataContext.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRID, pYearMth);
 			return ((ISingleResult<GetMDTeamContactResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentTripDtlList_Month_MDD")]
+		public ISingleResult<GetMDAgentTripDtlList_Month_MDDResult> GetMDAgentTripDtlList_Month_MDD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pCurrDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pConditionYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pConditionXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pYearMth, pCurrDate, pCompNo, pLineGrp, pUsrRid, pConditionYearMth, pConditionXML);
+			return ((ISingleResult<GetMDAgentTripDtlList_Month_MDDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentTripList_Month_MDD")]
+		public ISingleResult<GetMDAgentTripList_Month_MDDResult> GetMDAgentTripList_Month_MDD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pCurrDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pConditionYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pConditionXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pCurrDate, pCompNo, pLineGrp, pUsrRid, pConditionYearMth, pConditionXML);
+			return ((ISingleResult<GetMDAgentTripList_Month_MDDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentTripList_MonthSchedule_MDD")]
+		public ISingleResult<GetMDAgentTripList_MonthSchedule_MDDResult> GetMDAgentTripList_MonthSchedule_MDD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pConditionYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pConditionXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFromDate, pToDate, pCompNo, pLineGrp, pUsrRid, pConditionYearMth, pConditionXML);
+			return ((ISingleResult<GetMDAgentTripList_MonthSchedule_MDDResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -36088,86 +36088,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
-	public partial class GetMDAgentTripList_MonthSchedule_MDDResult
-	{
-		
-		private System.Nullable<System.DateTime> _wDate;
-		
-		private string _wReason;
-		
-		private string _wReasonStr;
-		
-		private System.Nullable<int> _wAgentCnt;
-		
-		public GetMDAgentTripList_MonthSchedule_MDDResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wDate
-		{
-			get
-			{
-				return this._wDate;
-			}
-			set
-			{
-				if ((this._wDate != value))
-				{
-					this._wDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReason", DbType="VarChar(5)")]
-		public string wReason
-		{
-			get
-			{
-				return this._wReason;
-			}
-			set
-			{
-				if ((this._wReason != value))
-				{
-					this._wReason = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReasonStr", DbType="NVarChar(3000)")]
-		public string wReasonStr
-		{
-			get
-			{
-				return this._wReasonStr;
-			}
-			set
-			{
-				if ((this._wReasonStr != value))
-				{
-					this._wReasonStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCnt", DbType="Int")]
-		public System.Nullable<int> wAgentCnt
-		{
-			get
-			{
-				return this._wAgentCnt;
-			}
-			set
-			{
-				if ((this._wAgentCnt != value))
-				{
-					this._wAgentCnt = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetDocumentByRefRidResult
 	{
 		
@@ -38389,158 +38309,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wRole != value))
 				{
 					this._wRole = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetMDAgentTripDtlList_Month_MDDResult
-	{
-		
-		private System.Nullable<long> _wTripRid;
-		
-		private System.Nullable<System.DateTime> _wDateTime;
-		
-		private string _wLocation;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wTableType;
-		
-		private string _wTitle1;
-		
-		private string _wTitle2;
-		
-		private string _wTitle3;
-		
-		public GetMDAgentTripDtlList_Month_MDDResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripRid", DbType="BigInt")]
-		public System.Nullable<long> wTripRid
-		{
-			get
-			{
-				return this._wTripRid;
-			}
-			set
-			{
-				if ((this._wTripRid != value))
-				{
-					this._wTripRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wDateTime
-		{
-			get
-			{
-				return this._wDateTime;
-			}
-			set
-			{
-				if ((this._wDateTime != value))
-				{
-					this._wDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="NVarChar(100)")]
-		public string wLocation
-		{
-			get
-			{
-				return this._wLocation;
-			}
-			set
-			{
-				if ((this._wLocation != value))
-				{
-					this._wLocation = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableType", DbType="VarChar(30)")]
-		public string wTableType
-		{
-			get
-			{
-				return this._wTableType;
-			}
-			set
-			{
-				if ((this._wTableType != value))
-				{
-					this._wTableType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle1", DbType="NVarChar(100)")]
-		public string wTitle1
-		{
-			get
-			{
-				return this._wTitle1;
-			}
-			set
-			{
-				if ((this._wTitle1 != value))
-				{
-					this._wTitle1 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle2", DbType="NVarChar(100)")]
-		public string wTitle2
-		{
-			get
-			{
-				return this._wTitle2;
-			}
-			set
-			{
-				if ((this._wTitle2 != value))
-				{
-					this._wTitle2 = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle3", DbType="NVarChar(100)")]
-		public string wTitle3
-		{
-			get
-			{
-				return this._wTitle3;
-			}
-			set
-			{
-				if ((this._wTitle3 != value))
-				{
-					this._wTitle3 = value;
 				}
 			}
 		}
@@ -41746,266 +41514,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
-	public partial class GetMDAgentTripList_Month_MDDResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wCName;
-		
-		private string _wNickName;
-		
-		private string _wTripTitle;
-		
-		private string _wTripDateStr;
-		
-		private string _wTripType;
-		
-		private string _wReason;
-		
-		private string _wReasonStr;
-		
-		private string _wTripDateStrForDtl;
-		
-		private string _wMDAgentCodeIn;
-		
-		private string _wMDBossCName;
-		
-		private string _wMDBossNickName;
-		
-		public GetMDAgentTripList_Month_MDDResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(30)")]
-		public string wNickName
-		{
-			get
-			{
-				return this._wNickName;
-			}
-			set
-			{
-				if ((this._wNickName != value))
-				{
-					this._wNickName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTitle", DbType="NVarChar(30)")]
-		public string wTripTitle
-		{
-			get
-			{
-				return this._wTripTitle;
-			}
-			set
-			{
-				if ((this._wTripTitle != value))
-				{
-					this._wTripTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripDateStr", DbType="NVarChar(50)")]
-		public string wTripDateStr
-		{
-			get
-			{
-				return this._wTripDateStr;
-			}
-			set
-			{
-				if ((this._wTripDateStr != value))
-				{
-					this._wTripDateStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripType", DbType="VarChar(10)")]
-		public string wTripType
-		{
-			get
-			{
-				return this._wTripType;
-			}
-			set
-			{
-				if ((this._wTripType != value))
-				{
-					this._wTripType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReason", DbType="VarChar(5)")]
-		public string wReason
-		{
-			get
-			{
-				return this._wReason;
-			}
-			set
-			{
-				if ((this._wReason != value))
-				{
-					this._wReason = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReasonStr", DbType="NVarChar(3000)")]
-		public string wReasonStr
-		{
-			get
-			{
-				return this._wReasonStr;
-			}
-			set
-			{
-				if ((this._wReasonStr != value))
-				{
-					this._wReasonStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripDateStrForDtl", DbType="NVarChar(30)")]
-		public string wTripDateStrForDtl
-		{
-			get
-			{
-				return this._wTripDateStrForDtl;
-			}
-			set
-			{
-				if ((this._wTripDateStrForDtl != value))
-				{
-					this._wTripDateStrForDtl = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDAgentCodeIn", DbType="NVarChar(14)")]
-		public string wMDAgentCodeIn
-		{
-			get
-			{
-				return this._wMDAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wMDAgentCodeIn != value))
-				{
-					this._wMDAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDBossCName", DbType="NVarChar(30)")]
-		public string wMDBossCName
-		{
-			get
-			{
-				return this._wMDBossCName;
-			}
-			set
-			{
-				if ((this._wMDBossCName != value))
-				{
-					this._wMDBossCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDBossNickName", DbType="NVarChar(40)")]
-		public string wMDBossNickName
-		{
-			get
-			{
-				return this._wMDBossNickName;
-			}
-			set
-			{
-				if ((this._wMDBossNickName != value))
-				{
-					this._wMDBossNickName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetTeamMemberList_BaseResult
 	{
 		
@@ -42521,6 +42029,498 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMDAgentTripDtlList_Month_MDDResult
+	{
+		
+		private System.Nullable<long> _wTripRid;
+		
+		private System.Nullable<System.DateTime> _wDateTime;
+		
+		private string _wLocation;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wTableType;
+		
+		private string _wTitle1;
+		
+		private string _wTitle2;
+		
+		private string _wTitle3;
+		
+		public GetMDAgentTripDtlList_Month_MDDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripRid", DbType="BigInt")]
+		public System.Nullable<long> wTripRid
+		{
+			get
+			{
+				return this._wTripRid;
+			}
+			set
+			{
+				if ((this._wTripRid != value))
+				{
+					this._wTripRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDateTime
+		{
+			get
+			{
+				return this._wDateTime;
+			}
+			set
+			{
+				if ((this._wDateTime != value))
+				{
+					this._wDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="NVarChar(100)")]
+		public string wLocation
+		{
+			get
+			{
+				return this._wLocation;
+			}
+			set
+			{
+				if ((this._wLocation != value))
+				{
+					this._wLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableType", DbType="VarChar(30)")]
+		public string wTableType
+		{
+			get
+			{
+				return this._wTableType;
+			}
+			set
+			{
+				if ((this._wTableType != value))
+				{
+					this._wTableType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle1", DbType="NVarChar(100)")]
+		public string wTitle1
+		{
+			get
+			{
+				return this._wTitle1;
+			}
+			set
+			{
+				if ((this._wTitle1 != value))
+				{
+					this._wTitle1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle2", DbType="NVarChar(100)")]
+		public string wTitle2
+		{
+			get
+			{
+				return this._wTitle2;
+			}
+			set
+			{
+				if ((this._wTitle2 != value))
+				{
+					this._wTitle2 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle3", DbType="NVarChar(100)")]
+		public string wTitle3
+		{
+			get
+			{
+				return this._wTitle3;
+			}
+			set
+			{
+				if ((this._wTitle3 != value))
+				{
+					this._wTitle3 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMDAgentTripList_Month_MDDResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCName;
+		
+		private string _wNickName;
+		
+		private string _wTripTitle;
+		
+		private string _wTripDateStr;
+		
+		private string _wTripType;
+		
+		private string _wReason;
+		
+		private string _wReasonStr;
+		
+		private string _wTripDateStrForDtl;
+		
+		private string _wMDAgentCodeIn;
+		
+		private string _wMDBossCName;
+		
+		private string _wMDBossNickName;
+		
+		public GetMDAgentTripList_Month_MDDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(30)")]
+		public string wNickName
+		{
+			get
+			{
+				return this._wNickName;
+			}
+			set
+			{
+				if ((this._wNickName != value))
+				{
+					this._wNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTitle", DbType="NVarChar(30)")]
+		public string wTripTitle
+		{
+			get
+			{
+				return this._wTripTitle;
+			}
+			set
+			{
+				if ((this._wTripTitle != value))
+				{
+					this._wTripTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripDateStr", DbType="NVarChar(50)")]
+		public string wTripDateStr
+		{
+			get
+			{
+				return this._wTripDateStr;
+			}
+			set
+			{
+				if ((this._wTripDateStr != value))
+				{
+					this._wTripDateStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripType", DbType="VarChar(10)")]
+		public string wTripType
+		{
+			get
+			{
+				return this._wTripType;
+			}
+			set
+			{
+				if ((this._wTripType != value))
+				{
+					this._wTripType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReason", DbType="VarChar(5)")]
+		public string wReason
+		{
+			get
+			{
+				return this._wReason;
+			}
+			set
+			{
+				if ((this._wReason != value))
+				{
+					this._wReason = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReasonStr", DbType="NVarChar(3000)")]
+		public string wReasonStr
+		{
+			get
+			{
+				return this._wReasonStr;
+			}
+			set
+			{
+				if ((this._wReasonStr != value))
+				{
+					this._wReasonStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripDateStrForDtl", DbType="NVarChar(30)")]
+		public string wTripDateStrForDtl
+		{
+			get
+			{
+				return this._wTripDateStrForDtl;
+			}
+			set
+			{
+				if ((this._wTripDateStrForDtl != value))
+				{
+					this._wTripDateStrForDtl = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDAgentCodeIn", DbType="NVarChar(14)")]
+		public string wMDAgentCodeIn
+		{
+			get
+			{
+				return this._wMDAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wMDAgentCodeIn != value))
+				{
+					this._wMDAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDBossCName", DbType="NVarChar(30)")]
+		public string wMDBossCName
+		{
+			get
+			{
+				return this._wMDBossCName;
+			}
+			set
+			{
+				if ((this._wMDBossCName != value))
+				{
+					this._wMDBossCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDBossNickName", DbType="NVarChar(40)")]
+		public string wMDBossNickName
+		{
+			get
+			{
+				return this._wMDBossNickName;
+			}
+			set
+			{
+				if ((this._wMDBossNickName != value))
+				{
+					this._wMDBossNickName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMDAgentTripList_MonthSchedule_MDDResult
+	{
+		
+		private System.Nullable<System.DateTime> _wDate;
+		
+		private string _wReason;
+		
+		private string _wReasonStr;
+		
+		private System.Nullable<int> _wAgentCnt;
+		
+		public GetMDAgentTripList_MonthSchedule_MDDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReason", DbType="VarChar(5)")]
+		public string wReason
+		{
+			get
+			{
+				return this._wReason;
+			}
+			set
+			{
+				if ((this._wReason != value))
+				{
+					this._wReason = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReasonStr", DbType="NVarChar(3000)")]
+		public string wReasonStr
+		{
+			get
+			{
+				return this._wReasonStr;
+			}
+			set
+			{
+				if ((this._wReasonStr != value))
+				{
+					this._wReasonStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCnt", DbType="Int")]
+		public System.Nullable<int> wAgentCnt
+		{
+			get
+			{
+				return this._wAgentCnt;
+			}
+			set
+			{
+				if ((this._wAgentCnt != value))
+				{
+					this._wAgentCnt = value;
 				}
 			}
 		}

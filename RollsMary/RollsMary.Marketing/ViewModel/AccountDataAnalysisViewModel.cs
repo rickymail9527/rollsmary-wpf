@@ -899,7 +899,7 @@ namespace RollsMary.Marketing.ViewModel {
             get {
                 if (_UCMDAgentTripListVM == null) {
                     _UCMDAgentTripListVM = new UCMDAgentTripListViewModel() {
-
+                        VisSearchPanel = System.Windows.Visibility.Visible
                     };
                 }
                 return _UCMDAgentTripListVM;
@@ -1368,6 +1368,9 @@ namespace RollsMary.Marketing.ViewModel {
                 UCMDAgentListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDNewAssignListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDTransferListVM.YearMth = _spvm.UcDateVM.wYearMth;
+                UCMDAgentTripListVM.SearchPanelVM.ClearControl();
+                UCMDAgentTripListVM.SearchPanelVM.AddControl("wGroupType", _message.wGroupTypeCode);
+                UCMDAgentTripListVM.YearMth = _spvm.UcDateVM.wYearMth;
 
                 OpenTrackingView(_usrID, _isSameNewAssignYearMth, _isSameTransferYearMth);
 
@@ -1466,6 +1469,7 @@ namespace RollsMary.Marketing.ViewModel {
                 UCMDAgentListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDNewAssignListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDTransferListVM.YearMth = _spvm.UcDateVM.wYearMth;
+                UCMDAgentTripListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 OpenTrackingView(_usrID, _isSameNewAssignYearMth, _isSameTransferYearMth);
                 MDMainViewType = MDAccountDataAnalysicPageType.Tracking;
             }

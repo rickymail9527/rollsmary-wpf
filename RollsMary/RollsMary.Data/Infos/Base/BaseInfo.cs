@@ -2236,7 +2236,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentTripList_MonthSchedule_MDD(pRt.pAgentCodeIn, pRt.pTripType, pRt.pFromDate, pRt.pToDate, pRt.pCompNo, pRt.pLineGrp).ToList();
+                    _rtnLst = _dc.GetMDAgentTripList_MonthSchedule_MDD(pRt.pFromDate, pRt.pToDate, pRt.pCompNo, pRt.pLineGrp, pRt.pUsrRid, pRt.pConditionYearMth, pRt.pSearchXML).ToList();
                 }
 
                 pMsg = "OK";
@@ -2254,7 +2254,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentTripList_Month_MDD(pRt.pAgentCodeIn, pRt.pTripType, pRt.pYearMth, pRt.pCurrDate, pRt.pCompNo, pRt.pLineGrp).ToList();
+                    _rtnLst = _dc.GetMDAgentTripList_Month_MDD(pRt.pYearMth, pRt.pCurrDate, pRt.pCompNo, pRt.pLineGrp, pRt.pUsrRid, pRt.pConditionYearMth, pRt.pSearchXML).ToList();
                     pMsg = "OK";
                     return _rtnLst;
                 }
@@ -2292,7 +2292,7 @@ namespace RollsMary.Data.Infos.Base {
                     XElement XML = null;
                     string _pStrXML = Transform.ToXML<GetMDAgentTripList_Month_MDDResult>(pRt.pLst).InnerXml;
                     XML = XElement.Parse(_pStrXML);
-                    _rtnLst = _dc.GetMDAgentTripDtlList_Month_MDD(XML, pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrDate, pRt.pCompNo, pRt.pLineGrp).ToList();
+                    _rtnLst = _dc.GetMDAgentTripDtlList_Month_MDD(XML, pRt.pYearMth, pRt.pCurrDate, pRt.pCompNo, pRt.pLineGrp, pRt.pUsrRid, pRt.pConditionYearMth, pRt.pSearchXML).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;

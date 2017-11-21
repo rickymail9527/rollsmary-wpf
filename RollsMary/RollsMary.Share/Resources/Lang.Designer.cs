@@ -27934,6 +27934,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 離場只可選現在的時間或之前.
+        /// </summary>
+        public static string txtLeaveTimeWarning {
+            get {
+                return ResourceManager.GetString("txtLeaveTimeWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 離場類型.
         /// </summary>
         public static string txtLeaveType {

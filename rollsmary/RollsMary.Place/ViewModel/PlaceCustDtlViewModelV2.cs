@@ -1093,6 +1093,8 @@ namespace RollsMary.Place.ViewModel {
                 __custWinLossData.wIpadStatus = 'C';
             }
 
+
+
             if (CustWinLossData.wStatus == 'C' && CustWinLossData.wDate == LoginInfo.wPlaceDate) {
                 isCheckCustWinLoss = SysInfo.GetLoginInfoSysParam("IS_CHECK_CUSTWINLOSS", "");
                 if (isCheckCustWinLoss != "N") {
@@ -1178,6 +1180,8 @@ namespace RollsMary.Place.ViewModel {
                     || string.IsNullOrEmpty(CustWinLossData.wCustName) || string.IsNullOrEmpty(CustWinLossData.wAgentStaffName) || CustWinLossData.wPlayType == null) {
                     ShowMessage(DialogType.Information, Lang.global_msgInfoInputMissing + " (" + Lang.wCustName + ", " + Lang.wAgentStaffName + ", " + Lang.global_txtBettingMethod
                     + (CustWinLossData.wStatus == 'C' ? ", " + Lang.global_txtWinLoss + ", " + Lang.global_btnNow : "") + ")");
+                } else if (UcDateVM_Out != null && UcDateVM_Out.wDateTime > DateTime.Now) {
+                    ShowMessage(DialogType.Caution, Lang.txtLeaveTimeWarning);
                 } else if (string.IsNullOrEmpty(__ucAgentVM.wAgentCodeIn)) {
                     ShowMessage(DialogType.Information, Lang.global_msgInfoAgentRequired);
                 } else if (CustWinLossData.RowID == 0 && CustWinLossData.wAgentType == null) { // check when addnew

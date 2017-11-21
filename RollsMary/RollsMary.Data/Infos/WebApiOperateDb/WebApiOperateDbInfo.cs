@@ -501,26 +501,6 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                             }
                         }
 
-                        if (_custLst != null && _custLst.Count > 0) {
-                            List<WS_OP.OpTableCodeKeyModel> _keyList = new List<WS_OP.OpTableCodeKeyModel>();
-
-                            //mAgent
-                            _keyList.AddRange((from o in _custLst
-                                               group o by o.AgentCodeIn into g
-                                               select new WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = g.Key }).ToList()
-                                        );
-
-
-                            WS_OP.OP_GetValue_ByTableCodeKeyListRt _rt = new WS_OP.OP_GetValue_ByTableCodeKeyListRt() {
-                                pOpTableKeyList = _keyList.ToArray()
-                            };
-                            WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
-                            List<WS_OP.OP_GetValue_SetCustomerResult> _modeLst = _os.OP_GetValue_SetCustomer(_rt, ref pMsg).ToList();
-                            if (_modeLst != null && _modeLst.Count > 0) {
-                                _custLst.ForEach(g => g.AgentDisplay = _modeLst.Where(r => r.wTableName == "mAgent" && r.wKey == g.AgentCodeIn).Select(s => s.wValueSecond).FirstOrDefault());
-                            }
-                        }
-
                         List<OpCustBlackModel> _custInfo = (from o in _custLst
                                                             group o by new { o.AgentCodeIn, o.AgentDisplay, o.CustomerID, o.CustCName } into g
                                                             select new OpCustBlackModel {
@@ -594,6 +574,9 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
         #region FaceProcess
         private string __FaceProcessWebApiAdress = AcsUtils.GetWebConfigValue("FaceProcessWebApiAdress");
         public List<OpFaceModel> GetDetectFace(GetDetectFaceRt pRt, ref string pCode, ref string pMsg) {
+            if (string.IsNullOrEmpty(__FaceProcessWebApiAdress)) {
+                throw new Exception("請先設置FaceProcessWebApiAdress Config");
+            }
             List<OpFaceModel> _rtnList = new List<OpFaceModel>();
             string _detactFaceApiAddress = __FaceProcessWebApiAdress + "/V1/detect_face";
             try {
