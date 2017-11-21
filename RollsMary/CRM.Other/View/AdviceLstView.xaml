@@ -25,7 +25,6 @@
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:StatusConverter x:Key="StatusConverter" />
                 <convert:CRMAdviceStatusConverter x:Key="AdviceStatusConverter" />
                 <convert:StatusToStrConverter x:Key="StatusToStrConverter" />
             </ResourceDictionary>
@@ -96,7 +95,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wReceivedDeptCd, Converter={StaticResource StatusConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.wCollectDeptCd}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wReceivedDeptCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.wCollectDeptCd}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wReceivedByCName}" Header="{x:Static lang:Lang.wCollectBy}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wLatestFollowUpDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wLatestFollowUpDt}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wLatestFollowUpByCName}" Header="{x:Static lang:Lang.wLatestFollowUpBy}" />

@@ -97,18 +97,34 @@
                                     Text="{x:Static lang:Lang.global_addManually}" />
                             </StackPanel>
                             <Grid Margin="0,5">
-                                <uc:UcAgentListView DataContext="{Binding UcAgentListVM}" />
-                                <Button
-                                    Width="70"
-                                    Height="25"
-                                    Margin="0,1,75,0"
-                                    Padding="0"
+                                <uc:UcAgentListView Grid.ColumnSpan="6" DataContext="{Binding UcAgentListVM}" />
+                                <StackPanel
+                                    Margin="0,1,10,0"
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Top"
-                                    Command="{Binding ImportAgentCommand}"
-                                    Content="{x:Static lang:Lang.txtImportFromExcel}"
-                                    IsEnabled="{Binding wIsEnabled}"
-                                    Style="{StaticResource ButtonStyle_Global}" />
+                                    Orientation="Horizontal">
+                                    <Button
+                                        Grid.Column="2"
+                                        Width="70"
+                                        Height="25"
+                                        Margin="5,0"
+                                        Padding="0"
+                                        VerticalAlignment="Top"
+                                        Command="{Binding ImportAgentCommand}"
+                                        Content="{x:Static lang:Lang.txtImportFromExcel}"
+                                        IsEnabled="{Binding wIsEnabled}"
+                                        Style="{StaticResource ButtonStyle_Global}" />
+                                    <Button
+                                        Grid.Column="4"
+                                        Width="70"
+                                        Height="25"
+                                        Padding="0"
+                                        VerticalAlignment="Top"
+                                        Command="{Binding DownloadAgentTemplateCommand}"
+                                        Content="{x:Static lang:Lang.txtDownloadTemplate}"
+                                        IsEnabled="{Binding wIsEnabled}"
+                                        Style="{StaticResource ButtonStyle_Global}" />
+                                </StackPanel>
                             </Grid>
                         </StackPanel>
                     </Border>

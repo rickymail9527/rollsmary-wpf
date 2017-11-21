@@ -105,7 +105,16 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wComplainantName}" Header="{x:Static lang:Lang.wComplainantName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMPLAINT_CATEGORY'}" Header="{x:Static lang:Lang.wType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wChannel, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMPLAINT_FROM'}" Header="{x:Static lang:Lang.wChannel}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wContent}" Header="{x:Static lang:Lang.wComplaintContent}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wComplaintContent}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            MaxWidth="850"
+                                            Text="{Binding wContent}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn DisplayMemberBinding="{Binding wComplaintStatusName}" Header="{x:Static lang:Lang.wComplaintStatus}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wComplaintStatus}" DisplayMemberBinding="{Binding wComplaintStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMPLAINT_STATUS'}"/>-->
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wModifiedDate}" />

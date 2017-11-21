@@ -1734,6 +1734,30 @@ namespace CRM.Booking.ViewModel {
                 if (__setPassengerTravelDocList != null && __setPassengerTravelDocList.Count > 0)
                     actionBooking.pSetPassengerTravelDocResult = __setPassengerTravelDocList.ToArray();
 
+                //根据大单改变小单的状态，否则会出现大、小单状态不一致的情况
+                //e.g. 新建一张单，保存完成后（此时没有客户）， 完成 --> 不保存 --> 添加客户 --> 保存（大单完成，小单处理中）
+                if (actionBooking.pBookingPickUpResult.wBookingStatus != "P" && actionBooking.pPassengerDetailsResult?.Length > 0) {
+                    foreach (var item in actionBooking.pPassengerDetailsResult.Where(item => item.wStatus == "A")) {
+                        switch (actionBooking.pBookingPickUpResult.wBookingStatus) {
+                            case "CL":
+                            case "UQ":
+                                item.wPassengerBookingStatus = "CL";
+                                break;
+                            case "C": // C狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "C";
+                                break;
+                            case "RF":// RF狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "RF";
+                                break;
+                            default:
+                                break;
+                        }
+
+                    }
+                }
+
                 ActionBookingPickUpRt _rt = new ActionBookingPickUpRt();
                 _rt = actionBooking;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
@@ -1862,13 +1886,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void AddCashTransfer() {
-            if (BookingResultData.RowID > 0) {
+            if (__oldPickUpResult.wPaymentMethod == PaymentMethod &&
+                BookingResultData.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = BookingResultData.RowID;
                 await UcCashTransferVM.LoadData();
-                ReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
+                if (UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count() > 0)
+                    ReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveBookingPickUpFirst);
             }

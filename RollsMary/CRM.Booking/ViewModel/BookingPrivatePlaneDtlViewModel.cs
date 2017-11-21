@@ -2041,6 +2041,30 @@ namespace CRM.Booking.ViewModel {
                 //设置更新旅游证件参数
                 _rt.pSetPassengerTravelDocResult = travelDoc.Count == 0 ? null : travelDoc.ToArray();
 
+                //根据大单改变小单的状态，否则会出现大、小单状态不一致的情况
+                //e.g. 新建一张单，保存完成后（此时没有客户）， 完成 --> 不保存 --> 添加客户 --> 保存（大单完成，小单处理中）
+                if (_rt.pBookingPrivatePlaneResult.wBookingStatus != "P" && _rt.pSetPassengerDetailsResult?.Length > 0) {
+                    foreach (var item in _rt.pSetPassengerDetailsResult.Where(item => item.wStatus == "A")) {
+                        switch (_rt.pBookingPrivatePlaneResult.wBookingStatus) {
+                            case "CL":
+                            case "UQ":
+                                item.wPassengerBookingStatus = "CL";
+                                break;
+                            case "C": // C狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "C";
+                                break;
+                            case "RF":// RF狀態，只改變P的情況，其他狀態不變
+                                if (item.wPassengerBookingStatus == "P")
+                                    item.wPassengerBookingStatus = "RF";
+                                break;
+                            default:
+                                break;
+                        }
+
+                    }
+                }
+
                 ActionBookingPrivatePlaneRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingPrivatePlane(_rt, ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingRid, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgBookingDetailsCaption, ParamIn.bActionType.ToString(), _rp.msg));
@@ -2171,13 +2195,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void AddCashTransfer() {
-            if (BookingResultData.RowID > 0) {
+            if (__setBookingPrivatePlaneOldData.wPaymentMethod == PaymentMethod &&
+                BookingResultData.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = BookingResultData.RowID;
                 await UcCashTransferVM.LoadData();
-                ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
+                if (UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count() > 0)
+                    ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }

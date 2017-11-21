@@ -5,6 +5,7 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
+using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
@@ -719,7 +720,16 @@ namespace CRM.Booking.ViewModel {
                 Set(() => SelectedCollPoint, ref __selectedCollPoint, value);
                 if (ActionBookingShowTicketResultData != null && ActionBookingShowTicketResultData.pTicketCollectionResult != null) {
                     ActionBookingShowTicketResultData.pTicketCollectionResult.wTicCollPoint = value != null ? value.Key : string.Empty;
+                    SelectedCollPointAddress = value != null ? value.wDescr : string.Empty;
                 }
+            }
+        }
+
+        private string __selectedCollPointAddress;
+        public string SelectedCollPointAddress {
+            get { return __selectedCollPointAddress; }
+            set {
+                Set(() => SelectedCollPointAddress, ref __selectedCollPointAddress, value);
             }
         }
 
@@ -1952,13 +1962,13 @@ namespace CRM.Booking.ViewModel {
         private async void LoadTicketCollectionPoint() {
             IsBusy = true;
             ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>();
-            var _u = await __repository.GetTicketCollectionPointAsync(new BookingService.GetTicketCollectionPointRt() { bPageSize = int.MaxValue, pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pwCode = String.Empty, pName = String.Empty, bPageNum = 1 });
-            ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " " });
+            var _u = Common.TicketCollectionPointList; //await __repository.GetTicketCollectionPointAsync(new BookingService.GetTicketCollectionPointRt() { bPageSize = int.MaxValue, pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pwCode = String.Empty, pName = String.Empty, bPageNum = 1 });
+            ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " ", wDescr = string.Empty });
 
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (var result in _u.wLst) {
                     if (result.wHasShowTic == 'Y') {
-                        ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode });
+                        ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode, wDescr = result.wAddress });
                     }
                 }
             }
@@ -2212,13 +2222,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async void AddCashTransfer() {
-            if (BookingResultData != null && BookingResultData.RowID > 0) {
+            if (__oldShowTicketResult.wPaymentMethod == PaymentMethod &&
+                BookingResultData != null && BookingResultData.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = BookingResultData.RowID;
                 await UcCashTransferVM.LoadData();
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
+                if (UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count() > 0)
+                    ActionBookingShowTicketResultData.pBookingShowTicketResult.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveFerryBookingFirst);
             }

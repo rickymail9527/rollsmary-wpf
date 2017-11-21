@@ -622,7 +622,16 @@ namespace CRM.Booking.ViewModel {
                 Set(() => SelectedTicCollPoint, ref __selectedTicCollPoint, value);
                 if (TicketCollectionResultData != null) {
                     TicketCollectionResultData.wTicCollPoint = value != null ? value.Key : string.Empty;
+                    SelectedCollPointAddress = value != null ? value.wDescr : string.Empty;
                 }
+            }
+        }
+
+        private string __selectedCollPointAddress;
+        public string SelectedCollPointAddress {
+            get { return __selectedCollPointAddress; }
+            set {
+                Set(() => SelectedCollPointAddress, ref __selectedCollPointAddress, value);
             }
         }
 
@@ -1849,11 +1858,12 @@ namespace CRM.Booking.ViewModel {
 
         private async void LoadTicketCollectionPoint() {
             ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>();
-            var _u = await __repository.GetTicketCollectionPointAsync(new BookingService.GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "FERRY", bPageSize = 9999 });
-            ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " " });
+            var _u = Common.TicketCollectionPointList; //await __repository.GetTicketCollectionPointAsync(new BookingService.GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "FERRY", bPageSize = 9999 });
+            ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " ", wDescr = string.Empty });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (var result in _u.wLst)
-                    ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString() });
+                    if (result.wHasFerryTic == 'Y')
+                        ticketCollectionPointList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.wCode.ToString(), wDescr = result.wAddress });
 
                 TicketCollectionPointLst = ticketCollectionPointList;
                 if (TicketCollectionResultData != null && !string.IsNullOrEmpty(TicketCollectionResultData.wTicCollPoint)) {
@@ -2249,13 +2259,15 @@ namespace CRM.Booking.ViewModel {
 
         #region PRIVATE FUNCTIONS
         private async void AddCashTransfer() {
-            if (BookingResultData.RowID > 0) {
+            if (_oldBookingFerryResultData.wPaymentMethod == PaymentMethod &&
+                BookingResultData.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = BookingResultData.RowID;
                 await UcCashTransferVM.LoadData();
-                BookingFerryResultData.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
+                if (UcCashTransferVM != null && UcCashTransferVM.CashTransferLst_UserControlData != null && UcCashTransferVM.CashTransferLst_UserControlData.Count() > 0)
+                    BookingFerryResultData.wReceiptNo = string.Join(",", UcCashTransferVM.CashTransferLst_UserControlData.Select(obj => obj.wRefNo));
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveHeliBookingFirst);
             }

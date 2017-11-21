@@ -21,6 +21,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.Drawing;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -160,6 +162,11 @@ namespace CRM.Marketing.ViewModel {
             get { return __importAgentCommand ?? (__importAgentCommand = new RelayCommand(ImportAgent)); }
         }
 
+        private ICommand __downloadAgentTemplateCommand;
+        public ICommand DownloadAgentTemplateCommand {
+            get { return __downloadAgentTemplateCommand ?? (__downloadAgentTemplateCommand = new RelayCommand(DownloadAgentTemplate)); }
+        }
+
         private void ImportAgent() {
             OpenFileDialog ofd = new OpenFileDialog();
             ofd.Title = Lang.txtImportFromExcel;
@@ -227,6 +234,28 @@ namespace CRM.Marketing.ViewModel {
                     this.IsBusy = false;
                 };
                 worker.RunWorkerAsync();
+            }
+        }
+
+        private void DownloadAgentTemplate() {
+            SaveFileDialog sfd = new SaveFileDialog();
+            sfd.Title = Lang.txtDownloadTemplate;
+            sfd.Filter = "Excel|*.xls;*.xlsx";
+            if (sfd.ShowDialog(Application.Current.MainWindow) == true) {
+                var excel = new ExcelFile();
+                //添加一張excel表單
+                var sheet = excel.Worksheets.Add("Sheet1");
+                //第一個單元格
+                var cell = sheet.Cells[0, 0];
+                cell.Style.FillPattern.SetSolid(Color.FromArgb(166, 166, 166));
+                cell.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                cell.Value = $"{Lang.mAgent}/{Lang.mAgentCode}";
+                //第一列自適應寬度
+                sheet.Columns[0].AutoFit();
+
+                excel.Save(sfd.FileName);
+                //自動打開excel文件
+                Process.Start(sfd.FileName);
             }
         }
 
@@ -444,7 +473,7 @@ namespace CRM.Marketing.ViewModel {
                             pControl = SearchControl.UcList1,
                             pSeq = 4,
                             pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
+                            pParentPanel = ParentPanel.AdvPanel,
                             pUcList_ItemList = AgentTypeOptLst.Options,
                             pUcList_ItemListName = Lang.txtAgentType
                         });
@@ -454,7 +483,7 @@ namespace CRM.Marketing.ViewModel {
                             pControl = SearchControl.UcList2,
                             pSeq = 5,
                             pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
+                            pParentPanel = ParentPanel.AdvPanel,
                             pUcList_ItemList = AgentAccountTypeLst.Options,
                             pUcList_ItemListName = Lang.txtAccount_Type
                         });
