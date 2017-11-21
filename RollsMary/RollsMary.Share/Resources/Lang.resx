@@ -24084,4 +24084,7 @@
   <data name="typePLACEV2TRAVEL_Core" xml:space="preserve">
     <value>旅程</value>
   </data>
+  <data name="txtLeaveTimeWarning" xml:space="preserve">
+    <value>離場只可選現在的時間或之前</value>
+  </data>
 </root>
