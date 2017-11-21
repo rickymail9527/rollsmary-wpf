@@ -52054,6 +52054,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 接觸.
+        /// </summary>
+        public static string typePLACEV2MEETUP_Core {
+            get {
+                return ResourceManager.GetString("typePLACEV2MEETUP_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 旅程.
+        /// </summary>
+        public static string typePLACEV2TRAVEL_Core {
+            get {
+                return ResourceManager.GetString("typePLACEV2TRAVEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 積分買賣記錄.
         /// </summary>
         public static string typePOINTSTRADINGDTL_Core {
