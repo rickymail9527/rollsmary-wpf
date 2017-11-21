@@ -486,16 +486,16 @@ namespace RollsMary.Agent.ViewModel {
 
                         Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
 
-                        _ADAccounts.Add(_newMD.wUsrRID ?? 0, _newMD.wADAccount);
-                        _ADAccounts.Add(_oldMD.wUsrRID ?? 0, _oldMD.wADAccount);
+                        if (!_ADAccounts.ContainsKey(_newMD.wUsrRID ?? 0)) _ADAccounts.Add(_newMD.wUsrRID ?? 0, _newMD.wADAccount);
+                        if (!_ADAccounts.ContainsKey(_oldMD.wUsrRID ?? 0)) _ADAccounts.Add(_oldMD.wUsrRID ?? 0, _oldMD.wADAccount);
 
                         var _smsfollowUpd = new SMSAgentFollowUpdModel() {
                             wAgentCodeIn = item.wAgentCodeIn,
                             wType = Lang.txtSMSAGENTFOLLOWUPD_CHG,
                             wContent = string.Empty,
                             wAgentFollow = string.Format("{0}" + Environment.NewLine + "{1}",
-                            "新MD跟進人:" + UcCopyDepartmentVM.AllTeamResult.Where(t => t.RowID == item.wTeamRid).Select(s => s.wName).FirstOrDefault() + "-" + (_newMD != null ? _newMD.wCName : ""),
-                            "原MD跟進人:" + UcDepartmentVM.SelectedTeam.wName + "-" + UcDepartmentVM.SelectedTeamMember.wCName),
+                            "<wtxtNewMDFollow>:" + UcCopyDepartmentVM.AllTeamResult.Where(t => t.RowID == item.wTeamRid).Select(s => s.wName).FirstOrDefault() + "-" + (_newMD != null ? _newMD.wCName : ""),
+                            "<wtxtOrgMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + UcDepartmentVM.SelectedTeamMember.wCName),
                             wADAccounts = _ADAccounts
                         };
 
@@ -507,7 +507,7 @@ namespace RollsMary.Agent.ViewModel {
                         var _MD = UcDepartmentVM.SelectedTeamMember;
                         Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
 
-                        _ADAccounts.Add(_MD.wUsrRID ?? 0, _MD.wADAccount);
+                        if (!_ADAccounts.ContainsKey(_MD.wUsrRID ?? 0)) _ADAccounts.Add(_MD.wUsrRID ?? 0, _MD.wADAccount);
 
                         if (item.RecordState == "I") {
                             var _smsfollowUpd = new SMSAgentFollowUpdModel() {
@@ -515,7 +515,8 @@ namespace RollsMary.Agent.ViewModel {
                                 wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
                                 wDateTime = DateTime.UtcNow.AddHours(8),
                                 wCompNo = LoginInfo.wCompNo,
-                                wAgentFollow = string.Format("{0}", "MD跟進人:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName)
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
+                                wADAccounts = _ADAccounts
                             };
 
                             _smsfollowUpdLst.Add(_smsfollowUpd);
@@ -524,7 +525,8 @@ namespace RollsMary.Agent.ViewModel {
                                 wAgentCodeIn = item.wAgentCodeIn,
                                 wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
                                 wContent = string.Empty,
-                                wAgentFollow = string.Format("{0}", "MD跟進人:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName)
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
+                                wADAccounts = _ADAccounts
                             };
 
                             _smsfollowUpdLst.Add(_smsfollowUpd);

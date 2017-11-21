@@ -1719,6 +1719,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     }
                                 }
 
+                                //OP#13869 集團首次入場追蹤 - 只顯示市場部線戶口
                                 var IsMDDeptOnly = false;
                                 IsMDDeptOnly = _SMSAgentFollow.Where(s => s.wDeptCode == "DEVELOP").Count() == _SMSAgentFollow.Count();
 

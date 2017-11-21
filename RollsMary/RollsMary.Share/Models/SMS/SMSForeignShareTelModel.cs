@@ -43,14 +43,16 @@ namespace RollsMary.Share.Models.SMS {
                 string _rtnStr = "";
                 int _count = 0;
 
-                if (wSMSAgentAuthLst.Count > 0) {
-                    _rtnStr += Environment.NewLine + "幕後老闆 : ";
+                if (wSMSAgentAuthLst != null) {
+                    if (wSMSAgentAuthLst.Count > 0) {
+                        _rtnStr += Environment.NewLine + "幕後老闆 : ";
 
-                    foreach (var _auth in wSMSAgentAuthLst) {
-                        if (_count > 0)
-                            _rtnStr += ", ";
-                        _rtnStr += _auth.wCName + (string.IsNullOrEmpty(_auth.wNickName) ? "" : " - " + _auth.wNickName);
-                        _count++;
+                        foreach (var _auth in wSMSAgentAuthLst) {
+                            if (_count > 0)
+                                _rtnStr += ", ";
+                            _rtnStr += _auth.wCName + (string.IsNullOrEmpty(_auth.wNickName) ? "" : " - " + _auth.wNickName);
+                            _count++;
+                        }
                     }
                 }
 

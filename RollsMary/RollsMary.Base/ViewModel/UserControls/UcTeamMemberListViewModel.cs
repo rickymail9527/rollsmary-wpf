@@ -7,6 +7,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -148,13 +149,23 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (_u.msg == "OK") {
                     if (_u.wLst != null && _u.wRecordCount > 0) {
 
-                        wTitle = wTitle + " (" + (_u.wRecordCount - 1).ToString() + ")";
+                        //wTitle = wTitle + " (" + (_u.wRecordCount - 1).ToString() + ")";
                         //GetMDTeamContactLst = _u.wLst.ToList();
 
                         var gridview = new GridView();
-                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtDateAndTime, DisplayMemberBinding = new Binding("wContactDateTime") });
-                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wContactMethod") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentContactMethodLst.Options } });
-                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtQueryShowContent, DisplayMemberBinding = new Binding("wContactContent") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCode") as DataTemplate });
+                        //gridview.Columns.Add(new GridViewColumn { Header = Lang.mAgentCode, DisplayMemberBinding = new Binding("wAgentCode_Display") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtQueryDepartment, DisplayMemberBinding = new Binding("wDeptCName") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtTeamName, DisplayMemberBinding = new Binding("wName") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.wContactPersonCName, DisplayMemberBinding = new Binding("wCName") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.wContactMethod, DisplayMemberBinding = new Binding("wContactMethod") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentContactMethodLst.Options } });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_GroupBy, DisplayMemberBinding = new Binding("wContactCategory") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentContactCategoryLst.Options } });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.wContactDate, DisplayMemberBinding = new Binding("wContactDateTime") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtTelNo, DisplayMemberBinding = new Binding("wContactNumber") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtCurrency, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtExpenseAmt, DisplayMemberBinding = new Binding("wExpenseAmt") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtPreparation, DisplayMemberBinding = new Binding("wContactContent") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtResult, DisplayMemberBinding = new Binding("wRemark") });
 
                         CreatePopup_List(new PopupListModel() {
                             pView = gridview,
@@ -162,7 +173,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                             pTitle = Lang.txtDetailInfo
                         });
                     } else {
-
                         ShowMessage(DialogType.Information, Lang.txtNoData);
                     }
                 }

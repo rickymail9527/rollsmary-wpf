@@ -23,7 +23,13 @@
     <DockPanel>
         <DockPanel.Resources>
             <bv:UcBusyCtrl x:Key="BusyCtrl" />
+            <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}" x:Key="ToolTipStyle">
+                <Setter Property="BorderBrush" Value="#682626" />
+                <Setter Property="Background" Value="#e1d3d3" />
+
+            </Style>
         </DockPanel.Resources>
+
 
         <TextBlock
             DockPanel.Dock="Top"
@@ -510,34 +516,36 @@
 
                                                                             </i:Interaction.Triggers>
                                                 <TextBlock.ToolTip>
-                                                    <Grid>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <Ellipse Height="35" Width="35" Margin="2,0,0,0" >
-                                                                <Ellipse.Fill>
+                                                    <ToolTip Style="{StaticResource  ToolTipStyle}">
+                                                        <Grid>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Ellipse Height="35" Width="35" Margin="2,0,0,0" >
+                                                                    <Ellipse.Fill>
 
-                                                                    <ImageBrush ImageSource="{Binding wMDBossPhotoImage}"/>
+                                                                        <ImageBrush ImageSource="{Binding wMDBossPhotoImage}"/>
 
-                                                                </Ellipse.Fill>
-                                                            </Ellipse>
-                                                            <StackPanel Orientation="Vertical">
-                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossCName}" />
-                                                                <StackPanel Orientation="Horizontal">
-                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
-                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickName}" />
-                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
+                                                                    </Ellipse.Fill>
+                                                                </Ellipse>
+                                                                <StackPanel Orientation="Vertical">
+                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossCName}" />
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickName}" />
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
+                                                                    </StackPanel>
                                                                 </StackPanel>
                                                             </StackPanel>
-                                                        </StackPanel>
 
-                                                    </Grid>
+                                                        </Grid>
+                                                    </ToolTip>
                                                 </TextBlock.ToolTip>
                                                                         
                                                                     </TextBlock>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                
-                                
+
+
                                 <!--<GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
