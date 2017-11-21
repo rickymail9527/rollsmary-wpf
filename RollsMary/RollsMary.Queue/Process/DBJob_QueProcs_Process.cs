@@ -818,7 +818,7 @@ namespace RollsMary.Queue {
 
                 foreach (var s in _lst) {
                     _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
-                    _ADAccounts.Add(s.wUsrRid, s.wADAccount);
+                    _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
                 }
 
                 _smsfollowUpd = new SMSAgentFollowUpdModel() {

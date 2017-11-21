@@ -486,8 +486,8 @@ namespace RollsMary.Agent.ViewModel {
 
                         Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
 
-                        if (!_ADAccounts.ContainsKey(_newMD.wUsrRID ?? 0)) _ADAccounts.Add(_newMD.wUsrRID ?? 0, _newMD.wADAccount);
-                        if (!_ADAccounts.ContainsKey(_oldMD.wUsrRID ?? 0)) _ADAccounts.Add(_oldMD.wUsrRID ?? 0, _oldMD.wADAccount);
+                        if (!_ADAccounts.ContainsKey(_newMD.wUsrRID ?? 0)) _ADAccounts.Add(_newMD.wUsrRID ?? 0, _newMD.wADAccount ?? "");
+                        if (!_ADAccounts.ContainsKey(_oldMD.wUsrRID ?? 0)) _ADAccounts.Add(_oldMD.wUsrRID ?? 0, _oldMD.wADAccount ?? "");
 
                         var _smsfollowUpd = new SMSAgentFollowUpdModel() {
                             wAgentCodeIn = item.wAgentCodeIn,

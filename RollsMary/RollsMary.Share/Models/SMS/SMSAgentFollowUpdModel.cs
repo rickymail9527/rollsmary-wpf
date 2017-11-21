@@ -7,26 +7,23 @@ using System.Linq;
 namespace RollsMary.Share.Models.SMS {
     public class SMSAgentFollowUpdModel {
         private string _wAgentType;
-        private string _wType;
         public string _wContent;
 
         public SMSAgentFollowUpdModel() {
             wADAccounts = new Dictionary<long, string>();
         }
 
-        public string wType {
+        public string wType { get; set; }
+        public string wTypeStr {
             get {
-                return string.Format("<{0}>", _wType);
-            }
-            set {
-                _wType = value;
+                return string.Format("<{0}>", wType);
             }
         }
         public DateTime wDateTime { get; set; }
         public int wCompNo { get; set; }
         public string wContent {
             get {
-                if (_wType == Lang.txtSMSAGENTFOLLOWUPD_NEW) {
+                if (wType == Lang.txtSMSAGENTFOLLOWUPD_NEW) {
                     return string.Format(Lang.wDateTime + ": {0} {1}", SysInfo.UcCompany.Where(m => m.wCompNo == wCompNo).Select(s => s.wCName).FirstOrDefault(), wDateTime.ToString("yyyy-MM-dd HH:mm"));
                 }
 
