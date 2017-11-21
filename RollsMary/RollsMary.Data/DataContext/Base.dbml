@@ -2745,20 +2745,6 @@
       <Column Name="wTripType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetMDAgentTripList_MonthSchedule_MDD" Method="GetMDAgentTripList_MonthSchedule_MDD">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pTripType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="VarChar(50)" />
-    <ElementType Name="GetMDAgentTripList_MonthSchedule_MDDResult">
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wReason" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wReasonStr" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
-      <Column Name="wAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.WriteRequestLog" Method="WriteRequestLog">
     <Parameter Name="pDBName" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pIISName" Type="System.String" DbType="VarChar(50)" />
@@ -2938,24 +2924,6 @@
       <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wRole" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetMDAgentTripDtlList_Month_MDD" Method="GetMDAgentTripDtlList_Month_MDD">
-    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pCurrDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="VarChar(50)" />
-    <ElementType Name="GetMDAgentTripDtlList_Month_MDDResult">
-      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTableType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wTitle1" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wTitle2" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wTitle3" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetMDBossPhoto_ByAgentCodeIn" Method="GetMDBossPhoto_ByAgentCodeIn">
@@ -3169,30 +3137,6 @@
       <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetMDAgentTripList_Month_MDD" Method="GetMDAgentTripList_Month_MDD">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pTripType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pCurrDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="VarChar(50)" />
-    <ElementType Name="GetMDAgentTripList_Month_MDDResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTripDateStr" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wTripType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wReason" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wReasonStr" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
-      <Column Name="wTripDateStrForDtl" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMDAgentCodeIn" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
-      <Column Name="wMDBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetTeamMemberList_Base" Method="GetTeamMemberList_Base">
     <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetTeamMemberList_BaseResult">
@@ -3230,6 +3174,66 @@
       <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDAgentTripDtlList_Month_MDD" Method="GetMDAgentTripDtlList_Month_MDD">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pCurrDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pConditionYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pConditionXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetMDAgentTripDtlList_Month_MDDResult">
+      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTableType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wTitle1" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wTitle2" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wTitle3" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDAgentTripList_Month_MDD" Method="GetMDAgentTripList_Month_MDD">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pCurrDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pConditionYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pConditionXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetMDAgentTripList_Month_MDDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTripDateStr" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTripType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wReason" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wReasonStr" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+      <Column Name="wTripDateStrForDtl" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDAgentCodeIn" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
+      <Column Name="wMDBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDAgentTripList_MonthSchedule_MDD" Method="GetMDAgentTripList_MonthSchedule_MDD">
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pConditionYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pConditionXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetMDAgentTripList_MonthSchedule_MDDResult">
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wReason" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wReasonStr" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+      <Column Name="wAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
