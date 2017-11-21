@@ -249,7 +249,6 @@ namespace CRM.Marketing.ViewModel {
                 var cell = sheet.Cells[0, 0];
                 cell.Style.FillPattern.SetSolid(Color.FromArgb(166, 166, 166));
                 cell.Style.Font.Weight = ExcelFont.BoldWeight;
-                cell.Style.Font.Name = "宋体";
                 cell.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Thin);
                 cell.Value = $"{Lang.mAgent}/{Lang.mAgentCode} (e.g. {Lang.txtAgentCodeTemplateExample})";
                 //第一列自適應寬度
