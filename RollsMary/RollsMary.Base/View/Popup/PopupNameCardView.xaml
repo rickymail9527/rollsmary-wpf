@@ -98,7 +98,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn DisplayMemberBinding="{Binding wCountry, Converter={StaticResource LookupConverter}, ConverterParameter='PROVI'}" Header="{x:Static lang:Lang.txtCountry}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCompany}" Header="{x:Static lang:Lang.txtCompany}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCompanyName}" Header="{x:Static lang:Lang.txtCompany}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wTitle}" Header="{x:Static lang:Lang.txtTitle}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wTel}" Header="{x:Static lang:Lang.txtTel}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAddress}" Header="{x:Static lang:Lang.txtAddress}" />
