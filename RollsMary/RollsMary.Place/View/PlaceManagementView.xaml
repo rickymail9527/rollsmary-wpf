@@ -373,10 +373,9 @@
                 </DockPanel>
 
                 <!--<StackPanel Orientation="Vertical">-->
-                <AdornerDecorator>
-                    <DockPanel  
-                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                <AdornerDecorator     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                    <DockPanel>
                         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
                             <ItemsControl ItemsSource="{Binding CustomerLst }" >
 
@@ -741,7 +740,7 @@
 
                                             <ItemsControl ItemsSource="{Binding CustomerDataLst}"  MaxHeight="{Binding wMaxHeight}" Grid.Column="0" Grid.Row="2" 
                                                          
-                                                          Visibility="{Binding IsShowTabCustomer, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                         >
                                                 
 
 

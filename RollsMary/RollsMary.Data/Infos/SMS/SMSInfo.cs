@@ -4603,55 +4603,55 @@ namespace RollsMary.Data.Infos.SMS {
 
                                     //-----------------------------------------------------------------------------------------------------------------------
 
-                                    if (_smsPrivatePlaneDataList.Count() == 1) {
-                                        _smsTripInfo = "<wtxtOneWayTrip>";
+                                    if (_smsPrivatePlaneDataList.Select(s => s.wFlightType).FirstOrDefault() == "ONEWAY") {
+                                        //_smsTripInfo = "<wtxtOneWayTrip>";
                                         _smsTripInfo += "\r\n<wtxtTrip>";
-                                        _smsTripInfo += _smsPrivatePlaneDataSet.wGoDepartureCityName + "<wtxtTo>" + _smsPrivatePlaneDataSet.wGoArrivalCityName + "<wtxtComma>";
-                                        _smsTripInfo += "\r\n<wtxtDepartDt>" + (_smsPrivatePlaneDataSet.wGoDepartTime != null ? _smsPrivatePlaneDataSet.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtComma>";
-                                        _smsTripInfo += "\r\n<wtxtArrivalDt>" + (_smsPrivatePlaneDataSet.wGoArrivalTime != null ? _smsPrivatePlaneDataSet.wGoArrivalTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtComma>";
-                                        _smsTripInfo += "\r\n<wtxtFlightTypeName>" + _smsPrivatePlaneDataSet.wPlaneModel;
+                                        _smsTripInfo += _smsPrivatePlaneDataSet.wGoDepartureCityName + "<wtxtTo>" + _smsPrivatePlaneDataSet.wGoArrivalCityName;
+                                        _smsTripInfo += "\r\n<wtxtDepartDt>" + (_smsPrivatePlaneDataSet.wGoDepartTime != null ? _smsPrivatePlaneDataSet.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                                        //_smsTripInfo += "\r\n<wtxtArrivalDt>" + (_smsPrivatePlaneDataSet.wGoArrivalTime != null ? _smsPrivatePlaneDataSet.wGoArrivalTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                                        //_smsTripInfo += "\r\n<wtxtFlightTypeName>" + _smsPrivatePlaneDataSet.wPlaneModel;
 
-                                    } else if (_smsPrivatePlaneDataList.Count() == 2) {
+                                    } else if (_smsPrivatePlaneDataList.Select(s => s.wFlightType).FirstOrDefault() == "ROUND") {
                                         // Outbound Flight
                                         GetSMSPrivatePlaneBookingResult _OutboundFlight = _smsPrivatePlaneDataList.OrderBy(q => q.wGoDepartTime).FirstOrDefault();
 
                                         // Return Flight
                                         GetSMSPrivatePlaneBookingResult _ReturnFlight = _smsPrivatePlaneDataList.OrderByDescending(q => q.wGoDepartTime).FirstOrDefault();
 
-                                        _smsTripInfo = "<wtxtRoundTrip>";
+                                        //_smsTripInfo = "<wtxtRoundTrip>";
                                         _smsTripInfo += "\r\n<wtxtTrip>";
-                                        _smsTripInfo += _smsPrivatePlaneDataSet.wGoDepartureCityName + "<wtxtFromTo>" + _smsPrivatePlaneDataSet.wGoArrivalCityName + "<wtxtComma>";
+                                        _smsTripInfo += _smsPrivatePlaneDataSet.wGoDepartureCityName + "<wtxtFromTo>" + _smsPrivatePlaneDataSet.wGoArrivalCityName;
 
                                         // Go
-                                        _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + (_OutboundFlight.wGoDepartTime != null ? _OutboundFlight.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtComma>";
-                                        _smsTripInfo += "\r\n<wtxtOutboundFlightArrivalDt>" + (_OutboundFlight.wReturnDepartTime != null ? _OutboundFlight.wReturnDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtComma>";
-                                        _smsTripInfo += "\r\n<wtxtFlightTypeName>" + _OutboundFlight.wPlaneModel + "<wtxtComma>";
+                                        _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + (_OutboundFlight.wGoDepartTime != null ? _OutboundFlight.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                                        //_smsTripInfo += "\r\n<wtxtOutboundFlightArrivalDt>" + (_OutboundFlight.wReturnDepartTime != null ? _OutboundFlight.wReturnDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                                        //_smsTripInfo += "\r\n<wtxtFlightTypeName>" + _OutboundFlight.wPlaneModel;
 
                                         // Return
                                         _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + (_ReturnFlight.wGoDepartTime != null ? _ReturnFlight.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
-                                        _smsTripInfo += "\r\n<wtxtReturnFlightArrivalDt>" + (_OutboundFlight.wReturnDepartTime != null ? _ReturnFlight.wReturnDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
-                                        _smsTripInfo += "\r\n<wtxtFlightTypeName>" + _ReturnFlight.wPlaneModel;
+                                        //_smsTripInfo += "\r\n<wtxtReturnFlightArrivalDt>" + (_OutboundFlight.wReturnDepartTime != null ? _ReturnFlight.wReturnDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                                        //_smsTripInfo += "\r\n<wtxtFlightTypeName>" + _ReturnFlight.wPlaneModel;
 
-                                    } else if (_smsPrivatePlaneDataList.Count() >= 3) {
+                                    } else if (_smsPrivatePlaneDataList.Select(s => s.wFlightType).FirstOrDefault() == "MULTI") {
                                         int _count = 1;
-                                        _smsTripInfo = "<wtxtMultiCityTrip>";
+                                        //_smsTripInfo = "<wtxtMultiCityTrip>";
 
                                         foreach (GetSMSPrivatePlaneBookingResult resultDtl in _smsPrivatePlaneDataList.OrderBy(q => q.wGoDepartTime)) {
 
                                             _smsTripInfo += "\r\n" + ((pRt.pSMSType == SMSTemplateType.SMS_CRM_PRIVATEPLANEBOOKING_UPDATE && _count == 1) ? "<wtxtMultiCityTrip_Subfix>" : "");
                                             _smsTripInfo += "<wtxtPrefixTrip>" + _count.ToString() + "<wtxtSubfixTrip>";
-                                            _smsTripInfo += resultDtl.wGoDepartureCityName + "<wtxtTo>" + resultDtl.wGoArrivalCityName + "<wtxtComma>";
-                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + (resultDtl.wGoDepartTime != null ? resultDtl.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtComma>";
-                                            _smsTripInfo += "\r\n<wtxtArrivalDt>" + (resultDtl.wGoArrivalTime != null ? resultDtl.wGoArrivalTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtComma>";
-                                            _smsTripInfo += "\r\n<wtxtFlightTypeName>" + resultDtl.wPlaneModel;
+                                            _smsTripInfo += resultDtl.wGoDepartureCityName + "<wtxtTo>" + resultDtl.wGoArrivalCityName;
+                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + (resultDtl.wGoDepartTime != null ? resultDtl.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                                            //_smsTripInfo += "\r\n<wtxtArrivalDt>" + (resultDtl.wGoArrivalTime != null ? resultDtl.wGoArrivalTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                                            //_smsTripInfo += "\r\n<wtxtFlightTypeName>" + resultDtl.wPlaneModel;
                                             _count++;
 
-                                            if (_count <= _smsPrivatePlaneDataList.Count())
-                                                _smsTripInfo += "<wtxtSemicolon>";
+                                            //if (_count <= _smsPrivatePlaneDataList.Count())
+                                            //    _smsTripInfo += "<wtxtSemicolon>";
                                         }
 
                                     }
-                                    _smsPrivatePlaneDataSet.wTripInfoDtl = "\r\n" + _smsTripInfo + "<wtxtComma>";
+                                    _smsPrivatePlaneDataSet.wTripInfoDtl = _smsTripInfo;
 
 
 

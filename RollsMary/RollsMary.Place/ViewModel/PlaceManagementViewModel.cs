@@ -614,8 +614,12 @@ namespace RollsMary.Place.ViewModel {
 
         private void OnShowTabCustomer(object pData) {
 
+            IsBusy = true;
             ((CustomerListItem)pData).IsShowTabCustomer = ((CustomerListItem)pData).IsShowTabCustomer != true ? true : false;
 
+            (from p in ((CustomerListItem)pData).CustomerDataLst select p).ToList()
+                                                                           .ForEach(x => x.IsShowSubCustomer = ((CustomerListItem)pData).IsShowTabCustomer);
+            IsBusy = false;
 
         }
 
@@ -625,19 +629,19 @@ namespace RollsMary.Place.ViewModel {
 
             ((CustomerDataItem)pData).IsShowSubCustomer = ((CustomerDataItem)pData).IsShowSubCustomer != true ? true : false;
 
-            if (((CustomerDataItem)pData).IsShowSubCustomer && ((CustomerDataItem)pData).GetCustWinLossTranByCompV2Lst == null)
-                SetCustWinLossTran(((CustomerDataItem)pData));
+            //if (((CustomerDataItem)pData).IsShowSubCustomer && ((CustomerDataItem)pData).GetCustWinLossTranByCompV2Lst == null)
+            //    SetCustWinLossTran(((CustomerDataItem)pData));
         }
 
 
-        private void SetCustWinLossTran(CustomerDataItem pData) {
-            if (GetCustWinLossTranByCompV2Lst != null) {
-                pData.GetCustWinLossTranByCompV2Lst = GetCustWinLossTranByCompV2Lst
-                    .Where(x => x.wRollTranNo == pData.GetRollTranInForPlaceByCageV2Data.wTranNo).ToList();
+        //private void SetCustWinLossTran(CustomerDataItem pData) {
+        //    if (GetCustWinLossTranByCompV2Lst != null) {
+        //        pData.GetCustWinLossTranByCompV2Lst = GetCustWinLossTranByCompV2Lst
+        //            .Where(x => x.wRollTranNo == pData.GetRollTranInForPlaceByCageV2Data.wTranNo).ToList();
 
-            }
+        //    }
 
-        }
+        //}
 
         private async void LoadCustWinLoss() {
 
@@ -1026,7 +1030,9 @@ namespace RollsMary.Place.ViewModel {
                     wCheckInInfo = GetCheckInInfo(item),
                     wWinLossColor = GetWinLossColor(item.wCustWinLoss),
                     // wBackColor = wBackColor,
-                    GetRollTranInForPlaceByCageV2Data = item
+                    GetRollTranInForPlaceByCageV2Data = item,
+                    GetCustWinLossTranByCompV2Lst = GetCustWinLossTranByCompV2Lst
+                    .Where(x => x.wRollTranNo == item.wTranNo).ToList()
                 });
             }
 
@@ -1790,7 +1796,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private bool _IsShowTabCustomer = true;
+        private bool _IsShowTabCustomer = false;
         public bool IsShowTabCustomer {
             get { return _IsShowTabCustomer; }
             set {

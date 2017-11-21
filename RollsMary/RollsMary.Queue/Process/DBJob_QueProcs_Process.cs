@@ -487,33 +487,40 @@ namespace RollsMary.Queue {
 
                         GetSMSPrivatePlaneBooking_ReminderResult _smsPrivatePlaneDataSet = _smsPrivatePlaneDataList.FirstOrDefault();
 
-                        if (_smsPrivatePlaneDataList.Count() == 1) {
-                            _smsTripInfo += "<wtxtWouldBe>" + (_smsPrivatePlaneDataSet.wGoDepartTime != null ? _smsPrivatePlaneDataSet.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtDepartureTicket>";
-                            _smsTripInfo += _smsPrivatePlaneDataSet.wGoDepartureCityName + "<wtxtTo>" + _smsPrivatePlaneDataSet.wGoArrivalCityName;
-                            _smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _smsPrivatePlaneDataSet.wPassengerName;
+                        if (_smsPrivatePlaneDataList.Select(s => s.wFlightType).FirstOrDefault() == "ONEWAY") {
+                            //行程
+                            _smsTripInfo += "\r\n<wtxtTrip>" + _smsPrivatePlaneDataSet.wGoDepartureCityName + "<wtxtTo>" + _smsPrivatePlaneDataSet.wGoArrivalCityName;
+                            //起飛時間
+                            _smsTripInfo += "\r\n<wtxtDepartDt>" + (_smsPrivatePlaneDataSet.wGoDepartTime != null ? _smsPrivatePlaneDataSet.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                            //乘客姓名
+                            _smsTripInfo += "\r\n<wtxtPassengerName>" + _smsPrivatePlaneDataSet.wPassengerName;
 
-                        } else if (_smsPrivatePlaneDataList.Count() == 2) {
+                        } else if (_smsPrivatePlaneDataList.Select(s => s.wFlightType).FirstOrDefault() == "ROUND") {
                             // Outbound Flight
                             GetSMSPrivatePlaneBooking_ReminderResult _OutboundFlight = _smsPrivatePlaneDataList.OrderBy(q => q.wGoDepartTime).FirstOrDefault();
-                            _smsTripInfo += "<wtxtWouldBe>" + (_OutboundFlight.wGoDepartTime != null ? _OutboundFlight.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtDepartureTicket>";
-                            _smsTripInfo += _OutboundFlight.wGoDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wGoArrivalCityName;
-                            _smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _OutboundFlight.wPassengerName;
+                            GetSMSPrivatePlaneBooking_ReminderResult _ReturnFlight = _smsPrivatePlaneDataList.OrderByDescending(q => q.wGoDepartTime).FirstOrDefault();
 
-                        } else if (_smsPrivatePlaneDataList.Count() >= 3) {
+                            //行程：
+                            _smsTripInfo += "\r\n<wtxtTrip>" + _OutboundFlight.wGoDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wGoArrivalCityName;
+                            //去程起飛時間
+                            _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + (_OutboundFlight.wGoDepartTime != null ? _OutboundFlight.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                            //回程起飛時間
+                            _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + (_ReturnFlight.wGoDepartTime != null ? _ReturnFlight.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                            //乘客姓名
+                            _smsTripInfo += "\r\n<wtxtPassengerName>" + _OutboundFlight.wPassengerName;
+
+                        } else if (_smsPrivatePlaneDataList.Select(s => s.wFlightType).FirstOrDefault() == "MULTI") {
                             _count = 1;
                             foreach (GetSMSPrivatePlaneBooking_ReminderResult resultDtl in _smsPrivatePlaneDataList.OrderBy(q => q.wLine)) {
-                                if (_count == 1) {
-                                    _smsTripInfo += "<wtxtWouldBe>" + (resultDtl.wGoDepartTime != null ? resultDtl.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtDepartureTicket>";
-                                }
                                 // First Trip , Second Trip, 3th, 4th...... n Trip
                                 _smsTripInfo += "\r\n<wtxtPrefixTrip>" + resultDtl.wLine.ToString() + "<wtxtSubfixTrip>" + resultDtl.wGoDepartureCityName + "<wtxtTo>" + resultDtl.wGoArrivalCityName;
-                                _count++;
-                                if (_count <= _smsPrivatePlaneDataList.Count())
-                                    _smsTripInfo += "<wtxtComma>";
-                            }
-                            _smsTripInfo += "<wtxtComma><wtxtPassengerName>" + _smsPrivatePlaneDataList.FirstOrDefault().wPassengerName;
-                        }
+                                //起飛時間
+                                _smsTripInfo += "\r\n<wtxtDepartDt>" + (resultDtl.wGoDepartTime != null ? resultDtl.wGoDepartTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
 
+                                _count++;
+                            }
+                            _smsTripInfo += "\r\n<wtxtPassengerName>" + _smsPrivatePlaneDataList.FirstOrDefault().wPassengerName;
+                        }
                         _grpcount++;
                         if (_grpcount <= _subGrpList.Count())
                             _smsTripInfo += "\r\n";

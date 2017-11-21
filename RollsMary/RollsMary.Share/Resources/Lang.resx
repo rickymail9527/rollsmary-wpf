@@ -24075,6 +24075,9 @@
   <data name="txtDownloadTemplate" xml:space="preserve">
     <value>下載模板</value>
   </data>
+  <data name="txtAgentCodeTemplateExample" xml:space="preserve">
+    <value>AA1/ 001組1/ (AA)001組1</value>
+  </data>
   <data name="typePLACEV2MEETUP_Core" xml:space="preserve">
     <value>接觸</value>
   </data>
