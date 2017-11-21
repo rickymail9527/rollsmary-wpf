@@ -13,7 +13,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "S", Title = Lang.global_txtShare });
             __lst.Add(new Option() { Key = "S2", Title = Lang.global_txtShareS2 });
             __lst.Add(new Option() { Key = "Y", Title = Lang.txtIsDirectCreditAcc });
-            __lst.Add(new Option() { Key = "N", Title = "AGENT" });
+            //__lst.Add(new Option() { Key = "N", Title = "AGENT" });
 
             __lstV2.Add(new Option() { Key = "S", Title = Lang.global_txtShare });
             __lstV2.Add(new Option() { Key = "S2", Title = Lang.global_txtShareS2 });
