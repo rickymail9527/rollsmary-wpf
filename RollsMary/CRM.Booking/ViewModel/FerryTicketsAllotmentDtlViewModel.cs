@@ -355,6 +355,7 @@ namespace CRM.Booking.ViewModel {
                              wUpdBy = base.UpdateUserRid ?? 0,
                              wUpdDt = DateTime.Now,
                              wInitialsTkt = string.IsNullOrEmpty(FirstAlphabetoftheTktAllotment) ? string.Empty : FirstAlphabetoftheTktAllotment,
+                             wTicketNum=i,
                          });
                 }
 
