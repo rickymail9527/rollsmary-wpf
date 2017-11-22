@@ -364,7 +364,7 @@ namespace RollsMary.Core.ViewModel {
                 } else if (e.KeyCode == System.Windows.Forms.Keys.OemMinus) {
                     _currentChar = '-';
                 } else if (e.KeyCode == System.Windows.Forms.Keys.Oem3) {
-                    if (__inputKeyStr.Length > 0 && __inputKeyStr.Substring(__inputKeyStr.Length - 1, 1) == "*") {
+                    if (__inputKeyStr.Length > 2 && __inputKeyStr.Substring(__inputKeyStr.Length - 1, 1) == "*" && __inputKeyStr.Substring(__inputKeyStr.Length - 3, 1) != "^") {
                         _currentChar = '~';
                     } else {
                         _currentChar = '`';
@@ -381,15 +381,18 @@ namespace RollsMary.Core.ViewModel {
                     _currentChar = '0';
                 } else if (e.KeyCode == System.Windows.Forms.Keys.LShiftKey) {
                     //Do nothing
+                } else if (e.KeyCode == System.Windows.Forms.Keys.Capital) {
+                    //Do nothing
                 } else
                     _currentChar = (char)e.KeyCode;
 
                 __inputKeyStr += _currentChar.ToString();
                 __inputKeyStr = __inputKeyStr.Replace("*", "");
+                __inputKeyStr = __inputKeyStr.Replace("^ *", "");
 
                 System.Diagnostics.Debug.WriteLine(">>>>" + __inputKeyStr);
 
-                string _prefix = __inputKeyStr.Contains("~`a") ? "~`a" : __inputKeyStr.Contains("``a") ? "``a" : "";
+                string _prefix = __inputKeyStr.Contains("~`a") ? "~`a" : "``a";
 
                 if ((e.KeyCode == System.Windows.Forms.Keys.Oem3 && _currentChar != '~') || __inputKeyStr.Contains(_prefix)) {
                     e.Handled = true;
@@ -489,6 +492,9 @@ namespace RollsMary.Core.ViewModel {
                     e.Handled = true;
                     //wait end pattern 
                 } else {
+                    if (e.KeyCode == System.Windows.Forms.Keys.Capital)
+                        __inputKeyStr += "^";
+
                     if (e.KeyCode == System.Windows.Forms.Keys.LShiftKey || e.KeyCode == System.Windows.Forms.Keys.RShiftKey) {
                         __inputKeyStr += "*";
                     }
