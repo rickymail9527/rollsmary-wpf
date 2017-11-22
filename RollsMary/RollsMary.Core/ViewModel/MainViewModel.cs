@@ -364,7 +364,7 @@ namespace RollsMary.Core.ViewModel {
                 } else if (e.KeyCode == System.Windows.Forms.Keys.OemMinus) {
                     _currentChar = '-';
                 } else if (e.KeyCode == System.Windows.Forms.Keys.Oem3) {
-                    if (__inputKeyStr.Length > 0 && __inputKeyStr.Substring(__inputKeyStr.Length - 1, 1) == "*") {
+                    if (__inputKeyStr.Length > 2 && __inputKeyStr.Substring(__inputKeyStr.Length - 1, 1) == "*" && __inputKeyStr.Substring(__inputKeyStr.Length - 3, 1) != "^") {
                         _currentChar = '~';
                     } else {
                         _currentChar = '`';
@@ -381,24 +381,29 @@ namespace RollsMary.Core.ViewModel {
                     _currentChar = '0';
                 } else if (e.KeyCode == System.Windows.Forms.Keys.LShiftKey) {
                     //Do nothing
+                } else if (e.KeyCode == System.Windows.Forms.Keys.Capital) {
+                    //Do nothing
                 } else
                     _currentChar = (char)e.KeyCode;
 
                 __inputKeyStr += _currentChar.ToString();
                 __inputKeyStr = __inputKeyStr.Replace("*", "");
+                __inputKeyStr = __inputKeyStr.Replace("^ *", "");
 
                 System.Diagnostics.Debug.WriteLine(">>>>" + __inputKeyStr);
 
-                if ((e.KeyCode == System.Windows.Forms.Keys.Oem3 && _currentChar != '~') || __inputKeyStr.Contains("``a")) {
-                    e.Handled = true;
-                }
+                string _prefix = __inputKeyStr.Contains("~`a") ? "~`a" : "``a";
 
-                bool _isStart = __inputKeyStr.Contains("``a");//!(__startKeysPayttern.Except(__inputKeyList).Any());
+                if ((e.KeyCode == System.Windows.Forms.Keys.Oem3 && _currentChar != '~') || __inputKeyStr.Contains(_prefix)) {
+                    e.Handled = true;
+                }                
+
+                bool _isStart = __inputKeyStr.Contains(_prefix);//!(__startKeysPayttern.Except(__inputKeyList).Any());
                 bool _isEnd = __inputKeyStr.Contains("``z");//!(__endKeysPattern.Except(__inputKeyList).Any());
 
                 if (_isEnd) {
-                    try {
-                        string __QRDataResult = Func.ExtractFromString(__inputKeyStr, "``a", "``z").FirstOrDefault() ?? "";
+                    try {                        
+                        string __QRDataResult = Func.ExtractFromString(__inputKeyStr, _prefix, "``z").FirstOrDefault() ?? "";
 
                         __QRDataResult.Replace("!", "1"); //1
                         __QRDataResult.Replace("@", "2"); //2
@@ -476,7 +481,7 @@ namespace RollsMary.Core.ViewModel {
                     e.Handled = true;
                 } else if (_isStart) {
                     if (__inputKeyStr.Length >= 3)
-                        if (__inputKeyStr.Substring(__inputKeyStr.Length - 3, 3) == "``a")
+                        if (__inputKeyStr.Substring(__inputKeyStr.Length - 3, 3) == _prefix)
                             __QRCodeStartInputTime = DateTime.Now;
 
                     //Expire and release if QR code input time > 5 seconds 
@@ -487,6 +492,9 @@ namespace RollsMary.Core.ViewModel {
                     e.Handled = true;
                     //wait end pattern 
                 } else {
+                    if (e.KeyCode == System.Windows.Forms.Keys.Capital)
+                        __inputKeyStr += "^";
+
                     if (e.KeyCode == System.Windows.Forms.Keys.LShiftKey || e.KeyCode == System.Windows.Forms.Keys.RShiftKey) {
                         __inputKeyStr += "*";
                     }
