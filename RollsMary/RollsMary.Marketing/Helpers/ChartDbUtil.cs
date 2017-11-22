@@ -270,16 +270,16 @@ namespace RollsMary.Marketing.Helpers {
                 pDataList.ForEach(s => {
                     string _label1 = SysInfo.mLookup.Where(q => q.wCode == s.wAgentType && q.wType == "AGENTTYPE").Select(q => q.wTitle).FirstOrDefault();
                     _label1 = !string.IsNullOrEmpty(_label1) ? " (" + _label1 + ")" : "";
-                    string _label2 = s.wIsStar == 'Y' ? " (" + Lang.wMarketLevelType + ")" : "";
-                    string _label3 = s.wIsShareHolder == 'Y' ? " (" + Lang.wShareholder + ")" : "";
-                    string _rankDisplay = string.Concat(s.wAgentCode_Old, ' ', s.wCName, _label1, _label2, _label3).TrimEnd();
+                    string _rankDisplay = string.Concat(s.wAgentCode_Old, ' ', s.wCName, _label1).TrimEnd();
 
                     _barList.Add(new ChartXYRankBarModel() {
                         wBarValue = Convert.ToDecimal(Func.GetValueByBase((pBarType == MDChartBarType.Rolling) ? (s.wTotalRollingHKD ?? 0) : (s.wTotalWinLossHKD ?? 0)).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)),
                         wRank = (pBarType == MDChartBarType.Rolling) ? s.wRollingRank ?? 0 : s.wWinLossRank ?? 0,
                         wRankDisplay = _rankDisplay,
                         wToolTipLine1 = (string.Format("{0}({1})", Func.GetValueByBase((pBarType == MDChartBarType.Rolling) ? (s.wTotalRollingHKD ?? 0) : (s.wTotalWinLossHKD ?? 0)).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.tenk)),
-                        wToolTipLine2 = (string.Format("{0} : {1}{2}{3}", _tooltipline2, Lang.global_txtNumber, ((pBarType == MDChartBarType.Rolling) ? s.wRollingRank : s.wWinLossRank), Lang.global_txtPoint))
+                        wToolTipLine2 = (string.Format("{0} : {1}{2}{3}", _tooltipline2, Lang.global_txtNumber, ((pBarType == MDChartBarType.Rolling) ? s.wRollingRank : s.wWinLossRank), Lang.global_txtPoint)),
+                        wShowShare = s.wIsShareHolder == 'Y',
+                        wShowMarketLevelType = s.wIsStar == 'Y'
                     });
                 });
                 return _barList;

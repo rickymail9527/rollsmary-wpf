@@ -2660,68 +2660,6 @@
       <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetSettleTranPaid" Method="SetSettleTranPaid">
-    <Parameter Name="pXML_SettleTran" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pXML_IOUTran" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pTryRun" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pIsTransfer" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pSettleTranGuid" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pStoreCard" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pSettleMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pDepositor" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(400)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAuthBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCentralUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pIVRAuthBy" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pIVRAuthDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pIsSettleCurExp" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetSettleTranPaidResult">
-      <Column Name="TranID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="DtlID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTranSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTranSubSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTransferTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wTransferType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wStoreType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTranAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTranAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wTranAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wRelateAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCounter" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
-      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
-      <Column Name="wIsInternalTran" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wFxRateToHKD" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wPenaltyHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAction" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCustomer" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wPrtPage" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetPenaltyCentre" Method="SetPenaltyCentre">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pXMLDtl" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -4558,6 +4496,69 @@
       <Column Name="wCompSettleAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wGrpSettleAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wExtGrpProfitRate" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetSettleTranPaid" Method="SetSettleTranPaid">
+    <Parameter Name="pXML_SettleTran" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pXML_IOUTran" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pTryRun" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pIsTransfer" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pSettleTranGuid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pStoreCard" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pSettleMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pDepositor" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(400)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAuthBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCentralUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pIVRAuthBy" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIVRAuthDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pIsSettleCurExp" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pTransferGuid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetSettleTranPaidResult">
+      <Column Name="TranID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DtlID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTranSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTranSubSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTransferTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wTransferType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wStoreType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTranAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wTranAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wRelateAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCounter" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wIsInternalTran" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wFxRateToHKD" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPenaltyHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAction" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCustomer" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPrtPage" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

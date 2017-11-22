@@ -1,22 +1,14 @@
-﻿using AcsFabric.Data.Helper;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using RollsMary.Share;
-using RollsMary.Share.Global;
-using RollsMary.Share.Models;
-using RollsMary.Share.Resources;
 using RollsMary.WebAPI.YEALINK.DataContext;
 using RollsMary.WebAPI.YEALINK.Models;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Text;
-using System.Threading;
 using System.Web.Http;
 using System.Web.Http.Results;
-using System.Xml.Linq;
-using static RollsMary.Share.Global.Variable;
 
 namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
 
@@ -572,7 +564,7 @@ namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
                                     wAgent_identity = "",
                                     wAgentIdentityRemark = "",
                                     wStaffCName = _result.Name,
-                                    //wStaffExtNo = _rp.pDialCode,
+                                    wStaffExtNo = "",
                                     wStaffTitle = _result.Title,
                                     wStaffDept = _result.Department,
                                     wLang = _result.Language,
@@ -605,7 +597,7 @@ namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
                 _rtn.wCode = "70001";
                 _rtn.wMsg += ex.Message;
             }
-            return Json(_rtn);
+            return Json(_rtn, GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings, Encoding.UTF8);
         }
 
 

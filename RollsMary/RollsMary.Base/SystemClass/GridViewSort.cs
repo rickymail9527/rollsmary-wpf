@@ -136,6 +136,14 @@ namespace RollsMary.Base.SystemClass {
                 );
         #endregion
 
+        public static readonly DependencyProperty DataSortAtTopProperty =
+            DependencyProperty.RegisterAttached(
+                "DataSortAtTop",
+                typeof(string),
+                typeof(GridViewSort),
+                new UIPropertyMetadata(string.Empty)
+                );
+
         public static ICommand GetCommand(DependencyObject obj) {
             return (ICommand)obj.GetValue(CommandProperty);
         }
@@ -233,6 +241,14 @@ namespace RollsMary.Base.SystemClass {
 
         public static void SetCustomQueryColumnSortAcsc(DependencyObject obj, bool value) {
             obj.SetValue(CustomQueryColumnSortAcscProperty, value);
+        }
+
+        public static string GetDataSortAtTop(DependencyObject obj) {
+            return (string)obj.GetValue(DataSortAtTopProperty);
+        }
+
+        public static void SetDataSortAtTop(DependencyObject obj, string value) {
+            obj.SetValue(DataSortAtTopProperty, value);
         }
 
         private static void RefreshDefaultSorting(ListView pListView) {
@@ -348,8 +364,9 @@ namespace RollsMary.Base.SystemClass {
                         } else if (GetDataSort(_listView)) {
                             bool _isAcending = true;
                             List<string> _orderList = new List<string>();
+                            string _falgAtTop = GetDataSortAtTop(_listView);
 
-                            if (ApplySort(_listView, _propertyName, ref _isAcending, ref _orderList)) {
+                            if (ApplySort(_listView, _propertyName, ref _isAcending, ref _orderList, _falgAtTop)) {
                                 if (_headerClicked.Column.Header as string != null) {
                                     //sort 1
                                     foreach (GridViewColumn _c in ((GridView)_listView.View).Columns) {
@@ -413,7 +430,7 @@ namespace RollsMary.Base.SystemClass {
                 return null;
         }
 
-        public static bool ApplySort(ListView pListView, string pFieldName, ref bool pIsAcending, ref List<string> pOrderList) {
+        public static bool ApplySort(ListView pListView, string pFieldName, ref bool pIsAcending, ref List<string> pOrderList, string pFlagAtTop = "") {
             if (string.IsNullOrEmpty(pFieldName))
                 return false;
 
@@ -453,6 +470,10 @@ namespace RollsMary.Base.SystemClass {
 
                     if (!string.IsNullOrEmpty(pFieldName)) {
                         pListView.Items.SortDescriptions.Insert(0, new SortDescription(pFieldName, _direction));
+                        //Keep the first row on the top
+                        if (!string.IsNullOrEmpty(pFlagAtTop)) {
+                            pListView.Items.SortDescriptions.Insert(0, new SortDescription(pFlagAtTop, ListSortDirection.Ascending));
+                        }
                     }
 
                     pOrderList = pListView.Items.SortDescriptions.Select(s => s.PropertyName).ToList();

@@ -28,6 +28,8 @@ namespace RollsMary.Settlement.Model {
 
         public long? CentralUpdBy { get; set; }
 
+        public string TransferGuid { get; set; }
+
         // RollBack
         public string Type { get; set; }
 

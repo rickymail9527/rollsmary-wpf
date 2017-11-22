@@ -53,5 +53,8 @@ namespace RollsMary.Data.RequestModels.Settlement {
 
         [DataMember]
         public string pIsSettleCurExp { get; set; }
+
+        [DataMember]
+        public string pGUID { get; set; }
     }
 }
