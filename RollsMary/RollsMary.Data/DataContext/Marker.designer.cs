@@ -39884,7 +39884,13 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		
 		private System.DateTime _wUpdDt;
 		
-		private decimal _wAgentTotCustCurTableBal;
+		private decimal _wAgentTotCustCurTableBal_HKD;
+		
+		private decimal _wAgentTotCustCurTableBal_CNY;
+		
+		private decimal _wAgentTotCustCurTableBal_PHP;
+		
+		private decimal _wCustCurTableBal;
 		
 		public GetTelebetTranDtlResult()
 		{
@@ -40210,18 +40216,66 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wAgentTotCustCurTableBal
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal_HKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAgentTotCustCurTableBal_HKD
 		{
 			get
 			{
-				return this._wAgentTotCustCurTableBal;
+				return this._wAgentTotCustCurTableBal_HKD;
 			}
 			set
 			{
-				if ((this._wAgentTotCustCurTableBal != value))
+				if ((this._wAgentTotCustCurTableBal_HKD != value))
 				{
-					this._wAgentTotCustCurTableBal = value;
+					this._wAgentTotCustCurTableBal_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal_CNY", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAgentTotCustCurTableBal_CNY
+		{
+			get
+			{
+				return this._wAgentTotCustCurTableBal_CNY;
+			}
+			set
+			{
+				if ((this._wAgentTotCustCurTableBal_CNY != value))
+				{
+					this._wAgentTotCustCurTableBal_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal_PHP", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAgentTotCustCurTableBal_PHP
+		{
+			get
+			{
+				return this._wAgentTotCustCurTableBal_PHP;
+			}
+			set
+			{
+				if ((this._wAgentTotCustCurTableBal_PHP != value))
+				{
+					this._wAgentTotCustCurTableBal_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCurTableBal", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCustCurTableBal
+		{
+			get
+			{
+				return this._wCustCurTableBal;
+			}
+			set
+			{
+				if ((this._wCustCurTableBal != value))
+				{
+					this._wCustCurTableBal = value;
 				}
 			}
 		}

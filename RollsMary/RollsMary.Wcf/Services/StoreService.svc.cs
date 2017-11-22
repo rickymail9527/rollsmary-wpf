@@ -755,7 +755,9 @@ namespace RollsMary.Wcf.Services {
                         _telbTranDtlRt.pTelebetTranRid = pRt.pData.wTelebetTranRid;
 
                         _telebetTranDtl = _info.GetTelebetTranDtl(_telbTranDtlRt, ref _msg).FirstOrDefault();
-                        _telebetTranDtl.wAgentTotCustCurTableBal = _v2RespModel.agentTotCustCurTableBal ?? 0;
+                        _telebetTranDtl.wAgentTotCustCurTableBal_HKD = _v2RespModel.agentTotCustCurTableBal_HKD ?? 0;
+                        _telebetTranDtl.wAgentTotCustCurTableBal_CNY = _v2RespModel.agentTotCustCurTableBal_CNY ?? 0;
+                        _telebetTranDtl.wAgentTotCustCurTableBal_PHP = _v2RespModel.agentTotCustCurTableBal_PHP ?? 0;
 
                         SetTelebetTranDtlRt _newTranDtlRt = new SetTelebetTranDtlRt();
                         _newTranDtlRt.pData = _telebetTranDtl;
@@ -786,7 +788,9 @@ namespace RollsMary.Wcf.Services {
                         _telbTranDtlRt.pTelebetTranRid = pRt.pData.wTelebetTranRid;
 
                         _telebetTranDtl = _info.GetTelebetTranDtl(_telbTranDtlRt, ref _msg).FirstOrDefault();
-                        _telebetTranDtl.wAgentTotCustCurTableBal = _v2RespModel.agentTotCustCurTableBal ?? 0;
+                        _telebetTranDtl.wAgentTotCustCurTableBal_HKD = _v2RespModel.agentTotCustCurTableBal_HKD ?? 0;
+                        _telebetTranDtl.wAgentTotCustCurTableBal_CNY = _v2RespModel.agentTotCustCurTableBal_CNY ?? 0;
+                        _telebetTranDtl.wAgentTotCustCurTableBal_PHP = _v2RespModel.agentTotCustCurTableBal_PHP ?? 0;
                         _telebetTranDtl.wCustCurTableBal = _v2RespModel.custCurTableBal ?? 0;
 
                         SetTelebetTranDtlRt _newTranDtlRt = new SetTelebetTranDtlRt();

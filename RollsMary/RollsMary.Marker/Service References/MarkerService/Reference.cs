@@ -6318,7 +6318,13 @@ namespace RollsMary.Marker.MarkerService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wAgentTotCustCurTableBalField;
+        private decimal wAgentTotCustCurTableBal_CNYField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAgentTotCustCurTableBal_HKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAgentTotCustCurTableBal_PHPField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wAmountField;
@@ -6349,6 +6355,9 @@ namespace RollsMary.Marker.MarkerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wCurDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wCustCurTableBalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGuidField;
@@ -6401,14 +6410,40 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wAgentTotCustCurTableBal {
+        public decimal wAgentTotCustCurTableBal_CNY {
             get {
-                return this.wAgentTotCustCurTableBalField;
+                return this.wAgentTotCustCurTableBal_CNYField;
             }
             set {
-                if ((this.wAgentTotCustCurTableBalField.Equals(value) != true)) {
-                    this.wAgentTotCustCurTableBalField = value;
-                    this.RaisePropertyChanged("wAgentTotCustCurTableBal");
+                if ((this.wAgentTotCustCurTableBal_CNYField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_CNYField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_CNY");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAgentTotCustCurTableBal_HKD {
+            get {
+                return this.wAgentTotCustCurTableBal_HKDField;
+            }
+            set {
+                if ((this.wAgentTotCustCurTableBal_HKDField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_HKDField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_HKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAgentTotCustCurTableBal_PHP {
+            get {
+                return this.wAgentTotCustCurTableBal_PHPField;
+            }
+            set {
+                if ((this.wAgentTotCustCurTableBal_PHPField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_PHPField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_PHP");
                 }
             }
         }
@@ -6539,6 +6574,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wCurDateTimeField.Equals(value) != true)) {
                     this.wCurDateTimeField = value;
                     this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wCustCurTableBal {
+            get {
+                return this.wCustCurTableBalField;
+            }
+            set {
+                if ((this.wCustCurTableBalField.Equals(value) != true)) {
+                    this.wCustCurTableBalField = value;
+                    this.RaisePropertyChanged("wCustCurTableBal");
                 }
             }
         }

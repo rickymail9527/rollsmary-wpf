@@ -250,7 +250,13 @@ namespace RollsMary.TeleBet.TelebetService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wAgentTotCustCurTableBalField;
+        private decimal wAgentTotCustCurTableBal_CNYField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAgentTotCustCurTableBal_HKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAgentTotCustCurTableBal_PHPField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wAmountField;
@@ -336,14 +342,40 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wAgentTotCustCurTableBal {
+        public decimal wAgentTotCustCurTableBal_CNY {
             get {
-                return this.wAgentTotCustCurTableBalField;
+                return this.wAgentTotCustCurTableBal_CNYField;
             }
             set {
-                if ((this.wAgentTotCustCurTableBalField.Equals(value) != true)) {
-                    this.wAgentTotCustCurTableBalField = value;
-                    this.RaisePropertyChanged("wAgentTotCustCurTableBal");
+                if ((this.wAgentTotCustCurTableBal_CNYField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_CNYField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_CNY");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAgentTotCustCurTableBal_HKD {
+            get {
+                return this.wAgentTotCustCurTableBal_HKDField;
+            }
+            set {
+                if ((this.wAgentTotCustCurTableBal_HKDField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_HKDField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_HKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAgentTotCustCurTableBal_PHP {
+            get {
+                return this.wAgentTotCustCurTableBal_PHPField;
+            }
+            set {
+                if ((this.wAgentTotCustCurTableBal_PHPField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_PHPField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_PHP");
                 }
             }
         }
@@ -808,7 +840,13 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wAgentCode_OldField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wAgentTotCustCurTableBalField;
+        private System.Nullable<decimal> wAgentTotCustCurTableBal_CNYField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAgentTotCustCurTableBal_HKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAgentTotCustCurTableBal_PHPField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wAmountField;
@@ -932,14 +970,40 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wAgentTotCustCurTableBal {
+        public System.Nullable<decimal> wAgentTotCustCurTableBal_CNY {
             get {
-                return this.wAgentTotCustCurTableBalField;
+                return this.wAgentTotCustCurTableBal_CNYField;
             }
             set {
-                if ((this.wAgentTotCustCurTableBalField.Equals(value) != true)) {
-                    this.wAgentTotCustCurTableBalField = value;
-                    this.RaisePropertyChanged("wAgentTotCustCurTableBal");
+                if ((this.wAgentTotCustCurTableBal_CNYField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_CNYField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_CNY");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAgentTotCustCurTableBal_HKD {
+            get {
+                return this.wAgentTotCustCurTableBal_HKDField;
+            }
+            set {
+                if ((this.wAgentTotCustCurTableBal_HKDField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_HKDField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_HKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAgentTotCustCurTableBal_PHP {
+            get {
+                return this.wAgentTotCustCurTableBal_PHPField;
+            }
+            set {
+                if ((this.wAgentTotCustCurTableBal_PHPField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_PHPField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_PHP");
                 }
             }
         }
@@ -11099,7 +11163,13 @@ namespace RollsMary.TeleBet.TelebetService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wAgentTotCustCurTableBalField;
+        private decimal wAgentTotCustCurTableBal_CNYField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAgentTotCustCurTableBal_HKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAgentTotCustCurTableBal_PHPField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wAmountField;
@@ -11123,7 +11193,10 @@ namespace RollsMary.TeleBet.TelebetService {
         private decimal wBPlayRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wBPlayRatioHoldField;
+        private System.Nullable<decimal> wBPlayRatioHoldField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wBPlayRatioHold1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBPlayRefNoField;
@@ -11206,14 +11279,40 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wAgentTotCustCurTableBal {
+        public decimal wAgentTotCustCurTableBal_CNY {
             get {
-                return this.wAgentTotCustCurTableBalField;
+                return this.wAgentTotCustCurTableBal_CNYField;
             }
             set {
-                if ((this.wAgentTotCustCurTableBalField.Equals(value) != true)) {
-                    this.wAgentTotCustCurTableBalField = value;
-                    this.RaisePropertyChanged("wAgentTotCustCurTableBal");
+                if ((this.wAgentTotCustCurTableBal_CNYField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_CNYField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_CNY");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAgentTotCustCurTableBal_HKD {
+            get {
+                return this.wAgentTotCustCurTableBal_HKDField;
+            }
+            set {
+                if ((this.wAgentTotCustCurTableBal_HKDField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_HKDField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_HKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAgentTotCustCurTableBal_PHP {
+            get {
+                return this.wAgentTotCustCurTableBal_PHPField;
+            }
+            set {
+                if ((this.wAgentTotCustCurTableBal_PHPField.Equals(value) != true)) {
+                    this.wAgentTotCustCurTableBal_PHPField = value;
+                    this.RaisePropertyChanged("wAgentTotCustCurTableBal_PHP");
                 }
             }
         }
@@ -11310,7 +11409,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wBPlayRatioHold {
+        public System.Nullable<decimal> wBPlayRatioHold {
             get {
                 return this.wBPlayRatioHoldField;
             }
@@ -11318,6 +11417,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.wBPlayRatioHoldField.Equals(value) != true)) {
                     this.wBPlayRatioHoldField = value;
                     this.RaisePropertyChanged("wBPlayRatioHold");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wBPlayRatioHold1 {
+            get {
+                return this.wBPlayRatioHold1Field;
+            }
+            set {
+                if ((this.wBPlayRatioHold1Field.Equals(value) != true)) {
+                    this.wBPlayRatioHold1Field = value;
+                    this.RaisePropertyChanged("wBPlayRatioHold1");
                 }
             }
         }
