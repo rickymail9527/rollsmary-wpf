@@ -389,16 +389,18 @@ namespace RollsMary.Core.ViewModel {
 
                 System.Diagnostics.Debug.WriteLine(">>>>" + __inputKeyStr);
 
-                if ((e.KeyCode == System.Windows.Forms.Keys.Oem3 && _currentChar != '~') || __inputKeyStr.Contains("``a")) {
-                    e.Handled = true;
-                }
+                string _prefix = __inputKeyStr.Contains("~`a") ? "~`a" : __inputKeyStr.Contains("``a") ? "``a" : "";
 
-                bool _isStart = __inputKeyStr.Contains("``a");//!(__startKeysPayttern.Except(__inputKeyList).Any());
+                if ((e.KeyCode == System.Windows.Forms.Keys.Oem3 && _currentChar != '~') || __inputKeyStr.Contains(_prefix)) {
+                    e.Handled = true;
+                }                
+
+                bool _isStart = __inputKeyStr.Contains(_prefix);//!(__startKeysPayttern.Except(__inputKeyList).Any());
                 bool _isEnd = __inputKeyStr.Contains("``z");//!(__endKeysPattern.Except(__inputKeyList).Any());
 
                 if (_isEnd) {
-                    try {
-                        string __QRDataResult = Func.ExtractFromString(__inputKeyStr, "``a", "``z").FirstOrDefault() ?? "";
+                    try {                        
+                        string __QRDataResult = Func.ExtractFromString(__inputKeyStr, _prefix, "``z").FirstOrDefault() ?? "";
 
                         __QRDataResult.Replace("!", "1"); //1
                         __QRDataResult.Replace("@", "2"); //2
@@ -476,7 +478,7 @@ namespace RollsMary.Core.ViewModel {
                     e.Handled = true;
                 } else if (_isStart) {
                     if (__inputKeyStr.Length >= 3)
-                        if (__inputKeyStr.Substring(__inputKeyStr.Length - 3, 3) == "``a")
+                        if (__inputKeyStr.Substring(__inputKeyStr.Length - 3, 3) == _prefix)
                             __QRCodeStartInputTime = DateTime.Now;
 
                     //Expire and release if QR code input time > 5 seconds 
