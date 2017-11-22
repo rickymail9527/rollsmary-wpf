@@ -2006,7 +2006,7 @@ namespace CRM.Booking.ViewModel {
                 CreatePopup(typeof(UcPassengerInfoView), "", _param, true, ActionType.INSERT, true, false);
                 if (_param.bPageActionType.Equals("AddPassengerInfoPageGridDetails") && _param.bData != null) {
                     (_param.bData as UcPassengerInfoModel).GetPassengerDetailsResult.wDepartFlightNo = FlightNo;
-                    (_param.bData as UcPassengerInfoModel).GetPassengerDetailsResult.wDestination = SelectedDestination.Title;
+                    (_param.bData as UcPassengerInfoModel).GetPassengerDetailsResult.wDestination = SelectedDestination?.Title;
                     BindPassengerDetails(_param);
                 }
                 Quantity = GetPassengerDetailsByBookingIdResult.Count;
