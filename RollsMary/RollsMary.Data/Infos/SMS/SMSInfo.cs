@@ -3786,24 +3786,28 @@ namespace RollsMary.Data.Infos.SMS {
                                     }
 
                                     // wTicketTypeInfo
-                                    if (_smsFerryDataSet.wTicketType == "SC") {
-                                        _smsFerryDataSet.wTicketTypeInfo = _tickTypeName + (!string.IsNullOrEmpty(_fareClass) ? ("<wtxtComma>" + _fareClass) : "");
-                                    } else if (_smsFerryDataSet.wTicketType == "L") {
-                                        _smsFerryDataSet.wTicketTypeInfo = _tickTypeName + "<wtxtComma>";
-                                    } else {
-                                        _smsFerryDataSet.wTicketTypeInfo = (_smsFerryDataSet.wDepartDt != null ? _smsFerryDataSet.wDepartDt.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtComma>";
-                                    }
 
-                                    // wRouteAndClass
-                                    if (_smsFerryDataSet.wTicketType != "SC") {
+                                    if (_smsFerryDataSet.wTicketType == "SC" || _smsFerryDataSet.wTicketType == "L") {
+                                        //類型：
+                                        _smsFerryDataSet.wTicketTypeInfo = "\r\n<wtxtTicketType>" + _tickTypeName;
+
+                                    } else {
                                         if (_lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteFrom).Any()) {
                                             _routeFrom = _lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteFrom).FirstOrDefault().wTitle;
                                         }
                                         if (_lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteTo).Any()) {
                                             _routeTo = _lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteTo).FirstOrDefault().wTitle;
                                         }
-                                        _smsFerryDataSet.wRouteAndClass = "\r\n" + _routeFrom + ((!string.IsNullOrEmpty(_routeFrom) && !string.IsNullOrEmpty(_routeTo)) ? " <wtxtTo>" : "") + _routeTo + (!string.IsNullOrEmpty(_fareClass) ? "/" : "") + _fareClass;
+                                        //航線：                                        
+                                        _smsFerryDataSet.wTicketTypeInfo += "\r\n<wtxtRoute>" + _routeFrom + ((!string.IsNullOrEmpty(_routeFrom) && !string.IsNullOrEmpty(_routeTo)) ? " <wtxtTo>" : "") + _routeTo;
+                                        // 航班時間：
+                                        _smsFerryDataSet.wTicketTypeInfo += "\r\n<wtxtRouteDateTime>" + (_smsFerryDataSet.wDepartDt != null ? _smsFerryDataSet.wDepartDt.Value.ToString("yyyy-MM-dd HH:mm") : "");
                                     }
+
+
+                                    //wClass
+                                    _smsFerryDataSet.wClass = _fareClass + _smsFerryDataSet.wQuantity.ToString() + ((_smsFerryDataSet.wClassCd == "E" || _smsFerryDataSet.wClassCd == "S" || _smsFerryDataSet.wClassCd == "P") ? "<wtxtUnit_PCS>" : "<wtxtUnit_SET>");
+
 
                                     _smsEbolaKey = "SMS";
 
@@ -4717,7 +4721,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                     int _noOfClient = 0;
                                     if (!string.IsNullOrEmpty(_smsVisaDataSet.wClientName)) {
-                                        string[] _clientLst = _smsVisaDataSet.wClientName.Split(',');
+                                        string[] _clientLst = _smsVisaDataSet.wClientName.Split('、');
                                         _noOfClient = _clientLst.Count();
                                     }
                                     _smsVisaDataSet.wQuantity = _noOfClient;
@@ -5217,8 +5221,10 @@ namespace RollsMary.Data.Infos.SMS {
                                     _routeTo = "";
                                     foreach (var _rec in _passengerLst) {
                                         GetSMSHeliChangeResult _sDataSet = _smsHeliChangeDataList.Where(s => s.wPassengerBookingRid == _rec.group).FirstOrDefault();
+                                        int _qty = _smsHeliChangeDataList.Where(s => s.wPassengerBookingRid == _rec.group).Count();
+                                        //_tripInfo += "\r\n" + (_sDataSet.wChangeActionType == "CO" ? "<wtxtDepartureDt" : "") + _sDataSet.wTakeOffDt.ToString("yyyy-MM-dd HH:mm");
 
-                                        _tripInfo += "\r\n" + (_sDataSet.wChangeActionType == "CO" ? "<wtxtChangeTo>" : "") + _sDataSet.wTakeOffDt.ToString("yyyy-MM-dd HH:mm");
+                                        _tripInfo += "\r\n" + "<wtxtDepartureDt>" + _sDataSet.wTakeOffDt.ToString("yyyy-MM-dd HH:mm");
 
                                         if (_lookup.Where(q => q.wType == "HELICOPTER_ROUTE_LOCATION" && q.wCode == _sDataSet.wRouteFrom).Any()) {
                                             _routeFrom = _lookup.Where(q => q.wType == "HELICOPTER_ROUTE_LOCATION" && q.wCode == _sDataSet.wRouteFrom).FirstOrDefault().wTitle;
@@ -5226,20 +5232,26 @@ namespace RollsMary.Data.Infos.SMS {
                                         if (_lookup.Where(q => q.wType == "HELICOPTER_ROUTE_LOCATION" && q.wCode == _sDataSet.wRouteTo).Any()) {
                                             _routeTo = _lookup.Where(q => q.wType == "HELICOPTER_ROUTE_LOCATION" && q.wCode == _sDataSet.wRouteTo).FirstOrDefault().wTitle;
                                         }
-                                        _tripInfo += "\r\n" + _routeFrom + "<wtxtTo>" + _routeTo + "<wtxtComma>";
-                                        _tripInfo += (_sDataSet.wIsCommonRoute == "N" ? ("\r\n<wtxtPassengerName>" + _sDataSet.wPassengerName + "<wtxtComma>") : "");
+
+                                        _tripInfo += "\r\n<wtxtTrip>" + _routeFrom + "<wtxtTo>" + _routeTo;
+                                        _tripInfo += "\r\n<wtxtQty>" + _qty.ToString() + "<wtxtQuantity>";
+                                        _tripInfo += (_sDataSet.wIsCommonRoute == "N" ? ("\r\n<wtxtPassengerName>" + _sDataSet.wPassengerName) : "");
                                     }
 
                                     if (_smsHeliChangeDataSet.wIsCommonRoute == "Y") {
                                         string _lst = "";
+                                        int _cnt = 1;
                                         foreach (GetSMSHeliChangeResult _rec in _smsHeliChangeDataList) {
-                                            _lst += _rec.wPassengerName + "<wtxtComma>";
+                                            _lst += _rec.wPassengerName;
+                                            if (_cnt < _smsHeliChangeDataList.Count())
+                                                _lst += "<wtxtBackSlopComma>";
                                         }
                                         _smsHeliChangeDataSet.wPassengerName = _lst;
                                     } else {
                                         _smsHeliChangeDataSet.wPassengerName = "";
                                     }
-                                    _smsHeliChangeDataSet.wQuantityStr = _smsHeliChangeDataSet.wIsCharteredFlight == 'Y' ? "<wtxtCharter>" : (_smsHeliChangeDataList.Count().ToString() + "<wtxtQuantity>");
+
+                                    //_smsHeliChangeDataSet.wQuantityStr = _smsHeliChangeDataSet.wIsCharteredFlight == 'Y' ? "<wtxtCharter>" : (_smsHeliChangeDataList.Count().ToString() + "<wtxtQuantity>");
                                     _smsHeliChangeDataSet.wRoute = _tripInfo;
 
                                     if (_smsHeliChangeDataSet.wChangeActionType == "RF") {
