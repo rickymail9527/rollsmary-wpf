@@ -2260,6 +2260,8 @@ namespace CRM.Booking.ViewModel {
         #region PRIVATE FUNCTIONS
         private async void AddCashTransfer() {
             if (_oldBookingFerryResultData.wPaymentMethod == PaymentMethod &&
+                UcStrCounterAndAccountVM != null &&
+                !UcStrCounterAndAccountVM.CheckChange() &&
                 BookingResultData.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };

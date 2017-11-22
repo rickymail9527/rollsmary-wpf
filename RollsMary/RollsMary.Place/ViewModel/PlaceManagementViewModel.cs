@@ -916,6 +916,11 @@ namespace RollsMary.Place.ViewModel {
                     if (!item.GetRollTranInForPlaceByCageV2Data.wIsCustomerExist)
                         item.wBackColor = "#FFF8F8";
 
+                    if (item.GetCustWinLossTranByCompV2Lst.Where(x => x.wIpadStatus == 'C').Any()) {
+                        item.wBackColor = "#ECFAF6";
+
+                    }
+
                 }
 
 

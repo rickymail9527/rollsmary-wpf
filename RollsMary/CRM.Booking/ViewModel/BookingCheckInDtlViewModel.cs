@@ -1961,6 +1961,8 @@ namespace CRM.Booking.ViewModel {
 
         private async void AddCashTransfer() {
             if (__setCheckInServiceOldData.wPaymentMethod == PaymentMethod &&
+                UcStrCounterAndAccountVM != null &&
+                !UcStrCounterAndAccountVM.CheckChange() &&
                 BookingResultData != null && BookingResultData.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };

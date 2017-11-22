@@ -1273,6 +1273,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 AdditionalExpensesModel != null &&
                 AdditionalExpensesModel.pAdditionalExpensesDetails != null &&
                 UcStrCounterAndAccountVM != null &&
+                !UcStrCounterAndAccountVM.CheckChange() &&
                 AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid, wDebitAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };

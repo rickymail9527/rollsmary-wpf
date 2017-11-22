@@ -10122,6 +10122,9 @@
   <data name="txtRole_VP_Team" xml:space="preserve">
     <value>VP</value>
   </data>
+  <data name="txtRole_Manager_Team" xml:space="preserve">
+    <value>Manager</value>
+  </data>
   <data name="txtRoll" xml:space="preserve">
     <value>轉碼</value>
   </data>

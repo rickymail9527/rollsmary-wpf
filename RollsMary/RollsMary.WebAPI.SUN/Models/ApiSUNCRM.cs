@@ -122,8 +122,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "agent_hidden_boss_photo")]
         public byte[] wHiddenBossPhoto { get; set; }
 
-        [JsonProperty(PropertyName = "IOU_Contract_No")]
+        [JsonProperty(PropertyName = "agent_iou_contract_no")]
         public string wIOUContractNo { get; set; }
+
         public GetAgentProfileModel() {
             //agent_profile = new GetAgentProfileLst();
             Code = "";

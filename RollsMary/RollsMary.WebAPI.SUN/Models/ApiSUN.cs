@@ -1555,7 +1555,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal wULOutstanding_Y_N { get; set; }
         public string wHiddenBoss { get; set; }
         public byte[] wHiddenBossPhoto { get; set; }
-        public string wIOUContractNo { get; set; }
     }
     public class DataSet_Credit {
         public string wCurrCode { get; set; }

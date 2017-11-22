@@ -37051,6 +37051,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Manager.
+        /// </summary>
+        public static string txtRole_Manager_Team {
+            get {
+                return ResourceManager.GetString("txtRole_Manager_Team", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Member.
         /// </summary>
         public static string txtRole_Member_Team {
