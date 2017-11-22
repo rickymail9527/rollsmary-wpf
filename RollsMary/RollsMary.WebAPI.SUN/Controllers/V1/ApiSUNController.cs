@@ -3729,8 +3729,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wULOutstanding_F_N = _m.wULOutstanding_F_N ?? 0,
                                 wULOutstanding_Y_N = _m.wULOutstanding_Y_N ?? 0,
                                 wHiddenBoss = _m.wMDBossName,
-                                wHiddenBossPhoto = wBossPhoto,
-                                wIOUContractNo = _m.wIOUContractNo
+                                wHiddenBossPhoto = wBossPhoto
                             });
                         }
                     }

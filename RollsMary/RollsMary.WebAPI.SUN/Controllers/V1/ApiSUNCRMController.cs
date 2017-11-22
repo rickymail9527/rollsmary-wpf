@@ -141,14 +141,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wHiddenBoss = _m.wMDBossName;
                         _rtn.wIOUContractNo = _m.wIOUContractNo;
                         _rtn.wHiddenBossPhoto = wBossPhoto;
-                        _rtn.wIOUContractNo = _m.wIOUContractNo;
-
                     }
 
                 }
-
-
-
             } catch (Exception ex) {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
