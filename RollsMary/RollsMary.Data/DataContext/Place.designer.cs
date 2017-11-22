@@ -849,13 +849,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDContactNotesByRowID")]
-		public ISingleResult<GetMDContactNotesByRowIDResult> GetMDContactNotesByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<GetMDContactNotesByRowIDResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentTripListByRollInTime")]
 		public ISingleResult<GetAgentTripListByRollInTimeResult> GetAgentTripListByRollInTime([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pRollInTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustWinLossTranRowID)
 		{
@@ -927,6 +920,13 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustWinLossTranRID);
 			return ((ISingleResult<GetCustWinLossTranLogResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDContactNotesByRollTranNo")]
+		public ISingleResult<GetMDContactNotesByRollTranNoResult> GetMDContactNotesByRollTranNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRollTranNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRollTranNo);
+			return ((ISingleResult<GetMDContactNotesByRollTranNoResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -27798,230 +27798,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		}
 	}
 	
-	public partial class GetMDContactNotesByRowIDResult
-	{
-		
-		private long _RowID;
-		
-		private string _wRollTranNo;
-		
-		private string _wAgentType;
-		
-		private string _wContactRemark;
-		
-		private long _wOnSiteContactBy;
-		
-		private string _wOnSiteContactByCName;
-		
-		private long _wFollowBy;
-		
-		private string _wFollowByCName;
-		
-		private long _wUpdBy;
-		
-		private string _wUpdByCName;
-		
-		private System.DateTime _wUpdDt;
-		
-		private string _wOnSiteRemark;
-		
-		public GetMDContactNotesByRowIDResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wRollTranNo
-		{
-			get
-			{
-				return this._wRollTranNo;
-			}
-			set
-			{
-				if ((this._wRollTranNo != value))
-				{
-					this._wRollTranNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string wAgentType
-		{
-			get
-			{
-				return this._wAgentType;
-			}
-			set
-			{
-				if ((this._wAgentType != value))
-				{
-					this._wAgentType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string wContactRemark
-		{
-			get
-			{
-				return this._wContactRemark;
-			}
-			set
-			{
-				if ((this._wContactRemark != value))
-				{
-					this._wContactRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteContactBy", DbType="BigInt NOT NULL")]
-		public long wOnSiteContactBy
-		{
-			get
-			{
-				return this._wOnSiteContactBy;
-			}
-			set
-			{
-				if ((this._wOnSiteContactBy != value))
-				{
-					this._wOnSiteContactBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteContactByCName", DbType="NVarChar(30)")]
-		public string wOnSiteContactByCName
-		{
-			get
-			{
-				return this._wOnSiteContactByCName;
-			}
-			set
-			{
-				if ((this._wOnSiteContactByCName != value))
-				{
-					this._wOnSiteContactByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="BigInt NOT NULL")]
-		public long wFollowBy
-		{
-			get
-			{
-				return this._wFollowBy;
-			}
-			set
-			{
-				if ((this._wFollowBy != value))
-				{
-					this._wFollowBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByCName", DbType="NVarChar(30)")]
-		public string wFollowByCName
-		{
-			get
-			{
-				return this._wFollowByCName;
-			}
-			set
-			{
-				if ((this._wFollowByCName != value))
-				{
-					this._wFollowByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
-		public string wUpdByCName
-		{
-			get
-			{
-				return this._wUpdByCName;
-			}
-			set
-			{
-				if ((this._wUpdByCName != value))
-				{
-					this._wUpdByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string wOnSiteRemark
-		{
-			get
-			{
-				return this._wOnSiteRemark;
-			}
-			set
-			{
-				if ((this._wOnSiteRemark != value))
-				{
-					this._wOnSiteRemark = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetAgentTripListByRollInTimeResult
 	{
 		
@@ -34443,6 +34219,230 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMDContactNotesByRollTranNoResult
+	{
+		
+		private long _RowID;
+		
+		private string _wRollTranNo;
+		
+		private string _wAgentType;
+		
+		private string _wContactRemark;
+		
+		private long _wOnSiteContactBy;
+		
+		private string _wOnSiteContactByCName;
+		
+		private long _wFollowBy;
+		
+		private string _wFollowByCName;
+		
+		private long _wUpdBy;
+		
+		private string _wUpdByCName;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _wOnSiteRemark;
+		
+		public GetMDContactNotesByRollTranNoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wRollTranNo
+		{
+			get
+			{
+				return this._wRollTranNo;
+			}
+			set
+			{
+				if ((this._wRollTranNo != value))
+				{
+					this._wRollTranNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wAgentType
+		{
+			get
+			{
+				return this._wAgentType;
+			}
+			set
+			{
+				if ((this._wAgentType != value))
+				{
+					this._wAgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string wContactRemark
+		{
+			get
+			{
+				return this._wContactRemark;
+			}
+			set
+			{
+				if ((this._wContactRemark != value))
+				{
+					this._wContactRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteContactBy", DbType="BigInt NOT NULL")]
+		public long wOnSiteContactBy
+		{
+			get
+			{
+				return this._wOnSiteContactBy;
+			}
+			set
+			{
+				if ((this._wOnSiteContactBy != value))
+				{
+					this._wOnSiteContactBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteContactByCName", DbType="NVarChar(30)")]
+		public string wOnSiteContactByCName
+		{
+			get
+			{
+				return this._wOnSiteContactByCName;
+			}
+			set
+			{
+				if ((this._wOnSiteContactByCName != value))
+				{
+					this._wOnSiteContactByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="BigInt NOT NULL")]
+		public long wFollowBy
+		{
+			get
+			{
+				return this._wFollowBy;
+			}
+			set
+			{
+				if ((this._wFollowBy != value))
+				{
+					this._wFollowBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByCName", DbType="NVarChar(30)")]
+		public string wFollowByCName
+		{
+			get
+			{
+				return this._wFollowByCName;
+			}
+			set
+			{
+				if ((this._wFollowByCName != value))
+				{
+					this._wFollowByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
+		public string wUpdByCName
+		{
+			get
+			{
+				return this._wUpdByCName;
+			}
+			set
+			{
+				if ((this._wUpdByCName != value))
+				{
+					this._wUpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string wOnSiteRemark
+		{
+			get
+			{
+				return this._wOnSiteRemark;
+			}
+			set
+			{
+				if ((this._wOnSiteRemark != value))
+				{
+					this._wOnSiteRemark = value;
 				}
 			}
 		}

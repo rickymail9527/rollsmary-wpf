@@ -3648,15 +3648,15 @@ namespace RollsMary.Place.PlaceService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDContactNotesByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Place")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDContactNotesByRollTranNoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Place")]
     [System.SerializableAttribute()]
-    public partial class GetMDContactNotesByRowIDRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetMDContactNotesByRollTranNoRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pRowIDField;
+        private string pRollTranNoField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -3669,14 +3669,14 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pRowID {
+        public string pRollTranNo {
             get {
-                return this.pRowIDField;
+                return this.pRollTranNoField;
             }
             set {
-                if ((this.pRowIDField.Equals(value) != true)) {
-                    this.pRowIDField = value;
-                    this.RaisePropertyChanged("pRowID");
+                if ((object.ReferenceEquals(this.pRollTranNoField, value) != true)) {
+                    this.pRollTranNoField = value;
+                    this.RaisePropertyChanged("pRollTranNo");
                 }
             }
         }
@@ -29980,15 +29980,15 @@ namespace RollsMary.Place.PlaceService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDContactNotesByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDContactNotesByRollTranNoRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
     [System.SerializableAttribute()]
-    public partial class GetMDContactNotesByRowIDRp : RollsMary.Base.BaseService.BaseListRp {
+    public partial class GetMDContactNotesByRollTranNoRp : RollsMary.Base.BaseService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Place.PlaceService.GetMDContactNotesByRowIDResult[] wLstField;
+        private RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Place.PlaceService.GetMDContactNotesByRowIDResult[] wLst {
+        public RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -30000,9 +30000,9 @@ namespace RollsMary.Place.PlaceService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDContactNotesByRowIDResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.PlaceContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDContactNotesByRollTranNoResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.PlaceContext")]
     [System.SerializableAttribute()]
-    public partial class GetMDContactNotesByRowIDResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetMDContactNotesByRollTranNoResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -31626,11 +31626,11 @@ namespace RollsMary.Place.PlaceService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/SetProcessWinLoss_MDTravelMeetUp", ReplyAction="http://tempuri.org/IPlaceService/SetProcessWinLoss_MDTravelMeetUpResponse")]
         System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetBaseRp> SetProcessWinLoss_MDTravelMeetUpAsync(RollsMary.Place.PlaceService.SetProcessWinLoss_MDTravelMeetUpRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetMDContactNotesByRowID", ReplyAction="http://tempuri.org/IPlaceService/GetMDContactNotesByRowIDResponse")]
-        RollsMary.Place.PlaceService.GetMDContactNotesByRowIDRp GetMDContactNotesByRowID(RollsMary.Place.PlaceService.GetMDContactNotesByRowIDRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetMDContactNotesByRollTranNo", ReplyAction="http://tempuri.org/IPlaceService/GetMDContactNotesByRollTranNoResponse")]
+        RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRp GetMDContactNotesByRollTranNo(RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetMDContactNotesByRowID", ReplyAction="http://tempuri.org/IPlaceService/GetMDContactNotesByRowIDResponse")]
-        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetMDContactNotesByRowIDRp> GetMDContactNotesByRowIDAsync(RollsMary.Place.PlaceService.GetMDContactNotesByRowIDRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetMDContactNotesByRollTranNo", ReplyAction="http://tempuri.org/IPlaceService/GetMDContactNotesByRollTranNoResponse")]
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRp> GetMDContactNotesByRollTranNoAsync(RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetMDBossPhoto_ByAgentCodeIn", ReplyAction="http://tempuri.org/IPlaceService/GetMDBossPhoto_ByAgentCodeInResponse")]
         RollsMary.Place.PlaceService.GetMDBossPhoto_ByAgentCodeInRp GetMDBossPhoto_ByAgentCodeIn(RollsMary.Place.PlaceService.GetMDBossPhoto_ByAgentCodeInRt pRt);
@@ -32476,12 +32476,12 @@ namespace RollsMary.Place.PlaceService {
             return base.Channel.SetProcessWinLoss_MDTravelMeetUpAsync(pRt);
         }
         
-        public RollsMary.Place.PlaceService.GetMDContactNotesByRowIDRp GetMDContactNotesByRowID(RollsMary.Place.PlaceService.GetMDContactNotesByRowIDRt pRt) {
-            return base.Channel.GetMDContactNotesByRowID(pRt);
+        public RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRp GetMDContactNotesByRollTranNo(RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRt pRt) {
+            return base.Channel.GetMDContactNotesByRollTranNo(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetMDContactNotesByRowIDRp> GetMDContactNotesByRowIDAsync(RollsMary.Place.PlaceService.GetMDContactNotesByRowIDRt pRt) {
-            return base.Channel.GetMDContactNotesByRowIDAsync(pRt);
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRp> GetMDContactNotesByRollTranNoAsync(RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRt pRt) {
+            return base.Channel.GetMDContactNotesByRollTranNoAsync(pRt);
         }
         
         public RollsMary.Place.PlaceService.GetMDBossPhoto_ByAgentCodeInRp GetMDBossPhoto_ByAgentCodeIn(RollsMary.Place.PlaceService.GetMDBossPhoto_ByAgentCodeInRt pRt) {

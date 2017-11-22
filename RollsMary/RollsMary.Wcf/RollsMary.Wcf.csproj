@@ -47,7 +47,7 @@
     <Reference Include="FaceProcess.Share, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\FaceProcess.Share.dll</HintPath>
-    </Reference>
+    </Reference>    
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Data.Edm, Version=5.6.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -983,7 +983,7 @@
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTranLogRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDBossPhoto_ByAgentCodeInRp.cs" />
-    <Compile Include="ResponseModels\Place\GetMDContactNotesByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Place\GetMDContactNotesByRollTranNoRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripListByRollInTimeRp.cs" />
     <Compile Include="ResponseModels\Place\GetAllShiftUser_PlaceRp.cs" />
     <Compile Include="ResponseModels\Place\GetCapitalLeaveAmtRp.cs" />
@@ -1034,7 +1034,7 @@
     <Compile Include="ResponseModels\Place\SetPlaceNotifyTranRp.cs" />
     <Compile Include="ResponseModels\Place\SetProcessCustExternalRollRp.cs" />
     <Compile Include="ResponseModels\Place\SetProcessOperatingApprovalRp.cs" />
-   <Compile Include="ResponseModels\Place\GetCustWinLossDtl_DraftRp.cs" />
+    <Compile Include="ResponseModels\Place\GetCustWinLossDtl_DraftRp.cs" />
     <Compile Include="ResponseModels\Place\SetCustWinLossDtl_DraftRp.cs" />
     <Compile Include="ResponseModels\Place\SetQuickTranRequestWithLoginUsrRp.cs" />
     <Compile Include="ResponseModels\Place\SetQuickTranRequestRp.cs" />

@@ -426,8 +426,8 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetMDContactNotesByRowID")]
-        GetMDContactNotesByRowIDRp GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDContactNotesByRollTranNo")]
+        GetMDContactNotesByRollTranNoRp GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

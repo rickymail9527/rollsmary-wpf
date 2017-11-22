@@ -1425,12 +1425,12 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
-        public GetMDContactNotesByRowIDRp GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt) {
-            GetMDContactNotesByRowIDRp _rp = new GetMDContactNotesByRowIDRp();
+        public GetMDContactNotesByRollTranNoRp GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt) {
+            GetMDContactNotesByRollTranNoRp _rp = new GetMDContactNotesByRollTranNoRp();
             string _msg = string.Empty;
             try {
                 PlaceInfo _info = new PlaceInfo();
-                _rp.wLst = _info.GetMDContactNotesByRowID(pRt, ref _msg);
+                _rp.wLst = _info.GetMDContactNotesByRollTranNo(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
             } catch (Exception _ex) {

@@ -1421,17 +1421,18 @@ namespace RollsMary.Place.Service {
             return _rp;
         }
 
-        public async Task<GetMDContactNotesByRowIDRp> GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt) {
-            GetMDContactNotesByRowIDRp _rtn = new GetMDContactNotesByRowIDRp();
+        public async Task<GetMDContactNotesByRollTranNoRp> GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt) {
+            GetMDContactNotesByRollTranNoRp _rtn = new GetMDContactNotesByRollTranNoRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetMDContactNotesByRowIDAsync(pRt);
+                    _rtn = await _client.GetMDContactNotesByRollTranNoAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
             }
             return _rtn;
         }
+
 
 
         public async Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt) {

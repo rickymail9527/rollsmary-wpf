@@ -4,8 +4,8 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.Place {
     [DataContract]
-    public class GetMDContactNotesByRowIDRp : BaseListRp {
+    public class GetMDContactNotesByRollTranNoRp : BaseListRp {
         [DataMember]
-        public List<GetMDContactNotesByRowIDResult> wLst { get; set; }
+        public List<GetMDContactNotesByRollTranNoResult> wLst { get; set; }
     }
 }

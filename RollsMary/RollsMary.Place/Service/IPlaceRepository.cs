@@ -166,7 +166,7 @@ namespace RollsMary.Place.Service {
 
         Task<SetBaseRp> SetProcessTrip(SetProcessTripRt pRt);
         Task<SetBaseRp> SetProcessWinLoss_MDTravelMeetUp(SetProcessWinLoss_MDTravelMeetUpRt pRt);
-        Task<GetMDContactNotesByRowIDRp> GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt);
+        Task<GetMDContactNotesByRollTranNoRp> GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt);
 
         Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt);
         Task<GetCustWinLossTranLogRp> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt);

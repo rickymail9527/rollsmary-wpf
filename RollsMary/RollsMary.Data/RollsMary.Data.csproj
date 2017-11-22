@@ -2038,7 +2038,7 @@
     <Compile Include="RequestModels\Place\GetCustWinLossTranLogRt.cs" />
     <Compile Include="RequestModels\Place\GetCustWinLossDtl_DraftRt.cs" />
     <Compile Include="RequestModels\Place\GetMDBossPhoto_ByAgentCodeInRt.cs" />
-    <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
+    <Compile Include="RequestModels\Place\GetMDContactNotesByRollTranNoRt.cs" />
     <Compile Include="RequestModels\Place\SetCustWinLossDtl_DraftRt.cs" />
     <Compile Include="RequestModels\Place\SetProcessWinLoss_MDTravelMeetUpRt.cs" />
     <Compile Include="RequestModels\Place\SetProcessTripRt.cs" />
@@ -3239,6 +3239,9 @@
     </None>
     <None Include="Service References\WS_CRM\sccrm.wsdl" />
     <None Include="Service References\WS_OPDB\OperateDb.wsdl" />
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetCustBlackListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetMOperateCompListResponse1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -3251,6 +3254,9 @@
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetRptOperateCapitalByMonthlyResult1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetRptOperateCust_TopAnalysisResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetRptOperateWinLossCompResponse1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -3261,6 +3267,15 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetRptOperateWinLossCustResult1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OpCustBlackListModel.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetCRMOperateOrForeignPeriod_ByAgentCodeInResponse1.datasource">

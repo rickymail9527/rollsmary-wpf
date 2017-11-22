@@ -2433,13 +2433,13 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
-        public List<GetMDContactNotesByRowIDResult> GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt, ref string pMsg) {
-            List<GetMDContactNotesByRowIDResult> _rtnList = null;
+        public List<GetMDContactNotesByRollTranNoResult> GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt, ref string pMsg) {
+            List<GetMDContactNotesByRollTranNoResult> _rtnList = null;
 
             try {
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetMDContactNotesByRowID(pRt.pRowID).ToList();
+                    _rtnList = _dc.GetMDContactNotesByRollTranNo(pRt.pRollTranNo).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
