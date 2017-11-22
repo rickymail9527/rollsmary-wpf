@@ -4228,7 +4228,7 @@
     <value>警察開路</value>
   </data>
   <data name="SMS_CRM_PICKUPDROPOFFBOOKING" xml:space="preserve">
-    <value>接機或送機-服務</value>
+    <value>機場貴賓服務</value>
   </data>
   <data name="SMS_CRM_PRIVATEPLANEBOOKING" xml:space="preserve">
     <value>私人飛機</value>
@@ -21328,7 +21328,7 @@
     <value>月結前調整報表</value>
   </data>
   <data name="SMS_CRM_PICKUPDROPOFFBOOKING_REFUND" xml:space="preserve">
-    <value>接機或送機-服務 - 取消</value>
+    <value>機場貴賓服務 - 取消</value>
   </data>
   <data name="SMS_CRM_VISABOOKING_REFUND" xml:space="preserve">
     <value>簽證-服務 - 退費</value>

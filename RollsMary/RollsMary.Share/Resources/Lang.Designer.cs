@@ -13714,7 +13714,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 接機或送機-服務.
+        ///   Looks up a localized string similar to 機場貴賓服務.
         /// </summary>
         public static string SMS_CRM_PICKUPDROPOFFBOOKING {
             get {
@@ -13723,7 +13723,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 接機或送機-服務 - 取消.
+        ///   Looks up a localized string similar to 機場貴賓服務 - 取消.
         /// </summary>
         public static string SMS_CRM_PICKUPDROPOFFBOOKING_REFUND {
             get {

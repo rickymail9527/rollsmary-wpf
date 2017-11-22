@@ -726,18 +726,15 @@ namespace RollsMary.Rolling.ViewModel {
         private async void LoadData(CounterBalActionType pType) {
 
             CounterBalV3Rt.pType = pType.ToString();
-            if (pType == CounterBalActionType.GET) {
+            if (pType == CounterBalActionType.GET || pType == CounterBalActionType.UPD) {
                 LoadAuditV2Data();
                 LoadCounterBalV3Data();
-            } else if (pType == CounterBalActionType.UPD) {
-                LoadCounterBalV3Data();
             }
-
         }
 
         private void OnReladData(MessengerAction pMessage) {
             if (pMessage == MessengerAction.COUNTER_REFRESH) {
-                LoadData(CounterBalActionType.UPD);
+                LoadData(CounterBalActionType.GET);
             }
 
         }
