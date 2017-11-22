@@ -139,6 +139,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wUpAgentCode_Display = _m.wUpAgentCode_Display;
                         _rtn.wUpCName = string.IsNullOrEmpty(_m.wUpNickName) ? _m.wUpCName : _m.wUpNickName;
                         _rtn.wHiddenBoss = _m.wMDBossName;
+                        _rtn.wIOUContractNo = _m.wIOUContractNo;
                         _rtn.wHiddenBossPhoto = wBossPhoto;
 
                     }

@@ -3877,8 +3877,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wUplvlAgentIdentity = _m.wUplvlAgentIdentity,
                                 wUplvlAgentNickName = _m.wUplvlAgentNickName,
                                 wUplvlMDBossCName = _m.wUplvlMDBossCName,
-                                wUplvlMDBossNickName = _m.wUplvlMDBossNickName
-
+                                wUplvlMDBossNickName = _m.wUplvlMDBossNickName,
+                                wIOUContractNo = _m.wIOUContractNo
                             });
                         }
                     }

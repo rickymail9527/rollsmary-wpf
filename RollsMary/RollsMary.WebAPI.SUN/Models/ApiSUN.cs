@@ -1664,7 +1664,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public int? wMDBossAge { get; set; }
         public string wUplvlMDBossCName { get; set; }
         public string wUplvlMDBossNickName { get; set; }
-
+        public string wIOUContractNo { get; set; }
 
 
     }
