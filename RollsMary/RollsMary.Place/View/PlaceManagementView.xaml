@@ -103,6 +103,19 @@
                 <Setter Property="Cursor" Value="Arrow" />
             </Style>
 
+            <Style x:Key="GridViewRowGoldStyle"  BasedOn="{StaticResource GridViewRowStyle_Gold}" TargetType="{x:Type ListViewItem}">
+                
+
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding wIpadStatus}" Value="C">
+                        <Setter Property="Background" Value="#ECFAF6" />
+                    </DataTrigger>
+                </Style.Triggers>
+
+                
+
+            </Style>
+
         </DockPanel.Resources>
         <DockPanel>
             <DockPanel DockPanel.Dock="Top" Margin="5">
@@ -1099,10 +1112,11 @@
 
 
 
-                                                                    <b:ListViewEx   Grid.Column="6" Grid.Row="1" x:Name="lvPaymentSolution" ItemsSource="{Binding GetCustWinLossTranByCompV2Lst}" Tag="GetCustWinLossTranByCompV2Result" Grid.ColumnSpan="21"
-                                          
-                                                                      ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}" Visibility="{Binding IsShowSubCustomer, Converter={StaticResource BoolToVisibilityConverter}}" >
-                                                                        <b:ListViewEx.View>
+                                                                <b:ListViewEx   Grid.Column="6" Grid.Row="1" x:Name="lvPaymentSolution" ItemsSource="{Binding GetCustWinLossTranByCompV2Lst}" Tag="GetCustWinLossTranByCompV2Result" Grid.ColumnSpan="21"
+                                                                       Visibility="{Binding IsShowSubCustomer, Converter={StaticResource BoolToVisibilityConverter}}" ItemContainerStyle="{StaticResource GridViewRowGoldStyle}">
+                                                                    
+                                                                    
+                                                                    <b:ListViewEx.View>
                                                                             <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
 
                                                                                 <GridViewColumn >

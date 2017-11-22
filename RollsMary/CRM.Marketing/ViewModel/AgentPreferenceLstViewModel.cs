@@ -64,6 +64,14 @@ namespace CRM.Marketing.ViewModel {
                     Run_SearchCommand();
             }
         }
+        private string _ParaInAgentPerson;
+        public string ParaInAgentPerson {
+            get { return _ParaInAgentPerson; }
+            set {
+                Set(() => ParaInAgentPerson, ref _ParaInAgentPerson, value);
+
+            }
+        }
 
         public DataList<GetAgentPersonByAgentCodeInResult> AgentPersonByAgentCodeInData {
             get { return __agentPersonByAgentCodeInData; }
@@ -108,7 +116,10 @@ namespace CRM.Marketing.ViewModel {
             if (ParamIn != null) {
                 UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                 __pRefid = ParamIn.bRowID;
+
                 Run_SearchCommand();
+
+                UcAgentVM.wIsEnabled = false;
             }
 
             base.Preload();
@@ -249,8 +260,15 @@ namespace CRM.Marketing.ViewModel {
                             _agentListData.Add(new Option() { Key = _key, Title = _title, wDescr = _wDescr, IsSelected = _isSelected });
                         }
 
-                        if (_agentListData.Count > 1)
+                        if (_agentListData.Count > 1) {
                             AgentPersonLst = _agentListData;
+                            if (ParamIn != null) {
+                                if (_lst.Where(x => x.wRefRid == ParamIn.bRowID).FirstOrDefault() != null)
+                                    ParaInAgentPerson = _lst.Where(x => x.wRefRid == ParamIn.bRowID).FirstOrDefault().wRefTable + "_" + _lst.Where(x => x.wRefRid == ParamIn.bRowID).FirstOrDefault().wRefRid;
+                            }
+
+                        }
+
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -540,7 +558,11 @@ namespace CRM.Marketing.ViewModel {
                     loadAgentPerson(_ucAgentVM.wAgentCodeIn);
 
                     // Please put Selected here, cannot put it inside loadAgentPerson
-                    AgentPerson = AgentPersonLst.Where(obj => obj.IsSelected).Select(obj => obj.Key).FirstOrDefault();
+                    if (!string.IsNullOrEmpty(ParaInAgentPerson)) {
+                        AgentPerson = AgentPersonLst.Where(obj => obj.Key == ParaInAgentPerson).Select(obj => obj.Key).FirstOrDefault();
+                    } else {
+                        AgentPerson = AgentPersonLst.Where(obj => obj.IsSelected).Select(obj => obj.Key).FirstOrDefault();
+                    }
                 } else if (AgentPersonLst != null)
                     AgentPersonLst = new DataList<Option>();
             }
