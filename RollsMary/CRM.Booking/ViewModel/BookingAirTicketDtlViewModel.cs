@@ -2296,6 +2296,8 @@ namespace CRM.Booking.ViewModel {
 
         private async void AddCashTransfer() {
             if (__setAirTicketResultOldData.wPaymentMethod == PaymentMethod &&
+                UcStrCounterAndAccountVM != null &&
+                !UcStrCounterAndAccountVM.CheckChange() &&
                 ActionBookingAirTicketResultData.pBookingResult.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = ActionBookingAirTicketResultData.pBookingResult.RowID, wDebitAgentCodeIn = ActionBookingAirTicketResultData.pBookingResult.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
