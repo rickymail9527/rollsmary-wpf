@@ -66,7 +66,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                             _betTranRt.pLst = _custBetRtList.ToArray();
                             var _betTranResultLst = _webApiInfo.OPAPI_GetOpsCustBlackList_BetTran(_betTranRt, ref _msg);
                             if (_betTranResultLst != null && _betTranResultLst.Count() > 0) {
-                                _betTranResultLst.ForEach(s => _rtn.BetTranList.Add(new OPAPI_GetOpsBetTran() { WinLoss = s.wWinLoss, Capital = s.wCapital, Date = s.wCurDateTime ?? DateTime.Now, Multiply = s.wMutiplyPercentage, OccupiedRatio = s.wOperateCompPortionRemark, RefNo = s.wRefNo, Rolling = s.wRolling }));
+                                _betTranResultLst.ForEach(s => _rtn.BetTranList.Add(new OPAPI_GetOpsBetTran() { Index = s.wRowId, WinLoss = s.wWinLoss, Capital = s.wCapital, Date = s.wCurDateTime ?? DateTime.Now, Multiply = s.wMutiplyPercentage, OccupiedRatio = s.wOperateCompPortionRemark, RefNo = s.wRefNo, Rolling = s.wRolling }));
                             }
                         }
 
