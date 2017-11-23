@@ -1188,7 +1188,7 @@ namespace CRM.Booking.ViewModel {
                         if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
                             BookingResultData = _rp.wLst.FirstOrDefault();
                             LoadBookingDetailData();
-                            PaymentMethod = BookingHeliResultData.wPaymentMethod;
+                            ActionBookingHelicopterResultData.pBookingHeliResult.wPaymentMethod = PaymentMethod = BookingHeliResultData.wPaymentMethod;
                         }
 
                         LoadHeliBookingDetailData(BookingHeliResultData);
@@ -1510,10 +1510,10 @@ namespace CRM.Booking.ViewModel {
                 case "IsUseTravelPackage":
                     if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == null || ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "P") {
                         if (__ucTravelPackageVM.IsUseTravelPackage) {
-                            PaymentMethod = "TP";
+                            ActionBookingHelicopterResultData.pBookingHeliResult.wPaymentMethod = PaymentMethod = "TP";
                             ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = 0;
                         } else {
-                            PaymentMethod = "DA";
+                            ActionBookingHelicopterResultData.pBookingHeliResult.wPaymentMethod = PaymentMethod = "DA";
                         }
                     }
                     break;
@@ -2130,6 +2130,7 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingHelicopterResultData != null &&
                 ActionBookingHelicopterResultData.pBookingResult != null &&
                 UcStrCounterAndAccountVM != null &&
+                !UcStrCounterAndAccountVM.CheckChange() &&
                 ActionBookingHelicopterResultData.pBookingResult.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = ActionBookingHelicopterResultData.pBookingResult.RowID, wDebitAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
@@ -2698,7 +2699,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsDebitClientEnable = true;
 
             ActionBookingHelicopterResultData.pBookingHeliResult.wCurrCode = "HKD";
-            PaymentMethod = "DA";
+            ActionBookingHelicopterResultData.pBookingHeliResult.wPaymentMethod = PaymentMethod = "DA";
             UCDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 

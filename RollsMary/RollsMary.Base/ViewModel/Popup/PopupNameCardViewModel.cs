@@ -184,6 +184,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 wUpdDt = _data.wUpdDt,
                 RecordState = _data.RecordState
             };
+            wCountry = NameCardData.wCountry;
 
             ParamIn.bActionType = ActionType.UPDATE;
         }

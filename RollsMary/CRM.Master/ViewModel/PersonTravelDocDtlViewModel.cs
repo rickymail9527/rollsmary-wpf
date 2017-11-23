@@ -168,13 +168,10 @@ namespace CRM.Master.ViewModel {
             _oldPersonTravelDocResult = new GetPersonTravelDoc_MasterResult();
             PersonTravelResultData = new GetPersonTravelDoc_MasterResult();
             PersonTravelResultData.wStatus = (char)Status.Active;
-            _oldPersonTravelDocResult.wStatus = PersonTravelResultData.wStatus;
             GetPersonTravelDoc_MasterResult _personTravelDocResult = ParamIn.bData as GetPersonTravelDoc_MasterResult;
             if (_personTravelDocResult != null) {
                 PersonTravelResultData.wCName = _personTravelDocResult.wCName;
                 PersonTravelResultData.wEName = _personTravelDocResult.wEName;
-                _oldPersonTravelDocResult.wCName = PersonTravelResultData.wCName;
-                _oldPersonTravelDocResult.wEName = PersonTravelResultData.wEName;
             }
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -198,6 +195,10 @@ namespace CRM.Master.ViewModel {
                     PersonTravelResultData.wDocExt = _personTravelDocResult.wDocExt;
                     PersonTravelResultData.wRefRID = _personTravelDocResult.wRefRID;
                     PersonTravelResultData.wAgentCodeIn = _personTravelDocResult.wAgentCodeIn;
+
+                    GetPersonTravelDoc_MasterResult temp = new GetPersonTravelDoc_MasterResult();
+                    RollsMary.Share.Utils.CopyClassProperties(PersonTravelResultData, ref temp);
+                    _oldPersonTravelDocResult = temp;
 
                     if (PersonTravelResultData.wFileData == null) {
                         //IsImageAvailableToShow = false;
@@ -277,9 +278,12 @@ namespace CRM.Master.ViewModel {
             } else if (PersonTravelResultData.wStatus == '\0') {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wPersonTravelDoc, " " + Lang.wStatus)));
                 return false;
+            } else {
+                Run_SaveCommand();
+                return false;
             }
 
-            return base.Before_SaveCommand();
+            //return base.Before_SaveCommand();
         }
 
         public override void Run_SaveCommand() {

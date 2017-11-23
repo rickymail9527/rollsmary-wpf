@@ -443,11 +443,11 @@ namespace CRM.Booking.ViewModel {
 
             var list = await this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize);
             if (list?.Any() == true) {
-                lvData = new ObservableCollection<GetAllotmentsofFerryRecordResult>(list.OrderByDescending(s => s.wAllotmentTicketNo).ToArray());
+                lvData = new ObservableCollection<GetAllotmentsofFerryRecordResult>(list);
                 GetRoute();
                 if (IsVisibleCnt == true) {
                     string _ticketType = (ParamIn.bData as GetAllotmentsofFerryRecordResult).wTicketTypeCode;
-                    lvData = new ObservableCollection<GetAllotmentsofFerryRecordResult>(lvData.Where(p => p.wTicketTypeCode == _ticketType).OrderByDescending(s => s.wAllotmentTicketNo).ToArray());
+                    lvData = new ObservableCollection<GetAllotmentsofFerryRecordResult>(lvData.Where(p => p.wTicketTypeCode == _ticketType));
                 }
                 _UcPagerVM.RecordCount = lvData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 if (__spvm != null) {

@@ -15820,6 +15820,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to AA1/ 001組1/ (AA)001組1.
+        /// </summary>
+        public static string txtAgentCodeTemplateExample {
+            get {
+                return ResourceManager.GetString("txtAgentCodeTemplateExample", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 至戶口.
         /// </summary>
         public static string txtAgentCodeTo {

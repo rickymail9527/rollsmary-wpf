@@ -1337,7 +1337,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionAdditionalExpensesResultData.pAdditionalExpenses.wStatus = ucAdditionalExpensesDtlVM.ExpenseStatusId;
                 ucAdditionalExpensesDtlVM.ExpenseStatusId = GetAdditionalExpensesResultData.wBookingStatus;
 
-                ucAdditionalExpensesDtlVM.PaymentMethod = GetAdditionalExpensesResultData.wPaymentMethod;
+                ucAdditionalExpensesDtlVM.OldPaymentMethod = ucAdditionalExpensesDtlVM.PaymentMethod = GetAdditionalExpensesResultData.wPaymentMethod;
                 ucAdditionalExpensesDtlVM.PaymentMethodName = GetAdditionalExpensesResultData.wPaymentMethod;
 
                 ucAdditionalExpensesDtlVM.ExpenseTypeId = GetAdditionalExpensesResultData.wExpenseType;

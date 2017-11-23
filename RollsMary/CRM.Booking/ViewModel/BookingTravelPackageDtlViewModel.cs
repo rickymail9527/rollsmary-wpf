@@ -2624,7 +2624,7 @@ namespace CRM.Booking.ViewModel {
 
                     // Send SMS
                     //----------------------------------------------------------
-                    if (ParamIn.bActionType != ActionType.INSERT) {
+                    if (ParamIn.bActionType != ActionType.INSERT && ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wPkgTypeCd == "PACKAGE") {
                         if (__originalBookingStatus != ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus &&
                         (ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus == "C" || ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus == "RF")) {
                             string _smsTemplateType = "";
@@ -2694,6 +2694,8 @@ namespace CRM.Booking.ViewModel {
 
         private async void AddCashTransfer() {
             if (__getBookingTravelPackageOldResult.wPaymentMethod == PaymentMethod &&
+                UcStrCounterAndAccountVM != null &&
+                !UcStrCounterAndAccountVM.CheckChange() &&
                 BookingResultData != null && BookingResultData.RowID > 0) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
