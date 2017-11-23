@@ -8569,39 +8569,6 @@ namespace RollsMary.TeleBet.TelebetService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetBaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
-    [System.SerializableAttribute()]
-    public partial class SetBaseRp : RollsMary.Base.BaseService.BaseRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long ReturnRowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long[] ReturnRowIDListField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long ReturnRowID {
-            get {
-                return this.ReturnRowIDField;
-            }
-            set {
-                this.ReturnRowIDField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long[] ReturnRowIDList {
-            get {
-                return this.ReturnRowIDListField;
-            }
-            set {
-                this.ReturnRowIDListField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetTelebetTranDtlRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
     [System.SerializableAttribute()]
     public partial class SetTelebetTranDtlRp : RollsMary.Base.BaseService.BaseRp {
@@ -10172,6 +10139,39 @@ namespace RollsMary.TeleBet.TelebetService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetBaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
+    [System.SerializableAttribute()]
+    public partial class SetBaseRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long ReturnRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long[] ReturnRowIDListField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long ReturnRowID {
+            get {
+                return this.ReturnRowIDField;
+            }
+            set {
+                this.ReturnRowIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long[] ReturnRowIDList {
+            get {
+                return this.ReturnRowIDListField;
+            }
+            set {
+                this.ReturnRowIDListField = value;
             }
         }
     }

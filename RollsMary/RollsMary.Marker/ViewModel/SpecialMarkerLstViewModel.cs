@@ -333,9 +333,11 @@ namespace RollsMary.Marker.ViewModel {
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             //LoadIOUData();
+
             if (pRtnType == PopupResultType.Success) {
                 Run_Base_Command(CommandLst.SearchCommand);
             }
+
         }
 
         private void IniSearchPanel(string pType) {

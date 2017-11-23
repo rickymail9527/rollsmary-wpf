@@ -536,6 +536,9 @@
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateCompLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateCustPhotoByDocumentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateGameSiteLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

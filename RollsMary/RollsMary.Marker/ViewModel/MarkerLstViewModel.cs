@@ -293,6 +293,7 @@ namespace RollsMary.Marker.ViewModel {
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             //LoadData();
+
             if (pRtnType == PopupResultType.Success) {
                 Run_Base_Command(CommandLst.SearchCommand);
             }

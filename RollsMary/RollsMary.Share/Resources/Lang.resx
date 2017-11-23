@@ -3240,6 +3240,9 @@
   <data name="global_txtWinLoss10k" xml:space="preserve">
     <value>輸贏數(萬)</value>
   </data>
+  <data name="global_txtWinLoss100M" xml:space="preserve">
+    <value>輸贏數(億)</value>
+  </data>
   <data name="global_txtWinLoss_10K" xml:space="preserve">
     <value>輸贏數(萬)</value>
   </data>
@@ -23039,6 +23042,21 @@
   </data>
   <data name="wCRM_O_RollingAmt" xml:space="preserve">
     <value>營運 轉碼(萬)</value>
+  </data>
+  <data name="wCRM_A_RollingAmt100M" xml:space="preserve">
+    <value>A數 轉碼(億)</value>
+  </data>
+  <data name="wCRM_B_RollingAmt100M" xml:space="preserve">
+    <value>B數 轉碼(億)</value>
+  </data>
+  <data name="wCRM_C_RollingAmt100M" xml:space="preserve">
+    <value>人民幣 轉碼(億)</value>
+  </data>
+  <data name="wCRM_T_RollingAmt100M" xml:space="preserve">
+    <value>電投 轉碼(億)</value>
+  </data>
+  <data name="wCRM_O_RollingAmt100M" xml:space="preserve">
+    <value>營運 轉碼(億)</value>
   </data>
   <data name="typePOPUPAGENTCONTACTLIST_Core" xml:space="preserve">
     <value>聯絡詳細</value>
