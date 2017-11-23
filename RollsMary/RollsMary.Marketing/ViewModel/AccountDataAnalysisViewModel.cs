@@ -132,6 +132,7 @@ namespace RollsMary.Marketing.ViewModel {
             if (_UcTeamMemberListVM != null) {
                 _UcTeamMemberListVM.Cleanup();
             }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AccountDataAnalysisViewModel>(TypeKey);
@@ -190,8 +191,6 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => IsLeader, ref __IsLeader, value); }
         }
 
-
-
         private int __scrollToTop = -1;
         public int ScrollToPosition {
             get { return __scrollToTop; }
@@ -247,6 +246,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
 
+                    LoadTeamList();
+
                     //UserId(臨時僅用于特別用戶Demo)
                     if (LoginInfo.wUserRid == 1000001124 || LoginInfo.wUserRid == 10000000019732) {
                         _spvm.SearchPanelModel.Add(new SearchPanelModel() {
@@ -274,6 +275,16 @@ namespace RollsMary.Marketing.ViewModel {
                         pSeq = 3,
                         pCheckBox_Text = "用Demo數據(臨時，僅用于Demo)",
                         pParentPanel = ParentPanel.NormalPanel,
+                    });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.UcList1,
+                        pSeq = 4,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = TeamList,
+                        pUcList_ItemListName = Lang.global_txtTeam,
+                        pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                        pUcList_ShowType = UcListShowType.ComboBox
                     });
 
                     _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
@@ -855,7 +866,6 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-
         #region "Tracking"
         private UCMDAgentListViewModel _UCMDAgentListVM;
         public UCMDAgentListViewModel UCMDAgentListVM {
@@ -907,6 +917,12 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         #endregion "Tracking"
+
+        private List<Option> __teamList;
+        public List<Option> TeamList {
+            get { return __teamList; }
+            set { Set(() => TeamList, ref __teamList, value); }
+        }
 
         #endregion "getter and setter"
 
@@ -1488,6 +1504,35 @@ namespace RollsMary.Marketing.ViewModel {
                 UCMDTransferListVM.SearchLstCommand.Execute(null);
             UCMDAgentTripListVM.SearchLstCommand.Execute(null);
             ScrollToPosition = -1;
+        }
+
+        private void LoadTeamList() {
+            try {
+                List<Option> _lst = new List<Option>();
+                Base.Service.IBaseRepository _baseRepository = new Base.Service.BaseRepository();
+                Base.BaseService.GetTeamList_BaseRt _rt = new Base.BaseService.GetTeamList_BaseRt() {
+                    pTeamName = string.Empty,
+                    pDeptRID = 0,
+                    pDeptCode = string.Empty,
+                    pLineGrp = LoginInfo.wLineGrp,
+                    pStatus = "A"
+                };
+
+                Base.BaseService.GetTeamList_BaseRp _rp = _baseRepository.GetTeamList_Base(_rt);
+                _lst.Add(new Option() { Title = Lang.btnSelAll, Key = "0" });
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        foreach (Base.BaseService.GetTeamList_BaseResult _result in _rp.wLst) {
+                            _lst.Add(new Option() { Title = _result.wName, Key = _result.RowID.ToString() });
+                        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+                TeamList = _lst;
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
         }
         #endregion "private function"
     }
