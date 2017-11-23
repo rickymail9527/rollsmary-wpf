@@ -3799,7 +3799,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             _routeTo = _lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteTo).FirstOrDefault().wTitle;
                                         }
                                         //航線：                                        
-                                        _smsFerryDataSet.wTicketTypeInfo += "\r\n<wtxtRoute>" + _routeFrom + ((!string.IsNullOrEmpty(_routeFrom) && !string.IsNullOrEmpty(_routeTo)) ? " <wtxtTo>" : "") + _routeTo;
+                                        _smsFerryDataSet.wTicketTypeInfo += "\r\n<wtxtRoute>" + _routeFrom + ((!string.IsNullOrEmpty(_routeFrom) && !string.IsNullOrEmpty(_routeTo)) ? (_smsFerryDataSet.wIsTwoWay =='Y' ? "<wtxtFromTo>" : " <wtxtTo>")  : "") + _routeTo;
                                         // 航班時間：
                                         _smsFerryDataSet.wTicketTypeInfo += "\r\n<wtxtRouteDateTime>" + (_smsFerryDataSet.wDepartDt != null ? _smsFerryDataSet.wDepartDt.Value.ToString("yyyy-MM-dd HH:mm") : "");
                                     }

@@ -576,7 +576,7 @@ namespace RollsMary.Queue {
                     }
 
                     //wRoute
-                    _smsFerryDataSet.wRoute =  _routeFrom + " <wtxtTo>" + _routeTo;
+                    _smsFerryDataSet.wRoute =  _routeFrom + (_smsFerryDataSet.wIsTwoWay =='Y' ? "<wtxtFromTo>" :  " <wtxtTo>") + _routeTo;
                     
                     //wClass
                     _smsFerryDataSet.wClass = _fareClass + _smsFerryDataSet.wQuantity.ToString() + ((_smsFerryDataSet.wClassCd == "E" || _smsFerryDataSet.wClassCd == "S" || _smsFerryDataSet.wClassCd == "P") ? "<wtxtUnit_PCS>" : "<wtxtUnit_SET>");
