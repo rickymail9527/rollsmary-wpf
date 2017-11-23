@@ -1899,6 +1899,8 @@ namespace RollsMary.Data.Infos.Rolling {
             List<SetAgentFollowForMDClientResult> _rtnList = new List<SetAgentFollowForMDClientResult>();
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
                     _rtnList = _dc.SetAgentFollowForMDClient(pRt.pAgentCodeIn, pRt.bMainCompNo, pRt.pUpdBy, ref pErrCode, ref pMsg).ToList();
                 }
 

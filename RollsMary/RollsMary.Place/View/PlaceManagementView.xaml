@@ -110,6 +110,15 @@
                     <DataTrigger Binding="{Binding wIpadStatus}" Value="C">
                         <Setter Property="Background" Value="#ECFAF6" />
                     </DataTrigger>
+
+                    <DataTrigger Binding="{Binding wIsRollTranKey}" Value="True">
+                        <Setter Property="Background" Value="#FDF9DE" />
+                    </DataTrigger>
+
+                    
+
+
+                    
                 </Style.Triggers>
 
                 

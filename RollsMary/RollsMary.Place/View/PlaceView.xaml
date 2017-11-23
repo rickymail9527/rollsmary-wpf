@@ -623,7 +623,7 @@
                                                     </Border.Background>
                                                     <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShareInt}" />
                                                 </Border>
-                                                <Border Visibility="{Binding wShareAmt, Converter={converter:ComparisonConverter CompareType=GE, IsInverse=True}, ConverterParameter=0}">
+                                                <Border Visibility="{Binding wShareAmt, Converter={converter:ComparisonConverter CompareType=GT, IsInverse=False}, ConverterParameter=0}">
                                                     <Border.Background>
                                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                             <GradientStop Offset="0" Color="#009615" />

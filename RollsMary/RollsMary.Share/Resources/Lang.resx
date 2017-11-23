@@ -24108,4 +24108,13 @@
   <data name="txtLeaveTimeWarning" xml:space="preserve">
     <value>離場只可選現在的時間或之前</value>
   </data>
+  <data name="SMS_SHAREROLLING_MACAU" xml:space="preserve">
+    <value>轉碼日結(澳門股東)</value>
+  </data>
+  <data name="SMS_SHAREROLLING_MANILA" xml:space="preserve">
+    <value>轉碼日結(菲律賓股東)</value>
+  </data>
+  <data name="SMS_SHAREROLLING_MIX" xml:space="preserve">
+    <value>轉碼日結(雙重股東)</value>
+  </data>
 </root>

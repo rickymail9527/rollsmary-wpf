@@ -14164,6 +14164,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼日結(澳門股東).
+        /// </summary>
+        public static string SMS_SHAREROLLING_MACAU {
+            get {
+                return ResourceManager.GetString("SMS_SHAREROLLING_MACAU", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼日結(菲律賓股東).
+        /// </summary>
+        public static string SMS_SHAREROLLING_MANILA {
+            get {
+                return ResourceManager.GetString("SMS_SHAREROLLING_MANILA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼日結(雙重股東).
+        /// </summary>
+        public static string SMS_SHAREROLLING_MIX {
+            get {
+                return ResourceManager.GetString("SMS_SHAREROLLING_MIX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 負數咭.
         /// </summary>
         public static string SMS_STORE_NEGATIVE {
