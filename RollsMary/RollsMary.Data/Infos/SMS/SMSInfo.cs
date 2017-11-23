@@ -3799,7 +3799,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             _routeTo = _lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteTo).FirstOrDefault().wTitle;
                                         }
                                         //航線：                                        
-                                        _smsFerryDataSet.wTicketTypeInfo += "\r\n<wtxtRoute>" + _routeFrom + ((!string.IsNullOrEmpty(_routeFrom) && !string.IsNullOrEmpty(_routeTo)) ? " <wtxtTo>" : "") + _routeTo;
+                                        _smsFerryDataSet.wTicketTypeInfo += "\r\n<wtxtRoute>" + _routeFrom + ((!string.IsNullOrEmpty(_routeFrom) && !string.IsNullOrEmpty(_routeTo)) ? (_smsFerryDataSet.wIsTwoWay =='Y' ? "<wtxtFromTo>" : " <wtxtTo>")  : "") + _routeTo;
                                         // 航班時間：
                                         _smsFerryDataSet.wTicketTypeInfo += "\r\n<wtxtRouteDateTime>" + (_smsFerryDataSet.wDepartDt != null ? _smsFerryDataSet.wDepartDt.Value.ToString("yyyy-MM-dd HH:mm") : "");
                                     }
@@ -3943,22 +3943,26 @@ namespace RollsMary.Data.Infos.SMS {
                                             _tmpClass = _lookup.Where(q => q.wType == "SHOW_CLASS" && q.wCode == _rec.wClassCd).FirstOrDefault().wTitle ?? "";
 
                                         if (!string.IsNullOrEmpty(_tmpRegion) && !string.IsNullOrEmpty(_tmpClass)) {
-                                            _regionAndClass += ",\r\n" + _tmpRegion + "/" + _tmpClass;
+                                            _regionAndClass += "," + _tmpRegion + "/" + _tmpClass;
                                         } else if (string.IsNullOrEmpty(_tmpRegion) && !string.IsNullOrEmpty(_tmpClass)) {
-                                            _regionAndClass += ",\r\n" + _tmpClass;
+                                            _regionAndClass += "," + _tmpClass;
                                         } else if (!string.IsNullOrEmpty(_tmpRegion) && string.IsNullOrEmpty(_tmpClass)) {
-                                            _regionAndClass += ",\r\n" + _tmpRegion;
+                                            _regionAndClass += "," + _tmpRegion;
                                         }
                                     }
-
+                                    int _cnt = 1;
                                     foreach (var _rec in _smsShowDataLstSet.Where(x => x.wShowTicketQuantity > 0).ToList()) {
                                         // Class 
-                                        _className += (!string.IsNullOrEmpty(_className) ? ",\r\n" : "") + (_rec.wTicketPriceTypeName ?? "");
+                                        _className += (!string.IsNullOrEmpty(_className) ? "," : "") + (_rec.wTicketPriceTypeName ?? "");
 
                                         // Class And Quantity
-                                        _classAndQty += "\r\n" + (_rec.wTicketPriceTypeName ?? "") + " <wtxtQuantity>" + _rec.wShowTicketQuantity.ToString() + "<wtxtComma>";
+                                        _classAndQty += (_rec.wTicketPriceTypeName ?? "") + _rec.wShowTicketQuantity.ToString() + "<wtxtUnit_PCS>";
+
+                                        if (_cnt < _smsShowDataLstSet.Where(x => x.wShowTicketQuantity > 0).ToList().Count())
+                                            _classAndQty += "<wtxtComma>";
 
                                         _totalTicketQty += _rec.wShowTicketQuantity ?? 0;
+                                        _cnt++;
                                     }
                                     _smsShowDataSet.wRegionAndClass = _regionAndClass;
                                     _smsShowDataSet.wClassName = _className;
