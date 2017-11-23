@@ -26331,6 +26331,9 @@ namespace RollsMary.Place.PlaceService {
         private string wCapitalRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCapitalRemark_IPadField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCardCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -26397,10 +26400,16 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<char> wIsOperateTranField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsRollTranKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsTripField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLeaveRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLeaveRemark_IPadField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLikeRemarkField;
@@ -26779,6 +26788,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCapitalRemark_IPad {
+            get {
+                return this.wCapitalRemark_IPadField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCapitalRemark_IPadField, value) != true)) {
+                    this.wCapitalRemark_IPadField = value;
+                    this.RaisePropertyChanged("wCapitalRemark_IPad");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCardCode {
             get {
                 return this.wCardCodeField;
@@ -27065,6 +27087,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsRollTranKey {
+            get {
+                return this.wIsRollTranKeyField;
+            }
+            set {
+                if ((this.wIsRollTranKeyField.Equals(value) != true)) {
+                    this.wIsRollTranKeyField = value;
+                    this.RaisePropertyChanged("wIsRollTranKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wIsTrip {
             get {
                 return this.wIsTripField;
@@ -27086,6 +27121,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wLeaveRemarkField, value) != true)) {
                     this.wLeaveRemarkField = value;
                     this.RaisePropertyChanged("wLeaveRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLeaveRemark_IPad {
+            get {
+                return this.wLeaveRemark_IPadField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLeaveRemark_IPadField, value) != true)) {
+                    this.wLeaveRemark_IPadField = value;
+                    this.RaisePropertyChanged("wLeaveRemark_IPad");
                 }
             }
         }
