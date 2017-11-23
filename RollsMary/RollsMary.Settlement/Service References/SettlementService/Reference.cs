@@ -11760,6 +11760,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string pDepositorField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGUIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pIVRAuthByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11850,6 +11853,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.pDepositorField, value) != true)) {
                     this.pDepositorField = value;
                     this.RaisePropertyChanged("pDepositor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGUID {
+            get {
+                return this.pGUIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pGUIDField, value) != true)) {
+                    this.pGUIDField = value;
+                    this.RaisePropertyChanged("pGUID");
                 }
             }
         }

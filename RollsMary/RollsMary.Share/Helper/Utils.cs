@@ -1209,6 +1209,13 @@ namespace RollsMary.Share {
             return newImage;
         }
 
+        public static System.Drawing.Image GetImageFrmByte(byte[] bytes) {
+            System.Drawing.Image img;
+            using (MemoryStream ms = new MemoryStream(bytes)) {
+                img = System.Drawing.Image.FromStream(ms, true);
+            }
+            return img;
+        }
         public static byte[] ImageToByteArray(System.Drawing.Image imageIn) {
             MemoryStream ms = new MemoryStream();
             imageIn.Save(ms, System.Drawing.Imaging.ImageFormat.Jpeg);

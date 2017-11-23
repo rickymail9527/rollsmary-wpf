@@ -379,6 +379,7 @@
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
     <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
+    <Compile Include="Extend\OperateDb\GetOperateCustPhotoByDocumentResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranLstResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranSectionTempResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranDtl_ByCustomerListResult.cs" />
@@ -547,6 +548,7 @@
     <Compile Include="Extend\Telebet\GetCustomer_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSGroupSet_TelbResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSTel_ByUser_TelbResult.cs" />
+    <Compile Include="Extend\WebApiOperateDb\GetCustPhotoByDocumentResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateCapitalByMonthlyResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateWinLossCompResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateWinLossCustResult.cs" />
@@ -1918,6 +1920,8 @@
     <Compile Include="RequestModels\OperateDb\GetDocumentByCategoryTypeRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetDocumentByRowIDRt.cs" />
     <Compile Include="RequestModels\OperateDb\DeleteFacePhotoRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetIdentifyFaceListRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetOperateCustPhotoByDocumentRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranComp_ResendRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranDtlCapitalRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranLstRt.cs" />
@@ -1957,6 +1961,7 @@
     <Compile Include="RequestModels\OperateDb\GetOperateTranSeqSectionSiteRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetSMSOperateCustStatusRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetSMSOperateShareTelLstRt.cs" />
+    <Compile Include="RequestModels\OperateDb\SetOperateTranCustFaceRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetOperateTranSectionTempRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetOperateTranSectionRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranStaffRt.cs" />
@@ -2417,9 +2422,16 @@
     <Compile Include="RequestModels\Telebet\UpdateTelebetExtNoRt.cs" />
     <Compile Include="RequestModels\Telebet\WriteCustTelebetLogRt.cs" />
     <Compile Include="RequestModels\UpdateClient\CheckUpdateAppFileRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetCustBlackListRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetCustPhotoByDocumentRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetDetectFaceRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetIdentifyFaceListRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetCRMOperateOrForeignCountPeriod_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateRollingForCounterRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateTranDtlRowID_GetCardCodeRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetRowID_UpdateRollTranDtlOperateRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetShiftRollingAmt_GetOperationCounterBalAuditRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetValue_ByCodeKeyListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetValue_ByTableCodeKeyListRt.cs" />
@@ -2449,6 +2461,7 @@
     <Compile Include="RequestModels\WebApi\EMI_SetUsrChipTranRollBackRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentQRCodeRt.cs" />
     <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_GetOpsCustBlackListInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerWalletInfo_WebApiRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerByTelbCustId_WebApiRt.cs" />

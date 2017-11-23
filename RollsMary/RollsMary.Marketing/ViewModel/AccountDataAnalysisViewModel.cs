@@ -145,6 +145,8 @@ namespace RollsMary.Marketing.ViewModel {
 
         public AccountDataAnalysisViewModel(IMarketingRepository pRepository) {
             __repository = pRepository;
+
+            //LoginInfo.wUserRid = 1000002989;
         }
         #region "getter and setter"
         private bool __IsAchieveBusy;
@@ -899,7 +901,7 @@ namespace RollsMary.Marketing.ViewModel {
             get {
                 if (_UCMDAgentTripListVM == null) {
                     _UCMDAgentTripListVM = new UCMDAgentTripListViewModel() {
-
+                        VisSearchPanel = System.Windows.Visibility.Visible
                     };
                 }
                 return _UCMDAgentTripListVM;

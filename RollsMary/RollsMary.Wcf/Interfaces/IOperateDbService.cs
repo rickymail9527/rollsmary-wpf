@@ -363,5 +363,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTranComp_Resend")]
         GetOperateTranComp_ResendRp GetOperateTranComp_Resend(GetOperateTranComp_ResendRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOperateCustPhotoByDocument")]
+        GetOperateCustPhotoByDocumentRp GetOperateCustPhotoByDocument(GetOperateCustPhotoByDocumentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetOperateTranCustFace")]
+        ResponseModels.OnlyMsgRp SetOperateTranCustFace(SetOperateTranCustFaceRt pRt);
     }
 }

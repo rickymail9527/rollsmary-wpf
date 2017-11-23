@@ -189,6 +189,8 @@ namespace RollsMary.Operate.View.UserControls {
                         wCustNickName = CustomerDataFullLst.Where(q => q.RowID == value).FirstOrDefault().wNickName;
                     }
                 }
+
+                RaisePropertyChanged("wCustomerRID");
             }
         }
 
@@ -295,7 +297,7 @@ namespace RollsMary.Operate.View.UserControls {
         public UcPhotoViewModel UcPhotoVM {
             get {
                 if (__ucPhotoVM == null) {
-                    __ucPhotoVM = new UcPhotoViewModel("", FileCategory.CUSTOMER.ToString(), "mCustomer", null, FileType.ID.ToString(), false);
+                    __ucPhotoVM = new UcPhotoViewModel("", FileCategory.CUSTOMER.ToString(), "mCustomer", null, FileType.PHOTO.ToString(), false);
                     __ucPhotoVM.borderThickness = 0;
                     __ucPhotoVM.ucPhotoHeight = "100";
                     __ucPhotoVM.ucPhotoWidth = "100";

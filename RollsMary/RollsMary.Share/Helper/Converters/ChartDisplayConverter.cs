@@ -48,8 +48,12 @@ namespace RollsMary.Share.Helper.Converters {
                         return _xyBarDisplay.wToolTipLine1;
                     } else if (_param.EndsWith("wToolTipLine2")) {
                         return _xyBarDisplay.wToolTipLine2;
+                    } else if (_param.EndsWith("wShowShare")) {
+                        return _xyBarDisplay.wShowShare;
+                    } else if (_param.EndsWith("wShowMarketLevelType")) {
+                        return _xyBarDisplay.wShowMarketLevelType;
                     }
-                } else if(_param.StartsWith("ChartXYExtBar_wBarDesc")){
+                } else if (_param.StartsWith("ChartXYExtBar_wBarDesc")) {
                     string _v = value.ToString();
                 }
 

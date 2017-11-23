@@ -66,6 +66,7 @@ namespace RollsMary.Settlement.ViewModel {
                 _pRt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
                 _pRt.bNonceToken = "";
                 _pRt.pIsSettleCurExp = _pModel.IsSettleCurExp;
+                _pRt.pGUID = _pModel.TransferGuid;
 
                 SetSettleTranComplexRp _u = await __repository.SetSettleTranPaidAsync(_pRt);
                 if (_u.wRecordCount > 0) {

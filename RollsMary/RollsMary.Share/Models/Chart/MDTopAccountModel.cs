@@ -48,117 +48,119 @@
         /// </summary>
         public decimal TotalRollingOperate { get; set; }
         /// <summary>
-        /// 11.所有跟進戶口有到海外廳轉碼獨立戶口數量 
+        /// 11.所有跟進戶口已回M轉碼 (HKD)
+        /// </summary>
+        public decimal TotalRollingReturnM { get; set; }
+        /// <summary>
+        /// 12.所有跟進戶口有到海外廳轉碼獨立戶口數量 
         /// </summary>
 
         public int TotalOverSeaAgentCnt { get; set; }
         /// <summary>
-        /// 12.所有跟進戶口有出海外團獨立戶口數量 
+        /// 13.所有跟進戶口有出海外團獨立戶口數量 
         /// </summary>
 
         public int TotalForeignAgentCnt { get; set; }
         /// <summary>
-        /// 13.所有跟進戶口90天或以上沒有入場記錄戶口數量
+        /// 14.所有跟進戶口90天或以上沒有入場記錄戶口數量
         /// </summary>
 
         public int FlowAwayAgentCnt { get; set; }
         /// <summary>
-        /// 14.所有跟進戶口有批額的戶口總轉碼數除以總批額數 
+        /// 15.所有跟進戶口有批額的戶口總轉碼數除以總批額數 
         /// </summary>
         public decimal tmpRollingMultiple { get; set; }
 
         /// <summary>
-        /// 15.所有跟進戶口本月首次進行[A數]/[B數]/[電投]/[營運]/[人民幣數]的獨立戶口數量
+        /// 16.所有跟進戶口本月首次進行[A數]/[B數]/[電投]/[營運]/[人民幣數]的獨立戶口數量
         /// </summary>
         public int FirstUseProdAgentCnt { get; set; }
 
         /// <summary>
-        /// 16.所有跟進戶口本月總轉碼 (A數+B數+營運+海外團) (HKD)
+        /// 17.所有跟進戶口本月總轉碼 (A數+B數+營運+海外團) (HKD)
         /// </summary>
         public decimal TotalAchieve { get; set; }
 
         /// <summary>
-        /// 17.所有跟進戶口場面入場(客人)入場次數
+        /// 18.所有跟進戶口場面入場(客人)入場次數
         /// </summary>
         public int PlaceInAgentCustCnt { get; set; }
 
         /// <summary>
-        /// 18.所有跟進戶口場面入場獨立戶口數量 
+        /// 19.所有跟進戶口場面入場獨立戶口數量 
         /// </summary>
         public int PlaceInAgentCnt { get; set; }
 
         /// <summary>
-        /// 19.所有跟進戶口場面入場獨立戶口數量除以所有跟進戶口% 
+        /// 20.所有跟進戶口場面入場獨立戶口數量除以所有跟進戶口% 
         /// </summary>
         public int PlaceInRate { get; set; }
 
         /// <summary>
-        /// 20.所有跟進戶口CRM 接觸記錄 (包括入場接獨, 約見, 應酬, 致電, 飯局, 數碼通訊) 次數 
+        /// 21.所有跟進戶口CRM 接觸記錄 (包括入場接獨, 約見, 應酬, 致電, 飯局, 數碼通訊) 次數 
         /// </summary>
         public int tmpCRMContactCnt { get; set; }
         /// <summary>
-        /// 21.所大跟進戶口本月未進行CRM接觸的獨立戶口數量 
+        /// 22.所大跟進戶口本月未進行CRM接觸的獨立戶口數量 
         /// </summary>
         public int tmpCRMUnContactAgentCnt { get; set; }
 
         /// <summary>
-        /// 22.所有跟進戶口CRM未處理的需求個案
+        /// 23.所有跟進戶口CRM未處理的需求個案
         /// </summary>
         public int tmpCRMUnHanderDemandCnt { get; set; }
         /// <summary>
-        /// 23.所有跟進戶口CRM未處理的投訴個案
+        /// 24.所有跟進戶口CRM未處理的投訴個案
         /// </summary>
         public int tmpCRMUnHanderComplaintCnt { get; set; }
         /// <summary>
-        /// 24.所有跟進戶口總M大數 (HKD)
+        /// 25.所有跟進戶口總M大數 (HKD)
         /// </summary>
         public decimal tmpTotalAgentMarker { get; set; }
 
 
         /// <summary>
-        /// 25.所有跟進戶口總過期M大數 (HKD)
+        /// 26.所有跟進戶口總過期M大數 (HKD)
         /// </summary>
         public decimal tmpTotalAgentMarkerExpired { get; set; }
         /// <summary>
-        /// 26.所有跟進戶口總M大數除以總批額%
-
+        /// 27.所有跟進戶口總M大數除以總批額%
         /// </summary>
-
         public decimal tmpTotalAgentMarkerRate { get; set; }
 
 
         /// <summary>
-        /// 27.總批額
+        /// 28.總批額
         /// </summary>
         public decimal TotalCreditAmtHKD { get; set; }
 
         /// <summary>
-        /// 28.目標M轉碼
+        /// 29.目標M轉碼
         /// </summary>
         public decimal TargetRollingMarker { get; set; }
 
         /// <summary>
-        /// 29.目標現金轉碼
+        /// 30.目標現金轉碼
         /// </summary>
         public decimal TargetRollingCash { get; set; }
 
         /// <summary>
-        /// 30.目標營運轉碼
+        /// 31.目標營運轉碼
         /// </summary>
         public decimal TargetRollingOperate { get; set; }
 
         /// <summary>
-        /// 31.目標人民幣轉碼
+        /// 32.目標人民幣轉碼
         /// </summary>
         public decimal TargetRollingCNY { get; set; }
 
         /// <summary>
-        /// 32.身份
+        /// 33.身份
         /// </summary>
         public string Role { get; set; }
 
         /// <summary>
-        /// 33.達標率
+        /// 34.達標率
         /// </summary>
 
         public decimal GoalPercent { get; set; }

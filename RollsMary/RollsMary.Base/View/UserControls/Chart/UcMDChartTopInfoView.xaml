@@ -479,17 +479,11 @@
                             VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingReturnM}" />
-                                <Ellipse
-                                    Width="8"
-                                    Height="8"
-                                    VerticalAlignment="Top"
-                                    Fill="Red" />
                             </StackPanel>
-                            <!--  sample  -->
                             <TextBlock
                                 Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                Text="{Binding TopAccountData.TotalRollingOperate, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"
-                                ToolTip="{Binding TargetRollingOperateTips}">
+                                Text="{Binding TopAccountData.TotalRollingReturnM, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"
+                                ToolTip="{Binding TargetRollingReturnMTips}">
                                 <TextBlock.Resources>
                                     <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
                                         <Setter Property="BorderBrush" Value="#6daded" />
