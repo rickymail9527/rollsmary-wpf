@@ -1132,6 +1132,7 @@ namespace RollsMary.CreditControl.ViewModel {
                 pSolutionExpDateTo = __spvm.UcDateTimePeriod3VM.wToDate,
 
                 pBadDebtOnly = (__spvm.wCheckBox13 ?? "").FirstOrDefault(),
+                pInterestOnly = Char.Parse(__spvm.UcList8VM.SelectedItem.Key),
                 pFreezeOnly = (__spvm.wCheckBox14 ?? "").FirstOrDefault(),
                 pShowALL = (__spvm.wCheckBox12 ?? "").FirstOrDefault(),
                 pCheckPlan = (!string.IsNullOrEmpty(__spvm.wCheckBox7) && !string.IsNullOrEmpty(__spvm.wCheckBox6)) ? ((__spvm.wCheckBox6.First() == 'Y' && __spvm.wCheckBox7.First() == 'N') ? 'Y' : (__spvm.wCheckBox6.First() == 'N' && __spvm.wCheckBox7.First() == 'Y') ? 'N' : 'A') : 'A',
@@ -1145,11 +1146,12 @@ namespace RollsMary.CreditControl.ViewModel {
                 pGroup = (__spvm.wCheckBox2 ?? "").FirstOrDefault(),
                 pCreditFull = (__spvm.wCheckBox8 ?? "").FirstOrDefault(),
                 pFirstCreditMarkerExpire = (__spvm.wCheckBox9 ?? "").FirstOrDefault(),
+                pWithoutFreezeAmt = (__spvm.wCheckBox19 ?? "").FirstOrDefault(),
                 pHoldComm = Char.Parse(__spvm.UcList3VM.SelectedItem.Key),
                 pDayMissingContactFm = __spvm.UcIntRangeVM8.wFmInt ?? 0,
                 pDayMissingContactTo = __spvm.UcIntRangeVM8.wToInt ?? 0,
                 pSuccessFm = __spvm.UcIntRangeVM9.wFmInt ?? -1,
-                pSuccessTo = __spvm.UcIntRangeVM2.wToInt ?? -1,
+                pSuccessTo = __spvm.UcIntRangeVM9.wToInt ?? -1,
                 pLineGrp = LoginInfo.wLineGrp//2017-05-18 R#30577 加上wLineGrp處理
             });
 
