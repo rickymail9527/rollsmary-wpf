@@ -996,6 +996,33 @@ namespace RollsMary.Operate.Service {
             return _rp;
         }
 
+        public async Task<GetOperateCustPhotoByDocumentRp> GetOperateCustPhotoByDocument(GetOperateCustPhotoByDocumentRt pRt) {
+            GetOperateCustPhotoByDocumentRp _rp = new GetOperateCustPhotoByDocumentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetOperateCustPhotoByDocumentAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<OnlyMsgRp> SetOperateTranCustFace(SetOperateTranCustFaceRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetOperateTranCustFaceAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+
         #region 調用WS_OP Service
         public async Task<GetRouteListRp> GetRouteList(GetRouteListRt pRt) {
             GetRouteListRp _rtn = new GetRouteListRp();

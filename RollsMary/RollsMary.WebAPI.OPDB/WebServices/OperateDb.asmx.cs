@@ -192,5 +192,21 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
             List<GetRptOperateCust_TopAnalysisResult> _rtnList = _webApiInfo.OPDB_GetRptOperateCust_TopAnalysis(pRt);
             return _rtnList;
         }
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<Share.Models.OpCustBlackListModel> GetCustBlackList(GetCustBlackListRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            List<Share.Models.OpCustBlackListModel> _rtnList = _webApiInfo.GetCustBlackList(pRt, ref pMsg);
+            return _rtnList;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OPAPI_GetOpsCustBlackList_BetTranResult> OPAPI_GetOpsCustBlackList_BetTran(OPAPI_GetOpsCustBlackList_BetTranRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            List<OPAPI_GetOpsCustBlackList_BetTranResult> _rtnList = _webApiInfo.OPAPI_GetOpsCustBlackList_BetTran(pRt, ref pMsg);
+            return _rtnList;
+        }
+
     }
 }
