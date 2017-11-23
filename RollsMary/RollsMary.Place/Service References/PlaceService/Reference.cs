@@ -9462,6 +9462,39 @@ namespace RollsMary.Place.PlaceService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFollowTeamMember_ByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Place")]
+    [System.SerializableAttribute()]
+    public partial class GetFollowTeamMember_ByAgentCodeInRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeptCodeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDeptCode {
+            get {
+                return this.pDeptCodeField;
+            }
+            set {
+                this.pDeptCodeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCustWinLossTranByCompRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
     [System.SerializableAttribute()]
     public partial class GetCustWinLossTranByCompRp : RollsMary.Base.BaseService.BaseListRp {
@@ -30703,6 +30736,215 @@ namespace RollsMary.Place.PlaceService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFollowTeamMember_ByAgentCodeInRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
+    [System.SerializableAttribute()]
+    public partial class GetFollowTeamMember_ByAgentCodeInRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFollowTeamMember_ByAgentCodeInResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.PlaceContext")]
+    [System.SerializableAttribute()]
+    public partial class GetFollowTeamMember_ByAgentCodeInResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wAgentFollowDtlRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wAgentFollowRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsMainInChargeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wTeamMemberRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTeamNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wTeamRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUsrCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUsrRidField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wAgentFollowDtlRid {
+            get {
+                return this.wAgentFollowDtlRidField;
+            }
+            set {
+                if ((this.wAgentFollowDtlRidField.Equals(value) != true)) {
+                    this.wAgentFollowDtlRidField = value;
+                    this.RaisePropertyChanged("wAgentFollowDtlRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wAgentFollowRid {
+            get {
+                return this.wAgentFollowRidField;
+            }
+            set {
+                if ((this.wAgentFollowRidField.Equals(value) != true)) {
+                    this.wAgentFollowRidField = value;
+                    this.RaisePropertyChanged("wAgentFollowRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCName {
+            get {
+                return this.wDeptCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCNameField, value) != true)) {
+                    this.wDeptCNameField = value;
+                    this.RaisePropertyChanged("wDeptCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsMainInCharge {
+            get {
+                return this.wIsMainInChargeField;
+            }
+            set {
+                if ((this.wIsMainInChargeField.Equals(value) != true)) {
+                    this.wIsMainInChargeField = value;
+                    this.RaisePropertyChanged("wIsMainInCharge");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRole {
+            get {
+                return this.wRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRoleField, value) != true)) {
+                    this.wRoleField = value;
+                    this.RaisePropertyChanged("wRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wTeamMemberRid {
+            get {
+                return this.wTeamMemberRidField;
+            }
+            set {
+                if ((this.wTeamMemberRidField.Equals(value) != true)) {
+                    this.wTeamMemberRidField = value;
+                    this.RaisePropertyChanged("wTeamMemberRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTeamName {
+            get {
+                return this.wTeamNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTeamNameField, value) != true)) {
+                    this.wTeamNameField = value;
+                    this.RaisePropertyChanged("wTeamName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wTeamRid {
+            get {
+                return this.wTeamRidField;
+            }
+            set {
+                if ((this.wTeamRidField.Equals(value) != true)) {
+                    this.wTeamRidField = value;
+                    this.RaisePropertyChanged("wTeamRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUsrCName {
+            get {
+                return this.wUsrCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUsrCNameField, value) != true)) {
+                    this.wUsrCNameField = value;
+                    this.RaisePropertyChanged("wUsrCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUsrRid {
+            get {
+                return this.wUsrRidField;
+            }
+            set {
+                if ((this.wUsrRidField.Equals(value) != true)) {
+                    this.wUsrRidField = value;
+                    this.RaisePropertyChanged("wUsrRid");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Place.PlaceService.SetSMSTableRollRt))]
@@ -31643,6 +31885,12 @@ namespace RollsMary.Place.PlaceService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetCustWinLossTranLog", ReplyAction="http://tempuri.org/IPlaceService/GetCustWinLossTranLogResponse")]
         System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetCustWinLossTranLogRp> GetCustWinLossTranLogAsync(RollsMary.Place.PlaceService.GetCustWinLossTranLogRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetFollowTeamMember_ByAgentCodeIn", ReplyAction="http://tempuri.org/IPlaceService/GetFollowTeamMember_ByAgentCodeInResponse")]
+        RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInRp GetFollowTeamMember_ByAgentCodeIn(RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetFollowTeamMember_ByAgentCodeIn", ReplyAction="http://tempuri.org/IPlaceService/GetFollowTeamMember_ByAgentCodeInResponse")]
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeInAsync(RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInRt pRt);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -32498,6 +32746,14 @@ namespace RollsMary.Place.PlaceService {
         
         public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetCustWinLossTranLogRp> GetCustWinLossTranLogAsync(RollsMary.Place.PlaceService.GetCustWinLossTranLogRt pRt) {
             return base.Channel.GetCustWinLossTranLogAsync(pRt);
+        }
+        
+        public RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInRp GetFollowTeamMember_ByAgentCodeIn(RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInRt pRt) {
+            return base.Channel.GetFollowTeamMember_ByAgentCodeIn(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeInAsync(RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInRt pRt) {
+            return base.Channel.GetFollowTeamMember_ByAgentCodeInAsync(pRt);
         }
     }
 }

@@ -922,7 +922,16 @@
 
 
                                                                     <Ellipse Grid.Column="7" Grid.Row="0" Height="35" Width="35" Margin="5,0,0,0" StrokeThickness="2">
-                                                                        <Ellipse.Stroke>
+                                                                    <i:Interaction.Triggers>
+
+                                                                        <i:EventTrigger EventName="MouseEnter">
+
+                                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowAgentPhotoCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"   CommandParameter="{Binding}"/>
+
+                                                                        </i:EventTrigger>
+
+                                                                    </i:Interaction.Triggers>
+                                                                    <Ellipse.Stroke>
                                                                         <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
                                                                         </Ellipse.Stroke>
                                                                         <Ellipse.Fill>
@@ -931,13 +940,48 @@
                                                                             
                                                                         </Ellipse.Fill>
                                                                         <Ellipse.ToolTip>
-                                                                            <Grid>
-                                                                                <Image Source="{Binding GetRollTranInForPlaceByCageV2Data.wPhotoImage}"/>
-                                                                            </Grid>
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <Image Source="{Binding GetRollTranInForPlaceByCageV2Data.wPhotoImage}" VerticalAlignment="Center"/>
+
+                                                                            <b:ListViewEx ItemsSource="{Binding GetRollTranInForPlaceByCageV2Data.GetFollowTeamMember_ByAgentCodeInLst}"  ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}" Margin="5,0,0,0">
+
+                                                                                <b:ListViewEx.View>
+                                                                                    <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
+                                                                                        <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtDept}" DisplayMemberBinding="{Binding wDeptCName}"/>
+                                                                                        <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtCRMTeam}" DisplayMemberBinding="{Binding wTeamName}"/>
+                                                                                        <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtCRMTeamMembers}" DisplayMemberBinding="{Binding wUsrCName}"/>
+
+                                                                                        <GridViewColumn Header="{x:Static lang:Lang.txtMainInCharge}" >
+                                                                                            <GridViewColumn.CellTemplate>
+                                                                                                <DataTemplate>
+                                                                                                    <TextBlock>
+                                                                                                        <TextBlock.Style>
+                                                                                                            <Style TargetType="TextBlock">
+                                                                                                                <Style.Triggers>
+                                                                                                                    <DataTrigger Binding="{Binding wIsMainInCharge}" Value="Y">
+                                                                                                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtMainInCharge}" />
+                                                                                                                    </DataTrigger>
+                                                                                                                    <DataTrigger Binding="{Binding wIsMainInCharge}" Value="N">
+                                                                                                                        <Setter Property="Text" Value="" />
+                                                                                                                    </DataTrigger>
+                                                                                                                </Style.Triggers>
+                                                                                                            </Style>
+                                                                                                        </TextBlock.Style>
+                                                                                                    </TextBlock>
+
+                                                                                                </DataTemplate>
+                                                                                            </GridViewColumn.CellTemplate>
+                                                                                        </GridViewColumn>
+                                                                                    </GridView>
+                                                                                </b:ListViewEx.View>
+                                                                            </b:ListViewEx>
+
+                                                                        </StackPanel>
                                                                         </Ellipse.ToolTip>
                                                                     </Ellipse>
 
-                                                                    <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Top" Margin="20,0,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wIsMDAgent, Converter={StaticResource BoolToVisibilityConverter}}" Width="25">
+                                                                    <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Top" Margin="40,0,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wIsMDAgent, Converter={StaticResource BoolToVisibilityConverter}}" Width="25">
+                                                                       
                                                                         <Border.Background>
                                                                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                                                 <GradientStop Offset="0.5" Color="#f5a623" />
@@ -947,14 +991,16 @@
                                                                     </Border>
 
 
-                                                                <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Center" Margin="20,20,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}" Width="25">
+                                                                <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Center" Margin="40,20,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}" Width="25">
+                                                                        
                                                                         <Border.Background>
                                                                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                                             <GradientStop Offset="0.5" Color="#682626" />
                                                                             </LinearGradientBrush>
                                                                         </Border.Background>
                                                                     <TextBlock Text="{x:Static lang:Lang.txtMDBossTips}" Foreground="White"  FontSize="12" />
-                                                                    </Border>
+
+                                                                </Border>
 
 
                                                                 

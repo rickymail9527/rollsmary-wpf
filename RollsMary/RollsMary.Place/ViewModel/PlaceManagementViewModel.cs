@@ -443,6 +443,17 @@ namespace RollsMary.Place.ViewModel {
                 return __ShowMDBossCommand;
             }
         }
+        private RelayCommand<object> __ShowAgentPhotoCommand;
+
+        public RelayCommand<object> ShowAgentPhotoCommand {
+            get {
+                if (__ShowAgentPhotoCommand == null) {
+                    __ShowAgentPhotoCommand = new RelayCommand<object>((param) => OnShowAgentPhotoCommand(param));
+                }
+                return __ShowAgentPhotoCommand;
+            }
+        }
+
 
         public override void Run_ExportCommand() {
             OnExportCommand();
@@ -1734,8 +1745,33 @@ namespace RollsMary.Place.ViewModel {
 
                     ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = defaultImage.Source as BitmapImage;
                 }
+
             }
         }
+
+        private async void OnShowAgentPhotoCommand(object pData) {
+
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                   new Uri(
+                       "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+
+            if (((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.GetFollowTeamMember_ByAgentCodeInLst == null) {
+
+                GetFollowTeamMember_ByAgentCodeInRp _u = await __repository.GetFollowTeamMember_ByAgentCodeIn(new GetFollowTeamMember_ByAgentCodeInRt {
+                    pAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn,
+                    pDeptCode = "DEVELOP"
+                });
+                if (_u.wRecordCount > 0) {
+                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.GetFollowTeamMember_ByAgentCodeInLst = _u.wLst.ToList();
+                } else {
+                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.GetFollowTeamMember_ByAgentCodeInLst = new List<GetFollowTeamMember_ByAgentCodeInResult>();
+                }
+
+            }
+        }
+
 
         private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
             IsBusy = true;
