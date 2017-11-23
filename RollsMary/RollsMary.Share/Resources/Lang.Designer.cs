@@ -10069,6 +10069,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 輸贏數(億).
+        /// </summary>
+        public static string global_txtWinLoss100M {
+            get {
+                return ResourceManager.GetString("global_txtWinLoss100M", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 輸贏數(萬).
         /// </summary>
         public static string global_txtWinLoss10k {
@@ -59814,11 +59823,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A數 轉碼(億).
+        /// </summary>
+        public static string wCRM_A_RollingAmt100M {
+            get {
+                return ResourceManager.GetString("wCRM_A_RollingAmt100M", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to B數 轉碼(萬).
         /// </summary>
         public static string wCRM_B_RollingAmt {
             get {
                 return ResourceManager.GetString("wCRM_B_RollingAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to B數 轉碼(億).
+        /// </summary>
+        public static string wCRM_B_RollingAmt100M {
+            get {
+                return ResourceManager.GetString("wCRM_B_RollingAmt100M", resourceCulture);
             }
         }
         
@@ -59832,6 +59859,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 人民幣 轉碼(億).
+        /// </summary>
+        public static string wCRM_C_RollingAmt100M {
+            get {
+                return ResourceManager.GetString("wCRM_C_RollingAmt100M", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 營運 轉碼(萬).
         /// </summary>
         public static string wCRM_O_RollingAmt {
@@ -59841,11 +59877,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 營運 轉碼(億).
+        /// </summary>
+        public static string wCRM_O_RollingAmt100M {
+            get {
+                return ResourceManager.GetString("wCRM_O_RollingAmt100M", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 電投 轉碼(萬).
         /// </summary>
         public static string wCRM_T_RollingAmt {
             get {
                 return ResourceManager.GetString("wCRM_T_RollingAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 電投 轉碼(億).
+        /// </summary>
+        public static string wCRM_T_RollingAmt100M {
+            get {
+                return ResourceManager.GetString("wCRM_T_RollingAmt100M", resourceCulture);
             }
         }
         
