@@ -67,7 +67,7 @@
 
                         <GridViewColumn DisplayMemberBinding="{Binding  wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE} }" 
                                                     Header="{x:Static lang:Lang.global_txtCurDateTime}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" 
                                                     Header="{x:Static lang:Lang.wCompNo}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" 
                                                     Header="{x:Static lang:Lang.txtCustomerCode}"/>

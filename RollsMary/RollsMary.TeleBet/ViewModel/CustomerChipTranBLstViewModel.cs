@@ -158,6 +158,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 pRt.pType = "";
                 pRt.pLineGrp = LoginInfo.wLineGrp;
                 pRt.pCompNo = _spvm.UcCompanyVM.wCompNo;
+                pRt.pCageCodeIn = _spvm.UcCompanyVM.wCageCodeIn;
                 pRt.pCustomerRowID = _spvm.UcCustomerIDVM.wCustomerID;
                 pRt.pCompLocation = _spvm.UcCompanyVM.wLocation;
                 pRt.pCompLocationGrp = _spvm.UcCompanyVM.SelectedLocation == null ? LoginInfo.wCompLocationGrp : _spvm.UcCompanyVM.SelectedLocation.wLocationGrp;
