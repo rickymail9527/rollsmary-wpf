@@ -6,6 +6,7 @@ namespace RollsMary.Data.DataContext.PlaceContext {
         private string _wSeatStr = "";
         private string _wWinLossTxtColor = "Black";
         private string _wTravelStatusStr = "";
+        private bool _wIsRollTranKey = false;
 
 
         [DataMember]
@@ -40,7 +41,7 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             set { _wWinLossTxtColor = value; }
         }
 
-
+        [DataMember]
         public string wTravelStatusStr {
             get {
 
@@ -52,6 +53,17 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             set { _wTravelStatusStr = value; }
         }
 
+        [DataMember]
+        public bool wIsRollTranKey {
+            get {
+                if (wCapitalRemark_IPad != "" && wCapitalRemark_IPad != wCapitalRemark)
+                    _wIsRollTranKey = true;
 
+                return _wIsRollTranKey;
+            }
+            set { _wIsRollTranKey = value; }
+
+
+        }
     }
 }

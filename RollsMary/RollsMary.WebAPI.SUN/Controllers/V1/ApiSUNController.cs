@@ -3788,6 +3788,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<DataSet_WinLossDtl> _DataSet_WinLossDtl = new List<DataSet_WinLossDtl>();
             List<DataSet_CreditPreset> _DataSet_CreditPreset = new List<DataSet_CreditPreset>();
             List<DataSet_MDLabel> _DataSet_MDLabel = new List<DataSet_MDLabel>();
+            List<DataSet_RelationAccount> _DataSet_RelationAccount = new List<DataSet_RelationAccount>();
 
             string _agentCode = "";
             bool _isValid = true;
@@ -3833,8 +3834,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wAgentCode = _agentCode,
                                 wAgentCode_Old = _m.wAgentCode_Old,
                                 wCName = _m.wCName,
+                                wNickName = _m.wNickName,
                                 wProvince = _m.wProvince,
-                                wAgentType = Share.Global.OptionLst.AgentGamblersOptLst.Options.Where(k => k.Key == _m.wAgentType).Select(k => k.Title).FirstOrDefault() ?? "",
+                                wAgentType = AgentGamblersOptLst.Options.Where(k => k.Key == _m.wAgentType).Select(k => k.Title).FirstOrDefault() ?? "",
+                                wAgentIdentity = AgentIdentityDtlLst.Options.Where(w => w.Key == _m.wAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "",
                                 wTeamFollow = _m.wTeamFollow,
                                 wCreateDate = _m.wCreateDate,
                                 wBAmount = _m.wBAmount ?? 0,
@@ -3868,9 +3871,32 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wUplvlAgentLevel = _m.wUplvlAgentLevel ?? 0,
                                 wAgentPhoto = wAgentPhoto,
                                 wHiddenBoss = _m.wMDBossName,
+                                wHiddenNickName = _m.wMDBossNickName,
                                 wHiddenBossPhoto = wBossPhoto,
                                 wMDBossBirthDate = _m.wMDBossBirthDate,
-                                wMDBossAge = _m.wMDBossAge
+                                wMDBossAge = _m.wMDBossAge,
+                                wUplvlAgentIdentity = _m.wUplvlAgentIdentity,
+                                wUplvlAgentNickName = _m.wUplvlAgentNickName,
+                                wUplvlMDBossCName = _m.wUplvlMDBossCName,
+                                wUplvlMDBossNickName = _m.wUplvlMDBossNickName,
+                                wIOUContractNo = _m.wIOUContractNo
+                            });
+                        }
+                    }
+
+                    //_DataSet_RelatedAccount
+
+                    List<GetAgentRelationResult> _relationLst = _webApiInfo.GetAgentRelation(new GetAgentRelationRt { pAgentCodeIn = _rt.agent_codein, pOtherAgent = 'N' }, ref __errMsg);
+                    if (_relationLst != null) {
+                        foreach (GetAgentRelationResult _m in _relationLst) {
+                            _DataSet_RelationAccount.Add(new DataSet_RelationAccount {
+                                wCName = _m.wCName,
+                                wNickName = _m.wNickName,
+                                wRealtion = _m.wRelation,
+                                wAgentCode_Display = _m.wAgentCode_Display,
+                                wMDBossCName = _m.wMDBossCName,
+                                wMDBossNickName = _m.wNickName
+
                             });
                         }
                     }
@@ -3953,6 +3979,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn.DataSet_WinLossDtl = _DataSet_WinLossDtl;
                     _rtn.DataSet_CreditPreset = _DataSet_CreditPreset;
                     _rtn.DataSet_MDLabel = _DataSet_MDLabel;
+                    _rtn.DataSet_RelatedAccount = _DataSet_RelationAccount;
+
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
                 }
@@ -3962,6 +3990,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return _rtn;
         }
+
+
 
 
 

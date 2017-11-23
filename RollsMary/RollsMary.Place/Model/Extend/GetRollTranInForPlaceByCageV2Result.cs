@@ -1,4 +1,5 @@
-﻿using System.Windows.Media.Imaging;
+﻿using System.Collections.Generic;
+using System.Windows.Media.Imaging;
 
 namespace RollsMary.Place.PlaceService {
     public partial class GetRollTranInForPlaceByCageV2Result {
@@ -92,6 +93,18 @@ namespace RollsMary.Place.PlaceService {
                 return _rtn;
             }
             set { }
+        }
+
+        private List<GetFollowTeamMember_ByAgentCodeInResult> _GetFollowTeamMember_ByAgentCodeInLst;
+        public List<GetFollowTeamMember_ByAgentCodeInResult> GetFollowTeamMember_ByAgentCodeInLst {
+            get {
+
+                return _GetFollowTeamMember_ByAgentCodeInLst;
+            }
+            set {
+                _GetFollowTeamMember_ByAgentCodeInLst = value;
+
+            }
         }
 
 

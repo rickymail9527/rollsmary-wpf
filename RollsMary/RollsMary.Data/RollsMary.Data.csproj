@@ -1918,6 +1918,7 @@
     <Compile Include="RequestModels\OpCentralDb\WriteErrorLogRt.cs" />
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
+    <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetCustPhotoByDocumentRt.cs" />

@@ -4228,7 +4228,7 @@
     <value>警察開路</value>
   </data>
   <data name="SMS_CRM_PICKUPDROPOFFBOOKING" xml:space="preserve">
-    <value>接機或送機-服務</value>
+    <value>機場貴賓服務</value>
   </data>
   <data name="SMS_CRM_PRIVATEPLANEBOOKING" xml:space="preserve">
     <value>私人飛機</value>
@@ -10121,6 +10121,9 @@
   </data>
   <data name="txtRole_VP_Team" xml:space="preserve">
     <value>VP</value>
+  </data>
+  <data name="txtRole_Manager_Team" xml:space="preserve">
+    <value>Manager</value>
   </data>
   <data name="txtRoll" xml:space="preserve">
     <value>轉碼</value>
@@ -21325,7 +21328,7 @@
     <value>月結前調整報表</value>
   </data>
   <data name="SMS_CRM_PICKUPDROPOFFBOOKING_REFUND" xml:space="preserve">
-    <value>接機或送機-服務 - 取消</value>
+    <value>機場貴賓服務 - 取消</value>
   </data>
   <data name="SMS_CRM_VISABOOKING_REFUND" xml:space="preserve">
     <value>簽證-服務 - 退費</value>
@@ -24006,7 +24009,6 @@
   <data name="txtTableAmt_IPad" xml:space="preserve">
     <value>iPad枱面數</value>
   </data>
-  
   <data name="txtSMSAGENTFOLLOWUPD_NEW" xml:space="preserve">
     <value>新指派</value>
   </data>
@@ -24078,5 +24080,23 @@
   </data>
   <data name="txtAgentCodeTemplateExample" xml:space="preserve">
     <value>AA1/ 001組1/ (AA)001組1</value>
+  </data>
+  <data name="typePLACEV2MEETUP_Core" xml:space="preserve">
+    <value>接觸</value>
+  </data>
+  <data name="typePLACEV2TRAVEL_Core" xml:space="preserve">
+    <value>旅程</value>
+  </data>
+  <data name="txtLeaveTimeWarning" xml:space="preserve">
+    <value>離場只可選現在的時間或之前</value>
+  </data>
+  <data name="SMS_SHAREROLLING_MACAU" xml:space="preserve">
+    <value>轉碼日結(澳門股東)</value>
+  </data>
+  <data name="SMS_SHAREROLLING_MANILA" xml:space="preserve">
+    <value>轉碼日結(菲律賓股東)</value>
+  </data>
+  <data name="SMS_SHAREROLLING_MIX" xml:space="preserve">
+    <value>轉碼日結(雙重股東)</value>
   </data>
 </root>

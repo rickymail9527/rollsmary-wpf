@@ -1460,7 +1460,17 @@ namespace RollsMary.Place.Service {
         }
 
 
-
+        public async Task<GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt) {
+            GetFollowTeamMember_ByAgentCodeInRp _rtn = new GetFollowTeamMember_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetFollowTeamMember_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
 
     }

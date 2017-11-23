@@ -32,5 +32,8 @@ namespace RollsMary.Data.RequestModels.Place {
         [DataMember]
         public string pStatus { get; set; }
 
+
+
+
     }
 }

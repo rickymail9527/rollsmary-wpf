@@ -148,7 +148,14 @@ namespace RollsMary.Place.ViewModel {
         #region private functions
 
         private async void SaveData() {
-            SetPlaceQuitRollTranRp _rp = await __repository.SetPlaceQuitRollTran(RollTranData.wTranNo, WinLoseAmt, this.UpdateUserRid);
+            //SetPlaceQuitRollTranRp _rp = await __repository.SetPlaceQuitRollTran(RollTranData.wTranNo, WinLoseAmt, this.UpdateUserRid);
+            SetPlaceQuitRollTranRp _rp = new SetPlaceQuitRollTranRp();
+            if (ParamIn.bData is GetRollTranInForPlaceByCageV2Result) {
+                _rp = await __repository.SetPlaceQuitRollTran(RollTranDataV2.wTranNo, WinLoseAmt, this.UpdateUserRid);
+            } else {
+                _rp = await __repository.SetPlaceQuitRollTran(RollTranData.wTranNo, WinLoseAmt, this.UpdateUserRid);
+            }
+
             if (_rp.msg == "" || _rp.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 base.Run_CloseCommand();

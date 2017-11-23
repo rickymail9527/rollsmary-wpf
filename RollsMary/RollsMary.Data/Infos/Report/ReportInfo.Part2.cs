@@ -1138,6 +1138,19 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetAgentRelationResult> GetAgentRelation(string pAgentCodeIn, char? pOtherAgent) {
+            List<GetAgentRelationResult> _rtnList = new List<GetAgentRelationResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentRelation(pAgentCodeIn, pOtherAgent).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentRelation", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         public List<GetAgentCredit_AgentCodeIn_V2Result> GetAgentCreditV2(string pAgentCodeIn) {
             List<GetAgentCredit_AgentCodeIn_V2Result> _rtnList = new List<GetAgentCredit_AgentCodeIn_V2Result>();
             try {
@@ -1198,6 +1211,19 @@ namespace RollsMary.Data.Infos {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetAgentContactDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetAgentPointExpResult> GetAgentPointExp(string pAgentCodeIn, string pYearMth, string pLineGrp) {
+            List<GetAgentPointExpResult> _rtnList = new List<GetAgentPointExpResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentPointExp(pAgentCodeIn, pYearMth, pLineGrp).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentPointExp", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;

@@ -8341,6 +8341,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
+        
         public int LIMO_SetProcessLimoOrder(LIMO_SetProcessLimoOrderRt pRt, ref string pMsg) {
             int? _errCode = -1;
             int _rtn = 0;
@@ -8477,6 +8478,22 @@ namespace RollsMary.Data.Infos.WebApi {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetRptMDLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        //10.2  MD Win Loss V2     MD  殺數報表 V2  (Data Set MD Agent Relation)
+        public List<GetAgentRelationResult> GetAgentRelation(GetAgentRelationRt pRt, ref string pMsg) {
+            List<GetAgentRelationResult> _rtnList = new List<GetAgentRelationResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnList = _dc.GetAgentRelation(pRt.pAgentCodeIn, pRt.pOtherAgent).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentRelation", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;

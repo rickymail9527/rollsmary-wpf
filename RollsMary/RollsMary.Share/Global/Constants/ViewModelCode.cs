@@ -57,6 +57,8 @@
         public const string POP_CUSTOMERINFO = "POP_CUSTOMERINFO";
         public const string PLACE_FOLLOWSTAFF = "PLACE_FOLLOWSTAFF";
         public const string PLACE_MDCONTACTNOTES = "PLACE_MDCONTACTNOTES";
+        public const string PLACEV2MEETUP = "PLACEV2MEETUP";
+        public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
 
         public const string AGENTCONTACTLST = "AGENTCONTACTLST";
         public const string AGENTCONTACTDTL = "AGENTCONTACTDTL";

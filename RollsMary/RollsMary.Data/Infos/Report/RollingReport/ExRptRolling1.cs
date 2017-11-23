@@ -79,8 +79,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pIsSpecialCashAcc"] is string) pIsSpecialCashAcc = __valCollect["pIsSpecialCashAcc"].ToString();
             if (__valCollect["pIsSpecialMAcc"] is string) pIsSpecialMAcc = __valCollect["pIsSpecialMAcc"].ToString();
 
-            if (string.IsNullOrEmpty(pLocation)) {
-                pLocation = "macau";
+            if (pLocation == null) {
+                pLocation = "";
             }
 
             pRtnCur = pRtnCur == "Y" ? "HKD" : "";

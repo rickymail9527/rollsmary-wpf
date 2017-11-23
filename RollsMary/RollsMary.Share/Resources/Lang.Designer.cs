@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -13714,7 +13714,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 接機或送機-服務.
+        ///   Looks up a localized string similar to 機場貴賓服務.
         /// </summary>
         public static string SMS_CRM_PICKUPDROPOFFBOOKING {
             get {
@@ -13723,7 +13723,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 接機或送機-服務 - 取消.
+        ///   Looks up a localized string similar to 機場貴賓服務 - 取消.
         /// </summary>
         public static string SMS_CRM_PICKUPDROPOFFBOOKING_REFUND {
             get {
@@ -14151,6 +14151,33 @@ namespace RollsMary.Share.Resources {
         public static string SMS_ROLLDAILYSHARE {
             get {
                 return ResourceManager.GetString("SMS_ROLLDAILYSHARE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼日結(澳門股東).
+        /// </summary>
+        public static string SMS_SHAREROLLING_MACAU {
+            get {
+                return ResourceManager.GetString("SMS_SHAREROLLING_MACAU", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼日結(菲律賓股東).
+        /// </summary>
+        public static string SMS_SHAREROLLING_MANILA {
+            get {
+                return ResourceManager.GetString("SMS_SHAREROLLING_MANILA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼日結(雙重股東).
+        /// </summary>
+        public static string SMS_SHAREROLLING_MIX {
+            get {
+                return ResourceManager.GetString("SMS_SHAREROLLING_MIX", resourceCulture);
             }
         }
         
@@ -27934,6 +27961,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 離場只可選現在的時間或之前.
+        /// </summary>
+        public static string txtLeaveTimeWarning {
+            get {
+                return ResourceManager.GetString("txtLeaveTimeWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 離場類型.
         /// </summary>
         public static string txtLeaveType {
@@ -37038,6 +37074,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRole_Leader_Team {
             get {
                 return ResourceManager.GetString("txtRole_Leader_Team", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manager.
+        /// </summary>
+        public static string txtRole_Manager_Team {
+            get {
+                return ResourceManager.GetString("txtRole_Manager_Team", resourceCulture);
             }
         }
         
@@ -52059,6 +52104,24 @@ namespace RollsMary.Share.Resources {
         public static string typePLACEV2_Core {
             get {
                 return ResourceManager.GetString("typePLACEV2_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 接觸.
+        /// </summary>
+        public static string typePLACEV2MEETUP_Core {
+            get {
+                return ResourceManager.GetString("typePLACEV2MEETUP_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 旅程.
+        /// </summary>
+        public static string typePLACEV2TRAVEL_Core {
+            get {
+                return ResourceManager.GetString("typePLACEV2TRAVEL_Core", resourceCulture);
             }
         }
         
