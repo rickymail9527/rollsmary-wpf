@@ -3834,7 +3834,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wAgentCode_Old = _m.wAgentCode_Old,
                                 wCName = _m.wCName,
                                 wProvince = _m.wProvince,
-                                wAgentType = Share.Global.OptionLst.AgentGamblersOptLst.Options.Where(k => k.Key == _m.wAgentType).Select(k => k.Title).FirstOrDefault() ?? "",
+                                wAgentType = AgentGamblersOptLst.Options.Where(k => k.Key == _m.wAgentType).Select(k => k.Title).FirstOrDefault() ?? "",
+                                wAgentIdentity = AgentIdentityDtlLst.Options.Where(w => w.Key == _m.wAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "",
                                 wTeamFollow = _m.wTeamFollow,
                                 wCreateDate = _m.wCreateDate,
                                 wBAmount = _m.wBAmount ?? 0,
@@ -3870,7 +3871,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wHiddenBoss = _m.wMDBossName,
                                 wHiddenBossPhoto = wBossPhoto,
                                 wMDBossBirthDate = _m.wMDBossBirthDate,
-                                wMDBossAge = _m.wMDBossAge
+                                wMDBossAge = _m.wMDBossAge,
+                                wIOUContractNo = _m.wIOUContractNo
                             });
                         }
                     }

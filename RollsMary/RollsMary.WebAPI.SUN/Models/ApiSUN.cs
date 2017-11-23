@@ -1610,6 +1610,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wCName { get; set; }
         public string wProvince { get; set; }
         public string wAgentType { get; set; }
+        public string wAgentIdentity { get; set; }
         public string wTeamFollow { get; set; }
         public DateTime? wCreateDate { get; set; }
         public decimal wBAmount { get; set; }
@@ -1655,6 +1656,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         public byte[] wHiddenBossPhoto { get; set; }
         public DateTime? wMDBossBirthDate { get; set; }
         public int? wMDBossAge { get; set; }
+        public string wIOUContractNo { get; set; }
+
+
     }
     public class DataSet_CreditV2 {
         public string wCurrCode { get; set; }
