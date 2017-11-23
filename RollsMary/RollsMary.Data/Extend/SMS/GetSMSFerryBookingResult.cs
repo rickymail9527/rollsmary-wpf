@@ -3,18 +3,18 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Data.DataContext {
 
-    public partial class GetSMSFerryBookingResult {
-        private string _wRouteAndClass;
-        private string _wDepartDtStr;
+    public partial class GetSMSFerryBookingResult {       
+        private string _wClass;
+       // private string _wDepartDtStr;
         private string _wTicketTypeInfo;
-
+        
         [DataMember]
-        public string wRouteAndClass {
+        public string wClass {
             get {
-                return _wRouteAndClass;
+                return _wClass;
             }
             set {
-                _wRouteAndClass = value;
+                _wClass = value;
             }
         }
 

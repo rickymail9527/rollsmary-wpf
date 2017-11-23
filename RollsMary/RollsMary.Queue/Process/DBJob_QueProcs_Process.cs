@@ -556,7 +556,7 @@ namespace RollsMary.Queue {
                 if (_smsFerryDataSet != null) {
                     string _routeFrom = "";
                     string _routeTo = "";
-                    //string _fareClass = "";
+                    string _fareClass = "";
                     // Get Lookup
                     GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsFerryDataSet.wApprovalAgentCodeIn);
                     //string _lang = SMSEngine.LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
@@ -571,10 +571,16 @@ namespace RollsMary.Queue {
                     if (_lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteTo).Any()) {
                         _routeTo = _lookup.Where(q => q.wType == "FERRY_ROUTE_LOCATION" && q.wCode == _smsFerryDataSet.wRouteTo).FirstOrDefault().wTitle;
                     }
-                    //if (_lookup.Where(q => q.wType == "FERRY_CLASS" && q.wCode == _smsFerryDataSet.wClassCd).Any()) {
-                    //    _fareClass = _lookup.Where(q => q.wType == "FERRY_CLASS" && q.wCode == _smsFerryDataSet.wClassCd).FirstOrDefault().wTitle;
-                    //}
-                    _smsFerryDataSet.wRouteAndClass = "\r\n" + _routeFrom + " <wtxtTo>" + _routeTo;
+                    if (_lookup.Where(q => q.wType == "FERRY_CLASS" && q.wCode == _smsFerryDataSet.wClassCd).Any()) {
+                        _fareClass = _lookup.Where(q => q.wType == "FERRY_CLASS" && q.wCode == _smsFerryDataSet.wClassCd).FirstOrDefault().wTitle;
+                    }
+
+                    //wRoute
+                    _smsFerryDataSet.wRoute =  _routeFrom + " <wtxtTo>" + _routeTo;
+                    
+                    //wClass
+                    _smsFerryDataSet.wClass = _fareClass + _smsFerryDataSet.wQuantity.ToString() + ((_smsFerryDataSet.wClassCd == "E" || _smsFerryDataSet.wClassCd == "S" || _smsFerryDataSet.wClassCd == "P") ? "<wtxtUnit_PCS>" : "<wtxtUnit_SET>");
+                    
                     _smsFerryDataSet.wDepartDtStr = ((DateTime)_smsFerryDataSet.wDepartDt).ToString("yyyy-MM-dd HH:mm");
 
                     //-----------------------------------------------------------------------------------------------------------------------
