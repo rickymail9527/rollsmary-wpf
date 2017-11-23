@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
         xmlns:ignore="http://www.ignore.com"
-	    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:baseRouted="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
@@ -20,7 +20,7 @@
         xmlns:ccctl="clr-namespace:RollsMary.CreditControl.View.UserControls"
         xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
         xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-	    mc:Ignorable="d ignore"
+        mc:Ignorable="d ignore"
         d:DesignWidth="2000" d:DesignHeight="2500">
     <base:BaseCore.Resources>
         <ResourceDictionary>
@@ -425,7 +425,7 @@
                                             Visibility="{Binding VisPhotoNext}" Command="{Binding PreAgentPhotoCommand}" Panel.ZIndex="3"/>
                                         <Button Grid.Column="0"   Grid.RowSpan="6"  Style="{StaticResource ButtonStyle_Photo_Next}" VerticalAlignment="Center" HorizontalAlignment="Right"
                                             Visibility="{Binding VisPhotoNext}" Command="{Binding NextAgentPhotoCommand}" Panel.ZIndex="3"/>
-                                        
+
                                         <!-- Row 0 -->
                                         <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}">
                                             <Border Style="{StaticResource BorderStyle_Label}">
@@ -439,7 +439,7 @@
                                                 </StackPanel>
                                             </Border>
                                         </Border>
-                                        
+
                                         <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}">
                                             <Border Style="{StaticResource BorderStyle_Label}">
                                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtStateCountry}" />
@@ -477,7 +477,7 @@
                                             </Border>
                                         </Border>
 
-                                        
+
 
 
                                         <!-- Row 1 -->
@@ -543,7 +543,7 @@
                                                 <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtTelNo}" />
                                             </Border>
                                         </Border>
-                                        <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}"  Grid.ColumnSpan="3">
+                                        <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}">
                                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=CreditControlAgent.wTel}" MaxWidth ="800"/>
@@ -968,19 +968,19 @@
                         <TextBlock Text="{Binding ReturnMarkerInfoString}" Style="{StaticResource LabelStyle}" />
                     </StackPanel>
 
-                    
+
 
                     <StackPanel Visibility="{Binding IsShowReturnRecords, Converter={StaticResource BoolToVisibilityConverter}}" >
 
                         <DockPanel MaxHeight="{Binding ReturnPanelHeight}" Height="{Binding ReturnPanelHeight}" DockPanel.Dock="Top">
 
                             <DockPanel DockPanel.Dock="Left" HorizontalAlignment="Left" Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}" Width="700">
-                                    <AdornerDecorator>
+                                <AdornerDecorator>
                                     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="{Binding ReturnScrollVis}" >
                                         <ccctl:CreditTabItemView DataContext="{Binding UcCreditTabItemVM_MarkerC}"/>
                                     </ScrollViewer>
                                 </AdornerDecorator>
-                                </DockPanel>
+                            </DockPanel>
                             <DockPanel DockPanel.Dock="Left" HorizontalAlignment="Left" Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}" Width="100">
                             </DockPanel>
                             <DockPanel DockPanel.Dock="Right" HorizontalAlignment="Left" Visibility="{Binding IsContactStatus, Converter={StaticResource BoolToVisibilityConverter}}"  Width="700">
@@ -991,7 +991,7 @@
                                 </AdornerDecorator>
 
                             </DockPanel>
-                        
+
                         </DockPanel>
 
                         <StackPanel Margin="0,10,0,0" DockPanel.Dock="Left">
@@ -1017,14 +1017,14 @@
                             <TextBlock Text="{x:Static lang:Lang.txtCreditInfo}" Style="{StaticResource TextStyle_Header}"/>
                         </StackPanel>
                     </Border>
-                    
-                        <StackPanel>
-                            <StackPanel Visibility="{Binding IsShowCreditStatus, Converter={StaticResource BoolToVisibilityConverter}}">
-                                <TabControl SelectedItem="{Binding CreditTabItem}">
-                                    <TabItem Name="TabMarker">
-                                        <TabItem.Header>
-                                            <TextBlock Text="{x:Static lang:Lang.GrpMarker}" Style="{StaticResource TextStyle_Data}"/>
-                                        </TabItem.Header>
+
+                    <StackPanel>
+                        <StackPanel Visibility="{Binding IsShowCreditStatus, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TabControl SelectedItem="{Binding CreditTabItem}">
+                                <TabItem Name="TabMarker">
+                                    <TabItem.Header>
+                                        <TextBlock Text="{x:Static lang:Lang.GrpMarker}" Style="{StaticResource TextStyle_Data}"/>
+                                    </TabItem.Header>
                                     <AdornerDecorator>
                                         <StackPanel Orientation="Vertical" b:AdornerBehaviour.ShowAdorner="{Binding IsCreditStatusBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}">
                                             <StackPanel Orientation="Horizontal">
@@ -1209,7 +1209,7 @@
                                                     </dxg:GridControl.View>
                                                 </dxg:GridControl>
                                                 <!--CreditTab-->
-                                                    <!--<DockPanel Height="600" Margin="15,0,0,0" Visibility="{Binding MarkerReturnLstVis}">
+                                                <!--<DockPanel Height="600" Margin="15,0,0,0" Visibility="{Binding MarkerReturnLstVis}">
                                                     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                                                         <AdornerDecorator>
                                                             <StackPanel DockPanel.Dock="Right"  b:AdornerBehaviour.ShowAdorner="{Binding IsMarkerStatusBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl5}">
@@ -1229,173 +1229,173 @@
                                         </StackPanel>
                                     </AdornerDecorator>
                                 </TabItem>
-                                    <TabItem Name="TabBackGroud">
-                                        <TabItem.Header>
-                                            <TextBlock Text="{x:Static lang:Lang.txtBackgroundDataAndContract}" Style="{StaticResource TextStyle_Data}"/>
-                                        </TabItem.Header>
-                                        <StackPanel Margin="0,5,0,5">
-                                            <StackPanel Orientation ="Horizontal">
-                                                <StackPanel  DataContext="{Binding ContactDtlResult}">
+                                <TabItem Name="TabBackGroud">
+                                    <TabItem.Header>
+                                        <TextBlock Text="{x:Static lang:Lang.txtBackgroundDataAndContract}" Style="{StaticResource TextStyle_Data}"/>
+                                    </TabItem.Header>
+                                    <StackPanel Margin="0,5,0,5">
+                                        <StackPanel Orientation ="Horizontal">
+                                            <StackPanel  DataContext="{Binding ContactDtlResult}">
 
-                                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
 
-                                                        <CheckBox  Content="{x:Static lang:Lang.txtIsCreditContract}" 
+                                                    <CheckBox  Content="{x:Static lang:Lang.txtIsCreditContract}" 
                                IsChecked="{Binding wIsCreditContract, Converter={StaticResource CheckBoxValConverter},Mode=TwoWay , ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}"  VerticalAlignment="Center" Margin="0,0,5,0"></CheckBox>
-                                                        <CheckBox  Content="{x:Static lang:Lang.txtIsCashCheckNotice}" 
+                                                    <CheckBox  Content="{x:Static lang:Lang.txtIsCashCheckNotice}" 
                                IsChecked="{Binding wIsCashCheckNotice, Converter={StaticResource CheckBoxValConverter},Mode=TwoWay , ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}"  VerticalAlignment="Center" Margin="0,0,5,0"></CheckBox>
-                                                        <CheckBox  Content="{x:Static lang:Lang.txtIsCheckNotice}" 
+                                                    <CheckBox  Content="{x:Static lang:Lang.txtIsCheckNotice}" 
                                IsChecked="{Binding wIsCheckNotice, Converter={StaticResource CheckBoxValConverter},Mode=TwoWay , ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}"  VerticalAlignment="Center" Margin="0,0,5,0"></CheckBox>
-                                                    </StackPanel>
+                                                </StackPanel>
 
-                                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                                        <CheckBox  Content="{x:Static lang:Lang.txtIsPromissoryNote}" 
+                                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                                    <CheckBox  Content="{x:Static lang:Lang.txtIsPromissoryNote}" 
                                IsChecked="{Binding wIsPromissoryNote, Converter={StaticResource CheckBoxValConverter},Mode=TwoWay , ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}"  VerticalAlignment="Center" Margin="0,0,5,0"></CheckBox>
-                                                        <CheckBox  Content="{x:Static lang:Lang.txtIsCheck}" 
+                                                    <CheckBox  Content="{x:Static lang:Lang.txtIsCheck}" 
                                IsChecked="{Binding wIsCheck, Converter={StaticResource CheckBoxValConverter},Mode=TwoWay , ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}"  VerticalAlignment="Center" Margin="0,0,5,0"></CheckBox>
-                                                    </StackPanel>
-                                                </StackPanel>
-
-
-                                            </StackPanel>
-
-
-
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="{x:Static lang:Lang.txtDocument}" Style="{StaticResource TextStyle_Path}" >
-                                                    <TextBlock.InputBindings>
-                                                        <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}" >
-                                                            <MouseBinding.CommandParameter>
-                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                    <Binding Source="AssetsRecord" />
-                                                                    <Binding/>
-                                                                </MultiBinding>
-                                                            </MouseBinding.CommandParameter>
-                                                        </MouseBinding>
-                                                    </TextBlock.InputBindings>
-                                                </TextBlock>
-                                                <!--<TextBlock Text="{x:Static lang:Lang.txtLatestOneRecord}" Style="{StaticResource TextStyle_Data}"  Margin="5,0" />-->
-                                            </StackPanel>
-                                            <StackPanel Orientation ="Horizontal">
-                                                <StackPanel>
-                                                    <b:ListViewEx ItemsSource="{Binding DocumentData}" x:Name="DocumentRecordDg">
-                                                        <b:ListViewEx.View>
-                                                            <GridView>
-                                                                <GridViewColumn>
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <Button  Command="{Binding Path=DataContext.editDocGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"
-                                                    ToolTip="{x:Static lang:Lang.global_btnEdit}" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-                                                                <GridViewColumn>
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <Button Command="{Binding Path=DataContext.previewDocGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource GridViewButton}" 
-                                                    ToolTip="{x:Static lang:Lang.global_btnPreview}" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-                                                                <GridViewColumn>
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <Button Command="{Binding Path=DataContext.downloadDocGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource GridSaveButton}" 
-                                                    ToolTip="{x:Static lang:Lang.global_btnDownload}" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-                                                                <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
-                                                                <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DocumentTypeLst.Options}}" />
-                                                                <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="300">
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <TextBlock  Text="{Binding wDesc}" TextWrapping="Wrap"/>
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-                                                                <GridViewColumn Header="{x:Static lang:Lang.wAttachFile}" DisplayMemberBinding="{Binding wDocName}" />
-                                                            </GridView>
-                                                        </b:ListViewEx.View>
-                                                    </b:ListViewEx>
-                                                    <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM_Doc}" HorizontalAlignment="Right"/>
                                                 </StackPanel>
                                             </StackPanel>
+
+
                                         </StackPanel>
-                                    </TabItem>
-                                    <TabItem Name="TabCreditAppointment">
-                                        <TabItem.Header>
-                                            <TextBlock Text="{x:Static lang:Lang.txtCreditAppointment}" Style="{StaticResource TextStyle_Data}"/>
-                                        </TabItem.Header>
-                                        <StackPanel >
-                                            <StackPanel Orientation ="Horizontal">
-                                                <StackPanel>
-                                                    <Button Margin="0,0,0,0" Content="{x:Static lang:Lang.btnNewAppointment}" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}"  Style="{StaticResource ButtonStyle_Default}" MinWidth="120">
-                                                        <Button.CommandParameter>
+
+
+
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{x:Static lang:Lang.txtDocument}" Style="{StaticResource TextStyle_Path}" >
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding MouseAction="LeftClick" Command="{Binding PopPageCommand}" >
+                                                        <MouseBinding.CommandParameter>
                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                <Binding Source="PopupCreditAppointment" />
+                                                                <Binding Source="AssetsRecord" />
                                                                 <Binding/>
                                                             </MultiBinding>
-                                                        </Button.CommandParameter>
-                                                    </Button>
-                                                </StackPanel>
-                                            </StackPanel>
-
-                                            <StackPanel Orientation ="Horizontal">
-                                                <StackPanel Margin="0,5,0,0">
-                                                    <b:ListViewEx ItemsSource="{Binding CreditAppointmentData}" x:Name="AppointmentRecordDg">
-                                                        <b:ListViewEx.View>
-                                                            <GridView>
-                                                                <GridViewColumn>
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <Button  Command="{Binding Path=DataContext.editAppointmentGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
+                                            <!--<TextBlock Text="{x:Static lang:Lang.txtLatestOneRecord}" Style="{StaticResource TextStyle_Data}"  Margin="5,0" />-->
+                                        </StackPanel>
+                                        <StackPanel Orientation ="Horizontal">
+                                            <StackPanel>
+                                                <b:ListViewEx ItemsSource="{Binding DocumentData}" x:Name="DocumentRecordDg">
+                                                    <b:ListViewEx.View>
+                                                        <GridView>
+                                                            <GridViewColumn>
+                                                                <GridViewColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <Button  Command="{Binding Path=DataContext.editDocGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                     CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"
                                                     ToolTip="{x:Static lang:Lang.global_btnEdit}" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-
-                                                                <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtCreditAppointmentStatus}" DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter}, 
-                                                                                    ConverterParameter={x:Static opt:CreidtControlAppointmentTypeLst.Options}}" />
-                                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtAmount}">
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <TextBlock Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtAppointmentContent}" Width="300">
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <TextBlock  Text="{Binding wAppointmentContent}" TextWrapping="Wrap"/>
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-                                                            </GridView>
-                                                        </b:ListViewEx.View>
-                                                    </b:ListViewEx>
-                                                    <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM_Appointment}" HorizontalAlignment="Right"/>
-                                                </StackPanel>
+                                                                    </DataTemplate>
+                                                                </GridViewColumn.CellTemplate>
+                                                            </GridViewColumn>
+                                                            <GridViewColumn>
+                                                                <GridViewColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <Button Command="{Binding Path=DataContext.previewDocGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource GridViewButton}" 
+                                                    ToolTip="{x:Static lang:Lang.global_btnPreview}" />
+                                                                    </DataTemplate>
+                                                                </GridViewColumn.CellTemplate>
+                                                            </GridViewColumn>
+                                                            <GridViewColumn>
+                                                                <GridViewColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <Button Command="{Binding Path=DataContext.downloadDocGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource GridSaveButton}" 
+                                                    ToolTip="{x:Static lang:Lang.global_btnDownload}" />
+                                                                    </DataTemplate>
+                                                                </GridViewColumn.CellTemplate>
+                                                            </GridViewColumn>
+                                                            <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DocumentTypeLst.Options}}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="300">
+                                                                <GridViewColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock  Text="{Binding wDesc}" TextWrapping="Wrap"/>
+                                                                    </DataTemplate>
+                                                                </GridViewColumn.CellTemplate>
+                                                            </GridViewColumn>
+                                                            <GridViewColumn Header="{x:Static lang:Lang.wAttachFile}" DisplayMemberBinding="{Binding wDocName}" />
+                                                        </GridView>
+                                                    </b:ListViewEx.View>
+                                                </b:ListViewEx>
+                                                <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM_Doc}" HorizontalAlignment="Right"/>
                                             </StackPanel>
                                         </StackPanel>
-                                    </TabItem>
-                                    <TabItem Name="TabCreditDate" IsEnabled="False">
-                                        <TabItem.Header>
-                                            <TextBlock Text="{Binding CreditDate}" Style="{StaticResource TextStyle_Data}"/>
-                                        </TabItem.Header>
-                                    </TabItem>
-                                    <TabItem Name="TabCreditExpiryDate" IsEnabled="False">
-                                        <TabItem.Header>
-                                            <TextBlock Text="{Binding CreditExpiryDate}" Foreground="Red" Style="{StaticResource TextStyle_Data}"/>
-                                        </TabItem.Header>
-                                    </TabItem>
-                                </TabControl>
-                            </StackPanel>
+                                    </StackPanel>
+                                </TabItem>
+                                <TabItem Name="TabCreditAppointment">
+                                    <TabItem.Header>
+                                        <TextBlock Text="{x:Static lang:Lang.txtCreditAppointment}" Style="{StaticResource TextStyle_Data}"/>
+                                    </TabItem.Header>
+                                    <StackPanel >
+                                        <StackPanel Orientation ="Horizontal">
+                                            <StackPanel>
+                                                <Button Margin="0,0,0,0" Content="{x:Static lang:Lang.btnNewAppointment}" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}"  Style="{StaticResource ButtonStyle_Default}" MinWidth="120">
+                                                    <Button.CommandParameter>
+                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                            <Binding Source="PopupCreditAppointment" />
+                                                            <Binding/>
+                                                        </MultiBinding>
+                                                    </Button.CommandParameter>
+                                                </Button>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Orientation ="Horizontal">
+                                            <StackPanel Margin="0,5,0,0">
+                                                <b:ListViewEx ItemsSource="{Binding CreditAppointmentData}" x:Name="AppointmentRecordDg">
+                                                    <b:ListViewEx.View>
+                                                        <GridView>
+                                                            <GridViewColumn>
+                                                                <GridViewColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <Button  Command="{Binding Path=DataContext.editAppointmentGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"
+                                                    ToolTip="{x:Static lang:Lang.global_btnEdit}" />
+                                                                    </DataTemplate>
+                                                                </GridViewColumn.CellTemplate>
+                                                            </GridViewColumn>
+
+                                                            <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.txtCreditAppointmentStatus}" DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter}, 
+                                                                                    ConverterParameter={x:Static opt:CreidtControlAppointmentTypeLst.Options}}" />
+                                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtAmount}">
+                                                                <GridViewColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                                                    </DataTemplate>
+                                                                </GridViewColumn.CellTemplate>
+                                                            </GridViewColumn>
+                                                            <GridViewColumn Header="{x:Static lang:Lang.txtAppointmentContent}" Width="300">
+                                                                <GridViewColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock  Text="{Binding wAppointmentContent}" TextWrapping="Wrap"/>
+                                                                    </DataTemplate>
+                                                                </GridViewColumn.CellTemplate>
+                                                            </GridViewColumn>
+                                                        </GridView>
+                                                    </b:ListViewEx.View>
+                                                </b:ListViewEx>
+                                                <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM_Appointment}" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </TabItem>
+                                <TabItem Name="TabCreditDate" IsEnabled="False">
+                                    <TabItem.Header>
+                                        <TextBlock Text="{Binding CreditDate}" Style="{StaticResource TextStyle_Data}"/>
+                                    </TabItem.Header>
+                                </TabItem>
+                                <TabItem Name="TabCreditExpiryDate" IsEnabled="False">
+                                    <TabItem.Header>
+                                        <TextBlock Text="{Binding CreditExpiryDate}" Foreground="Red" Style="{StaticResource TextStyle_Data}"/>
+                                    </TabItem.Header>
+                                </TabItem>
+                            </TabControl>
                         </StackPanel>
+                    </StackPanel>
                     <!--</AdornerDecorator>-->
                 </StackPanel>
                 <!--聯絡資料-->
