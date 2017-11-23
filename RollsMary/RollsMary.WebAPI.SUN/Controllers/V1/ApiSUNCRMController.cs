@@ -216,8 +216,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         private agent_identity_tag Getagent_identity_tag(string pAgentIdentity) {
             agent_identity_tag rtn = new agent_identity_tag();
             rtn.wAccountTypeName = AgentIdentifyLst.Options.Where(w => w.Key == pAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "";
-            //rtn.wbg_color = getbgcolor(pAgentIdentity);
-            //rtn.wtxt_color = gettxtcolor(pAgentIdentity);
             rtn.wbg_color = AgentIdentifyLst.ColorOptions.Where(x => x.Key == pAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "";
             rtn.wtxt_color = AgentIdentifyLst.ColorOptions.Where(x => x.Key == pAgentIdentity).Select(s => s.wDescr).FirstOrDefault() ?? "";
             return rtn;
@@ -227,8 +225,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         private agent_identity_detail_tag Getagent_identity_detail_tag(string pAgent_identity_dtl) {
             agent_identity_detail_tag rtn = new agent_identity_detail_tag();
             rtn.wAccountTypeName = AgentIdentityDtlLst.Options.Where(w => w.Key == pAgent_identity_dtl).Select(s => s.Title).FirstOrDefault() ?? "";
-            //rtn.wbg_color = getbgcolor(pAgent_identity_dtl);
-            //rtn.wtxt_color = gettxtcolor(pAgent_identity_dtl);
             rtn.wbg_color = AgentIdentityDtlLst.Options.Where(x => x.Key == pAgent_identity_dtl).Select(s => s.wDescr).FirstOrDefault() ?? "";
             rtn.wtxt_color = "fefefe";
 
