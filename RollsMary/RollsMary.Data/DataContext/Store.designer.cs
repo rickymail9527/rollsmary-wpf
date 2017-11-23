@@ -25454,7 +25454,11 @@ namespace RollsMary.Data.DataContext.StoreContext
 		
 		private System.DateTime _wUpdDt;
 		
-		private decimal _wAgentTotCustCurTableBal;
+		private decimal _wAgentTotCustCurTableBal_HKD;
+		
+		private decimal _wAgentTotCustCurTableBal_CNY;
+		
+		private decimal _wAgentTotCustCurTableBal_PHP;
 		
 		private decimal _wCustCurTableBal;
 		
@@ -25782,18 +25786,50 @@ namespace RollsMary.Data.DataContext.StoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wAgentTotCustCurTableBal
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal_HKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAgentTotCustCurTableBal_HKD
 		{
 			get
 			{
-				return this._wAgentTotCustCurTableBal;
+				return this._wAgentTotCustCurTableBal_HKD;
 			}
 			set
 			{
-				if ((this._wAgentTotCustCurTableBal != value))
+				if ((this._wAgentTotCustCurTableBal_HKD != value))
 				{
-					this._wAgentTotCustCurTableBal = value;
+					this._wAgentTotCustCurTableBal_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal_CNY", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAgentTotCustCurTableBal_CNY
+		{
+			get
+			{
+				return this._wAgentTotCustCurTableBal_CNY;
+			}
+			set
+			{
+				if ((this._wAgentTotCustCurTableBal_CNY != value))
+				{
+					this._wAgentTotCustCurTableBal_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal_PHP", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAgentTotCustCurTableBal_PHP
+		{
+			get
+			{
+				return this._wAgentTotCustCurTableBal_PHP;
+			}
+			set
+			{
+				if ((this._wAgentTotCustCurTableBal_PHP != value))
+				{
+					this._wAgentTotCustCurTableBal_PHP = value;
 				}
 			}
 		}
@@ -25870,9 +25906,15 @@ namespace RollsMary.Data.DataContext.StoreContext
 		
 		private decimal _wBPlayRatio;
 		
-		private decimal _wBPlayRatioHold;
+		private System.Nullable<decimal> _wBPlayRatioHold;
 		
-		private decimal _wAgentTotCustCurTableBal;
+		private decimal _wBPlayRatioHold1;
+		
+		private decimal _wAgentTotCustCurTableBal_HKD;
+		
+		private decimal _wAgentTotCustCurTableBal_CNY;
+		
+		private decimal _wAgentTotCustCurTableBal_PHP;
 		
 		private decimal _wCustCurTableBal;
 		
@@ -26280,7 +26322,7 @@ namespace RollsMary.Data.DataContext.StoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayRatio", DbType="Decimal(18,4) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayRatio", DbType="Decimal(38,4) NOT NULL")]
 		public decimal wBPlayRatio
 		{
 			get
@@ -26296,8 +26338,8 @@ namespace RollsMary.Data.DataContext.StoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayRatioHold", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wBPlayRatioHold
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayRatioHold", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wBPlayRatioHold
 		{
 			get
 			{
@@ -26312,18 +26354,66 @@ namespace RollsMary.Data.DataContext.StoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wAgentTotCustCurTableBal
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayRatioHold1", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wBPlayRatioHold1
 		{
 			get
 			{
-				return this._wAgentTotCustCurTableBal;
+				return this._wBPlayRatioHold1;
 			}
 			set
 			{
-				if ((this._wAgentTotCustCurTableBal != value))
+				if ((this._wBPlayRatioHold1 != value))
 				{
-					this._wAgentTotCustCurTableBal = value;
+					this._wBPlayRatioHold1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal_HKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAgentTotCustCurTableBal_HKD
+		{
+			get
+			{
+				return this._wAgentTotCustCurTableBal_HKD;
+			}
+			set
+			{
+				if ((this._wAgentTotCustCurTableBal_HKD != value))
+				{
+					this._wAgentTotCustCurTableBal_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal_CNY", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAgentTotCustCurTableBal_CNY
+		{
+			get
+			{
+				return this._wAgentTotCustCurTableBal_CNY;
+			}
+			set
+			{
+				if ((this._wAgentTotCustCurTableBal_CNY != value))
+				{
+					this._wAgentTotCustCurTableBal_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTotCustCurTableBal_PHP", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAgentTotCustCurTableBal_PHP
+		{
+			get
+			{
+				return this._wAgentTotCustCurTableBal_PHP;
+			}
+			set
+			{
+				if ((this._wAgentTotCustCurTableBal_PHP != value))
+				{
+					this._wAgentTotCustCurTableBal_PHP = value;
 				}
 			}
 		}

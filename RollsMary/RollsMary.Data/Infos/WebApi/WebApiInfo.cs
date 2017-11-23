@@ -8484,17 +8484,56 @@ namespace RollsMary.Data.Infos.WebApi {
 
         public List<WS_OPDB.OpCustBlackListModel> OPAPI_GetCustBlackList(WS_OPDB.GetCustBlackListRt pRt, ref string pMsg) {
             List<WS_OPDB.OpCustBlackListModel> _rtnLst = new List<WS_OPDB.OpCustBlackListModel>();
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _rtnLst = _client.GetCustBlackList(pRt, ref pMsg).ToList();
 
-            WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
-            List<WS_OPDB.OpCustBlackListModel> _opList = _client.GetCustBlackList(pRt, ref pMsg).ToList();
+                if (_rtnLst != null && _rtnLst.Count > 0) {
+                    WS_OPDB.OpCustBlackListModel _model = _rtnLst.FirstOrDefault();
+                    if (_model.wCustLst != null && _model.wCustLst.Count() > 0) {
+                        List<WS_OPDB.OpCustBlackModel> _custLst = _model.wCustLst.ToList();
+                        List<OpTableCodeKeyModel> _keyList = new List<OpTableCodeKeyModel>();
+                        //mAgent
+                        _keyList.AddRange((from o in _custLst
+                                           group o by o.AgentCodeIn into g
+                                           select new OpTableCodeKeyModel() { wTableName = "mAgent", wKey = g.Key }).ToList()
+                                    );
+
+                        OP_GetValue_ByTableCodeKeyListRt _rt = new OP_GetValue_ByTableCodeKeyListRt() {
+                            pOpTableKeyList = _keyList
+                        };
+                        List<OP_GetValue_SetCustomerResult> _modeLst = OP_GetValue_SetCustomer(_rt, ref pMsg).ToList();
+                        if (_modeLst != null && _modeLst.Count > 0) {
+                            foreach (List<WS_OPDB.OpCustBlackModel> _custList in _rtnLst.Select(s => s.wCustLst.ToList()).ToList()) {
+                                _custList.ForEach(g => g.AgentDisplay = _modeLst.Where(r => r.wTableName == "mAgent" && r.wKey == g.AgentCodeIn).Select(s => s.wValueSecond).FirstOrDefault());
+                            }
+
+
+                        }
+
+                    }
+
+                }
+            } catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_GetCustBlackList", _ex);
+                throw new Exception(_ex.Message);
+            }
             return _rtnLst;
         }
 
         public List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult> OPAPI_GetOpsCustBlackList_BetTran(WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt pRt, ref string pMsg) {
             List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult> _rtnLst = new List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult>();
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _rtnLst = _client.OPAPI_GetOpsCustBlackList_BetTran(pRt, ref pMsg).ToList();
+            } catch (Exception _ex) {
 
-            WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
-            List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult> _opList = _client.OPAPI_GetOpsCustBlackList_BetTran(pRt, ref pMsg).ToList();
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_GetOpsCustBlackList_BetTran", _ex);
+                throw new Exception(_ex.Message);
+            }
             return _rtnLst;
         }
 

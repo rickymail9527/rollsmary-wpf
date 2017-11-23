@@ -241,7 +241,19 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         private Visibility __visSearchPanel = Visibility.Collapsed;
         public Visibility VisSearchPanel { get { return __visSearchPanel; } set { Set(() => VisSearchPanel, ref __visSearchPanel, value); } }
 
+        private SearchPanelV2ViewModel __spV2;
+        public SearchPanelV2ViewModel SearchPanelVM {
+            get {
+                if (__spV2 == null) {
+                    __spV2 = new SearchPanelV2ViewModel(this.FunctionCd);
+                }
+                return __spV2;
+            }
+        }
 
+        //客戶跟進及追蹤的頂端的年月
+        private string __YearMth;
+        public string YearMth { get { return __YearMth; } set { Set(() => YearMth, ref __YearMth, value); } }
         #endregion
         private void onSearchTripListCommand() {
             if (UcMDMonthScheduleVM != null) {
@@ -354,12 +366,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
 
                 GetMDAgentTripList_MonthSchedule_MDDRt _rt = new GetMDAgentTripList_MonthSchedule_MDDRt() {
-                    pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
-                    pTripType = TripType,
+                    //pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
+                    //pTripType = TripType,
                     pFromDate = _dateBegin,
                     pToDate = _dateEnd,
                     pCompNo = LoginInfo.wCompNo,
-                    pLineGrp = LoginInfo.wLineGrp
+                    pLineGrp = LoginInfo.wLineGrp,
+                    pUsrRid = LoginInfo.wUserRid,
+                    pConditionYearMth = YearMth,
+                    pSearchXML = SearchPanelVM.GetSearchXML()
                 };
                 IsBusy = true;
                 GetMDAgentTripList_MonthSchedule_MDDRp _rp = await __repository.GetMDAgentTripList_MonthSchedule_MDD(_rt);
@@ -418,12 +433,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             //    _yearMth = (SelectedDate == null ? string.Empty : SelectedDate.ToString("yyyyMM"));
             //}
             GetMDAgentTripList_Month_MDDRt _rt = new GetMDAgentTripList_Month_MDDRt() {
-                pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
-                pTripType = TripTypeKey,
+                //pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
+                //pTripType = TripTypeKey,
                 pYearMth = yearMth,
                 pCurrDate = currDate,
                 pCompNo = LoginInfo.wCompNo,
-                pLineGrp = LoginInfo.wLineGrp
+                pLineGrp = LoginInfo.wLineGrp,
+                pUsrRid = LoginInfo.wUserRid,
+                pConditionYearMth = YearMth,
+                pSearchXML = SearchPanelVM.GetSearchXML()
             };
             try {
                 IsAgBusy = true;
@@ -534,12 +552,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                                                   }).ToList();
                             GetMDAgentTripDtlList_Month_MDDRt _dtlRt = new GetMDAgentTripDtlList_Month_MDDRt() {
                                 pLst = _rowIDLst.ToArray(),
-                                pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
+                                //pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
                                 pYearMth = yearMth,
                                 pCurrDate = currDate,
                                 pCompNo = LoginInfo.wCompNo,
-                                pLineGrp = LoginInfo.wLineGrp
-
+                                pLineGrp = LoginInfo.wLineGrp,
+                                pUsrRid = LoginInfo.wUserRid,
+                                pConditionYearMth = YearMth,
+                                pSearchXML = SearchPanelVM.GetSearchXML()
                             };
 
                             GetMDAgentTripDtlList_Month_MDDRp _dtlRp = await __repository.GetMDAgentTripDtlList_Month_MDD(_dtlRt);
@@ -565,13 +585,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
                         foreach (MDAgentTripDataList_Month_MDDModel dataItem in _tripDataLst) {
                             List<string> _reason = _tempTripDataLst.Where(r => r.wAgentCodeIn == dataItem.wAgentCodeIn).Select(s => s.wReason).ToList();
-                            if (_reason.Contains("H")) {
+                            if (_reason.Where(r => r.Contains("H")).Count() > 0) {
                                 dataItem.VisReason_H = true;
                             }
-                            if (_reason.Contains("L")) {
+                            if (_reason.Where(r => r.Contains("L")).Count() > 0) {
                                 dataItem.VisReason_L = true;
                             }
-                            if (_reason.Contains("N")) {
+                            if (_reason.Where(r => r.Contains("N")).Count() > 0) {
                                 dataItem.VisReason_N = true;
                             }
 

@@ -2280,7 +2280,7 @@ namespace RollsMary.Data.Infos.Place {
                     GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
                     string _elgStr = _elg == null ? "" : _elg.wPlaceExcludeLineGrp ?? "";
 
-                    _rtnList = _dc.GetRollTranInForPlaceByCageV2(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID, pRt.pCustomerName).ToList();
+                    _rtnList = _dc.GetRollTranInForPlaceByCageV2(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID, pRt.pCustomerName, pRt.pStatus).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -2433,13 +2433,13 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
-        public List<GetMDContactNotesByRowIDResult> GetMDContactNotesByRowID(GetMDContactNotesByRowIDRt pRt, ref string pMsg) {
-            List<GetMDContactNotesByRowIDResult> _rtnList = null;
+        public List<GetMDContactNotesByRollTranNoResult> GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt, ref string pMsg) {
+            List<GetMDContactNotesByRollTranNoResult> _rtnList = null;
 
             try {
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetMDContactNotesByRowID(pRt.pRowID).ToList();
+                    _rtnList = _dc.GetMDContactNotesByRollTranNo(pRt.pRollTranNo).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -2463,6 +2463,62 @@ namespace RollsMary.Data.Infos.Place {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetMDBossPhoto_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetCustWinLossTranLogResult> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt, ref string pMsg) {
+            List<GetCustWinLossTranLogResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCustWinLossTranLog(pRt.pCustWinLossTranRID).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCustWinLossTranLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCustWinLossDtl_DraftResult> GetCustWinLossDtl_Draft(GetCustWinLossDtl_DraftRt pRt, ref string pMsg) {
+            List<GetCustWinLossDtl_DraftResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCustWinLossDtl_Draft(pRt.pCustWinLossTranRID).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCustWinLossDtl_Draft", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetCustWinLossDtl_Draft(SetCustWinLossDtl_DraftRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                long? _rtnRowID = 0;
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCustWinLossDtl_DraftResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnRowID = _dc.SetCustWinLossDtl_Draft(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref _rtnRowID, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowID ?? 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }

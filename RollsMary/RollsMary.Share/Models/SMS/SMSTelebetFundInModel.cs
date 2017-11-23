@@ -1,4 +1,6 @@
-﻿using System;
+﻿using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using System;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -26,7 +28,11 @@ namespace RollsMary.Share.Models.SMS {
 
         public decimal wSettleAmt { get; set; }
 
-        public decimal wAgentTotCustCurTableBal { get; set; }
+        public decimal wAgentTotCustCurTableBal_HKD { get; set; }
+
+        public decimal wAgentTotCustCurTableBal_CNY { get; set; }
+
+        public decimal wAgentTotCustCurTableBal_PHP { get; set; }
 
         public string wCurrCode { get; set; }
 
@@ -73,5 +79,18 @@ namespace RollsMary.Share.Models.SMS {
         public string wWrittenLang { get; set; }
 
         public string wIsVoid { get; set; }
+
+        public string wAgentTotCustCurTableBal {
+            get {
+                string _rtn = "";
+
+                _rtn = wAgentTotCustCurTableBal_CNY == 0 ? _rtn : _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_CNY), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " CNY") + Environment.NewLine;
+                _rtn = wAgentTotCustCurTableBal_HKD == 0 ? _rtn : _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_HKD), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " HKD") + Environment.NewLine;
+                _rtn = wAgentTotCustCurTableBal_PHP == 0 ? _rtn : _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_PHP), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " HKD") + Environment.NewLine;
+
+                return _rtn;
+            }
+            set { wAgentTotCustCurTableBal = value; }
+        }
     }
 }

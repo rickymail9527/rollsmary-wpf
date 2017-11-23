@@ -643,7 +643,7 @@ namespace RollsMary.Data.Infos.Telebet {
             List<GetCustomerChipTranByTypeResult> _rtnList = null;
             try {
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetCustomerChipTranByType(pRt.pTranType, pRt.pType, pRt.pLineGrp, pRt.pCName, pRt.pCompNo, pRt.pCustomerRowID, pRt.pCompLocation, pRt.pCompLocationGrp,
+                    _rtnList = _dc.GetCustomerChipTranByType(pRt.pTranType, pRt.pType, pRt.pLineGrp, pRt.pCName, pRt.pCompNo, pRt.pCageCodeIn, pRt.pCustomerRowID, pRt.pCompLocation, pRt.pCompLocationGrp,
                         pRt.pCurrCode, pRt.pFromCreateDate, pRt.pToCreateDate, pRt.pDepositor, pRt.pTelbSMS, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";

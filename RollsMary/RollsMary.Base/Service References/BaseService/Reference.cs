@@ -208,10 +208,10 @@ namespace RollsMary.Base.BaseService {
     public partial class GetMDAgentTripList_MonthSchedule_MDDRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
+        private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pCompNoField;
+        private string pConditionYearMthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime pFromDateField;
@@ -220,23 +220,13 @@ namespace RollsMary.Base.BaseService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Xml.Linq.XElement pSearchXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime pToDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTripTypeField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
+        private System.Nullable<long> pUsrRidField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int pCompNo {
@@ -247,6 +237,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.pCompNoField.Equals(value) != true)) {
                     this.pCompNoField = value;
                     this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pConditionYearMth {
+            get {
+                return this.pConditionYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pConditionYearMthField, value) != true)) {
+                    this.pConditionYearMthField = value;
+                    this.RaisePropertyChanged("pConditionYearMth");
                 }
             }
         }
@@ -278,6 +281,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Xml.Linq.XElement pSearchXML {
+            get {
+                return this.pSearchXMLField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSearchXMLField, value) != true)) {
+                    this.pSearchXMLField = value;
+                    this.RaisePropertyChanged("pSearchXML");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime pToDate {
             get {
                 return this.pToDateField;
@@ -291,14 +307,14 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTripType {
+        public System.Nullable<long> pUsrRid {
             get {
-                return this.pTripTypeField;
+                return this.pUsrRidField;
             }
             set {
-                if ((object.ReferenceEquals(this.pTripTypeField, value) != true)) {
-                    this.pTripTypeField = value;
-                    this.RaisePropertyChanged("pTripType");
+                if ((this.pUsrRidField.Equals(value) != true)) {
+                    this.pUsrRidField = value;
+                    this.RaisePropertyChanged("pUsrRid");
                 }
             }
         }
@@ -311,10 +327,10 @@ namespace RollsMary.Base.BaseService {
     public partial class GetMDAgentTripList_Month_MDDRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
+        private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pCompNoField;
+        private string pConditionYearMthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pCurrDateField;
@@ -323,23 +339,13 @@ namespace RollsMary.Base.BaseService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTripTypeField;
+        private System.Xml.Linq.XElement pSearchXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUsrRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int pCompNo {
@@ -350,6 +356,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.pCompNoField.Equals(value) != true)) {
                     this.pCompNoField = value;
                     this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pConditionYearMth {
+            get {
+                return this.pConditionYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pConditionYearMthField, value) != true)) {
+                    this.pConditionYearMthField = value;
+                    this.RaisePropertyChanged("pConditionYearMth");
                 }
             }
         }
@@ -381,14 +400,27 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTripType {
+        public System.Xml.Linq.XElement pSearchXML {
             get {
-                return this.pTripTypeField;
+                return this.pSearchXMLField;
             }
             set {
-                if ((object.ReferenceEquals(this.pTripTypeField, value) != true)) {
-                    this.pTripTypeField = value;
-                    this.RaisePropertyChanged("pTripType");
+                if ((object.ReferenceEquals(this.pSearchXMLField, value) != true)) {
+                    this.pSearchXMLField = value;
+                    this.RaisePropertyChanged("pSearchXML");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUsrRid {
+            get {
+                return this.pUsrRidField;
+            }
+            set {
+                if ((this.pUsrRidField.Equals(value) != true)) {
+                    this.pUsrRidField = value;
+                    this.RaisePropertyChanged("pUsrRid");
                 }
             }
         }
@@ -524,10 +556,10 @@ namespace RollsMary.Base.BaseService {
     public partial class GetMDAgentTripDtlList_Month_MDDRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
+        private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pCompNoField;
+        private string pConditionYearMthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pCurrDateField;
@@ -539,20 +571,13 @@ namespace RollsMary.Base.BaseService {
         private RollsMary.Base.BaseService.GetMDAgentTripList_Month_MDDResult[] pLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pYearMthField;
+        private System.Xml.Linq.XElement pSearchXMLField;
         
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUsrRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int pCompNo {
@@ -563,6 +588,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.pCompNoField.Equals(value) != true)) {
                     this.pCompNoField = value;
                     this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pConditionYearMth {
+            get {
+                return this.pConditionYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pConditionYearMthField, value) != true)) {
+                    this.pConditionYearMthField = value;
+                    this.RaisePropertyChanged("pConditionYearMth");
                 }
             }
         }
@@ -602,6 +640,32 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pLstField, value) != true)) {
                     this.pLstField = value;
                     this.RaisePropertyChanged("pLst");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Xml.Linq.XElement pSearchXML {
+            get {
+                return this.pSearchXMLField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSearchXMLField, value) != true)) {
+                    this.pSearchXMLField = value;
+                    this.RaisePropertyChanged("pSearchXML");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUsrRid {
+            get {
+                return this.pUsrRidField;
+            }
+            set {
+                if ((this.pUsrRidField.Equals(value) != true)) {
+                    this.pUsrRidField = value;
+                    this.RaisePropertyChanged("pUsrRid");
                 }
             }
         }
@@ -48756,6 +48820,9 @@ namespace RollsMary.Base.BaseService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wAuthByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -48966,6 +49033,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
                 }
             }
         }
@@ -49665,6 +49745,9 @@ namespace RollsMary.Base.BaseService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -49911,6 +49994,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
                 }
             }
         }
@@ -52805,6 +52901,9 @@ namespace RollsMary.Base.BaseService {
         private string wAgentCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentStaffField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -52963,6 +53062,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wAgentCodeField, value) != true)) {
                     this.wAgentCodeField = value;
                     this.RaisePropertyChanged("wAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
                 }
             }
         }
@@ -53490,6 +53602,9 @@ namespace RollsMary.Base.BaseService {
         private string wAgentCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentStaffField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -53603,6 +53718,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wAgentCodeField, value) != true)) {
                     this.wAgentCodeField = value;
                     this.RaisePropertyChanged("wAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
                 }
             }
         }

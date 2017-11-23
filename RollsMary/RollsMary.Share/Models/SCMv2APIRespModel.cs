@@ -9,7 +9,9 @@ namespace RollsMary.Share.Models {
         public string memberSessionToken { get; set; }
         public int? errCd { get; set; }
         public string errMsg { get; set; }
-        public decimal? agentTotCustCurTableBal { get; set; }
+        public decimal? agentTotCustCurTableBal_HKD { get; set; }
+        public decimal? agentTotCustCurTableBal_CNY { get; set; }
+        public decimal? agentTotCustCurTableBal_PHP { get; set; }
         public decimal? custCurTableBal { get; set; }
 
         public SCMv2APIRespModel() {
@@ -18,7 +20,9 @@ namespace RollsMary.Share.Models {
             memberSessionToken = "";
             errCd = -1;
             errMsg = "";
-            agentTotCustCurTableBal = 0;
+            agentTotCustCurTableBal_HKD = 0;
+            agentTotCustCurTableBal_CNY = 0;
+            agentTotCustCurTableBal_PHP = 0;
             custCurTableBal = 0;
         }
 

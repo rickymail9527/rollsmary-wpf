@@ -505,8 +505,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
             set { Set(() => MDContactNotesDtlLst, ref __MDContactNotesDtlLst, value); }
         }
 
-        private GetMDContactNotesByRowIDResult __MDContactNotesData;
-        public GetMDContactNotesByRowIDResult MDContactNotesData {
+        private GetMDContactNotesByRollTranNoResult __MDContactNotesData;
+        public GetMDContactNotesByRollTranNoResult MDContactNotesData {
             get { return __MDContactNotesData; }
             set { Set(() => MDContactNotesData, ref __MDContactNotesData, value); }
         }
@@ -528,13 +528,10 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 GetRollTranInForPlaceByCageV2Data.Add(curGetRollTranInForPlaceByCageV2);
 
 
-                LoadMDContactNotes(new GetMDContactNotesByRowIDRt() {
-                    pRowID = curGetRollTranInForPlaceByCageV2.RowID
+                LoadMDContactNotes(new GetMDContactNotesByRollTranNoRt() {
+                    pRollTranNo = curGetRollTranInForPlaceByCageV2.wTranNo
                 });
-                LoadMDContactNotesDtl(new GetMDContactNotesDtlLstRt {
 
-                    pRefRowID = curGetRollTranInForPlaceByCageV2.RowID
-                });
 
 
 
@@ -648,15 +645,19 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
-        private async void LoadMDContactNotes(GetMDContactNotesByRowIDRt _rt) {
+        private async void LoadMDContactNotes(GetMDContactNotesByRollTranNoRt _rt) {
 
             try {
-                MDContactNotesData = new GetMDContactNotesByRowIDResult();
-                GetMDContactNotesByRowIDRp _u = await __repository.GetMDContactNotesByRowID(_rt);
+                MDContactNotesData = new GetMDContactNotesByRollTranNoResult();
+                GetMDContactNotesByRollTranNoRp _u = await __repository.GetMDContactNotesByRollTranNo(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         MDContactNotesData = _u.wLst.FirstOrDefault();
                     }
+                    LoadMDContactNotesDtl(new GetMDContactNotesDtlLstRt {
+
+                        pRefRowID = MDContactNotesData.RowID
+                    });
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
@@ -698,12 +699,11 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 IsShowFollow = true;
                 IsShowStay = false;
-
-                SetMeetUpReasonCBStr();
-                SetSwitchedCommStr();
-                SetServiceChoiceStr();
             }
 
+            SetMeetUpReasonCBStr();
+            SetSwitchedCommStr();
+            SetServiceChoiceStr();
         }
 
         private async void SaveTravel() {

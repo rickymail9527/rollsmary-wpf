@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+using System.Xml.Linq;
 
 namespace RollsMary.Data.RequestModels.Base {
 
@@ -10,9 +11,6 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public List<GetMDAgentTripList_Month_MDDResult> pLst { get; set; }
-
-        [DataMember]
-        public string pAgentCodeIn { get; set; }
 
         [DataMember]
         public string pYearMth { get; set; }
@@ -24,6 +22,15 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public string pLineGrp { get; set; }
+
+        [DataMember]
+        public long? pUsrRid { get; set; }
+
+        [DataMember]
+        public string pConditionYearMth { get; set; }
+
+        [DataMember]
+        public XElement pSearchXML { get; set; }
 
     }
 }

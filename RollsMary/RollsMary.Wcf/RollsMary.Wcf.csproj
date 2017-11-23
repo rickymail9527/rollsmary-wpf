@@ -406,6 +406,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHis_ByUsrRIDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_ExpTranRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_RollingAmtByComp_InstantRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentTripDtlByTranRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentTypeRatioV2Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentWinLossByYearsRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgent_ByFollowRp.cs" />
@@ -979,8 +980,9 @@
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
+    <Compile Include="ResponseModels\Place\GetCustWinLossTranLogRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDBossPhoto_ByAgentCodeInRp.cs" />
-    <Compile Include="ResponseModels\Place\GetMDContactNotesByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Place\GetMDContactNotesByRollTranNoRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripListByRollInTimeRp.cs" />
     <Compile Include="ResponseModels\Place\GetAllShiftUser_PlaceRp.cs" />
     <Compile Include="ResponseModels\Place\GetCapitalLeaveAmtRp.cs" />
@@ -1031,6 +1033,8 @@
     <Compile Include="ResponseModels\Place\SetPlaceNotifyTranRp.cs" />
     <Compile Include="ResponseModels\Place\SetProcessCustExternalRollRp.cs" />
     <Compile Include="ResponseModels\Place\SetProcessOperatingApprovalRp.cs" />
+    <Compile Include="ResponseModels\Place\GetCustWinLossDtl_DraftRp.cs" />
+    <Compile Include="ResponseModels\Place\SetCustWinLossDtl_DraftRp.cs" />
     <Compile Include="ResponseModels\Place\SetQuickTranRequestWithLoginUsrRp.cs" />
     <Compile Include="ResponseModels\Place\SetQuickTranRequestRp.cs" />
     <Compile Include="ResponseModels\Place\SetRollTranSMSStatusRp.cs" />

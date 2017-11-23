@@ -455,7 +455,9 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     _tranInfo.wWinLossAmt = pRt.pDataList.Sum(s => s.wWinLoss);
                     _tranInfo.wSysStage = "208";
                     _tranInfo.wSysStatus = 'O';
-                    _tranInfo.wAgentTotCustCurTableBal = pRt.wAgentTotCustCurTableBal;
+                    _tranInfo.wAgentTotCustCurTableBal_HKD = pRt.wAgentTotCustCurTableBal_HKD;
+                    _tranInfo.wAgentTotCustCurTableBal_CNY = pRt.wAgentTotCustCurTableBal_CNY;
+                    _tranInfo.wAgentTotCustCurTableBal_PHP = pRt.wAgentTotCustCurTableBal_PHP;
 
                     _lst.Add(_tranInfo);
 
@@ -516,7 +518,9 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
                     if (pRt.pDataList.Any()) {
                         foreach (var item in pRt.pDataList) {
-                            item.wAgentTotCustCurTableBal = pRt.wAgentTotCustCurTableBal;
+                            item.wAgentTotCustCurTableBal_HKD = pRt.wAgentTotCustCurTableBal_HKD;
+                            item.wAgentTotCustCurTableBal_CNY = pRt.wAgentTotCustCurTableBal_CNY;
+                            item.wAgentTotCustCurTableBal_PHP = pRt.wAgentTotCustCurTableBal_PHP;
                             item.wCustCurTableBal = pRt.wCustCurTableBal;
                         }
                     }

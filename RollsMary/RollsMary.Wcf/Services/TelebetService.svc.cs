@@ -329,7 +329,9 @@ namespace RollsMary.Wcf.Services {
 
                 //update TelebetTran Dtl
                 //_telebetTranDtl.wCustCurTableBal = _v2RespModel.custCurTableBal ?? 0;
-                _telebetTranDtl.wAgentTotCustCurTableBal = _v2RespModel.agentTotCustCurTableBal ?? 0;
+                _telebetTranDtl.wAgentTotCustCurTableBal_HKD = _v2RespModel.agentTotCustCurTableBal_HKD ?? 0;
+                _telebetTranDtl.wAgentTotCustCurTableBal_CNY = _v2RespModel.agentTotCustCurTableBal_CNY ?? 0;
+                _telebetTranDtl.wAgentTotCustCurTableBal_PHP = _v2RespModel.agentTotCustCurTableBal_PHP ?? 0;
                 _telebetTranDtl.wCustCurTableBal = _v2RespModel.custCurTableBal ?? 0;
 
                 GetTelebetTranDtlResult _GetTelebetTranDtlResult = new GetTelebetTranDtlResult();

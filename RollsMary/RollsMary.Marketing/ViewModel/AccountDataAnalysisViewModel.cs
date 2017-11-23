@@ -145,8 +145,6 @@ namespace RollsMary.Marketing.ViewModel {
 
         public AccountDataAnalysisViewModel(IMarketingRepository pRepository) {
             __repository = pRepository;
-
-            //LoginInfo.wUserRid = 1000002989;
         }
         #region "getter and setter"
         private bool __IsAchieveBusy;
@@ -1370,6 +1368,9 @@ namespace RollsMary.Marketing.ViewModel {
                 UCMDAgentListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDNewAssignListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDTransferListVM.YearMth = _spvm.UcDateVM.wYearMth;
+                UCMDAgentTripListVM.SearchPanelVM.ClearControl();
+                UCMDAgentTripListVM.SearchPanelVM.AddControl("wGroupType", _message.wGroupTypeCode);
+                UCMDAgentTripListVM.YearMth = _spvm.UcDateVM.wYearMth;
 
                 OpenTrackingView(_usrID, _isSameNewAssignYearMth, _isSameTransferYearMth);
 
@@ -1468,6 +1469,7 @@ namespace RollsMary.Marketing.ViewModel {
                 UCMDAgentListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDNewAssignListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 UCMDTransferListVM.YearMth = _spvm.UcDateVM.wYearMth;
+                UCMDAgentTripListVM.YearMth = _spvm.UcDateVM.wYearMth;
                 OpenTrackingView(_usrID, _isSameNewAssignYearMth, _isSameTransferYearMth);
                 MDMainViewType = MDAccountDataAnalysicPageType.Tracking;
             }
